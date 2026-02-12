@@ -19,6 +19,7 @@ flate2 = { workspace = true }
 gif = "0.14.2"
 guillotiere = "0.7.0"
 h263-rs-yuv = { git = "https://github.com/ruffle-rs/h263-rs", rev = "8215bc7a716f0aa7e0a9bbe97af76c97ac0bfb82" }
+half = "2.7"
 indexmap = { workspace = true }
 jxr = { workspace = true, optional = true }
 lyon = { version = "1.0.1", optional = true }
@@ -32,6 +33,7 @@ ruffle_wstr = { path = "../wstr" }
 serde = { workspace = true, features = ["derive"], optional = true }
 smallvec = { workspace = true }
 swf = { path = "../swf"}
+texpresso = "2.0.2"
 thiserror = { workspace = true }
 tracing = { workspace = true }
 wasm-bindgen = { workspace = true, optional = true }
