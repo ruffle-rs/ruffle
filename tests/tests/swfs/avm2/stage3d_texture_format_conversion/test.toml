@@ -1,0 +1,18 @@
+num_ticks = 1
+
+[image_comparisons.output]
+# Ruffle uses texpresso's fast RangeFit algorithm for BC3 compression,
+# while Flash uses a different compressor. Both produce valid but different
+# results: up to 3 inside the left circle, and up to 52 on its edge, where
+# blocks mix opaque and transparent pixels and get different alpha and
+# colour endpoints. The Rgba16Float circle matches.
+tolerance = 52
+max_outliers = 10
+
+[player_options]
+with_renderer = { optional = false, quality = "high" }
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf"
+source = "test.swfasm"
