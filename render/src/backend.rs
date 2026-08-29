@@ -596,6 +596,7 @@ pub enum Context3DCommand<'a> {
         source: &'a [u8],
         source_width: u32,
         source_height: u32,
+        source_is_compressed: bool,
         dest: Rc<dyn Texture>,
         layer: u32,
     },

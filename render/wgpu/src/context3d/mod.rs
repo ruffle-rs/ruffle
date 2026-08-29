@@ -1011,6 +1011,7 @@ impl Context3D for WgpuContext3D {
                 source,
                 source_width,
                 source_height,
+                source_is_compressed,
                 dest,
                 layer,
             } => {
@@ -1022,22 +1023,28 @@ impl Context3D for WgpuContext3D {
                 // BitmapData's gpu texture might be modified before we actually submit
                 // `buffer_command_encoder` to the device.
                 let dest_format = dest.texture.format();
+                let block_dimensions = dest_format.block_dimensions();
                 let src_bytes_per_row = dest_format.block_copy_size(None).unwrap()
-                    * (source_width / dest_format.block_dimensions().0);
+                    * source_width.div_ceil(block_dimensions.0);
 
-                let rows_per_image = source_height / dest_format.block_dimensions().1;
+                let rows_per_image = source_height.div_ceil(block_dimensions.1);
+
+                let source = if source_is_compressed {
+                    pass_through_compressed_source(source)
+                } else {
+                    compress_rgba_to_bc3_if_needed(source, source_width, source_height, dest_format)
+                };
+                let source = source.as_ref();
 
                 // Wgpu requires us to pad the image rows to a multiple of COPY_BYTES_PER_ROW_ALIGNMENT
-                let dest_bytes_per_row =
-                    if matches!(dest.texture.format(), wgpu::TextureFormat::Rgba8Unorm) {
-                        (source_width * 4).next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT)
-                    } else {
-                        src_bytes_per_row
-                    };
+                let dest_bytes_per_row = if rows_per_image > 1 {
+                    src_bytes_per_row.next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT)
+                } else {
+                    src_bytes_per_row
+                };
                 let dest_size = dest_bytes_per_row as u64 * rows_per_image as u64;
-                assert!(
-                    dest_bytes_per_row >= src_bytes_per_row && dest_size >= source.len() as u64
-                );
+
+                assert_eq!(source.len(), (src_bytes_per_row * rows_per_image) as usize);
 
                 let texture_buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
                     label: None,
@@ -1311,4 +1318,195 @@ fn convert_texture_format(input: Context3DTextureFormat) -> wgpu::TextureFormat 
 fn align_copy_buffer_size(len: usize) -> usize {
     let align = COPY_BUFFER_ALIGNMENT as usize;
     (len + align - 1) & !(align - 1)
+}
+
+fn pass_through_compressed_source(source: &[u8]) -> std::borrow::Cow<'_, [u8]> {
+    std::borrow::Cow::Borrowed(source)
+}
+
+fn compress_rgba_to_bc3_if_needed(
+    source: &[u8],
+    width: u32,
+    height: u32,
+    dest_format: TextureFormat,
+) -> std::borrow::Cow<'_, [u8]> {
+    if matches!(dest_format, TextureFormat::Bc3RgbaUnorm) {
+        std::borrow::Cow::Owned(compress_rgba_to_bc3(source, width, height))
+    } else {
+        pass_through_compressed_source(source)
+    }
+}
+
+fn compress_rgba_to_bc3(source: &[u8], width: u32, height: u32) -> Vec<u8> {
+    assert_eq!(source.len() as u64, width as u64 * height as u64 * 4);
+
+    let blocks_wide = width.div_ceil(4) as usize;
+    let blocks_high = height.div_ceil(4) as usize;
+    let mut compressed = Vec::with_capacity(blocks_wide * blocks_high * 16);
+
+    for block_y in 0..blocks_high {
+        for block_x in 0..blocks_wide {
+            let mut pixels = [[0; 4]; 16];
+            for y in 0..4 {
+                for x in 0..4 {
+                    let source_x = (block_x * 4 + x).min(width as usize - 1);
+                    let source_y = (block_y * 4 + y).min(height as usize - 1);
+                    let source_index = (source_y * width as usize + source_x) * 4;
+                    pixels[y * 4 + x].copy_from_slice(&source[source_index..source_index + 4]);
+                }
+            }
+            compressed.extend_from_slice(&compress_bc3_block(&pixels));
+        }
+    }
+
+    compressed
+}
+
+fn compress_bc3_block(pixels: &[[u8; 4]; 16]) -> [u8; 16] {
+    let mut block = [0; 16];
+    let min_alpha = pixels.iter().map(|pixel| pixel[3]).min().unwrap();
+    let max_alpha = pixels.iter().map(|pixel| pixel[3]).max().unwrap();
+    let (alpha0, alpha1) = if min_alpha == max_alpha {
+        if max_alpha == 0 {
+            (1, 0)
+        } else {
+            (max_alpha, max_alpha - 1)
+        }
+    } else {
+        (max_alpha, min_alpha)
+    };
+    block[0] = alpha0;
+    block[1] = alpha1;
+
+    let mut alpha_palette = [0; 8];
+    alpha_palette[0] = alpha0;
+    alpha_palette[1] = alpha1;
+    for (index, palette_value) in alpha_palette.iter_mut().enumerate().skip(2) {
+        *palette_value =
+            (((8 - index) as u16 * alpha0 as u16 + (index - 1) as u16 * alpha1 as u16) / 7) as u8;
+    }
+
+    let mut alpha_indices = 0u64;
+    for (index, pixel) in pixels.iter().enumerate() {
+        let alpha_index = alpha_palette
+            .iter()
+            .enumerate()
+            .min_by_key(|(_, value)| value.abs_diff(pixel[3]))
+            .unwrap()
+            .0;
+        alpha_indices |= (alpha_index as u64) << (index * 3);
+    }
+    for index in 0..6 {
+        block[index + 2] = (alpha_indices >> (index * 8)) as u8;
+    }
+
+    let mut min_rgb = [u8::MAX; 3];
+    let mut max_rgb = [u8::MIN; 3];
+    for pixel in pixels {
+        for channel in 0..3 {
+            min_rgb[channel] = min_rgb[channel].min(pixel[channel]);
+            max_rgb[channel] = max_rgb[channel].max(pixel[channel]);
+        }
+    }
+
+    let mut color0 = rgb_to_565(max_rgb);
+    let mut color1 = rgb_to_565(min_rgb);
+    if color0 < color1 {
+        std::mem::swap(&mut color0, &mut color1);
+    }
+    if color0 == color1 {
+        if color0 == 0 {
+            color0 = 1;
+        } else {
+            color1 -= 1;
+        }
+    }
+
+    let color0_rgb = rgb_from_565(color0);
+    let color1_rgb = rgb_from_565(color1);
+    let color_palette = [
+        color0_rgb,
+        color1_rgb,
+        std::array::from_fn(|channel| {
+            ((2 * color0_rgb[channel] as u16 + color1_rgb[channel] as u16) / 3) as u8
+        }),
+        std::array::from_fn(|channel| {
+            ((color0_rgb[channel] as u16 + 2 * color1_rgb[channel] as u16) / 3) as u8
+        }),
+    ];
+    block[8..10].copy_from_slice(&color0.to_le_bytes());
+    block[10..12].copy_from_slice(&color1.to_le_bytes());
+
+    let mut color_indices = 0u32;
+    for (index, pixel) in pixels.iter().enumerate() {
+        let color_index = color_palette
+            .iter()
+            .enumerate()
+            .min_by_key(|(_, color)| {
+                (0..3)
+                    .map(|channel| {
+                        let difference = color[channel] as i32 - pixel[channel] as i32;
+                        difference * difference
+                    })
+                    .sum::<i32>()
+            })
+            .unwrap()
+            .0;
+        color_indices |= (color_index as u32) << (index * 2);
+    }
+    block[12..16].copy_from_slice(&color_indices.to_le_bytes());
+
+    block
+}
+
+fn rgb_to_565(rgb: [u8; 3]) -> u16 {
+    ((rgb[0] as u16 >> 3) << 11) | ((rgb[1] as u16 >> 2) << 5) | (rgb[2] as u16 >> 3)
+}
+
+fn rgb_from_565(color: u16) -> [u8; 3] {
+    let red = ((color >> 11) & 0x1f) as u8;
+    let green = ((color >> 5) & 0x3f) as u8;
+    let blue = (color & 0x1f) as u8;
+
+    [
+        (red << 3) | (red >> 2),
+        (green << 2) | (green >> 4),
+        (blue << 3) | (blue >> 2),
+    ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        TextureFormat, compress_rgba_to_bc3, compress_rgba_to_bc3_if_needed,
+        pass_through_compressed_source,
+    };
+
+    #[test]
+    fn compresses_solid_red_bitmap_to_bc3() {
+        let source = [255, 0, 0, 255].repeat(16);
+
+        assert_eq!(
+            compress_rgba_to_bc3(&source, 4, 4),
+            [255, 254, 0, 0, 0, 0, 0, 0, 0, 248, 255, 247, 0, 0, 0, 0]
+        );
+    }
+
+    #[test]
+    fn preserves_compressed_bc3_payload_with_ambiguous_size() {
+        let source = [0x5a; 16];
+
+        assert_eq!(pass_through_compressed_source(&source), source.as_slice());
+    }
+
+    #[test]
+    fn compresses_raw_rgba_payload_with_ambiguous_size() {
+        let source = [255, 0, 0, 255].repeat(4);
+        let expected = [255, 254, 0, 0, 0, 0, 0, 0, 0, 248, 255, 247, 0, 0, 0, 0];
+
+        assert_eq!(
+            compress_rgba_to_bc3_if_needed(&source, 2, 2, TextureFormat::Bc3RgbaUnorm).as_ref(),
+            expected.as_slice()
+        );
+    }
 }

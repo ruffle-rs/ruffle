@@ -32,12 +32,15 @@ pub fn do_compressed_upload<'gc>(
     // Just use the first mip level for now. We ignore the builtin format - the JPEG-XR format
     // appears to override it
     let bitmap = match &atf_texture.face_mip_data[0][0] {
-        ATFTextureData::JpegXR(bytes) => {
-            check_size(bytes, atf_texture.width, atf_texture.height);
-            jpegxr::decode_rgba8(bytes)
-                .expect("Failed to decode JPEG-XR image")
-                .data
-        }
+        ATFTextureData::JpegXR(bytes) => (
+            {
+                check_size(bytes, atf_texture.width, atf_texture.height);
+                jpegxr::decode_rgba8(bytes)
+                    .expect("Failed to decode JPEG-XR image")
+                    .data
+            },
+            false,
+        ),
         ATFTextureData::CompressedAlpha {
             dxt1_alpha_compressed,
             jpegxr_alpha: orig_jpegxr_alpha,
@@ -137,7 +140,7 @@ pub fn do_compressed_upload<'gc>(
                 reconstructed_dxt.extend(rgb_lookup_table);
             }
 
-            reconstructed_dxt
+            (reconstructed_dxt, true)
         }
         ATFTextureData::CompressedRawAlpha {
             dxt5,
@@ -156,7 +159,7 @@ pub fn do_compressed_upload<'gc>(
                     "with empty DXT5 data in CompressedRawAlpha"
                 );
             }
-            dxt5.clone()
+            (dxt5.clone(), true)
         }
         ATFTextureData::Unknown(_) => {
             return Err(format!("Unsupported ATF format: {:?}", atf_texture.format).into());
@@ -165,7 +168,7 @@ pub fn do_compressed_upload<'gc>(
 
     texture
         .context3d()
-        .copy_pixels_to_texture(bitmap, texture.handle(), 0);
+        .copy_pixels_to_texture(bitmap, texture.handle(), 0, source_is_compressed);
 
     Ok(())
 }
