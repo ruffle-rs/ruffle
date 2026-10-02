@@ -613,24 +613,31 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
     fn render_bounds_with_transform(
         self,
         matrix: &Matrix,
-        include_own_filters: bool,
         view_matrix: &Matrix,
     ) -> Rectangle<Twips> {
-        let mut bounds = *matrix * self.self_bounds(BoundsMode::Engine);
+        let mut bounds = self.render_bounds_without_own_filters(matrix, view_matrix);
 
-        if let Some(child) = self.get_state_child(self.0.state.get().into()) {
-            let matrix = *matrix * child.base().matrix();
-            bounds = bounds.union(&child.render_bounds_with_transform(&matrix, true, view_matrix));
-        }
-
-        if include_own_filters {
-            for mut filter in self.filters().iter().cloned() {
-                filter.scale(view_matrix.a, view_matrix.d);
-                bounds = filter.calculate_dest_rect(bounds);
-            }
+        for mut filter in self.filters().iter().cloned() {
+            filter.scale(view_matrix.a, view_matrix.d);
+            bounds = filter.calculate_dest_rect(bounds);
         }
 
         bounds
+    }
+
+    fn render_bounds_without_own_filters(
+        self,
+        matrix: &Matrix,
+        view_matrix: &Matrix,
+    ) -> Rectangle<Twips> {
+        let bounds = *matrix * self.self_bounds(BoundsMode::Engine);
+
+        if let Some(child) = self.get_state_child(self.0.state.get().into()) {
+            let matrix = *matrix * child.base().matrix();
+            bounds.union(&child.render_bounds_with_transform(&matrix, view_matrix))
+        } else {
+            bounds
+        }
     }
 
     fn hit_test_shape(
