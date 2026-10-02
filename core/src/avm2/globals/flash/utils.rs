@@ -37,10 +37,7 @@ pub fn set_interval<'gc>(
     let interval = args.get_f64(1);
     let params = args.get_slice_from(2..);
 
-    let callback = crate::timer::TimerCallback::Avm2Callback {
-        closure,
-        params: params.to_vec(),
-    };
+    let callback = crate::timer::TimerCallback::Avm2Callback { closure, params: params.to_vec() };
 
     let mc = activation.gc();
     let id = activation
