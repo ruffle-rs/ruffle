@@ -796,7 +796,8 @@ impl<'gc> EditText<'gc> {
 
     fn device_font_scale_x(self) -> f32 {
         let m = self.local_to_global_matrix();
-        m.d / m.a
+        // The y scale over the x scale. Unlike d / a, it's defined at a quarter turn.
+        m.determinant() / (m.a * m.a + m.b * m.b)
     }
 
     /// Returns the matrix for transforming from layout
