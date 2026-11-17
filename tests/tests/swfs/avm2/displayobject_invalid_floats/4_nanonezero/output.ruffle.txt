@@ -3,145 +3,145 @@
   rotation=45, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=1.4142135381698608, d=8.659560603426554e-17, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=1.4141998291015625, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=1.4133520126342773, d=0.049355342984199524, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=1.413330078125, d=0.049346923828125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=0.7313537001609802, d=-0.6819983720779419, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0.731353759765625, d=-0.6819915771484375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=0.6819983720779419, d=0.7313537001609802, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0.6819915771484375, d=0.731353759765625, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=0, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=0, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1.4142135623730951, scaleY=NaN, 
-  transform.matrix = (a=1.4133520126342773, b=0.049355342984199524, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1.413330078125, b=0.049346923828125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0.9644913077354431, d=1.0342903137207031, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0.9644775390625, d=1.0342864990234375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0.9993908405303955, d=0.03489949554204941, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0.9993896484375, d=0.0348968505859375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
@@ -153,7 +153,7 @@ clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=-0.03489949554204941, d=0.9993908405303955, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=0, 
@@ -165,211 +165,211 @@ clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=0, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.049346923828125, d=1.413330078125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1, b=0, c=1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=1.0342903137207031, d=-0.9644913077354431, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=1.0342864990234375, d=-0.9644775390625, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0.03489949554204941, d=-0.9993908405303955, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0.0348968505859375, d=-0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0.9993908405303955, d=0.03489949554204941, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0.9993896484375, d=0.0348968505859375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=0, 
@@ -381,91 +381,91 @@ clip[rotation] = 0
   rotation=90, scaleX=1, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=0, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=1, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=1, scaleY=NaN, 
-  transform.matrix = (a=0.9993908405303955, b=0.03489949554204941, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0.9993896484375, b=0.0348968505859375, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0, b=0, c=0.9644913077354431, d=1.0342903137207031, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.9644775390625, d=1.0342864990234375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=0.9993908405303955, d=0.03489949554204941, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.9993896484375, d=0.0348968505859375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1, 
@@ -477,7 +477,7 @@ clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=-0.03489949554204941, d=0.9993908405303955, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=0, 
@@ -495,481 +495,481 @@ clip[rotation] = 2
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=0, scaleY=NaN, 
-  transform.matrix = (a=0, b=0, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.049346923828125, d=1.413330078125, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.049346923828125, d=1.413330078125, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=1, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.049346923828125, d=1.413330078125, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=0, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1.4142135623730951, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1.4142135623730951, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.049346923828125, d=1.413330078125, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=1, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=1, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=1, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0348968505859375, d=0.9993896484375, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=0, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=0, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=0, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=1, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=0, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 0
   rotation=0, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
   rotation=NaN, scaleX=NaN, scaleY=NaN, 
 clip[rotation] = 2
   rotation=2, scaleX=NaN, scaleY=NaN, 
-  transform.matrix = (a=NaN, b=NaN, c=NaN, d=NaN, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
 
 // TestAssignMatrix_NaNOneZero: scaleX = finite numbers
   transform.matrix = (a=1, b=1, c=1, d=1, tx=0, ty=0)

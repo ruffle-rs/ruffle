@@ -15,85 +15,85 @@ clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=0, 
@@ -105,283 +105,283 @@ clip[rotation] = 0
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1, b=0, c=1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=0, 
@@ -399,1141 +399,1141 @@ clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1, 
-  transform.matrix = (a=1, b=0, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=0, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=1.4142135381698608, d=8.659560603426554e-17, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=1.4141998291015625, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4142135381698608, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4141998291015625, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=1, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=6.123234262925839e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1, d=1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.9999847412109375, d=0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.4142135381698608, d=8.659560603426554e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=1.4141998291015625, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=1.4142135381698608, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=-1.8369701465288538e-16, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.2246468525851679e-16, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-1, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=-1.8369701465288538e-16, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-1, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1, d=-1, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.9999847412109375, d=-0.9999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=1.7319121206853109e-16, d=-1.4142135381698608, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-1.4141998291015625, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=NaN, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-0.7071067690849304, d=-0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.7071075439453125, d=-0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=NaN, c=-0.7071067690849304, d=0.7071067690849304, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-0.7071075439453125, d=0.7071075439453125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=NaN, c=-1.4142135381698608, d=8.659560603426554e-17, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-1.4141998291015625, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=23170.5, d=-23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=NaN, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-23170.5, d=23170.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=0, d=-32768, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 0
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=NaN, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32768, b=0, c=-32768, d=0, tx=0, ty=0)
 
 // TestAssignMatrix: scaleX = 0
   transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)
@@ -4620,1531 +4620,1531 @@ clip[rotation] = 1
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=1, 
-  transform.matrix = (a=0, b=0, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0, b=0, c=0.9823952913284302, d=1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=0.9823760986328125, d=1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=0, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=0, scaleY=Infinity, 
-  transform.matrix = (a=0, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0, b=0, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=0, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0.017452405765652657, d=-0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0.0174560546875, d=-0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=1.0173001289367676, d=-0.9823952913284302, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=1.017303466796875, d=-0.9823760986328125, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.017452405765652657, d=-0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.0174560546875, d=-0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=1.0173001289367676, d=-0.9823952913284302, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=1.017303466796875, d=-0.9823760986328125, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9998477101325989, d=-0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.999847412109375, d=-0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-1.0173001289367676, d=0.9823952913284302, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-1.017303466796875, d=0.9823760986328125, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=0, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=0, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=1.4142135623730951, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=0.9823952913284302, d=1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=0.9823760986328125, d=1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=1, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1, scaleY=Infinity, 
-  transform.matrix = (a=0.9998477101325989, b=0.017452405765652657, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=0.999847412109375, b=0.0174560546875, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=0, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=0.6946583986282349, d=0.7193397879600525, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=0.6946563720703125, d=0.7193450927734375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=1, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=0.7193397879600525, d=-0.6946583986282349, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=0.7193450927734375, d=-0.6946563720703125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=1.4142135623730951, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=1.4139981269836426, d=0.02468143031001091, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=1.4139862060546875, d=0.024688720703125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=1.4142135623730951, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=1.4142135623730951, scaleY=Infinity, 
-  transform.matrix = (a=1.4139981269836426, b=0.02468143031001091, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=1.4139862060546875, b=0.024688720703125, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.017452405765652657, d=-0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.0174560546875, d=-0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=1.0173001289367676, d=-0.9823952913284302, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=1.017303466796875, d=-0.9823760986328125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9998477101325989, d=-0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.999847412109375, d=-0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-1.0173001289367676, d=0.9823952913284302, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-1.017303466796875, d=0.9823760986328125, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=1, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-90, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9823952913284302, d=1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.9823760986328125, d=1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.017452405765652657, d=0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.0174560546875, d=0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9998477101325989, d=0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.999847412109375, d=0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.9823952913284302, d=1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.9823760986328125, d=1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=0, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.6946583986282349, d=0.7193397879600525, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.6946563720703125, d=0.7193450927734375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.7193397879600525, d=-0.6946583986282349, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.7193450927734375, d=-0.6946563720703125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=1.4139981269836426, d=0.02468143031001091, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=1.4139862060546875, d=0.024688720703125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.7193397879600525, d=0.6946583986282349, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.7193450927734375, d=0.6946563720703125, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.6946583986282349, d=0.7193397879600525, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.6946563720703125, d=0.7193450927734375, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.02468143031001091, d=1.4139981269836426, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.024688720703125, d=1.4139862060546875, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=Infinity, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-45, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.017452405765652657, d=-0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.0174560546875, d=-0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=0, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9998477101325989, d=-0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.999847412109375, d=-0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9823952913284302, d=-1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.9823760986328125, d=-1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=1, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=0, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.017452405765652657, d=-0.9998477101325989, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.0174560546875, d=-0.999847412109375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=0, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9998477101325989, d=-0.017452405765652657, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.999847412109375, d=-0.0174560546875, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.9823952913284302, d=-1.0173001289367676, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.9823760986328125, d=-1.017303466796875, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=1, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=0, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=1, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=1, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=180, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.7193397879600525, d=-0.6946583986282349, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.7193450927734375, d=-0.6946563720703125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.6946583986282349, d=-0.7193397879600525, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.6946563720703125, d=-0.7193450927734375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0.02468143031001091, d=-1.4139981269836426, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0.024688720703125, d=-1.4139862060546875, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=0, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=0, 
-  transform.matrix = (a=Infinity, b=Infinity, c=0, d=0, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=0, d=0, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.6946583986282349, d=-0.7193397879600525, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.6946563720703125, d=-0.7193450927734375, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=0, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-0.7193397879600525, d=0.6946583986282349, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-0.7193450927734375, d=0.6946563720703125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=1.4142135623730951, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=1.4142135623730951, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-1.4139981269836426, d=-0.02468143031001091, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-1.4139862060546875, d=-0.024688720703125, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=22762.5, d=23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=1, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-22762.5, d=-23571.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=23571.5, d=-22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=32763, d=572, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=572, d=-32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=0, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=1, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-23571.5, d=22762.5, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=-Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-572, d=32763, tx=0, ty=0)
 
   transform.matrix = (a=-Infinity, b=-Infinity, c=-Infinity, d=-Infinity, tx=0, ty=0)
   rotation=-135, scaleX=Infinity, scaleY=Infinity, 
 clip[rotation] = 1
   rotation=1, scaleX=Infinity, scaleY=Infinity, 
-  transform.matrix = (a=Infinity, b=Infinity, c=Infinity, d=Infinity, tx=0, ty=0)
+  transform.matrix = (a=-32763, b=-572, c=-32763, d=-572, tx=0, ty=0)
 
 // TestAssignMatrix: scaleX = 1
   transform.matrix = (a=0, b=0, c=0, d=0, tx=0, ty=0)

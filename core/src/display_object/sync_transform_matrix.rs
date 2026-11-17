@@ -1,0 +1,88 @@
+// Synchronization/computation between matrix and transform (i.e. scale/rotation/skew).
+
+use ruffle_render::matrix::Matrix;
+use swf::Fixed16;
+
+use crate::types::{Degrees, Percent};
+
+pub(crate) fn props_from_matrix(matrix: Matrix) -> (Degrees, Percent, Percent, f64) {
+    let Matrix { a, b, c, d, .. } = matrix;
+    let a = f64::from(a);
+    let b = f64::from(b);
+    let c = f64::from(c);
+    let d = f64::from(d);
+
+    // If this object's transform matrix is:
+    // [[a c tx]
+    //  [b d ty]]
+    // After transformation, the X-axis and Y-axis will turn into the column vectors x' = <a, b> and y' = <c, d>.
+    // We derive the scale, rotation, and skew values from these transformed axes.
+    // The skew value is not exposed by ActionScript, but is remembered internally.
+    // xscale = len(x')
+    // yscale = len(y')
+    // rotation = atan2(b, a)  (the rotation of x' from the normal x-axis).
+    // skew = atan2(-c, d) - atan2(b, a)  (the signed difference between y' and x' rotation)
+
+    // This can produce some surprising results due to the overlap between flipping/rotation/skewing.
+    // For example, in Flash, using Modify->Transform->Flip Horizontal and then tracing _xscale, _yscale, and _rotation
+    // will output 100, 100, and 180. (a horizontal flip could also be a 180 degree skew followed by 180 degree rotation!)
+    let rotation_x = f64::atan2(b, a);
+    let rotation_y = f64::atan2(-c, d);
+    let scale_x = f64::sqrt(a * a + b * b);
+    let scale_y = f64::sqrt(c * c + d * d);
+    let skew = rotation_y - rotation_x;
+
+    let rotation = Degrees::from_radians(rotation_x);
+    let scale_x = Percent::from_unit(scale_x);
+    let scale_y = Percent::from_unit(scale_y);
+
+    (rotation, scale_x, scale_y, skew)
+}
+
+pub(crate) fn matrix_from_props(
+    degrees: Degrees,
+    scale_x: Percent,
+    scale_y: Percent,
+    skew: f64,
+) -> Matrix {
+    fn to_fixed16(value: f64) -> Fixed16 {
+        // Out of range is MIN even if positive; from_f64 truncates and maps NaN to 0.
+        if value.abs() >= 32768.0 {
+            Fixed16::MIN
+        } else {
+            Fixed16::from_f64(value)
+        }
+    }
+
+    fn fixed16_mul_round(a: Fixed16, b: Fixed16) -> Fixed16 {
+        // FP rounds 16.16 products to nearest, with ties upward.
+        let half = 1 << (Fixed16::FRACTIONAL_BITS - 1);
+        let product = (i64::from(a.get()) * i64::from(b.get()) + half) >> Fixed16::FRACTIONAL_BITS;
+        // Only MIN * -1 can overflow; it wraps back to MIN.
+        Fixed16::from_bits(product as i32)
+    }
+
+    fn fixed16_sin_cos(degrees: Fixed16) -> (Fixed16, Fixed16) {
+        // TODO: FP takes the sine from its own table; rounding the f64 sine only matches it
+        // at some angles (30 does, 30.1 doesn't).
+        let (sin, cos) = degrees.to_f64().to_radians().sin_cos();
+        let round = |value: f64| Fixed16::from_bits((value * 65536.0).round() as i32);
+        (round(sin), round(cos))
+    }
+
+    let rotation = to_fixed16(degrees.into());
+    let skew = to_fixed16(skew.to_degrees());
+    let scale_x = to_fixed16(scale_x.unit());
+    let scale_y = to_fixed16(scale_y.unit());
+    let (sin_x, cos_x) = fixed16_sin_cos(rotation);
+    let (sin_y, cos_y) = fixed16_sin_cos(rotation.wrapping_add(skew));
+
+    Matrix {
+        a: fixed16_mul_round(cos_x, scale_x).to_f32(),
+        b: fixed16_mul_round(sin_x, scale_x).to_f32(),
+        // Negate in 16.16 so -32768 stays -32768, as in FP.
+        c: fixed16_mul_round(sin_y, scale_y).wrapping_neg().to_f32(),
+        d: fixed16_mul_round(cos_y, scale_y).to_f32(),
+        ..Default::default()
+    }
+}
