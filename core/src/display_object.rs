@@ -517,8 +517,15 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.rotation.get() != degrees;
         if changed {
             self.rotation.set(degrees);
+
+            let matrix = self.matrix.get();
+            if sync_transform_matrix::to_skip_update(degrees.into(), &matrix) {
+                return changed;
+            }
+
             self.update_matrix_from_scale_rotation();
         }
+
         changed
     }
 
@@ -533,6 +540,12 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_x.get() != value;
         if changed {
             self.scale_x.set(value);
+
+            let matrix = self.matrix.get();
+            if sync_transform_matrix::to_skip_update(value.unit(), &matrix) {
+                return changed;
+            }
+
             self.update_matrix_from_scale_rotation();
         }
         changed
@@ -549,6 +562,10 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_y.get() != value;
         if changed {
             self.scale_y.set(value);
+
+            // Surprisingly, unlike scaleX or rotation setter, the scaleY setter
+            // does not appear to have an early-return when updating to NaN.
+
             self.update_matrix_from_scale_rotation();
         }
         changed
