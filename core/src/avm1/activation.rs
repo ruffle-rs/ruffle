@@ -926,12 +926,22 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         action: ConstantPoolStrings,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let encoding = self.encoding();
+        let mut didnt_warn = true;
         let constants = action
             .map(|s| match s {
-                Ok(s) => Ok(self.strings().intern_wstr(s.decode(encoding)).into()),
-                Err(e) => Err(e),
+                Ok(s) => self.strings().intern_wstr(s.decode(encoding)).into(),
+                // Newest Flash Player exits on truncated constant pools. However, older versions
+                // (FP9 and FP10) accept them, and will replace missing entries by `Value::Number(0)`.
+                // We follow the older, more lenient behavior.
+                // TODO: Return an error depending on the player version?
+                Err(e) => {
+                    if std::mem::take(&mut didnt_warn) {
+                        avm_warn!(self, "Couldn't parse string: {e}");
+                    }
+                    Value::Number(0.0)
+                }
             })
-            .collect::<Result<_, _>>()?;
+            .collect();
 
         self.context
             .avm1

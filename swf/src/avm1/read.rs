@@ -219,8 +219,8 @@ impl<'a> Reader<'a> {
     }
 
     fn read_constant_pool(&mut self, length: usize) -> Result<ConstantPoolStrings<'a>> {
-        let mut inner = Reader::new(self.as_slice());
-        let _ = self.read_slice(length)?;
+        // Even in old FP versions, a ConstantPool action cannot read data beyond it's length.
+        let mut inner = Reader::new(self.read_slice(length)?);
         let count = inner.read_u16()?;
         Ok(ConstantPoolStrings { inner, count })
     }
@@ -438,6 +438,11 @@ impl<'a> Iterator for ConstantPoolStrings<'a> {
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.count == 0 {
+            if !self.inner.as_slice().is_empty() {
+                // There is some trailing unused data.
+                self.inner.read_slice_to_end();
+                Reader::on_length_mismatch(OpCode::ConstantPool as u8);
+            }
             return None;
         }
 
