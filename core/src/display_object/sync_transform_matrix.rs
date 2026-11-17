@@ -27,15 +27,18 @@ pub(crate) fn props_from_matrix(matrix: Matrix) -> (Degrees, Percent, Percent, f
     // This can produce some surprising results due to the overlap between flipping/rotation/skewing.
     // For example, in Flash, using Modify->Transform->Flip Horizontal and then tracing _xscale, _yscale, and _rotation
     // will output 100, 100, and 180. (a horizontal flip could also be a 180 degree skew followed by 180 degree rotation!)
-    let rotation_x = f64::atan2(b, a);
-    let rotation_y = f64::atan2(-c, d);
     let scale_x = f64::sqrt(a * a + b * b);
     let scale_y = f64::sqrt(c * c + d * d);
-    let skew = rotation_y - rotation_x;
+    let rotation = f64::atan2(b, a);
+    let skew = {
+        let rotation_y = f64::atan2(-c, d);
+        let rotation_x = f64::atan2(b, a);
+        rotation_y - rotation_x
+    };
 
-    let rotation = Degrees::from_radians(rotation_x);
     let scale_x = Percent::from_unit(scale_x);
     let scale_y = Percent::from_unit(scale_y);
+    let rotation = Degrees::from_radians(rotation);
 
     (rotation, scale_x, scale_y, skew)
 }
@@ -64,6 +67,44 @@ pub(crate) fn matrix_from_props(
         d: cos_y.rounding_mul(scale_y).to_f32(),
         ..Default::default()
     }
+}
+
+/// from_swf_matrix includes tweaks specific to SWF PlaceObject family tags.
+pub(crate) fn from_swf_matrix(swf_matrix: swf::Matrix) -> (Degrees, Percent, Percent, f64, Matrix) {
+    let matrix: Matrix = swf_matrix.into();
+    let (mut rotation, mut scale_x, mut scale_y, mut skew) = props_from_matrix(matrix);
+
+    let negate_scale_x = matrix.a < 0.0 && (matrix.b, matrix.c) == (0.0, 0.0) && matrix.d > 0.0;
+    let negate_scale_y = !negate_scale_x && matrix.a * matrix.d < matrix.b * matrix.c;
+
+    if negate_scale_x {
+        scale_x = Percent::from(-scale_x.percent());
+        rotation = Degrees::from_radians(std::f64::consts::PI);
+    }
+
+    // invariant: matrix.
+    // - `scale_y *= -1` reverses the sign of `c` and `d`.
+    // - `skew += pi` also reverses the sign of `c` and `d`.
+    if negate_scale_y {
+        scale_y = Percent::from(-scale_y.percent());
+        skew = (skew + std::f64::consts::PI).rem_euclid(2.0 * std::f64::consts::PI);
+    }
+
+    // atan2(0, 0) is generally arbitrary.
+    if (matrix.a, matrix.b) == (0.0, 0.0) {
+        rotation = Degrees::from_radians(std::f64::consts::PI / 2.0);
+    }
+
+    // TODO: Refactoring
+    // I think it's possible to simplify/merge those logics to props_from_matrix.
+    if (matrix.b, matrix.c, matrix.d) == (0.0, 0.0, 0.0) && matrix.a > 0.0 {
+        skew = (std::f32::consts::PI / 2.0 - f32::atan2(matrix.b, matrix.a)) as f64;
+    }
+    if (matrix.a, matrix.b, matrix.c) == (0.0, 0.0, 0.0) && matrix.d > 0.0 {
+        skew = (f32::atan2(-matrix.c, matrix.d) - std::f32::consts::PI / 2.0) as f64;
+    }
+
+    (rotation, scale_x, scale_y, skew, matrix)
 }
 
 pub(crate) fn to_skip_update(value: f64, matrix: &Matrix) -> bool {
