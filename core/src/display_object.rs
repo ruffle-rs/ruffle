@@ -508,16 +508,9 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.rotation.get() != degrees;
         self.rotation.set(degrees);
 
-        // FIXME - this isn't quite correct. In Flash player,
-        // trying to set rotation to NaN does nothing if the current
-        // matrix 'b' and 'd' terms are both zero. However, if one
-        // of those terms is non-zero, then the entire matrix gets
-        // modified in a way that depends on its starting values.
-        // I haven't been able to figure out how to reproduce those
-        // values, so for now, we never modify the matrix if the
-        // rotation is NaN. Hopefully, there are no SWFs depending
-        // on the weird behavior when b or d is non-zero.
-        if degrees.into_radians().is_nan() {
+        let mut matrix = self.matrix.get();
+
+        if sync_transform_matrix::to_skip_update(degrees.into_radians(), &matrix) {
             return changed;
         }
 
@@ -528,7 +521,6 @@ impl<'gc> DisplayObjectBase<'gc> {
             self.skew.get(),
         );
 
-        let mut matrix = self.matrix.get();
         matrix.a = computed_matrix.a;
         matrix.b = computed_matrix.b;
         matrix.c = computed_matrix.c;
@@ -549,6 +541,12 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_x.get() != value;
         if changed {
             self.scale_x.set(value);
+
+            let matrix = self.matrix.get();
+            if sync_transform_matrix::to_skip_update(value.unit(), &matrix) {
+                return changed;
+            }
+
             self.update_matrix_from_scale_rotation();
         }
         changed
@@ -565,6 +563,10 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_y.get() != value;
         if changed {
             self.scale_y.set(value);
+
+            // Surprisingly, unlike scaleX or rotation setter, the scaleY setter
+            // does not appear to have an early-return when updating to NaN.
+
             self.update_matrix_from_scale_rotation();
         }
         changed
