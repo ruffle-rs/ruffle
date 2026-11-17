@@ -522,6 +522,10 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.rotation.get() != degrees;
         self.rotation.set(degrees);
 
+        if !changed {
+            return changed;
+        }
+
         let mut matrix = self.matrix.get();
 
         if sync_transform_matrix::to_skip_update(degrees.into_radians(), &matrix) {
