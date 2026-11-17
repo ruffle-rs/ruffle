@@ -923,14 +923,15 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_constant_pool(
         &mut self,
-        action: ConstantPool,
+        action: ConstantPoolStrings,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let encoding = self.encoding();
         let constants = action
-            .strings
-            .iter()
-            .map(|s| self.strings().intern_wstr(s.decode(encoding)).into())
-            .collect();
+            .map(|s| match s {
+                Ok(s) => Ok(self.strings().intern_wstr(s.decode(encoding)).into()),
+                Err(e) => Err(e),
+            })
+            .collect::<Result<_, _>>()?;
 
         self.context
             .avm1

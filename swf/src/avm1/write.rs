@@ -1,5 +1,6 @@
 use crate::avm1::opcode::OpCode;
 use crate::avm1::types::*;
+use crate::string::SwfStr;
 use crate::write::SwfWriteExt;
 use std::io::{self, Result, Write};
 
@@ -44,7 +45,7 @@ impl<W: Write> Writer<W> {
             Action::CastOp => self.write_small_action(OpCode::CastOp),
             Action::CharToAscii => self.write_small_action(OpCode::CharToAscii),
             Action::CloneSprite => self.write_small_action(OpCode::CloneSprite),
-            Action::ConstantPool(action) => self.write_constant_pool(action),
+            Action::ConstantPool(action) => self.write_constant_pool_raw(action),
             Action::Decrement => self.write_small_action(OpCode::Decrement),
             Action::DefineFunction(action) => self.write_define_function(action),
             Action::DefineFunction2(action) => self.write_define_function_2(action),
@@ -166,11 +167,21 @@ impl<W: Write> Writer<W> {
         self.write_action_header(opcode, 0)
     }
 
-    fn write_constant_pool(&mut self, action: &ConstantPool) -> Result<()> {
-        let len = 2 + action.strings.iter().map(|c| c.len() + 1).sum::<usize>();
+    fn write_constant_pool_raw(&mut self, action: &ConstantPoolStrings) -> Result<()> {
+        use crate::extensions::ReadSwfExt;
+
+        let raw = action.inner.as_slice();
+        self.write_action_header(OpCode::ConstantPool, raw.len() + 2)?;
+        self.write_u16(action.count)?;
+        self.output.write_all(raw)?;
+        Ok(())
+    }
+
+    pub fn write_constant_pool(&mut self, strings: &[&SwfStr]) -> Result<()> {
+        let len = 2 + strings.iter().map(|c| c.len() + 1).sum::<usize>();
         self.write_action_header(OpCode::ConstantPool, len)?;
-        self.write_u16_len(action.strings.len(), "constant pool size")?;
-        for string in &action.strings {
+        self.write_u16_len(strings.len(), "constant pool size")?;
+        for string in strings {
             self.write_string(string)?;
         }
         Ok(())
@@ -516,11 +527,17 @@ mod tests {
 
     #[test]
     fn write_constant_pool_too_long() {
-        assert_action_too_long(
-            &Action::ConstantPool(ConstantPool {
-                strings: vec!["".into(); u16::MAX as usize - 1],
-            }),
-            "action length 65536 does not fit in 16 bits",
+        let mut written_bytes = Vec::new();
+        let mut writer = Writer::new(&mut written_bytes);
+
+        let strings = vec!["".into(); u16::MAX as usize - 1];
+        let err = writer
+            .write_constant_pool(&strings)
+            .expect_err("writing an oversized action should fail");
+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
+        assert_eq!(
+            err.to_string(),
+            "action length 65536 does not fit in 16 bits"
         );
     }
 
