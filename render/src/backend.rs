@@ -178,6 +178,12 @@ pub enum Context3DTextureFormat {
     RgbaHalfFloat,
 }
 
+impl Context3DTextureFormat {
+    pub fn is_compressed(self) -> bool {
+        matches!(self, Self::Compressed | Self::CompressedAlpha)
+    }
+}
+
 impl FromWStr for Context3DTextureFormat {
     type Err = ();
 
