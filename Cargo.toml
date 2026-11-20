@@ -132,6 +132,7 @@ zip = { version = "9.0.5", default-features = false }
 # Don't warn about these new lints on stable.
 renamed_and_removed_lints = "allow"
 unknown_lints = "allow"
+unused_qualifications = "warn"
 
 # Allowed by default in rustc because of semver concerns for public APIs.
 unused_lifetimes = "warn"

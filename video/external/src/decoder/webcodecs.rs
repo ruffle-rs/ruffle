@@ -10,7 +10,7 @@ use ruffle_video::error::Error;
 use ruffle_video::frame::{DecodedFrame, EncodedFrame, FrameDependency};
 
 use js_sys::Uint8Array;
-use tracing::{debug, error, trace, warn};
+use tracing::trace;
 use tracing_subscriber::{Registry, layer::Layered};
 use tracing_wasm::WASMLayer;
 use wasm_bindgen::prelude::*;
@@ -98,7 +98,7 @@ impl H264Decoder {
                 })),
                 VideoPixelFormat::Bgrx => Ok((BitmapFormat::Rgba, &|data| {
                     for [b, _g, r, x] in data.as_chunks_mut::<4>().0 {
-                        std::mem::swap(b, r);
+                        mem::swap(b, r);
                         *x = 0xff;
                     }
                 })),
@@ -152,7 +152,7 @@ impl H264Decoder {
         let log_subscriber_for_error = log_subscriber;
         let error = move |error: &DomException| {
             let _subscriber = tracing::subscriber::set_default(log_subscriber_for_error.clone());
-            error!("WebCodecs error: {:}", error.message());
+            tracing::error!("WebCodecs error: {:}", error.message());
         };
 
         let output_callback = Closure::new(move |frame| output(&frame));
@@ -190,7 +190,7 @@ fn iter_nalus(data: &[u8], length_size: usize) -> impl Iterator<Item = (u8, &[u8
         }
 
         if rest.len() < length_size {
-            warn!("Not enough data to read NALU length");
+            tracing::warn!("Not enough data to read NALU length");
             return None;
         }
 
@@ -202,7 +202,7 @@ fn iter_nalus(data: &[u8], length_size: usize) -> impl Iterator<Item = (u8, &[u8
         trace!("encoded_len: {}", encoded_len);
 
         if rest.len() < length_size + encoded_len {
-            warn!("Not enough data to read NALU");
+            tracing::warn!("Not enough data to read NALU");
             return None;
         }
 
@@ -262,7 +262,7 @@ impl VideoDecoder for H264Decoder {
     }
 
     fn preload_frame(&mut self, encoded_frame: EncodedFrame<'_>) -> Result<FrameDependency, Error> {
-        debug!("preloading frame {}", encoded_frame.frame_id);
+        tracing::debug!("preloading frame {}", encoded_frame.frame_id);
 
         for (nalu_type, _nalu) in iter_nalus(encoded_frame.data, self.length_size as usize) {
             // "After the decoding of an IDR picture all following coded pictures in decoding order can
@@ -282,7 +282,7 @@ impl VideoDecoder for H264Decoder {
         encoded_frame: EncodedFrame<'_>,
         callback: &mut dyn FnMut(DecodedFrame<'_>),
     ) -> Result<(), Error> {
-        debug!("decoding frame {}", encoded_frame.frame_id);
+        tracing::debug!("decoding frame {}", encoded_frame.frame_id);
         trace!("decoder state: {:?}", self.decoder.state());
         trace!("queue size: {}", self.decoder.decode_queue_size());
 
