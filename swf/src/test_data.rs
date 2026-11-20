@@ -2805,7 +2805,7 @@ pub fn avm2_tests() -> Vec<Avm2TestData> {
         AbcFile {
             major_version: 46,
             minor_version: 16,
-            constant_pool: crate::avm2::types::ConstantPool {
+            constant_pool: ConstantPool {
                 ints: vec![],
                 uints: vec![],
                 doubles: vec![],
