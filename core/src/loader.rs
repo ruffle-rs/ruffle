@@ -2508,6 +2508,9 @@ pub fn select_multi_file_dialog_avm1<'gc>(
                     &mut activation,
                     &selections,
                 );
+
+                // TODO: Find out whether Flash Player replaces the array that
+                //    the constructor defines, and which attributes it uses.
                 target_object.define_value(
                     activation.gc(),
                     istr!("fileList"),
