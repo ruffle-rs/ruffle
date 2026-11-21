@@ -1,0 +1,19 @@
+// FileReference
+keys: _listeners,postData,creator,creationDate,modificationDate,size,type,name
+own name: true
+prototype name: false
+name after set: undefined
+delete name: true
+own name after delete: false
+
+// FileReferenceList
+keys: _listeners,fileList
+fileList: object []
+fileList is an Array: true
+own fileList: true
+prototype fileList: false
+fileList shared with another list: false
+delete fileList: true
+own fileList after delete: false
+
+// Done
