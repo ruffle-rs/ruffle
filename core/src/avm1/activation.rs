@@ -1364,6 +1364,10 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         } else if action.is_load_vars() || action.is_target_sprite() {
             if let Some(target) = target_val.as_object_resolving_clip(self) {
                 target.as_display_object()
+            } else if target.is_empty() && self.target_clip().is_none() {
+                // An empty path refers to the current target. Without one
+                // (e.g. after a failed `tellTarget`), it targets nothing.
+                None
             } else {
                 let start = self.target_clip_or_root();
                 self.resolve_target_display_object(start, target_val, true)?

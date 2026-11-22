@@ -1,4 +1,0 @@
-_level1: unload_movie.swf, inner undefined
-_level2: child.swf
-_level3: load_variables.swf, loaded yes, control yes
-_level4: child.swf

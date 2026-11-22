@@ -1,5 +1,4 @@
 num_ticks = 6
-known_failure = true
 
 # Flash warns about the local vars.txt download, Ruffle doesn't.
 log_warnings = false
