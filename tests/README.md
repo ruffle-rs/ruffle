@@ -361,6 +361,19 @@ target = "test.swf"
 
 # The swfasm source file. Paths of files referenced in it are relative to its directory.
 source = "test.swfasm"
+
+[[compilers]]
+
+# PixelBender can be used to assemble a Pixel Bender shader from its textual representation.
+# See `render/pixel_bender/assembly_tests/tests` for examples of the format.
+# Compiler steps run in order, so list it before a "Swfasm" step that embeds the shader.
+type = "PixelBender"
+
+# The shader to assemble.
+target = "shader.pbj"
+
+# The source file of the shader.
+source = "shader.pbasm"
 ```
 
 ## Multiple tests

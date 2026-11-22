@@ -1,8 +1,10 @@
 mod asc;
+mod pixel_bender;
 mod rascal;
 mod swfasm;
 
 use crate::compiler::asc::AscOptions;
+use crate::compiler::pixel_bender::PixelBenderOptions;
 use crate::compiler::rascal::RascalOptions;
 use crate::compiler::swfasm::SwfasmOptions;
 use serde::Deserialize;
@@ -15,6 +17,7 @@ pub enum SwfCompilerOptions {
     Rascal(RascalOptions),
     Asc(AscOptions),
     Swfasm(SwfasmOptions),
+    PixelBender(PixelBenderOptions),
 }
 
 impl SwfCompilerOptions {
@@ -23,6 +26,7 @@ impl SwfCompilerOptions {
             SwfCompilerOptions::Rascal(options) => options.validate(),
             SwfCompilerOptions::Asc(options) => options.validate(),
             SwfCompilerOptions::Swfasm(options) => options.validate(),
+            SwfCompilerOptions::PixelBender(options) => options.validate(),
         }
     }
 
@@ -31,6 +35,7 @@ impl SwfCompilerOptions {
             SwfCompilerOptions::Rascal(options) => options.create_compiler(),
             SwfCompilerOptions::Asc(options) => options.create_compiler(),
             SwfCompilerOptions::Swfasm(options) => options.create_compiler(),
+            SwfCompilerOptions::PixelBender(options) => options.create_compiler(),
         }
     }
 }

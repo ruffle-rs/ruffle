@@ -5130,6 +5130,7 @@ dependencies = [
  "image",
  "oxipng",
  "percent-encoding",
+ "pixel_bender",
  "pretty_assertions",
  "rascal",
  "regex",
