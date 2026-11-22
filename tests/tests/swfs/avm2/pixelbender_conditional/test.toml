@@ -2,3 +2,33 @@ num_ticks = 1
 
 [player_options]
 with_renderer = { optional = false, quality = "high" }
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_if.pbj"
+source = "conditional_if.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_if_float.pbj"
+source = "conditional_if_float.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_if_wide.pbj"
+source = "conditional_if_wide.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_select.pbj"
+source = "conditional_select.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_select_float.pbj"
+source = "conditional_select_float.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "conditional_select_wide.pbj"
+source = "conditional_select_wide.pbasm"
