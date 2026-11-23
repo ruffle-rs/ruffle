@@ -14,6 +14,7 @@ cargo-fuzz = true
 libfuzzer-sys = { version = "0.4", optional = true }
 afl = { version = "0.15", optional = true }
 swf = { path = "../swf" }
+
 [features]
 default = ["libfuzzer"]
 libfuzzer = ["dep:libfuzzer-sys"]
