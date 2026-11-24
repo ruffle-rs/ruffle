@@ -204,7 +204,6 @@ pub fn broadcast_frame_exited(context: &mut UpdateContext) {
 /// each clip in the queue.
 fn run_frame_script_cleanup(context: &mut UpdateContext) {
     while let Some(clip) = context.frame_script_cleanup_queue.pop_front() {
-        clip.set_has_pending_script(true);
         clip.set_last_queued_script_frame(None);
         clip.run_local_frame_scripts(context);
     }
