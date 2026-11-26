@@ -1,7 +1,7 @@
 //! AVM1 LoadVars object
 //! TODO: bytesLoaded, bytesTotal, contentType, addRequestHeader
 
-use crate::avm1::activation::Activation;
+use crate::avm1::activation::{Activation, form_request};
 use crate::avm1::error::Error;
 use crate::avm1::function::ExecutionReason;
 use crate::avm1::property::Attribute;
@@ -199,11 +199,18 @@ fn send_and_load<'gc>(
         .coerce_to_string(activation)?;
     let method = NavigationMethod::from_method_str(&method_name).unwrap_or(NavigationMethod::Post);
 
-    let request = activation.object_into_request(this, url, Some(method));
-    let Some(target) = args.get(1).and_then(|v| v.as_object_ignoring_clip()) else {
+    if this.as_display_object().is_some() {
+        return Ok(false.into());
+    }
+
+    let data = Value::from(this).coerce_to_string(activation)?;
+
+    let target = args.get(1).and_then(|v| v.as_object_ignoring_clip());
+    let Some(target) = target.filter(|o| o.as_display_object().is_none()) else {
         return Ok(false.into());
     };
 
+    let request = form_request(&url, &data.to_utf8_lossy(), method);
     spawn_load_var_fetch(activation, target, request)?;
 
     Ok(true.into())
