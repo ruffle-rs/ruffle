@@ -80,7 +80,7 @@ TEST: XML.send
 return: true
 END
 TEST: XML.sendAndLoad
-return: undefined
+return: true
 END
 TEST: TextField.htmlText img
 return: undefined
