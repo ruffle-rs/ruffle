@@ -8,6 +8,7 @@ use crate::avm2::globals::slots::flash_net_url_request as url_request_slots;
 use crate::avm2::object::{ByteArrayObject, DateObject, FileReference};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, Avm2, Error, EventObject, TObject as _, Value};
+use crate::backend::navigator::NavigationMethod;
 use crate::backend::ui::FileFilter;
 use crate::config::NetworkingAccessMode;
 use crate::string::AvmString;
@@ -313,23 +314,40 @@ pub fn upload_internal<'gc>(
         return Err(make_error_2146(activation, "FileReference.upload"));
     }
 
-    let url = match request.get_slot(url_request_slots::_URL) {
+    let mut url = match request.get_slot(url_request_slots::_URL) {
         Value::Null => return Err(make_error_2007(activation, "url")),
         url => url.coerce_to_string(activation)?.to_string(),
     };
-    // Uploads are always POSTs, with the request's data as form fields.
+    // Uploads are always POSTs. For a POST request, the request's data goes
+    // in the body as form fields. For a GET request, Flash Player appends it
+    // to the URL as a string, as it is, so URLVariables are escaped as their
+    // toString() escapes them, and no "&" separates them from a query.
+    let method = request
+        .get_slot(url_request_slots::_METHOD)
+        .coerce_to_string(activation)?;
+    let method =
+        NavigationMethod::from_method_str(&method).expect("URLRequest should have a valid method");
     let urlvariables = activation
         .avm2()
         .classes()
         .urlvariables
         .inner_class_definition();
-    let fields = match request.get_slot(url_request_slots::_DATA) {
-        Value::Null | Value::Undefined => IndexMap::new(),
-        data if data.is_of_type(urlvariables) => {
+    let fields = match (method, request.get_slot(url_request_slots::_DATA)) {
+        (_, Value::Null | Value::Undefined) => IndexMap::new(),
+        (NavigationMethod::Get, data) => {
+            if !url.contains('?') {
+                url.push('?');
+            }
+            url.push_str(&data.coerce_to_string(activation)?.to_utf8_lossy());
+            IndexMap::new()
+        }
+        (NavigationMethod::Post, data) if data.is_of_type(urlvariables) => {
             let data = data.as_object().expect("URLVariables should be an object");
             super::object_to_index_map(activation, &data)?
         }
-        data => string_fields(&data.coerce_to_string(activation)?.to_utf8_lossy()),
+        (NavigationMethod::Post, data) => {
+            string_fields(&data.coerce_to_string(activation)?.to_utf8_lossy())
+        }
     };
 
     let future = crate::loader::upload_file_avm2(

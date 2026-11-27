@@ -20,6 +20,29 @@ var file = new FileReference();
 // finished.
 var uploads = [
     function() {
+        trace("// upload: GET, whose URLVariables go in the URL, and a field name");
+        var vars = new URLVariables();
+        vars.s = "1.a-b c";
+        var request = new URLRequest("upload_response.xml");
+        request.method = URLRequestMethod.GET;
+        request.data = vars;
+        file.upload(request, "upfile");
+    },
+    function() {
+        trace("// upload: GET to a URL with a query");
+        var vars = new URLVariables();
+        vars.s = "2";
+        var request = new URLRequest("upload_response.xml?q=1");
+        request.data = vars;
+        file.upload(request);
+    },
+    function() {
+        trace("// upload: GET with string data");
+        var request = new URLRequest("upload_response.xml");
+        request.data = "a=1&b=two%20words+x&c";
+        file.upload(request);
+    },
+    function() {
         trace("// upload: empty response");
         var request = new URLRequest("upload.php?debug-success-empty");
         request.method = URLRequestMethod.POST;

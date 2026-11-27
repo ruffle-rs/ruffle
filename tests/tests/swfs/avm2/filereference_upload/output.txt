@@ -1,6 +1,75 @@
 // upload before browse
 Error: Error #2037: Functions called in incorrect sequence, or earlier call was unsuccessful.
 select: test.txt, 13 bytes
+// upload: GET, whose URLVariables go in the URL, and a field name
+Navigator::fetch:
+  URL: upload_response.xml?s=1%2Ea%2Db%20c
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="upfile"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+open
+complete
+uploadCompleteData: <response id="7"/>
+// upload: GET to a URL with a query
+Navigator::fetch:
+  URL: upload_response.xml?q=1s=2
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+open
+complete
+uploadCompleteData: <response id="7"/>
+// upload: GET with string data
+Navigator::fetch:
+  URL: upload_response.xml?a=1&b=two%20words+x&c
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+open
+complete
+uploadCompleteData: <response id="7"/>
 // upload: empty response
 Navigator::fetch:
   URL: upload.php?debug-success-empty
