@@ -1,0 +1,68 @@
+// Pressing the mouse over a button makes a goto replace it with a new
+// instance of the same button, then the mouse is released over the new
+// instance. In the first case, the goto replaces the button itself; in the
+// second one, the goto replaces its parent, and the root has a button with
+// the same character at the same depth.
+Swf(
+    version: 8,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // A 100x40 pixel red rectangle.
+        Raw(code: 2, data: InlineBytes([
+            "01 00",                               // ID
+            "60 00 3e 80 00 19 00",                // bounds
+            "01 00 cc 33 33",                      // fill styles: solid red
+            "00",                                  // line styles: none
+            "10",                                  // fill and line style bit counts
+            "13 d0 fa 1c ac 83 a2 0c 39 67 00 00", // the rectangle
+        ])),
+        DefineButton(
+            id: 2,
+            records: [(states: [Up, Over, Down, HitTest], character: 1, depth: 1)],
+            actions: InlineBytes(["00"]),
+        ),
+
+        // A parent with a button at depth 1.
+        DefineSprite(
+            id: 3,
+            tags: [PlaceObject2(depth: 1, character: 2, name: "b"), ShowFrame, End],
+        ),
+
+        // Frame 1
+        PlaceObject2(depth: 1, character: 2, name: "b"),
+        PlaceObject2(
+            depth: 2,
+            character: 3,
+            name: "p",
+            matrix: (translate_x: 0, translate_y: 100),
+        ),
+        PlaceObject2(
+            depth: 3,
+            character: 2,
+            name: "done",
+            matrix: (translate_x: 400, translate_y: 300),
+        ),
+        DoAction(Rascal(file: "frame1.as")),
+        ShowFrame,
+
+        // Frame 2: replaces the button at depth 1.
+        RemoveObject2(depth: 1),
+        PlaceObject2(depth: 1, character: 2, name: "b"),
+        DoAction(Rascal(r#"setUp(b, "replacement", 0);"#)),
+        ShowFrame,
+
+        // Frame 3: replaces the parent at depth 2.
+        RemoveObject2(depth: 2),
+        PlaceObject2(
+            depth: 2,
+            character: 3,
+            name: "p",
+            matrix: (translate_x: 0, translate_y: 100),
+        ),
+        DoAction(Rascal(r#"setUp(p.b, "replacement", 0);"#)),
+        ShowFrame,
+        End,
+    ],
+)
