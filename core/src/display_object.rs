@@ -19,6 +19,7 @@ use gc_arena::lock::Lock;
 use gc_arena::{Collect, Gc, Mutation};
 use ruffle_macros::{enum_trait_object, istr};
 use ruffle_render::matrix::Matrix;
+use ruffle_render::matrix3d::Matrix3D;
 use ruffle_render::perspective_projection::PerspectiveProjection;
 use ruffle_render::pixel_bender::PixelBenderShaderHandle;
 use ruffle_render::transform::{Transform, TransformStack};
@@ -521,15 +522,16 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     fn set_z(&self, tz: f64) -> bool {
-        if let Some(matobj) = self.matrix3d.get() {
-            let mut matrix = matobj.matrix_mut();
-            let changed = matrix.tz() as f64 != tz;
-            matrix.set_tz(tz as f32);
-            self.set_transformed_by_script(true);
-            changed
-        } else {
-            unreachable!("Matrix3DObject should be assigned before setting z");
-        }
+        let matobj = self
+            .matrix3d
+            .get()
+            .expect("Matrix3DObject should be assigned before setting z");
+
+        let mut matrix = matobj.matrix_mut();
+        let changed = matrix.tz() as f64 != tz;
+        matrix.set_tz(tz as f32);
+        self.set_transformed_by_script(true);
+        changed
     }
 
     /// Caches the scale and rotation factors for this display object, if necessary.
@@ -1704,7 +1706,13 @@ pub trait TDisplayObject<'gc>:
     /// Sets the `z` position of this display object in local space.
     /// Set by the `z` ActionScript properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
-    fn set_z(self, z: f64) {
+    fn set_z(self, context: &mut UpdateContext<'gc>, z: f64) {
+        if self.base().matrix3d().is_none() {
+            let matrix3d =
+                Matrix3DObject::new(context, Matrix3D::from_matrix(self.base().matrix()));
+            self.set_matrix3d(context.gc(), Some(matrix3d));
+        }
+
         if self.base().set_z(z)
             && let Some(parent) = self.parent()
         {
