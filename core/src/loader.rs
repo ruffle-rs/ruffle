@@ -2800,6 +2800,84 @@ fn escape_form_data_name(name: &str) -> String {
         .replace('\n', "%0A")
 }
 
+/// Builds the `multipart/form-data` POST request that `FileReference.upload`
+/// sends, like Flash Player does: a `Filename` field, then `fields`, then the
+/// file's `data` in the field named `field_name`, then an `Upload` field.
+///
+/// Returns `None` if the boundary occurs in any part of the body.
+fn upload_request<K: AsRef<str>, V: AsRef<str>>(
+    url: String,
+    file_name: &str,
+    fields: impl IntoIterator<Item = (K, V)>,
+    field_name: &str,
+    data: &[u8],
+) -> Option<Request> {
+    // Lowercase: the web backend sends the MIME type through `Blob.type`,
+    // which is ASCII-lowercased by the browser.
+    const BOUNDARY: &str = "----------ruffleformboundaryei4ch2ei4gl6";
+    let boundary_bytes = BOUNDARY.as_bytes();
+
+    let mut out_data = Vec::new();
+    let mut contains_boundary = false;
+
+    let mut add_field = |name: &str, filename: Option<&str>, value: &[u8]| {
+        let name = escape_form_data_name(name);
+        let filename = filename.map(escape_form_data_name);
+
+        contains_boundary |= [
+            name.as_bytes(),
+            filename.as_deref().unwrap_or_default().as_bytes(),
+            value,
+        ]
+        .into_iter()
+        .any(|part| memmem::find(part, boundary_bytes).is_some());
+
+        let start: &[&[u8]] = &[
+            b"--",
+            boundary_bytes,
+            b"\r\nContent-Disposition: form-data; name=\"",
+            name.as_bytes(),
+            b"\"",
+        ];
+
+        let file: &[&[u8]] = match &filename {
+            Some(filename) => &[
+                b"; filename=\"",
+                filename.as_bytes(),
+                b"\"\r\nContent-Type: application/octet-stream",
+            ],
+            None => &[],
+        };
+
+        let end: &[&[u8]] = &[b"\r\n\r\n", value, b"\r\n"];
+
+        out_data.extend([start, file, end].into_iter().flatten().copied().flatten());
+    };
+
+    add_field("Filename", None, file_name.as_bytes());
+
+    for (key, value) in fields {
+        add_field(key.as_ref(), None, value.as_ref().as_bytes());
+    }
+
+    add_field(field_name, Some(file_name), data);
+    add_field("Upload", None, b"Submit Query");
+    let closing: [&[u8]; 3] = [b"--", boundary_bytes, b"--\r\n"];
+    out_data.extend(closing.into_iter().flatten());
+
+    if contains_boundary {
+        return None;
+    }
+
+    Some(Request::post(
+        url,
+        Some((
+            out_data,
+            format!("multipart/form-data; boundary={BOUNDARY}"),
+        )),
+    ))
+}
+
 /// Uploads the given `data` to the provided `url`.
 /// `file_name` is sent along with the data, as part of the multipart/form-data body,
 /// in the field named `field_name`. `post_data` is a URL-encoded variable string whose
@@ -2823,74 +2901,22 @@ pub fn upload_file<'gc>(
     Box::pin(async move {
         let total_size_bytes = data.len();
 
-        // Lowercase: the web backend sends the MIME type through `Blob.type`,
-        // which is ASCII-lowercased by the browser.
-        const BOUNDARY: &str = "----------ruffleformboundaryei4ch2ei4gl6";
-        let boundary_bytes = BOUNDARY.as_bytes();
-
-        let mut out_data = Vec::new();
-        let mut contains_boundary = false;
-
-        let mut add_field = |name: &str, filename: Option<&str>, value: &[u8]| {
-            let name = escape_form_data_name(name);
-            let filename = filename.map(escape_form_data_name);
-
-            contains_boundary |= [
-                name.as_bytes(),
-                filename.as_deref().unwrap_or_default().as_bytes(),
-                value,
-            ]
-            .into_iter()
-            .any(|part| memmem::find(part, boundary_bytes).is_some());
-
-            let start: &[&[u8]] = &[
-                b"--",
-                boundary_bytes,
-                b"\r\nContent-Disposition: form-data; name=\"",
-                name.as_bytes(),
-                b"\"",
-            ];
-
-            let file: &[&[u8]] = match &filename {
-                Some(filename) => &[
-                    b"; filename=\"",
-                    filename.as_bytes(),
-                    b"\"\r\nContent-Type: application/octet-stream",
-                ],
-                None => &[],
-            };
-
-            let end: &[&[u8]] = &[b"\r\n\r\n", value, b"\r\n"];
-
-            out_data.extend([start, file, end].into_iter().flatten().copied().flatten());
-        };
-
-        add_field("Filename", None, file_name.as_bytes());
-
-        if let Some(post_data) = &post_data {
-            for (key, value) in form_urlencoded::parse(post_data.as_bytes()) {
-                add_field(&key, None, value.as_bytes());
-            }
-        }
-
-        add_field(&field_name, Some(&file_name), &data);
-        add_field("Upload", None, b"Submit Query");
-        let closing: [&[u8]; 3] = [b"--", boundary_bytes, b"--\r\n"];
-        out_data.extend(closing.into_iter().flatten());
-
-        if contains_boundary {
+        let Some(req) = upload_request(
+            url,
+            &file_name,
+            post_data
+                .as_deref()
+                .map(|post_data| form_urlencoded::parse(post_data.as_bytes()))
+                .into_iter()
+                .flatten(),
+            &field_name,
+            &data,
+        ) else {
             tracing::error!("File upload data contains boundary separator, request cannot be sent");
 
             return Err(Error::Cancelled);
-        }
+        };
 
-        let req = Request::post(
-            url,
-            Some((
-                out_data,
-                format!("multipart/form-data; boundary={BOUNDARY}"),
-            )),
-        );
         // Doing this in two steps to prevent holding the player lock during fetch
         let future = player.lock().unwrap().fetch(req, FetchReason::Other);
         let result = wait_for_full_response(future).await;
