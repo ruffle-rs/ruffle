@@ -7,7 +7,10 @@ use crate::{
 };
 use bitstream_io::BitRead;
 use simple_asn1::ASN1Block;
+
 use std::io::{self, Read};
+use std::mem::DropGuard;
+use std::ops::DerefMut;
 
 /// Maximum buffer capacity for reading the SWF.
 ///
@@ -262,13 +265,13 @@ fn make_lzma_reader<'a, R: Read + 'a>(
     ))
 }
 
-pub(crate) struct BitReader<'a, 'b> {
-    bits: bitstream_io::BitReader<&'b mut &'a [u8], bitstream_io::BigEndian>,
+pub(crate) struct BitReader<'a> {
+    bits: bitstream_io::BitReader<&'a [u8], bitstream_io::BigEndian>,
 }
 
-impl<'a, 'b> BitReader<'a, 'b> {
+impl<'a> BitReader<'a> {
     #[inline]
-    pub(crate) fn new(data: &'b mut &'a [u8]) -> Self {
+    pub(crate) fn new(data: &'a [u8]) -> Self {
         Self {
             bits: bitstream_io::BitReader::new(data),
         }
@@ -326,9 +329,10 @@ impl<'a, 'b> BitReader<'a, 'b> {
     }
 
     #[inline]
-    pub(crate) fn reader(&mut self) -> &mut &'a [u8] {
+    pub(crate) fn bytes_mut(&mut self) -> impl DerefMut<Target = &'a [u8]> {
         self.bits.byte_align();
-        self.bits.reader().unwrap()
+        let bytes = *self.bits.reader().unwrap();
+        DropGuard::new(bytes, |b| *self.bits.reader().unwrap() = b)
     }
 }
 
@@ -383,8 +387,10 @@ impl<'a> Reader<'a> {
         &mut self.input
     }
 
-    pub(crate) fn bits<'b>(&'b mut self) -> BitReader<'a, 'b> {
-        BitReader::new(&mut self.input)
+    pub(crate) fn bits(&mut self) -> impl DerefMut<Target = BitReader<'a>> + '_ {
+        DropGuard::new(BitReader::new(self.input), |mut bits| {
+            self.input = *bits.bytes_mut();
+        })
     }
 
     #[inline]
