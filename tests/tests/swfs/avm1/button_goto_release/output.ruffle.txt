@@ -4,6 +4,7 @@
 .b (replacement): onRollOut
 p.b (original): onRollOver
 p.b (original): onPress
-.b (replacement): onRelease
+.b (replacement): onReleaseOutside
+p.b (replacement): onRollOver
 p.b (replacement): onRollOut
 Done

@@ -1,5 +1,4 @@
 num_ticks = 11
-known_failure = true
 
 [[compilers]]
 type = "Asc"
