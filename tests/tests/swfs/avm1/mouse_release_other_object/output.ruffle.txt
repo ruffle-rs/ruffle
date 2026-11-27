@@ -1,0 +1,25 @@
+buttons1.b: onRollOver
+buttons1.b: onPress
+buttons1.b: onRelease
+buttons2.b: onRollOut
+buttons1.b: onRollOver
+buttons1.b: onPress
+buttons1.b: onRelease
+buttons1.b: onRollOut
+clips1.b: onRollOver
+clips1.b: onPress
+clips1.b: onRelease
+clips2.b: onRollOut
+clips1.b: onRollOver
+clips1.b: onPress
+clips1.b: onRelease
+clips1.b: onRollOut
+scripted1.b: onRollOver
+scripted1.b: onPress
+scripted1.b: onRelease
+scripted2.b: onRollOut
+scripted1.b: onRollOver
+scripted1.b: onPress
+scripted1.b: onRelease
+scripted1.b: onRollOut
+Done
