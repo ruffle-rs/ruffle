@@ -1915,12 +1915,13 @@ impl Player {
         }
     }
 
-    //Checks if two displayObjects have the same depth and id and accur in the same movie.s
+    /// Checks if two display objects have the same parent, depth and character from the same movie.
     fn check_display_object_equality<'gc>(
         object1: DisplayObject<'gc>,
         object2: DisplayObject<'gc>,
     ) -> bool {
-        object1.depth() == object2.depth()
+        DisplayObject::option_ptr_eq(object1.parent(), object2.parent())
+            && object1.depth() == object2.depth()
             && object1.id() == object2.id()
             && SwfMovie::ptr_eq(&object1.movie(), &object2.movie())
     }
