@@ -1,0 +1,22 @@
+[
+  {"type": "MouseMove", "pos": [50, 50]},
+  {"type": "Wait"},
+  {"type": "MouseDown", "pos": [50, 50], "btn": "Left"},
+  {"type": "Wait"},
+  {"type": "MouseMove", "pos": [250, 50]},
+  {"type": "Wait"},
+  {"type": "MouseUp", "pos": [250, 50], "btn": "Left"},
+  {"type": "Wait"},
+  {"type": "MouseMove", "pos": [50, 50]},
+  {"type": "Wait"},
+  {"type": "MouseDown", "pos": [50, 50], "btn": "Left"},
+  {"type": "Wait"},
+  {"type": "MouseUp", "pos": [50, 50], "btn": "Left"},
+  {"type": "Wait"},
+  {"type": "MouseMove", "pos": [450, 320]},
+  {"type": "Wait"},
+  {"type": "MouseDown", "pos": [450, 320], "btn": "Left"},
+  {"type": "Wait"},
+  {"type": "MouseUp", "pos": [450, 320], "btn": "Left"},
+  {"type": "Wait"}
+]
