@@ -1,5 +1,0 @@
-live left mask: setMask=true left=ff0000 right=ffffff
-removed left mask, new right mask at its path: setMask=true left=ffffff right=ff0000
-removed mask, nothing at its path: setMask=false left=ff0000 right=ff0000
-left mask, newer right clip with its name at a lower depth: setMask=true left=ff0000 right=ff
-Done
