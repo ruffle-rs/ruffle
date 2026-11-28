@@ -334,6 +334,7 @@ pub fn upload_internal<'gc>(
 
     let future = crate::loader::upload_file_avm2(
         activation.context,
+        this,
         url,
         fields,
         field_name,

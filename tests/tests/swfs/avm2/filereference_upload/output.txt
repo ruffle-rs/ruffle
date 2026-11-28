@@ -21,6 +21,8 @@ Content-Disposition: form-data; name="Upload"\r
 Submit Query\r
 ------------ruffleformboundaryei4ch2ei4gl6--\r
 
+open
+complete
 // upload: HTTP error
 Navigator::fetch:
   URL: upload.php?debug-error-statuscode=404
@@ -41,6 +43,9 @@ Content-Disposition: form-data; name="Upload"\r
 Submit Query\r
 ------------ruffleformboundaryei4ch2ei4gl6--\r
 
+open
+httpStatus: 404
+ioError 2038
 // upload: POST with URLVariables
 Navigator::fetch:
   URL: upload_response.xml
@@ -65,6 +70,9 @@ Content-Disposition: form-data; name="Upload"\r
 Submit Query\r
 ------------ruffleformboundaryei4ch2ei4gl6--\r
 
+open
+complete
+uploadCompleteData: <response id="7"/>
 // upload: POST with string data
 Navigator::fetch:
   URL: upload_response.xml
@@ -93,4 +101,7 @@ Content-Disposition: form-data; name="Upload"\r
 Submit Query\r
 ------------ruffleformboundaryei4ch2ei4gl6--\r
 
+open
+complete
+uploadCompleteData: <response id="7"/>
 // done
