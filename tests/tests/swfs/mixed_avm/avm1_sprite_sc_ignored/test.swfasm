@@ -1,0 +1,21 @@
+Swf(
+    version: 17,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // Frame 1
+        DoAction(Rascal(r#"trace("frame 1");"#)),
+        SymbolClass([(character: 0, name: "flash.display.Sprite")]),
+        ShowFrame,
+
+        // Frame 2
+        DoAction(Rascal(r#"trace("frame 2");"#)),
+        ShowFrame,
+
+        // Frame 3
+        DoAction(Rascal(r#"trace("frame 3");"#)),
+        ShowFrame,
+        End,
+    ],
+)
