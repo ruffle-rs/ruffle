@@ -6,3 +6,8 @@ max_outliers = 1300
 
 [player_options]
 with_renderer = { quality = "high" }
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

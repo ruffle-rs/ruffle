@@ -1,0 +1,47 @@
+Swf(
+    version: 15,
+    stage: (width: 256, height: 256),
+    tags: [
+        FileAttributes(has_metadata: true),
+        SetBackgroundColor("#FFFFFF"),
+
+        // Frame 1
+        DefineShape(
+            id: 1,
+            bounds: (width: 256, height: 256),
+            shape: (
+                fill_styles: [
+                    LinearGradient(
+                        matrix: (
+                            scale_x: 0,
+                            scale_y: 0,
+                            rotate_skew0: -0.15625,
+                            rotate_skew1: 0.15625,
+                            translate_x: 128,
+                            translate_y: 128,
+                        ),
+                        interpolation: LinearRgb,
+                        records: [
+                            (ratio: 31, color: "#FF0000"),
+                            (ratio: 80, color: "#00FF00"),
+                            (ratio: 50, color: "#00FFFF"),
+                            (ratio: 100, color: "#FF00FF"),
+                            (ratio: 200, color: "#0000FF"),
+                            (ratio: 150, color: "#FFFF00"),
+                        ],
+                    ),
+                ],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 256), fill_style_1: 1),
+                    StraightEdge(dy: -256),
+                    StraightEdge(dx: 256),
+                    StraightEdge(dy: 256),
+                    StraightEdge(dx: -256),
+                ],
+            ),
+        ),
+        PlaceObject2(depth: 1, character: 1, matrix: ()),
+        ShowFrame,
+        End,
+    ],
+)
