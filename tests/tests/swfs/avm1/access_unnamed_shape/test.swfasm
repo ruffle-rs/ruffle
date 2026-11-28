@@ -1,0 +1,18 @@
+Swf(
+    version: 15,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // Frame 1
+        DefineShape(id: 1, bounds: (width: 0, height: 0)),
+        PlaceObject2(
+            depth: 2,
+            character: 1,
+            matrix: (translate_x: 50, translate_y: 50),
+        ),
+        DoAction(Rascal(r#"trace(_root[""]);"#)),
+        ShowFrame,
+        End,
+    ],
+)
