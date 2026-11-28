@@ -2878,6 +2878,40 @@ fn upload_request<K: AsRef<str>, V: AsRef<str>>(
     ))
 }
 
+/// Uploads a file for an AVM2 `FileReference`, as `FileReference.upload`
+/// does: a `multipart/form-data` POST to `url` with `fields`, then the file's
+/// `data` in the field named `field_name`.
+pub fn upload_file_avm2<'gc>(
+    uc: &UpdateContext<'gc>,
+    url: String,
+    fields: IndexMap<String, String>,
+    field_name: String,
+    file_name: String,
+    data: Vec<u8>,
+) -> OwnedFuture<(), Error> {
+    let player = uc.player_handle();
+
+    Box::pin(async move {
+        let Some(req) = upload_request(url, &file_name, fields, &field_name, &data) else {
+            tracing::error!("File upload data contains boundary separator, request cannot be sent");
+
+            return Err(Error::Cancelled);
+        };
+
+        // Doing this in two steps to prevent holding the player lock during fetch
+        let future = player.lock().unwrap().fetch(req, FetchReason::Other);
+        if let Err(response) = wait_for_full_response(future).await {
+            tracing::warn!(
+                "Error during FileReference upload to {:?}: {:?}",
+                response.url,
+                response.error
+            );
+        }
+
+        Ok(())
+    })
+}
+
 /// Uploads the given `data` to the provided `url`.
 /// `file_name` is sent along with the data, as part of the multipart/form-data body,
 /// in the field named `field_name`. `post_data` is a URL-encoded variable string whose

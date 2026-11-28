@@ -1,0 +1,96 @@
+// upload before browse
+Error: Error #2037: Functions called in incorrect sequence, or earlier call was unsuccessful.
+select: test.txt, 13 bytes
+// upload: empty response
+Navigator::fetch:
+  URL: upload.php?debug-success-empty
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+// upload: HTTP error
+Navigator::fetch:
+  URL: upload.php?debug-error-statuscode=404
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+// upload: POST with URLVariables
+Navigator::fetch:
+  URL: upload_response.xml
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="type"\r
+\r
+background-image\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+// upload: POST with string data
+Navigator::fetch:
+  URL: upload_response.xml
+  Method: POST
+  Mime-Type: multipart/form-data; boundary=----------ruffleformboundaryei4ch2ei4gl6
+  Body: ------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filename"\r
+\r
+test.txt\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="a"\r
+\r
+1\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="b"\r
+\r
+two words x\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Filedata"; filename="test.txt"\r
+Content-Type: application/octet-stream\r
+\r
+Hello, World!\r
+------------ruffleformboundaryei4ch2ei4gl6\r
+Content-Disposition: form-data; name="Upload"\r
+\r
+Submit Query\r
+------------ruffleformboundaryei4ch2ei4gl6--\r
+
+// done
