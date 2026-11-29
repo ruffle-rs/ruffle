@@ -1,0 +1,31 @@
+Swf(
+    version: 15,
+    tags: [
+        DefineShape(
+            id: 1,
+            bounds: (x: -25, y: -25, width: 500, height: 50),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(move_to: (x: -25, y: -25), fill_style_1: 1),
+                    StraightEdge(dx: 50),
+                    StraightEdge(dy: 50),
+                    StraightEdge(dx: -50),
+                    StraightEdge(dy: -50),
+                ],
+            ),
+        ),
+        DefineSprite(
+            id: 2,
+            tags: [
+                DoAction(Rascal(r#"trace("/// Frame 1 of " + this._name);"#)),
+                PlaceObject2(depth: 1, character: 1),
+                ShowFrame,
+            ],
+        ),
+        ExportAssets([(character: 2, name: "Clip")]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
