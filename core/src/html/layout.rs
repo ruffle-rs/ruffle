@@ -678,7 +678,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         let descent = metrics.descent(params.height());
         let box_origin = self.cursor - (Twips::ZERO, ascent).into();
 
-        let mut new_box = LayoutBox::from_text(text, start, end, font_set, span);
+        let mut new_box = LayoutBox::from_text(text, start, end, font_set, span, params);
         let text_width = new_box.text_width();
         new_box.bounds = BoxBounds::from_position_and_size(
             box_origin,
@@ -712,7 +712,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         let box_origin = bullet_cursor - (Twips::ZERO, ascent).into();
 
         let pos = self.last_box_end_position();
-        let mut new_bullet = LayoutBox::from_bullet(pos, bullet_font, span);
+        let mut new_bullet = LayoutBox::from_bullet(pos, bullet_font, span, params);
         new_bullet.bounds = BoxBounds::from_position_and_size(
             box_origin,
             Size::from((text_width, ascent + descent)),
@@ -1185,8 +1185,8 @@ impl<'gc> LayoutBox<'gc> {
         end: usize,
         font_set: FontSet<'gc>,
         span: &TextSpan,
+        params: EvalParameters,
     ) -> Self {
-        let params = EvalParameters::from_span(span);
         let mut char_end_pos = Vec::with_capacity(end - start);
 
         font_set.evaluate(text, params, |_, _, _, advance, x| {
@@ -1209,9 +1209,12 @@ impl<'gc> LayoutBox<'gc> {
     }
 
     /// Construct a bullet.
-    pub fn from_bullet(position: usize, font_set: FontSet<'gc>, span: &TextSpan) -> Self {
-        let params = EvalParameters::from_span(span);
-
+    pub fn from_bullet(
+        position: usize,
+        font_set: FontSet<'gc>,
+        span: &TextSpan,
+        params: EvalParameters,
+    ) -> Self {
         Self {
             bounds: Default::default(),
             content: LayoutContent::Bullet {
