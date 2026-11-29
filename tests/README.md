@@ -6,9 +6,9 @@ are based around running a SWF and seeing what happens.
 To create a test, make a directory that looks like the following, at minimum:
 
 - `directory/`
-    - `test.swf`
-    - `test.toml`
-    - `output.txt`
+  - `test.swf`
+  - `test.toml`
+  - `output.txt`
 
 As best practice, please also include any source used to make the SWF, such as `test.fla` and/or any ActionScript files.
 

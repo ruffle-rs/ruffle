@@ -4,14 +4,15 @@ This directory contains implementations of global definitions
 (e.g. `Object`, `flash.geom.Point`, `flash.utils.getDefinitionByName`).
 
 WARNING: Do *not* implement classes by copying their (decompiled) ActionScript
-from the Adobe Flash `playerglobal.swf`. This would violate copyright by making
-Ruffle re-distribute Adobe's code (and will not even work in general, since
-Adobe's `playerglobal.swf` uses native methods that Ruffle doesn't implement).
+from the Adobe Flash `playerglobal.swf`.
+This would violate copyright by making Ruffle re-distribute Adobe's code (and
+will not even work in general, since Adobe's `playerglobal.swf` uses native
+methods that Ruffle doesn't implement).
 
-Globals are implemented as ActionScript code like `flash/geom/Point.as`. The
-files included from `globals.as` are compiled into a `playerglobal_avm2.swf` file
-at build time, which is included in the final Ruffle binary and loaded during
-player initialization.
+Globals are implemented as ActionScript code like `flash/geom/Point.as`.
+The files included from `globals.as` are compiled into a `playerglobal_avm2.swf`
+file at build time, which is included in the final Ruffle binary and loaded
+during player initialization.
 
 Flash's `playerglobal.swc` (specifically, its `library.swf`)
 cannot be used as a drop-in replacement for our `playerglobal_avm2.swf`.
@@ -29,15 +30,18 @@ xml.AS3::appendChild(elem);
 ```
 
 In order for this to generate efficient bytecode, you must have `namespace AS3 = "http://adobe.com/AS3/2006/builtin";` inside
-your package declaration (see `GroupElement.as` for an example). If you forget to do this, you'll get an error at compile-time:
+your package declaration (see `GroupElement.as` for an example).
+If you forget to do this, you'll get an error at compile-time:
 
-Found getlex of "AS3" in method body. Make sure you have `namespace AS3 = "http://adobe.com/AS3/2006/builtin";` in your `package` block
+Found getlex of "AS3" in method body.
+Make sure you have `namespace AS3 = "http://adobe.com/AS3/2006/builtin";` in your `package` block
 
 ## Native methods
 
 We support defining native methods (instance methods, class methods, and freestanding functions)
-in ActionScript classes in playerglobal. During the build process, we automatically
-generate a reference to a Rust function at the corresponding path in Ruffle.
+in ActionScript classes in playerglobal.
+During the build process, we automatically generate a reference to a Rust function at the
+corresponding path in Ruffle.
 
 For example, the native method function `flash.system.Security.allowDomain`
 expects a Rust function to be defined at `crate::avm2::globals::flash::system::security::allow_domain`.
@@ -56,9 +60,11 @@ function is called from ActionScript.
 
 You can use a custom instance allocator method by applying the metadata
 `[Ruffle(InstanceAllocator)]`
-to your class definition. A reference to a function named `<classname>_allocator`
-will be generated - this should be an `AllocatorFn`. This allocator will
-automatically be registered when the corresponding class is loaded.
+to your class definition.
+A reference to a function named `<classname>_allocator` will be generated - this
+should be an `AllocatorFn`.
+This allocator will automatically be registered when the corresponding class is
+loaded.
 
 See `flash/events/Event.as` for an example
 
@@ -66,9 +72,9 @@ See `flash/events/Event.as` for an example
 
 You can access fields of ActionScript objects from Rust code by annotating the
 field in the class definition with `[Ruffle(NativeAccessible)]`, which will
-record the slot id of the field. After doing so, `Object::get_slot` can be used
-to access the slot. See `flash/display/Loader.as` and `flash/display/loader.rs`
-for an example.
+record the slot id of the field.
+After doing so, `Object::get_slot` can be used to access the slot.
+See `flash/display/Loader.as` and `flash/display/loader.rs` for an example.
 
 Similarly, you can also call methods of ActionScript objects from Rust code by
 annotating methods with `[Ruffle(NativeCallable)]` and using `Value::call_method`.
@@ -77,8 +83,9 @@ See `flash/utils/Proxy.as` and `proxy_object.rs` for example usage.
 ## `[Ruffle(FastCall)]` annotation
 
 As an optimization, native methods defined in playerglobals can be annotated with
-`[Ruffle(FastCall)]` to make calling them faster under certain conditions. However,
-the following conditions must all be met before declaring a method `FastCall`:
+`[Ruffle(FastCall)]` to make calling them faster under certain conditions.
+However, the following conditions must all be met before declaring a method
+`FastCall`:
 
 - the method is declared as `static`, or the class the method is declared in is `final`;
 - the method does not use default values for any of its arguments;
@@ -87,8 +94,9 @@ the following conditions must all be met before declaring a method `FastCall`:
 - and the method's Rust function does not access any fields on the provided `activation` except for the `activation.context` field.
 
 Only if all of these conditions are met can the method safely be annotated with
-`[Ruffle(FastCall)]`. In general, methods should not be marked `FastCall` unless
-there is a clear performance improvement when doing so.
+`[Ruffle(FastCall)]`.
+In general, methods should not be marked `FastCall` unless there is a clear
+performance improvement when doing so.
 
 ## API Versioning
 
@@ -98,10 +106,14 @@ For example, see `Event.WORKER_STATE`
 
 To add versioning to an API:
 
-1. Determine the first version where it was added. This can be seen in the Flash Documentation (e.g. "Runtime Versions: Flash Player 11.4, AIR 3.4" for `Event.WORKER_STATE`)
-2. Convert the Flash Player version to an API version number using the numbers on the far right of [this chart](https://github.com/ruffle-rs/ruffle/wiki/SWF-version-chart). For `Event.WORKER_STATE`, Flash Player 11.4 maps to API version "682".
-3. Add an `[API("VersionCode")]` metadata to the definition. In the `Event.WORKER_STATE` example,
-   this looks like:
+1. Determine the first version where it was added.
+   This can be seen in the Flash Documentation (e.g. "Runtime Versions: Flash Player 11.4, AIR 3.4" for `Event.WORKER_STATE`)
+
+2. Convert the Flash Player version to an API version number using the numbers on the far right of [this chart](https://github.com/ruffle-rs/ruffle/wiki/SWF-version-chart).
+   For `Event.WORKER_STATE`, Flash Player 11.4 maps to API version "682".
+
+3. Add an `[API("VersionCode")]` metadata to the definition.
+   In the `Event.WORKER_STATE` example, this looks like:
 
    ```actionscript
    [API("682")]
@@ -116,9 +128,10 @@ ActionScript classes are processed by the `core/build_playerglobal`
 
 The tool first uses 'asc.jar'
 from the Flex SDK to compile these ActionScript files into
-ABC (bytecode). This tool is entirely self-contained, so we can
-include in our repository without requiring the entire Flex SDK
-to be installed.
+ABC (bytecode).
+This tool is entirely self-contained, so we can include in our
+repository without requiring the entire Flex SDK to be
+installed.
 
 The produced ABC files are then combined into the final
 `playerglobal_avm2.swf` (which is written out into the build directory,

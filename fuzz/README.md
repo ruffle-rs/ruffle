@@ -13,8 +13,7 @@ Targets support two fuzzing engines:
 
 ## Usage
 
-The easiest way to interact with the fuzz targets is through the `cargo
-fuzzer` alias (defined in `.cargo/config.toml`, backed by `tools/fuzzer`),
+The easiest way to interact with the fuzz targets is through the `cargo fuzzer` alias (defined in `.cargo/config.toml`, backed by `tools/fuzzer`),
 run from the repository root:
 
 ```sh
