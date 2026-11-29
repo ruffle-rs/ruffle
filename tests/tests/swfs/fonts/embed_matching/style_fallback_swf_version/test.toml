@@ -1,7 +1,6 @@
 # Requests every style of embedded fonts that lack some styles, in a SWF 8
 # and a SWF 9 movie loaded by this one.
 num_ticks = 10
-known_failure = true
 
 [[compilers]]
 type = "Swfasm"

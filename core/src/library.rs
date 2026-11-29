@@ -700,8 +700,16 @@ impl<'gc> Library<'gc> {
                     None
                 };
             }
-            if let Some(font) = library.fonts.find(&query) {
-                return Some(font);
+
+            // Movies before SWF 9 don't fall back to other styles.
+            let font = if movie.version() >= 9 {
+                library.fonts.find(&query)
+            } else {
+                library.fonts.get(&query)
+            };
+
+            if font.is_some() {
+                return font;
             }
         }
         None
