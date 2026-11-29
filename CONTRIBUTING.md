@@ -167,6 +167,14 @@ Specific warnings and clippy lints can be allowed when appropriate using attribu
 #[expect(clippy::trivially_copy_pass_by_ref)]
 ```
 
+Markdown documentation is formatted using [Panache](https://github.com/jolars/panache).
+You can install it and format your changes with:
+
+```sh
+cargo install panache --version 3.20.0 --locked
+panache format .
+```
+
 ## Test Guidelines
 
 Most tests are SWF-based, with the SWFs stored in `tests/tests/swfs/`.
