@@ -25,7 +25,8 @@ The demo provides the ability to have a list of sample SWFs to choose from.
 This can be helpful if you have a list of useful SWFs to test through, and we use it ourselves
 to showcase Ruffle on various games or animations.
 
-To use this, add a new file `swfs.json` in this directory. The contents should look like this:
+To use this, add a new file `swfs.json` in this directory.
+The contents should look like this:
 
 ```json
 {
