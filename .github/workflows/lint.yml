@@ -31,3 +31,20 @@ jobs:
       - name: Run editorconfig-checker
         run: |
           /tmp/bin/ec-$OS-$ARCH
+
+  panache:
+    name: Markdown formatting
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # panache isn't supported by install-action, so it falls back to
+      # cargo-binstall, which install-action authenticates with the job's token.
+      # Be sure to also update the panache version in CONTRIBUTING.md.
+      - name: Install panache
+        uses: taiki-e/install-action@v2
+        with:
+          tool: panache@3.20.0
+
+      - name: Check Markdown formatting
+        run: panache format --check .
