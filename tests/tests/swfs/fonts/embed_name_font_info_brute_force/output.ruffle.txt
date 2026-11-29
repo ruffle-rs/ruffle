@@ -55,12 +55,12 @@ a_I1_r_b html italic: 0
 a_I1_r_b html bold: 40
 a_I1_r_b html bold italic: 0
 a_I1_r_bi TextFormat regular: 0
-a_I1_r_bi TextFormat italic: 40
-a_I1_r_bi TextFormat bold: 40
+a_I1_r_bi TextFormat italic: 0
+a_I1_r_bi TextFormat bold: 0
 a_I1_r_bi TextFormat bold italic: 40
 a_I1_r_bi html regular: 0
-a_I1_r_bi html italic: 40
-a_I1_r_bi html bold: 40
+a_I1_r_bi html italic: 0
+a_I1_r_bi html bold: 0
 a_I1_r_bi html bold italic: 40
 a_I1_i_r TextFormat regular: 40
 a_I1_i_r TextFormat italic: 0
@@ -127,12 +127,12 @@ a_I1_b_bi html italic: 40
 a_I1_b_bi html bold: 0
 a_I1_b_bi html bold italic: 40
 a_I1_bi_r TextFormat regular: 40
-a_I1_bi_r TextFormat italic: 0
-a_I1_bi_r TextFormat bold: 0
+a_I1_bi_r TextFormat italic: 40
+a_I1_bi_r TextFormat bold: 40
 a_I1_bi_r TextFormat bold italic: 0
 a_I1_bi_r html regular: 40
-a_I1_bi_r html italic: 0
-a_I1_bi_r html bold: 0
+a_I1_bi_r html italic: 40
+a_I1_bi_r html bold: 40
 a_I1_bi_r html bold italic: 0
 a_I1_bi_i TextFormat regular: 40
 a_I1_bi_i TextFormat italic: 40
@@ -183,12 +183,12 @@ a_I2_r_b html italic: 0
 a_I2_r_b html bold: 40
 a_I2_r_b html bold italic: 0
 a_I2_r_bi TextFormat regular: 0
-a_I2_r_bi TextFormat italic: 40
-a_I2_r_bi TextFormat bold: 40
+a_I2_r_bi TextFormat italic: 0
+a_I2_r_bi TextFormat bold: 0
 a_I2_r_bi TextFormat bold italic: 40
 a_I2_r_bi html regular: 0
-a_I2_r_bi html italic: 40
-a_I2_r_bi html bold: 40
+a_I2_r_bi html italic: 0
+a_I2_r_bi html bold: 0
 a_I2_r_bi html bold italic: 40
 a_I2_i_r TextFormat regular: 40
 a_I2_i_r TextFormat italic: 0
@@ -255,12 +255,12 @@ a_I2_b_bi html italic: 40
 a_I2_b_bi html bold: 0
 a_I2_b_bi html bold italic: 40
 a_I2_bi_r TextFormat regular: 40
-a_I2_bi_r TextFormat italic: 0
-a_I2_bi_r TextFormat bold: 0
+a_I2_bi_r TextFormat italic: 40
+a_I2_bi_r TextFormat bold: 40
 a_I2_bi_r TextFormat bold italic: 0
 a_I2_bi_r html regular: 40
-a_I2_bi_r html italic: 0
-a_I2_bi_r html bold: 0
+a_I2_bi_r html italic: 40
+a_I2_bi_r html bold: 40
 a_I2_bi_r html bold italic: 0
 a_I2_bi_i TextFormat regular: 40
 a_I2_bi_i TextFormat italic: 40
@@ -311,12 +311,12 @@ b_I1_r_b html italic: 0
 b_I1_r_b html bold: 40
 b_I1_r_b html bold italic: 0
 b_I1_r_bi TextFormat regular: 0
-b_I1_r_bi TextFormat italic: 40
-b_I1_r_bi TextFormat bold: 40
+b_I1_r_bi TextFormat italic: 0
+b_I1_r_bi TextFormat bold: 0
 b_I1_r_bi TextFormat bold italic: 40
 b_I1_r_bi html regular: 0
-b_I1_r_bi html italic: 40
-b_I1_r_bi html bold: 40
+b_I1_r_bi html italic: 0
+b_I1_r_bi html bold: 0
 b_I1_r_bi html bold italic: 40
 b_I1_i_r TextFormat regular: 40
 b_I1_i_r TextFormat italic: 0
@@ -383,12 +383,12 @@ b_I1_b_bi html italic: 40
 b_I1_b_bi html bold: 0
 b_I1_b_bi html bold italic: 40
 b_I1_bi_r TextFormat regular: 40
-b_I1_bi_r TextFormat italic: 0
-b_I1_bi_r TextFormat bold: 0
+b_I1_bi_r TextFormat italic: 40
+b_I1_bi_r TextFormat bold: 40
 b_I1_bi_r TextFormat bold italic: 0
 b_I1_bi_r html regular: 40
-b_I1_bi_r html italic: 0
-b_I1_bi_r html bold: 0
+b_I1_bi_r html italic: 40
+b_I1_bi_r html bold: 40
 b_I1_bi_r html bold italic: 0
 b_I1_bi_i TextFormat regular: 40
 b_I1_bi_i TextFormat italic: 40
@@ -439,12 +439,12 @@ b_I2_r_b html italic: 0
 b_I2_r_b html bold: 40
 b_I2_r_b html bold italic: 0
 b_I2_r_bi TextFormat regular: 0
-b_I2_r_bi TextFormat italic: 40
-b_I2_r_bi TextFormat bold: 40
+b_I2_r_bi TextFormat italic: 0
+b_I2_r_bi TextFormat bold: 0
 b_I2_r_bi TextFormat bold italic: 40
 b_I2_r_bi html regular: 0
-b_I2_r_bi html italic: 40
-b_I2_r_bi html bold: 40
+b_I2_r_bi html italic: 0
+b_I2_r_bi html bold: 0
 b_I2_r_bi html bold italic: 40
 b_I2_i_r TextFormat regular: 40
 b_I2_i_r TextFormat italic: 0
@@ -511,12 +511,12 @@ b_I2_b_bi html italic: 40
 b_I2_b_bi html bold: 0
 b_I2_b_bi html bold italic: 40
 b_I2_bi_r TextFormat regular: 40
-b_I2_bi_r TextFormat italic: 0
-b_I2_bi_r TextFormat bold: 0
+b_I2_bi_r TextFormat italic: 40
+b_I2_bi_r TextFormat bold: 40
 b_I2_bi_r TextFormat bold italic: 0
 b_I2_bi_r html regular: 40
-b_I2_bi_r html italic: 0
-b_I2_bi_r html bold: 0
+b_I2_bi_r html italic: 40
+b_I2_bi_r html bold: 40
 b_I2_bi_r html bold italic: 0
 b_I2_bi_i TextFormat regular: 40
 b_I2_bi_i TextFormat italic: 40
@@ -567,12 +567,12 @@ c_I1_r_b html italic: 0
 c_I1_r_b html bold: 40
 c_I1_r_b html bold italic: 0
 c_I1_r_bi TextFormat regular: 0
-c_I1_r_bi TextFormat italic: 40
-c_I1_r_bi TextFormat bold: 40
+c_I1_r_bi TextFormat italic: 0
+c_I1_r_bi TextFormat bold: 0
 c_I1_r_bi TextFormat bold italic: 40
 c_I1_r_bi html regular: 0
-c_I1_r_bi html italic: 40
-c_I1_r_bi html bold: 40
+c_I1_r_bi html italic: 0
+c_I1_r_bi html bold: 0
 c_I1_r_bi html bold italic: 40
 c_I1_i_r TextFormat regular: 40
 c_I1_i_r TextFormat italic: 0
@@ -639,12 +639,12 @@ c_I1_b_bi html italic: 40
 c_I1_b_bi html bold: 0
 c_I1_b_bi html bold italic: 40
 c_I1_bi_r TextFormat regular: 40
-c_I1_bi_r TextFormat italic: 0
-c_I1_bi_r TextFormat bold: 0
+c_I1_bi_r TextFormat italic: 40
+c_I1_bi_r TextFormat bold: 40
 c_I1_bi_r TextFormat bold italic: 0
 c_I1_bi_r html regular: 40
-c_I1_bi_r html italic: 0
-c_I1_bi_r html bold: 0
+c_I1_bi_r html italic: 40
+c_I1_bi_r html bold: 40
 c_I1_bi_r html bold italic: 0
 c_I1_bi_i TextFormat regular: 40
 c_I1_bi_i TextFormat italic: 40
@@ -695,12 +695,12 @@ c_I2_r_b html italic: 0
 c_I2_r_b html bold: 40
 c_I2_r_b html bold italic: 0
 c_I2_r_bi TextFormat regular: 0
-c_I2_r_bi TextFormat italic: 40
-c_I2_r_bi TextFormat bold: 40
+c_I2_r_bi TextFormat italic: 0
+c_I2_r_bi TextFormat bold: 0
 c_I2_r_bi TextFormat bold italic: 40
 c_I2_r_bi html regular: 0
-c_I2_r_bi html italic: 40
-c_I2_r_bi html bold: 40
+c_I2_r_bi html italic: 0
+c_I2_r_bi html bold: 0
 c_I2_r_bi html bold italic: 40
 c_I2_i_r TextFormat regular: 40
 c_I2_i_r TextFormat italic: 0
@@ -767,12 +767,12 @@ c_I2_b_bi html italic: 40
 c_I2_b_bi html bold: 0
 c_I2_b_bi html bold italic: 40
 c_I2_bi_r TextFormat regular: 40
-c_I2_bi_r TextFormat italic: 0
-c_I2_bi_r TextFormat bold: 0
+c_I2_bi_r TextFormat italic: 40
+c_I2_bi_r TextFormat bold: 40
 c_I2_bi_r TextFormat bold italic: 0
 c_I2_bi_r html regular: 40
-c_I2_bi_r html italic: 0
-c_I2_bi_r html bold: 0
+c_I2_bi_r html italic: 40
+c_I2_bi_r html bold: 40
 c_I2_bi_r html bold italic: 0
 c_I2_bi_i TextFormat regular: 40
 c_I2_bi_i TextFormat italic: 40
