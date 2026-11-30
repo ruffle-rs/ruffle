@@ -191,9 +191,14 @@ impl TestRunner {
     pub fn tick(&mut self) -> Result<TestStatus> {
         use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 
-        let unwind_result = catch_unwind(AssertUnwindSafe(|| self.do_tick()));
+        // `test` injects input events, which run ActionScript and can panic too.
+        let unwind_result = catch_unwind(AssertUnwindSafe(|| {
+            self.do_tick();
+
+            self.test()
+        }));
         match (unwind_result, &self.options.known_failure) {
-            (Ok(()), _) => (),
+            (Ok(result), _) => result?,
             (Err(panic), KnownFailure::Panic { message }) => {
                 let actual = panic_payload_as_string(panic);
                 if actual.contains(message) {
@@ -207,8 +212,6 @@ impl TestRunner {
             }
             (Err(panic), _) => resume_unwind(panic),
         }
-
-        self.test()?;
 
         match self.remaining_iterations {
             0 => self.last_test().map(|_| TestStatus::Finished),
