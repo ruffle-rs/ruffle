@@ -951,7 +951,7 @@ impl<'a> Reader<'a> {
 
     pub fn read_frame_label(&mut self) -> Result<FrameLabel<'a>> {
         let label = self.read_str()?;
-        let is_anchor = self.version >= 6 && self.read_u8().unwrap_or_default() != 0;
+        let is_anchor = self.read_u8().unwrap_or_default() != 0;
         Ok(FrameLabel { label, is_anchor })
     }
 
