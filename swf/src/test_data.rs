@@ -1757,6 +1757,13 @@ pub fn tag_tests() -> Vec<TagTestData> {
             ),
         ),
         (
+            10,
+            Tag::EnableTelemetry {
+                password_hash: &[1, 2, 3],
+            },
+            vec![0x45, 0x17, 0, 0, 1, 2, 3],
+        ),
+        (
             6,
             Tag::ExportAssets(vec![ExportedAsset {
                 id: 2,

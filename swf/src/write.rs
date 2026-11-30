@@ -649,14 +649,9 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::EnableTelemetry { password_hash } => {
-                if !password_hash.is_empty() {
-                    self.write_tag_header(TagCode::EnableTelemetry, 34)?;
-                    self.write_u16(0)?;
-                    self.output.write_all(&password_hash[0..32])?;
-                } else {
-                    self.write_tag_header(TagCode::EnableTelemetry, 2)?;
-                    self.write_u16(0)?;
-                }
+                self.write_tag_header(TagCode::EnableTelemetry, password_hash.len() as u32 + 2)?;
+                self.write_u16(0)?;
+                self.output.write_all(password_hash)?;
             }
 
             Tag::End => self.write_tag_header(TagCode::End, 0)?,
