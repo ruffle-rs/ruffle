@@ -43,8 +43,14 @@ impl<'a> Reader<'a> {
     }
 
     fn read_shape_styles(&mut self, shape_version: u8) -> Result<(ShapeStyles, u8, u8)> {
+        // SWF19 is wrong here: it says the extended count is supported only
+        // in DefineShape2 and later, but Flash Player reads it in DefineShape too.
+        // This has been checked in Shockwave Flash 2.0 and Flash Player 32.
+        //
+        // TODO It's likely Shockwave Flash 1.0 actually does not support the
+        //      extended count and treats 0xff as 255 styles in DefineShape.
         let num_fill_styles = match self.read_u8()? {
-            0xff if shape_version >= 2 => self.read_u16()? as usize,
+            0xff => self.read_u16()? as usize,
             n => n as usize,
         };
         let mut fill_styles = Vec::with_capacity(num_fill_styles);
@@ -53,8 +59,7 @@ impl<'a> Reader<'a> {
         }
 
         let num_line_styles = match self.read_u8()? {
-            // TODO: is this true for linestyles too? SWF19 says not.
-            0xff if shape_version >= 2 => self.read_u16()? as usize,
+            0xff => self.read_u16()? as usize,
             n => n as usize,
         };
         let mut line_styles = Vec::with_capacity(num_line_styles);
