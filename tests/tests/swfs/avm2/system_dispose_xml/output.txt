@@ -1,0 +1,10 @@
+available | true
+leaf parents | true | true | true | true | true
+target remains | true | 5 | true | true | true | true | true
+direct parents | undefined | undefined | undefined | undefined | undefined
+descendants | 0 | 0 | undefined | undefined | nested
+attributes | true | outer | true | inner
+sibling remains | true | <sibling><keep/></sibling>
+serialized target | <target id="outer">text<child id="inner"/><!--comment--><?pi data?><![CDATA[cdata]]></target>
+reattached | true | true | true | true
+disposed again | true | true | undefined | undefined | 0
