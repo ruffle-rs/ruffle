@@ -493,12 +493,9 @@ fn avm2_to_displacement_map_filter<'gc>(
         .coerce_to_number(activation)?;
     let map_bitmap =
         if let Value::Object(bitmap) = object.get_slot(displacement_map_filter_slots::MAP_BITMAP) {
-            Some(
-                bitmap
-                    .as_bitmap_data()
-                    .unwrap()
-                    .bitmap_handle(activation.gc(), activation.context.renderer),
-            )
+            Some(bitmap.as_bitmap_data().unwrap())
+                .filter(|b| !b.disposed())
+                .map(|b| b.bitmap_handle(activation.gc(), activation.context.renderer))
         } else {
             None
         };
