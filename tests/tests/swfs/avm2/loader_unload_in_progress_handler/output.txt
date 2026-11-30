@@ -1,0 +1,7 @@
+a progress 100%
+a unloaded: numChildren=0 content=null
+Loadee of a ctor parent=null cf=1
+Loadee of a addedToStage
+Loadee of a fs1
+a complete
+a numChildren=1 content=[object Loadee]
