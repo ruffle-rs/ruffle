@@ -511,30 +511,10 @@ impl<W: Write> Writer<W> {
                 {
                     let mut writer = Writer::new(&mut buf, self.version);
                     writer.write_u16(button_sounds.id)?;
-                    if let Some(ref sound) = button_sounds.over_to_up_sound {
-                        writer.write_u16(sound.0)?;
-                        writer.write_sound_info(&sound.1)?;
-                    } else {
-                        writer.write_u16(0)?
-                    };
-                    if let Some(ref sound) = button_sounds.up_to_over_sound {
-                        writer.write_u16(sound.0)?;
-                        writer.write_sound_info(&sound.1)?;
-                    } else {
-                        writer.write_u16(0)?
-                    };
-                    if let Some(ref sound) = button_sounds.over_to_down_sound {
-                        writer.write_u16(sound.0)?;
-                        writer.write_sound_info(&sound.1)?;
-                    } else {
-                        writer.write_u16(0)?
-                    };
-                    if let Some(ref sound) = button_sounds.down_to_over_sound {
-                        writer.write_u16(sound.0)?;
-                        writer.write_sound_info(&sound.1)?;
-                    } else {
-                        writer.write_u16(0)?
-                    };
+                    writer.write_button_sound(button_sounds.over_to_up_sound.as_ref())?;
+                    writer.write_button_sound(button_sounds.up_to_over_sound.as_ref())?;
+                    writer.write_button_sound(button_sounds.over_to_down_sound.as_ref())?;
+                    writer.write_button_sound(button_sounds.down_to_over_sound.as_ref())?;
                 }
                 self.write_tag_header(TagCode::DefineButtonSound, buf.len() as u32)?;
                 self.output.write_all(&buf)?;
@@ -1322,6 +1302,24 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
+    fn write_button_sound(&mut self, sound: Option<&ButtonSound>) -> Result<()> {
+        match sound {
+            // A sound ID of 0 can't be encoded with sound info, it would be
+            // read back as no sound followed by the info as the next sound ID.
+            Some((0, _)) => {
+                return Err(Error::invalid_data(
+                    "Button sound with ID 0 can't be encoded",
+                ));
+            }
+            Some((id, sound_info)) => {
+                self.write_u16(*id)?;
+                self.write_sound_info(sound_info)?;
+            }
+            None => self.write_u16(0)?,
+        }
+        Ok(())
+    }
+
     fn write_sound_info(&mut self, sound_info: &SoundInfo) -> Result<()> {
         let flags = ((sound_info.event as u8) << 4)
             | if sound_info.in_sample.is_some() {
@@ -1946,6 +1944,28 @@ mod tests {
             let read_tag = crate::read::Reader::new(&buf, 10).read_tag().unwrap();
             assert_eq!(read_tag, tag, "DefineShape version {version}");
         }
+    }
+
+    #[test]
+    fn write_button_sound_zero_id() {
+        let tag = Tag::DefineButtonSound(Box::new(ButtonSounds {
+            id: 3,
+            over_to_up_sound: Some((
+                0,
+                SoundInfo {
+                    event: SoundEvent::Event,
+                    in_sample: None,
+                    out_sample: None,
+                    num_loops: 1,
+                    envelope: None,
+                },
+            )),
+            up_to_over_sound: None,
+            over_to_down_sound: None,
+            down_to_over_sound: None,
+        }));
+        let mut buf = Vec::new();
+        Writer::new(&mut buf, 2).write_tag(&tag).unwrap_err();
     }
 
     #[test]
