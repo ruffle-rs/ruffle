@@ -1,0 +1,37 @@
+// beginFill(undefined)
+false
+false
+false
+// beginFill(null)
+true
+true
+true
+// beginFill(undefined) overwriting previous fill color
+false
+false
+false
+// beginFill(0xFFFFFFFF)
+true
+true
+true
+// beginFill(NaN)
+true
+true
+true
+// beginFill("foo")
+true
+true
+true
+// beginFill(new TestColor(0xFFFF00))
+valueOf() called
+true
+valueOf() called
+true
+valueOf() called
+true
+// beginFill(new TestStringColor("16776960"))
+true
+true
+true
+// beginFill(0xFFFF00, undefined)
+true
