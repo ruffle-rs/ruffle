@@ -1,5 +1,4 @@
 num_ticks = 1
-known_failure.panic = "Dimension X is zero"
 
 [image_comparisons.output]
 tolerance = 1
