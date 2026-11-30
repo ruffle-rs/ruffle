@@ -3132,6 +3132,9 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
         focused: bool,
         _other: Option<InteractiveObject<'gc>>,
     ) {
+        // The selection and caret depend on focus.
+        self.invalidate_cached_bitmap();
+
         if !focused {
             // Commit IME on focus lost.
             self.ensure_ime_committed(context);
