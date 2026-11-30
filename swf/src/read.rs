@@ -1579,6 +1579,10 @@ impl<'a> Reader<'a> {
         let num_glyph_bits = self.read_u8()?;
         let num_advance_bits = self.read_u8()?;
 
+        if num_glyph_bits as u32 > u32::BITS || num_advance_bits as u32 > i32::BITS {
+            return Err(Error::invalid_data("invalid glyph/advance bit width"));
+        }
+
         let mut records = vec![];
         while let Some(record) = self.read_text_record(num_glyph_bits, num_advance_bits, version)? {
             records.push(record);
