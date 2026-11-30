@@ -402,6 +402,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "bitter"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2c0e47498147b8c7df046db864c63b6d39c9536e17492d74ec32465421feb38"
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5762,7 +5768,7 @@ name = "swf"
 version = "0.4.0"
 dependencies = [
  "bitflags 2.13.2",
- "bitstream-io",
+ "bitter",
  "encoding_rs",
  "enum-map",
  "flate2",

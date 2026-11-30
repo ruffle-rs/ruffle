@@ -4,7 +4,7 @@ use crate::{
     tag_code::TagCode,
     types::*,
 };
-use bitstream_io::BitWrite;
+use bitter::{BigEndianWriter, BitWriter as TBitWriter};
 use std::cmp::max;
 use std::io::{self, Write};
 
@@ -164,7 +164,7 @@ pub trait SwfWriteExt {
 }
 
 pub(crate) struct BitWriter<W: Write> {
-    bits: bitstream_io::BitWriter<W, bitstream_io::BigEndian>,
+    bits: BigEndianWriter<W>,
 }
 
 impl<W: Write> BitWriter<W> {
@@ -177,64 +177,53 @@ impl<W: Write> BitWriter<W> {
     /// a *c*ompile-*t*ime constant. This should be more efficient.
     #[inline]
     pub(crate) fn write_ubits_ct<const NUM_BITS: u32>(&mut self, n: u32) -> io::Result<()> {
-        if NUM_BITS > 0 {
-            self.bits.write::<NUM_BITS, u32>(n)
-        } else {
-            Ok(())
-        }
+        const { assert!(NUM_BITS <= u32::BITS) };
+        self.bits.write_bits(NUM_BITS, n.into())
     }
 
     /// If `num_bits` is a compile-time constant, consider `write_ubits_ct` instead.
     #[inline]
     pub(crate) fn write_ubits(&mut self, num_bits: u32, n: u32) -> io::Result<()> {
-        if num_bits > 0 {
-            self.bits.write_var(num_bits, n)
-        } else {
-            Ok(())
-        }
+        debug_assert!(num_bits <= u32::BITS);
+        self.bits.write_bits(num_bits, n.into())
     }
 
     #[inline]
     pub(crate) fn write_sbits(&mut self, num_bits: u32, n: i32) -> io::Result<()> {
-        if num_bits > 0 {
-            self.bits.write_signed_var(num_bits, n)
-        } else {
-            Ok(())
-        }
+        debug_assert!(num_bits <= i32::BITS);
+        self.bits.write_signed_bits(num_bits, n.into())
     }
 
     #[inline]
     pub(crate) fn write_sbits_fixed8(&mut self, num_bits: u32, n: Fixed8) -> io::Result<()> {
-        self.write_sbits(num_bits, n.get().into())
+        debug_assert!(num_bits <= u16::BITS);
+        self.bits.write_signed_bits(num_bits, n.get().into())
     }
 
     #[inline]
     pub(crate) fn write_sbits_twips(&mut self, num_bits: u32, twips: Twips) -> io::Result<()> {
-        self.write_sbits(num_bits, twips.get())
+        debug_assert!(num_bits <= i32::BITS);
+        self.bits.write_signed_bits(num_bits, twips.get().into())
     }
 
     #[inline]
     pub(crate) fn write_fbits(&mut self, num_bits: u32, n: Fixed16) -> io::Result<()> {
-        self.write_sbits(num_bits, n.get())
+        debug_assert!(num_bits <= i32::BITS);
+        self.bits.write_signed_bits(num_bits, n.get().into())
     }
 
     #[inline]
-    pub(crate) fn flush(&mut self) -> io::Result<()> {
-        self.bits.byte_align()
-    }
-
-    #[inline]
-    pub(crate) fn writer(&mut self) -> &mut W {
-        let _ = self.bits.flush();
-        self.bits.writer().unwrap()
+    pub(crate) fn writer(&mut self) -> io::Result<&mut W> {
+        // This aligns the writer to a byte boundary.
+        TBitWriter::flush(&mut self.bits)?;
+        Ok(self.bits.get_mut())
     }
 }
 
 impl<W: Write> Drop for BitWriter<W> {
     #[inline]
     fn drop(&mut self) {
-        let _ = self.flush();
-        let _ = self.bits.flush();
+        let _ = TBitWriter::flush(&mut self.bits);
     }
 }
 
@@ -258,7 +247,7 @@ impl<W: Write> Writer<W> {
     #[inline]
     pub(crate) fn bits(&mut self) -> BitWriter<&mut W> {
         BitWriter {
-            bits: bitstream_io::BitWriter::new(&mut self.output),
+            bits: BigEndianWriter::new(&mut self.output),
         }
     }
 
