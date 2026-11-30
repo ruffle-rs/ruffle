@@ -814,8 +814,6 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::FrameLabel(FrameLabel { label, is_anchor }) => {
-                // TODO: Assert proper version
-                let is_anchor = is_anchor && self.version >= 6;
                 let length = label.len() as u32 + if is_anchor { 2 } else { 1 };
                 self.write_tag_header(TagCode::FrameLabel, length)?;
                 self.write_string(label)?;
