@@ -1,0 +1,8 @@
+before dispose: filters=1
+after dispose: filter.mapBitmap=[object BitmapData]
+width: ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/get width()
+	at Test()
+applied disposed: filters=1
+fresh.mapBitmap=[object BitmapData]
+third filters=1
