@@ -1924,6 +1924,30 @@ mod tests {
         }
     }
 
+    /// Style counts of 0xff are followed by an extended count in all shape versions.
+    #[test]
+    fn shape_extended_style_counts() {
+        for version in 1..=4 {
+            let tag = Tag::DefineShape(Box::new(Shape {
+                version,
+                id: 1,
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                // Not written below DefineShape4, read as this.
+                flags: ShapeFlag::HAS_NON_SCALING_STROKES,
+                styles: ShapeStyles {
+                    fill_styles: vec![FillStyle::Color(Color::BLACK); 300],
+                    line_styles: vec![LineStyle::new(); 300],
+                },
+                shape: vec![],
+            }));
+            let mut buf = Vec::new();
+            Writer::new(&mut buf, 10).write_tag(&tag).unwrap();
+            let read_tag = crate::read::Reader::new(&buf, 10).read_tag().unwrap();
+            assert_eq!(read_tag, tag, "DefineShape version {version}");
+        }
+    }
+
     #[test]
     fn write_tag_without_end() {
         let mut buf = Vec::new();
