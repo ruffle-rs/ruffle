@@ -1,0 +1,10 @@
+false
+true
+true
+false
+true
+true
+true
+valueOf() called
+true
+true
