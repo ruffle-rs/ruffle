@@ -1,0 +1,5 @@
+before dispose: filters=1
+after dispose: filter.mapBitmap=[object Object] width=-1
+applied disposed: filters=1
+fresh.mapBitmap=[object Object] width=-1
+third filters=1

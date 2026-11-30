@@ -1,0 +1,14 @@
+num_ticks = 1
+known_failure.panic = "Dimension X is zero"
+
+[image_comparisons.output]
+tolerance = 1
+
+[player_options]
+with_renderer = { optional = false }
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
