@@ -497,11 +497,7 @@ impl<'a> Reader<'a> {
             }
             TagCode::EnableTelemetry => {
                 tag_reader.read_u16()?; // Reserved
-                let password_hash = if tag_reader.as_slice().is_empty() {
-                    &[]
-                } else {
-                    tag_reader.read_slice(32)?
-                };
+                let password_hash = tag_reader.read_slice_to_end();
                 Tag::EnableTelemetry { password_hash }
             }
             TagCode::ImportAssets => {
