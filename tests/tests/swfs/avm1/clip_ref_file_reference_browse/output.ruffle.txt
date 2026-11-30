@@ -1,0 +1,7 @@
+// clip reference as filter array
+true
+// clip reference as FileReferenceList filter array
+undefined
+// plain object with the same properties
+true
+Done
