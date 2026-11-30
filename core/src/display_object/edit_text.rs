@@ -1202,7 +1202,9 @@ impl<'gc> EditText<'gc> {
         } else {
             Color::GRAY
         };
-        let selection_box = context.transform_stack.transform().matrix
+        let transform = context.transform_stack.transform();
+        let color = &transform.color_transform * color;
+        let selection_box = transform.matrix
             * Matrix::create_box(
                 width.to_pixels() as f32,
                 height.to_pixels() as f32,
