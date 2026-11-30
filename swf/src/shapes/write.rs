@@ -162,8 +162,7 @@ impl<W: Write> Writer<W> {
                             "Only DefineShape2 and higher may change styles.",
                         ));
                     }
-                    bits.flush()?;
-                    let mut writer = Writer::new(bits.writer(), context.swf_version);
+                    let mut writer = Writer::new(bits.writer()?, context.swf_version);
                     let (num_fill_bits, num_line_bits) =
                         writer.write_shape_styles(new_styles, context.shape_version)?;
                     context.num_fill_bits = num_fill_bits;

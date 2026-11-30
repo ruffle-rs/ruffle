@@ -5,7 +5,7 @@ use crate::{
     tag_code::TagCode,
     types::*,
 };
-use bitstream_io::BitRead;
+use bitter::{BigEndianReader, BitReader as _};
 use simple_asn1::ASN1Block;
 
 use std::io::{self, Read};
@@ -266,73 +266,77 @@ fn make_lzma_reader<'a, R: Read + 'a>(
 }
 
 pub(crate) struct BitReader<'a> {
-    bits: bitstream_io::BitReader<&'a [u8], bitstream_io::BigEndian>,
+    bits: BigEndianReader<'a>,
 }
 
 impl<'a> BitReader<'a> {
     #[inline]
     pub(crate) fn new(data: &'a [u8]) -> Self {
         Self {
-            bits: bitstream_io::BitReader::new(data),
+            bits: BigEndianReader::new(data),
         }
+    }
+
+    #[inline(always)]
+    fn eof() -> io::Error {
+        io::Error::from(io::ErrorKind::UnexpectedEof)
     }
 
     #[inline]
     pub(crate) fn read_bit(&mut self) -> io::Result<bool> {
-        self.bits.read_bit()
+        self.bits.read_bit().ok_or_else(Self::eof)
     }
 
     /// A variant of `read_ubits` for when the number of bits to read is
     /// a *c*ompile-*t*ime constant. This should be more efficient.
     #[inline]
     pub(crate) fn read_ubits_ct<const NUM_BITS: u32>(&mut self) -> io::Result<u32> {
-        if NUM_BITS > 0 {
-            self.bits.read::<NUM_BITS, u32>()
-        } else {
-            Ok(0)
-        }
+        const { assert!(NUM_BITS <= u32::BITS) };
+        let v = self.bits.read_bits(NUM_BITS).ok_or_else(Self::eof)?;
+        Ok(v as u32)
     }
 
     /// If `num_bits` is a compile-time constant, consider `read_ubits_ct` instead.
     #[inline]
     pub(crate) fn read_ubits(&mut self, num_bits: u32) -> io::Result<u32> {
-        if num_bits > 0 {
-            self.bits.read_var(num_bits)
-        } else {
-            Ok(0)
-        }
+        debug_assert!(num_bits <= u32::BITS);
+        let v = self.bits.read_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(v as u32)
     }
 
     #[inline]
     pub(crate) fn read_sbits(&mut self, num_bits: u32) -> io::Result<i32> {
-        if num_bits > 0 {
-            self.bits.read_signed_var(num_bits)
-        } else {
-            Ok(0)
-        }
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(v as i32)
     }
 
     #[inline]
     pub(crate) fn read_sbits_fixed8(&mut self, num_bits: u32) -> io::Result<Fixed8> {
-        self.read_sbits(num_bits)
-            .map(|n| Fixed8::from_bits(n as i16))
+        debug_assert!(num_bits <= i16::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Fixed8::from_bits(v as i16))
     }
 
     #[inline]
     pub(crate) fn read_sbits_twips(&mut self, num_bits: u32) -> io::Result<Twips> {
-        self.read_sbits(num_bits).map(Twips::new)
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Twips::new(v as i32))
     }
 
     #[inline]
     pub(crate) fn read_fbits(&mut self, num_bits: u32) -> io::Result<Fixed16> {
-        self.read_sbits(num_bits).map(Fixed16::from_bits)
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Fixed16::from_bits(v as i32))
     }
 
     #[inline]
     pub(crate) fn bytes_mut(&mut self) -> impl DerefMut<Target = &'a [u8]> {
-        self.bits.byte_align();
-        let bytes = *self.bits.reader().unwrap();
-        DropGuard::new(bytes, |b| *self.bits.reader().unwrap() = b)
+        let remainder = self.bits.remainder().data();
+        // Copy back the new (byte-aligned) reader position when dropped.
+        DropGuard::new(remainder, |rem| self.bits = BigEndianReader::new(rem))
     }
 }
 
@@ -388,8 +392,9 @@ impl<'a> Reader<'a> {
     }
 
     pub(crate) fn bits(&mut self) -> impl DerefMut<Target = BitReader<'a>> + '_ {
-        DropGuard::new(BitReader::new(self.input), |mut bits| {
-            self.input = *bits.bytes_mut();
+        DropGuard::new(BitReader::new(self.input), |bits| {
+            // Copy back the new (byte-aligned) reader position when dropped.
+            self.input = bits.bits.remainder().data();
         })
     }
 
