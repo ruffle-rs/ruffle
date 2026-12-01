@@ -67,7 +67,7 @@ num-bigint = "0.4"
 unicode-segmentation = "1.13.3"
 id3 = "1.17.0"
 either = "1.16.0"
-chardetng = "0.1.17"
+chardetng = "1.0.0"
 tracy-client = { version = "0.18.4", optional = true, default-features = false }
 itertools = "0.15.0"
 memchr = "2.8.3"
