@@ -1,0 +1,10 @@
+mouseDown in A target only: target=TargetA
+mouseDown in A overlay: target=TargetA
+mouseDown in B drawing: target=null
+mouseDown in B hit area: target=null
+mouseDown in B hit area in stage space: target=null
+mouseDown in C target only: target=TargetC
+mouseDown in C child: target=ChildC
+mouseDown in D child: target=TargetD
+mouseDown in E hit area: target=OverlayE
+mouseDown in E drawing: target=null

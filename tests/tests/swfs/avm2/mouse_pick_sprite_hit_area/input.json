@@ -1,0 +1,232 @@
+[
+  {
+    "type": "MouseMove",
+    "pos": [
+      130,
+      10
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      130,
+      10
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      130,
+      10
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      180,
+      60
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      180,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      180,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      265,
+      60
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      265,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      265,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      325,
+      60
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      325,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      325,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      85,
+      60
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      85,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      85,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      370,
+      10
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      370,
+      10
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      370,
+      10
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      420,
+      60
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      420,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      420,
+      60
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      180,
+      180
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      180,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      180,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      265,
+      180
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      265,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      265,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      325,
+      180
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      325,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      325,
+      180
+    ],
+    "btn": "Left"
+  }
+]
