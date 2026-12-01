@@ -2024,8 +2024,11 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // The same as normal equality but types must match
         let a = self.context.avm1.pop();
         let b = self.context.avm1.pop();
-        let result = a == b;
+
+        let result = a.strict_eq(b, self);
+
         self.context.avm1.push(result.into());
+
         Ok(FrameControl::Continue)
     }
 
