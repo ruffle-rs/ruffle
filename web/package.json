@@ -37,9 +37,9 @@
         "jiti": "^2.7.0",
         "mocha": "^12.0.3",
         "prettier": "^3.9.10",
-        "stylelint": "^17.16.0",
-        "stylelint-config-standard": "^40.0.0",
-        "stylelint-prettier": "^5.0.3",
+        "stylelint": "^18.1.0",
+        "stylelint-config-standard": "^41.1.0",
+        "stylelint-prettier": "^5.1.0",
         "typedoc-plugin-mdn-links": "^5.1.1",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.71.2",
@@ -56,9 +56,9 @@
         "test": "npm test --workspaces --if-present",
         "wdio": "npm run wdio --workspaces --if-present --",
         "docs": "npm run docs --workspaces --if-present",
-        "lint": "npm run checkTypes --workspaces --if-present --include-workspace-root && eslint . && stylelint **.css",
+        "lint": "npm run checkTypes --workspaces --if-present --include-workspace-root && eslint . && stylelint \"**/*.css\"",
         "checkTypes": "tsc --noemit",
-        "format": "eslint . --fix && stylelint --fix **.css",
+        "format": "eslint . --fix && stylelint --fix \"**/*.css\"",
         "version-seal": "cross-env ENABLE_VERSION_SEAL=true node packages/core/tools/set_version.ts"
     }
 }
