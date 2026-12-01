@@ -1,0 +1,1 @@
+canvas device text scale render ready
