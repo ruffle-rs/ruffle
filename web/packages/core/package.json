@@ -19,15 +19,15 @@
         "checkTypes": "tsc --noemit && tsc --noemit -p tools"
     },
     "dependencies": {
-        "wasm-feature-detect": "^1.9.0"
+        "wasm-feature-detect": "^1.10.1"
     },
     "devDependencies": {
         "@fluent/bundle": "^0.19.1",
         "@fluent/langneg": "^0.7.0",
-        "@tsconfig/strictest": "^2.0.8",
+        "@tsconfig/strictest": "^2.0.9",
         "@types/jsdom": "^30.0.0",
         "@types/mocha": "^10.0.10",
-        "autoprefixer": "^10.6.1",
+        "autoprefixer": "^10.7.1",
         "cssnano": "^9.9.0",
         "cssnano-preset-advanced": "^10.0.0",
         "esbuild": "^0.28.2",
