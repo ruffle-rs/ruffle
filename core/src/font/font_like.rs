@@ -15,6 +15,9 @@ pub struct EvalParameters {
     /// after normal or kerned glyph advances are applied.
     pub letter_spacing: Twips,
 
+    /// Stage pixels per local pixel for device-font advances.
+    pub device_font_scale: f64,
+
     /// Whether to allow use of font-provided kerning metrics.
     ///
     /// Fonts can optionally add or remove additional spacing between specific
@@ -29,11 +32,12 @@ pub struct EvalParameters {
 impl EvalParameters {
     /// Convert the formatting on a text span over to font evaluation
     /// parameters.
-    pub fn from_span(span: &TextSpan) -> Self {
+    pub fn from_span(span: &TextSpan, device_font_scale: f64) -> Self {
         let color = swf::Color::from_rgb(span.font.color.to_rgb(), 0xFF);
         Self {
             height: Twips::from_pixels(span.font.size),
             letter_spacing: Twips::from_pixels(span.font.letter_spacing),
+            device_font_scale,
             kerning: span.font.kerning,
             color,
         }
@@ -92,8 +96,19 @@ pub trait FontLike<'gc> {
         &self,
         text: &WStr, // TODO: take an `IntoIterator<Item=char>`, to not depend on string representation?
         params: EvalParameters,
-        mut glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
+        glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
     ) {
+        self.evaluate_with_device_positions(text, params, None, glyph_func);
+    }
+
+    /// Optionally retain device glyph endpoints in stage pixels before rounding to local twips.
+    fn evaluate_with_device_positions(
+        &self,
+        text: &WStr,
+        params: EvalParameters,
+        mut device_end_positions: Option<&mut Vec<f64>>,
+        mut glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
+    ) -> f64 {
         let mut transform: Transform = Default::default();
         transform.color_transform.set_mult_color(params.color);
 
@@ -106,14 +121,26 @@ pub trait FontLike<'gc> {
             .map(|(pos, c)| (pos, c.unwrap_or(char::REPLACEMENT_CHARACTER)))
             .peekable();
 
-        let kerning_enabled =
-            self.has_kerning_info() && (self.font_type().is_device() || params.kerning);
+        let font_type = self.font_type();
+        let kerning_enabled = self.has_kerning_info() && (font_type.is_device() || params.kerning);
+        let device_font = font_type == FontType::Device;
+        let device_font_scale = params.device_font_scale;
+        let twips_per_pixel = f64::from(Twips::TWIPS_PER_PIXEL);
+        let device_height = (params.height.to_pixels() * device_font_scale).round_ties_even();
+        let device_letter_spacing = if device_font_scale == 1.0 {
+            params.letter_spacing.round_to_pixel_ties_even().to_pixels()
+        } else {
+            let stage_twips = f64::from(params.letter_spacing.get()) * device_font_scale;
+            (stage_twips.trunc() / twips_per_pixel).round_ties_even()
+        };
 
         let mut x = Twips::ZERO;
+        let mut device_x = 0.0;
         while let Some((pos, c)) = char_indices.next() {
             if let Some(resolution) = self.resolve_glyph(c) {
                 let glyph = resolution.glyph;
-                let scale = params.height.get() as f32 / resolution.font.scale();
+                let font_scale = resolution.font.scale();
+                let scale = params.height.get() as f32 / font_scale;
                 let mut advance = glyph.advance();
                 if kerning_enabled {
                     let next_char = char_indices.peek().map(|(_, ch)| *ch);
@@ -122,16 +149,29 @@ pub trait FontLike<'gc> {
                         .unwrap_or_default();
                     advance += kerning;
                 }
-                let twips_advance = if self.font_type() == FontType::Device {
-                    let unspaced_advance =
-                        round_to_pixel(Twips::new((advance.get() as f32 * scale) as i32));
-                    let spaced_advance =
-                        unspaced_advance + params.letter_spacing.round_to_pixel_ties_even();
-                    if spaced_advance > Twips::ZERO {
+                let twips_advance = if device_font {
+                    let unspaced_advance = if device_font_scale == 1.0
+                        && params.height == params.height.trunc_to_pixel()
+                    {
+                        round_to_pixel(Twips::new((advance.get() as f32 * scale) as i32))
+                            .to_pixels()
+                    } else {
+                        let stage_advance =
+                            f64::from(advance.get()) * device_height / f64::from(font_scale);
+                        ((stage_advance * twips_per_pixel).trunc() / twips_per_pixel).round()
+                    };
+                    let spaced_advance = unspaced_advance + device_letter_spacing;
+                    device_x += if spaced_advance > 0.0 {
                         spaced_advance
                     } else {
                         unspaced_advance
-                    }
+                    };
+
+                    // Convert the cumulative position, so twip rounding in local
+                    // coordinates does not accumulate once per glyph.
+                    let next_x =
+                        Twips::new((device_x / device_font_scale * twips_per_pixel).round() as i32);
+                    next_x - x
                 } else {
                     Twips::new((advance.get() as f32 * scale) as i32) + params.letter_spacing
                 };
@@ -154,7 +194,11 @@ pub trait FontLike<'gc> {
                 // other than rendering the font, e.g. measurement, iterating over characters.
                 glyph_func(pos, &transform, Glyph::empty(c).as_ref(), Twips::ZERO, x);
             }
+            if let Some(positions) = device_end_positions.as_mut() {
+                positions.push(device_x);
+            }
         }
+        device_x
     }
 
     /// Measure a particular string's width.

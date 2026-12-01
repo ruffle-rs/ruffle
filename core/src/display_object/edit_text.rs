@@ -121,6 +121,7 @@ pub struct EditTextData<'gc> {
 
     /// The calculated layout.
     layout: RefLock<Layout<'gc>>,
+    layout_device_font_scale: Cell<f64>,
 
     /// Style sheet used when parsing HTML.
     style_sheet: Lock<EditTextStyleSheet<'gc>>,
@@ -335,6 +336,7 @@ impl<'gc> EditText<'gc> {
                 border_color: Cell::new(Color::BLACK),
                 object: Lock::new(None),
                 layout: RefLock::new(Default::default()),
+                layout_device_font_scale: Cell::new(1.0),
                 bounds: Cell::new(*swf_tag.bounds()),
                 autosize_lazy_bounds: Cell::new(None),
                 autosize: Cell::new(autosize),
@@ -794,6 +796,62 @@ impl<'gc> EditText<'gc> {
         m.d / m.a
     }
 
+    fn axis_aligned_device_font_matrix(self) -> Option<Matrix> {
+        if !self.is_device_font() || self.is_fte() {
+            return None;
+        }
+
+        let matrix = self.local_to_global_matrix();
+        let Matrix { a, b, c, d, .. } = matrix;
+        if a.is_finite() && a > 0.0 && d.is_finite() && d > 0.0 && b == 0.0 && c == 0.0 {
+            Some(matrix)
+        } else {
+            None
+        }
+    }
+
+    fn device_font_fixed_scale(scale: f32) -> f64 {
+        // Flash uses 16.16 scale coefficients for device text measurements.
+        const FIXED_ONE: f64 = 65536.0;
+        let scale = f64::from(scale);
+        let fixed_scale = (scale * FIXED_ONE).trunc() / FIXED_ONE;
+        if fixed_scale > 0.0 {
+            fixed_scale
+        } else {
+            scale
+        }
+    }
+
+    fn device_font_layout_scale(self) -> f64 {
+        self.axis_aligned_device_font_matrix()
+            .map_or(1.0, |matrix| Self::device_font_fixed_scale(matrix.d))
+    }
+
+    pub(crate) fn ensure_device_font_layout(self, context: &mut dyn LayoutContext<'gc>) {
+        let scale = self.device_font_layout_scale();
+        if self.0.layout_device_font_scale.get() != scale {
+            let scroll = self.scroll();
+            let hscroll = self.hscroll();
+            let autosize_bounds = self.0.autosize_lazy_bounds.get();
+            self.relayout(context);
+
+            // In AVM1, scaling updates device text metrics while preserving the
+            // autosize bounds calculated for the field.
+            if !self.movie().is_action_script_3() {
+                self.0.autosize_lazy_bounds.set(autosize_bounds);
+            }
+
+            self.0.scroll.set(scroll.min(self.maxscroll()));
+            self.0.hscroll.set(hscroll.min(self.maxhscroll()));
+        }
+    }
+
+    pub(crate) fn ensure_autosize_layout(self, context: &mut UpdateContext<'gc>) {
+        if self.autosize() != AutoSizeMode::None {
+            self.ensure_device_font_layout(context);
+        }
+    }
+
     /// Returns the matrix for transforming from layout
     /// coordinate space into this object's local space.
     fn layout_to_local_matrix(self) -> Matrix {
@@ -914,12 +972,15 @@ impl<'gc> EditText<'gc> {
             is_input: !self.0.flags.get().contains(EditTextFlag::READ_ONLY),
             is_word_wrap,
             font_type: self.0.font_type(),
+            device_font_scale: self.device_font_layout_scale(),
         };
+        let device_font_scale = layout_params.device_font_scale;
         let new_layout =
             html::lower_from_text_spans(&text_spans, context, layout_params, content_width);
         drop(text_spans);
 
         unlock!(Gc::write(context.gc(), self.0), EditTextData, layout).replace(new_layout);
+        self.0.layout_device_font_scale.set(device_font_scale);
         // reset scroll
         self.0.hscroll.set(0.0);
         self.0.scroll.set(1);
@@ -987,7 +1048,8 @@ impl<'gc> EditText<'gc> {
     /// Measure the width and height of the `EditText`'s current text load.
     ///
     /// The returned tuple should be interpreted as width, then height.
-    pub fn measure_text(self, _context: &mut UpdateContext<'gc>) -> (Twips, Twips) {
+    pub fn measure_text(self, context: &mut UpdateContext<'gc>) -> (Twips, Twips) {
+        self.ensure_device_font_layout(context);
         let text_size = self.0.layout.borrow().text_size();
         let text_size = self.layout_to_local_matrix() * text_size;
         (text_size.width(), text_size.height())
@@ -1292,6 +1354,26 @@ impl<'gc> EditText<'gc> {
             let descent = metrics.descent(params.height());
             let caret_height = ascent + descent;
             let mut caret_x = Twips::ZERO;
+            let box_matrix = context.transform_stack.transform().matrix;
+            let device_positions = match lbox.content() {
+                LayoutContent::Text {
+                    device_end_positions,
+                    device_origin_residual,
+                    ..
+                } if params.device_font_scale != 1.0
+                    && !context.is_offscreen
+                    && box_matrix.a > 0.0
+                    && box_matrix.b == 0.0
+                    && box_matrix.c == 0.0 =>
+                {
+                    device_end_positions
+                        .as_deref()
+                        .map(|positions| (positions, *device_origin_residual))
+                }
+                _ => None,
+            };
+            let mut glyph_index = 0_usize;
+
             font.evaluate(
                 text,
                 params,
@@ -1309,9 +1391,24 @@ impl<'gc> EditText<'gc> {
                         } else {
                             context.transform_stack.push(transform);
                         }
+                        if let Some((positions, origin_residual)) = device_positions {
+                            let stage_x = glyph_index
+                                .checked_sub(1)
+                                .and_then(|index| positions.get(index))
+                                .copied()
+                                .unwrap_or_default();
+                            let render_scale =
+                                f64::from(box_matrix.a) / params.device_font_scale;
+                            let render_x =
+                                box_matrix.tx.to_pixels() + (origin_residual + stage_x) * render_scale;
+                            context.transform_stack.set_translation_x(Twips::new(
+                                (render_x * f64::from(Twips::TWIPS_PER_PIXEL)).round() as i32,
+                            ));
+                        }
                         glyph.render(context);
                         context.transform_stack.pop();
                     }
+                    glyph_index += 1;
 
                     // Update caret position
                     if let Some(caret) = caret {
@@ -1585,6 +1682,7 @@ impl<'gc> EditText<'gc> {
         programmatic: bool,
         context: &mut UpdateContext<'gc>,
     ) -> bool {
+        self.ensure_device_font_layout(context);
         // derived experimentally. Not exact: overflows somewhere above 767100486418432.9
         // Checked in SWF 6, AVM1. Same in AVM2.
         const SCROLL_OVERFLOW_LIMIT: f64 = 767100486418433.0;
@@ -2428,12 +2526,29 @@ impl<'gc> EditText<'gc> {
 
         let line = layout.lines().get(line_index)?;
         let bounds = line.char_bounds(position)?;
-        let bounds = self.layout_to_local_matrix() * bounds;
+        let mut bounds = self.layout_to_local_matrix() * bounds;
 
         // FP does not apply hscroll to char boundaries, so just revert it.
         // TODO Check if that's fixed in versions newer than 32.
-        let bounds =
-            Matrix::translate(Twips::from_pixels(self.0.hscroll.get()), Twips::ZERO) * bounds;
+        bounds = Matrix::translate(Twips::from_pixels(self.0.hscroll.get()), Twips::ZERO) * bounds;
+
+        if let Some(stage_matrix) = self.axis_aligned_device_font_matrix()
+            && (stage_matrix.a != 1.0 || stage_matrix.d != 1.0)
+            && let Some((left, right)) = line.device_char_x_bounds(position)
+        {
+            let scale_x = Self::device_font_fixed_scale(stage_matrix.a);
+            let stage_gutter = (Self::GUTTER.to_pixels() * scale_x).round_ties_even();
+            let origin = self.0.bounds.get().x_min;
+            let to_local = |x: f64| {
+                origin
+                    + Twips::new(
+                        ((stage_gutter + x) / scale_x * f64::from(Twips::TWIPS_PER_PIXEL)).round()
+                            as i32,
+                    )
+            };
+            bounds.x_min = to_local(left);
+            bounds.x_max = to_local(right);
+        }
         Some(bounds)
     }
 
@@ -2675,6 +2790,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
     }
 
     fn render_self(self, context: &mut RenderContext<'_, 'gc>) {
+        self.ensure_device_font_layout(context);
         self.apply_autosize_bounds();
 
         if !context.is_offscreen
@@ -2997,6 +3113,7 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
         context: &mut UpdateContext<'gc>,
         event: ClipEvent<'gc>,
     ) -> ClipEventResult {
+        self.ensure_device_font_layout(context);
         if let ClipEvent::MouseWheel { delta } = event {
             let scrolled = if self.is_mouse_wheel_enabled() {
                 let new_scroll = self.scroll() as f64 - delta.lines();
@@ -3073,6 +3190,7 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
             return None;
         }
 
+        self.ensure_device_font_layout(context);
         // The text is hovered if the mouse is over any child nodes.
         if self.visible()
             && self.mouse_enabled()
@@ -3096,6 +3214,7 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
             return Avm2MousePick::Miss;
         }
 
+        self.ensure_device_font_layout(context);
         // The text is hovered if the mouse is over any child nodes.
         if self.visible() && self.hit_test_shape(context, point, HitTestOptions::MOUSE_PICK) {
             // Note - for mouse-enabled selectable text, we consider this to be a hit (which

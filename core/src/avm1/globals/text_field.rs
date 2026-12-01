@@ -687,8 +687,9 @@ pub fn set_type<'gc>(
 
 pub fn hscroll<'gc>(
     this: EditText<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
+    this.ensure_device_font_layout(activation.context);
     Ok(this.hscroll().into())
 }
 
@@ -699,6 +700,7 @@ pub fn set_hscroll<'gc>(
 ) -> Result<(), Error<'gc>> {
     // SWF v8 and earlier has the simple clamping behaviour below. SWF v9+ is much more complicated. See #4634.
     let hscroll_pixels = value.coerce_to_i32(activation)? as f64;
+    this.ensure_device_font_layout(activation.context);
     let clamped = hscroll_pixels.clamp(0.0, this.maxhscroll());
     this.set_hscroll(clamped);
     Ok(())
@@ -706,15 +708,17 @@ pub fn set_hscroll<'gc>(
 
 pub fn maxhscroll<'gc>(
     this: EditText<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
+    this.ensure_device_font_layout(activation.context);
     Ok(this.maxhscroll().into())
 }
 
 pub fn scroll<'gc>(
     this: EditText<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
+    this.ensure_device_font_layout(activation.context);
     Ok(Value::from_usize_lossy(this.scroll()))
 }
 
@@ -730,8 +734,9 @@ pub fn set_scroll<'gc>(
 
 pub fn maxscroll<'gc>(
     this: EditText<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
+    this.ensure_device_font_layout(activation.context);
     Ok(Value::from_usize_lossy(this.maxscroll()))
 }
 

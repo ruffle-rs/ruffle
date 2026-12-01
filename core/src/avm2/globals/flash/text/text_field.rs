@@ -1179,7 +1179,7 @@ pub fn set_sharpness<'gc>(
 }
 
 pub fn get_num_lines<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1189,6 +1189,7 @@ pub fn get_num_lines<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(Value::from_usize_lossy(this.layout_lines()));
     }
 
@@ -1214,6 +1215,7 @@ pub fn get_line_metrics<'gc>(
         return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
+    this.ensure_device_font_layout(activation.context);
     let metrics = this.line_metrics(line_num as usize);
 
     let Some(metrics) = metrics else {
@@ -1253,6 +1255,7 @@ pub fn get_line_length<'gc>(
         return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
+    this.ensure_device_font_layout(activation.context);
     if let Some(length) = this.line_length(line_num as usize) {
         Ok(Value::from_usize_lossy(length))
     } else {
@@ -1272,6 +1275,7 @@ pub fn get_line_text<'gc>(
         .and_then(|this| this.as_edit_text())
     {
         let line_num = args.get_i32(0);
+        this.ensure_device_font_layout(activation.context);
         return if let Some(text) = this.line_text(line_num as usize) {
             Ok(AvmString::new(activation.gc(), text).into())
         } else {
@@ -1301,6 +1305,7 @@ pub fn get_line_offset<'gc>(
         return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
+    this.ensure_device_font_layout(activation.context);
     if let Some(offset) = this.line_offset(line_num as usize) {
         Ok(Value::from_usize_lossy(offset))
     } else {
@@ -1309,7 +1314,7 @@ pub fn get_line_offset<'gc>(
 }
 
 pub fn get_bottom_scroll_v<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1319,6 +1324,7 @@ pub fn get_bottom_scroll_v<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(Value::from_usize_lossy(this.bottom_scroll()));
     }
 
@@ -1326,7 +1332,7 @@ pub fn get_bottom_scroll_v<'gc>(
 }
 
 pub fn get_max_scroll_v<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1336,6 +1342,7 @@ pub fn get_max_scroll_v<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(Value::from_usize_lossy(this.maxscroll()));
     }
 
@@ -1343,7 +1350,7 @@ pub fn get_max_scroll_v<'gc>(
 }
 
 pub fn get_max_scroll_h<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1353,6 +1360,7 @@ pub fn get_max_scroll_h<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(this.maxhscroll().into());
     }
 
@@ -1360,7 +1368,7 @@ pub fn get_max_scroll_h<'gc>(
 }
 
 pub fn get_scroll_v<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1370,6 +1378,7 @@ pub fn get_scroll_v<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(Value::from_usize_lossy(this.scroll()));
     }
 
@@ -1395,7 +1404,7 @@ pub fn set_scroll_v<'gc>(
 }
 
 pub fn get_scroll_h<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1405,6 +1414,7 @@ pub fn get_scroll_h<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
+        this.ensure_device_font_layout(activation.context);
         return Ok(this.hscroll().into());
     }
 
@@ -1412,7 +1422,7 @@ pub fn get_scroll_h<'gc>(
 }
 
 pub fn set_scroll_h<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1426,6 +1436,7 @@ pub fn set_scroll_h<'gc>(
         // This is incorrect, SWFv9 uses more complex behavior and AS3 can only
         // be present in v9 SWFs.
         let input = args.get_i32(0);
+        this.ensure_device_font_layout(activation.context);
         let clamped = input.abs().min(this.maxhscroll() as i32);
         this.set_hscroll(clamped as f64);
     }
@@ -1587,7 +1598,7 @@ pub fn get_text_runs<'gc>(
 }
 
 pub fn get_line_index_of_char<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1606,6 +1617,7 @@ pub fn get_line_index_of_char<'gc>(
         return Ok(Value::Number(-1f64));
     }
 
+    this.ensure_device_font_layout(activation.context);
     if let Some(line) = this.line_index_of_char(index as usize) {
         Ok(Value::from_usize_lossy(line))
     } else {
@@ -1614,7 +1626,7 @@ pub fn get_line_index_of_char<'gc>(
 }
 
 pub fn get_char_index_at_point<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1631,6 +1643,7 @@ pub fn get_char_index_at_point<'gc>(
     let x = args.get_f64(0) + 1.0;
     let y = args.get_f64(1);
 
+    this.ensure_device_font_layout(activation.context);
     if let Some(index) = this.char_index_at_point(Point::from_pixels(x, y)) {
         Ok(Value::from_usize_lossy(index))
     } else {
@@ -1639,7 +1652,7 @@ pub fn get_char_index_at_point<'gc>(
 }
 
 pub fn get_line_index_at_point<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -1656,6 +1669,7 @@ pub fn get_line_index_at_point<'gc>(
     let x = args.get_f64(0) + 1.0;
     let y = args.get_f64(1);
 
+    this.ensure_device_font_layout(activation.context);
     if let Some(index) = this.line_index_at_point(Point::from_pixels(x, y)) {
         Ok(Value::from_usize_lossy(index))
     } else {
@@ -1734,6 +1748,7 @@ pub fn get_char_boundaries<'gc>(
         return Ok(Value::Null);
     }
 
+    this.ensure_device_font_layout(activation.context);
     let Some(bounds) = this.char_bounds(char_index as usize) else {
         return Ok(Value::Null);
     };

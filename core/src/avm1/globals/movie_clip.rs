@@ -1464,8 +1464,10 @@ fn get_bounds<'gc>(
             }
         }
 
-        let bounds = movie_clip.bounds(BoundsMode::Script);
-        let out_bounds = if DisplayObject::ptr_eq(movie_clip.into(), target) {
+        let object: DisplayObject<'gc> = movie_clip.into();
+        object.refresh_autosize_layout(activation.context);
+        let bounds = object.bounds(BoundsMode::Script);
+        let out_bounds = if DisplayObject::ptr_eq(object, target) {
             // Getting the clips bounds in its own coordinate space; no AABB transform needed.
             bounds
         } else {

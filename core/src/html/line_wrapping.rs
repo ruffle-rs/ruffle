@@ -46,8 +46,27 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
     params: EvalParameters,
     width: Twips,
     offset: Twips,
-    mut is_start_of_line: bool,
+    is_start_of_line: bool,
     swf_version: u8,
+) -> Option<usize> {
+    wrap_line_with_measure(
+        text,
+        f64::from((width - offset).get()),
+        is_start_of_line,
+        false,
+        swf_version,
+        |word| f64::from(font.measure(word, params).get()),
+    )
+}
+
+/// Find a breakpoint using widths in a single coordinate space.
+pub(crate) fn wrap_line_with_measure(
+    text: &WStr,
+    mut remaining_width: f64,
+    mut is_start_of_line: bool,
+    continues_first_word: bool,
+    swf_version: u8,
+    measure: impl Fn(&WStr) -> f64,
 ) -> Option<usize> {
     let swf8 = swf_version >= 8;
 
@@ -55,8 +74,7 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
         return None;
     }
 
-    let mut remaining_width = width - offset;
-    if remaining_width < Twips::ZERO {
+    if remaining_width < 0.0 {
         if swf8 {
             // If even 1st char doesn't fit, let's write _anything_.
             return Some(1);
@@ -110,25 +128,26 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
         let trimmed_word_end = word_start + trimmed_word.len();
         last_stop = trimmed_word_end;
 
-        let measure = font.measure(trimmed_word, params);
+        let word_width = measure(trimmed_word);
 
-        if measure <= remaining_width {
+        if word_width <= remaining_width {
             //Space remains for our current word, move up the word pointer.
             line_end = word_end;
 
             is_start_of_line = false;
 
-            remaining_width -= measure;
+            remaining_width -= word_width;
         } else {
-            if is_start_of_line {
-                //Failsafe: we get a word wider than the field, break anywhere.
+            if is_start_of_line || (continues_first_word && i == 0) {
+                // Break an oversized first word at the last character that fits,
+                // even when earlier characters belong to a different format span.
 
                 assert_eq!(i, 0);
                 assert_eq!(word_start, 0);
 
                 let mut last_fitting_end = 0;
                 for (frag_end, _) in trimmed_word.char_indices() {
-                    let width = font.measure(&trimmed_word[..frag_end], params);
+                    let width = measure(&trimmed_word[..frag_end]);
                     if width > remaining_width {
                         break;
                     }
@@ -138,7 +157,9 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
 
                 if swf8 {
                     // If even 1st char doesn't fit, let's write _anything_.
-                    line_end = line_end.max(1);
+                    if is_start_of_line {
+                        line_end = line_end.max(1);
+                    }
                 } else {
                     // If result has <= 1 char, give up on wrapping.
                     if line_end <= 1 {
@@ -157,7 +178,7 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
 // IMO way more readable the way it is rn
 #[allow(clippy::if_same_then_else)]
 #[allow(clippy::collapsible_if)]
-fn find_allowed_breaks(text: &WStr, swf8: bool) -> Vec<usize> {
+pub(crate) fn find_allowed_breaks(text: &WStr, swf8: bool) -> Vec<usize> {
     // note: FP probably handles bad utf16 in some universal way
     const FALLBACK: char = char::REPLACEMENT_CHARACTER;
 
@@ -207,6 +228,7 @@ mod tests {
         EvalParameters {
             height,
             letter_spacing,
+            device_font_scale: 1.0,
             kerning,
             color: swf::Color::BLACK,
         }
@@ -229,6 +251,67 @@ mod tests {
                     .unwrap();
             callback(mc, device_font);
         })
+    }
+
+    #[test]
+    fn scaled_device_font_advances_match_effective_font_size() {
+        with_device_font(|_, font| {
+            let text = WStr::from_units(b"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii");
+            let mut scaled =
+                eval_parameters_from_parts(Twips::from_pixels_i32(17), Twips::ZERO, false);
+            for scale in [0.9_f64, 1.0, 1.2] {
+                scaled.device_font_scale = scale;
+                let direct = eval_parameters_from_parts(
+                    Twips::from_pixels((17.0 * scale).round()),
+                    Twips::ZERO,
+                    false,
+                );
+                let direct_width = font.measure(text, direct).to_pixels();
+                let scaled_width = font.measure(text, scaled).to_pixels() * scale;
+                assert!((scaled_width - direct_width).abs() <= 0.05);
+            }
+        });
+    }
+
+    #[test]
+    fn fractional_device_font_advances_match_effective_font_size() {
+        with_device_font(|_, font| {
+            let text = WStr::from_units(b"device text");
+            for raw_height in [340, 341, 349, 359, 360] {
+                let height = Twips::new(raw_height);
+                let mut params = eval_parameters_from_parts(height, Twips::ZERO, false);
+                for scale in [0.999_f64, 1.0, 1.001, 1.2] {
+                    params.device_font_scale = scale;
+                    let direct = eval_parameters_from_parts(
+                        Twips::from_pixels((height.to_pixels() * scale).round()),
+                        Twips::ZERO,
+                        false,
+                    );
+                    let scaled_width = font.measure(text, params).to_pixels() * scale;
+                    let direct_width = font.measure(text, direct).to_pixels();
+                    assert!((scaled_width - direct_width).abs() <= 0.05);
+                }
+            }
+        });
+    }
+
+    #[test]
+    fn large_device_font_scale_does_not_overflow_stage_advances() {
+        with_device_font(|_, font| {
+            let letters = [b'i'; 256];
+            let text = WStr::from_units(&letters);
+            let mut params =
+                eval_parameters_from_parts(Twips::from_pixels_i32(17), Twips::ZERO, false);
+
+            params.device_font_scale = 10_000.0;
+            let expected_width = font.measure(text, params).to_pixels();
+
+            params.device_font_scale = 1_000_000.0;
+            let width = font.measure(text, params).to_pixels();
+
+            assert!(expected_width > 0.0);
+            assert!((width - expected_width).abs() <= 0.05);
+        });
     }
 
     #[test]

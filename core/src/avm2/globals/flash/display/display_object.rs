@@ -88,13 +88,14 @@ pub fn set_alpha<'gc>(
 
 /// Implements `height`'s getter.
 pub fn get_height<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
+        dobj.refresh_autosize_layout(activation.context);
         return Ok(dobj.height().into());
     }
 
@@ -193,13 +194,14 @@ pub fn set_scale_y<'gc>(
 
 /// Implements `width`'s getter.
 pub fn get_width<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
+        dobj.refresh_autosize_layout(activation.context);
         return Ok(dobj.width().into());
     }
 
@@ -1047,6 +1049,7 @@ pub fn get_bounds<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
+        dobj.refresh_autosize_layout(activation.context);
         let target = args
             .try_get_object(0)
             .and_then(|o| o.as_display_object())
@@ -1067,6 +1070,7 @@ pub fn get_rect<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
+        dobj.refresh_autosize_layout(activation.context);
         let target = args
             .try_get_object(0)
             .and_then(|o| o.as_display_object())

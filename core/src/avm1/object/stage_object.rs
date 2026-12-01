@@ -446,7 +446,8 @@ fn set_visible<'gc>(
     Ok(())
 }
 
-fn width<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+fn width<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    this.refresh_autosize_layout(activation.context);
     this.width().into()
 }
 
@@ -461,7 +462,8 @@ fn set_width<'gc>(
     Ok(())
 }
 
-fn height<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+fn height<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    this.refresh_autosize_layout(activation.context);
     this.height().into()
 }
 

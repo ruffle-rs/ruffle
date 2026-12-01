@@ -33,6 +33,11 @@ impl TransformStack {
         });
     }
 
+    pub fn set_translation_x(&mut self, x: swf::Twips) {
+        let top = self.0.len() - 1;
+        self.0[top].matrix.tx = x;
+    }
+
     pub fn pop(&mut self) {
         assert!(self.0.len() > 1, "Transform stack underflow");
         self.0.pop();

@@ -2933,6 +2933,24 @@ macro_rules! impl_downcast_methods {
 }
 
 impl<'gc> DisplayObject<'gc> {
+    /// Refresh the device-text layout that contributes to script-visible bounds.
+    pub(crate) fn refresh_autosize_layout(self, context: &mut UpdateContext<'gc>) {
+        if let Some(text) = self.as_edit_text() {
+            text.ensure_autosize_layout(context);
+        }
+
+        if self.scroll_rect().is_some() {
+            // The scroll rect supplies the bounds without consulting children.
+            return;
+        }
+
+        if let Some(container) = self.as_container() {
+            for child in container.iter_render_list() {
+                child.refresh_autosize_layout(context);
+            }
+        }
+    }
+
     pub fn ptr_eq<T: TDisplayObject<'gc>>(a: T, b: T) -> bool {
         std::ptr::eq(a.as_ptr(), b.as_ptr())
     }

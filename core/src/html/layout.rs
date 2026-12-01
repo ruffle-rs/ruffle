@@ -5,6 +5,7 @@ use crate::drawing::Drawing;
 use crate::font::{DefaultFont, EvalParameters, Font, FontLike, FontSet, FontType};
 use crate::html::dimensions::{BoxBounds, Position, Size};
 use crate::html::layout::context::LayoutContext;
+use crate::html::line_wrapping::{find_allowed_breaks, wrap_line_with_measure};
 use crate::html::text_format::{FormatSpans, TextFormat, TextSpan};
 use crate::html::wrap_line;
 use crate::string::WStr;
@@ -23,6 +24,7 @@ pub struct LayoutParams<'gc> {
     pub is_input: bool,
     pub is_word_wrap: bool,
     pub font_type: FontType,
+    pub device_font_scale: f64,
 }
 
 /// Accumulates state while incrementally laying out a run of text.
@@ -41,6 +43,8 @@ pub struct LayoutBuilder<'a, 'gc> {
     /// Type of the font used by the text field.
     font_type: FontType,
 
+    device_font_scale: f64,
+
     /// The position to put text into.
     ///
     /// We are laying out boxes so that the cursor is at their baseline.
@@ -50,6 +54,9 @@ pub struct LayoutBuilder<'a, 'gc> {
     /// account. Its X coordinate is always relative to the start of the
     /// current line, not the left edge of the text field being laid out.
     cursor: Position<Twips>,
+
+    /// Difference between the exact and rounded device-text cursor in stage pixels.
+    device_cursor_residual: f64,
 
     /// The resolved font set to use when measuring text.
     font_set: Option<FontSet<'gc>>,
@@ -122,6 +129,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
             context,
             movie: params.movie,
             cursor: Default::default(),
+            device_cursor_residual: 0.0,
             font_set: None,
             text,
             max_font_size: Default::default(),
@@ -140,6 +148,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
             is_input: params.is_input,
             is_word_wrap: params.is_word_wrap,
             font_type: params.font_type,
+            device_font_scale: params.device_font_scale,
         }
     }
 
@@ -154,7 +163,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         self.font_set = Some(font_set);
         self.newspan(span);
 
-        let params = EvalParameters::from_span(span);
+        let params = EvalParameters::from_span(span, self.device_font_scale);
 
         for range in span_text.split_indices([b'\n', b'\r', b'\t']) {
             let slice_start = range.start;
@@ -182,15 +191,29 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                 let (mut width, mut offset) = self.wrap_dimensions(span);
 
                 loop {
-                    let breakpoint = wrap_line(
-                        &font_set,
-                        &text[last_breakpoint..],
-                        params,
-                        width,
-                        offset,
-                        self.is_start_of_line(),
-                        self.movie.version(),
-                    );
+                    let remaining = &text[last_breakpoint..];
+                    let breakpoint = if font_set.font_type() == FontType::Device
+                        && params.device_font_scale != 1.0
+                    {
+                        self.wrap_scaled_device_line(
+                            font_set,
+                            remaining,
+                            start + last_breakpoint,
+                            params,
+                            width,
+                            offset,
+                        )
+                    } else {
+                        wrap_line(
+                            &font_set,
+                            remaining,
+                            params,
+                            width,
+                            offset,
+                            self.is_start_of_line(),
+                            self.movie.version(),
+                        )
+                    };
                     let Some(breakpoint) = breakpoint else {
                         break;
                     };
@@ -248,6 +271,67 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                 );
             }
         }
+    }
+
+    fn wrap_scaled_device_line(
+        &self,
+        font: FontSet<'gc>,
+        text: &WStr,
+        start: usize,
+        params: EvalParameters,
+        width: Twips,
+        offset: Twips,
+    ) -> Option<usize> {
+        let scale = params.device_font_scale;
+        let cursor = self.cursor.x();
+        // Flash rounds the available width in stage pixels before fitting glyphs.
+        let stage_width = ((width.to_pixels() - offset.to_pixels() + cursor.to_pixels()) * scale)
+            .round_ties_even();
+        let stage_cursor = cursor.to_pixels() * scale + self.device_cursor_residual;
+        let remaining_width = stage_width - stage_cursor;
+        let is_start = self.is_start_of_line();
+        if remaining_width < 0.0 && !is_start && !text.is_empty() {
+            return Some(0);
+        }
+
+        let version = self.movie.version();
+        let wrap = |continues_first_word| {
+            wrap_line_with_measure(
+                text,
+                remaining_width,
+                is_start,
+                continues_first_word,
+                version,
+                |word| font.evaluate_with_device_positions(word, params, None, |_, _, _, _, _| {}),
+            )
+        };
+
+        let breakpoint = wrap(false);
+        if breakpoint == Some(0) && version >= 8 && self.continues_first_word(start, text) {
+            wrap(true)
+        } else {
+            breakpoint
+        }
+    }
+
+    fn continues_first_word(&self, start: usize, text: &WStr) -> bool {
+        let (Some(first), Some(last)) = (self.boxes.first(), self.boxes.last()) else {
+            return false;
+        };
+        if last.end() != start {
+            return false;
+        }
+
+        let first_character_end = text
+            .char_indices()
+            .nth(1)
+            .map_or(text.len(), |(index, _)| index);
+        let prefix = &self.text[first.start()..start + first_character_end];
+        let fragment_start = start - first.start();
+        !prefix.char_indices().any(|(_, ch)| matches!(ch, Ok('\t')))
+            && !find_allowed_breaks(prefix, true)
+                .iter()
+                .any(|&index| index <= fragment_start)
     }
 
     /// Calculate the line-to-line leading present on this line.
@@ -445,6 +529,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         self.fixup_line(false, end_of_para, end, span);
 
         self.cursor.set_x(Twips::ZERO);
+        self.device_cursor_residual = 0.0;
         self.cursor += (
             Twips::ZERO,
             self.max_ascent + self.max_descent + self.line_leading_adjustment(),
@@ -471,6 +556,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
     /// exist, then the cursor is advanced to some position modulo the natural
     /// tab index.
     fn tab(&mut self) {
+        let old_x = self.cursor.x();
         if self.current_line_span.tab_stops.is_empty() {
             let modulo_factor = Twips::from_pixels(self.current_line_span.font.size * 2.7);
             let stop_modulo_tab =
@@ -484,6 +570,9 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                     break;
                 }
             }
+        }
+        if self.cursor.x() != old_x {
+            self.device_cursor_residual = 0.0;
         }
     }
 
@@ -672,13 +761,15 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
     /// work, and it should only be called internally.
     fn append_text_fragment(&mut self, text: &'a WStr, start: usize, end: usize, span: &TextSpan) {
         let font_set = self.font_set.expect("text fragment requires a font");
-        let params = EvalParameters::from_span(span);
+        let params = EvalParameters::from_span(span, self.device_font_scale);
         let metrics = font_set.metrics();
         let ascent = metrics.ascent(params.height());
         let descent = metrics.descent(params.height());
         let box_origin = self.cursor - (Twips::ZERO, ascent).into();
 
-        let mut new_box = LayoutBox::from_text(text, start, end, font_set, span);
+        let mut new_box = LayoutBox::from_text(text, start, end, font_set, span, params);
+        self.device_cursor_residual =
+            new_box.apply_device_origin_residual(self.device_cursor_residual);
         let text_width = new_box.text_width();
         new_box.bounds = BoxBounds::from_position_and_size(
             box_origin,
@@ -703,7 +794,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                 + Self::left_alignment_offset_without_bullet(span, self.is_first_line),
         );
 
-        let params = EvalParameters::from_span(span);
+        let params = EvalParameters::from_span(span, self.device_font_scale);
         let metrics = bullet_font.metrics();
         let ascent = metrics.ascent(params.height());
         let descent = metrics.descent(params.height());
@@ -712,7 +803,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         let box_origin = bullet_cursor - (Twips::ZERO, ascent).into();
 
         let pos = self.last_box_end_position();
-        let mut new_bullet = LayoutBox::from_bullet(pos, bullet_font, span);
+        let mut new_bullet = LayoutBox::from_bullet(pos, bullet_font, span, params);
         new_bullet.bounds = BoxBounds::from_position_and_size(
             box_origin,
             Size::from((text_width, ascent + descent)),
@@ -1021,9 +1112,21 @@ impl<'gc> LayoutLine<'gc> {
 
     /// Returns x-axis char bounds of the given char relative to the whole layout.
     pub fn char_x_bounds(&self, position: usize) -> Option<(Twips, Twips)> {
+        self.char_x_bounds_with(position, LayoutBox::char_x_bounds)
+    }
+
+    pub fn device_char_x_bounds(&self, position: usize) -> Option<(f64, f64)> {
+        self.char_x_bounds_with(position, LayoutBox::device_char_x_bounds)
+    }
+
+    fn char_x_bounds_with<T>(
+        &self,
+        position: usize,
+        bounds: impl Fn(&LayoutBox<'gc>, usize) -> Option<(T, T)>,
+    ) -> Option<(T, T)> {
         let box_index = self.find_box_index_by_position(position)?;
         let layout_box = self.boxes.get(box_index)?;
-        let (start, mut end) = layout_box.char_x_bounds(position)?;
+        let (start, mut end) = bounds(layout_box, position)?;
 
         // If we're getting bounds of a space in justified text,
         // we have to take into account that the character is stretched,
@@ -1032,7 +1135,7 @@ impl<'gc> LayoutLine<'gc> {
         // TODO [KJ] We need to test this behavior with letter spacing or kerning enabled.
         if layout_box.end() == position + 1
             && let Some(next_box) = self.boxes.get(box_index + 1)
-            && let Some(next_start) = next_box.char_x_bounds(position + 1).map(|(s, _)| s)
+            && let Some(next_start) = bounds(next_box, position + 1).map(|(s, _)| s)
         {
             end = next_start;
         }
@@ -1118,6 +1221,13 @@ pub enum LayoutContent<'gc> {
         #[collect(require_static)]
         char_end_pos: Vec<Twips>,
 
+        /// Device glyph endpoints in stage pixels, relative to this box.
+        #[collect(require_static)]
+        device_end_positions: Option<Vec<f64>>,
+
+        /// Sub-twip offset of the exact box origin in stage pixels.
+        device_origin_residual: f64,
+
         /// Whether this text should be underlined.
         underline: bool,
     },
@@ -1185,13 +1295,18 @@ impl<'gc> LayoutBox<'gc> {
         end: usize,
         font_set: FontSet<'gc>,
         span: &TextSpan,
+        params: EvalParameters,
     ) -> Self {
-        let params = EvalParameters::from_span(span);
         let mut char_end_pos = Vec::with_capacity(end - start);
 
-        font_set.evaluate(text, params, |_, _, _, advance, x| {
-            char_end_pos.push(x + advance);
-        });
+        let mut device_end_positions =
+            (font_set.font_type() == FontType::Device).then(|| Vec::with_capacity(end - start));
+        font_set.evaluate_with_device_positions(
+            text,
+            params,
+            device_end_positions.as_mut(),
+            |_, _, _, advance, x| char_end_pos.push(x + advance),
+        );
 
         Self {
             bounds: Default::default(),
@@ -1202,6 +1317,8 @@ impl<'gc> LayoutBox<'gc> {
                 font_set,
                 params,
                 char_end_pos,
+                device_end_positions,
+                device_origin_residual: 0.0,
                 underline: span.style.underline,
             },
             last_in_line: false,
@@ -1209,9 +1326,12 @@ impl<'gc> LayoutBox<'gc> {
     }
 
     /// Construct a bullet.
-    pub fn from_bullet(position: usize, font_set: FontSet<'gc>, span: &TextSpan) -> Self {
-        let params = EvalParameters::from_span(span);
-
+    pub fn from_bullet(
+        position: usize,
+        font_set: FontSet<'gc>,
+        span: &TextSpan,
+        params: EvalParameters,
+    ) -> Self {
         Self {
             bounds: Default::default(),
             content: LayoutContent::Bullet {
@@ -1337,6 +1457,56 @@ impl<'gc> LayoutBox<'gc> {
             }
             _ => Twips::ZERO,
         }
+    }
+
+    fn apply_device_origin_residual(&mut self, residual: f64) -> f64 {
+        let LayoutContent::Text {
+            char_end_pos,
+            device_end_positions: Some(stage_end_positions),
+            device_origin_residual,
+            params,
+            ..
+        } = &mut self.content
+        else {
+            return 0.0;
+        };
+
+        *device_origin_residual = residual;
+        let scale = params.device_font_scale;
+        let twips_per_pixel = f64::from(Twips::TWIPS_PER_PIXEL);
+        for (local_end, stage_end) in char_end_pos.iter_mut().zip(stage_end_positions.iter()) {
+            *local_end =
+                Twips::new(((residual + stage_end) / scale * twips_per_pixel).round() as i32);
+        }
+
+        let stage_width = stage_end_positions.last().copied().unwrap_or_default();
+        let local_width = char_end_pos.last().copied().unwrap_or_default();
+        residual + stage_width - local_width.to_pixels() * scale
+    }
+
+    fn device_char_x_bounds(&self, position: usize) -> Option<(f64, f64)> {
+        let relative_position = position.checked_sub(self.start())?;
+        let LayoutContent::Text {
+            device_end_positions: Some(end_positions),
+            device_origin_residual,
+            params,
+            ..
+        } = &self.content
+        else {
+            return None;
+        };
+
+        let origin = self.bounds().origin().x().to_pixels() * params.device_font_scale
+            + device_origin_residual;
+        let start = if relative_position == 0 {
+            0.0
+        } else {
+            *end_positions.get(relative_position - 1)?
+        };
+        Some((
+            origin + start,
+            origin + end_positions.get(relative_position)?,
+        ))
     }
 
     /// Return x-axis char bounds of the given char relative to the whole layout.
