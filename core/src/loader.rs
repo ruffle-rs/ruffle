@@ -37,7 +37,7 @@ use crate::streams::{NetStream, NetStreamHandle};
 use crate::string::{AvmString, StringContext};
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::vminterface::Instantiator;
-use chardetng::EncodingDetector;
+use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
 use encoding_rs::{UTF_8, WINDOWS_1252};
 use gc_arena::Collect;
 use indexmap::IndexMap;
@@ -1017,9 +1017,9 @@ pub fn load_form_into_object<'gc>(
                 let encoding = if let Some(encoding) = response_encoding {
                     encoding
                 } else {
-                    let mut encoding_detector = EncodingDetector::new();
+                    let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
                     encoding_detector.feed(&body, true);
-                    encoding_detector.guess(None, true)
+                    encoding_detector.guess(None, Utf8Detection::Allow)
                 };
 
                 // Convert the text into UTF-8
