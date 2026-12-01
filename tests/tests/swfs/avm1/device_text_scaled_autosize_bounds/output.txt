@@ -1,0 +1,56 @@
+AVM1_AUTOSIZE_READ_ORDER_BEGIN
+CASE getBounds scale=100 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 224
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getBounds scale=100 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 224
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getBounds scale=103.3 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 216
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getBounds scale=103.3 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 216
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getBounds scale=120 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 213
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getBounds scale=120 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 213
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=100 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 224
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=100 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 224
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=103.3 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 216
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=103.3 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 216
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=120 readBeforeScale=false
+first xMin=0 xMax=228 width=228
+textWidth 213
+afterTextWidth xMin=0 xMax=228 width=228
+CASE getRect scale=120 readBeforeScale=true
+beforeScale xMin=0 xMax=228 width=228
+first xMin=0 xMax=228 width=228
+textWidth 213
+afterTextWidth xMin=0 xMax=228 width=228
+AVM1_AUTOSIZE_READ_ORDER_END

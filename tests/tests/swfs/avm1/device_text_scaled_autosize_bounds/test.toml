@@ -1,0 +1,13 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
+
+[fonts.test_font]
+family = "TestFont"
+path = "TestFont.ttf"
+
+[player_options]
+device_font_renderer = "freetype"

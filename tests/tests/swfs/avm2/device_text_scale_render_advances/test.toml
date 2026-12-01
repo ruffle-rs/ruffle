@@ -1,0 +1,20 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 10
+
+[fonts.test_font]
+family = "TestFont"
+path = "TestFont.ttf"
+
+[player_options]
+with_renderer = { optional = false, quality = "high" }
+device_font_renderer = "freetype"
+
+[image_comparisons.output]
+tolerance = 96
+max_outliers = 0

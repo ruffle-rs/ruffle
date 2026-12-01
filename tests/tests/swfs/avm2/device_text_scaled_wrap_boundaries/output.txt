@@ -1,0 +1,79 @@
+DEVICE_WRAP_PIXEL_BOUNDARY_BEGIN
+CASE x-scale width=34 scale=1 scale-first
+layout lines=1 firstLength=2
+lineLengths 2
+CASE x-scale width=34 scale=0.8 scale-first
+layout lines=2 firstLength=1
+lineLengths 1,1
+CASE x-scale width=34 scale=0.8 text-first
+layout lines=1 firstLength=2
+lineLengths 2
+CASE x-scale width=34 scale=0.8 read-first
+beforeScale lines=1 firstLength=2
+layout lines=1 firstLength=2
+lineLengths 2
+CASE x-scale width=29 scale=1.25 scale-first
+layout lines=1 firstLength=2
+lineLengths 2
+CASE x-scale width=29 scale=1.25 text-first
+layout lines=2 firstLength=1
+lineLengths 1,1
+CASE x-scale width=29 scale=1.25 read-first
+beforeScale lines=2 firstLength=1
+layout lines=2 firstLength=1
+lineLengths 1,1
+CASE format-runs width=139.2 split=false
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.2 split=true
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.25 split=false
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.25 split=true
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.3 split=false
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.3 split=true
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.35 split=false
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.35 split=true
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.4 split=false
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.4 split=true
+layout lines=2 firstLength=9
+lineLengths 9,1
+CASE format-runs width=139.45 split=false
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.45 split=true
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.5 split=false
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.5 split=true
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.55 split=false
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.55 split=true
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.6 split=false
+layout lines=1 firstLength=10
+lineLengths 10
+CASE format-runs width=139.6 split=true
+layout lines=1 firstLength=10
+lineLengths 10
+DEVICE_WRAP_PIXEL_BOUNDARY_END

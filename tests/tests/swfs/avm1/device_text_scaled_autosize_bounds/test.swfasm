@@ -1,0 +1,11 @@
+Swf(
+    version: 8,
+    frame_rate: 24.0,
+    stage: (width: 500.0, height: 150.0),
+    tags: [
+        FileAttributes(),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

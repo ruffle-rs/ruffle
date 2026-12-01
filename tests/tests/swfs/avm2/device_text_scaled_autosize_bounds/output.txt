@@ -1,0 +1,62 @@
+TESTFONT_DEVICE_AUTOSIZE_BEGIN
+CASE field.width scale=1
+beforeScale width=228
+first width=228
+textWidth 224
+afterTextWidth width=228
+CASE parent.width scale=1
+beforeScale width=228
+first width=228
+textWidth 224
+afterTextWidth width=228
+CASE getBounds scale=1
+beforeScale left=0 right=228 width=228
+first left=0 right=228 width=228
+textWidth 224
+afterTextWidth left=0 right=228 width=228
+CASE getRect scale=1
+beforeScale left=0 right=228 width=228
+first left=0 right=228 width=228
+textWidth 224
+afterTextWidth left=0 right=228 width=228
+CASE field.width scale=1.033
+beforeScale width=228
+first width=220.85
+textWidth 216.85
+afterTextWidth width=220.85
+CASE parent.width scale=1.033
+beforeScale width=228
+first width=228.15
+textWidth 216.85
+afterTextWidth width=228.15
+CASE getBounds scale=1.033
+beforeScale left=0 right=228 width=228
+first left=0 right=220.85 width=220.85
+textWidth 216.85
+afterTextWidth left=0 right=220.85 width=220.85
+CASE getRect scale=1.033
+beforeScale left=0 right=228 width=228
+first left=0 right=220.85 width=220.85
+textWidth 216.85
+afterTextWidth left=0 right=220.85 width=220.85
+CASE field.width scale=1.2
+beforeScale width=228
+first width=217.35
+textWidth 213.35
+afterTextWidth width=217.35
+CASE parent.width scale=1.2
+beforeScale width=228
+first width=260.8
+textWidth 213.35
+afterTextWidth width=260.8
+CASE getBounds scale=1.2
+beforeScale left=0 right=228 width=228
+first left=0 right=217.35 width=217.35
+textWidth 213.35
+afterTextWidth left=0 right=217.35 width=217.35
+CASE getRect scale=1.2
+beforeScale left=0 right=228 width=228
+first left=0 right=217.35 width=217.35
+textWidth 213.35
+afterTextWidth left=0 right=217.35 width=217.35
+TESTFONT_DEVICE_AUTOSIZE_END

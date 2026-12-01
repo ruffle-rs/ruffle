@@ -1,0 +1,6 @@
+WRAP_NONUNIFORM_BEGIN
+sx=4.4 sy=4.5 scaleFirst=true split=false width=142.7 lines=1 lengths=10
+sx=4.4 sy=4.5 scaleFirst=true split=true width=142.7 lines=1 lengths=10
+sx=4.6 sy=4.5 scaleFirst=true split=false width=136.5 lines=1 lengths=10
+sx=4.6 sy=4.5 scaleFirst=true split=true width=136.5 lines=1 lengths=10
+WRAP_NONUNIFORM_END

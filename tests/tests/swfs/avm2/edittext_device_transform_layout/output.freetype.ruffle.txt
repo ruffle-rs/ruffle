@@ -89,8 +89,8 @@ Text align, align=center, device=true, scaleX=2, scaleY=1
   0: (x=12, y=2, w=4, h=10.1)
   1: (x=16, y=2, w=4, h=10.1)
 Text align, align=center, device=true, scaleX=1, scaleY=2
-  0: (x=42, y=2, w=16, h=10.1)
-  1: (x=58, y=2, w=16, h=10.1)
+  0: (x=12, y=2, w=16, h=10.1)
+  1: (x=28, y=2, w=16, h=10.1)
 Text align, align=center, device=true, scaleX=2, scaleY=2
   0: (x=22, y=2, w=8, h=10.1)
   1: (x=30, y=2, w=8, h=10.1)
@@ -113,8 +113,8 @@ Text align, align=right, device=true, scaleX=2, scaleY=1
   0: (x=22, y=2, w=4, h=10.1)
   1: (x=26, y=2, w=4, h=10.1)
 Text align, align=right, device=true, scaleX=1, scaleY=2
-  0: (x=82, y=2, w=16, h=10.1)
-  1: (x=98, y=2, w=16, h=10.1)
+  0: (x=22, y=2, w=16, h=10.1)
+  1: (x=38, y=2, w=16, h=10.1)
 Text align, align=right, device=true, scaleX=2, scaleY=2
   0: (x=42, y=2, w=8, h=10.1)
   1: (x=50, y=2, w=8, h=10.1)

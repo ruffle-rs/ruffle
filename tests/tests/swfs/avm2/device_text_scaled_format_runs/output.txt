@@ -1,0 +1,130 @@
+SCALED_FORMAT_RUNS_BEGIN
+CASE scale=1 spacing=0 split=false
+WIDTH 224
+CHAR 0 x=2 w=14
+CHAR 4 x=58 w=14
+CHAR 5 x=72 w=14
+CHAR 10 x=142 w=14
+CHAR 11 x=156 w=14
+CHAR 15 x=212 w=14
+CASE scale=1 spacing=0 split=true
+WIDTH 224
+CHAR 0 x=2 w=14
+CHAR 4 x=58 w=14
+CHAR 5 x=72 w=14
+CHAR 10 x=142 w=14
+CHAR 11 x=156 w=14
+CHAR 15 x=212 w=14
+CASE scale=1 spacing=0.6 split=false
+WIDTH 240
+CHAR 0 x=2 w=15
+CHAR 4 x=62 w=15
+CHAR 5 x=77 w=15
+CHAR 10 x=152 w=15
+CHAR 11 x=167 w=15
+CHAR 15 x=227 w=15
+CASE scale=1 spacing=0.6 split=true
+WIDTH 240
+CHAR 0 x=2 w=15
+CHAR 4 x=62 w=15
+CHAR 5 x=77 w=15
+CHAR 10 x=152 w=15
+CHAR 11 x=167 w=15
+CHAR 15 x=227 w=15
+CASE scale=1.033 spacing=0 split=false
+WIDTH 216.85
+CHAR 0 x=1.95 w=13.55
+CHAR 4 x=56.15 w=13.55
+CHAR 5 x=69.7 w=13.55
+CHAR 10 x=137.45 w=13.55
+CHAR 11 x=151 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE scale=1.033 spacing=0 split=true
+WIDTH 216.85
+CHAR 0 x=1.95 w=13.55
+CHAR 4 x=56.15 w=13.55
+CHAR 5 x=69.7 w=13.55
+CHAR 10 x=137.45 w=13.55
+CHAR 11 x=151 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE scale=1.033 spacing=0.6 split=false
+WIDTH 232.35
+CHAR 0 x=1.95 w=14.5
+CHAR 4 x=60 w=14.55
+CHAR 5 x=74.55 w=14.5
+CHAR 10 x=147.15 w=14.5
+CHAR 11 x=161.65 w=14.55
+CHAR 15 x=219.75 w=14.5
+CASE scale=1.033 spacing=0.6 split=true
+WIDTH 232.35
+CHAR 0 x=1.95 w=14.5
+CHAR 4 x=60 w=14.55
+CHAR 5 x=74.55 w=14.5
+CHAR 10 x=147.15 w=14.5
+CHAR 11 x=161.65 w=14.55
+CHAR 15 x=219.75 w=14.5
+CASE scale=1.25 spacing=0 split=false
+WIDTH 217.6
+CHAR 0 x=1.6 w=13.6
+CHAR 4 x=56 w=13.6
+CHAR 5 x=69.6 w=13.6
+CHAR 10 x=137.6 w=13.6
+CHAR 11 x=151.2 w=13.6
+CHAR 15 x=205.6 w=13.6
+CASE scale=1.25 spacing=0 split=true
+WIDTH 217.6
+CHAR 0 x=1.6 w=13.6
+CHAR 4 x=56 w=13.6
+CHAR 5 x=69.6 w=13.6
+CHAR 10 x=137.6 w=13.6
+CHAR 11 x=151.2 w=13.6
+CHAR 15 x=205.6 w=13.6
+CASE scale=1.25 spacing=0.6 split=false
+WIDTH 230.4
+CHAR 0 x=1.6 w=14.4
+CHAR 4 x=59.2 w=14.4
+CHAR 5 x=73.6 w=14.4
+CHAR 10 x=145.6 w=14.4
+CHAR 11 x=160 w=14.4
+CHAR 15 x=217.6 w=14.4
+CASE scale=1.25 spacing=0.6 split=true
+WIDTH 230.4
+CHAR 0 x=1.6 w=14.4
+CHAR 4 x=59.2 w=14.4
+CHAR 5 x=73.6 w=14.4
+CHAR 10 x=145.6 w=14.4
+CHAR 11 x=160 w=14.4
+CHAR 15 x=217.6 w=14.4
+CASE scale=4.5 spacing=0 split=false
+WIDTH 216.9
+CHAR 0 x=2 w=13.55
+CHAR 4 x=56.2 w=13.6
+CHAR 5 x=69.8 w=13.55
+CHAR 10 x=137.55 w=13.55
+CHAR 11 x=151.1 w=13.55
+CHAR 15 x=205.35 w=13.55
+CASE scale=4.5 spacing=0 split=true
+WIDTH 216.9
+CHAR 0 x=2 w=13.55
+CHAR 4 x=56.2 w=13.6
+CHAR 5 x=69.8 w=13.55
+CHAR 10 x=137.55 w=13.55
+CHAR 11 x=151.1 w=13.55
+CHAR 15 x=205.35 w=13.55
+CASE scale=4.5 spacing=0.6 split=false
+WIDTH 227.55
+CHAR 0 x=2 w=14.2
+CHAR 4 x=58.9 w=14.2
+CHAR 5 x=73.1 w=14.25
+CHAR 10 x=144.2 w=14.25
+CHAR 11 x=158.45 w=14.2
+CHAR 15 x=215.35 w=14.2
+CASE scale=4.5 spacing=0.6 split=true
+WIDTH 227.55
+CHAR 0 x=2 w=14.2
+CHAR 4 x=58.9 w=14.2
+CHAR 5 x=73.1 w=14.25
+CHAR 10 x=144.2 w=14.25
+CHAR 11 x=158.45 w=14.2
+CHAR 15 x=215.35 w=14.2
+SCALED_FORMAT_RUNS_END

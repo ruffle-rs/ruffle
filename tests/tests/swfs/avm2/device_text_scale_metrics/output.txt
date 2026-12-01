@@ -1,0 +1,213 @@
+TESTFONT_DEVICE_SCALE_METRICS_BEGIN
+CASE uniform 0.5
+METRICS textWidth=192 lines=1
+CHAR 0 x=2 w=12
+CHAR 1 x=14 w=12
+CHAR 8 x=98 w=12
+CHAR 14 x=170 w=12
+CHAR 15 x=182 w=12
+CASE uniform 0.969
+METRICS textWidth=214.65 lines=1
+CHAR 0 x=2.05 w=13.45
+CHAR 1 x=15.5 w=13.4
+CHAR 8 x=109.4 w=13.4
+CHAR 14 x=189.9 w=13.4
+CHAR 15 x=203.3 w=13.4
+CASE uniform 0.97
+METRICS textWidth=214.45 lines=1
+CHAR 0 x=2.05 w=13.4
+CHAR 1 x=15.45 w=13.4
+CHAR 8 x=109.3 w=13.4
+CHAR 14 x=189.7 w=13.4
+CHAR 15 x=203.1 w=13.4
+CASE uniform 0.971
+METRICS textWidth=230.7 lines=1
+CHAR 0 x=2.05 w=14.45
+CHAR 1 x=16.5 w=14.4
+CHAR 8 x=117.4 w=14.4
+CHAR 14 x=203.9 w=14.45
+CHAR 15 x=218.35 w=14.4
+CASE uniform 0.999
+METRICS textWidth=224.25 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14.05
+CHAR 8 x=114.1 w=14.05
+CHAR 14 x=198.2 w=14
+CHAR 15 x=212.2 w=14.05
+CASE uniform 1
+METRICS textWidth=224 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 8 x=114 w=14
+CHAR 14 x=198 w=14
+CHAR 15 x=212 w=14
+CASE uniform 1.001
+METRICS textWidth=223.8 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=13.95
+CHAR 8 x=113.9 w=13.95
+CHAR 14 x=197.8 w=14
+CHAR 15 x=211.8 w=14
+CASE uniform 1.029
+METRICS textWidth=217.7 lines=1
+CHAR 0 x=1.95 w=13.6
+CHAR 1 x=15.55 w=13.6
+CHAR 8 x=110.8 w=13.6
+CHAR 14 x=192.4 w=13.65
+CHAR 15 x=206.05 w=13.6
+CASE uniform 1.03
+METRICS textWidth=217.5 lines=1
+CHAR 0 x=1.95 w=13.6
+CHAR 1 x=15.55 w=13.6
+CHAR 8 x=110.7 w=13.55
+CHAR 14 x=192.25 w=13.6
+CHAR 15 x=205.85 w=13.55
+CASE uniform 1.032
+METRICS textWidth=217.05 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 8 x=110.45 w=13.6
+CHAR 14 x=191.85 w=13.6
+CHAR 15 x=205.45 w=13.55
+CASE uniform 1.033
+METRICS textWidth=216.85 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 2 x=29.05 w=13.55
+CHAR 3 x=42.6 w=13.55
+CHAR 4 x=56.15 w=13.55
+CHAR 5 x=69.7 w=13.55
+CHAR 6 x=83.25 w=13.55
+CHAR 7 x=96.8 w=13.55
+CHAR 8 x=110.35 w=13.55
+CHAR 9 x=123.9 w=13.55
+CHAR 10 x=137.45 w=13.55
+CHAR 11 x=151 w=13.55
+CHAR 12 x=164.55 w=13.55
+CHAR 13 x=178.1 w=13.6
+CHAR 14 x=191.7 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE uniform 1.034
+METRICS textWidth=216.65 lines=1
+CHAR 0 x=1.95 w=13.5
+CHAR 1 x=15.45 w=13.55
+CHAR 8 x=110.25 w=13.55
+CHAR 14 x=191.5 w=13.55
+CHAR 15 x=205.05 w=13.5
+CASE uniform 1.088
+METRICS textWidth=205.9 lines=1
+CHAR 0 x=1.85 w=12.85
+CHAR 1 x=14.7 w=12.85
+CHAR 8 x=104.8 w=12.85
+CHAR 14 x=182 w=12.85
+CHAR 15 x=194.85 w=12.85
+CASE uniform 1.089
+METRICS textWidth=220.4 lines=1
+CHAR 0 x=1.85 w=13.75
+CHAR 1 x=15.6 w=13.8
+CHAR 8 x=112.05 w=13.75
+CHAR 14 x=194.7 w=13.75
+CHAR 15 x=208.45 w=13.75
+CASE uniform 1.2
+METRICS textWidth=213.35 lines=1
+CHAR 0 x=1.65 w=13.35
+CHAR 1 x=15 w=13.35
+CHAR 8 x=108.35 w=13.3
+CHAR 14 x=188.35 w=13.3
+CHAR 15 x=201.65 w=13.35
+CASE uniform 1.25
+METRICS textWidth=217.6 lines=1
+CHAR 0 x=1.6 w=13.6
+CHAR 1 x=15.2 w=13.6
+CHAR 8 x=110.4 w=13.6
+CHAR 14 x=192 w=13.6
+CHAR 15 x=205.6 w=13.6
+CASE uniform 2
+METRICS textWidth=216 lines=1
+CHAR 0 x=2 w=13.5
+CHAR 1 x=15.5 w=13.5
+CHAR 8 x=110 w=13.5
+CHAR 14 x=191 w=13.5
+CHAR 15 x=204.5 w=13.5
+CASE x only
+METRICS textWidth=216.85 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 8 x=110.35 w=13.55
+CHAR 14 x=191.7 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE y only
+METRICS textWidth=224 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 8 x=114 w=14
+CHAR 14 x=198 w=14
+CHAR 15 x=212 w=14
+CASE parent scaling
+METRICS textWidth=216.85 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 8 x=110.35 w=13.55
+CHAR 14 x=191.7 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE parent and child net 1x
+METRICS textWidth=224 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 8 x=114 w=14
+CHAR 14 x=198 w=14
+CHAR 15 x=212 w=14
+CASE change 1x before
+METRICS textWidth=224 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 8 x=114 w=14
+CHAR 14 x=198 w=14
+CHAR 15 x=212 w=14
+CASE change scaled
+METRICS textWidth=216.85 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 8 x=110.35 w=13.55
+CHAR 14 x=191.7 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE change back to 1x
+METRICS textWidth=224 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 8 x=114 w=14
+CHAR 14 x=198 w=14
+CHAR 15 x=212 w=14
+bounds before textWidth x=1.95 w=13.55
+CASE bounds-first field
+METRICS textWidth=216.85 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 8 x=110.35 w=13.55
+CHAR 14 x=191.7 w=13.55
+CHAR 15 x=205.25 w=13.55
+CASE empty at 1x
+METRICS textWidth=0 lines=1
+CASE empty scaled
+METRICS textWidth=0 lines=1
+CASE one glyph at 1x
+METRICS textWidth=14 lines=1
+CHAR 0 x=2 w=14
+CASE one glyph scaled
+METRICS textWidth=13.55 lines=1
+CHAR 0 x=1.95 w=13.55
+CASE alternating glyphs at 1x
+METRICS textWidth=112 lines=1
+CHAR 0 x=2 w=14
+CHAR 1 x=16 w=14
+CHAR 4 x=58 w=14
+CHAR 6 x=86 w=14
+CHAR 7 x=100 w=14
+CASE alternating glyphs scaled
+METRICS textWidth=108.4 lines=1
+CHAR 0 x=1.95 w=13.55
+CHAR 1 x=15.5 w=13.55
+CHAR 4 x=56.15 w=13.55
+CHAR 6 x=83.25 w=13.55
+CHAR 7 x=96.8 w=13.55
+TESTFONT_DEVICE_SCALE_METRICS_END
