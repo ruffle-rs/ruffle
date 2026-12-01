@@ -1,0 +1,29 @@
+num_ticks = 3
+log_fetch = true
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+[subtests.all]
+known_failure = true
+output_path = "output.all.txt"
+
+[subtests.all.player_options]
+allow_networking = "all"
+
+[subtests.internal]
+known_failure = true
+output_path = "output.internal.txt"
+
+[subtests.internal.player_options]
+allow_networking = "internal"
+
+[subtests.none]
+known_failure = true
+output_path = "output.none.txt"
+
+[subtests.none.player_options]
+allow_networking = "none"
