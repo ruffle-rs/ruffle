@@ -52,6 +52,12 @@ Navigator::connect_socket
     Host: localhost; Port: 8000
 no error
 END
+TEST: NetConnection.connect(null)
+no error
+END
+TEST: NetConnection.connect(url)
+no error
+END
 TEST: SharedObject.getLocal
 no error
 END

@@ -74,6 +74,16 @@ package {
                 socket.connect("localhost", 8000);
             });
 
+            check("NetConnection.connect(null)", function() {
+                var connection = new NetConnection();
+                connection.connect(null);
+            });
+
+            check("NetConnection.connect(url)", function() {
+                var connection = new NetConnection();
+                connection.connect("https://example.com/");
+            });
+
             check("SharedObject.getLocal", function() {
                 SharedObject.getLocal("Test");
             });
