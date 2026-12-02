@@ -1779,19 +1779,11 @@ impl Player {
                         events.push((context.stage.into(), event));
                     }
 
-                    let mut released_inside = InteractiveObject::option_ptr_eq(
+                    let released_inside = InteractiveObject::option_ptr_eq(
                         context.mouse_data.pressed(button),
                         context.mouse_data.hovered,
                     );
-                    if let Some(down) = context.mouse_data.pressed(button)
-                        && let Some(over) = context.mouse_data.hovered
-                        && !released_inside
-                    {
-                        released_inside = Self::check_display_object_equality(
-                            down.as_displayobject(),
-                            over.as_displayobject(),
-                        );
-                    }
+
                     if released_inside {
                         let event = match button {
                             MouseButton::Left => ClipEvent::Release {
@@ -1923,12 +1915,13 @@ impl Player {
         }
     }
 
-    //Checks if two displayObjects have the same depth and id and accur in the same movie.s
+    /// Checks if two display objects have the same parent, depth and character from the same movie.
     fn check_display_object_equality<'gc>(
         object1: DisplayObject<'gc>,
         object2: DisplayObject<'gc>,
     ) -> bool {
-        object1.depth() == object2.depth()
+        DisplayObject::option_ptr_eq(object1.parent(), object2.parent())
+            && object1.depth() == object2.depth()
             && object1.id() == object2.id()
             && SwfMovie::ptr_eq(&object1.movie(), &object2.movie())
     }
