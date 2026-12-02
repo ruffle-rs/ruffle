@@ -513,6 +513,17 @@ pub(crate) fn recursive_serialize<'gc>(
     }
 }
 
+/// Selects the Flash-specific behavior used when deserializing an AMF0 value.
+#[derive(Clone, Copy)]
+enum DeserializationContext {
+    /// NetConnection remoting: XML values participate in the reference table.
+    NetConnection,
+    /// LocalConnection: Date construction is deferred and XML is not referenceable.
+    LocalConnection,
+    /// SharedObject LSO: XML values do not participate in the reference table.
+    SharedObject,
+}
+
 /// Deserialize an AmfValue to a Value, using AMF remoting reference-table semantics.
 pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -524,8 +535,7 @@ pub fn deserialize_value<'gc>(
         activation,
         val,
         reference_cache,
-        true,
-        true,
+        DeserializationContext::NetConnection,
         deferred_dates,
         None,
     )
@@ -544,8 +554,7 @@ pub(crate) fn deserialize_lso_value<'gc>(
         activation,
         val,
         reference_cache,
-        false,
-        false,
+        DeserializationContext::SharedObject,
         &mut deferred_dates,
         date_constructor,
     )
@@ -562,8 +571,7 @@ fn deserialize_local_connection_lso_value<'gc>(
         activation,
         val,
         reference_cache,
-        false,
-        true,
+        DeserializationContext::LocalConnection,
         deferred_dates,
         None,
     )
@@ -573,8 +581,7 @@ fn deserialize_value_inner<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
-    xml_is_referenceable: bool,
-    defer_date_constructors: bool,
+    deserialization_context: DeserializationContext,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
     date_constructor: Option<Object<'gc>>,
 ) -> Value<'gc> {
@@ -600,8 +607,7 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     entry.value(),
                     reference_cache,
-                    xml_is_referenceable,
-                    defer_date_constructors,
+                    deserialization_context,
                     deferred_dates,
                     date_constructor,
                 );
@@ -641,8 +647,7 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     item,
                     reference_cache,
-                    xml_is_referenceable,
-                    defer_date_constructors,
+                    deserialization_context,
                     deferred_dates,
                     date_constructor,
                 );
@@ -668,8 +673,7 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     entry.value(),
                     reference_cache,
-                    xml_is_referenceable,
-                    defer_date_constructors,
+                    deserialization_context,
                     deferred_dates,
                     date_constructor,
                 );
@@ -680,10 +684,13 @@ fn deserialize_value_inner<'gc>(
             value
         }
         AmfValue::Date { data, .. } => {
-            let value = if defer_date_constructors {
-                deferred_date_from_amf0(activation, data.time, deferred_dates)
-            } else {
-                date_from_amf0_with_native_constructor(activation, date_constructor, data.time)
+            let value = match deserialization_context {
+                DeserializationContext::NetConnection | DeserializationContext::LocalConnection => {
+                    deferred_date_from_amf0(activation, data.time, deferred_dates)
+                }
+                DeserializationContext::SharedObject => {
+                    date_from_amf0_with_native_constructor(activation, date_constructor, data.time)
+                }
             };
 
             reference_cache.insert(value);
@@ -694,7 +701,10 @@ fn deserialize_value_inner<'gc>(
             // without invoking the script-visible XML constructor.
             let value = xml_from_amf0(activation, content);
 
-            if xml_is_referenceable {
+            if matches!(
+                deserialization_context,
+                DeserializationContext::NetConnection
+            ) {
                 reference_cache.insert(value);
             }
             value
