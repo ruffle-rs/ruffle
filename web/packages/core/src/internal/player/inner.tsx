@@ -161,6 +161,7 @@ export class InnerPlayer {
     private readonly volumeControls: HTMLDivElement;
     private readonly videoModal: HTMLDivElement;
     private readonly hardwareAccelerationModal: HTMLDivElement;
+    private readonly bfcacheMessageModal: HTMLDivElement;
     private readonly clipboardModal: HTMLDivElement;
 
     private readonly contextMenuOverlay: HTMLElement;
@@ -250,6 +251,9 @@ export class InnerPlayer {
         this.hardwareAccelerationModal = this.shadow.getElementById(
             "hardware-acceleration-modal",
         )! as HTMLDivElement;
+        this.bfcacheMessageModal = this.shadow.getElementById(
+            "bfcache-message-modal",
+        )! as HTMLDivElement;
         this.volumeControls = this.shadow.getElementById(
             "volume-controls-modal",
         ) as HTMLDivElement;
@@ -260,6 +264,7 @@ export class InnerPlayer {
         this.addModalJavaScript(this.volumeControls);
         this.addModalJavaScript(this.videoModal);
         this.addModalJavaScript(this.hardwareAccelerationModal);
+        this.addModalJavaScript(this.bfcacheMessageModal);
         this.addModalJavaScript(this.clipboardModal);
 
         this.volumeSettings = new VolumeControls(false, 100);
@@ -2217,29 +2222,43 @@ export class InnerPlayer {
      * Inform the user that the browser restored the file from the back/forward cache.
      */
     protected displayRestoredFromBfcacheMessage(): void {
-        // Do not display the message if another one is already shown or website opted out.
+        if (this.loadedConfig?.bfcacheBehavior === BfcacheBehavior.Reload) {
+            void this.reload().catch((error) => {
+                console.error(
+                    "Failed to reload the player after bfcache restoration:",
+                    error,
+                );
+            });
+            return;
+        }
+
+        // Do not display the message while loading, another message or modal is shown,
+        // or the website has opted out.
         if (
+            this.loadedConfig?.bfcacheBehavior === BfcacheBehavior.Restore ||
+            this.container.classList.contains("hidden") ||
             this.container.querySelector("#message-overlay") !== null ||
-            this.loadedConfig?.bfcacheBehavior === BfcacheBehavior.Restore
+            this.shadow.querySelector(".modal:not(.hidden)") !== null
         ) {
             return;
         }
-        if (this.loadedConfig?.bfcacheBehavior === BfcacheBehavior.Reload) {
-            this.reload();
-            return;
-        }
-        const message = textAsParagraphs("message-restored-from-bfcache");
-        this.displayMessageOrElement(message);
+        const messageContainer = this.bfcacheMessageModal.querySelector(
+            "#bfcache-message-text",
+        )!;
+        messageContainer.replaceChildren(
+            textAsParagraphs("message-restored-from-bfcache"),
+        );
+        this.bfcacheMessageModal.classList.remove("hidden");
 
-        // Remove the message element if it doesn't fit in the container, to avoid potential blocking situations.
-        const messageOverlay = this.container.querySelector(
-            "#message-overlay",
+        // Remove the modal if it doesn't fit in the container, to avoid potential blocking situations.
+        const modalArea = this.bfcacheMessageModal.querySelector(
+            ".modal-area",
         )! as HTMLElement;
         if (
-            messageOverlay.scrollWidth > messageOverlay.offsetWidth ||
-            messageOverlay.scrollHeight > messageOverlay.offsetHeight
+            modalArea.scrollWidth > modalArea.offsetWidth ||
+            modalArea.offsetHeight > this.bfcacheMessageModal.offsetHeight
         ) {
-            messageOverlay.parentNode!.removeChild(messageOverlay);
+            this.bfcacheMessageModal.classList.add("hidden");
         }
     }
 
