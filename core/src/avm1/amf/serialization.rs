@@ -42,7 +42,7 @@ fn object_class_name<'gc>(
 }
 
 /// The AVM0 representation of an AVM1 object before backend-specific writing.
-pub(super) enum Amf0ObjectSerializationKind {
+enum Amf0ObjectSerializationKind {
     DisplayObject,
     Array,
     Xml(String),
@@ -72,7 +72,7 @@ fn classify_amf0_object<'gc>(
 }
 
 /// The classification shared by top-level AMF-value and nested object-writer output.
-pub(super) enum Amf0ValueSerializationKind<'gc> {
+enum Amf0ValueSerializationKind<'gc> {
     Primitive(AmfValue),
     Object {
         object: Object<'gc>,
@@ -81,7 +81,7 @@ pub(super) enum Amf0ValueSerializationKind<'gc> {
 }
 
 /// Classify an AVM1 value before either serializer chooses its output backend.
-pub(super) fn classify_amf0_value<'gc>(
+fn classify_amf0_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Amf0ValueSerializationKind<'gc> {
@@ -308,9 +308,9 @@ pub(crate) enum SerializationContext {
 }
 
 /// The wire representation and effective length selected for an AVM1 array.
-pub(super) struct ArraySerializationInfo {
-    pub(super) is_strict_array: bool,
-    pub(super) length: usize,
+struct ArraySerializationInfo {
+    is_strict_array: bool,
+    length: usize,
 }
 
 /// Determine the array representation and entries using one shared set of AVM1 rules.
@@ -334,7 +334,7 @@ fn array_serialization_info_for_array<'gc>(
 ///
 /// Keep this shared by both AMF-value and LSO-writer serialization so nested
 /// and top-level arrays apply exactly the same classification and length rules.
-pub(super) fn array_serialization_info(
+fn array_serialization_info(
     keys: &[AvmString],
     mut length: usize,
     serialization_context: SerializationContext,
@@ -575,5 +575,205 @@ pub(crate) fn recursive_serialize<'gc>(
             writer,
             serialization_context,
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::avm1::ArrayBuilder;
+    use crate::avm1::error::Error;
+    use crate::avm1::test_utils::with_avm;
+
+    #[test]
+    fn top_level_primitive_values_use_amf0_writer() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            assert_eq!(
+                serialize_with_context(
+                    activation,
+                    Value::Undefined,
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::Undefined
+            );
+            assert_eq!(
+                serialize_with_context(
+                    activation,
+                    Value::Null,
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::Null
+            );
+            assert_eq!(
+                serialize_with_context(
+                    activation,
+                    Value::Bool(true),
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::Bool(true)
+            );
+            assert_eq!(
+                serialize_with_context(
+                    activation,
+                    Value::Number(42.5),
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::Number(42.5)
+            );
+            assert_eq!(
+                serialize_with_context(
+                    activation,
+                    Value::String(AvmString::new_utf8(activation.gc(), "value")),
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::String("value".to_string())
+            );
+
+            Ok(())
+        });
+    }
+
+    #[test]
+    fn top_level_arrays_use_amf0_writer() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            let array = ArrayBuilder::empty_with_len(activation, 2);
+            array
+                .set_element(activation, 0, Value::Number(1.0))
+                .unwrap();
+            array
+                .set_element(activation, 1, Value::Number(2.0))
+                .unwrap();
+            let value: Value<'_> = array.into();
+
+            assert!(matches!(
+                serialize_with_context(
+                    activation,
+                    value,
+                    SerializationContext::NetConnection,
+                ),
+                AmfValue::StrictArray { values, .. }
+                    if values == vec![AmfValue::Number(1.0), AmfValue::Number(2.0)]
+            ));
+
+            assert!(matches!(
+                serialize_with_context(
+                    activation,
+                    value,
+                    SerializationContext::SharedObject,
+                ),
+                AmfValue::ECMAArray { data, .. }
+                    if data.dense.is_empty()
+                        && data.length == 2
+                        && data.elements.len() == 2
+            ));
+
+            Ok(())
+        });
+    }
+
+    #[test]
+    fn classify_primitive_values() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            assert!(matches!(
+                classify_amf0_value(activation, Value::Undefined),
+                Amf0ValueSerializationKind::Primitive(AmfValue::Undefined)
+            ));
+            assert!(matches!(
+                classify_amf0_value(activation, Value::Null),
+                Amf0ValueSerializationKind::Primitive(AmfValue::Null)
+            ));
+            assert!(matches!(
+                classify_amf0_value(activation, Value::Bool(true)),
+                Amf0ValueSerializationKind::Primitive(AmfValue::Bool(true))
+            ));
+            assert!(matches!(
+                classify_amf0_value(activation, Value::Number(42.5)),
+                Amf0ValueSerializationKind::Primitive(AmfValue::Number(42.5))
+            ));
+            assert!(matches!(
+                classify_amf0_value(
+                    activation,
+                    Value::String(AvmString::new_utf8(activation.gc(), "value")),
+                ),
+                Amf0ValueSerializationKind::Primitive(AmfValue::String(value))
+                    if value == "value"
+            ));
+
+            Ok(())
+        });
+    }
+
+    #[test]
+    fn array_serialization_info_applies_transport_specific_rules() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            let dense_keys = vec![AvmString::new_utf8(activation.gc(), "0")];
+            let dense = array_serialization_info(
+                &dense_keys,
+                0,
+                SerializationContext::LocalConnection,
+                false,
+            );
+            assert!(dense.is_strict_array);
+            assert_eq!(dense.length, 1);
+
+            let dense_with_explicit_undefined = array_serialization_info(
+                &dense_keys,
+                1,
+                SerializationContext::LocalConnection,
+                true,
+            );
+            assert!(!dense_with_explicit_undefined.is_strict_array);
+            assert_eq!(dense_with_explicit_undefined.length, 1);
+
+            let sparse_keys = vec![
+                AvmString::new_utf8(activation.gc(), "0"),
+                AvmString::new_utf8(activation.gc(), "3"),
+            ];
+            let local_connection = array_serialization_info(
+                &sparse_keys,
+                4,
+                SerializationContext::LocalConnection,
+                false,
+            );
+            assert!(!local_connection.is_strict_array);
+            assert_eq!(local_connection.length, 4);
+
+            let net_connection = array_serialization_info(
+                &sparse_keys,
+                4,
+                SerializationContext::NetConnection,
+                false,
+            );
+            assert!(net_connection.is_strict_array);
+            assert_eq!(net_connection.length, 4);
+
+            let custom_keys = vec![AvmString::new_utf8(activation.gc(), "+1")];
+            let net_connection_custom = array_serialization_info(
+                &custom_keys,
+                0,
+                SerializationContext::NetConnection,
+                false,
+            );
+            assert!(!net_connection_custom.is_strict_array);
+
+            let mixed_keys = vec![
+                AvmString::new_utf8(activation.gc(), "2147483648"),
+                AvmString::new_utf8(activation.gc(), "4294967296"),
+            ];
+            let net_connection_mixed = array_serialization_info(
+                &mixed_keys,
+                1,
+                SerializationContext::NetConnection,
+                false,
+            );
+            assert!(!net_connection_mixed.is_strict_array);
+            assert_eq!(net_connection_mixed.length, 1);
+
+            let shared_object =
+                array_serialization_info(&dense_keys, 1, SerializationContext::SharedObject, false);
+            assert!(!shared_object.is_strict_array);
+
+            Ok(())
+        });
     }
 }
