@@ -56,8 +56,8 @@ export async function getOptions(): Promise<Options> {
  *
  * In the future we should just not store options we don't want to set.
  */
-export async function getExplicitOptions(): Promise<Options> {
-    const options = await getOptions();
+export async function getExplicitOptions(): Promise<Partial<Options>> {
+    const options: Partial<Options> = await getOptions();
     const defaultOptions = DEFAULT_OPTIONS;
     for (const key in defaultOptions) {
         // @ts-expect-error: Element implicitly has an any type
@@ -67,6 +67,9 @@ export async function getExplicitOptions(): Promise<Options> {
             delete options[key];
         }
     }
+    // This option controls extension behavior and must not be passed to Ruffle.
+    delete options.ignoreOptout;
+
     // This value is specific to the internal extension pages, and is always "default"
     if ("responseHeadersUnsupported" in options) {
         delete options["responseHeadersUnsupported"];
