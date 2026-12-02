@@ -1,6 +1,7 @@
 use crate::avm1::Avm1;
 use crate::avm1::amf::{
-    Amf0ReferenceCache, SerializationContext, deserialize_value, serialize_with_context,
+    Amf0ReferenceCache, DeserializationContext, SerializationContext, deserialize_value,
+    serialize_with_context,
 };
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
@@ -125,7 +126,9 @@ impl<'gc> NetConnection<'gc> {
             &mut activation,
             message,
             &mut reference_cache,
+            DeserializationContext::NetConnection,
             &mut deferred_dates,
+            None,
         );
         let callback_result = responder.call_method(
             method_name,
