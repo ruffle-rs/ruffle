@@ -1,6 +1,6 @@
 //! Shared AMF0 value deserialization.
 
-use super::MAX_AMF0_REFERENCES;
+pub(super) const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::globals::date::from_amf0_with_native_constructor as date_from_amf0_with_native_constructor;
 use crate::avm1::globals::date::from_deferred_amf0 as deferred_date_from_amf0;
