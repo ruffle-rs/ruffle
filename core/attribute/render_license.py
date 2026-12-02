@@ -6,10 +6,11 @@ from __future__ import annotations
 import argparse
 import tempfile
 import tomllib
-from pathlib.import Path
+from pathlib import Path
 
 THIRD_PARTY_HEADING = "# Third-Party Libraries"
 SPDX_OPERATORS = {"AND", "OR", "WITH"}
+FENCE = chr(96) * 3
 
 
 def markdown_cell(value: str) -> str:
@@ -85,9 +86,9 @@ def append_license_files(lines: list[str], directory: Path, *, required: bool = 
                 [
                     f"## {license_file.name}",
                     "",
-                    "```",
+                    FENCE,
                     license_file.read_text(encoding="utf-8").rstrip(chr(10)),
-                    "```",
+                    FENCE,
                     "",
                 ]
             )
