@@ -1,8 +1,2 @@
-# TODO: Figure out why these specific tests are flaky on CI, fix them, then delete this file.
-# avm2/stage3d_bitmap only creates a sprite when getTimer() increased since the
-# previous frame, but Ruffle can return the same value in consecutive frames.
-[[profile.ci.overrides]]
-filter = """
-test(from_gnash/misc-ming.all/getTimer_test) or \
-test(avm2/stage3d_bitmap)"""
-retries = 4
+# CI runs nextest with this profile.
+[profile.ci]
