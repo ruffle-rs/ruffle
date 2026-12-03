@@ -986,12 +986,25 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         );
         let name = func.name();
         let prototype = Object::new(&self.context.strings, Some(self.prototypes().object));
-        let fn_proto = self.resolve_prototype([istr!(self, "Function")]);
+        let fn_class = self.resolve_class([istr!(self, "Function")]);
+        let fn_proto = fn_class.and_then(|c| c.prototype(self));
         let func_obj = FunctionObject::bytecode(Gc::new(self.gc(), func)).build(
             &self.context.strings,
             fn_proto,
             Some(prototype),
         );
+
+        // TODO: what if the Function class doesn't exist or isn't an object?
+        // TODO: what about property ordering? should we use FunctionObject::build_class_object?
+        if let Some(fn_class) = fn_class {
+            func_obj.define_value(
+                self.gc(),
+                istr!(self, "constructor"),
+                fn_class.into(),
+                Attribute::DONT_ENUM,
+            );
+        }
+
         if let Some(name) = name {
             self.define_local(name, func_obj.into())?;
         } else {
@@ -1169,13 +1182,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let super_prototype = superclass.get(istr!(self, "prototype"), self)?;
 
         let sub_prototype = Object::new(self.strings(), Some(super_prototype));
-
-        sub_prototype.define_value(
-            self.gc(),
-            istr!(self, "constructor"),
-            superclass.into(),
-            Attribute::DONT_ENUM,
-        );
 
         sub_prototype.define_value(
             self.gc(),

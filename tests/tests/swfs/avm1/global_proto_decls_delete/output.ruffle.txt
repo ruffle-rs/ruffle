@@ -1055,6 +1055,7 @@ Testing _global.AsBroadcaster
   removeListener, DONT_DELETE
   addListener, DONT_DELETE
   broadcastMessage, DONT_DELETE
+  constructor, DONT_DELETE
   prototype, DONT_DELETE
   __proto__, DONT_DELETE
 Testing _global.AsBroadcaster.prototype

@@ -284,6 +284,7 @@ Testing _global.flash.geom.ColorTransform.prototype
   __proto__, own, type=[object]
   constructor, own, type=[function with prototype]
 Testing _global.flash.geom.Matrix
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.flash.geom.Matrix.prototype
@@ -305,6 +306,7 @@ Testing _global.flash.geom.Point
   interpolate, own, type=[function with prototype]
   polar, own, type=[function with prototype]
   distance, own, type=[function with prototype]
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.flash.geom.Point.prototype
@@ -319,6 +321,7 @@ Testing _global.flash.geom.Point.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.flash.geom.Rectangle
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.flash.geom.Rectangle.prototype
@@ -604,12 +607,14 @@ Testing _global.System.IME._listeners
   __proto__, own, type=[object]
 Testing _global.System.IME._listeners.length
 Testing _global.System.IME.removeListener
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.System.IME.removeListener.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.System.IME.addListener
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.System.IME.addListener.prototype
@@ -796,12 +801,14 @@ Testing _global.Stage._listeners
   __proto__, own, type=[object]
 Testing _global.Stage._listeners.length
 Testing _global.Stage.removeListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Stage.removeListener.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.Stage.addListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Stage.addListener.prototype
@@ -896,12 +903,14 @@ Testing _global.Key._listeners
   __proto__, own, type=[object]
 Testing _global.Key._listeners.length
 Testing _global.Key.removeListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Key.removeListener.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.Key.addListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Key.addListener.prototype
@@ -953,12 +962,14 @@ Testing _global.Mouse._listeners
   __proto__, own, type=[object]
 Testing _global.Mouse._listeners.length
 Testing _global.Mouse.removeListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Mouse.removeListener.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.Mouse.addListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Mouse.addListener.prototype
@@ -994,12 +1005,14 @@ Testing _global.Selection._listeners
   __proto__, own, type=[object]
 Testing _global.Selection._listeners.length
 Testing _global.Selection.removeListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Selection.removeListener.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.Selection.addListener
+  constructor, own, type=[function with prototype]
   prototype, own, type=[object]
   __proto__, own, type=[object]
 Testing _global.Selection.addListener.prototype
@@ -1360,12 +1373,14 @@ Testing _global.AssetCache.prototype
   __proto__, own, type=[object]
   constructor, own, type=[function with prototype]
 Testing _global.AsSetupError
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.AsSetupError.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.Error
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.Error.prototype
@@ -1375,6 +1390,7 @@ Testing _global.Error.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.ContextMenu
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.ContextMenu.prototype
@@ -1383,6 +1399,7 @@ Testing _global.ContextMenu.prototype
   constructor, own, type=[function with prototype]
   __proto__, own, type=[object]
 Testing _global.ContextMenuItem
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.ContextMenuItem.prototype
@@ -1492,6 +1509,7 @@ Testing _global.AsBroadcaster
   removeListener, own, DONT_ENUM, type=[function with prototype]
   addListener, own, DONT_ENUM, type=[function with prototype]
   broadcastMessage, own, DONT_ENUM, type=[function]
+  constructor, own, type=[function with prototype]
   prototype, own, DONT_ENUM, type=[object]
   __proto__, own, type=[object]
 Testing _global.AsBroadcaster.prototype
