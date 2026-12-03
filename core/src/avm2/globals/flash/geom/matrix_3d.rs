@@ -877,7 +877,7 @@ pub fn decompose<'gc>(
         Orientation3D::EulerAngles => {
             rotation[1] = (-mr[2]).asin();
 
-            if mr[2] != 1.0 && mr[2] != -1.0 {
+            if mr[2].ne(&1.0) && mr[2].ne(&-1.0) {
                 rotation[0] = mr[6].atan2(mr[10]);
                 rotation[2] = mr[1].atan2(mr[0]);
             } else {

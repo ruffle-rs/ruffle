@@ -1585,7 +1585,7 @@ impl<'gc> Value<'gc> {
     /// of precision.
     pub fn is_u32(&self) -> bool {
         match self {
-            Value::Number(n) => *n == (*n as u32 as f64),
+            Value::Number(n) => (*n).eq(&(*n as u32 as f64)),
             Value::Integer(i) => *i >= 0,
             _ => false,
         }
@@ -1595,7 +1595,7 @@ impl<'gc> Value<'gc> {
     /// loss of precision.
     pub fn is_i32(&self) -> bool {
         match self {
-            Value::Number(n) => *n == (*n as i32 as f64),
+            Value::Number(n) => n.eq(&(*n as i32 as f64)),
             Value::Integer(_) => true,
             _ => false,
         }

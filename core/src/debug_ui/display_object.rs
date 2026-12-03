@@ -495,7 +495,7 @@ impl DisplayObjectWindow {
                         .ui(ui);
                     ui.weak(format!("(max {max}px)"));
 
-                    if hscroll != object.hscroll() {
+                    if hscroll.ne(&object.hscroll()) {
                         object.set_hscroll(hscroll);
                     }
                 });

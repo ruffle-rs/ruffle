@@ -36,7 +36,7 @@ impl ArrayIndex {
         // All `f64`s that can be losslessly represented by a `u32` work, except
         // `u32::MAX`.
 
-        if value == (value as u32 as f64) {
+        if (value as u32 as f64).eq(&value) {
             Self::from_u32(value as u32)
         } else {
             None
