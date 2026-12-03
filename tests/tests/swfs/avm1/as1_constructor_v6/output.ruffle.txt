@@ -1,0 +1,35 @@
+//function SuperClass() {}
+SuperClass.hasOwnProperty("constructor"): false
+SuperClass.constructor: Function
+SuperClass.hasOwnProperty("__constructor__"): false
+SuperClass.prototype.hasOwnProperty("constructor"): true
+SuperClass.prototype.constructor: SuperClass
+SuperClass.prototype.hasOwnProperty("__constructor__"): false
+//sub_prototype = new SuperClass();
+sub_prototype.hasOwnProperty("constructor"): true
+sub_prototype.constructor: SuperClass
+sub_prototype.hasOwnProperty("__constructor__"): true
+sub_prototype.__constructor__: SuperClass
+//function SubClass() {}
+SubClass.hasOwnProperty("constructor"): false
+SubClass.constructor: Function
+SubClass.hasOwnProperty("__constructor__"): false
+//SubClass.prototype = sub_prototype;
+SubClass.hasOwnProperty("constructor"): false
+SubClass.constructor: Function
+SubClass.hasOwnProperty("__constructor__"): false
+//sc_instance = new SubClass();
+sc_instance.hasOwnProperty("constructor"): true
+sc_instance.constructor: SubClass
+sc_instance.hasOwnProperty("__constructor__"): true
+sc_instance.__constructor__: SubClass
+//SubClass extends SuperClass;
+SubClass.prototype.hasOwnProperty("constructor"): true
+SubClass.prototype.constructor: SuperClass
+SubClass.prototype.hasOwnProperty("__constructor__"): true
+SubClass.prototype.__constructor__: SuperClass
+//sc_instance = new SubClass();
+sc_instance.hasOwnProperty("constructor"): true
+sc_instance.constructor: SubClass
+sc_instance.hasOwnProperty("__constructor__"): true
+sc_instance.__constructor__: SubClass
