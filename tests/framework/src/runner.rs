@@ -23,7 +23,7 @@ use ruffle_core::backend::locale::DeterministicLocaleBackend;
 use ruffle_core::backend::navigator::NullExecutor;
 use ruffle_core::limits::ExecutionLimit;
 use ruffle_core::tag_utils::SwfMovieData;
-use ruffle_core::{Player, PlayerBuilder};
+use ruffle_core::{Player, PlayerBuilder, TimerClock};
 use ruffle_input_format::InputInjector;
 use ruffle_render::backend::{RenderBackend, ViewportDimensions};
 use ruffle_socket_format::SocketEvent;
@@ -112,6 +112,7 @@ impl TestRunner {
             .with_log(log.clone())
             .with_navigator(navigator)
             .with_locale(DeterministicLocaleBackend::default())
+            .with_timer_clock(TimerClock::Ticks)
             .with_storage(Box::new(TestStorageBackend::with_initial_data(
                 initial_storage,
             )))
