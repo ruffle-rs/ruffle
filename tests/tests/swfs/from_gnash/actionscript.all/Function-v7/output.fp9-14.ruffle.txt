@@ -73,7 +73,7 @@ PASSED: TestClass.__proto__ == Function.prototype [./Function.as:283]
 PASSED: testInstance.addProperty == Object.prototype.addProperty [./Function.as:284]
 PASSED: t == 7 [./Function.as:287]
 PASSED: Function instanceOf Object [./Function.as:288]
-FAILED: TestClass.hasOwnProperty('constructor') [./Function.as:289]
+PASSED: TestClass.hasOwnProperty('constructor') [./Function.as:289]
 PASSED: TestClass.constructor == Function [./Function.as:292]
 PASSED: typeOf(TestClass.prototype.constructor) == 'function' [./Function.as:293]
 PASSED: TestClass.prototype.constructor == TestClass [./Function.as:295]
@@ -189,7 +189,7 @@ PASSED: typeof(Email.constructor.constructor.constructor) == 'function' [./Funct
 PASSED: Email.constructor == Function [./Function.as:696]
 PASSED: Email.constructor.constructor == Function [./Function.as:697]
 PASSED: Email.constructor.constructor.constructor == Function [./Function.as:698]
-FAILED: Email.hasOwnProperty('constructor') [./Function.as:700]
+PASSED: Email.hasOwnProperty('constructor') [./Function.as:700]
 PASSED: Email.constructor.hasOwnProperty('constructor') [./Function.as:701]
 PASSED: Email.constructor.constructor.hasOwnProperty('constructor') [./Function.as:702]
 PASSED: typeof(Email.__constructor__) == 'undefined' [./Function.as:707]
@@ -267,6 +267,6 @@ FAILED: expected: "function" obtained: undefined [./Function.as:1118]
 FAILED: f.hasOwnProperty("__proto__") [./Function.as:1120]
 FAILED: f.hasOwnProperty("constructor") [./Function.as:1121]
 PASSED: called == 0 [./Function.as:1123]
-#passed: 248
-#failed: 16
+#passed: 250
+#failed: 14
 #total tests run: 264
