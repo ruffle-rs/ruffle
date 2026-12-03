@@ -1,7 +1,8 @@
-use crate::avm2::error::{Error2004Type, make_error_2004};
+use crate::avm2::error::{Error2004Type, make_error_2004, make_error_2146};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, Error, Value};
+use crate::config::NetworkingAccessMode;
 
 pub use crate::avm2::object::netstream_allocator as net_stream_allocator;
 
@@ -46,6 +47,10 @@ pub fn play<'gc>(
             .filter(|v| !matches!(v, Value::Null))
             .map(|v| v.coerce_to_string(activation))
             .transpose()?;
+
+        if activation.context.allow_networking == NetworkingAccessMode::None && name.is_some() {
+            return Err(make_error_2146(activation, "NetStream.play"));
+        }
 
         ns.play(activation.context, name);
     }
