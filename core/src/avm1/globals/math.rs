@@ -80,7 +80,7 @@ pub fn method<'gc>(
         let valid_arity = match (index, args.len()) {
             (RANDOM, _) => true,
             (MIN | MAX, 0) => true,
-            (POW, 1) if x == 1.0 => true,
+            (POW, 1) if x.eq(&1.0) => true,
             (MIN | MAX | POW | ATAN2, 0 | 1) => false,
             (_, 0) => false,
             _ => true,

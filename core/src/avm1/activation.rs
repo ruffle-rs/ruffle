@@ -1146,7 +1146,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // This differs from the behavior used in `Action::Equals2`.
         let a = self.context.avm1.pop().coerce_to_f64(self)?;
         let b = self.context.avm1.pop().coerce_to_f64(self)?;
-        let result = b == a;
+        let result = b.eq(&a);
         self.context.avm1.push(result.into()); // Diverges from spec: returns a boolean even in SWF 4
         Ok(FrameControl::Continue)
     }

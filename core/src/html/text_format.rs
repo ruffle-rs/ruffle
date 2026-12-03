@@ -535,21 +535,21 @@ impl TextSpan {
     /// and we have no way of checking, so this function doesn't check that.
     fn can_merge(&self, rhs: &Self) -> bool {
         self.font == rhs.font
-            && self.style == rhs.style
-            && self.align == rhs.align
-            && self.left_margin == rhs.left_margin
-            && self.right_margin == rhs.right_margin
-            && self.indent == rhs.indent
-            && self.block_indent == rhs.block_indent
-            && self.leading == rhs.leading
-            && self.tab_stops == rhs.tab_stops
-            && self.bullet == rhs.bullet
-            && self.url == rhs.url
-            && self.target == rhs.target
-            && self.display == rhs.display
+            && self.style.eq(&rhs.style)
+            && self.align.eq(&rhs.align)
+            && self.left_margin.eq(&rhs.left_margin)
+            && self.right_margin.eq(&rhs.right_margin)
+            && self.indent.eq(&rhs.indent)
+            && self.block_indent.eq(&rhs.block_indent)
+            && self.leading.eq(&rhs.leading)
+            && self.tab_stops.eq(&rhs.tab_stops)
+            && self.bullet.eq(&rhs.bullet)
+            && self.url.eq(&rhs.url)
+            && self.target.eq(&rhs.target)
+            && self.display.eq(&rhs.display)
             // Flash Player merges two identical images into one.
             // Yes, this is stupid, yes, that's how it works.
-            && self.image == rhs.image
+            && self.image.eq(&rhs.image)
     }
 
     /// Apply a text format to this text span.
@@ -1861,10 +1861,10 @@ impl<'a> FormatState<'a> {
             self.close_tags_till(HtmlTag::A);
 
             self.result.push_str(WStr::from_units(b"<FONT"));
-            if font.face != last_font.face {
+            if font.face.ne(&last_font.face) {
                 let _ = write!(self.result, " FACE=\"{}\"", font.face);
             }
-            if font.size != last_font.size {
+            if font.size.ne(&last_font.size) {
                 let _ = write!(self.result, " SIZE=\"{}\"", font.size);
             }
             if font.color != last_font.color {
@@ -1874,7 +1874,7 @@ impl<'a> FormatState<'a> {
                     font.color.r, font.color.g, font.color.b
                 );
             }
-            if font.letter_spacing != last_font.letter_spacing {
+            if font.letter_spacing.ne(&last_font.letter_spacing) {
                 let _ = write!(self.result, " LETTERSPACING=\"{}\"", font.letter_spacing);
             }
             if font.kerning != last_font.kerning {
