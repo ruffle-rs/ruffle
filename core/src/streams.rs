@@ -484,7 +484,7 @@ impl<'gc> NetStream<'gc> {
             return;
         }
 
-        if source.stream_time.get() == offset {
+        if source.stream_time.get().eq(&offset) {
             //Don't do anything for no-op seeks.
             return;
         }
