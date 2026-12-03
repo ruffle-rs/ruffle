@@ -70,6 +70,7 @@ pub use ruffle_common::duration::FloatDuration;
 pub use ruffle_render::backend::ViewportDimensions;
 pub use swf;
 pub use swf::Color;
+pub use timer::TimerClock;
 pub use ttf_parser;
 
 /// The newest Flash Player version known to Ruffle.
