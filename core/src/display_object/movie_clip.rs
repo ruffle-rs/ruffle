@@ -2471,54 +2471,53 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn run_local_frame_scripts(self, context: &mut UpdateContext<'gc>) {
+        // A frame script may jump another clip, which runs a nested frame and
+        // visits this clip again. Leave both scripts and the queued goto for
+        // the outer invocation until the current script has returned.
+        if self.is_executing_avm2_frame_script() {
+            return;
+        }
+
         let avm2_object = self.0.object2.get();
 
         if let Some(avm2_object) = avm2_object
             && self.has_pending_script()
         {
             let frame_id = self.0.queued_script_frame.get();
-            // If we are already executing frame scripts, then we shouldn't
-            // run frame scripts recursively. This is because AVM2 can run
-            // gotos, which will both queue and run frame scripts for the
-            // whole movie again. If a goto is attempting to queue frame
-            // scripts on us AGAIN, we should allow the current stack to
-            // wind down before handling that.
-            if !self.is_executing_avm2_frame_script() {
-                let is_fresh_frame = self.last_queued_script_frame() != Some(frame_id);
+            let is_fresh_frame = self.last_queued_script_frame() != Some(frame_id);
 
-                if is_fresh_frame && let Some(callable) = self.frame_script(frame_id) {
-                    let callable = Avm2Value::from(callable);
+            if is_fresh_frame && let Some(callable) = self.frame_script(frame_id) {
+                let callable = Avm2Value::from(callable);
 
-                    self.set_last_queued_script_frame(Some(frame_id));
-                    self.set_has_pending_script(false);
-                    self.0
-                        .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, true);
+                self.set_last_queued_script_frame(Some(frame_id));
+                self.set_has_pending_script(false);
+                self.0
+                    .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, true);
 
-                    let movie = self.movie();
-                    let domain = context
-                        .library
-                        .library_for_movie(movie)
-                        .unwrap()
-                        .avm2_domain();
+                let movie = self.movie();
+                let domain = context
+                    .library
+                    .library_for_movie(movie)
+                    .unwrap()
+                    .avm2_domain();
 
-                    let mut activation = Avm2Activation::from_domain(context, domain);
+                let mut activation = Avm2Activation::from_domain(context, domain);
 
-                    if let Err(e) = callable.call(
+                if let Err(e) = callable.call(
+                    &mut activation,
+                    avm2_object.into(),
+                    Avm2FunctionArgs::empty(),
+                ) {
+                    Avm2::uncaught_error(
                         &mut activation,
-                        avm2_object.into(),
-                        Avm2FunctionArgs::empty(),
-                    ) {
-                        Avm2::uncaught_error(
-                            &mut activation,
-                            Some(self.into()),
-                            e,
-                            "Error running AVM2 frame script",
-                        );
-                    }
-
-                    self.0
-                        .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, false);
+                        Some(self.into()),
+                        e,
+                        "Error running AVM2 frame script",
+                    );
                 }
+
+                self.0
+                    .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, false);
             }
         }
 
