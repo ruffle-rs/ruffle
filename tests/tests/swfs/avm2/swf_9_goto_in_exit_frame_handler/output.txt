@@ -1,0 +1,19 @@
+Named constructor removed
+Named constructor sibling
+-- frameConstructed
+-- exitFrame
+-- enterFrame 0
+Named constructor added
+-- frameConstructed
+Test frame2
+-- exitFrame
+after target.gotoAndStop(2): currentFrame = 2, kid = null
+-- enterFrame 1
+Kid constructor (parent target)
+-- frameConstructed
+target frame2, currentFrame = 2, kid = [object Kid]
+-- exitFrame
+-- enterFrame 2
+-- frameConstructed
+-- exitFrame
+Done
