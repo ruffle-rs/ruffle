@@ -17,7 +17,7 @@ num-derive = { workspace = true }
 byteorder = { workspace = true }
 pest = { version = "2.8.6", optional = true }
 pest_derive = { version = "2.8.6", optional = true }
-serde_json = { version = "1.0.150", optional = true }
+serde_json = { workspace = true, optional = true }
 
 [features]
 assembly = ["dep:pest", "dep:pest_derive", "dep:serde_json"]
