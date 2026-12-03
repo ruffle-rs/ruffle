@@ -1,0 +1,78 @@
+name: Update license attribution
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "Cargo.lock"
+      - "**/Cargo.toml"
+      - "core/attribute/**"
+      - ".github/workflows/update-license.yml"
+
+  pull_request:
+    branches: [master]
+    paths:
+      - "Cargo.lock"
+      - "**/Cargo.toml"
+      - "core/attribute/**"
+      - ".github/workflows/update-license.yml"
+
+  # Run the update once a week.
+  schedule:
+    - cron: "0 0 * * 0"
+
+  # Allow maintainers to run the update manually.
+  workflow_dispatch:
+
+jobs:
+  test-renderer:
+    name: Test attribution renderer
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run renderer tests
+        run: python3 -m unittest discover -s core/attribute -p 'test_*.py' -v
+
+      - name: Check shell wrapper
+        run: bash -n core/attribute/update_license.sh
+
+  update-license:
+    # Scheduled updates run only upstream; manual dispatches also work on forks.
+    if: (github.event_name == 'schedule' && github.repository == 'ruffle-rs/ruffle') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Check out the selected ref
+        uses: actions/checkout@v7
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-attribution
+        run: cargo install cargo-attribution --version 0.8.13 --locked
+
+      - name: Update LICENSE.md
+        run: ./core/attribute/update_license.sh
+
+      - name: Create a pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          add-paths: LICENSE.md
+          branch: chore/update-license-attribution
+          delete-branch: true
+          commit-message: "chore: Update third-party license attributions"
+          title: "chore: Update third-party license attributions"
+          body: |
+            ## Description
+
+            Regenerates the root LICENSE.md from Rust workspace dependency metadata using cargo-attribution. The generator preserves Ruffle's own license notices and refreshes the third-party dependency table and bundled SPDX license texts.
+
+            web/LICENSE.md remains separate because it contains a different copyright notice and a distinct dependency list.
+
+            ## Testing
+
+            Run this workflow manually to generate an attribution update. A pull request is opened only when LICENSE.md changes.
