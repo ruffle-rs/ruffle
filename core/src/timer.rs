@@ -23,6 +23,7 @@ use std::collections::BTreeMap;
 use std::ops::RangeTo;
 use std::time::Duration;
 use timestamp::TimerTimestamp;
+use web_time::Instant;
 
 /// The key of an active timer, which orders timers by the time when they should
 /// fire and their sequence numbers.
@@ -69,9 +70,25 @@ pub struct Timers<'gc> {
     /// The current global time.
     #[collect(require_static)]
     current_time: TimerTimestamp,
+
+    /// The clock of `getTimer()`.
+    #[collect(require_static)]
+    clock: Clock,
 }
 
 impl<'gc> Timers<'gc> {
+    /// The time since the player started, as `getTimer()` sees it.
+    pub fn get_timer(&mut self) -> Duration {
+        match &mut self.clock {
+            Clock::Real { start_time } => Instant::now().duration_since(*start_time),
+            Clock::Ticks { read_time } => {
+                *read_time += Duration::from_micros(1);
+
+                (self.current_time - TimerTimestamp::ZERO) + *read_time
+            }
+        }
+    }
+
     /// Ticks all timers and runs necessary callbacks.
     pub fn update_timers(context: &mut UpdateContext<'gc>, dt: FloatDuration) -> Option<f64> {
         context.timers.current_time += dt.to_std();
@@ -246,13 +263,21 @@ impl<'gc> Timers<'gc> {
     const MIN_INTERVAL: i32 = 10;
 
     /// Creates a new `Timers` collection.
-    pub fn new() -> Self {
+    pub fn new(clock: TimerClock) -> Self {
         Self {
             timers: Default::default(),
             ids: Default::default(),
             last_id: 0,
             last_sequence: 0,
             current_time: TimerTimestamp::ZERO,
+            clock: match clock {
+                TimerClock::Real => Clock::Real {
+                    start_time: Instant::now(),
+                },
+                TimerClock::Ticks => Clock::Ticks {
+                    read_time: Duration::ZERO,
+                },
+            },
         }
     }
 
@@ -381,10 +406,28 @@ impl<'gc> Timers<'gc> {
     }
 }
 
-impl Default for Timers<'_> {
-    fn default() -> Self {
-        Self::new()
-    }
+/// The clock that `getTimer()` measures the time since the player started with.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum TimerClock {
+    /// The real time.
+    Real,
+
+    /// The time that the player has been ticked for, plus a microsecond for
+    /// each read, so that busy loops waiting for it to change end.
+    Ticks,
+}
+
+/// The clock of `getTimer()`, with its state.
+enum Clock {
+    Real {
+        /// The instant at which the SWF was launched.
+        start_time: Instant,
+    },
+
+    Ticks {
+        /// The time that reads of `getTimer()` pretend to have taken.
+        read_time: Duration,
+    },
 }
 
 /// A timer created via `setInterval`/`setTimeout`/`Timer`.
