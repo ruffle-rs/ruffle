@@ -1,5 +1,4 @@
 num_ticks = 1
-known_failure = true
 
 [subtests.fp9]
 output_path = "output.fp9.txt"
