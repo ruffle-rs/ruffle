@@ -325,8 +325,12 @@ impl<'gc> DisplayPropertyMap<'gc> {
     }
 }
 
-fn x<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    this.x().to_pixels().into()
+fn x<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    if activation.context.player_version <= 9 {
+        this.x().to_pixels_fp9().into()
+    } else {
+        this.x().to_pixels().into()
+    }
 }
 
 fn set_x<'gc>(
@@ -335,18 +339,21 @@ fn set_x<'gc>(
     val: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     if let Some(x) = property_coerce_to_number(activation, val)? {
-        let x = if x.is_infinite() {
-            f64::NEG_INFINITY
+        if activation.context.player_version <= 9 {
+            this.set_x(Twips::from_pixels_fp9(x));
         } else {
-            x
-        };
-        this.set_x(Twips::from_pixels(x));
+            this.set_x(Twips::from_pixels(x));
+        }
     }
     Ok(())
 }
 
-fn y<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    this.y().to_pixels().into()
+fn y<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    if activation.context.player_version <= 9 {
+        this.y().to_pixels_fp9().into()
+    } else {
+        this.y().to_pixels().into()
+    }
 }
 
 fn set_y<'gc>(
@@ -355,12 +362,11 @@ fn set_y<'gc>(
     val: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     if let Some(y) = property_coerce_to_number(activation, val)? {
-        let y = if y.is_infinite() {
-            f64::NEG_INFINITY
+        if activation.context.player_version <= 9 {
+            this.set_y(Twips::from_pixels_fp9(y));
         } else {
-            y
-        };
-        this.set_y(Twips::from_pixels(y));
+            this.set_y(Twips::from_pixels(y));
+        }
     }
     Ok(())
 }
