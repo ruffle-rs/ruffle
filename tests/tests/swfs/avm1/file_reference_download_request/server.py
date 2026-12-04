@@ -2,8 +2,9 @@
 
 Serves the files in `localhost` in chunks of the size given by the
 `debug-chunk-size` query parameter, and without a `Content-Length` with
-`debug-no-content-length` (like the test runner does), and saves every
-request it receives to the `requests` directory.
+`debug-no-content-length`, and closes the connection after the number of
+bytes given by `debug-chunk-error-after` (like the test runner does), and
+saves every request it receives to the `requests` directory.
 """
 
 import http.server
@@ -45,10 +46,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
         query = urllib.parse.parse_qs(url.query, keep_blank_values=True)
         chunk_size = int(query.get("debug-chunk-size", ["0"])[0]) or None
         has_length = "debug-no-content-length" not in query
+        error_after = query.get("debug-chunk-error-after", [None])[0]
+        error_after = None if error_after is None else int(error_after)
         with open(path, "rb") as f:
-            self.reply(f.read(), "text/plain", chunk_size, has_length=has_length)
+            self.reply(
+                f.read(),
+                "text/plain",
+                chunk_size,
+                has_length=has_length,
+                error_after=error_after,
+            )
 
-    def reply(self, body, content_type, chunk_size, status=200, has_length=True):
+    def reply(
+        self,
+        body,
+        content_type,
+        chunk_size,
+        status=200,
+        has_length=True,
+        error_after=None,
+    ):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         if has_length:
@@ -56,6 +73,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         else:
             self.send_header("Transfer-Encoding", "chunked")
         self.end_headers()
+        if error_after is not None:
+            body = body[:error_after]
         step = chunk_size or len(body) or 1
         for i in range(0, len(body), step):
             chunk = body[i : i + step]
@@ -65,6 +84,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.flush()
             if chunk_size:
                 time.sleep(0.1)
+        if error_after is not None:
+            self.wfile.flush()
+            self.close_connection = True
+            return
         if not has_length:
             self.wfile.write(b"0\r\n\r\n")
             self.wfile.flush()
