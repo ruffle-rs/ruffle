@@ -1,0 +1,18 @@
+default: playing, volume 1, pan 0
+given to play: playing, volume 0.25, pan -0.48839999999999995
+set while playing: playing, volume 1, pan 0
+given to play, then set: playing, volume 0.25, pan -0.48839999999999995
+set after the end: playing, volume 0.25, pan -0.48839999999999995
+stopped: volume 0.5, pan 0.2604000000000001
+stopped, then set: volume 0.12, pan -0.9880999999999998
+default: at soundComplete, volume 1, pan 0
+default: later, volume 1, pan 0
+given to play: at soundComplete, volume 0.25, pan -0.48839999999999995
+given to play: later, volume 0.25, pan -0.48839999999999995
+set while playing: at soundComplete, volume 0.75, pan 0.51
+set while playing: later, volume 0.75, pan 0.51
+given to play, then set: at soundComplete, volume 2, pan 1
+given to play, then set: later, volume 2, pan 1
+set after the end: at soundComplete, volume 0.25, pan -0.48839999999999995; once set, volume 0.5, pan 0.51
+set after the end: later, volume 0.5, pan 0.51
+done
