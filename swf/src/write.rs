@@ -2435,6 +2435,18 @@ mod tests {
     }
 
     #[test]
+    fn write_define_font_2_no_glyphs_with_layout() {
+        let font = font_with_glyphs(FontFlag::HAS_WIDE_CODES | FontFlag::HAS_LAYOUT, 0);
+        assert_font_reads_back(&font, &font);
+
+        let font = font_with_glyphs(
+            FontFlag::HAS_WIDE_CODES | FontFlag::HAS_WIDE_OFFSETS | FontFlag::HAS_LAYOUT,
+            0,
+        );
+        assert_font_reads_back(&font, &font);
+    }
+
+    #[test]
     fn write_define_font_info() {
         use crate::read::Reader;
 
