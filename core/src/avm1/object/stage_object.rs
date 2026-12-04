@@ -540,10 +540,7 @@ fn drop_target<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'g
 }
 
 fn url<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    match this.as_movie_clip() {
-        Some(mc) => AvmString::new_utf8(activation.gc(), mc.movie().url()).into(),
-        None => istr!("").into(),
-    }
+    AvmString::new_utf8(activation.gc(), this.movie().url()).into()
 }
 
 fn high_quality<'gc>(
