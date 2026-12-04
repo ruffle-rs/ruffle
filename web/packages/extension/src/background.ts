@@ -7,15 +7,15 @@ import {
 import { isMessage } from "./messages";
 
 /**
- * Returns whether the plugin polyfill content script is registered and whether
- * its JS file matches the expected variant.
+ * Returns whether a registered content script has the expected JS file.
  */
-async function getPluginPolyfillRegistration(
+async function getContentScriptRegistration(
+    id: string,
     expectedScript?: string,
 ): Promise<{ registered: boolean; matches: boolean }> {
     const matchingScripts = await browser.scripting.getRegisteredContentScripts(
         {
-            ids: ["plugin-polyfill"],
+            ids: [id],
         },
     );
 
@@ -31,7 +31,8 @@ async function getPluginPolyfillRegistration(
 
     return {
         registered: true,
-        matches: script?.js?.[0] === expectedScript,
+        matches:
+            expectedScript !== undefined && script?.js?.[0] === expectedScript,
     };
 }
 
@@ -202,14 +203,25 @@ async function enable() {
     ) {
         return;
     }
-    const expectedScript = ignoreOptout
+    const expectedRuffleScript = ignoreOptout
+        ? "dist/ruffleIgnoreOptout.js"
+        : "dist/ruffle.js";
+    const expectedPluginPolyfillScript = ignoreOptout
         ? "dist/pluginPolyfillIgnoreOptout.js"
         : "dist/pluginPolyfill.js";
 
-    const { registered, matches } =
-        await getPluginPolyfillRegistration(expectedScript);
-    if (!matches) {
-        if (registered) {
+    const [ruffleRegistration, pluginPolyfillRegistration] = await Promise.all([
+        getContentScriptRegistration("ruffle", expectedRuffleScript),
+        getContentScriptRegistration(
+            "plugin-polyfill",
+            expectedPluginPolyfillScript,
+        ),
+    ]);
+    if (!ruffleRegistration.matches || !pluginPolyfillRegistration.matches) {
+        if (
+            ruffleRegistration.registered ||
+            pluginPolyfillRegistration.registered
+        ) {
             await browser.scripting.unregisterContentScripts({
                 ids: ["ruffle", "plugin-polyfill", "4399"],
             });
@@ -220,7 +232,7 @@ async function enable() {
         await browser.scripting.registerContentScripts([
             {
                 id: "ruffle",
-                js: ["dist/ruffle.js"],
+                js: [expectedRuffleScript],
                 persistAcrossSessions: true,
                 matches: ["<all_urls>"],
                 excludeMatches,
@@ -230,7 +242,7 @@ async function enable() {
             },
             {
                 id: "plugin-polyfill",
-                js: [expectedScript],
+                js: [expectedPluginPolyfillScript],
                 persistAcrossSessions: true,
                 matches: ["<all_urls>"],
                 excludeMatches,
@@ -262,8 +274,14 @@ async function disable() {
     ) {
         return;
     }
-    const { registered } = await getPluginPolyfillRegistration();
-    if (registered) {
+    const [ruffleRegistration, pluginPolyfillRegistration] = await Promise.all([
+        getContentScriptRegistration("ruffle"),
+        getContentScriptRegistration("plugin-polyfill"),
+    ]);
+    if (
+        ruffleRegistration.registered ||
+        pluginPolyfillRegistration.registered
+    ) {
         await browser.scripting.unregisterContentScripts({
             ids: ["ruffle", "plugin-polyfill", "4399"],
         });
