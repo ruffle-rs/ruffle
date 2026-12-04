@@ -532,6 +532,28 @@ pub fn color_transform<'gc>(
     );
 }
 
+/// Counts the pixels of a row that pass the test of `BitmapData.threshold`.
+fn count_threshold_matches(
+    row: &[Color],
+    operation: ThresholdOperation,
+    mask: u32,
+    masked_threshold: u32,
+) -> u32 {
+    // Picking the comparison outside of the loop lets the loop be vectorized.
+    fn count(row: &[Color], mask: u32, test: impl Fn(u32) -> bool) -> u32 {
+        row.iter().map(|&c| test(u32::from(c) & mask) as u32).sum()
+    }
+
+    match operation {
+        ThresholdOperation::Equals => count(row, mask, |v| v == masked_threshold),
+        ThresholdOperation::NotEquals => count(row, mask, |v| v != masked_threshold),
+        ThresholdOperation::LessThan => count(row, mask, |v| v < masked_threshold),
+        ThresholdOperation::LessThanOrEquals => count(row, mask, |v| v <= masked_threshold),
+        ThresholdOperation::GreaterThan => count(row, mask, |v| v > masked_threshold),
+        ThresholdOperation::GreaterThanOrEquals => count(row, mask, |v| v >= masked_threshold),
+    }
+}
+
 #[expect(clippy::too_many_arguments)]
 pub fn threshold<'gc>(
     mc: &Mutation<'gc>,
@@ -590,13 +612,23 @@ pub fn threshold<'gc>(
             || source_region.x_min != dest_region.x_min
             || source_region.y_min != dest_region.y_min);
 
-    // Check each pixel
     for y in 0..dest_region.height() {
+        let dest_y = dest_region.y_min + y;
+        let src_y = source_region.y_min + y;
+
+        // Most calls change few rows, so skip the rows where no pixel passes the test.
+        let source_data: &BitmapRawData = source.as_deref().unwrap_or(&write);
+        let row_start = (source_region.x_min + src_y * source_data.width()) as usize;
+        let row = &source_data.raw_pixels()[row_start..row_start + dest_region.width() as usize];
+        let matches = count_threshold_matches(row, operation, mask, masked_threshold);
+        if matches == 0 && !copy_source {
+            continue;
+        }
+
+        // Check each pixel
         for x in 0..dest_region.width() {
             let dest_x = dest_region.x_min + x;
-            let dest_y = dest_region.y_min + y;
             let src_x = source_region.x_min + x;
-            let src_y = source_region.y_min + y;
 
             // Extract source colour
             let source_color = if let Some(source) = &source {
