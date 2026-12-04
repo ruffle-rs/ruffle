@@ -12,6 +12,12 @@ pub struct BufferAudioBackend {
 impl BufferAudioBackend {
     pub const NUM_CHANNELS: u8 = 2;
     pub const SAMPLE_RATE: u32 = 44100;
+    pub const WAV_SPEC: hound::WavSpec = hound::WavSpec {
+        channels: Self::NUM_CHANNELS as u16,
+        sample_rate: Self::SAMPLE_RATE,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
 
     pub fn new() -> BufferAudioBackend {
         BufferAudioBackend {
