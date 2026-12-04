@@ -162,13 +162,14 @@ pub fn name<'gc>(
 }
 
 pub fn post_data<'gc>(
-    activation: &mut Activation<'_, 'gc>,
+    _activation: &mut Activation<'_, 'gc>,
     this: Object<'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let NativeObject::FileReference(file_ref) = this.native() {
         let post_data = file_ref.0.post_data.get();
-        return Ok(post_data.unwrap_or_else(|| istr!("")).into());
+
+        return Ok(post_data.map_or(Value::Undefined, Into::into));
     }
 
     Ok(Value::Undefined)
@@ -179,10 +180,17 @@ pub fn set_post_data<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let post_data = args
-        .get(0)
-        .unwrap_or(&Value::Undefined)
-        .coerce_to_string(activation)?;
+    let value = args.get(0).unwrap_or(&Value::Undefined);
+
+    if matches!(value, Value::Null) {
+        return Ok(Value::Undefined);
+    }
+
+    let post_data = value.coerce_to_string(activation)?;
+
+    if post_data.is_empty() {
+        return Ok(Value::Undefined);
+    }
 
     if let NativeObject::FileReference(file_ref) = this.native() {
         let write = Gc::write(activation.gc(), file_ref.0);
