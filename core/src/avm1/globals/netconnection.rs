@@ -1,4 +1,9 @@
-use crate::avm1::amf::{Amf0ReferenceCache, deserialize_value, serialize_net_connection};
+use crate::avm1::Avm1;
+use crate::avm1::amf::{
+    Amf0ReferenceCache, DeserializationContext, SerializationContext, deserialize_value,
+    serialize_with_context,
+};
+use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{
     Activation, ActivationIdentifier, Error, ExecutionReason, NativeObject, Object, Value,
@@ -116,13 +121,33 @@ impl<'gc> NetConnection<'gc> {
             ResponderCallback::Status => istr!("onStatus"),
         };
         let mut reference_cache = Amf0ReferenceCache::default();
-        let value = deserialize_value(&mut activation, message, &mut reference_cache);
-        responder.call_method(
+        let mut deferred_dates = Vec::<DeferredDateConstruction<'gc>>::new();
+        let value = deserialize_value(
+            &mut activation,
+            message,
+            &mut reference_cache,
+            DeserializationContext::NetConnection,
+            &mut deferred_dates,
+            None,
+        );
+        let callback_result = responder.call_method(
             method_name,
             &[value],
             &mut activation,
             ExecutionReason::Special,
-        )?;
+        );
+
+        // Flash runs script-defined AMF0 Date constructors only after a
+        // successful responder callback, while exposing the uninitialized objects
+        // to that callback.
+        if let Err(error) = callback_result {
+            Avm1::handle_error(&mut activation, error);
+        } else {
+            for date in deferred_dates {
+                date.initialize(&mut activation);
+            }
+        }
+
         Ok(())
     }
 }
@@ -233,7 +258,11 @@ fn add_header<'gc>(
         .unwrap_or(&Value::Bool(true))
         .as_bool(activation.swf_version());
 
-    let value = serialize_net_connection(activation, *args.get(2).unwrap_or(&Value::Null));
+    let value = serialize_with_context(
+        activation,
+        *args.get(2).unwrap_or(&Value::Null),
+        SerializationContext::NetConnection,
+    );
 
     if let Some(handle) = net_connection.handle() {
         activation.context.net_connections.set_header(
@@ -266,7 +295,11 @@ fn call<'gc>(
 
     if args.len() > 2 {
         for arg in &args[2..] {
-            arguments.push(serialize_net_connection(activation, *arg));
+            arguments.push(serialize_with_context(
+                activation,
+                *arg,
+                SerializationContext::NetConnection,
+            ));
         }
     }
 
