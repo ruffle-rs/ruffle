@@ -7,7 +7,7 @@ use crate::avm2::property::{Property, PropertyClass};
 use crate::avm2::property_map::PropertyMap;
 use crate::avm2::scope::ScopeChain;
 use crate::avm2::traits::{Trait, TraitKind};
-use crate::avm2::value::{Value, ValueKey};
+use crate::avm2::value::Value;
 use crate::avm2::{Class, Multiname, Namespace, QName};
 use crate::context::UpdateContext;
 use crate::string::{AvmString, StringContext};
@@ -572,18 +572,21 @@ impl<'gc> VTable<'gc> {
     ) -> FunctionObject<'gc> {
         let full_method = self.get_full_method(disp_id).expect("Valid disp id passed");
 
-        let mut bound_methods = full_method.method.bound_methods(context.gc());
-        let entry = bound_methods.entry(ValueKey(receiver)).or_insert_with(|| {
-            FunctionObject::from_method(
-                context,
-                full_method.method,
-                full_method.scope(),
-                Some(receiver),
-                full_method.super_class_obj,
-            )
-        });
+        let method = full_method.method;
+        if let Some(bound_method) = method.bound_method(context.gc(), receiver) {
+            return bound_method;
+        }
 
-        *entry
+        let bound_method = FunctionObject::from_method(
+            context,
+            method,
+            full_method.scope(),
+            Some(receiver),
+            full_method.super_class_obj,
+        );
+        method.set_bound_method(context.gc(), receiver, bound_method);
+
+        bound_method
     }
 
     pub fn public_properties(self) -> impl Iterator<Item = (AvmString<'gc>, Property)> {

@@ -7,7 +7,7 @@ use crate::avm2::error::{
     Error, Error1014Type, make_error_1014, make_error_1027, make_error_1079, make_error_1107,
 };
 use crate::avm2::function::FunctionArgs;
-use crate::avm2::object::{ClassObject, FunctionObject};
+use crate::avm2::object::{ClassObject, FunctionObject, FunctionObjectWeak, ObjectPtr, TObject};
 use crate::avm2::script::TranslationUnit;
 use crate::avm2::value::{Value, ValueKey, abc_default_value};
 use crate::avm2::verify::VerifiedMethodInfo;
@@ -17,7 +17,6 @@ use gc_arena::barrier::{Write, unlock};
 use gc_arena::lock::{OnceLock, RefLock};
 use gc_arena::{Collect, Gc, Mutation};
 use std::borrow::Cow;
-use std::cell::RefMut;
 use std::collections::HashMap;
 use std::rc::Rc;
 use swf::avm2::types::{
@@ -130,10 +129,11 @@ struct MethodData<'gc> {
     /// The class that this method is bound to.
     association: OnceLock<MethodAssociation<'gc>>,
 
-    /// Bound methods associated with this `Method`.
+    /// Bound methods associated with this `Method`, by receiver.
     ///
-    /// TODO: This should be a weak map
-    bound_methods: RefLock<HashMap<ValueKey<'gc>, FunctionObject<'gc>>>,
+    /// Like in avmplus, this keeps neither the bound methods nor their
+    /// receivers alive.
+    bound_methods: RefLock<HashMap<BoundMethodKey<'gc>, FunctionObjectWeak<'gc>>>,
 
     /// Whether or not this method was declared as a free-standing function.
     ///
@@ -146,6 +146,25 @@ struct MethodData<'gc> {
     /// This is true when the method is a free-standing function and none of the
     /// declared arguments have a type or a default value.
     is_unchecked: bool,
+}
+
+/// Identifies the receiver of a bound method without keeping it alive.
+#[derive(Collect, PartialEq, Eq, Hash)]
+#[collect(no_drop)]
+enum BoundMethodKey<'gc> {
+    /// A bound method keeps its receiver alive, so this address can't be
+    /// reused by another object while the bound method exists.
+    Object(#[collect(require_static)] *const ObjectPtr),
+    Primitive(ValueKey<'gc>),
+}
+
+impl<'gc> BoundMethodKey<'gc> {
+    fn new(receiver: Value<'gc>) -> Self {
+        match receiver {
+            Value::Object(object) => Self::Object(object.as_ptr()),
+            primitive => Self::Primitive(ValueKey(primitive)),
+        }
+    }
 }
 
 impl PartialEq for Method<'_> {
@@ -464,11 +483,36 @@ impl<'gc> Method<'gc> {
         }
     }
 
-    pub fn bound_methods(
-        &self,
+    /// The bound method that was created for this receiver, if it's still
+    /// alive.
+    pub fn bound_method(
+        self,
         mc: &Mutation<'gc>,
-    ) -> RefMut<'_, HashMap<ValueKey<'gc>, FunctionObject<'gc>>> {
-        unlock!(Gc::write(mc, self.0), MethodData, bound_methods).borrow_mut()
+        receiver: Value<'gc>,
+    ) -> Option<FunctionObject<'gc>> {
+        let bound_methods = self.0.bound_methods.borrow();
+        let bound_method = bound_methods.get(&BoundMethodKey::new(receiver))?;
+        bound_method.0.upgrade(mc).map(FunctionObject)
+    }
+
+    pub fn set_bound_method(
+        self,
+        mc: &Mutation<'gc>,
+        receiver: Value<'gc>,
+        bound_method: FunctionObject<'gc>,
+    ) {
+        let mut bound_methods =
+            unlock!(Gc::write(mc, self.0), MethodData, bound_methods).borrow_mut();
+
+        // Forget the bound methods that were collected before the map grows.
+        if bound_methods.len() == bound_methods.capacity() {
+            bound_methods.retain(|_, bound_method| bound_method.0.upgrade(mc).is_some());
+        }
+
+        bound_methods.insert(
+            BoundMethodKey::new(receiver),
+            FunctionObjectWeak(Gc::downgrade(bound_method.0)),
+        );
     }
 
     pub fn is_function(self) -> bool {
