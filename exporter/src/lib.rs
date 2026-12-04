@@ -126,22 +126,23 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
             image.save(&output)?;
         }
     } else {
-        let mut wav = hound::WavWriter::create(
-            output.join("audio.wav"),
-            hound::WavSpec {
-                channels: BufferAudioBackend::NUM_CHANNELS.into(),
-                sample_rate: BufferAudioBackend::SAMPLE_RATE,
-                bits_per_sample: 32,
-                sample_format: hound::SampleFormat::Float,
-            },
-        )?;
+        let mut wav = if opt.audio {
+            Some(hound::WavWriter::create(
+                output.join("audio.wav"),
+                BufferAudioBackend::WAV_SPEC,
+            )?)
+        } else {
+            None
+        };
         let digits = frames.len().to_string().len();
         for (frame, (image, audio)) in frames.iter().enumerate() {
             let mut path: PathBuf = (&output).into();
             path.push(format!("{frame:0digits$}.png"));
             image.save(&path)?;
-            for sample in audio {
-                wav.write_sample(*sample)?;
+            if let Some(ref mut wav) = wav {
+                for sample in audio {
+                    wav.write_sample(*sample)?;
+                }
             }
         }
     }
@@ -208,22 +209,23 @@ fn capture_multiple_swfs(exporter: &Exporter, opt: &Opt) -> Result<()> {
                 relative_path.set_extension("");
                 parent.push(&relative_path);
                 let _ = create_dir_all(&parent);
-                let mut wav = hound::WavWriter::create(
-                    parent.join("audio.wav"),
-                    hound::WavSpec {
-                        channels: BufferAudioBackend::NUM_CHANNELS.into(),
-                        sample_rate: BufferAudioBackend::SAMPLE_RATE,
-                        bits_per_sample: 32,
-                        sample_format: hound::SampleFormat::Float,
-                    },
-                )?;
+                let mut wav = if opt.audio {
+                    Some(hound::WavWriter::create(
+                        output.join("audio.wav"),
+                        BufferAudioBackend::WAV_SPEC,
+                    )?)
+                } else {
+                    None
+                };
                 let digits = frames.len().to_string().len();
                 for (frame, (image, audio)) in frames.iter().enumerate() {
                     let mut destination = parent.clone();
                     destination.push(format!("{frame:0digits$}.png"));
                     image.save(&destination)?;
-                    for sample in audio {
-                        wav.write_sample(*sample)?;
+                    if let Some(ref mut wav) = wav {
+                        for sample in audio {
+                            wav.write_sample(*sample)?;
+                        }
                     }
                 }
             }
