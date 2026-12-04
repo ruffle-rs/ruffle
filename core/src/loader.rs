@@ -2692,10 +2692,27 @@ pub fn download_file_dialog<'gc>(
         // Like Flash Player, report the progress for every chunk of the
         // response as it arrives.
         let mut body = Vec::new();
-        let is_read_error = loop {
-            match response.next_chunk().await {
-                Ok(Some(chunk)) if chunk.is_empty() => {}
-                Ok(Some(chunk)) => {
+        loop {
+            let chunk = match response.next_chunk().await {
+                Ok(chunk) => chunk,
+                // Like Flash Player, treat a response that breaks off before
+                // any data like an empty one.
+                Err(err) if body.is_empty() => {
+                    tracing::warn!("Download of {url} failed: {err:?}");
+                    break;
+                }
+                // Like Flash Player, complete the download with what arrived
+                // before the response broke off.
+                Err(err) => {
+                    tracing::warn!("Download of {url} broke off: {err:?}");
+
+                    None
+                }
+            };
+
+            match chunk {
+                Some(chunk) if chunk.is_empty() => {}
+                Some(chunk) => {
                     body.extend_from_slice(&chunk);
                     let loaded = body.len() as u64;
                     // Flash Player reports an unknown length as -1.
@@ -2709,11 +2726,11 @@ pub fn download_file_dialog<'gc>(
                     })?;
                 }
                 // Flash Player treats an empty response as an error.
-                Ok(None) if body.is_empty() => {
+                None if body.is_empty() => {
                     tracing::warn!("Download of {url} returned no data");
-                    break false;
+                    break;
                 }
-                Ok(None) => {
+                None => {
                     // onComplete expects to receive the current state of the
                     // file, so write it before invoking the callback.
                     selection.write_and_refresh(&body);
@@ -2729,20 +2746,10 @@ pub fn download_file_dialog<'gc>(
                         },
                     );
                 }
-                Err(err) => {
-                    tracing::warn!("Download of {url} failed: {err:?}");
-                    break true;
-                }
             }
-        };
+        }
 
         with_file_reference(&player, &target_object, |activation, object, _| {
-            if is_read_error {
-                activation
-                    .context
-                    .avm_trace(&format!("Error opening URL '{url}'"));
-            }
-
             broadcast_avm1_file_event(object, istr!("onIOError"), activation)?;
 
             Ok(())
