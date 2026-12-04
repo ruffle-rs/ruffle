@@ -636,6 +636,7 @@ impl<W: Write> Writer<W> {
             writer.write_u16(num_glyphs as u16)?;
 
             // If there are no glyphs, then the following tables are omitted.
+            // Only CodeTableOffset is kept, and only if a layout follows it.
             if num_glyphs > 0 {
                 // OffsetTable size, plus CodeTableOffset size
                 let init_offset = if has_wide_offsets {
@@ -671,6 +672,15 @@ impl<W: Write> Writer<W> {
                     } else {
                         writer.write_u8(glyph.code as u8)?;
                     }
+                }
+            } else if font.layout.is_some() {
+                // The reader can't tell whether an empty font has
+                // a CodeTableOffset, and assumes it does. Without one,
+                // it would take the start of the layout for it.
+                if has_wide_offsets {
+                    writer.write_u32(4)?;
+                } else {
+                    writer.write_u16(2)?;
                 }
             }
 
