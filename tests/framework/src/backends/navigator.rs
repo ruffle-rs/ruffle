@@ -30,6 +30,10 @@ struct TestResponse {
     /// Whether the length of the body is known before reading it, like with
     /// a `Content-Length` header.
     has_length: bool,
+    /// After how many bytes of the body `next_chunk` returns an error, like
+    /// when the connection breaks off. With `None` or a value larger than the
+    /// body, the whole body is returned without an error.
+    error_after: Option<usize>,
     status: u16,
     redirected: bool,
 }
@@ -62,11 +66,25 @@ impl SuccessResponse for TestResponse {
     fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
         let start = self.position.unwrap_or(0);
 
+        if self
+            .error_after
+            .is_some_and(|error_after| start >= error_after)
+        {
+            let error = Error::FetchError(format!("Connection to {} broke off", self.url));
+
+            return Box::pin(async move { Err(error) });
+        }
+
+        let body_len = match self.error_after {
+            Some(error_after) => error_after.min(self.body.len()),
+            None => self.body.len(),
+        };
+
         // The first call always returns a chunk, even for an empty body.
-        let chunk = if self.position.is_none() || start < self.body.len() {
+        let chunk = if self.position.is_none() || start < body_len {
             let end = match self.chunk_size {
-                Some(chunk_size) => (start + chunk_size.get()).min(self.body.len()),
-                None => self.body.len(),
+                Some(chunk_size) => (start + chunk_size.get()).min(body_len),
+                None => body_len,
             };
 
             self.position = Some(end);
@@ -94,6 +112,7 @@ impl SuccessResponse for TestResponse {
 /// * "?debug-error-dns" -> Simulates a failed fetch due to a dns resolution error
 /// * "?debug-chunk-size=<bytes>" -> Makes the response arrive in chunks of that size
 /// * "?debug-no-content-length" -> Leaves the length of the response unknown until it's read
+/// * "?debug-chunk-error-after=<bytes>" -> Makes reading the response fail after that many bytes
 ///
 /// These are formatted as query params, rather than domains/whole URLs, so that real/real-invalid
 /// URLs can be used in Flash Player when writing tests
@@ -186,6 +205,7 @@ impl NavigatorBackend for TestNavigatorBackend {
                     chunk_size: None,
                     position: None,
                     has_length: true,
+                    error_after: None,
                     status: 200,
                     redirected: false,
                 });
@@ -237,6 +257,13 @@ impl NavigatorBackend for TestNavigatorBackend {
         let has_length = !url
             .query_pairs()
             .any(|(key, _)| key == "debug-no-content-length");
+
+        // `?debug-chunk-error-after=<bytes>` makes reading the response fail
+        // after that many bytes, like when the connection breaks off.
+        let error_after = url
+            .query_pairs()
+            .find(|(key, _)| key == "debug-chunk-error-after")
+            .and_then(|(_, bytes)| bytes.parse().ok());
 
         Box::pin(async move {
             let path = if url.scheme() == "file" {
@@ -295,6 +322,7 @@ impl NavigatorBackend for TestNavigatorBackend {
                 chunk_size,
                 position: None,
                 has_length,
+                error_after,
                 status: 0,
                 redirected: false,
             });
