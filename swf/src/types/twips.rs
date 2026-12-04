@@ -184,7 +184,7 @@ impl std::ops::Sub for Twips {
     type Output = Self;
     #[inline]
     fn sub(self, other: Self) -> Self {
-        Self(self.0 - other.0)
+        Self(i32::wrapping_sub(self.0, other.0))
     }
 }
 
