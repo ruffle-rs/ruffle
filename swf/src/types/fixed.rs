@@ -556,11 +556,23 @@ pub mod tests {
     #[test]
     fn mul_wrapped() {
         assert_eq!(
-            Fixed8::from(-128).wrapping_sub(Fixed8::from(1)),
+            Fixed8::from(64).wrapping_mul(Fixed8::from(2)),
+            Fixed8::from(-128)
+        );
+        assert_eq!(
+            Fixed8::from(64).wrapping_mul(Fixed8::from(64)),
+            Fixed8::from(0)
+        );
+        assert_eq!(
+            Fixed8::from(127).wrapping_mul(Fixed8::from(2)),
+            Fixed8::from(-2)
+        );
+        assert_eq!(
+            Fixed8::from(-127).wrapping_mul(Fixed8::from(-1)),
             Fixed8::from(127)
         );
         assert_eq!(
-            Fixed8::from(127).wrapping_sub(Fixed8::from(-1)),
+            Fixed8::from(-128).wrapping_mul(Fixed8::from(-1)),
             Fixed8::from(-128)
         );
     }
