@@ -126,14 +126,11 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
             image.save(&output)?;
         }
     } else {
-        let mut wav = if opt.audio {
-            Some(hound::WavWriter::create(
-                output.join("audio.wav"),
-                BufferAudioBackend::WAV_SPEC,
-            )?)
-        } else {
-            None
-        };
+        let mut wav = opt
+            .audio
+            .as_ref()
+            .map(|file| hound::WavWriter::create(output.join(file), BufferAudioBackend::WAV_SPEC))
+            .transpose()?;
         let digits = frames.len().to_string().len();
         for (frame, (image, audio)) in frames.iter().enumerate() {
             let mut path: PathBuf = (&output).into();
@@ -209,14 +206,13 @@ fn capture_multiple_swfs(exporter: &Exporter, opt: &Opt) -> Result<()> {
                 relative_path.set_extension("");
                 parent.push(&relative_path);
                 let _ = create_dir_all(&parent);
-                let mut wav = if opt.audio {
-                    Some(hound::WavWriter::create(
-                        output.join("audio.wav"),
-                        BufferAudioBackend::WAV_SPEC,
-                    )?)
-                } else {
-                    None
-                };
+                let mut wav = opt
+                    .audio
+                    .as_ref()
+                    .map(|file| {
+                        hound::WavWriter::create(parent.join(file), BufferAudioBackend::WAV_SPEC)
+                    })
+                    .transpose()?;
                 let digits = frames.len().to_string().len();
                 for (frame, (image, audio)) in frames.iter().enumerate() {
                     let mut destination = parent.clone();
