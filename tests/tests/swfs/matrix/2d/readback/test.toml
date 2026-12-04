@@ -1,0 +1,20 @@
+num_ticks = 1
+
+[subtests.fp9]
+output_path = "output.fp9.txt"
+player_options.version = 9
+
+[subtests.fp10]
+output_path = "output.fp10.txt"
+player_options.version = 10
+
+[subtests.fp32]
+output_path = "output.fp32.txt"
+player_options.version = 32
+
+[approximations]
+number_patterns = [
+  "-> (NaN|[-0-9.e]*)$"
+]
+epsilon = 1e-7
+
