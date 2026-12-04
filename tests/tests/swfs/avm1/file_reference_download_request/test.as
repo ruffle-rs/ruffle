@@ -11,7 +11,12 @@ var downloads = [
     { url: "http://localhost:8000/empty.txt", postData: undefined },
     { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "x=1&y=two%20words" },
     // Non-ASCII and reserved URL characters, with System.useCodepage set.
-    { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "a=é ü+中&b=%&c=😀", useCodepage: true }
+    { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "a=é ü+中&b=%&c=😀", useCodepage: true },
+    // One download breaks off after the first chunk, the other before any
+    // data. postData and System.useCodepage are still set from the previous
+    // download.
+    { url: "http://localhost:8000/download.txt?debug-chunk-size=16&debug-chunk-error-after=16", postData: undefined },
+    { url: "http://localhost:8000/download.txt?debug-chunk-error-after=0", postData: undefined }
 ];
 var current = -1;
 var waitingForClick = false;
@@ -62,7 +67,7 @@ listener.onProgress = function(f, loaded, total) {
     trace("onProgress(" + f.name + ", " + loaded + ", " + total + ")");
 };
 listener.onComplete = function(f) {
-    trace("onComplete(" + f.name + ")");
+    trace("onComplete(" + f.name + ", " + f.size + ")");
     next();
 };
 listener.onHTTPError = function(f, status) {
