@@ -526,7 +526,6 @@ impl<W: Write> Writer<W> {
             Tag::DefineFont2(ref font) => self.write_define_font_2(font)?,
             Tag::DefineFont4(ref font) => self.write_define_font_4(font)?,
 
-            #[expect(clippy::unusual_byte_groupings)]
             Tag::DefineFontAlignZones {
                 id,
                 thickness,
@@ -541,7 +540,7 @@ impl<W: Write> Writer<W> {
                     self.write_i16(zone.width)?;
                     self.write_i16(zone.bottom)?;
                     self.write_i16(zone.height)?;
-                    self.write_u8(0b000000_11)?; // Always 2 dimensions.
+                    self.write_u8(((zone.has_y as u8) << 1) | zone.has_x as u8)?;
                 }
             }
 
@@ -2331,6 +2330,39 @@ mod tests {
         let reread = reader.read_tag().unwrap();
 
         assert_eq!(reread, Tag::DefineText2(Box::new(text)));
+    }
+
+    #[test]
+    fn write_define_font_align_zones_masks() {
+        use crate::read::Reader;
+
+        let zone = |has_x, has_y| FontAlignZone {
+            left: 1,
+            width: 2,
+            bottom: 3,
+            height: 4,
+            has_x,
+            has_y,
+        };
+        let tag = Tag::DefineFontAlignZones {
+            id: 1,
+            thickness: FontThickness::Thin,
+            zones: vec![
+                zone(false, false),
+                zone(true, false),
+                zone(false, true),
+                zone(true, true),
+            ],
+        };
+
+        let mut buf = Vec::new();
+        super::write_tag(&tag, 10, &mut buf).unwrap();
+        // After the tag header, the ID and the thickness, each zone ends with its mask.
+        let masks: Vec<u8> = buf[5..].chunks(10).map(|zone| zone[9]).collect();
+        assert_eq!(masks, [0b00, 0b01, 0b10, 0b11]);
+
+        let mut reader = Reader::new(&buf, 10);
+        assert_eq!(reader.read_tag().unwrap(), tag);
     }
 
     #[test]
