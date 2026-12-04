@@ -20,7 +20,7 @@ after nothing: stroke default, square
 after nothing: stroke 0, square
   bounds=(x=10, y=10, w=40, h=40) hit=false
 after nothing: stroke 0.5, square
-  bounds=(x=9.75, y=9.75, w=40.5, h=40.5) hit=false
+  bounds=(x=10, y=10, w=40, h=40) hit=false
 after nothing: stroke -1, square
   bounds=(x=10, y=10, w=40, h=40) hit=false
 after nothing: stroke 255, square
@@ -99,7 +99,7 @@ after solid: stroke default, square
 after solid: stroke 0, square
   bounds=(x=10, y=10, w=40, h=40) hit=true
 after solid: stroke 0.5, square
-  bounds=(x=9.75, y=9.75, w=40.5, h=40.5) hit=true
+  bounds=(x=10, y=10, w=40, h=40) hit=true
 after solid: stroke -1, square
   bounds=(x=10, y=10, w=40, h=40) hit=true
 after solid: stroke 255, square
@@ -178,7 +178,7 @@ after stroke 4: stroke default, square
 after stroke 4: stroke 0, square
   bounds=(x=10, y=10, w=40, h=40) hit=false
 after stroke 4: stroke 0.5, square
-  bounds=(x=9.75, y=9.75, w=40.5, h=40.5) hit=false
+  bounds=(x=10, y=10, w=40, h=40) hit=false
 after stroke 4: stroke -1, square
   bounds=(x=10, y=10, w=40, h=40) hit=false
 after stroke 4: stroke 255, square

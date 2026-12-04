@@ -1,0 +1,36 @@
+thickness 0: height 0
+GraphicsStroke with thickness 0: height 0
+thickness 0.25: height 0
+GraphicsStroke with thickness 0.25: height 0
+thickness 0.5: height 0
+GraphicsStroke with thickness 0.5: height 0
+thickness 0.75: height 1
+GraphicsStroke with thickness 0.75: height 1
+thickness 1: height 1
+GraphicsStroke with thickness 1: height 1
+thickness 1.25: height 1
+GraphicsStroke with thickness 1.25: height 1
+thickness 1.5: height 2
+GraphicsStroke with thickness 1.5: height 2
+thickness 1.75: height 2
+GraphicsStroke with thickness 1.75: height 2
+thickness 2: height 2
+GraphicsStroke with thickness 2: height 2
+thickness 2.5: height 2
+GraphicsStroke with thickness 2.5: height 2
+thickness 3.5: height 4
+GraphicsStroke with thickness 3.5: height 4
+thickness 4.5: height 4
+GraphicsStroke with thickness 4.5: height 4
+thickness 4.51: height 5
+GraphicsStroke with thickness 4.51: height 5
+thickness 10.2: height 10
+GraphicsStroke with thickness 10.2: height 10
+thickness 254.5: height 254
+GraphicsStroke with thickness 254.5: height 254
+thickness 255: height 255
+GraphicsStroke with thickness 255: height 255
+thickness 300: height 255
+GraphicsStroke with thickness 300: height 255
+thickness -1: height 0
+GraphicsStroke with thickness -1: height 0
