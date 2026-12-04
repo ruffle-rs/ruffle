@@ -82,6 +82,10 @@ pub struct Opt {
     #[clap(short = 'f', long = "frames", default_value = "1")]
     pub frames: FrameSelection,
 
+    /// Export audio alongside frames, via a "audio.wav" file
+    #[clap(short, long, action)]
+    pub audio: bool,
+
     /// Number of frames to skip
     #[clap(long = "skipframes", default_value = "0")]
     pub skipframes: u32,
