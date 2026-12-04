@@ -1,0 +1,17 @@
+// download 0 as cancel.txt
+download() returned true
+Navigator::fetch:
+  URL: http://localhost:8000/download.txt
+  Method: GET
+onCancel(undefined)
+f == file: true
+// download 1 as debug-success.txt
+download() returned true
+Navigator::fetch:
+  URL: http://localhost:8000/download.txt
+  Method: GET
+onSelect(debug-success.txt)
+onOpen(debug-success.txt)
+onProgress(debug-success.txt, 30, 30)
+onComplete(debug-success.txt)
+// done
