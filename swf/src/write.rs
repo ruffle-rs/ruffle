@@ -2333,6 +2333,75 @@ mod tests {
         assert_eq!(reread, Tag::DefineText2(Box::new(text)));
     }
 
+    fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font<'static> {
+        let has_layout = flags.contains(FontFlag::HAS_LAYOUT);
+        Font {
+            version: 3,
+            id: 1,
+            name: SwfStr::from_bytes(b"Font"),
+            language: Language::Unknown,
+            layout: has_layout.then(|| FontLayout {
+                ascent: 100,
+                descent: 20,
+                leading: 5,
+                kerning: vec![KerningRecord {
+                    left_code: 0,
+                    right_code: 1,
+                    adjustment: Twips::new(7),
+                }],
+            }),
+            glyphs: (0..num_glyphs)
+                .map(|code| Glyph {
+                    shape_records: vec![],
+                    code,
+                    advance: if has_layout { 30 } else { 0 },
+                    bounds: has_layout.then(Rectangle::default),
+                })
+                .collect(),
+            flags,
+        }
+    }
+
+    /// Writes a font, and checks what reading it back gives.
+    fn assert_font_reads_back(font: &Font, expected: &Font) {
+        use crate::read::Reader;
+
+        let mut buf = Vec::new();
+        let mut writer = Writer::new(&mut buf, 10);
+        writer.write_define_font_2(font).unwrap();
+
+        let mut reader = Reader::new(&buf, 10);
+        let reread = reader.read_tag().unwrap();
+        assert_eq!(reread, Tag::DefineFont2(Box::new(expected.clone())));
+    }
+
+    #[test]
+    fn write_define_font_2_wide_offsets_flag() {
+        // The font asks for wide offsets, even though narrow ones would fit.
+        let font = font_with_glyphs(
+            FontFlag::HAS_WIDE_CODES | FontFlag::HAS_WIDE_OFFSETS | FontFlag::HAS_LAYOUT,
+            2,
+        );
+        assert_font_reads_back(&font, &font);
+    }
+
+    #[test]
+    fn write_define_font_2_narrow_codes() {
+        // Neither wide codes nor ANSI.
+        let font = font_with_glyphs(FontFlag::HAS_LAYOUT, 2);
+        assert_font_reads_back(&font, &font);
+    }
+
+    #[test]
+    fn write_define_font_2_large_offset_table() {
+        // The glyph shapes alone fit in 16 bits,
+        // but their offsets from the start of the OffsetTable do not.
+        let font = font_with_glyphs(FontFlag::HAS_WIDE_CODES, 20000);
+        let mut expected = font.clone();
+        expected.flags |= FontFlag::HAS_WIDE_OFFSETS;
+        assert_font_reads_back(&font, &expected);
+    }
+
     #[test]
     fn write_define_font_info() {
         use crate::read::Reader;
