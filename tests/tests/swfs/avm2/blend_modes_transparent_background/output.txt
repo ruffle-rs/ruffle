@@ -1,0 +1,27 @@
+normal, opaque, over nothing: as expected
+normal, half transparent, over nothing: as expected
+layer, opaque, over nothing: as expected
+layer, half transparent, over nothing: as expected
+multiply, opaque, over nothing: as expected
+multiply, half transparent, over nothing: as expected
+screen, opaque, over nothing: as expected
+screen, half transparent, over nothing: as expected
+lighten, opaque, over nothing: as expected
+lighten, half transparent, over nothing: as expected
+darken, opaque, over nothing: as expected
+darken, half transparent, over nothing: as expected
+difference, opaque, over nothing: as expected
+difference, half transparent, over nothing: as expected
+add, opaque, over nothing: as expected
+add, half transparent, over nothing: as expected
+subtract, opaque, over nothing: as expected
+subtract, half transparent, over nothing: as expected
+invert, opaque, over nothing: as expected
+invert, half transparent, over nothing: as expected
+overlay, opaque, over nothing: as expected
+overlay, half transparent, over nothing: as expected
+hardlight, opaque, over nothing: as expected
+hardlight, half transparent, over nothing: as expected
+invert, opaque, over half transparent: as expected
+invert, opaque, over opaque: as expected
+done
