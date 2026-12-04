@@ -1,0 +1,16 @@
+inner button clicked
+  this: _level0.instance1
+  _x: 10
+  _y: 10
+  _xscale: 100
+  _yscale: 100
+  _currentframe: undefined
+  _totalframes: undefined
+  _target: /instance1
+  _framesloaded: undefined
+  _name: instance1
+  _parent: _level0
+  typeof _parent: movieclip
+  _highquality: 1
+  _quality: HIGH
+  _url: test.swf

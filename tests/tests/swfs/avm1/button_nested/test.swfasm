@@ -1,0 +1,55 @@
+Swf(
+    version: 15,
+    tags: [
+        FileAttributes(),
+
+        // 100x100 rectangle
+        DefineShape(
+            id: 1,
+            bounds: (width: 100, height: 100),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 100),
+                    StraightEdge(dy: 100),
+                    StraightEdge(dx: -100),
+                    StraightEdge(dy: -100),
+                ],
+            ),
+        ),
+
+        DefineButton(
+            id: 2,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+            actions: Rascal(file: "button.as"),
+        ),
+
+        // Another button which will contain the previous button
+        DefineButton(
+            id: 3,
+            records: [
+                (
+                    states: [Up, Over, Down, HitTest],
+                    character: 2,
+                    depth: 1,
+                    matrix: (
+                        translate_x: 5,
+                        translate_y: 5,
+                    ),
+                ),
+            ],
+            actions: Rascal(r#"trace("outer button clicked - this shouldn't happen!");"#),
+        ),
+
+        PlaceObject2(
+            depth: 1,
+            character: 3,
+            matrix: (translate_x: 10, translate_y: 10),
+        ),
+        ShowFrame,
+        End,
+    ],
+)
