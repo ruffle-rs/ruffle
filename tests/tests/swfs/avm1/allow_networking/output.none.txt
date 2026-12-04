@@ -8,19 +8,19 @@ TEST: MovieClip.getURL
 return: undefined
 END
 TEST: LoadVars.send
-return: undefined
+return: true
 END
 TEST: LoadVars.load
-return: undefined
+return: true
 END
 TEST: LoadVars.sendAndLoad
-return: undefined
+return: true
 END
 TEST: XML.load
-return: undefined
+return: true
 END
 TEST: MovieClipLoader.loadClip
-return: undefined
+return: true
 END
 TEST: Sound.loadSound
 return: undefined

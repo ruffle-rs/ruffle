@@ -12,19 +12,19 @@ Navigator::navigate_to_url:
   URL: https://example.com/
   Target: _blank
   Method: POST
-return: undefined
+return: true
 END
 TEST: LoadVars.load
-return: undefined
+return: true
 END
 TEST: LoadVars.sendAndLoad
-return: undefined
+return: true
 END
 TEST: XML.load
-return: undefined
+return: true
 END
 TEST: MovieClipLoader.loadClip
-return: undefined
+return: true
 END
 TEST: Sound.loadSound
 return: undefined
