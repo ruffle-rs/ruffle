@@ -9,7 +9,9 @@ var downloads = [
     { url: "http://localhost:8000/download.txt?debug-chunk-size=16&debug-no-content-length", postData: undefined },
     // An empty response is an error.
     { url: "http://localhost:8000/empty.txt", postData: undefined },
-    { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "x=1&y=two%20words" }
+    { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "x=1&y=two%20words" },
+    // Non-ASCII and reserved URL characters, with System.useCodepage set.
+    { url: "http://localhost:8000/download.txt?debug-chunk-size=16", postData: "a=é ü+中&b=%&c=😀", useCodepage: true }
 ];
 var current = -1;
 var waitingForClick = false;
@@ -20,9 +22,12 @@ var listener = {};
 function next() {
     current++;
     if (current < downloads.length) {
-        trace("// download " + current + (downloads[current].postData === undefined ? "" : " with postData"));
+        trace("// download " + current + (downloads[current].postData === undefined ? "" : " with postData") + (downloads[current].useCodepage ? " and System.useCodepage" : ""));
         if (downloads[current].postData !== undefined) {
             file.postData = downloads[current].postData;
+        }
+        if (downloads[current].useCodepage) {
+            System.useCodepage = true;
         }
         download();
     } else {
