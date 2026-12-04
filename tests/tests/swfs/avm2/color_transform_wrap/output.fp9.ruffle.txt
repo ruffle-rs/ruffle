@@ -1,0 +1,54 @@
+redMultiplier 1 -> 1
+redMultiplier 0.001 -> 0
+redMultiplier -0.001 -> 0
+redMultiplier -3.3 -> -3.296875
+redMultiplier 127.99 -> 127.98828125
+redMultiplier 128 -> 127.99609375
+redMultiplier 200 -> 127.99609375
+redMultiplier 255 -> 127.99609375
+redMultiplier 256 -> 127.99609375
+redMultiplier 300 -> 127.99609375
+redMultiplier -128 -> -128
+redMultiplier -129 -> -128
+redMultiplier 8388607.99 -> 127.99609375
+redMultiplier 8388608 -> 127.99609375
+redMultiplier -8388609 -> -128
+redMultiplier 10000000000 -> 127.99609375
+redMultiplier -10000000000 -> -128
+redMultiplier 1e+300 -> 127.99609375
+redMultiplier NaN -> 0
+redMultiplier Infinity -> 127.99609375
+redMultiplier -Infinity -> -128
+redOffset 10.7 -> 10
+redOffset -10.7 -> -10
+redOffset 255 -> 255
+redOffset 256 -> 256
+redOffset 32767 -> 32767
+redOffset 32768 -> 32767
+redOffset 40000 -> 32767
+redOffset -32768 -> -32768
+redOffset -32769 -> -32768
+redOffset -40000 -> -32768
+redOffset 65536 -> 32767
+redOffset 65537 -> 32767
+redOffset 2147483647 -> 32767
+redOffset 2147483647.5 -> 32767
+redOffset 2147483648 -> 32767
+redOffset 4294967301 -> 32767
+redOffset -2147483649 -> -32768
+redOffset 10000000000 -> 32767
+redOffset 1e+300 -> 32767
+redOffset NaN -> 0
+redOffset Infinity -> 32767
+redOffset -Infinity -> -32768
+all (redMultiplier=127.99609375, greenMultiplier=-128, blueMultiplier=127.99609375, alphaMultiplier=127.99609375, redOffset=32767, greenOffset=-32768, blueOffset=32767, alphaOffset=32767)
+BitmapData colorTransform 1 40000 -> red 255
+BitmapData draw 1 40000 -> red 255
+BitmapData colorTransform 1 65537 -> red 255
+BitmapData draw 1 65537 -> red 255
+BitmapData colorTransform 1 2147483647.5 -> red 255
+BitmapData draw 1 2147483647.5 -> red 255
+BitmapData colorTransform 257 0 -> red 255
+BitmapData draw 257 0 -> red 255
+BitmapData colorTransform -255 0 -> red 0
+BitmapData draw -255 0 -> red 0
