@@ -57,7 +57,7 @@ use crate::string::{AvmString, AvmStringInterner, StringContext};
 use crate::stub::StubCollection;
 use crate::system_properties::SystemProperties;
 use crate::tag_utils::{SwfMovie, SwfMovieData};
-use crate::timer::Timers;
+use crate::timer::{TimerClock, Timers};
 use crate::vminterface::Instantiator;
 use async_channel::Sender;
 use enumset::EnumSet;
@@ -2649,6 +2649,7 @@ pub struct PlayerBuilder {
     player_runtime: PlayerRuntime,
     player_mode: PlayerMode,
     tick_mode: TickMode,
+    timer_clock: TimerClock,
     quality: StageQuality,
     page_url: Option<String>,
     frame_rate: Option<f64>,
@@ -2709,6 +2710,7 @@ impl PlayerBuilder {
             player_runtime: PlayerRuntime::default(),
             player_mode: PlayerMode::default(),
             tick_mode: TickMode::Scheduling,
+            timer_clock: TimerClock::Real,
             quality: StageQuality::High,
             page_url: None,
             frame_rate: None,
@@ -2917,6 +2919,12 @@ impl PlayerBuilder {
         self
     }
 
+    /// Configures the clock of `getTimer()` (default is `TimerClock::Real`)
+    pub fn with_timer_clock(mut self, clock: TimerClock) -> Self {
+        self.timer_clock = clock;
+        self
+    }
+
     // Configure the embedding page's URL (if applicable)
     pub fn with_page_url(mut self, page_url: Option<String>) -> Self {
         self.page_url = page_url;
@@ -2977,6 +2985,7 @@ impl PlayerBuilder {
         fullscreen: bool,
         external_interface_provider: Option<Box<dyn ExternalInterfaceProvider>>,
         fs_command_provider: Box<dyn FsCommandProvider>,
+        timer_clock: TimerClock,
     ) -> GcRoot<'gc> {
         let mut interner = AvmStringInterner::new(gc_context);
         let (avm1, avm2) = {
@@ -3020,7 +3029,7 @@ impl PlayerBuilder {
             avm2_shared_objects: HashMap::new(),
             stage: Stage::empty(gc_context, fullscreen, fake_movie),
             root_swf: fake_movie,
-            timers: Timers::new(),
+            timers: Timers::new(timer_clock),
             unbound_text_fields: Vec::new(),
             stream_manager: StreamManager::new(),
             sockets: Sockets::empty(),
@@ -3147,6 +3156,7 @@ impl PlayerBuilder {
                         self.fullscreen,
                         self.external_interface_provider,
                         self.fs_command_provider,
+                        self.timer_clock,
                     )
                 }))),
             })
