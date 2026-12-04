@@ -1006,14 +1006,20 @@ impl<'a> Reader<'a> {
 
     fn read_font_align_zone(&mut self) -> Result<FontAlignZone> {
         self.read_u8()?; // Always 2.
-        let zone = FontAlignZone {
-            left: self.read_i16()?,
-            width: self.read_i16()?,
-            bottom: self.read_i16()?,
-            height: self.read_i16()?,
-        };
-        self.read_u8()?; // Always 0b000000_11 (2 dimensions).
-        Ok(zone)
+        let left = self.read_i16()?;
+        let width = self.read_i16()?;
+        let bottom = self.read_i16()?;
+        let height = self.read_i16()?;
+        // Usually both, but not always.
+        let mask = self.read_u8()?;
+        Ok(FontAlignZone {
+            left,
+            width,
+            bottom,
+            height,
+            has_x: mask & 0b01 != 0,
+            has_y: mask & 0b10 != 0,
+        })
     }
 
     pub fn read_define_font_info(&mut self, version: u8) -> Result<FontInfo<'a>> {
