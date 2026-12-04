@@ -4574,10 +4574,9 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "regress"
-version = "0.10.3"
-source = "git+https://github.com/ruffle-rs/regras3?rev=6d48179d6bd448f2cc66b76352c9f048dde968d1#6d48179d6bd448f2cc66b76352c9f048dde968d1"
+version = "0.12.0"
+source = "git+https://github.com/ruffle-rs/regras3?rev=5ef4f51c97e1a8b36bf8877588edbe3ae64b50ec#5ef4f51c97e1a8b36bf8877588edbe3ae64b50ec"
 dependencies = [
- "hashbrown 0.16.1",
  "memchr",
 ]
 
