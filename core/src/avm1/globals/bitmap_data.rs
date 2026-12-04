@@ -512,7 +512,9 @@ fn draw<'gc>(
     let color_transform = args
         .get(2)
         .and_then(|v| ColorTransformObject::cast(*v))
-        .map(|color_transform| (*color_transform).clone().into())
+        .map(|color_transform| {
+            color_transform.to_color_transform(activation.context.player_version)
+        })
         .unwrap_or_default();
 
     let mut blend_mode = BlendMode::Normal;
@@ -687,7 +689,9 @@ fn color_transform<'gc>(
     };
     let color_transform = args.get_value(1);
     let color_transform = match ColorTransformObject::cast(color_transform) {
-        Some(color_transform) => (*color_transform).clone(),
+        Some(color_transform) => {
+            color_transform.to_color_transform(activation.context.player_version)
+        }
         None => return Ok((-3).into()),
     };
 
@@ -699,7 +703,7 @@ fn color_transform<'gc>(
         y.max(0) as u32,
         (x + width) as u32,
         (y + height) as u32,
-        &color_transform.into(),
+        &color_transform,
     );
 
     Ok((-1).into())

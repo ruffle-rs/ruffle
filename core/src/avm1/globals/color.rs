@@ -8,6 +8,7 @@ use crate::avm1::error::Error;
 use crate::avm1::property::Attribute;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{Object, Value};
+use crate::color_transform::color_transform_multiplier;
 use crate::display_object::{DisplayObject, TDisplayObject};
 use crate::string::AvmString;
 
@@ -170,9 +171,7 @@ fn set_transform<'gc>(
             let n = transform
                 .get(property, activation)?
                 .coerce_to_f64(activation)?;
-            *out = Fixed8::from_bits(crate::ecma_conversions::f64_to_wrapping_i16(
-                n * 256.0 / 100.0,
-            ));
+            *out = color_transform_multiplier(n / 100.0, activation.context.player_version);
         }
         Ok(())
     }
