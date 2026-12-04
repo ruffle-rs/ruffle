@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>DoFSCommand</title>
+        <script>
+            window.fsCommands = [];
+
+            function record(target, command, args) {
+                window.fsCommands.push([target, command, args]);
+                if (command === "throw") {
+                    throw new Error("Thrown by " + target);
+                }
+            }
+
+            function embed_name_DoFSCommand(command, args) {
+                record("embed_name", command, args);
+            }
+
+            function embed_id_DoFSCommand(command, args) {
+                record("embed_id", command, args);
+            }
+
+            function object_id_DoFSCommand(command, args) {
+                record("object_id", command, args);
+            }
+
+            function object_name_DoFSCommand(command, args) {
+                record("object_name", command, args);
+            }
+
+            function object_without_id_DoFSCommand(command, args) {
+                record("object_without_id", command, args);
+            }
+
+            function nested_DoFSCommand(command, args) {
+                record("nested", command, args);
+            }
+
+            function embed_without_name_DoFSCommand(command, args) {
+                record("embed_without_name", command, args);
+            }
+
+            function object_without_name_DoFSCommand(command, args) {
+                record("object_without_name", command, args);
+            }
+
+            function no_script_access_DoFSCommand(command, args) {
+                record("no_script_access", command, args);
+            }
+        </script>
+    </head>
+    <body>
+        <embed
+            id="embed_id"
+            name="embed_name"
+            src="test.swf"
+            type="application/x-shockwave-flash"
+            width="100"
+            height="100"
+        />
+        <object
+            id="object_id"
+            name="object_name"
+            data="test.swf"
+            type="application/x-shockwave-flash"
+            width="100"
+            height="100"
+        ></object>
+        <object
+            name="object_without_id"
+            data="test.swf"
+            type="application/x-shockwave-flash"
+            width="100"
+            height="100"
+        ></object>
+        <div id="nested_container">
+            <object
+                id="nested"
+                classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000"
+                width="100"
+                height="100"
+            >
+                <param name="movie" value="test.swf" />
+                <embed
+                    name="nested"
+                    src="test.swf"
+                    type="application/x-shockwave-flash"
+                    width="100"
+                    height="100"
+                />
+            </object>
+        </div>
+        <embed
+            id="embed_without_name"
+            src="test.swf"
+            type="application/x-shockwave-flash"
+            width="100"
+            height="100"
+        />
+        <object
+            id="object_without_name"
+            data="test.swf"
+            type="application/x-shockwave-flash"
+            width="100"
+            height="100"
+        ></object>
+        <embed
+            id="no_script_access"
+            name="no_script_access"
+            src="test.swf"
+            type="application/x-shockwave-flash"
+            allowScriptAccess="never"
+            width="100"
+            height="100"
+        />
+    </body>
+</html>
