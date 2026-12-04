@@ -2800,6 +2800,182 @@ fn escape_form_data_name(name: &str) -> String {
         .replace('\n', "%0A")
 }
 
+/// Builds the `multipart/form-data` POST request that `FileReference.upload`
+/// sends, like Flash Player does: a `Filename` field, then `fields`, then the
+/// file's `data` in the field named `field_name`, then an `Upload` field.
+///
+/// Returns `None` if the boundary occurs in any part of the body.
+fn upload_request<K: AsRef<str>, V: AsRef<str>>(
+    url: String,
+    file_name: &str,
+    fields: impl IntoIterator<Item = (K, V)>,
+    field_name: &str,
+    data: &[u8],
+) -> Option<Request> {
+    // Lowercase: the web backend sends the MIME type through `Blob.type`,
+    // which is ASCII-lowercased by the browser.
+    const BOUNDARY: &str = "----------ruffleformboundaryei4ch2ei4gl6";
+    let boundary_bytes = BOUNDARY.as_bytes();
+
+    let mut out_data = Vec::new();
+    let mut contains_boundary = false;
+
+    let mut add_field = |name: &str, filename: Option<&str>, value: &[u8]| {
+        let name = escape_form_data_name(name);
+        let filename = filename.map(escape_form_data_name);
+
+        contains_boundary |= [
+            name.as_bytes(),
+            filename.as_deref().unwrap_or_default().as_bytes(),
+            value,
+        ]
+        .into_iter()
+        .any(|part| memmem::find(part, boundary_bytes).is_some());
+
+        let start: &[&[u8]] = &[
+            b"--",
+            boundary_bytes,
+            b"\r\nContent-Disposition: form-data; name=\"",
+            name.as_bytes(),
+            b"\"",
+        ];
+
+        let file: &[&[u8]] = match &filename {
+            Some(filename) => &[
+                b"; filename=\"",
+                filename.as_bytes(),
+                b"\"\r\nContent-Type: application/octet-stream",
+            ],
+            None => &[],
+        };
+
+        let end: &[&[u8]] = &[b"\r\n\r\n", value, b"\r\n"];
+
+        out_data.extend([start, file, end].into_iter().flatten().copied().flatten());
+    };
+
+    add_field("Filename", None, file_name.as_bytes());
+
+    for (key, value) in fields {
+        add_field(key.as_ref(), None, value.as_ref().as_bytes());
+    }
+
+    add_field(field_name, Some(file_name), data);
+    add_field("Upload", None, b"Submit Query");
+    let closing: [&[u8]; 3] = [b"--", boundary_bytes, b"--\r\n"];
+    out_data.extend(closing.into_iter().flatten());
+
+    if contains_boundary {
+        return None;
+    }
+
+    Some(Request::post(
+        url,
+        Some((
+            out_data,
+            format!("multipart/form-data; boundary={BOUNDARY}"),
+        )),
+    ))
+}
+
+/// Dispatches `open`, then `progress` with the whole upload sent.
+fn upload_open_and_progress<'gc>(
+    activation: &mut Avm2Activation<'_, 'gc>,
+    target: Avm2Object<'gc>,
+    total_size: usize,
+) {
+    let open_evt = Avm2EventObject::bare_default_event(activation.context, "open");
+    Avm2::dispatch_event(activation.context, open_evt, target);
+
+    let progress_evt =
+        Avm2EventObject::progress_event(activation, "progress", total_size, total_size);
+    Avm2::dispatch_event(activation.context, progress_evt, target);
+}
+
+/// Uploads a file for an AVM2 `FileReference`, as `FileReference.upload`
+/// does: a `multipart/form-data` POST to `url` with `fields`, then the file's
+/// `data` in the field named `field_name`.
+///
+/// On success, the target gets `open`, `progress` and `complete`, then
+/// `uploadCompleteData` with the response body if there is one. If the server
+/// answers with an error status, it gets `open`, `progress`, `httpStatus` and
+/// `ioError`; if the request fails without a response, only `ioError`.
+pub fn upload_file_avm2<'gc>(
+    uc: &UpdateContext<'gc>,
+    target_object: FileReferenceObject<'gc>,
+    url: String,
+    fields: IndexMap<String, String>,
+    field_name: String,
+    file_name: String,
+    data: Vec<u8>,
+) -> OwnedFuture<(), Error> {
+    let player = uc.player_handle();
+    let handle = FileReferenceObjectHandle::stash(uc, target_object);
+
+    Box::pin(async move {
+        let total_size = data.len();
+
+        let Some(req) = upload_request(url, &file_name, fields, &field_name, &data) else {
+            tracing::error!("File upload data contains boundary separator, request cannot be sent");
+
+            return Err(Error::Cancelled);
+        };
+
+        // Doing this in two steps to prevent holding the player lock during fetch
+        let future = player.lock().unwrap().fetch(req, FetchReason::Other);
+        let response = wait_for_full_response(future).await;
+
+        player.lock().unwrap().update(|uc| -> Result<(), Error> {
+            let target: Avm2Object = handle.fetch(uc).into();
+            let mut activation = Avm2Activation::from_nothing(uc);
+
+            match response {
+                Ok((body, _, _, _)) => {
+                    upload_open_and_progress(&mut activation, target, total_size);
+
+                    let complete_evt =
+                        Avm2EventObject::bare_default_event(activation.context, "complete");
+                    Avm2::dispatch_event(activation.context, complete_evt, target);
+
+                    if !body.is_empty() {
+                        let body = AvmString::new_utf8_bytes(activation.gc(), &body);
+                        let data_evt = Avm2EventObject::data_event(
+                            &mut activation,
+                            "uploadCompleteData",
+                            body,
+                        );
+                        Avm2::dispatch_event(activation.context, data_evt, target);
+                    }
+                }
+                Err(response) => {
+                    tracing::warn!(
+                        "Error during FileReference upload to {:?}: {:?}",
+                        response.url,
+                        response.error
+                    );
+
+                    if let Error::HttpNotOk(_, status, redirected, _) = response.error {
+                        upload_open_and_progress(&mut activation, target, total_size);
+
+                        let http_status_evt =
+                            Avm2EventObject::http_status_event(&mut activation, status, redirected);
+                        Avm2::dispatch_event(activation.context, http_status_evt, target);
+                    }
+
+                    let io_error_evt = Avm2EventObject::io_error_event(
+                        &mut activation,
+                        "Error #2038: File I/O Error.",
+                        2038,
+                    );
+                    Avm2::dispatch_event(activation.context, io_error_evt, target);
+                }
+            }
+
+            Ok(())
+        })
+    })
+}
+
 /// Uploads the given `data` to the provided `url`.
 /// `file_name` is sent along with the data, as part of the multipart/form-data body,
 /// in the field named `field_name`. `post_data` is a URL-encoded variable string whose
@@ -2823,74 +2999,22 @@ pub fn upload_file<'gc>(
     Box::pin(async move {
         let total_size_bytes = data.len();
 
-        // Lowercase: the web backend sends the MIME type through `Blob.type`,
-        // which is ASCII-lowercased by the browser.
-        const BOUNDARY: &str = "----------ruffleformboundaryei4ch2ei4gl6";
-        let boundary_bytes = BOUNDARY.as_bytes();
-
-        let mut out_data = Vec::new();
-        let mut contains_boundary = false;
-
-        let mut add_field = |name: &str, filename: Option<&str>, value: &[u8]| {
-            let name = escape_form_data_name(name);
-            let filename = filename.map(escape_form_data_name);
-
-            contains_boundary |= [
-                name.as_bytes(),
-                filename.as_deref().unwrap_or_default().as_bytes(),
-                value,
-            ]
-            .into_iter()
-            .any(|part| memmem::find(part, boundary_bytes).is_some());
-
-            let start: &[&[u8]] = &[
-                b"--",
-                boundary_bytes,
-                b"\r\nContent-Disposition: form-data; name=\"",
-                name.as_bytes(),
-                b"\"",
-            ];
-
-            let file: &[&[u8]] = match &filename {
-                Some(filename) => &[
-                    b"; filename=\"",
-                    filename.as_bytes(),
-                    b"\"\r\nContent-Type: application/octet-stream",
-                ],
-                None => &[],
-            };
-
-            let end: &[&[u8]] = &[b"\r\n\r\n", value, b"\r\n"];
-
-            out_data.extend([start, file, end].into_iter().flatten().copied().flatten());
-        };
-
-        add_field("Filename", None, file_name.as_bytes());
-
-        if let Some(post_data) = &post_data {
-            for (key, value) in form_urlencoded::parse(post_data.as_bytes()) {
-                add_field(&key, None, value.as_bytes());
-            }
-        }
-
-        add_field(&field_name, Some(&file_name), &data);
-        add_field("Upload", None, b"Submit Query");
-        let closing: [&[u8]; 3] = [b"--", boundary_bytes, b"--\r\n"];
-        out_data.extend(closing.into_iter().flatten());
-
-        if contains_boundary {
+        let Some(req) = upload_request(
+            url,
+            &file_name,
+            post_data
+                .as_deref()
+                .map(|post_data| form_urlencoded::parse(post_data.as_bytes()))
+                .into_iter()
+                .flatten(),
+            &field_name,
+            &data,
+        ) else {
             tracing::error!("File upload data contains boundary separator, request cannot be sent");
 
             return Err(Error::Cancelled);
-        }
+        };
 
-        let req = Request::post(
-            url,
-            Some((
-                out_data,
-                format!("multipart/form-data; boundary={BOUNDARY}"),
-            )),
-        );
         // Doing this in two steps to prevent holding the player lock during fetch
         let future = player.lock().unwrap().fetch(req, FetchReason::Other);
         let result = wait_for_full_response(future).await;
