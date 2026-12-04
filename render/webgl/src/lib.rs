@@ -25,7 +25,7 @@ use std::any::Any;
 use std::borrow::Cow;
 use std::num::NonZeroU32;
 use std::sync::Arc;
-use swf::{BlendMode, Color, Twips};
+use swf::{BlendMode, Color, ColorTransform, Twips};
 use thiserror::Error;
 use wasm_bindgen::{JsCast, JsValue};
 use web_sys::{
@@ -1566,7 +1566,14 @@ impl CommandHandler for WebGlRenderBackend {
         self.mask_state_dirty = true;
     }
 
-    fn blend(&mut self, commands: CommandList, blend: RenderBlendMode) {
+    fn blend(
+        &mut self,
+        mut commands: CommandList,
+        blend: RenderBlendMode,
+        color_transform: ColorTransform,
+    ) {
+        // The commands are drawn one by one, not as a group.
+        commands.apply_color_transform(&color_transform);
         self.push_blend_mode(blend);
         commands.execute(self);
         self.pop_blend_mode();

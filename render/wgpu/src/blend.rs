@@ -224,10 +224,16 @@ impl AlphaBlendPass {
                     color: self.color(color),
                     matrix,
                 },
-                Command::Blend(commands, blend_mode) => {
+                Command::Blend(commands, blend_mode, color_transform) => {
                     let mut blended = CommandList::new();
                     self.append(&commands, &mut blended);
-                    Command::Blend(blended, blend_mode)
+                    // A group is marked by what it draws, whatever alpha its
+                    // color transform leaves it with.
+                    let color_transform = match self {
+                        AlphaBlendPass::Coverage => ColorTransform::IDENTITY,
+                        AlphaBlendPass::Alpha => self.color_transform(color_transform),
+                    };
+                    Command::Blend(blended, blend_mode, color_transform)
                 }
                 command @ (Command::PushMask
                 | Command::ActivateMask
