@@ -353,8 +353,8 @@ PASSED: tf.type == 'input' [./TextField.as:717]
 PASSED: typeof(tf._url) == 'string' [./TextField.as:721]
 PASSED: ! tf.hasOwnProperty('_url') [./TextField.as:722]
 PASSED: ! tf.__proto__.hasOwnProperty('_url') [./TextField.as:723]
-FAILED: expected: _root._url obtained:  [./TextField.as:724]
-FAILED: expected: _root._url obtained:  [./TextField.as:726]
+PASSED: tf._url == _root._url [./TextField.as:724]
+PASSED: tf._url == _root._url [./TextField.as:726]
 PASSED: typeof(tf.variable) == 'null' [./TextField.as:736]
 PASSED: ! tf.hasOwnProperty('variable') [./TextField.as:737]
 PASSED: typeof(tf.variable) == 'null' [./TextField.as:739]
@@ -565,6 +565,6 @@ FAILED: expected: 0 obtained: 3 [./TextField.as:1289]
 PASSED: this[2] == 3 [./TextField.as:1290]
 FAILED: expected: "number" obtained: undefined [./TextField.as:1295]
 PASSED: typeof(this.getTime()) == "undefined" [./TextField.as:1299]
-#passed: 510
-#failed: 45
+#passed: 512
+#failed: 43
 #total tests run: 555
