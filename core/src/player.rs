@@ -375,6 +375,10 @@ pub struct Player {
 
     input: InputManager,
 
+    /// Whether Tab at the edge of the SWF tab order should be left to the host
+    /// instead of wrapping to the other end.
+    tab_focus_exits_player: bool,
+
     mouse_in_stage: bool,
     mouse_position: Point<Twips>,
 
@@ -672,6 +676,22 @@ impl Player {
 
     pub fn set_mouse_in_stage(&mut self, is_in: bool) {
         self.mouse_in_stage = is_in;
+    }
+
+    /// Configure whether Tab can move focus out of the player at the edge of
+    /// the SWF's tab order.
+    pub fn set_tab_focus_exits_player(&mut self, enabled: bool) {
+        self.tab_focus_exits_player = enabled;
+    }
+
+    /// Clear pressed-key state without otherwise changing focus.
+    pub fn clear_key_state(&mut self) {
+        self.input.clear_keys();
+    }
+
+    /// Synchronize the Shift key state with the browser's modifier state.
+    pub fn set_shift_key_down(&mut self, is_down: bool) {
+        self.input.set_shift_key_down(is_down);
     }
 
     pub fn mouse_cursor(&self) -> MouseCursor {
@@ -1089,6 +1109,7 @@ impl Player {
 
     fn handle_focus_event(&mut self, event: PlayerEvent) -> bool {
         if let PlayerEvent::FocusLost = event {
+            self.input.clear_keys();
             self.mutate_with_update_context(|context| {
                 let focus_tracker = context.focus_tracker;
                 focus_tracker.reset_focus(context);
@@ -1118,10 +1139,22 @@ impl Player {
     ///    second wave of event processing.
     fn handle_input_event(&mut self, event: PlayerEvent) -> bool {
         let mut player_event_handled = false;
+        let tab_focus_exits_player = self.tab_focus_exits_player;
         let prev_mouse_buttons = self.input.get_mouse_down_buttons();
         let Some(event) = self.input.process_event(event) else {
             return false;
         };
+
+        // The browser should retain its default Tab traversal unless Flash
+        // handles Tab with KeyPress or Ruffle moves focus within the SWF.
+        let is_tab_key_down = matches!(
+            &event,
+            InputEvent::KeyDown {
+                key_code: KeyCode::TAB,
+                ..
+            }
+        );
+        let mut tab_event_handled = false;
 
         let changed_mouse_buttons = self
             .input
@@ -1306,16 +1339,19 @@ impl Player {
                 }
             }
 
-            // KeyPress events also take precedence over tabbing.
-            if !key_press_handled
-                && let InputEvent::KeyDown {
-                    key_code: KeyCode::TAB,
-                    ..
-                } = &event
-            {
-                let reversed = context.input.is_key_down(KeyCode::SHIFT);
-                let tracker = context.focus_tracker;
-                tracker.cycle(context, reversed);
+            // KeyPress events also take precedence over tabbing. Ordinary
+            // KeyDown handlers must not trap focus at the edge of the SWF order.
+            if is_tab_key_down {
+                if key_press_handled {
+                    tab_event_handled = true;
+                } else {
+                    let reversed = context.input.is_key_down(KeyCode::SHIFT);
+                    let tracker = context.focus_tracker;
+                    tab_event_handled = tracker.cycle(context, reversed, !tab_focus_exits_player);
+                    if tab_event_handled {
+                        player_event_handled = true;
+                    }
+                }
             }
 
             // KeyPress events also take precedence over keyboard navigation.
@@ -1412,7 +1448,11 @@ impl Player {
             }
         });
 
-        player_event_handled
+        if is_tab_key_down {
+            tab_event_handled
+        } else {
+            player_event_handled
+        }
     }
 
     fn should_reset_highlight(context: &mut UpdateContext<'_>, event: InputEvent) -> bool {
@@ -3105,6 +3145,7 @@ impl PlayerBuilder {
 
                 // Input
                 input: InputManager::new(self.gamepad_button_mapping),
+                tab_focus_exits_player: false,
                 mouse_in_stage: true,
                 mouse_position: Point::ZERO,
                 mouse_cursor: MouseCursor::Arrow,
@@ -3348,8 +3389,9 @@ pub enum TickMode {
 }
 
 #[cfg(test)]
-mod frame_pacing_tests {
+mod player_tests {
     use super::*;
+    use crate::events::{KeyDescriptor, KeyLocation, LogicalKey, NamedKey, PhysicalKey};
 
     /// Frames run on each display refresh, with timestamps rounded to 0.1ms as browsers report them.
     fn frames_per_refresh(refresh_hz: f64) -> Vec<usize> {
@@ -3368,6 +3410,54 @@ mod frame_pacing_tests {
                 player.recent_run_frame_timings.len()
             })
             .collect()
+    }
+
+    #[test]
+    fn clear_key_state_clears_pressed_keys() {
+        let player = PlayerBuilder::new()
+            .with_movie(SwfMovieData::empty(10, None))
+            .build();
+        let mut player = player.lock().unwrap();
+
+        let shift = KeyDescriptor {
+            physical_key: PhysicalKey::ShiftLeft,
+            logical_key: LogicalKey::Named(NamedKey::Shift),
+            key_location: KeyLocation::Left,
+        };
+        assert!(
+            player
+                .input
+                .process_event(PlayerEvent::KeyDown { key: shift })
+                .is_some()
+        );
+        assert!(player.input.is_key_down(KeyCode::SHIFT));
+
+        player.clear_key_state();
+
+        assert!(!player.input.is_key_down(KeyCode::SHIFT));
+        // A keyup for a key that was cleared must be ignored as unmatched.
+        assert!(
+            player
+                .input
+                .process_event(PlayerEvent::KeyUp { key: shift })
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn set_shift_key_down_synchronizes_modifier_state() {
+        let player = PlayerBuilder::new()
+            .with_movie(SwfMovieData::empty(10, None))
+            .build();
+        let mut player = player.lock().unwrap();
+
+        assert!(!player.input.is_key_down(KeyCode::SHIFT));
+
+        player.set_shift_key_down(true);
+        assert!(player.input.is_key_down(KeyCode::SHIFT));
+
+        player.set_shift_key_down(false);
+        assert!(!player.input.is_key_down(KeyCode::SHIFT));
     }
 
     #[test]

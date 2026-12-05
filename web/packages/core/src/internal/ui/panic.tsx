@@ -1,4 +1,4 @@
-import { text, textAsParagraphs } from "../i18n.js";
+import { localizeElements, text, textAsParagraphs } from "../i18n.js";
 import { createRef } from "tsx-dom";
 import { buildInfo } from "../../build-info.js";
 import { RUFFLE_ORIGIN } from "../constants.js";
@@ -420,6 +420,7 @@ function createPanicError(error: Error | null): {
  * @param error The error that occurred
  * @param errorArray An array of info about the error
  * @param swfUrl The URL of the root SWF
+ * @returns A function that removes the panic details focus trap
  */
 export function showPanicScreen(
     container: HTMLElement,
@@ -431,9 +432,98 @@ export function showPanicScreen(
     const { body, actions } = createPanicError(error);
 
     const detailsModal = createRef<HTMLDivElement>();
-    const copyButton = createRef<HTMLSpanElement>();
+    const copyButton = createRef<HTMLButtonElement>();
+    const focusRoot = container.getRootNode() as Document | ShadowRoot;
+    let detailsReturnFocus: HTMLElement | null = null;
+    let detailsFocusTrapActive = false;
+    const keepFocusInDetails = () => {
+        const modal = detailsModal.current;
+        const activeElement = focusRoot.activeElement;
+        if (
+            !modal ||
+            modal.classList.contains("hidden") ||
+            (activeElement !== null && modal.contains(activeElement))
+        ) {
+            return;
+        }
+
+        modal
+            .querySelector<HTMLButtonElement>(".close-modal")
+            ?.focus({ preventScroll: true });
+    };
+    const connectDetailsFocusTrap = () => {
+        if (detailsFocusTrapActive) {
+            return;
+        }
+
+        // The panic overlay belongs to this player; do not steal focus from
+        // another player or from the surrounding page.
+        focusRoot.addEventListener("focusin", keepFocusInDetails, true);
+        detailsFocusTrapActive = true;
+    };
+    const disconnectDetailsFocusTrap = () => {
+        if (!detailsFocusTrapActive) {
+            return;
+        }
+
+        focusRoot.removeEventListener("focusin", keepFocusInDetails, true);
+        detailsFocusTrapActive = false;
+    };
     const showDetails = () => {
+        detailsReturnFocus = focusRoot.activeElement as HTMLElement | null;
         detailsModal.current!.classList.remove("hidden");
+        connectDetailsFocusTrap();
+        detailsModal
+            .current!.querySelector<HTMLButtonElement>(".close-modal")
+            ?.focus();
+    };
+    const hideDetails = () => {
+        disconnectDetailsFocusTrap();
+        detailsModal.current!.classList.add("hidden");
+        const returnFocus = detailsReturnFocus;
+        detailsReturnFocus = null;
+        returnFocus?.focus();
+    };
+    const handleDetailsKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            hideDetails();
+            return;
+        }
+
+        if (event.key !== "Tab" || event.defaultPrevented) {
+            return;
+        }
+
+        const focusableElements = Array.from(
+            detailsModal.current!.querySelectorAll<HTMLElement>(
+                "button:not(:disabled), textarea:not(:disabled)",
+            ),
+        );
+        const activeElement = (
+            detailsModal.current!.getRootNode() as Document | ShadowRoot
+        ).activeElement;
+
+        if (focusableElements.length === 0) {
+            event.preventDefault();
+            detailsModal.current!.focus();
+        } else if (
+            event.shiftKey &&
+            (activeElement === focusableElements[0] ||
+                !detailsModal.current!.contains(activeElement))
+        ) {
+            event.preventDefault();
+            focusableElements[focusableElements.length - 1]!.focus();
+        } else if (
+            !event.shiftKey &&
+            (activeElement ===
+                focusableElements[focusableElements.length - 1] ||
+                !detailsModal.current!.contains(activeElement))
+        ) {
+            event.preventDefault();
+            focusableElements[0]!.focus();
+        }
     };
 
     container.textContent = "";
@@ -454,11 +544,22 @@ export function showPanicScreen(
                     )}
                 </ul>
             </div>
-            <div id="panic-details-modal" class="hidden" ref={detailsModal}>
+            <div
+                id="panic-details-modal"
+                class="hidden"
+                ref={detailsModal}
+                role="dialog"
+                aria-modal="true"
+                data-i18n-aria-label-key="error-details-title"
+            >
                 <div id="panic-details-content">
-                    <span
+                    <button
+                        type="button"
                         class="panic-copy-button"
                         title="Copy to clipboard"
+                        data-i18n-title-key="copy-to-clipboard"
+                        aria-label="Copy error details"
+                        data-i18n-aria-label-key="copy-error-details"
                         ref={copyButton}
                         onClick={() => {
                             if (!copyButton.current) {
@@ -470,16 +571,23 @@ export function showPanicScreen(
                                 copyButton.current?.classList.remove("copied");
                             }, 2000);
                         }}
-                    ></span>
-                    <span
+                    ></button>
+                    <button
+                        type="button"
                         class="close-modal"
-                        onClick={() =>
-                            detailsModal.current!.classList.add("hidden")
-                        }
-                    ></span>
+                        aria-label="Close"
+                        data-i18n-aria-label-key="close-modal"
+                        onClick={hideDetails}
+                    ></button>
                     <textarea readOnly>{errorText}</textarea>
                 </div>
             </div>
         </div>,
     );
+    detailsModal.current!.addEventListener("keydown", handleDetailsKeyDown);
+    localizeElements(container);
+
+    // The player owns this shadow-root focus listener and releases it
+    // when the custom element is disconnected.
+    return disconnectDetailsFocusTrap;
 }
