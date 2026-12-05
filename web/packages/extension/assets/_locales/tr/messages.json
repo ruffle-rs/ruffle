@@ -6,7 +6,7 @@
         "message": "Ruffle'a izin vermeyen sitelerde bile Flash içeriği oynat"
     },
     "settings_show_swf_download": {
-        "message": "Bağlam menüsünde SWF indirmesini göster"
+        "message": "Bağlam menüsünde SWF indirme seçeneğini göster"
     },
     "settings_autostart": {
         "message": "Açılış ekranı olmadan otomatik olarak oynat (sonrasında sesi açmak için tıkla)"
@@ -33,13 +33,13 @@
         "message": "İzle"
     },
     "settings_max_execution_duration": {
-        "message": "İzin verilen maksimum ActionScript yürütme süresi (saniye olarak)"
+        "message": "Maksimum izin verilen ActionScript yürütme süresi (saniye olarak)"
     },
     "settings_player_version": {
-        "message": "Benzetilecek Flash oynatıcı sürüm numarası (aralık 1-32)"
+        "message": "Taklit edilecek Flash oynatıcı sürüm numarası (1 ile 32 arası)"
     },
     "settings_background_execution_mode": {
-        "message": "Arka plan yürütme"
+        "message": "Arka planda yürütme"
     },
     "settings_background_execution_mode_none": {
         "message": "Durdur"
@@ -90,10 +90,10 @@
         "message": "Geçerli sayfa kendisini uyumsuz olarak işaretlediğinden Ruffle yüklenmedi."
     },
     "status_result_disabled": {
-        "message": "Ruffle devre dışı olduğu için yüklenmedi."
+        "message": "Ruffle devre dışı."
     },
     "status_result_error": {
-        "message": "Geçerli sekmenin Ruffle örneği sorgulanırken bir hata oluştu."
+        "message": "Geçerli sekmenin Ruffle görevi sorgulanırken bir hata oluştu."
     },
     "status_result_protected": {
         "message": "Ruffle korumalı tarayıcı sayfalarına yüklenemez."

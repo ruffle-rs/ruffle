@@ -1,12 +1,12 @@
-context-menu-download-swf = حمِّل .swf
-context-menu-copy-debug-info = انسخ معلومات التنقيح
-context-menu-open-save-manager = افتح مدير الحفظ
+context-menu-download-swf = تنزيل SWF
+context-menu-copy-debug-info = نسخ معلومات التنقيح
+context-menu-open-save-manager = فتح مدير الحفظ
 context-menu-about-ruffle =
     { $flavor ->
-        [extension] عن ملحق رَفل ({ $version })
-       *[other] عن رَفل ({ $version })
+        [extension] حول إضافة رفل ({ $version })
+       *[other] حول رفل ({ $version })
     }
-context-menu-hide = أخفِ هذه القائمة
-context-menu-exit-fullscreen = اخرج من وضعية الشاشة الكاملة
-context-menu-enter-fullscreen = ادخل وضعية الشاشة الكاملة
-context-menu-volume-controls = عناصر التحكم بالصوت
+context-menu-hide = إخفاء هذه القائمة
+context-menu-exit-fullscreen = الخروج من وضع ملء الشاشة
+context-menu-enter-fullscreen = ملء الشاشة
+context-menu-volume-controls = التحكم بمستوى الصوت
