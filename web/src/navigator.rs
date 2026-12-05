@@ -497,6 +497,8 @@ impl NavigatorBackend for WebNavigatorBackend {
         port: u16,
         // NOTE: WebSocket does not allow specifying a timeout, so this goes unused.
         _timeout: Duration,
+        // NOTE: The proxy is the one that talks to the server, so TLS is up to it.
+        _secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,

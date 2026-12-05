@@ -360,6 +360,7 @@ impl NavigatorBackend for TestNavigatorBackend {
         host: String,
         port: u16,
         _timeout: Duration,
+        _secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,

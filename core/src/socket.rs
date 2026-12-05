@@ -2,7 +2,7 @@ use crate::avm1::{
     Activation as Avm1Activation, ActivationIdentifier, ExecutionReason, Object as Avm1Object,
     globals::xml_socket::XmlSocket,
 };
-use crate::avm2::object::{EventObject, SocketObject};
+use crate::avm2::object::{CertificateStatus, EventObject, SocketObject};
 use crate::avm2::{Activation as Avm2Activation, Avm2};
 use crate::backend::navigator::NavigatorBackend;
 use crate::context::UpdateContext;
@@ -51,6 +51,8 @@ pub enum ConnectionState {
     Connected,
     Failed,
     TimedOut,
+    /// A secure socket reached the server, but the TLS handshake failed.
+    InvalidCertificate,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -100,6 +102,7 @@ impl<'gc> Sockets<'gc> {
             sanitize_host(&host).to_string(),
             port,
             Duration::from_millis(target.timeout().into()),
+            target.is_secure(),
             handle,
             receiver,
             self.sender.clone(),
@@ -134,6 +137,7 @@ impl<'gc> Sockets<'gc> {
             sanitize_host(&host).to_string(),
             port,
             Duration::from_millis(xml_socket.timeout().into()),
+            false,
             handle,
             receiver,
             self.sender.clone(),
@@ -220,6 +224,12 @@ impl<'gc> Sockets<'gc> {
 
                     match target {
                         SocketKind::Avm2(target) => {
+                            if target.is_secure() {
+                                // The backend only reports a secure socket as connected
+                                // once the server's certificate has been checked.
+                                target.set_certificate_status(CertificateStatus::Trusted);
+                            }
+
                             let activation = Avm2Activation::from_nothing(context);
 
                             let connect_evt =
@@ -243,7 +253,9 @@ impl<'gc> Sockets<'gc> {
                 }
                 SocketAction::Connect(
                     handle,
-                    ConnectionState::Failed | ConnectionState::TimedOut,
+                    state @ (ConnectionState::Failed
+                    | ConnectionState::TimedOut
+                    | ConnectionState::InvalidCertificate),
                 ) => {
                     let target = match context.sockets.sockets.get(handle) {
                         Some(socket) => socket.target,
@@ -253,6 +265,10 @@ impl<'gc> Sockets<'gc> {
 
                     match target {
                         SocketKind::Avm2(target) => {
+                            if state == ConnectionState::InvalidCertificate {
+                                target.set_certificate_status(CertificateStatus::Invalid);
+                            }
+
                             let mut activation = Avm2Activation::from_nothing(context);
 
                             let io_error_evt = EventObject::io_error_event(
