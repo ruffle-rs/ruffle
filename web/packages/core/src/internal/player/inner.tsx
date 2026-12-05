@@ -156,7 +156,13 @@ export class InnerPlayer {
     private preparingForTabExit = false;
     private tabExitPrepared = false;
     private tabExitPreviousFocus: HTMLElement | null = null;
-    private playerPointerAbortController: AbortController | null = null;
+    private playerPointerCleanup: (() => void) | null = null;
+    private readonly modalPreviousFocus = new WeakMap<
+        HTMLDivElement,
+        HTMLElement
+    >();
+    private readonly modalFocusTrapCleanups: (() => void)[] = [];
+    private panicFocusTrapCleanup: (() => void) | null = null;
     private readonly playButton: HTMLElement;
     private readonly unmuteOverlay: HTMLElement;
     private readonly splashScreen: HTMLElement;
@@ -171,6 +177,13 @@ export class InnerPlayer {
     // Firefox has a read-only "contextMenu" property,
     // so avoid shadowing it.
     private readonly contextMenuElement: HTMLElement;
+    private contextMenuPreviousFocus: HTMLElement | null = null;
+    // Preserve the original focus target while an item callback changes focus.
+    private contextMenuActionInProgress = false;
+    // Pointer clicks can move focus before their click event is dispatched.
+    private contextMenuPointerDown = false;
+    private contextMenuShortcutHandler?: (event: KeyboardEvent) => void;
+    private contextMenuShortcutCleanup: (() => void) | null = null;
 
     // Allows the user to permanently disable the context menu.
     private contextMenuForceDisabled = false;
@@ -238,7 +251,7 @@ export class InnerPlayer {
             if (
                 this.preparingForTabExit ||
                 this.tabExitPrepared ||
-                this.playerPointerAbortController !== null
+                this.playerPointerCleanup !== null
             ) {
                 return;
             }
@@ -246,12 +259,16 @@ export class InnerPlayer {
             // Only redirect focus when the host itself receives focus. Focus on
             // native controls inside the shadow root must remain on the control.
             if (event.composedPath()[0] === this.element) {
+                // Clear stale pointer modality when keyboard navigation re-enters
+                // the host after a pointer interaction has ended.
+                this.element.classList.remove("pointer-focused");
                 this.focusMovie();
             }
         });
         this.element.addEventListener(
             "keydown",
             () => {
+                this.element.classList.remove("pointer-focused");
                 // Focusing an already-focused host does not fire focusin again.
                 // Restore movie focus on the next key unless focus was deliberately
                 // moved to the host to let the browser leave the player.
@@ -265,17 +282,13 @@ export class InnerPlayer {
             },
             { capture: true },
         );
-        const clearPlayerPointerDown = (controller: AbortController) => {
-            if (this.playerPointerAbortController !== controller) {
-                return;
-            }
-            this.playerPointerAbortController = null;
-            controller.abort();
-        };
         this.element.addEventListener(
             "pointerdown",
             (event) => {
                 const path = event.composedPath();
+                this.contextMenuPointerDown = path.includes(
+                    this.contextMenuElement,
+                );
                 const onMovieSurface =
                     path[0] === this.element ||
                     (path.includes(this.container) &&
@@ -284,32 +297,39 @@ export class InnerPlayer {
                 // away from the hidden virtual keyboard. This includes custom
                 // context-menu entries, which are siblings of the movie container.
                 if (path.includes(this.shadow) || path[0] === this.element) {
-                    this.playerPointerAbortController?.abort();
-                    const controller = new AbortController();
-                    this.playerPointerAbortController = controller;
+                    this.element.classList.add("pointer-focused");
+                    this.playerPointerCleanup?.();
 
                     // Listen on the owning document because a drag can be
                     // released on an element outside the player's host.
-                    const clear = () => clearPlayerPointerDown(controller);
-                    const options: AddEventListenerOptions = {
-                        capture: true,
-                        signal: controller.signal,
+                    const ownerDocument = this.element.ownerDocument;
+                    const ownerWindow = ownerDocument.defaultView;
+                    const clear = () => {
+                        if (this.playerPointerCleanup !== clear) {
+                            return;
+                        }
+                        this.playerPointerCleanup = null;
+                        this.contextMenuPointerDown = false;
+                        ownerDocument.removeEventListener(
+                            "pointerup",
+                            clear,
+                            true,
+                        );
+                        ownerDocument.removeEventListener(
+                            "pointercancel",
+                            clear,
+                            true,
+                        );
+                        ownerWindow?.removeEventListener("blur", clear, true);
                     };
-                    this.element.ownerDocument.addEventListener(
-                        "pointerup",
-                        clear,
-                        options,
-                    );
-                    this.element.ownerDocument.addEventListener(
+                    this.playerPointerCleanup = clear;
+                    ownerDocument.addEventListener("pointerup", clear, true);
+                    ownerDocument.addEventListener(
                         "pointercancel",
                         clear,
-                        options,
+                        true,
                     );
-                    this.element.ownerDocument.defaultView?.addEventListener(
-                        "blur",
-                        clear,
-                        options,
-                    );
+                    ownerWindow?.addEventListener("blur", clear, true);
 
                     if (onMovieSurface) {
                         if (
@@ -320,7 +340,7 @@ export class InnerPlayer {
                         }
                         queueMicrotask(() => {
                             if (
-                                this.playerPointerAbortController !== null &&
+                                this.playerPointerCleanup !== null &&
                                 !this.isVirtualKeyboardFocused() &&
                                 !this.isMovieFocused()
                             ) {
@@ -336,6 +356,10 @@ export class InnerPlayer {
         this.playButton.addEventListener("click", () => this.play());
 
         this.unmuteOverlay = this.shadow.getElementById("unmute-overlay")!;
+        this.unmuteOverlay.addEventListener(
+            "click",
+            this.unmuteOverlayClicked.bind(this),
+        );
         this.splashScreen = this.shadow.getElementById("splash-screen")!;
         this.virtualKeyboard = this.shadow.getElementById(
             "virtual-keyboard",
@@ -385,6 +409,137 @@ export class InnerPlayer {
         };
         this.contextMenuElement.addEventListener("contextmenu", preserveMenu);
         this.contextMenuElement.addEventListener("click", preserveMenu);
+        this.contextMenuOverlay.addEventListener("click", (event) => {
+            if (event.target === this.contextMenuOverlay) {
+                event.stopPropagation();
+                this.hideContextMenu(true);
+            }
+        });
+        this.contextMenuElement.addEventListener(
+            "keydown",
+            (event: KeyboardEvent) => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    this.hideContextMenu(true);
+                    return;
+                }
+
+                const menuItems = Array.from(
+                    this.contextMenuElement.querySelectorAll<HTMLButtonElement>(
+                        ".menu-item:not(:disabled)",
+                    ),
+                );
+                if (menuItems.length === 0) {
+                    return;
+                }
+
+                const activeIndex = menuItems.indexOf(
+                    this.shadow.activeElement as HTMLButtonElement,
+                );
+                let nextIndex: number | null = null;
+                switch (event.key) {
+                    case "ArrowDown":
+                        nextIndex =
+                            activeIndex < 0
+                                ? 0
+                                : (activeIndex + 1) % menuItems.length;
+                        break;
+                    case "ArrowUp":
+                        nextIndex =
+                            activeIndex < 0
+                                ? menuItems.length - 1
+                                : (activeIndex - 1 + menuItems.length) %
+                                  menuItems.length;
+                        break;
+                    case "Home":
+                        nextIndex = 0;
+                        break;
+                    case "End":
+                        nextIndex = menuItems.length - 1;
+                        break;
+                }
+
+                if (nextIndex !== null) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    menuItems[nextIndex]?.focus();
+                }
+            },
+        );
+        this.contextMenuElement.addEventListener(
+            "focusout",
+            (event: FocusEvent) => {
+                const nextTarget = event.relatedTarget;
+                if (
+                    !this.contextMenuPointerDown &&
+                    !this.contextMenuOverlay.classList.contains("hidden") &&
+                    (!(nextTarget instanceof Node) ||
+                        !this.contextMenuElement.contains(nextTarget))
+                ) {
+                    if (this.contextMenuActionInProgress) {
+                        // The action callback may move focus before it completes.
+                        // Keep the saved target until itemAction performs cleanup.
+                        this.contextMenuOverlay.classList.add("hidden");
+                    } else {
+                        this.hideContextMenu();
+                    }
+                }
+            },
+        );
+
+        // Shift+F10 and the Context Menu key are the keyboard equivalents of
+        // right-click. Listen on the document so the shortcut is still consumed
+        // if the browser moves focus away while the context menu is open.
+        const handleContextMenuShortcut = (event: KeyboardEvent) => {
+            const isContextMenuShortcut =
+                event.key === "ContextMenu" ||
+                (event.key === "F10" && event.shiftKey);
+            if (!isContextMenuShortcut) {
+                return;
+            }
+
+            const menuVisible =
+                !this.contextMenuOverlay.classList.contains("hidden");
+            if (
+                !menuVisible &&
+                (!this.isPlayerFocused() || event.defaultPrevented)
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            // A shortcut pressed while the menu is open must not reach
+            // the movie or invoke the browser's native context menu.
+            if (menuVisible) {
+                return;
+            }
+
+            // Don't open the context menu over a modal.
+            if (
+                this.shadow.querySelectorAll(".modal:not(.hidden)").length !== 0
+            ) {
+                return;
+            }
+
+            const focusedElement =
+                (this.shadow.activeElement as HTMLElement | null) ??
+                this.element;
+            const rect = focusedElement.getBoundingClientRect();
+            this.showContextMenu(
+                new MouseEvent("contextmenu", {
+                    bubbles: true,
+                    cancelable: true,
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.top + rect.height / 2,
+                }),
+                true,
+            );
+        };
+        this.contextMenuShortcutHandler = handleContextMenuShortcut;
+        this.attachContextMenuShortcutHandler();
 
         this.localize();
         window.addEventListener("languagechange", () => this.localize());
@@ -455,24 +610,143 @@ export class InnerPlayer {
     config: URLLoadOptions | DataLoadOptions | object = {};
 
     /**
+     * Returns the visible, enabled focusable descendants of a modal.
+     *
+     * @param modalElement The modal to inspect.
+     * @returns The modal's focusable descendants in DOM order.
+     */
+    private modalFocusableElements(
+        modalElement: HTMLDivElement,
+    ): HTMLElement[] {
+        return Array.from(
+            modalElement.querySelectorAll<HTMLElement>(
+                'a[href], area[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), iframe, video[controls], audio[controls], [contenteditable="true"], [tabindex]:not([tabindex="-1"])',
+            ),
+        ).filter(
+            (element) =>
+                !element.closest("[inert], [aria-hidden='true']") &&
+                element.getClientRects().length > 0 &&
+                getComputedStyle(element).visibility !== "hidden",
+        );
+    }
+
+    private activeModal(): HTMLDivElement | null {
+        const modals = this.shadow.querySelectorAll<HTMLDivElement>(
+            ".modal:not(.hidden)",
+        );
+        return modals[modals.length - 1] ?? null;
+    }
+
+    private focusModal(modalElement: HTMLDivElement): void {
+        const firstFocusable = this.modalFocusableElements(modalElement)[0];
+        (firstFocusable ?? modalElement).focus({ preventScroll: true });
+    }
+
+    private restoreModalFocus(previousFocus: HTMLElement | null): void {
+        if (
+            previousFocus?.isConnected &&
+            !previousFocus.closest(".hidden") &&
+            previousFocus.getClientRects().length > 0
+        ) {
+            previousFocus.focus({ preventScroll: true });
+        } else {
+            this.focusMovie();
+        }
+    }
+
+    private openModal(modalElement: HTMLDivElement): void {
+        const activeElement =
+            (this.shadow.activeElement as HTMLElement | null) ??
+            (this.element.ownerDocument.activeElement as HTMLElement | null);
+        const previousFocus =
+            activeElement && this.contextMenuElement.contains(activeElement)
+                ? this.contextMenuPreviousFocus
+                : activeElement;
+
+        this.modalPreviousFocus.set(
+            modalElement,
+            previousFocus ?? this.container,
+        );
+        modalElement.classList.remove("hidden");
+        this.focusModal(modalElement);
+    }
+
+    /**
+     * Hide a modal and restore the focus target saved when it was opened.
+     *
+     * This is shared by user dismissal and programmatic dismissal (for example,
+     * after deleting a save), so both paths preserve the same focus behavior.
+     *
+     * @param modalElement The modal to hide.
+     */
+    private closeModal(modalElement: HTMLDivElement): void {
+        if (modalElement.classList.contains("hidden")) {
+            return;
+        }
+
+        const previousFocus = this.modalPreviousFocus.get(modalElement);
+        this.modalPreviousFocus.delete(modalElement);
+        modalElement.classList.add("hidden");
+
+        const videoHolder = modalElement.querySelector("#video-holder");
+        if (videoHolder) {
+            videoHolder.textContent = "";
+        }
+
+        this.restoreModalFocus(previousFocus ?? null);
+    }
+
+    /**
      * Add functions to open and close a modal.
      *
      * @param modalElement The element containing the modal.
      */
     private addModalJavaScript(modalElement: HTMLDivElement): void {
-        const videoHolder = modalElement.querySelector("#video-holder");
-        const hideModal = () => {
-            const hadFocus = modalElement.contains(this.shadow.activeElement);
-            modalElement.classList.add("hidden");
-            if (videoHolder) {
-                videoHolder.textContent = "";
-            }
-            if (hadFocus) {
-                this.focusMovie();
-            }
-        };
+        modalElement.tabIndex = -1;
 
-        modalElement.parentNode!.addEventListener("click", hideModal);
+        modalElement.addEventListener("keydown", (event: KeyboardEvent) => {
+            if (this.activeModal() !== modalElement) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                this.closeModal(modalElement);
+                return;
+            }
+
+            if (event.key !== "Tab" || event.defaultPrevented) {
+                return;
+            }
+
+            const focusable = this.modalFocusableElements(modalElement);
+            const activeElement = this.shadow.activeElement;
+            if (focusable.length === 0) {
+                event.preventDefault();
+                modalElement.focus({ preventScroll: true });
+            } else if (
+                event.shiftKey &&
+                (activeElement === focusable[0] ||
+                    !modalElement.contains(activeElement))
+            ) {
+                event.preventDefault();
+                focusable[focusable.length - 1]!.focus({
+                    preventScroll: true,
+                });
+            } else if (
+                !event.shiftKey &&
+                (activeElement === focusable[focusable.length - 1] ||
+                    !modalElement.contains(activeElement))
+            ) {
+                event.preventDefault();
+                focusable[0]!.focus({ preventScroll: true });
+            }
+        });
+
+        modalElement.parentNode!.addEventListener("click", () =>
+            this.closeModal(modalElement),
+        );
         const modalArea = modalElement.querySelector(".modal-area");
         if (modalArea) {
             modalArea.addEventListener("click", (event) =>
@@ -481,8 +755,63 @@ export class InnerPlayer {
         }
         const closeModal = modalElement.querySelector(".close-modal");
         if (closeModal) {
-            closeModal.addEventListener("click", hideModal);
+            closeModal.addEventListener("click", () =>
+                this.closeModal(modalElement),
+            );
         }
+    }
+
+    /**
+     * Start containing focus in native dialogs while the player is connected.
+     */
+    public connect(): void {
+        if (this.modalFocusTrapCleanups.length > 0) {
+            return;
+        }
+
+        for (const modalElement of [
+            this.saveManager,
+            this.volumeControls,
+            this.videoModal,
+            this.hardwareAccelerationModal,
+            this.clipboardModal,
+        ]) {
+            const keepFocusInModal = () => {
+                // Keep this trap local to the player. Its overlay only covers
+                // this instance, so focus in another player or elsewhere on the
+                // page must not be redirected back here.
+                const activeElement = this.shadow.activeElement;
+                if (
+                    modalElement.classList.contains("hidden") ||
+                    this.activeModal() !== modalElement ||
+                    (activeElement !== null &&
+                        modalElement.contains(activeElement))
+                ) {
+                    return;
+                }
+
+                this.focusModal(modalElement);
+            };
+            // Observe focus changes only inside this player's shadow tree.
+            this.shadow.addEventListener("focusin", keepFocusInModal, true);
+            this.modalFocusTrapCleanups.push(() => {
+                this.shadow.removeEventListener(
+                    "focusin",
+                    keepFocusInModal,
+                    true,
+                );
+            });
+        }
+    }
+
+    /**
+     * Stop this player's shadow-root focus listeners when it is disconnected.
+     */
+    public disconnect(): void {
+        this.modalFocusTrapCleanups.forEach((cleanup) => cleanup());
+        this.modalFocusTrapCleanups.length = 0;
+        this.panicFocusTrapCleanup?.();
+        this.panicFocusTrapCleanup = null;
     }
 
     /**
@@ -515,12 +844,13 @@ export class InnerPlayer {
             "#volume-slider-text",
         ) as HTMLSpanElement;
 
-        const setVolumeIcon = () => {
+        const setVolumeIcon = (): HTMLButtonElement => {
             if (this.volumeSettings.isMuted) {
                 volumeMuteIcon.style.display = "inline-block";
                 volumeIcons.forEach((icon) => {
                     icon.style.display = "none";
                 });
+                return volumeMuteIcon;
             } else {
                 volumeMuteIcon.style.display = "none";
                 const iconIndex = Math.round(this.volumeSettings.volume / 50);
@@ -528,6 +858,7 @@ export class InnerPlayer {
                     icon.style.display =
                         i === iconIndex ? "inline-block" : "none";
                 });
+                return volumeIcons[iconIndex]!;
             }
         };
 
@@ -540,17 +871,25 @@ export class InnerPlayer {
         // The visible icon is a button. Its accessible name describes the action
         // it performs, not the current volume state.
         volumeMuteIcon.addEventListener("click", () => {
+            const wasFocused = this.shadow.activeElement === volumeMuteIcon;
             this.volumeSettings.isMuted = false;
             volumeSlider.disabled = false;
             this.instance?.set_volume(this.volumeSettings.get_volume());
-            setVolumeIcon();
+            const nextButton = setVolumeIcon();
+            if (wasFocused) {
+                nextButton.focus({ preventScroll: true });
+            }
         });
         volumeIcons.forEach((icon) => {
             icon.addEventListener("click", () => {
+                const wasFocused = this.shadow.activeElement === icon;
                 this.volumeSettings.isMuted = true;
                 volumeSlider.disabled = true;
                 this.instance?.set_volume(this.volumeSettings.get_volume());
                 setVolumeIcon();
+                if (wasFocused) {
+                    volumeMuteIcon.focus({ preventScroll: true });
+                }
             });
         });
         volumeSlider.addEventListener("input", () => {
@@ -776,6 +1115,7 @@ export class InnerPlayer {
      */
     private async ensureFreshInstance(): Promise<void> {
         this.destroy();
+        this.attachContextMenuShortcutHandler();
 
         if (
             this.loadedConfig &&
@@ -915,14 +1255,6 @@ export class InnerPlayer {
                     this.unmuteOverlay.style.display = "block";
                 }
 
-                this.container.addEventListener(
-                    "click",
-                    this.unmuteOverlayClicked.bind(this),
-                    {
-                        once: true,
-                    },
-                );
-
                 const audioContext = this.instance?.audio_context();
                 if (audioContext) {
                     audioContext.onstatechange = () => {
@@ -964,8 +1296,9 @@ export class InnerPlayer {
      * Destroys the currently running instance of Ruffle.
      */
     destroy(): void {
-        this.playerPointerAbortController?.abort();
-        this.playerPointerAbortController = null;
+        this.contextMenuShortcutCleanup?.();
+        this.contextMenuShortcutCleanup = null;
+        this.playerPointerCleanup?.();
         if (this.instance) {
             this.stopBackgroundTick();
             this.instance.destroy();
@@ -1138,8 +1471,12 @@ export class InnerPlayer {
      */
     play(): void {
         if (this.instance) {
+            const hadFocus = this.shadow.activeElement === this.playButton;
             this.instance.play();
             this.playButton.style.display = "none";
+            if (hadFocus) {
+                this.focusMovie();
+            }
         }
     }
 
@@ -1330,7 +1667,7 @@ export class InnerPlayer {
                         }
                         this.reload();
                         this.populateSaves();
-                        this.saveManager.classList.add("hidden");
+                        this.closeModal(this.saveManager);
                     }
                     return;
                 }
@@ -1340,7 +1677,7 @@ export class InnerPlayer {
                     localStorage.removeItem(solKey);
                 }
                 this.populateSaves();
-                this.saveManager.classList.add("hidden");
+                this.closeModal(this.saveManager);
             }
         }
     }
@@ -1526,7 +1863,7 @@ export class InnerPlayer {
      * Opens the hardware acceleration info modal.
      */
     private openHardwareAccelerationModal(): void {
-        this.hardwareAccelerationModal.classList.remove("hidden");
+        this.openModal(this.hardwareAccelerationModal);
     }
 
     /**
@@ -1534,14 +1871,14 @@ export class InnerPlayer {
      */
     private async openSaveManager(): Promise<void> {
         this.populateSaves();
-        this.saveManager.classList.remove("hidden");
+        this.openModal(this.saveManager);
     }
 
     /**
      * Opens the volume controls.
      */
     private openVolumeControls(): void {
-        this.volumeControls.classList.remove("hidden");
+        this.openModal(this.volumeControls);
     }
 
     /**
@@ -1687,7 +2024,7 @@ export class InnerPlayer {
     }
 
     public isPlayerPointerDown(): boolean {
-        return this.playerPointerAbortController !== null;
+        return this.playerPointerCleanup !== null;
     }
 
     protected isVirtualKeyboardFocused(): boolean {
@@ -1699,6 +2036,8 @@ export class InnerPlayer {
         return (
             this.isPlayerFocused() &&
             activeElement !== null &&
+            activeElement !== this.playButton &&
+            activeElement !== this.unmuteOverlay &&
             this.container.contains(activeElement)
         );
     }
@@ -1908,7 +2247,23 @@ export class InnerPlayer {
         this._suppressContextMenu = true;
     }
 
-    private showContextMenu(event: MouseEvent | PointerEvent): void {
+    private attachContextMenuShortcutHandler(): void {
+        const handler = this.contextMenuShortcutHandler;
+        if (!handler || this.contextMenuShortcutCleanup) {
+            return;
+        }
+
+        const ownerDocument = this.element.ownerDocument;
+        ownerDocument.addEventListener("keydown", handler, true);
+        this.contextMenuShortcutCleanup = () => {
+            ownerDocument.removeEventListener("keydown", handler, true);
+        };
+    }
+
+    private showContextMenu(
+        event: MouseEvent | PointerEvent,
+        keyboard = false,
+    ): void {
         if (this.panicked) {
             return;
         }
@@ -1935,11 +2290,16 @@ export class InnerPlayer {
         // TODO Currently when opening context menu,
         //   mouse up event is fired on mouse up,
         //   but should be on context menu close.
-        if (event.type === "contextmenu") {
-            this.contextMenuSupported = true;
+        if (event.type === "contextmenu" || keyboard) {
+            // A keyboard invocation uses a synthetic event to share the menu
+            // positioning logic. It must not imply that the browser supports
+            // native contextmenu events (notably Safari on iOS).
+            if (event.type === "contextmenu" && !keyboard) {
+                this.contextMenuSupported = true;
+            }
             document.documentElement.addEventListener(
                 "click",
-                this.hideContextMenu.bind(this),
+                () => this.hideContextMenu(),
                 {
                     once: true,
                 },
@@ -1947,7 +2307,7 @@ export class InnerPlayer {
         } else {
             document.documentElement.addEventListener(
                 "pointerup",
-                this.hideContextMenu.bind(this),
+                () => this.hideContextMenu(),
                 { once: true },
             );
             event.stopPropagation();
@@ -1993,21 +2353,42 @@ export class InnerPlayer {
                 const { text, onClick, enabled, checked } = item;
 
                 const menuItem = (
-                    <li
-                        class={{
-                            "menu-item": true,
-                            disabled: enabled === false,
-                            checked: checked === true,
-                        }}
-                        data-text={text}
-                    >
-                        {text}
+                    <li role="none">
+                        <button
+                            type="button"
+                            role={
+                                checked === undefined
+                                    ? "menuitem"
+                                    : "menuitemcheckbox"
+                            }
+                            aria-checked={
+                                checked === undefined
+                                    ? undefined
+                                    : String(checked)
+                            }
+                            class={{
+                                "menu-item": true,
+                                disabled: enabled === false,
+                                checked: checked === true,
+                            }}
+                            data-text={text}
+                            disabled={enabled === false}
+                            tabIndex={-1}
+                        >
+                            {text}
+                        </button>
                     </li>
                 ) as HTMLElement;
                 this.contextMenuElement.appendChild(menuItem);
 
                 if (enabled !== false) {
+                    let actionInvoked = false;
                     const itemAction = async (event: MouseEvent) => {
+                        if (actionInvoked) {
+                            return;
+                        }
+                        actionInvoked = true;
+
                         // Prevent right-clicks from displaying the browser context menu.
                         event.preventDefault();
 
@@ -2016,15 +2397,25 @@ export class InnerPlayer {
                         // as the async callback may still use the menu in the future.
                         event.stopPropagation();
 
-                        await onClick(event);
-
-                        // Then we have to close the context menu manually after the callback finishes.
-                        this.hideContextMenu();
+                        this.contextMenuActionInProgress = true;
+                        try {
+                            await onClick(event);
+                        } finally {
+                            this.contextMenuActionInProgress = false;
+                            // Keyboard activation may move focus before the callback
+                            // finishes. Restore it unless the action opened a modal.
+                            this.hideContextMenu(event.detail === 0);
+                        }
                     };
+
+                    // Handle activation on the menu row so clicks anywhere
+                    // within the row trigger the item.
+                    menuItem.addEventListener("click", itemAction);
                     if (this.contextMenuSupported) {
-                        menuItem.addEventListener("click", itemAction);
                         menuItem.addEventListener("contextmenu", itemAction);
-                    } else {
+                    } else if (!keyboard) {
+                        // Touch browsers may activate long-press menu items on
+                        // pointerup instead of producing a click.
                         menuItem.addEventListener("pointerup", itemAction);
                     }
                 }
@@ -2032,6 +2423,14 @@ export class InnerPlayer {
         }
 
         this.contextMenuOverlay.classList.remove("hidden");
+        const activeElement = this.shadow.activeElement as HTMLElement | null;
+        this.contextMenuPreviousFocus =
+            activeElement && activeElement !== (this.virtualKeyboard as Element)
+                ? activeElement
+                : this.container;
+        this.contextMenuElement
+            .querySelector<HTMLButtonElement>(".menu-item:not(:disabled)")
+            ?.focus({ preventScroll: true });
 
         const playerRect = this.element.getBoundingClientRect();
         const contextMenuRect = this.contextMenuElement.getBoundingClientRect();
@@ -2087,9 +2486,26 @@ export class InnerPlayer {
         }
     }
 
-    private hideContextMenu(): void {
+    private hideContextMenu(restoreFocus = false): void {
+        const activeElement = this.shadow.activeElement;
+        const hasOpenModal =
+            this.shadow.querySelectorAll(".modal:not(.hidden)").length !== 0;
+        const shouldRestoreFocus =
+            !hasOpenModal &&
+            (this.contextMenuElement.contains(activeElement) || restoreFocus);
+        const previousFocus = this.contextMenuPreviousFocus;
+        this.contextMenuPreviousFocus = null;
+
         this.instance?.clear_custom_menu_items();
         this.contextMenuOverlay.classList.add("hidden");
+
+        if (shouldRestoreFocus) {
+            if (previousFocus?.isConnected) {
+                previousFocus.focus({ preventScroll: true });
+            } else {
+                this.focusMovie();
+            }
+        }
     }
 
     /**
@@ -2115,6 +2531,7 @@ export class InnerPlayer {
 
     private unmuteOverlayClicked(): void {
         if (this.instance) {
+            const hadFocus = this.shadow.activeElement === this.unmuteOverlay;
             if (this.audioState() !== "running") {
                 const audioContext = this.instance.audio_context();
                 if (audioContext) {
@@ -2122,6 +2539,9 @@ export class InnerPlayer {
                 }
             }
             this.unmuteOverlay.style.display = "none";
+            if (hadFocus) {
+                this.focusMovie();
+            }
         }
     }
 
@@ -2360,7 +2780,13 @@ export class InnerPlayer {
         errorArray.push(this.getPanicData());
 
         // Clears out any existing content (ie play button or canvas) and replaces it with the error screen
-        showPanicScreen(this.container, originalError, errorArray, this.swfUrl);
+        this.panicFocusTrapCleanup?.();
+        this.panicFocusTrapCleanup = showPanicScreen(
+            this.container,
+            originalError,
+            errorArray,
+            this.swfUrl,
+        );
 
         // Do this last, just in case it causes any cascading issues.
         this.destroy();
@@ -2513,7 +2939,7 @@ export class InnerPlayer {
             );
             videoHolder.textContent = "";
             videoHolder.appendChild(video);
-            this.videoModal.classList.remove("hidden");
+            this.openModal(this.videoModal);
         }
     }
 
@@ -2525,7 +2951,7 @@ export class InnerPlayer {
             description.textContent = text("clipboard-message-description", {
                 variant: accessDenied ? "access-denied" : "unsupported",
             });
-            this.clipboardModal.classList.remove("hidden");
+            this.openModal(this.clipboardModal);
         }
     }
 
