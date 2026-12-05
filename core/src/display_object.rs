@@ -1959,6 +1959,9 @@ pub trait TDisplayObject<'gc>:
         DisplayObjectBase::set_parent_ignoring_orphan_list(write, parent);
         let parent_removed = had_parent && parent.is_none();
 
+        // This object may bring clips with frame scripts to run to where a goto looks for them.
+        context.pending_frame_scripts.mark();
+
         if parent_removed {
             if let Some(int) = self.as_interactive() {
                 int.drop_focus(context);
