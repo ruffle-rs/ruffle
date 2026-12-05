@@ -10,11 +10,12 @@ use crate::preferences::GlobalPreferences;
 use crate::{CALLSTACK, RENDER_INFO, SWF_INFO};
 use anyhow::anyhow;
 use ruffle_common::url_ext::UrlExt;
+use ruffle_core::air::AirApplication;
 use ruffle_core::backend::navigator::{OwnedFuture, SocketMode};
 use ruffle_core::config::Letterbox;
 use ruffle_core::events::{GamepadButton, KeyCode};
 use ruffle_core::font::DefaultFont;
-use ruffle_core::{LoadBehavior, Player, PlayerBuilder, PlayerEvent};
+use ruffle_core::{LoadBehavior, Player, PlayerBuilder, PlayerEvent, PlayerRuntime, Runtime};
 use ruffle_frontend_utils::backends::audio::CpalAudioBackend;
 use ruffle_frontend_utils::backends::navigator::{ExternalNavigatorBackend, FutureSpawner};
 use ruffle_frontend_utils::bundle::source::BundleSourceError;
@@ -346,7 +347,14 @@ impl ActivePlayer {
             .with_spoofed_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_page_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_player_version(opt.player.player_version)
-            .with_player_runtime(opt.player.player_runtime.unwrap_or_default())
+            .with_runtime(match opt.player.player_runtime.unwrap_or_default() {
+                PlayerRuntime::FlashPlayer => Runtime::FlashPlayer,
+                PlayerRuntime::AIR => {
+                    tracing::warn!("No AIR application descriptor given, using a placeholder");
+
+                    Runtime::Air(AirApplication::placeholder())
+                }
+            })
             .with_frame_rate(opt.player.frame_rate)
             .with_avm2_early_binding_enabled(opt.avm2_early_binding_enabled)
             .with_avm2_dse_enabled(opt.avm2_dse_enabled);

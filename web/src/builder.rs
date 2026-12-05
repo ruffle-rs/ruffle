@@ -5,6 +5,7 @@ use crate::{
     SocketProxy, audio, log_adapter, storage, ui,
 };
 use js_sys::{Promise, RegExp};
+use ruffle_core::air::AirApplication;
 use ruffle_core::backend::audio::{AudioBackend, NullAudioBackend};
 use ruffle_core::backend::storage::{MemoryStorageBackend, StorageBackend};
 use ruffle_core::backend::ui::FontDefinition;
@@ -14,7 +15,7 @@ use ruffle_core::events::{GamepadButton, KeyCode};
 use ruffle_core::font::{DefaultFont, FontFileData};
 use ruffle_core::ttf_parser;
 use ruffle_core::{
-    Color, Player, PlayerBuilder, PlayerRuntime, StageAlign, StageScaleMode, TickMode, swf,
+    Color, Player, PlayerBuilder, PlayerRuntime, Runtime, StageAlign, StageScaleMode, TickMode, swf,
 };
 use ruffle_render::backend::RenderBackend;
 use ruffle_render::quality::StageQuality;
@@ -707,7 +708,14 @@ impl RuffleInstanceBuilder {
             .with_letterbox(self.letterbox)
             .with_max_execution_duration(self.max_execution_duration)
             .with_player_version(self.player_version)
-            .with_player_runtime(self.player_runtime)
+            .with_runtime(match self.player_runtime {
+                PlayerRuntime::FlashPlayer => Runtime::FlashPlayer,
+                PlayerRuntime::AIR => {
+                    tracing::warn!("No AIR application descriptor given, using a placeholder");
+
+                    Runtime::Air(AirApplication::placeholder())
+                }
+            })
             .with_allow_networking(self.allow_networking)
             .with_compatibility_rules(self.compatibility_rules.clone())
             .with_quality(self.quality)
