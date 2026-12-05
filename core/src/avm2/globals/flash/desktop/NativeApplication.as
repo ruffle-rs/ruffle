@@ -18,6 +18,11 @@ package flash.desktop {
         private var _openedWindows:Array = [];
         private var _idleThreshold:int = 300;
 
+        // The application descriptor, if the frontend provided one, and the ID
+        // it had before the movie could change it.
+        private var _descriptor:XML;
+        private var _applicationID:String;
+
         public function NativeApplication() {
             super();
             // TODO
@@ -75,12 +80,8 @@ package flash.desktop {
         }
 
         public function get applicationID():String {
-            // Read from the application descriptor, if the frontend provided one.
-            var text:String = descriptorText();
-            if (text != null) {
-                var descriptor:XML = new XML(text);
-                var ns:Namespace = descriptor.namespace();
-                return String(descriptor.ns::id);
+            if (loadDescriptor()) {
+                return _applicationID;
             }
 
             stub_getter("flash.desktop.NativeApplication", "applicationID");
@@ -94,11 +95,23 @@ package flash.desktop {
 
         private static native function descriptorText():String;
 
+        private function loadDescriptor():Boolean {
+            if (_descriptor == null) {
+                var text:String = descriptorText();
+                if (text == null) {
+                    return false;
+                }
+                _descriptor = new XML(text);
+                var ns:Namespace = _descriptor.namespace();
+                _applicationID = String(_descriptor.ns::id);
+            }
+            return true;
+        }
+
         public function get applicationDescriptor():XML {
-            // The application descriptor, if the frontend provided one.
-            var text:String = descriptorText();
-            if (text != null) {
-                return new XML(text);
+            // Like in AIR, this is the same object every time.
+            if (loadDescriptor()) {
+                return _descriptor;
             }
 
             stub_getter("flash.desktop.NativeApplication", "applicationDescriptor");

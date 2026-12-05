@@ -17,6 +17,7 @@ pub struct PlayerOptions {
     with_audio: bool,
     with_video: bool,
     runtime: PlayerRuntime,
+    air_application_descriptor: Option<String>,
     version: Option<u8>,
     mode: Option<PlayerMode>,
     allow_networking: Option<NetworkingAccessMode>,
@@ -40,6 +41,7 @@ impl PlayerOptions {
 
         player_builder = player_builder
             .with_player_runtime(self.runtime)
+            .with_air_application_descriptor(self.air_application_descriptor.clone())
             .with_player_version(self.version)
             .with_allow_networking(self.allow_networking.unwrap_or(NetworkingAccessMode::All))
             // Assume flashplayerdebugger is used in tests
