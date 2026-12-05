@@ -13,6 +13,7 @@ use indexmap::IndexMap;
 
 pub mod datagram_socket;
 pub mod file_reference;
+pub mod group_specifier;
 pub mod local_connection;
 pub mod net_connection;
 pub mod net_stream;
