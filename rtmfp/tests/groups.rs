@@ -218,6 +218,52 @@ struct Network {
     server: Server,
     clients: Vec<(SocketAddr, Connection)>,
     events: Vec<Vec<Event>>,
+    impairment: Option<Impairment>,
+    /// Datagrams on their way: when they arrive, from, to, and the bytes.
+    in_flight: Vec<(Millis, SocketAddr, SocketAddr, Vec<u8>)>,
+}
+
+/// What a bad network does to each datagram, decided by a seeded generator.
+struct Impairment {
+    /// Chances out of 100 that a datagram is lost, and that it arrives twice.
+    lost: u64,
+    duplicated: u64,
+    /// The most a datagram is held back, so that later ones can overtake it.
+    max_delay: Millis,
+    state: u64,
+}
+
+impl Impairment {
+    fn new(seed: u64, lost: u64, duplicated: u64, max_delay: Millis) -> Self {
+        Self {
+            lost,
+            duplicated,
+            max_delay,
+            state: seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1,
+        }
+    }
+
+    fn next(&mut self, below: u64) -> u64 {
+        self.state ^= self.state << 13;
+        self.state ^= self.state >> 7;
+        self.state ^= self.state << 17;
+        self.state % below
+    }
+
+    /// When each copy of a datagram sent at `now` arrives: none if it is lost.
+    fn arrivals(&mut self, now: Millis) -> Vec<Millis> {
+        if self.next(100) < self.lost {
+            return vec![];
+        }
+        let copies = if self.next(100) < self.duplicated {
+            2
+        } else {
+            1
+        };
+        (0..copies)
+            .map(|_| now + self.next(self.max_delay + 1))
+            .collect()
+    }
 }
 
 impl Network {
@@ -227,6 +273,16 @@ impl Network {
             server: Server::new("10.0.0.1:1935".parse().unwrap()),
             clients: vec![],
             events: vec![],
+            impairment: None,
+            in_flight: vec![],
+        }
+    }
+
+    /// A network that loses, duplicates and reorders datagrams.
+    fn impaired(impairment: Impairment) -> Self {
+        Self {
+            impairment: Some(impairment),
+            ..Self::new()
         }
     }
 
@@ -250,18 +306,34 @@ impl Network {
         index
     }
 
-    /// Delivers every queued datagram, then lets 10 ms pass.
+    /// Sends every queued datagram, delivers the ones due by now, then lets
+    /// 10 ms pass.
     fn step(&mut self) {
-        let mut datagrams: Vec<(SocketAddr, SocketAddr, Vec<u8>)> = vec![];
+        let mut sent: Vec<(SocketAddr, SocketAddr, Vec<u8>)> = vec![];
         while let Some((to, datagram)) = self.server.out.pop_front() {
-            datagrams.push((self.server.address, to, datagram));
+            sent.push((self.server.address, to, datagram));
         }
         for (address, connection) in &mut self.clients {
             while let Some((to, datagram)) = connection.poll_transmit() {
-                datagrams.push((*address, to, datagram));
+                sent.push((*address, to, datagram));
             }
         }
-        for (from, to, datagram) in datagrams {
+        for (from, to, datagram) in sent {
+            let arrivals = match &mut self.impairment {
+                Some(impairment) => impairment.arrivals(self.now),
+                None => vec![self.now],
+            };
+            for arrival in arrivals {
+                self.in_flight.push((arrival, from, to, datagram.clone()));
+            }
+        }
+        // Stable, so datagrams due at the same moment keep the order they were sent in.
+        self.in_flight.sort_by_key(|(arrival, ..)| *arrival);
+        let due = self
+            .in_flight
+            .partition_point(|(arrival, ..)| *arrival <= self.now);
+        let datagrams: Vec<_> = self.in_flight.drain(..due).collect();
+        for (_, from, to, datagram) in datagrams {
             if to == self.server.address {
                 self.server.handle_datagram(from, &datagram, self.now);
             } else if let Some((_, connection)) =
@@ -283,7 +355,12 @@ impl Network {
 
     /// Steps until `done` holds, for up to 5 seconds.
     fn run_until(&mut self, done: impl Fn(&Self) -> bool) {
-        for _ in 0..500 {
+        self.run_within(5_000, done);
+    }
+
+    /// Steps until `done` holds, for up to `limit` milliseconds.
+    fn run_within(&mut self, limit: Millis, done: impl Fn(&Self) -> bool) {
+        for _ in 0..limit / 10 {
             if done(self) {
                 return;
             }
@@ -415,6 +492,92 @@ fn a_member_that_leaves_is_no_longer_a_neighbor() {
     };
     network.run_until(|network| network.events[b].contains(&gone));
     assert_eq!(network.clients[b].1.neighbor_count(group), 0);
+}
+
+/// The messages `from` sent that `to` received, in the order it got them.
+fn received(network: &Network, to: usize, from: [u8; 32]) -> Vec<Vec<u8>> {
+    network.events[to]
+        .iter()
+        .filter_map(|event| match event {
+            Event::GroupMessage {
+                from: sender, data, ..
+            } if *sender == from => Some(data.clone()),
+            _ => None,
+        })
+        .collect()
+}
+
+/// `members` connections join a group on a network that loses a fifth of the
+/// datagrams, duplicates some and reorders the rest, then each sends a stream
+/// of messages to all its neighbors. Every member must get every other
+/// member's messages exactly once, in the order they were sent.
+fn group_survives_a_bad_network(seed: u64, members: usize) {
+    const MESSAGES: usize = 100;
+    let mut network = Network::impaired(Impairment::new(seed, 20, 5, 60));
+    let clients: Vec<usize> = (0..members).map(|_| network.connect()).collect();
+    network.run_within(120_000, |network| {
+        network.clients.iter().all(|(_, c)| c.is_connected())
+    });
+    let group = network.join(clients[0]);
+    for &client in &clients[1..] {
+        network.join(client);
+    }
+    network.run_within(120_000, |network| network.all_neighbors(group));
+
+    // An AMF string per message, numbered per sender.
+    let message = |client: usize, n: usize| {
+        let text = format!("{client}:{n:03}");
+        let mut data = vec![0x02, 0x00, text.len() as u8];
+        data.extend_from_slice(text.as_bytes());
+        data
+    };
+    for n in 0..MESSAGES {
+        let now = network.now;
+        for &client in &clients {
+            let data = message(client, n);
+            assert_eq!(
+                network
+                    .client(client)
+                    .send_to_all_neighbors(group, &data, now),
+                members - 1
+            );
+        }
+        network.step();
+    }
+
+    let complete = |network: &Network| {
+        clients.iter().all(|&to| {
+            clients
+                .iter()
+                .filter(|&&from| from != to)
+                .all(|&from| received(network, to, network.peer_id(from)).len() >= MESSAGES)
+        })
+    };
+    network.run_within(30_000, complete);
+    for &to in &clients {
+        for &from in clients.iter().filter(|&&from| from != to) {
+            let expected: Vec<_> = (0..MESSAGES).map(|n| message(from, n)).collect();
+            assert_eq!(
+                received(&network, to, network.peer_id(from)),
+                expected,
+                "seed {seed}: what member {to} got from member {from}"
+            );
+        }
+    }
+}
+
+#[test]
+fn two_members_get_every_message_once_and_in_order_on_a_bad_network() {
+    for seed in 0..20 {
+        group_survives_a_bad_network(seed, 2);
+    }
+}
+
+#[test]
+fn three_members_get_every_message_once_and_in_order_on_a_bad_network() {
+    for seed in 0..20 {
+        group_survives_a_bad_network(seed, 3);
+    }
 }
 
 #[test]
