@@ -7,8 +7,8 @@ use async_io::Timer;
 use futures_lite::FutureExt;
 use reqwest::{Proxy, cookie, header};
 use ruffle_core::backend::navigator::{
-    DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, OwnedFuture, Request,
-    SocketMode, SuccessResponse, async_return, create_fetch_error, get_encoding,
+    AcceptedSocket, DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, OwnedFuture,
+    Request, SocketMode, SuccessResponse, async_return, create_fetch_error, get_encoding,
 };
 use ruffle_core::indexmap::IndexMap;
 use ruffle_core::loader::Error;
@@ -24,7 +24,7 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
-use tokio::net::{TcpStream, UdpSocket};
+use tokio::net::{TcpListener, TcpStream, UdpSocket};
 use tracing::warn;
 use url::{ParseError, Url};
 
@@ -371,6 +371,85 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
         Some(local)
     }
 
+    fn bind_server_socket(
+        &mut self,
+        address: SocketAddr,
+        start: Receiver<i32>,
+        connections: Sender<AcceptedSocket>,
+    ) -> Option<SocketAddr> {
+        // NOTE: Binding is synchronous, so the user can't be asked here. The socket
+        // is only bound if sockets are allowed or its address is on the allow list.
+        let listed = self.socket_allowed.contains(&address.to_string());
+        if !listed && self.socket_mode != SocketMode::Allow {
+            tracing::warn!(
+                "SWF tried to bind a listening socket, but opening a socket is not allowed"
+            );
+            return None;
+        }
+
+        // Bind now and listen later, as these are separate calls in AS3.
+        let domain = if address.is_ipv4() {
+            socket2::Domain::IPV4
+        } else {
+            socket2::Domain::IPV6
+        };
+        let socket =
+            socket2::Socket::new(domain, socket2::Type::STREAM, Some(socket2::Protocol::TCP))
+                .ok()?;
+        socket
+            .bind(&address.into())
+            .inspect_err(|err| warn!("Failed to bind a listening socket to {}: {}", address, err))
+            .ok()?;
+        let local = socket.local_addr().ok()?.as_socket()?;
+
+        tokio::spawn(async move {
+            let Ok(backlog) = start.recv().await else {
+                // The socket was closed before it started listening.
+                return;
+            };
+            if socket
+                .listen(if backlog > 0 { backlog } else { 128 })
+                .is_err()
+                || socket.set_nonblocking(true).is_err()
+            {
+                return;
+            }
+            let Ok(listener) = TcpListener::from_std(socket.into()) else {
+                return;
+            };
+
+            loop {
+                tokio::select! {
+                    accepted = listener.accept() => {
+                        let Ok((stream, remote)) = accepted else {
+                            continue;
+                        };
+                        let local = stream.local_addr().unwrap_or(local);
+                        let (outgoing, outgoing_receiver) = async_channel::unbounded();
+                        let (incoming_sender, incoming) = async_channel::unbounded();
+                        let accepted = AcceptedSocket {
+                            local,
+                            remote,
+                            outgoing,
+                            incoming,
+                        };
+                        if connections.send(accepted).await.is_err() {
+                            return;
+                        }
+                        tokio::spawn(forward_stream(stream, outgoing_receiver, incoming_sender));
+                    }
+                    again = start.recv() => {
+                        if again.is_err() {
+                            // The sender was dropped, so the socket was closed.
+                            return;
+                        }
+                    }
+                }
+            }
+        });
+        Some(local)
+    }
+
     fn datagram_route(&self, remote: SocketAddr) -> Option<std::net::IpAddr> {
         // NOTE: Connecting a UDP socket doesn't send anything, it only selects the route.
         let any = if remote.is_ipv4() {
@@ -438,7 +517,9 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
 
             let timeout = async {
                 Timer::after(timeout).await;
-                Result::<Box<dyn SocketStream>, ConnectError>::Err(ConnectError::TimedOut)
+                Result::<(Box<dyn SocketStream>, Option<(SocketAddr, SocketAddr)>), ConnectError>::Err(
+                    ConnectError::TimedOut,
+                )
             };
 
             // NOTE: The timeout covers the TLS handshake of a secure socket too.
@@ -447,15 +528,25 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                     .await
                     .map_err(ConnectError::Io)?;
 
-                if secure {
-                    tls_handshake(&host, stream).await
+                // The local and remote addresses, for the address properties of `Socket`.
+                let addresses = stream.local_addr().ok().zip(stream.peer_addr().ok());
+
+                let stream = if secure {
+                    tls_handshake(&host, stream).await?
                 } else {
-                    Ok(Box::new(stream) as Box<dyn SocketStream>)
-                }
+                    Box::new(stream) as Box<dyn SocketStream>
+                };
+                Ok((stream, addresses))
             };
 
             let mut stream = match connect.or(timeout).await {
-                Ok(stream) => {
+                Ok((stream, addresses)) => {
+                    if let Some((local, remote)) = addresses {
+                        let action = SocketAction::Addresses(handle, local, remote);
+                        if !send_action(&sender, action).await {
+                            return;
+                        }
+                    }
                     let action = SocketAction::Connect(handle, ConnectionState::Connected);
                     if !send_action(&sender, action).await {
                         return;
@@ -589,6 +680,43 @@ where
     tokio::task::unconstrained(receiver)
         .await
         .expect("Oneshot should succeed")
+}
+
+/// Forwards data between an accepted connection and the player until
+/// either end closes it.
+async fn forward_stream(
+    mut stream: TcpStream,
+    outgoing: Receiver<Vec<u8>>,
+    incoming: Sender<Vec<u8>>,
+) {
+    {
+        let (mut read, mut write) = stream.split();
+        let reading = async {
+            let mut buffer = vec![0; 65536];
+            loop {
+                match read.read(&mut buffer).await {
+                    Ok(0) | Err(_) => break,
+                    Ok(len) => {
+                        if incoming.send(buffer[..len].to_vec()).await.is_err() {
+                            break;
+                        }
+                    }
+                }
+            }
+        };
+        let writing = async {
+            while let Ok(data) = outgoing.recv().await {
+                if write.write_all(&data).await.is_err() {
+                    break;
+                }
+            }
+        };
+        tokio::select! {
+            _ = reading => {},
+            _ = writing => {},
+        }
+    }
+    let _ = stream.shutdown().await;
 }
 
 /// Forwards datagrams between a socket and the player until the player

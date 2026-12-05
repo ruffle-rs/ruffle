@@ -4,8 +4,8 @@ use async_channel::{Receiver, Sender};
 use percent_encoding::percent_decode_str;
 use ruffle_core::backend::log::LogBackend;
 use ruffle_core::backend::navigator::{
-    DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor, NullSpawner,
-    OwnedFuture, Request, SuccessResponse, async_return, create_fetch_error,
+    AcceptedSocket, DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor,
+    NullSpawner, OwnedFuture, Request, SuccessResponse, async_return, create_fetch_error,
 };
 use ruffle_core::indexmap::IndexMap;
 use ruffle_core::loader::Error;
@@ -130,11 +130,42 @@ struct TestDatagramNetwork {
     bound: HashMap<u16, Sender<DatagramEvent>>,
 }
 
+/// A listening socket bound by a movie.
+struct TestServerSocket {
+    /// Receives a backlog when the movie starts listening. Closed when the
+    /// movie closes the socket.
+    start: Receiver<i32>,
+    listening: bool,
+    connections: Sender<AcceptedSocket>,
+}
+
+/// The listening sockets bound by a movie. Only the movie's own sockets
+/// can connect to them.
+#[derive(Default)]
+struct TestServerNetwork {
+    bound: HashMap<u16, TestServerSocket>,
+    /// The number of connections made so far. Each one gets its own client port.
+    connected: u16,
+}
+
+impl TestServerNetwork {
+    /// Removes closed sockets and marks the ones that started listening.
+    fn update(&mut self) {
+        self.bound.retain(|_, server| {
+            if server.start.try_recv().is_ok() {
+                server.listening = true;
+            }
+            !server.start.is_closed()
+        });
+    }
+}
+
 pub struct TestNavigatorBackend {
     spawner: NullSpawner,
     relative_base_path: VfsPath,
     socket_events: Option<Vec<SocketEvent>>,
     datagrams: Rc<RefCell<TestDatagramNetwork>>,
+    servers: Rc<RefCell<TestServerNetwork>>,
     log: Option<TestLogBackend>,
 }
 
@@ -150,6 +181,7 @@ impl TestNavigatorBackend {
             relative_base_path: path,
             socket_events,
             datagrams: Default::default(),
+            servers: Default::default(),
             log,
         })
     }
@@ -416,6 +448,28 @@ impl NavigatorBackend for TestNavigatorBackend {
         Some(IpAddr::V4(Ipv4Addr::LOCALHOST))
     }
 
+    fn bind_server_socket(
+        &mut self,
+        address: SocketAddr,
+        start: Receiver<i32>,
+        connections: Sender<AcceptedSocket>,
+    ) -> Option<SocketAddr> {
+        let mut network = self.servers.borrow_mut();
+        network.update();
+        let port = match address.port() {
+            0 => (FIRST_PICKED_PORT..=u16::MAX).find(|port| !network.bound.contains_key(port))?,
+            port if network.bound.contains_key(&port) => return None,
+            port => port,
+        };
+        let server = TestServerSocket {
+            start,
+            listening: false,
+            connections,
+        };
+        network.bound.insert(port, server);
+        Some(SocketAddr::new(address.ip(), port))
+    }
+
     fn connect_socket(
         &mut self,
         host: String,
@@ -431,7 +485,56 @@ impl NavigatorBackend for TestNavigatorBackend {
             log.avm_trace(&format!("    Host: {host}; Port: {port}"));
         }
 
-        if let Some(events) = self.socket_events.clone() {
+        // A listening socket bound by the movie takes priority over socket.json.
+        let listener = {
+            let mut network = self.servers.borrow_mut();
+            network.update();
+            let connections = network
+                .bound
+                .get(&port)
+                .filter(|server| server.listening)
+                .map(|server| server.connections.clone());
+            if connections.is_some() {
+                network.connected += 1;
+            }
+            connections.map(|connections| (connections, network.connected))
+        };
+        if let Some((connections, number)) = listener {
+            let server = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port);
+            let client = SocketAddr::new(
+                IpAddr::V4(Ipv4Addr::LOCALHOST),
+                FIRST_PICKED_PORT.wrapping_add(number),
+            );
+            let (to_client, from_server) = async_channel::unbounded();
+            let (to_server, from_client) = async_channel::unbounded();
+            let accepted = AcceptedSocket {
+                local: server,
+                remote: client,
+                outgoing: to_client,
+                incoming: from_client,
+            };
+            let _ = connections.try_send(accepted);
+            let _ = sender.try_send(SocketAction::Addresses(handle, client, server));
+            let _ = sender.try_send(SocketAction::Connect(handle, ConnectionState::Connected));
+
+            self.spawn_future(Box::pin(async move {
+                while let Ok(data) = receiver.recv().await {
+                    if to_server.try_send(data).is_err() {
+                        break;
+                    }
+                }
+                // The client closed the connection. Dropping `to_server` closes the server's end.
+                Ok(())
+            }));
+            self.spawn_future(Box::pin(async move {
+                while let Ok(data) = from_server.recv().await {
+                    let _ = sender.try_send(SocketAction::Data(handle, data));
+                }
+                // The server closed the connection.
+                let _ = sender.try_send(SocketAction::Close(handle));
+                Ok(())
+            }));
+        } else if let Some(events) = self.socket_events.clone() {
             self.spawn_future(Box::pin(async move {
                 sender
                     .try_send(SocketAction::Connect(handle, ConnectionState::Connected))
@@ -468,6 +571,9 @@ impl NavigatorBackend for TestNavigatorBackend {
 
                 Ok(())
             }));
+        } else {
+            // Nothing is listening on this port.
+            let _ = sender.try_send(SocketAction::Connect(handle, ConnectionState::Failed));
         }
     }
 }
