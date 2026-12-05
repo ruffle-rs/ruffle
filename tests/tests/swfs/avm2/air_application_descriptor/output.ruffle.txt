@@ -1,0 +1,10 @@
+applicationID: 
+publisherID: 
+same object: false
+namespace: http://ns.adobe.com/air/application/33.1
+<application xmlns="http://ns.adobe.com/air/application/33.1">
+  <id>com.example.Game</id>
+  <versionNumber>1.0.0</versionNumber>
+</application>
+id after change: com.example.Game
+applicationID after change: 

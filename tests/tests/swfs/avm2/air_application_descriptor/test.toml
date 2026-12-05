@@ -1,0 +1,23 @@
+# output.txt was recorded in AIR with the AIR SDK 51.5.1.1 compiler and the
+# AIR SDK 51.1.4.1 runtime for Windows, in Wine:
+#
+#   amxmlc -debug=true -swf-version=44 -output test.swf Test.as
+#   wine adl64.exe -runtime "Z:<sdk>/runtimes/air/win64" application.xml .
+#
+# with `TraceOutputFileEnable=1` and `ErrorReportingEnable=0` in mm.cfg. AIR
+# writes the traces to AppData/Roaming/Adobe/AIR/Logs/flashlog.txt, with
+# "\r\r\n" line endings, which were turned into "\n".
+
+num_ticks = 1
+known_failure = true
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 44
+
+[player_options]
+runtime = "AIR"
+air_descriptor = "application.xml"
