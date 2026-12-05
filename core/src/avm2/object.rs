@@ -110,6 +110,7 @@ pub use crate::avm2::object::element_format_object::{
 };
 pub use crate::avm2::object::error_object::{ErrorObject, ErrorObjectWeak, error_allocator};
 pub use crate::avm2::object::event_object::{EventObject, EventObjectWeak, event_allocator};
+pub(crate) use crate::avm2::object::file_reference_object::FileReferenceLoadPhase;
 pub use crate::avm2::object::file_reference_object::{
     FileReference, FileReferenceObject, FileReferenceObjectHandle, FileReferenceObjectWeak,
     file_reference_allocator,

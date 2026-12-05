@@ -1,0 +1,5 @@
+[
+  { "type": "Wait" },
+  { "type": "KeyDown", "key": "Space" },
+  { "type": "KeyUp", "key": "Space" }
+]

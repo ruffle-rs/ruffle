@@ -1847,7 +1847,7 @@ impl<'gc> MovieLoader<'gc> {
                             mc.compressed_loaded_bytes() as usize,
                             mc.compressed_total_bytes() as usize,
                         )?;
-                        uc.post_frame_callbacks.push(PostFrameCallback {
+                        uc.post_frame_callbacks.push(PostFrameCallback::DisplayObject {
                             callback: Box::new(move |uc, dobj: DisplayObject<'_>| {
                                 if let Err(e) =
                                     MovieLoader::movie_loader_complete(handle, uc, Some(dobj), 0, false)
@@ -1950,9 +1950,9 @@ impl<'gc> MovieLoader<'gc> {
 
                 if from_bytes {
                     // Note - flash player seems to delay this for *two* frames for some reason
-                    uc.post_frame_callbacks.push(PostFrameCallback {
+                    uc.post_frame_callbacks.push(PostFrameCallback::DisplayObject {
                         callback: Box::new(move |uc, bitmap_obj| {
-                            uc.post_frame_callbacks.push(PostFrameCallback {
+                            uc.post_frame_callbacks.push(PostFrameCallback::DisplayObject {
                                 callback: Box::new(move |uc, bitmap_obj| {
                                     if let Err(e) = MovieLoader::movie_loader_complete(
                                         handle,
@@ -2578,7 +2578,7 @@ pub fn save_file_dialog<'gc>(
         match dialog_result {
             Ok(FileDialogResult::Selection(mut selection)) => {
                 selection.write_and_refresh(&data);
-                target_object.init_from_file_selection(selection);
+                target_object.init_from_save_destination(selection);
 
                 let mut activation = Avm2Activation::from_nothing(uc);
 
