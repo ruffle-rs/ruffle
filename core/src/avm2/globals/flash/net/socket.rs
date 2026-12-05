@@ -813,3 +813,58 @@ pub fn write_utf_bytes<'gc>(
 
     Ok(Value::Undefined)
 }
+
+/// Shared getter for `localAddress`, `localPort`, `remoteAddress` and `remotePort`.
+/// They are null or 0 while the socket is not connected.
+fn address_property<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    far_end: bool,
+    port: bool,
+) -> Value<'gc> {
+    let addresses = this
+        .as_object()
+        .and_then(|this| this.as_socket())
+        .and_then(|socket| socket.addresses());
+    let address = addresses.map(|(local, remote)| if far_end { remote } else { local });
+    match (address, port) {
+        (Some(address), true) => i32::from(address.port()).into(),
+        (Some(address), false) => {
+            AvmString::new_utf8(activation.gc(), address.ip().to_string()).into()
+        }
+        (None, true) => 0.into(),
+        (None, false) => Value::Null,
+    }
+}
+
+pub fn get_local_address<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(address_property(activation, this, false, false))
+}
+
+pub fn get_local_port<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(address_property(activation, this, false, true))
+}
+
+pub fn get_remote_address<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(address_property(activation, this, true, false))
+}
+
+pub fn get_remote_port<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(address_property(activation, this, true, true))
+}

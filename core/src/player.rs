@@ -2647,6 +2647,7 @@ pub struct PlayerBuilder {
     gamepad_button_mapping: HashMap<GamepadButton, KeyCode>,
     player_version: Option<u8>,
     player_runtime: PlayerRuntime,
+    air_application_descriptor: Option<String>,
     player_mode: PlayerMode,
     tick_mode: TickMode,
     quality: StageQuality,
@@ -2707,6 +2708,7 @@ impl PlayerBuilder {
             gamepad_button_mapping: HashMap::new(),
             player_version: None,
             player_runtime: PlayerRuntime::default(),
+            air_application_descriptor: None,
             player_mode: PlayerMode::default(),
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
@@ -2902,6 +2904,13 @@ impl PlayerBuilder {
     /// Configures the player runtime (default is `PlayerRuntime::FlashPlayer`)
     pub fn with_player_runtime(mut self, runtime: PlayerRuntime) -> Self {
         self.player_runtime = runtime;
+        self
+    }
+
+    /// Sets the application descriptor of the AIR application being played:
+    /// the text of its `META-INF/AIR/application.xml`.
+    pub fn with_air_application_descriptor(mut self, descriptor: Option<String>) -> Self {
+        self.air_application_descriptor = descriptor;
         self
     }
 
@@ -3114,7 +3123,11 @@ impl PlayerBuilder {
                 // TODO: AVM1 and AVM2 use separate RNGs (though algorithm is same), so this is technically incorrect.
                 // See: https://github.com/ruffle-rs/ruffle/issues/20244
                 rng: AvmRng::default(),
-                system: SystemProperties::new(language),
+                system: {
+                    let mut system = SystemProperties::new(language);
+                    system.air_application_descriptor = self.air_application_descriptor.clone();
+                    system
+                },
                 page_url: self.page_url.clone(),
                 transform_stack: TransformStack::new(),
                 instance_counter: 0,

@@ -347,6 +347,7 @@ impl ActivePlayer {
             .with_page_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_player_version(opt.player.player_version)
             .with_player_runtime(opt.player.player_runtime.unwrap_or_default())
+            .with_air_application_descriptor(air_application_descriptor(&movie_url))
             .with_frame_rate(opt.player.frame_rate)
             .with_avm2_early_binding_enabled(opt.avm2_early_binding_enabled)
             .with_avm2_dse_enabled(opt.avm2_dse_enabled);
@@ -434,6 +435,14 @@ impl ActivePlayer {
             _gamemode_session: crate::dbus::GameModeSession::new(gamemode_enable),
         }
     }
+}
+
+/// Reads the descriptor of the AIR application a movie belongs to, which an
+/// AIR package stores at `META-INF/AIR/application.xml` next to the main movie.
+fn air_application_descriptor(movie_url: &Url) -> Option<String> {
+    let movie = movie_url.to_local_file_path()?;
+    let descriptor = movie.parent()?.join("META-INF/AIR/application.xml");
+    std::fs::read_to_string(descriptor).ok()
 }
 
 /// Owner of a Ruffle Player (via ActivePlayer),

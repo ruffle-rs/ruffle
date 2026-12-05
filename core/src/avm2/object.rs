@@ -159,7 +159,9 @@ pub use crate::avm2::object::shader_data_object::{
     ShaderDataObject, ShaderDataObjectWeak, shader_data_allocator,
 };
 pub use crate::avm2::object::shared_object_object::{SharedObjectObject, SharedObjectObjectWeak};
-pub use crate::avm2::object::socket_object::{SocketObject, SocketObjectWeak, socket_allocator};
+pub use crate::avm2::object::socket_object::{
+    CertificateStatus, SocketObject, SocketObjectWeak, secure_socket_allocator, socket_allocator,
+};
 pub use crate::avm2::object::sound_object::{
     QueuedPlay, SoundLoadingState, SoundObject, SoundObjectHandle, SoundObjectWeak, sound_allocator,
 };
