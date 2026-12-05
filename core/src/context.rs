@@ -1,6 +1,7 @@
 //! Contexts and helper types passed between functions.
 
 use crate::PlayerMode;
+use crate::air::AirApplication;
 use crate::avm_rng::AvmRng;
 use crate::avm1::Attribute;
 use crate::avm1::Avm1;
@@ -163,6 +164,9 @@ pub struct UpdateContext<'gc> {
     pub system: &'gc mut SystemProperties,
 
     pub page_url: &'gc mut Option<String>,
+
+    /// The AIR application being run, if its descriptor is known.
+    pub air_application: Option<&'gc AirApplication>,
 
     /// The current instance ID. Used to generate default `instanceN` names.
     pub instance_counter: &'gc mut i32,

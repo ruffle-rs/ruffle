@@ -1,12 +1,16 @@
 use crate::backends::{FontRendererKind, TestAudioBackend};
 use crate::environment::{Environment, RenderInterface};
 use crate::options::RenderOptions;
+use crate::util::read_bytes;
+use anyhow::{Context, bail};
+use ruffle_core::air::AirApplication;
 use ruffle_core::config::NetworkingAccessMode;
 use ruffle_core::tag_utils::SwfMovieData;
-use ruffle_core::{PlayerBuilder, PlayerMode, PlayerRuntime};
+use ruffle_core::{PlayerBuilder, PlayerMode, PlayerRuntime, Runtime};
 use ruffle_render::backend::{RenderBackend, ViewportDimensions};
 use serde::Deserialize;
 use std::time::Duration;
+use vfs::VfsPath;
 
 #[derive(Clone, Deserialize, Default)]
 #[serde(default, deny_unknown_fields)]
@@ -17,6 +21,7 @@ pub struct PlayerOptions {
     with_audio: bool,
     with_video: bool,
     runtime: PlayerRuntime,
+    air_descriptor: Option<String>,
     version: Option<u8>,
     mode: Option<PlayerMode>,
     allow_networking: Option<NetworkingAccessMode>,
@@ -25,7 +30,11 @@ pub struct PlayerOptions {
 }
 
 impl PlayerOptions {
-    pub fn setup(&self, mut player_builder: PlayerBuilder) -> anyhow::Result<PlayerBuilder> {
+    pub fn setup(
+        &self,
+        mut player_builder: PlayerBuilder,
+        test_directory: &VfsPath,
+    ) -> anyhow::Result<PlayerBuilder> {
         if let Some(max_execution_duration) = self.max_execution_duration {
             player_builder = player_builder.with_max_execution_duration(max_execution_duration);
         }
@@ -38,8 +47,22 @@ impl PlayerOptions {
             player_builder = player_builder.with_audio(TestAudioBackend::default());
         }
 
+        let runtime = match (self.runtime, &self.air_descriptor) {
+            (_, None) => self.runtime.into(),
+            (PlayerRuntime::AIR, Some(path)) => {
+                let descriptor = read_bytes(&test_directory.join(path)?)?;
+                let air_application = AirApplication::from_descriptor(&descriptor)
+                    .with_context(|| format!("Invalid AIR application descriptor {path}"))?;
+
+                Runtime::Air(Some(air_application))
+            }
+            (PlayerRuntime::FlashPlayer, Some(_)) => {
+                bail!("air_descriptor requires runtime = \"AIR\"")
+            }
+        };
+
         player_builder = player_builder
-            .with_player_runtime(self.runtime)
+            .with_runtime(runtime)
             .with_player_version(self.version)
             .with_allow_networking(self.allow_networking.unwrap_or(NetworkingAccessMode::All))
             // Assume flashplayerdebugger is used in tests

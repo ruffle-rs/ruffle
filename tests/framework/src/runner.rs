@@ -139,7 +139,7 @@ impl TestRunner {
         let player = test
             .options
             .player_options
-            .setup(builder)?
+            .setup(builder, &test.root_path)?
             .with_movie(movie)
             .with_autoplay(true) //.tick() requires playback
             .build();
