@@ -1,7 +1,7 @@
 //! Browser-related platform functions
 
 use crate::loader::Error;
-use crate::socket::{ConnectionState, SocketAction, SocketHandle};
+use crate::socket::{ConnectionState, DatagramHandle, SocketAction, SocketHandle};
 use crate::string::WStr;
 use async_channel::{Receiver, Sender};
 use encoding_rs::Encoding;
@@ -15,6 +15,7 @@ use std::fmt::Display;
 use std::fs::File;
 use std::future::Future;
 use std::io::Read;
+use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use std::time::Duration;
@@ -335,6 +336,34 @@ pub trait NavigatorBackend: Any {
     /// Whether [NavigatorBackend::connect_socket] supports secure sockets.
     fn supports_secure_sockets(&self) -> bool {
         false
+    }
+
+    /// Whether [NavigatorBackend::bind_datagram_socket] can bind sockets.
+    fn supports_datagram_sockets(&self) -> bool {
+        false
+    }
+
+    /// Binds a datagram socket to a local address (port 0 for any free port)
+    /// and returns the address it was bound to, or `None` if it can't be bound
+    /// or isn't allowed.
+    ///
+    /// A [SocketAction::Datagram] is sent for every received datagram, and
+    /// each datagram taken from `outgoing` is sent to the address paired with
+    /// it. When the Sender of `outgoing` is dropped then this task should end,
+    /// after sending what is still queued.
+    fn bind_datagram_socket(
+        &mut self,
+        _address: SocketAddr,
+        _handle: DatagramHandle,
+        _outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        _sender: Sender<SocketAction>,
+    ) -> Option<SocketAddr> {
+        None
+    }
+
+    /// Returns the local address that datagrams sent to `remote` come from.
+    fn datagram_route(&self, _remote: SocketAddr) -> Option<std::net::IpAddr> {
+        None
     }
 
     /// Handle any Socket connection request

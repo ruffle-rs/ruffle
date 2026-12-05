@@ -11,6 +11,7 @@ use crate::backend::navigator::NavigationMethod;
 use crate::config::NetworkingAccessMode;
 use indexmap::IndexMap;
 
+pub mod datagram_socket;
 pub mod file_reference;
 pub mod local_connection;
 pub mod net_connection;

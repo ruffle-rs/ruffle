@@ -35,6 +35,7 @@ mod class_object;
 mod collator_object;
 mod content_element_object;
 mod context3d_object;
+mod datagram_socket_object;
 mod date_object;
 mod dictionary_object;
 mod dispatch_object;
@@ -97,6 +98,9 @@ pub use crate::avm2::object::content_element_object::{
     ContentElementObject, ContentElementObjectWeak, ElementData, content_element_allocator,
 };
 pub use crate::avm2::object::context3d_object::{Context3DObject, Context3DObjectWeak};
+pub use crate::avm2::object::datagram_socket_object::{
+    DatagramSocketObject, DatagramSocketObjectWeak, datagram_socket_allocator,
+};
 pub use crate::avm2::object::date_object::{DateObject, DateObjectWeak, date_allocator};
 pub use crate::avm2::object::dictionary_object::{
     DictionaryObject, DictionaryObjectWeak, dictionary_allocator,
@@ -240,6 +244,7 @@ use crate::font::Font;
         Program3DObject(Program3DObject<'gc>),
         NetStreamObject(NetStreamObject<'gc>),
         NetConnectionObject(NetConnectionObject<'gc>),
+        DatagramSocketObject(DatagramSocketObject<'gc>),
         ResponderObject(ResponderObject<'gc>),
         ShaderDataObject(ShaderDataObject<'gc>),
         SocketObject(SocketObject<'gc>),
@@ -801,6 +806,7 @@ impl<'gc> Object<'gc> {
         pub fn as_netstream_object for NetStreamObject;
         pub fn as_responder for ResponderObject;
         pub fn as_net_connection for NetConnectionObject;
+        pub fn as_datagram_socket for DatagramSocketObject;
         pub fn as_socket for SocketObject;
         pub fn as_local_connection_object for LocalConnectionObject;
         pub fn as_file_reference for FileReferenceObject;
@@ -1001,6 +1007,7 @@ define_weak_enum! {
         Program3DObject(Program3DObjectWeak<'gc>),
         NetStreamObject(NetStreamObjectWeak<'gc>),
         NetConnectionObject(NetConnectionObjectWeak<'gc>),
+        DatagramSocketObject(DatagramSocketObjectWeak<'gc>),
         ResponderObject(ResponderObjectWeak<'gc>),
         ShaderDataObject(ShaderDataObjectWeak<'gc>),
         SocketObject(SocketObjectWeak<'gc>),
