@@ -134,6 +134,10 @@ pub struct StageData<'gc> {
     /// Whether or not a RENDER event should be dispatched on the next render
     invalidated: Cell<bool>,
 
+    /// Whether an event handler called `updateAfterEvent()`, so that the next
+    /// render has its own render phase instead of waiting for the next frame
+    update_after_event: Cell<bool>,
+
     /// Whether to use high quality downsampling for bitmaps.
     ///
     /// This is usually implied by `quality` being `Best` or higher, but the AVM1
@@ -175,6 +179,7 @@ impl<'gc> Stage<'gc> {
                     StageDisplayState::Normal
                 }),
                 invalidated: Cell::new(false),
+                update_after_event: Cell::new(false),
                 align: Default::default(),
                 forced_align: Cell::new(false),
                 allow_fullscreen: Cell::new(true),
@@ -260,6 +265,18 @@ impl<'gc> Stage<'gc> {
     // Set the invalidation state
     pub fn set_invalidated(self, value: bool) {
         self.0.invalidated.set(value);
+    }
+
+    /// Requests a render right after the running event handler, with its own
+    /// render phase. This is what `updateAfterEvent()` does.
+    pub fn update_after_event(self, context: &mut UpdateContext<'gc>) {
+        self.0.update_after_event.set(true);
+        *context.needs_render = true;
+    }
+
+    /// Whether `update_after_event` was called since the last call of this.
+    pub fn take_update_after_event(self) -> bool {
+        self.0.update_after_event.take()
     }
 
     /// Returns the quality setting of the stage.
