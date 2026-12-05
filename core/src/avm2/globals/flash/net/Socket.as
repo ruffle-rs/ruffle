@@ -38,6 +38,15 @@ package flash.net {
 
         public native function get connected():Boolean;
 
+        [API("668")]
+        public native function get localAddress():String;
+        [API("668")]
+        public native function get localPort():int;
+        [API("668")]
+        public native function get remoteAddress():String;
+        [API("668")]
+        public native function get remotePort():int;
+
         public native function get objectEncoding():uint;
         public native function set objectEncoding(value:uint):void;
 

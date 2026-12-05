@@ -1,0 +1,33 @@
+isSupported = true
+new: bound=false listening=false localAddress=null localPort=0
+listen() before bind: Error #2002
+after listen() before bind: bound=false listening=false localAddress=null localPort=0
+bind(): no error
+bound: bound=true listening=false localAddress=127.0.0.1 localPort=27331
+bind() again: Error #2002
+bind to a port in use: Error #2002
+bind to port 70000: RangeError #2003
+bind to nonsense: ArgumentError #2004
+bind to a null address: no error
+bind to any port: no error
+bound to any port: bound=true listening=false localAddress=0.0.0.0 localPort=(any)
+listen(): no error
+listening: bound=true listening=true localAddress=127.0.0.1 localPort=27331
+listen() again: no error
+listen(-1): RangeError #2006
+listen(5): no error
+server connect: type=connect socket is Socket=true connected=true remoteAddress=127.0.0.1 localAddress=127.0.0.1 localPort=27331 remotePort is the client's=true
+server event: [ServerSocketConnectEvent type="connect" bubbles=false cancelable=false socket=[Socket]]
+client connect: remoteAddress=127.0.0.1 remotePort=27331
+server got: hello
+client got: reply to hello
+client closed
+server side: client closed, connected=false
+server.close(): no error
+closed: bound=false listening=false localAddress=null localPort=0
+close() again: Error #2002
+bind() after close: Error #2002
+listen() after close: Error #2002
+close one never bound: Error #2002
+close the others: Error #2002
+late client: ioError

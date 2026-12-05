@@ -239,6 +239,14 @@ impl<'gc> EventObject<'gc> {
             info_object.set_dynamic_property(key, Value::String(value), activation.gc());
         }
 
+        Self::net_status_event_with_info(activation, info_object)
+    }
+
+    /// Creates a `netStatus` event with the given `info` object.
+    pub fn net_status_event_with_info(
+        activation: &mut Activation<'_, 'gc>,
+        info_object: Object<'gc>,
+    ) -> EventObject<'gc> {
         let event_name = istr!("netStatus");
         let net_status_cls = activation.avm2().classes().netstatusevent;
         Self::from_class_and_args(
