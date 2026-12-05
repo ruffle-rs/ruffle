@@ -1,5 +1,3 @@
-// nextScene and prevScene make the clip play: isPlaying becomes true once a
-// queued scene change runs, or right away outside of a frame script.
 package {
     import flash.display.MovieClip;
     import flash.events.Event;
@@ -7,6 +5,7 @@ package {
     public class Test extends MovieClip {
         private var step:int = 0;
         private var ticks:int = 0;
+        private var done:Boolean = false;
 
         public function Test() {
             addFrameScript(0, frame1, 2, frame3);
@@ -31,10 +30,16 @@ package {
 
             if (ticks == 12) {
                 removeEventListener(Event.ENTER_FRAME, onEnterFrame);
+                done = true;
+                trace("Done");
             }
         }
 
         private function frame1():void {
+            if (done) {
+                return;
+            }
+
             info("frame1 (step " + step + ")");
 
             if (step == 0) {
@@ -47,6 +52,10 @@ package {
         }
 
         private function frame3():void {
+            if (done) {
+                return;
+            }
+
             info("frame3 (step " + step + ")");
 
             if (step == 1) {
