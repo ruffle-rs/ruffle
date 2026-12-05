@@ -21,4 +21,4 @@ enterFrame 10: S1 frame 1, isPlaying: false
 frame1 (step 3): S1 frame 1, isPlaying: false
 enterFrame 11: S1 frame 2, isPlaying: false
 enterFrame 12: S2 frame 1, isPlaying: false
-frame3 (step 3): S2 frame 1, isPlaying: false
+Done
