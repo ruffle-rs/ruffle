@@ -4,7 +4,5 @@
 [[profile.ci.overrides]]
 filter = """
 test(from_gnash/misc-ming.all/getTimer_test) or \
-test(avm2/stage3d_bitmap) or \
-test(avm1/netstream_play_flv) or \
-test(avm1/netstream_play_flv_screen)"""
+test(avm2/stage3d_bitmap)"""
 retries = 4
