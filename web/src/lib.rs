@@ -24,6 +24,7 @@ use ruffle_web_common::JsResult;
 use serde::Serialize;
 use slotmap::{SlotMap, new_key_type};
 use std::any::Any;
+use std::collections::HashSet;
 use std::rc::Rc;
 use std::str::FromStr;
 use std::sync::Once;
@@ -139,9 +140,12 @@ struct RuffleInstance {
     pagehide_callback: Option<JsCallback<PageTransitionEvent>>,
     focusin_callback: Option<JsCallback<FocusEvent>>,
     focusout_callback: Option<JsCallback<FocusEvent>>,
+    player_focusout_callback: Option<JsCallback<FocusEvent>>,
     focus_on_press_callback: Option<JsCallback<PointerEvent>>,
     webglcontextlost_callback: Option<JsCallback<WebGlContextEvent>>,
     has_focus: bool,
+    /// Physical keys whose keydown events were forwarded to the core and await keyup.
+    forwarded_keys_down: Rc<RefCell<HashSet<(String, u32)>>>,
     trace_observer: Rc<RefCell<JsValue>>,
     log_subscriber: Arc<Layered<WASMLayer, Registry>>,
     pressed_buttons: Vec<GamepadButton>,
@@ -195,6 +199,27 @@ unsafe extern "C" {
 
     #[wasm_bindgen(method, js_name = "isVirtualKeyboardFocused")]
     fn is_virtual_keyboard_focused(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "isMovieFocused")]
+    fn is_movie_focused(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "isPlayerFocused")]
+    fn is_player_focused(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "isFirstTabStopInPlayerShadowRoot")]
+    fn is_first_tab_stop_in_player_shadow_root(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "isTabExitPrepared")]
+    fn is_tab_exit_prepared(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "isPlayerPointerDown")]
+    fn is_player_pointer_down(this: &JavascriptPlayer) -> bool;
+
+    #[wasm_bindgen(method, js_name = "prepareForTabExit")]
+    fn prepare_for_tab_exit(this: &JavascriptPlayer);
+
+    #[wasm_bindgen(method, js_name = "finishTabExit")]
+    fn finish_tab_exit(this: &JavascriptPlayer, event: &KeyboardEvent);
 
     #[wasm_bindgen(method, js_name = "displayUnsupportedVideo")]
     fn display_unsupported_video(this: &JavascriptPlayer, url: &str);
@@ -531,6 +556,12 @@ impl RuffleHandle {
             .create_player(js_player.clone(), log_subscriber.clone())
             .await?;
 
+        player
+            .core
+            .lock()
+            .expect("Ruffle player mutex is not poisoned")
+            .set_tab_focus_exits_player(true);
+
         parent
             .append_child(&player.canvas.clone().into())
             .into_js_result()?;
@@ -566,10 +597,12 @@ impl RuffleHandle {
             pagehide_callback: None,
             focusin_callback: None,
             focusout_callback: None,
+            player_focusout_callback: None,
             focus_on_press_callback: None,
             webglcontextlost_callback: None,
             timestamp: None,
             has_focus: false,
+            forwarded_keys_down: Rc::new(RefCell::new(HashSet::new())),
             trace_observer: player.trace_observer,
             log_subscriber,
             pressed_buttons: vec![],
@@ -585,11 +618,23 @@ impl RuffleHandle {
         // Register the instance and create the animation frame closure.
         let ruffle = Self::add_instance(instance)?;
 
-        // For backward compatibility.
+        // Keep the shadow container programmatically focusable without
+        // creating a second sequential tab stop inside the player.
         parent.set_tab_index(-1);
 
-        let shadow_host = Self::get_shadow_host(&parent);
-        Self::set_up_focus_management(ruffle, shadow_host.unwrap_or(parent))?;
+        let shadow_root = parent.get_root_node().dyn_into::<ShadowRoot>();
+        let (focus_target, focus_scope) = match shadow_root {
+            Ok(root) => {
+                let focus_target = root
+                    .host()
+                    .dyn_into::<HtmlElement>()
+                    .unwrap_or_else(|_| parent.clone());
+                let focus_scope = root.unchecked_into::<Node>();
+                (focus_target, focus_scope)
+            }
+            Err(_) => (parent.clone(), parent.clone().into()),
+        };
+        Self::set_up_focus_management(ruffle, focus_target, focus_scope)?;
 
         // Create the animation frame closure.
         ruffle.with_instance_mut(|instance| {
@@ -765,44 +810,84 @@ impl RuffleHandle {
             ));
 
             // Create keydown event handler.
+            let forwarded_keys_down = instance.forwarded_keys_down.clone();
             instance.key_down_callback = Some(JsCallback::register(
                 &window,
                 "keydown",
                 false,
                 move |js_event: KeyboardEvent| {
+                    let mut prepare_for_tab_exit = None;
+                    let key_identity = (js_event.code(), js_event.location());
                     let _ = ruffle.with_instance(|instance| {
+                        let is_tab_key = js_event.key() == "Tab";
+                        let movie_is_focused = instance.js_player.is_movie_focused();
                         if instance.has_focus {
-                            let mut paste_event = false;
-                            let _ = instance.with_core_mut(|core| {
-                                let key = web_input_to_ruffle_key_descriptor(&js_event);
-                                let is_ctrl_cmd = js_event.ctrl_key() || js_event.meta_key();
-                                core.handle_event(PlayerEvent::KeyDown { key });
+                            if is_tab_key
+                                && js_event.shift_key()
+                                && !js_event.default_prevented()
+                                && !movie_is_focused
+                                && instance.js_player.is_player_focused()
+                                && instance.js_player.is_first_tab_stop_in_player_shadow_root()
+                            {
+                                // Native controls inside the shadow root are not
+                                // movie-focused. Only prepare to leave when this is
+                                // the first sequential tab stop in the shadow root.
+                                prepare_for_tab_exit = Some(instance.js_player.clone());
+                            }
 
-                                if let Some(control_code) = web_to_ruffle_text_control(
-                                    &js_event.key(),
-                                    &js_event.code(),
-                                    is_ctrl_cmd,
-                                    js_event.shift_key(),
-                                ) {
-                                    paste_event = control_code == TextControlCode::Paste;
-                                    // The JS paste event fires separately and the clipboard text is not available until then,
-                                    // so we need to wait before handling it
-                                    if !paste_event {
-                                        core.handle_event(PlayerEvent::TextControl {
-                                            code: control_code,
-                                        });
+                            if movie_is_focused {
+                                let mut paste_event = false;
+                                let mut tab_event_handled = false;
+                                let _ = instance.with_core_mut(|core| {
+                                    forwarded_keys_down.borrow_mut().insert(key_identity);
+                                    let key = web_input_to_ruffle_key_descriptor(&js_event);
+                                    let is_ctrl_cmd = js_event.ctrl_key() || js_event.meta_key();
+                                    core.set_shift_key_down(js_event.shift_key());
+                                    tab_event_handled =
+                                        core.handle_event(PlayerEvent::KeyDown { key });
+
+                                    if let Some(control_code) = web_to_ruffle_text_control(
+                                        &js_event.key(),
+                                        &js_event.code(),
+                                        is_ctrl_cmd,
+                                        js_event.shift_key(),
+                                    ) {
+                                        paste_event = control_code == TextControlCode::Paste;
+                                        // The JS paste event fires separately and the clipboard text is not available until then,
+                                        // so we need to wait before handling it
+                                        if !paste_event {
+                                            core.handle_event(PlayerEvent::TextControl {
+                                                code: control_code,
+                                            });
+                                        }
+                                    } else if let Some(codepoint) = key.logical_key.character() {
+                                        core.handle_event(PlayerEvent::TextInput { codepoint });
                                     }
-                                } else if let Some(codepoint) = key.logical_key.character() {
-                                    core.handle_event(PlayerEvent::TextInput { codepoint });
-                                }
-                            });
+                                });
 
-                            // Don't prevent the JS paste event from firing
-                            if !paste_event {
-                                js_event.prevent_default();
+                                // The browser's reverse tab traversal from a shadow
+                                // descendant is unreliable at the host boundary. Move
+                                // focus to the host before allowing its default action.
+                                if is_tab_key
+                                    && js_event.shift_key()
+                                    && !tab_event_handled
+                                    && !js_event.default_prevented()
+                                {
+                                    prepare_for_tab_exit = Some(instance.js_player.clone());
+                                }
+
+                                // Don't prevent the JS paste event from firing. Tab is
+                                // left to the browser when Flash has no next focus target.
+                                if !paste_event && (!is_tab_key || tab_event_handled) {
+                                    js_event.prevent_default();
+                                }
                             }
                         }
                     });
+                    if let Some(js_player) = prepare_for_tab_exit {
+                        js_player.prepare_for_tab_exit();
+                        js_player.finish_tab_exit(&js_event);
+                    }
                 },
             ));
 
@@ -812,7 +897,7 @@ impl RuffleHandle {
                 false,
                 move |js_event: ClipboardEvent| {
                     let _ = ruffle.with_instance(|instance| {
-                        if instance.has_focus {
+                        if instance.has_focus && instance.js_player.is_movie_focused() {
                             let _ = instance.with_core_mut(|core| {
                                 let clipboard_content =
                                     if let Some(content) = js_event.clipboard_data() {
@@ -834,18 +919,29 @@ impl RuffleHandle {
             ));
 
             // Create keyup event handler.
+            let forwarded_keys_down = instance.forwarded_keys_down.clone();
             instance.key_up_callback = Some(JsCallback::register(
                 &window,
                 "keyup",
                 false,
                 move |js_event: KeyboardEvent| {
+                    let key_identity = (js_event.code(), js_event.location());
                     let _ = ruffle.with_instance(|instance| {
-                        if instance.has_focus {
+                        let was_forwarded = forwarded_keys_down.borrow_mut().remove(&key_identity);
+                        if instance.has_focus && instance.js_player.is_movie_focused() {
                             let _ = instance.with_core_mut(|core| {
-                                let key = web_input_to_ruffle_key_descriptor(&js_event);
-                                core.handle_event(PlayerEvent::KeyUp { key });
+                                // A Shift keydown may have happened before focus entered
+                                // the player, so its keyup can be unforwarded. Still
+                                // synchronize the modifier state from every focused event.
+                                core.set_shift_key_down(js_event.shift_key());
+                                if was_forwarded {
+                                    let key = web_input_to_ruffle_key_descriptor(&js_event);
+                                    core.handle_event(PlayerEvent::KeyUp { key });
+                                }
                             });
-                            js_event.prevent_default();
+                            if was_forwarded {
+                                js_event.prevent_default();
+                            }
                         }
                     });
                 },
@@ -899,31 +995,62 @@ impl RuffleHandle {
         Ok(ruffle)
     }
 
-    fn get_shadow_host(element: &HtmlElement) -> Option<HtmlElement> {
-        element
-            .get_root_node()
-            .dyn_ref::<ShadowRoot>()
-            .map(|root| root.host())
-            .and_then(|el| el.dyn_into::<HtmlElement>().ok())
+    /// Defer focus loss until the browser has completed the current focus handoff.
+    ///
+    /// A document-level modal focus trap may synchronously redirect focus back
+    /// into the player's shadow root after a focusout event. Checking focus on
+    /// the next task avoids clearing the SWF selection for that temporary move.
+    fn defer_focus_lost(
+        ruffle: RuffleHandle,
+        js_player: JavascriptPlayer,
+        forwarded_keys_down: Rc<RefCell<HashSet<(String, u32)>>>,
+    ) {
+        let callback = Closure::once_into_js(move || {
+            if js_player.is_player_focused() || js_player.is_player_pointer_down() {
+                return;
+            }
+
+            forwarded_keys_down.borrow_mut().clear();
+            let _ = ruffle.with_instance_mut(|instance| {
+                if instance.has_focus {
+                    let _ = instance.with_core_mut(|core| {
+                        core.handle_event(PlayerEvent::FocusLost);
+                    });
+                    instance.has_focus = false;
+                }
+            });
+        });
+        if let Some(window) = web_sys::window() {
+            let _ = window
+                .set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), 0);
+        }
     }
 
     fn set_up_focus_management(
         ruffle: RuffleHandle,
         focus_target: HtmlElement,
+        focus_scope: Node,
     ) -> Result<(), RuffleInstanceError> {
         ruffle.with_instance_mut(|instance| {
-            let focus_target_clone = focus_target.clone();
+            let focus_scope_clone = focus_scope.clone();
             instance.focusin_callback = Some(JsCallback::register(
-                &focus_target,
+                &focus_scope,
                 "focusin",
                 false,
                 move |js_event: FocusEvent| {
-                    if let Some(related_target) = js_event.related_target() {
-                        let related_target = related_target.dyn_ref::<Node>();
-                        if focus_target_clone.contains(related_target) {
-                            // Focus is changed within parent, we can ignore it.
-                            return;
-                        }
+                    let focus_changed_within =
+                        if let Some(related_target) = js_event.related_target() {
+                            let related_target = related_target.dyn_ref::<Node>();
+                            focus_scope_clone.contains(related_target)
+                        } else {
+                            false
+                        };
+
+                    // Focus changes between elements in the movie do not change
+                    // player focus. Avoid re-entering the instance while a Flash
+                    // key handler is already running.
+                    if focus_changed_within {
+                        return;
                     }
 
                     let _ = ruffle.with_instance_mut(|instance| {
@@ -937,28 +1064,56 @@ impl RuffleHandle {
                 },
             ));
 
-            let focus_target_clone = focus_target.clone();
+            let focus_scope_clone = focus_scope.clone();
+            let js_player = instance.js_player.clone();
+            let forwarded_keys_down = instance.forwarded_keys_down.clone();
             instance.focusout_callback = Some(JsCallback::register(
-                &focus_target,
+                &focus_scope,
                 "focusout",
                 false,
                 move |js_event: FocusEvent| {
-                    if let Some(related_target) = js_event.related_target() {
-                        let related_target = related_target.dyn_ref::<Node>();
-                        if focus_target_clone.contains(related_target) {
-                            // Focus is changed within parent, we can ignore it.
-                            return;
+                    let focus_changed_within = js_player.is_player_pointer_down()
+                        || js_player.is_tab_exit_prepared()
+                        || if let Some(related_target) = js_event.related_target() {
+                            let related_target = related_target.dyn_ref::<Node>();
+                            focus_scope_clone.contains(related_target)
+                        } else {
+                            // Some browsers omit relatedTarget when focus moves
+                            // between elements inside the shadow tree.
+                            js_player.is_player_focused()
+                        };
+
+                    if focus_changed_within {
+                        // Keep the SWF focus selection when moving to native
+                        // controls in the same shadow tree, but discard keys
+                        // whose keyup events will not be sent to the movie.
+                        if !js_player.is_tab_exit_prepared()
+                            && !js_player.is_movie_focused()
+                            && !js_player.is_virtual_keyboard_focused()
+                        {
+                            forwarded_keys_down.borrow_mut().clear();
+                            let _ = ruffle.with_instance_mut(|instance| {
+                                let _ = instance.with_core_mut(|core| core.clear_key_state());
+                            });
                         }
                     }
+                },
+            ));
 
-                    let _ = ruffle.with_instance_mut(|instance| {
-                        if instance.has_focus {
-                            let _ = instance.with_core_mut(|core| {
-                                core.handle_event(PlayerEvent::FocusLost);
-                            });
-                            instance.has_focus = false;
-                        }
-                    });
+            let js_player = instance.js_player.clone();
+            let forwarded_keys_down = instance.forwarded_keys_down.clone();
+            instance.player_focusout_callback = Some(JsCallback::register(
+                &focus_target,
+                "focusout",
+                false,
+                move |_js_event: FocusEvent| {
+                    // Check focus after the browser and any page-level focus traps
+                    // have completed this transition.
+                    if js_player.is_player_pointer_down() {
+                        return;
+                    }
+
+                    Self::defer_focus_lost(ruffle, js_player.clone(), forwarded_keys_down.clone());
                 },
             ));
 
@@ -969,17 +1124,28 @@ impl RuffleHandle {
                 // We want to set the focus as early as we can.
                 true,
                 move |_js_event| {
-                    let has_focus = ruffle
-                        .with_instance(|instance| instance.has_focus)
+                    let movie_is_focused = ruffle
+                        .with_instance(|instance| instance.js_player.is_movie_focused())
                         .unwrap_or_default();
-                    if has_focus {
-                        // We already have focus, no need to reset it.
+                    if movie_is_focused {
                         return;
                     }
 
+                    // Restore movie focus when the user presses the player after
+                    // interacting with a native control in the shadow tree.
                     focus_target_clone.focus().warn_on_error();
                 },
             ));
+
+            // The player may receive focus before WASM initialization installs
+            // these handlers. Reconcile the current DOM focus so keyboard events
+            // are forwarded once the instance becomes ready.
+            if !instance.has_focus && instance.js_player.is_movie_focused() {
+                instance.has_focus = true;
+                let _ = instance.with_core_mut(|core| {
+                    core.handle_event(PlayerEvent::FocusGained);
+                });
+            }
         })?;
         Ok(())
     }
