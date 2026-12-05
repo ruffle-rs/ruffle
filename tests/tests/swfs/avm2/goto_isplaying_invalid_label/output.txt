@@ -1,0 +1,9 @@
+tick 1: frame 1, isPlaying: false
+[class ArgumentError]
+ArgumentError: Error #2109: Frame label missing not found in scene missing.
+	at flash.display::MovieClip/gotoAndPlay()
+	at Test/onEnterFrame()
+after gotoAndPlay("missing"): frame 1, isPlaying: false
+tick 2: frame 1, isPlaying: false
+tick 3: frame 1, isPlaying: false
+Done
