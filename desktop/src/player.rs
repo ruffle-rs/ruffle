@@ -14,7 +14,7 @@ use ruffle_core::backend::navigator::{OwnedFuture, SocketMode};
 use ruffle_core::config::Letterbox;
 use ruffle_core::events::{GamepadButton, KeyCode};
 use ruffle_core::font::DefaultFont;
-use ruffle_core::{LoadBehavior, Player, PlayerBuilder, PlayerEvent};
+use ruffle_core::{LoadBehavior, Player, PlayerBuilder, PlayerEvent, Runtime};
 use ruffle_frontend_utils::backends::audio::CpalAudioBackend;
 use ruffle_frontend_utils::backends::navigator::{ExternalNavigatorBackend, FutureSpawner};
 use ruffle_frontend_utils::bundle::source::BundleSourceError;
@@ -346,7 +346,9 @@ impl ActivePlayer {
             .with_spoofed_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_page_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_player_version(opt.player.player_version)
-            .with_player_runtime(opt.player.player_runtime.unwrap_or_default())
+            .with_runtime(Runtime::without_descriptor(
+                opt.player.player_runtime.unwrap_or_default(),
+            ))
             .with_frame_rate(opt.player.frame_rate)
             .with_avm2_early_binding_enabled(opt.avm2_early_binding_enabled)
             .with_avm2_dse_enabled(opt.avm2_dse_enabled);
