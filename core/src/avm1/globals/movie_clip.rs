@@ -553,7 +553,10 @@ fn begin_fill<'gc>(
     activation: &mut Activation<'_, 'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Some(rgb) = args.get(0) {
+    // Note: FP treats undefined as no fill
+    if let Some(rgb) = args.get(0)
+        && rgb != &Value::Undefined
+    {
         let rgb = rgb.coerce_to_u32(activation)?;
         let alpha = if let Some(alpha) = args.get(1) {
             alpha.coerce_to_f64(activation)?.clamp(0.0, 100.0)
