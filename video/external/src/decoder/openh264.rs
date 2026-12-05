@@ -130,10 +130,15 @@ impl OpenH264Codec {
 
             let mut tempfile = tempfile::NamedTempFile::with_prefix_in(filename, directory)?;
             copy(&mut bzip2_reader, &mut tempfile)?;
+
+            // Close the file before moving it into place: on Windows, loading a library fails
+            // while it's open for writing, and other processes may load it as soon as it's in place.
+            let temp_path = tempfile.into_temp_path();
+
             // Let's assume that if this fails, it's because another process has already put it there
             // and loaded it, therefore it can't be overwritten (on Windows at least), but in the end,
             // all's fine - the hash will still be checked before attempting to load the library.
-            let _ = tempfile.persist(&filepath);
+            let _ = temp_path.persist(&filepath);
         }
 
         // Regardless of whether the library was already there, or we just downloaded it, let's check the MD5 hash.
