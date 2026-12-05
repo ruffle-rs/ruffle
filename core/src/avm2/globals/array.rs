@@ -1201,7 +1201,22 @@ pub fn sort_on<'gc>(
 
     let field_names_value = args.get_value(0);
     let field_names = extract_field_names(activation, field_names_value)?;
-    let mut options = extract_maybe_array_sort_options(activation, args.get_value(1))?;
+    let options_value = args.get_value(1);
+    // 长度不同时不能读取选项元素，否则可能触发用户代码。
+    let mismatched = field_names_value
+        .as_object()
+        .and_then(|object| object.as_array_storage().map(|array| array.length()))
+        .zip(
+            options_value
+                .as_object()
+                .and_then(|object| object.as_array_storage().map(|array| array.length())),
+        )
+        .is_some_and(|(fields, options)| fields != options);
+    let mut options = if mismatched {
+        Vec::new()
+    } else {
+        extract_maybe_array_sort_options(activation, options_value)?
+    };
 
     let first_option = options.get(0).copied().unwrap_or_else(SortOptions::empty)
         & (SortOptions::UNIQUE_SORT | SortOptions::RETURN_INDEXED_ARRAY);

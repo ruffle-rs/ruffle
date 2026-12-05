@@ -1,0 +1,5 @@
+short: B,A,C
+long: B,A,C
+equal: C,A,B
+scalar: A,C,B
+ignored coercion: B,A,C
