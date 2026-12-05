@@ -1,0 +1,13 @@
+Connected: true
+--- LocalConnection with Date = null ---
+Date type: undefined
+Date value: undefined
+--- LocalConnection with Date = {} ---
+Date type: undefined
+Date value: undefined
+--- Installing throwing Date getter ---
+Date getter installed: true
+GLOBAL Date getter called
+--- LocalConnection with throwing Date getter ---
+Date type: undefined
+Date value: undefined
