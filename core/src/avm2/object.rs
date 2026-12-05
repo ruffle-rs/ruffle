@@ -54,6 +54,7 @@ mod matrix3d_object;
 mod message_channel_object;
 mod namespace_object;
 mod net_connection_object;
+mod net_group_object;
 mod netstream_object;
 mod program_3d_object;
 mod proxy_object;
@@ -142,6 +143,9 @@ pub use crate::avm2::object::message_channel_object::{
 pub use crate::avm2::object::namespace_object::{NamespaceObject, NamespaceObjectWeak};
 pub use crate::avm2::object::net_connection_object::{
     NetConnectionObject, NetConnectionObjectWeak, net_connection_allocator,
+};
+pub use crate::avm2::object::net_group_object::{
+    NetGroupObject, NetGroupObjectWeak, net_group_allocator,
 };
 pub use crate::avm2::object::netstream_object::{
     NetStreamObject, NetStreamObjectWeak, netstream_allocator,
@@ -248,6 +252,7 @@ use crate::font::Font;
         Program3DObject(Program3DObject<'gc>),
         NetStreamObject(NetStreamObject<'gc>),
         NetConnectionObject(NetConnectionObject<'gc>),
+        NetGroupObject(NetGroupObject<'gc>),
         DatagramSocketObject(DatagramSocketObject<'gc>),
         ServerSocketObject(ServerSocketObject<'gc>),
         ResponderObject(ResponderObject<'gc>),
@@ -811,6 +816,7 @@ impl<'gc> Object<'gc> {
         pub fn as_netstream_object for NetStreamObject;
         pub fn as_responder for ResponderObject;
         pub fn as_net_connection for NetConnectionObject;
+        pub fn as_net_group for NetGroupObject;
         pub fn as_datagram_socket for DatagramSocketObject;
         pub fn as_server_socket for ServerSocketObject;
         pub fn as_socket for SocketObject;
@@ -1013,6 +1019,7 @@ define_weak_enum! {
         Program3DObject(Program3DObjectWeak<'gc>),
         NetStreamObject(NetStreamObjectWeak<'gc>),
         NetConnectionObject(NetConnectionObjectWeak<'gc>),
+        NetGroupObject(NetGroupObjectWeak<'gc>),
         DatagramSocketObject(DatagramSocketObjectWeak<'gc>),
         ServerSocketObject(ServerSocketObjectWeak<'gc>),
         ResponderObject(ResponderObjectWeak<'gc>),

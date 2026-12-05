@@ -1,0 +1,4 @@
+num_ticks = 30
+
+[player_options]
+runtime = "AIR"

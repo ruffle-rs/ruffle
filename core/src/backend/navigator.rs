@@ -47,6 +47,23 @@ impl PartialEq for AcceptedSocket {
 
 impl Eq for AcceptedSocket {}
 
+/// An event from a datagram socket opened with
+/// [NavigatorBackend::open_datagram_socket].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DatagramEvent {
+    /// The socket was opened.
+    Opened {
+        /// The address the host resolved to.
+        remote: SocketAddr,
+        /// The local addresses the socket can be reached at.
+        local: Vec<SocketAddr>,
+    },
+    /// The socket could not be opened, or is not allowed.
+    Failed,
+    /// A datagram was received.
+    Received { from: SocketAddr, data: Vec<u8> },
+}
+
 /// Attempt to convert a relative URL into an absolute URL, using the base URL
 /// if necessary.
 ///
@@ -361,6 +378,25 @@ pub trait NavigatorBackend: Any {
     /// Whether [NavigatorBackend::connect_socket] supports secure sockets.
     fn supports_secure_sockets(&self) -> bool {
         false
+    }
+
+    /// Opens a datagram socket for communicating with `host` and with the peers
+    /// it introduces (an RTMFP server and its peers).
+    ///
+    /// [DatagramEvent::Opened] or [DatagramEvent::Failed] is sent first, then
+    /// a [DatagramEvent::Received] for every received datagram. Datagrams
+    /// taken from `outgoing` are sent to the address paired with them.
+    ///
+    /// When the Sender of `outgoing` is dropped then this task should end,
+    /// after sending what is still queued.
+    fn open_datagram_socket(
+        &mut self,
+        _host: String,
+        _port: u16,
+        _outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) {
+        let _ = events.try_send(DatagramEvent::Failed);
     }
 
     /// Whether [NavigatorBackend::bind_datagram_socket] can bind sockets.

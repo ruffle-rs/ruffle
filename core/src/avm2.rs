@@ -33,7 +33,7 @@ use swf::avm2::read::Reader;
 use swf::error::AbcParseError;
 
 pub mod activation;
-mod amf;
+pub(crate) mod amf;
 pub mod api_version;
 mod array;
 pub mod bytearray;

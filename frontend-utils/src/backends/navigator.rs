@@ -7,8 +7,8 @@ use async_io::Timer;
 use futures_lite::FutureExt;
 use reqwest::{Proxy, cookie, header};
 use ruffle_core::backend::navigator::{
-    AcceptedSocket, ErrorResponse, NavigationMethod, NavigatorBackend, OwnedFuture, Request,
-    SocketMode, SuccessResponse, async_return, create_fetch_error, get_encoding,
+    AcceptedSocket, DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, OwnedFuture,
+    Request, SocketMode, SuccessResponse, async_return, create_fetch_error, get_encoding,
 };
 use ruffle_core::indexmap::IndexMap;
 use ruffle_core::loader::Error;
@@ -367,6 +367,70 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
         cfg!(any(feature = "native-tls", feature = "rustls-tls"))
     }
 
+    fn open_datagram_socket(
+        &mut self,
+        host: String,
+        port: u16,
+        outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) {
+        let addr = format!("{host}:{port}");
+        let is_allowed = self.socket_allowed.contains(&addr);
+        let socket_mode = self.socket_mode;
+        let interface = self.interface.clone();
+
+        let future = Box::pin(async move {
+            let allowed = match (is_allowed, socket_mode) {
+                (false, SocketMode::Allow) | (true, _) => true,
+                (false, SocketMode::Deny) => {
+                    tracing::warn!(
+                        "SWF tried to open a datagram socket, but opening a socket is not allowed"
+                    );
+                    false
+                }
+                (false, SocketMode::Ask) => interface.confirm_socket(&host, port).await,
+            };
+
+            // Resolve the host to an IPv4 address, bind a socket, and find the local
+            // address that routes to it, which peers on the same network can use.
+            let opened = async {
+                if !allowed {
+                    return None;
+                }
+                let remote = tokio::net::lookup_host((host.as_str(), port))
+                    .await
+                    .ok()?
+                    .find(|address| address.is_ipv4())?;
+                let socket = UdpSocket::bind("0.0.0.0:0").await.ok()?;
+                let probe = UdpSocket::bind("0.0.0.0:0").await.ok()?;
+                probe.connect(remote).await.ok()?;
+                let mut local = probe.local_addr().ok()?;
+                local.set_port(socket.local_addr().ok()?.port());
+                Some((socket, remote, local))
+            };
+            let Some((socket, remote, local)) = opened.await else {
+                warn!("Failed to open a datagram socket for {}:{}", host, port);
+                let _ = events.send(DatagramEvent::Failed).await;
+                return;
+            };
+            let opened = DatagramEvent::Opened {
+                remote,
+                local: vec![local],
+            };
+            if events.send(opened).await.is_err() {
+                return;
+            }
+            let deliver = |from, data| {
+                events
+                    .try_send(DatagramEvent::Received { from, data })
+                    .is_ok()
+            };
+            forward_datagrams(socket, outgoing, deliver).await;
+        });
+
+        tokio::spawn(future);
+    }
+
     fn supports_datagram_sockets(&self) -> bool {
         true
     }
@@ -396,7 +460,12 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
 
         tokio::spawn(async move {
             if let Ok(socket) = UdpSocket::from_std(socket) {
-                forward_datagrams(socket, handle, outgoing, sender).await;
+                let deliver = |from, data| {
+                    sender
+                        .try_send(SocketAction::Datagram(handle, from, data))
+                        .is_ok()
+                };
+                forward_datagrams(socket, outgoing, deliver).await;
             }
         });
         Some(local)
@@ -744,11 +813,11 @@ where
 
 /// Forwards datagrams between a socket and the player until the player
 /// drops either channel.
+/// `deliver` returns `false` once the player stopped listening.
 async fn forward_datagrams(
     socket: UdpSocket,
-    handle: DatagramHandle,
     outgoing: Receiver<(SocketAddr, Vec<u8>)>,
-    sender: Sender<SocketAction>,
+    mut deliver: impl FnMut(SocketAddr, Vec<u8>) -> bool,
 ) {
     let mut buffer = vec![0; 65536];
     loop {
@@ -756,11 +825,10 @@ async fn forward_datagrams(
             received = socket.recv_from(&mut buffer) => {
                 // An error here only concerns a single datagram (e.g. the remote
                 // port was closed), not the socket.
-                if let Ok((len, from)) = received {
-                    let action = SocketAction::Datagram(handle, from, buffer[..len].to_vec());
-                    if sender.send(action).await.is_err() {
-                        return;
-                    }
+                if let Ok((len, from)) = received
+                    && !deliver(from, buffer[..len].to_vec())
+                {
+                    return;
                 }
             }
             datagram = outgoing.recv() => {
