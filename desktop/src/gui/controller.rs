@@ -649,7 +649,7 @@ fn load_system_fonts(
 
     // Korean
     queries.push((
-        3 + if is_ko { 0 } else { 1 },
+        3 + !is_ko as usize,
         vec![
             Family::Name("Noto Sans CJK KR"), // Open font
             Family::Name("Malgun Gothic"),    // Windows
@@ -658,7 +658,7 @@ fn load_system_fonts(
 
     // Japanese
     queries.push((
-        3 + if is_ja { 0 } else { 1 },
+        3 + is_ja as usize,
         vec![
             Family::Name("Noto Sans CJK JP"), // Open font
             Family::Name("MS UI Gothic"),     // Windows
@@ -667,7 +667,7 @@ fn load_system_fonts(
 
     // Chinese Simplified
     queries.push((
-        3 + if is_sc { 0 } else { 1 },
+        3 + !is_sc as usize,
         vec![
             Family::Name("Noto Sans CJK SC"), // Open font
             Family::Name("Microsoft YaHei"),  // Windows
@@ -676,7 +676,7 @@ fn load_system_fonts(
 
     // Chinese Traditional
     queries.push((
-        3 + if is_tc { 0 } else { 1 },
+        3 + !is_tc as usize,
         vec![
             Family::Name("Noto Sans CJK TC"),   // Open font
             Family::Name("Microsoft JhengHei"), // Windows

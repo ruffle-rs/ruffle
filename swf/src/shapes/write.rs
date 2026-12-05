@@ -708,9 +708,9 @@ impl<W: Write> Writer<W> {
         self.write_tag_header(TagCode::DefineFont4, tag_len as u32)?;
         self.write_character_id(font.id)?;
         self.write_u8(
-            if font.data.is_some() { 0b100 } else { 0 }
-                | if font.is_italic { 0b10 } else { 0 }
-                | if font.is_bold { 0b1 } else { 0 },
+            (font.data.is_some() as u8 * 0b100)
+                | (font.is_italic as u8 * 0b10)
+                | font.is_bold as u8,
         )?;
         self.write_string(font.name)?;
         if let Some(data) = font.data {

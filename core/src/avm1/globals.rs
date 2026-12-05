@@ -185,7 +185,7 @@ pub fn parse_int_internal<'gc>(
     let (radix, ignore_sign, string) = {
         let has_sign = parse_sign(string).is_some();
 
-        let off = if has_sign { 1 } else { 0 };
+        let off = has_sign as usize;
         let zero = string.get(off) == Some(b'0' as u16);
         let hex = if zero {
             let hex = string.get(off + 1);
