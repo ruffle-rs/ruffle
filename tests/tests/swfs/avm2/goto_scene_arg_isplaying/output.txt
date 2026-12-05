@@ -1,0 +1,185 @@
+Case 0: stop(), then gotoAndPlay(2, "A") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame: after gotoAndPlay(2, "A"): A 2 (frame 2), isPlaying: true
+  enterFrame 1: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+Case 1: play(), then gotoAndPlay(2, "A") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame: after gotoAndPlay(2, "A"): A 2 (frame 2), isPlaying: true
+  enterFrame 1: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+Case 2: stop(), then gotoAndPlay(1, "B") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame: after gotoAndPlay(1, "B"): B 1 (frame 3), isPlaying: true
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 3: play(), then gotoAndPlay(1, "B") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame: after gotoAndPlay(1, "B"): B 1 (frame 3), isPlaying: true
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 4: stop(), then gotoAndPlay(1, "C") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  enterFrame: after gotoAndPlay(1, "C"): C 1 (frame 4), isPlaying: true
+  enterFrame 1: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 2: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 5: play(), then gotoAndPlay(1, "C") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  enterFrame: after gotoAndPlay(1, "C"): C 1 (frame 4), isPlaying: true
+  enterFrame 1: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 2: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 6: stop(), then gotoAndStop(2, "A") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: false
+  enterFrame: after gotoAndStop(2, "A"): A 2 (frame 2), isPlaying: false
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  enterFrame 2: A 2 (frame 2), isPlaying: false
+Case 7: play(), then gotoAndStop(2, "A") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame: after gotoAndStop(2, "A"): A 2 (frame 2), isPlaying: true
+  enterFrame 1: A 2 (frame 2), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+Case 8: stop(), then gotoAndStop(1, "B") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame: after gotoAndStop(1, "B"): B 1 (frame 3), isPlaying: false
+  enterFrame 1: B 1 (frame 3), isPlaying: false
+  enterFrame 2: B 1 (frame 3), isPlaying: false
+Case 9: play(), then gotoAndStop(1, "B") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame: after gotoAndStop(1, "B"): B 1 (frame 3), isPlaying: true
+  enterFrame 1: B 1 (frame 3), isPlaying: true
+  enterFrame 2: B 1 (frame 3), isPlaying: true
+Case 10: stop(), then gotoAndStop(1, "C") from enterFrame
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  enterFrame: after gotoAndStop(1, "C"): C 1 (frame 4), isPlaying: false
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 1 (frame 4), isPlaying: false
+Case 11: play(), then gotoAndStop(1, "C") from enterFrame
+  enterFrame: after play(): C 1 (frame 4), isPlaying: true
+  enterFrame: after gotoAndStop(1, "C"): C 1 (frame 4), isPlaying: true
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+Case 12: stop(), then gotoAndPlay(2, "A") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndPlay(2, "A"): C 1 (frame 4), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 2: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 3: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+Case 13: play(), then gotoAndPlay(2, "A") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndPlay(2, "A"): C 1 (frame 4), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 2: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 3: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+Case 14: stop(), then gotoAndPlay(1, "B") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndPlay(1, "B"): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 15: play(), then gotoAndPlay(1, "B") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndPlay(1, "B"): C 1 (frame 4), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 16: stop(), then gotoAndPlay(1, "C") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndPlay(1, "C"): C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 17: play(), then gotoAndPlay(1, "C") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndPlay(1, "C"): C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 18: stop(), then gotoAndStop(2, "A") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndStop(2, "A"): C 1 (frame 4), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: false
+  enterFrame 2: A 2 (frame 2), isPlaying: false
+  enterFrame 3: A 2 (frame 2), isPlaying: false
+Case 19: play(), then gotoAndStop(2, "A") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndStop(2, "A"): C 1 (frame 4), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: A 2 (frame 2), isPlaying: true
+Case 20: stop(), then gotoAndStop(1, "B") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndStop(1, "B"): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame 2: B 1 (frame 3), isPlaying: false
+  enterFrame 3: B 1 (frame 3), isPlaying: false
+Case 21: play(), then gotoAndStop(1, "B") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndStop(1, "B"): C 1 (frame 4), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: B 1 (frame 3), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+Case 22: stop(), then gotoAndStop(1, "C") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after gotoAndStop(1, "C"): C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 1 (frame 4), isPlaying: false
+  enterFrame 3: C 1 (frame 4), isPlaying: false
+Case 23: play(), then gotoAndStop(1, "C") from frame script
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after play(): C 1 (frame 4), isPlaying: true
+  frame script: after gotoAndStop(1, "C"): C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 1 (frame 4), isPlaying: true
+Done
