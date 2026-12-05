@@ -1,5 +1,9 @@
+use crate::avm1::globals::date::DeferredDateConstruction;
+use crate::avm1::globals::date::from_amf0_with_native_constructor as date_from_amf0_with_native_constructor;
+use crate::avm1::globals::date::from_deferred_amf0 as deferred_date_from_amf0;
+use crate::avm1::globals::xml::from_amf0 as xml_from_amf0;
 use crate::avm1::object::parse_canonical_array_index;
-use crate::avm1::{Activation, Attribute, NativeObject, Object, Value};
+use crate::avm1::{Activation, ArrayBuilder, Attribute, NativeObject, Object, Value};
 use crate::string::{AvmString, from_utf8};
 use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
 use flash_lso::types::{
@@ -509,42 +513,60 @@ pub(crate) fn recursive_serialize<'gc>(
     }
 }
 
-/// Instantiate an AMF0 XML value.
-///
-/// If the global XML constructor is unavailable, Flash creates an
-/// object without a prototype instead of reconstructing an XML document.
-fn instantiate_amf0_xml<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    args: &[Value<'gc>],
-) -> Value<'gc> {
-    // Use the current global binding when available.
-    if let Some(constructor) = activation.resolve_class([istr!("XML")]) {
-        return constructor
-            .construct(activation, args)
-            .unwrap_or(Value::Undefined);
-    }
-
-    // Flash returns an object without a prototype when XML is unavailable.
-    Object::new_without_proto(activation.gc()).into()
-}
-
 /// Deserialize an AmfValue to a Value, using AMF remoting reference-table semantics.
 pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
 ) -> Value<'gc> {
-    deserialize_value_inner(activation, val, reference_cache, true)
+    deserialize_value_inner(
+        activation,
+        val,
+        reference_cache,
+        true,
+        true,
+        deferred_dates,
+        None,
+    )
 }
 
 /// Deserialize an LSO value, where XML values do not occupy reference-table slots.
-/// Used by SharedObject and LocalConnection deserialization.
+/// Used by SharedObject deserialization.
 pub(crate) fn deserialize_lso_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
+    date_constructor: Option<Object<'gc>>,
 ) -> Value<'gc> {
-    deserialize_value_inner(activation, val, reference_cache, false)
+    let mut deferred_dates = Vec::new();
+    deserialize_value_inner(
+        activation,
+        val,
+        reference_cache,
+        false,
+        false,
+        &mut deferred_dates,
+        date_constructor,
+    )
+}
+
+/// Deserialize a LocalConnection LSO value, applying LocalConnection-specific class behavior.
+fn deserialize_local_connection_lso_value<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    val: &AmfValue,
+    reference_cache: &mut Amf0ReferenceCache<'gc>,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
+) -> Value<'gc> {
+    deserialize_value_inner(
+        activation,
+        val,
+        reference_cache,
+        false,
+        true,
+        deferred_dates,
+        None,
+    )
 }
 
 fn deserialize_value_inner<'gc>(
@@ -552,6 +574,9 @@ fn deserialize_value_inner<'gc>(
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
     xml_is_referenceable: bool,
+    defer_date_constructors: bool,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
+    date_constructor: Option<Object<'gc>>,
 ) -> Value<'gc> {
     match val {
         AmfValue::Null => Value::Null,
@@ -560,25 +585,10 @@ fn deserialize_value_inner<'gc>(
         AmfValue::String(s) => Value::String(AvmString::new_utf8(activation.gc(), s)),
         AmfValue::Bool(b) => (*b).into(),
         AmfValue::ECMAArray { data, .. } => {
-            // TODO(moulins): how exactly is the Array object instantiated? this matters when
-            // the Array class was monkeypatched by the user.
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], &[Value::from(data.length)])
-            else {
-                // The value still occupies a reference-table slot, even if it could not be
-                // instantiated in AVM1. Its children must also be visited to keep subsequent
-                // reference indices aligned.
-                reference_cache.insert(Value::Undefined);
-                for entry in &data.elements {
-                    let _ = deserialize_value_inner(
-                        activation,
-                        entry.value(),
-                        reference_cache,
-                        xml_is_referenceable,
-                    );
-                }
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(
+                activation,
+                i32::try_from(data.length).unwrap_or(i32::MAX),
+            );
 
             let value: Value<'gc> = obj.into();
 
@@ -591,6 +601,9 @@ fn deserialize_value_inner<'gc>(
                     entry.value(),
                     reference_cache,
                     xml_is_referenceable,
+                    defer_date_constructors,
+                    deferred_dates,
+                    date_constructor,
                 );
 
                 if let Some(i) = parse_canonical_array_index(from_utf8(entry.name()).as_ref()) {
@@ -610,26 +623,10 @@ fn deserialize_value_inner<'gc>(
             value
         }
         AmfValue::StrictArray { values, .. } => {
-            // TODO(moulins): how exactly is the Array object instantiated? this matters when
-            // the Array class was monkeypatched by the user.
-            let args = &[Value::from_usize_lossy(values.len())];
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], args)
-            else {
-                // The value still occupies a reference-table slot, even if it could not be
-                // instantiated in AVM1. Its children must also be visited to keep subsequent
-                // reference indices aligned.
-                reference_cache.insert(Value::Undefined);
-                for item in values {
-                    let _ = deserialize_value_inner(
-                        activation,
-                        item,
-                        reference_cache,
-                        xml_is_referenceable,
-                    );
-                }
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(
+                activation,
+                i32::try_from(values.len()).unwrap_or(i32::MAX),
+            );
 
             let value: Value<'gc> = obj.into();
 
@@ -645,6 +642,9 @@ fn deserialize_value_inner<'gc>(
                     item,
                     reference_cache,
                     xml_is_referenceable,
+                    defer_date_constructors,
+                    deferred_dates,
+                    date_constructor,
                 );
                 obj.set_element(activation, i as i32, child).unwrap();
             }
@@ -669,6 +669,9 @@ fn deserialize_value_inner<'gc>(
                     entry.value(),
                     reference_cache,
                     xml_is_referenceable,
+                    defer_date_constructors,
+                    deferred_dates,
+                    date_constructor,
                 );
                 let name = AvmString::new_utf8(activation.gc(), &entry.name);
                 obj.define_value(activation.gc(), name, child, Attribute::empty());
@@ -677,27 +680,19 @@ fn deserialize_value_inner<'gc>(
             value
         }
         AmfValue::Date { data, .. } => {
-            // TODO(moulins): how exactly is the Date object instantiated? this matters when
-            // the Date class was monkeypatched by the user.
-            let value = if let Ok(Some(date)) =
-                activation.instantiate_class_fast([istr!("Date")], &[Value::from(data.time)])
-            {
-                date
+            let value = if defer_date_constructors {
+                deferred_date_from_amf0(activation, data.time, deferred_dates)
             } else {
-                Value::Undefined
+                date_from_amf0_with_native_constructor(activation, date_constructor, data.time)
             };
 
             reference_cache.insert(value);
             value
         }
         AmfValue::XML { value: content, .. } => {
-            // AMF deserialization uses the built-in XML class, even if content has
-            // modified the global XML constructor.
-            //
-            // TODO(moulins): how exactly is the XML object instantiated? this matters when
-            // the XML class was monkeypatched by the user.
-            let args = &[Value::String(AvmString::new_utf8(activation.gc(), content))];
-            let value = instantiate_amf0_xml(activation, args);
+            // Flash creates a native XML document using the current XML prototype,
+            // without invoking the script-visible XML constructor.
+            let value = xml_from_amf0(activation, content);
 
             if xml_is_referenceable {
                 reference_cache.insert(value);
@@ -776,6 +771,7 @@ fn local_connection_reference_cache(
 pub(crate) fn deserialize_local_connection_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
 ) -> Value<'gc> {
     match val {
         AmfValue::Object { data, .. } => {
@@ -789,7 +785,12 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
             for entry in &data.elements {
                 let mut reference_cache =
                     local_connection_reference_cache(root, references_before_property);
-                let child = deserialize_lso_value(activation, entry.value(), &mut reference_cache);
+                let child = deserialize_local_connection_lso_value(
+                    activation,
+                    entry.value(),
+                    &mut reference_cache,
+                    deferred_dates,
+                );
                 let name = AvmString::new_utf8(activation.gc(), &entry.name);
                 obj.define_value(activation.gc(), name, child, Attribute::empty());
                 references_before_property = references_before_property
@@ -800,18 +801,22 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
             root
         }
         AmfValue::ECMAArray { data, .. } => {
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], &[Value::from(data.length)])
-            else {
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(
+                activation,
+                i32::try_from(data.length).unwrap_or(i32::MAX),
+            );
             let root: Value<'gc> = obj.into();
             let mut references_before_property = 1;
 
             for (index, item) in data.dense.iter().enumerate() {
                 let mut reference_cache =
                     local_connection_reference_cache(root, references_before_property);
-                let child = deserialize_lso_value(activation, item, &mut reference_cache);
+                let child = deserialize_local_connection_lso_value(
+                    activation,
+                    item,
+                    &mut reference_cache,
+                    deferred_dates,
+                );
                 obj.set_element(activation, index as i32, child).unwrap();
                 references_before_property = references_before_property
                     .saturating_add(count_amf0_references(item))
@@ -821,7 +826,12 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
             for entry in &data.elements {
                 let mut reference_cache =
                     local_connection_reference_cache(root, references_before_property);
-                let child = deserialize_lso_value(activation, entry.value(), &mut reference_cache);
+                let child = deserialize_local_connection_lso_value(
+                    activation,
+                    entry.value(),
+                    &mut reference_cache,
+                    deferred_dates,
+                );
 
                 if let Some(index) = parse_canonical_array_index(from_utf8(entry.name()).as_ref()) {
                     obj.set_element(activation, index, child)
@@ -843,19 +853,22 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
             root
         }
         AmfValue::StrictArray { values, .. } => {
-            let args = &[Value::from_usize_lossy(values.len())];
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], args)
-            else {
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(
+                activation,
+                i32::try_from(values.len()).unwrap_or(i32::MAX),
+            );
             let root: Value<'gc> = obj.into();
             let mut references_before_property = 1;
 
             for (index, item) in values.iter().enumerate() {
                 let mut reference_cache =
                     local_connection_reference_cache(root, references_before_property);
-                let child = deserialize_lso_value(activation, item, &mut reference_cache);
+                let child = deserialize_local_connection_lso_value(
+                    activation,
+                    item,
+                    &mut reference_cache,
+                    deferred_dates,
+                );
                 obj.set_element(activation, index as i32, child)
                     .expect("Failed to set a dense LocalConnection array element");
                 references_before_property = references_before_property
@@ -867,7 +880,12 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
         }
         _ => {
             let mut reference_cache = Amf0ReferenceCache::default();
-            deserialize_lso_value(activation, val, &mut reference_cache)
+            deserialize_local_connection_lso_value(
+                activation,
+                val,
+                &mut reference_cache,
+                deferred_dates,
+            )
         }
     }
 }
@@ -996,10 +1014,10 @@ mod tests {
                 },
             };
 
-            let Value::Object(array) = deserialize_local_connection_value(activation, &value)
-            else {
-                panic!("LocalConnection ECMA array should deserialize to an array");
-            };
+            let mut deferred_dates = Vec::new();
+            let array = deserialize_local_connection_value(activation, &value, &mut deferred_dates)
+                .as_object(activation)
+                .expect("LocalConnection ECMA array should deserialize to an array");
 
             let Value::Object(first) = array.get_element(activation, 0) else {
                 panic!("First dense ECMA array value should be an object");
