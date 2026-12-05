@@ -4,8 +4,8 @@ use async_channel::{Receiver, Sender};
 use percent_encoding::percent_decode_str;
 use ruffle_core::backend::log::LogBackend;
 use ruffle_core::backend::navigator::{
-    ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor, NullSpawner, OwnedFuture,
-    Request, SuccessResponse, async_return, create_fetch_error,
+    DatagramEvent, ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor, NullSpawner,
+    OwnedFuture, Request, SuccessResponse, async_return, create_fetch_error,
 };
 use ruffle_core::indexmap::IndexMap;
 use ruffle_core::loader::Error;
@@ -13,7 +13,11 @@ use ruffle_core::socket::{ConnectionState, SocketAction, SocketHandle};
 use ruffle_core::swf::Encoding;
 use ruffle_socket_format::SocketEvent;
 use std::borrow::Cow;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::num::NonZeroUsize;
+use std::rc::Rc;
 use std::time::Duration;
 use url::{ParseError, Url};
 use vfs::VfsPath;
@@ -116,10 +120,21 @@ impl SuccessResponse for TestResponse {
 ///
 /// These are formatted as query params, rather than domains/whole URLs, so that real/real-invalid
 /// URLs can be used in Flash Player when writing tests
+/// The first port assigned to sockets that bind to port 0.
+const FIRST_PICKED_PORT: u16 = 49152;
+
+/// The datagram sockets bound by a movie. They can only reach each other,
+/// so tests never use the real network.
+#[derive(Default)]
+struct TestDatagramNetwork {
+    bound: HashMap<u16, Sender<DatagramEvent>>,
+}
+
 pub struct TestNavigatorBackend {
     spawner: NullSpawner,
     relative_base_path: VfsPath,
     socket_events: Option<Vec<SocketEvent>>,
+    datagrams: Rc<RefCell<TestDatagramNetwork>>,
     log: Option<TestLogBackend>,
 }
 
@@ -134,6 +149,7 @@ impl TestNavigatorBackend {
             spawner: executor.spawner(),
             relative_base_path: path,
             socket_events,
+            datagrams: Default::default(),
             log,
         })
     }
@@ -353,6 +369,51 @@ impl NavigatorBackend for TestNavigatorBackend {
 
     fn pre_process_url(&self, url: Url) -> Url {
         url
+    }
+
+    fn bind_datagram_socket(
+        &mut self,
+        address: SocketAddr,
+        outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) -> Option<SocketAddr> {
+        let port = {
+            let mut network = self.datagrams.borrow_mut();
+            let port = match address.port() {
+                0 => {
+                    (FIRST_PICKED_PORT..=u16::MAX).find(|port| !network.bound.contains_key(port))?
+                }
+                port if network.bound.contains_key(&port) => return None,
+                port => port,
+            };
+            network.bound.insert(port, events);
+            port
+        };
+
+        // All sockets on this network are local.
+        let from = if address.ip().is_unspecified() {
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port)
+        } else {
+            SocketAddr::new(address.ip(), port)
+        };
+        let datagrams = self.datagrams.clone();
+        self.spawn_future(Box::pin(async move {
+            while let Ok((to, data)) = outgoing.recv().await {
+                let target = datagrams.borrow().bound.get(&to.port()).cloned();
+                if let Some(target) = target {
+                    let _ = target.try_send(DatagramEvent::Received { from, data });
+                }
+            }
+            // The socket was closed.
+            datagrams.borrow_mut().bound.remove(&port);
+            Ok(())
+        }));
+
+        Some(SocketAddr::new(address.ip(), port))
+    }
+
+    fn datagram_route(&self, _remote: SocketAddr) -> Option<IpAddr> {
+        Some(IpAddr::V4(Ipv4Addr::LOCALHOST))
     }
 
     fn connect_socket(

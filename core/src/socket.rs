@@ -4,9 +4,12 @@ use crate::avm1::{
 };
 use crate::avm2::object::{CertificateStatus, EventObject, SocketObject};
 use crate::avm2::{Activation as Avm2Activation, Avm2};
+use crate::avm2::{Object as Avm2Object, Value as Avm2Value};
+use crate::backend::navigator::DatagramEvent;
 use crate::backend::navigator::NavigatorBackend;
 use crate::context::UpdateContext;
 use crate::string::AvmString;
+use std::net::SocketAddr;
 
 use async_channel::{Receiver, Sender, unbounded};
 use gc_arena::Collect;
@@ -72,6 +75,26 @@ pub struct Sockets<'gc> {
     receiver: Receiver<SocketAction>,
     #[collect(require_static)]
     sender: Sender<SocketAction>,
+
+    /// The sockets of `DatagramSocket` objects, indexed by id. The slot of a
+    /// closed socket is left empty.
+    datagrams: Vec<Option<Datagram<'gc>>>,
+}
+
+/// The native side of a `DatagramSocket` object.
+#[derive(Collect)]
+#[collect(no_drop)]
+struct Datagram<'gc> {
+    object: Avm2Object<'gc>,
+    #[collect(require_static)]
+    outgoing: Sender<(SocketAddr, Vec<u8>)>,
+    #[collect(require_static)]
+    events: Receiver<DatagramEvent>,
+    /// Whether `receive()` was called. Datagrams received before that are dropped.
+    receiving: bool,
+    /// The address the socket is bound to.
+    #[collect(require_static)]
+    local: SocketAddr,
 }
 
 impl<'gc> Sockets<'gc> {
@@ -82,6 +105,106 @@ impl<'gc> Sockets<'gc> {
             sockets: SlotMap::with_key(),
             receiver,
             sender,
+            datagrams: vec![],
+        }
+    }
+
+    /// Binds a datagram socket for a `DatagramSocket` object and returns its id,
+    /// or `None` if the backend could not bind it.
+    pub fn bind_datagram(
+        &mut self,
+        backend: &mut dyn NavigatorBackend,
+        object: Avm2Object<'gc>,
+        address: SocketAddr,
+    ) -> Option<usize> {
+        let (outgoing, outgoing_receiver) = unbounded();
+        let (events_sender, events) = unbounded();
+        let local = backend.bind_datagram_socket(address, outgoing_receiver, events_sender)?;
+        self.datagrams.push(Some(Datagram {
+            object,
+            outgoing,
+            events,
+            receiving: false,
+            local,
+        }));
+        Some(self.datagrams.len() - 1)
+    }
+
+    pub fn receive_datagrams(&mut self, id: usize) {
+        if let Some(Some(datagram)) = self.datagrams.get_mut(id) {
+            datagram.receiving = true;
+        }
+    }
+
+    pub fn send_datagram(&mut self, id: usize, to: SocketAddr, data: Vec<u8>) {
+        if let Some(Some(datagram)) = self.datagrams.get(id) {
+            let _ = datagram.outgoing.try_send((to, data));
+        }
+    }
+
+    pub fn close_datagram(&mut self, id: usize) {
+        if let Some(datagram) = self.datagrams.get_mut(id) {
+            // Dropping the sender ends the backend's task.
+            *datagram = None;
+        }
+    }
+
+    pub fn datagram_port(&self, id: usize) -> u16 {
+        match self.datagrams.get(id) {
+            Some(Some(datagram)) => datagram.local.port(),
+            _ => 0,
+        }
+    }
+
+    /// Dispatches received datagrams to their `DatagramSocket` objects.
+    fn update_datagrams(context: &mut UpdateContext<'gc>) {
+        let mut arrived = vec![];
+        for datagram in context.sockets.datagrams.iter_mut().flatten() {
+            while let Ok(event) = datagram.events.try_recv() {
+                let DatagramEvent::Received { from, data } = event;
+                // Datagrams received before `receive()` are dropped.
+                if datagram.receiving {
+                    arrived.push((datagram.object, datagram.local, from, data));
+                }
+            }
+        }
+
+        for (object, local, from, data) in arrived {
+            let mut activation = Avm2Activation::from_nothing(context);
+
+            let Ok(bytes) = activation
+                .avm2()
+                .classes()
+                .bytearray
+                .construct(&mut activation, &[])
+            else {
+                continue;
+            };
+            let bytes = bytes.as_object().unwrap();
+            {
+                let mut storage = bytes.as_bytearray_mut().unwrap();
+                storage.set_length(data.len());
+                storage.bytes_mut().copy_from_slice(&data);
+            }
+
+            let text =
+                |activation: &mut Avm2Activation<'_, 'gc>, value: String| -> Avm2Value<'gc> {
+                    AvmString::new_utf8(activation.gc(), value).into()
+                };
+            let (local_address, local_port) = (local.ip().to_string(), local.port());
+            let args = [
+                text(&mut activation, "data".to_string()),
+                false.into(),
+                false.into(),
+                text(&mut activation, from.ip().to_string()),
+                i32::from(from.port()).into(),
+                text(&mut activation, local_address),
+                i32::from(local_port).into(),
+                bytes.into(),
+            ];
+            let class = activation.avm2().classes().datagramsocketdataevent;
+            let event = EventObject::from_class_and_args(&mut activation, class, &args);
+            Avm2::dispatch_event(activation.context, event, object);
         }
     }
 
@@ -169,6 +292,7 @@ impl<'gc> Sockets<'gc> {
     }
 
     pub fn close_all(&mut self) {
+        self.datagrams.clear();
         for (_, socket) in self.sockets.drain() {
             Self::close_internal(socket);
         }
@@ -204,6 +328,8 @@ impl<'gc> Sockets<'gc> {
     }
 
     pub fn update_sockets(context: &mut UpdateContext<'gc>) {
+        Self::update_datagrams(context);
+
         let mut actions = vec![];
 
         while let Ok(action) = context.sockets.receiver.try_recv() {
