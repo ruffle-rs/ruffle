@@ -54,6 +54,7 @@ pub fn optimize<'gc>(
         code_slice,
         method_exceptions,
         &jump_targets,
+        sets_local_0,
     );
 
     peephole::postprocess_peephole(code_slice, &jump_targets);

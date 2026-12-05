@@ -8,6 +8,9 @@ use smallvec::SmallVec;
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 
+const MAX_LOCAL_COUNT: usize = 80;
+const MAX_BLOCK_COUNT: usize = 800;
+
 #[derive(Clone, Debug, PartialEq)]
 struct LocalStoresInfo {
     /// The indices of the last op(s) to store to this local register. These
@@ -93,6 +96,7 @@ pub fn eliminate_dead_stores<'gc>(
     code_slice: &[Cell<Op<'gc>>],
     method_exceptions: &[Exception<'gc>],
     jump_targets: &HashSet<usize>,
+    sets_local_0: bool,
 ) {
     if !activation.avm2().optimizer_settings().dse_enabled {
         return;
@@ -104,17 +108,31 @@ pub fn eliminate_dead_stores<'gc>(
         return;
     }
 
+    let method_body = method
+        .body()
+        .expect("Cannot verify non-native method without body!");
+    let num_locals = method_body.num_locals as usize;
+
     // NOTE: We assemble the list of blocks once already in the type-aware
     // optimizer, but we do it again here. This is because the type-aware
     // optimizer simplifies branches when possible, which can modify the list
     // of blocks.
     let (block_list, op_index_to_block_index_table) = assemble_blocks(code_slice, jump_targets);
 
-    let method_body = method
-        .body()
-        .expect("Cannot verify non-native method without body!");
+    // Now let's do some checks to see if we should avoid doing this pass.
 
-    let entry_state = Locals::new(method_body.num_locals as usize);
+    if num_locals == 1 && !sets_local_0 {
+        // There are no dead stores to eliminate in this method.
+        return;
+    }
+
+    if num_locals > MAX_LOCAL_COUNT || block_list.len() > MAX_BLOCK_COUNT {
+        // Analyzing this method would be extremely expensive; in that case,
+        // it's probably not worth it to run DSE.
+        return;
+    }
+
+    let entry_state = Locals::new(num_locals);
 
     // A map associating the op index of a store to whether that store is known
     // to be live.
