@@ -15,6 +15,7 @@ members = [
     "exporter/integration_tests",
 
     "frontend-utils",
+    "rtmfp",
 
     "render",
     "render/canvas",
