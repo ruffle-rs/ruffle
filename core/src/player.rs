@@ -633,6 +633,11 @@ impl Player {
             StreamManager::tick(context, dt);
         });
         self.audio.tick();
+
+        // Flash Player sends what was written to sockets and not flushed once
+        // it has run the code of a tick, including timers that fired between
+        // frames.
+        self.flush_sockets();
     }
 
     pub fn time_til_next_timer(&self) -> Option<f64> {
@@ -2462,6 +2467,11 @@ impl Player {
     pub fn update_timers(&mut self, dt: FloatDuration) {
         self.time_til_next_timer =
             self.mutate_with_update_context(|context| Timers::update_timers(context, dt));
+    }
+
+    /// Sends the data written to sockets and not flushed yet.
+    pub fn flush_sockets(&mut self) {
+        self.mutate_with_update_context(|context| context.sockets.flush_all());
     }
 
     /// Update connected Sockets.

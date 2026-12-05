@@ -227,13 +227,7 @@ pub fn flush<'gc>(
             return Err(make_error_2002(activation));
         }
 
-        let UpdateContext { sockets, .. } = activation.context;
-
-        let mut buffer = socket.write_buffer();
-        let len = buffer.len();
-        let data = buffer.drain(..len).collect::<Vec<_>>();
-
-        sockets.send(handle, data)
+        activation.context.sockets.flush(handle);
     }
 
     Ok(Value::Undefined)
