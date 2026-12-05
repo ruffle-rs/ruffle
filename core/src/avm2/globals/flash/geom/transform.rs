@@ -7,13 +7,14 @@ use crate::avm2::globals::slots::flash_geom_transform as transform_slots;
 use crate::avm2::object::Matrix3DObject;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, Error, Object, TObject as _, Value};
+use crate::color_transform::{color_transform_multiplier, color_transform_offset};
 use crate::display_object::{BoundsMode, DisplayObject, TDisplayObject};
 use crate::{avm2_stub_getter, avm2_stub_method, avm2_stub_setter};
 use ruffle_render::matrix::Matrix;
 use ruffle_render::matrix3d::Matrix3D;
 use ruffle_render::perspective_projection::PerspectiveProjection;
 use ruffle_render::quality::StageQuality;
-use swf::{ColorTransform, Fixed8, Rectangle, Twips};
+use swf::{ColorTransform, Rectangle, Twips};
 
 fn get_display_object(this: Object<'_>) -> DisplayObject<'_> {
     this.get_slot(transform_slots::DISPLAY_OBJECT)
@@ -42,7 +43,7 @@ pub fn set_color_transform<'gc>(
     let this = this.as_object().unwrap();
 
     let ct = args.get_object(activation, 0, "colorTransform")?;
-    let ct = object_to_color_transform(ct);
+    let ct = object_to_color_transform(ct, activation.context.player_version);
 
     let dobj = get_display_object(this);
     dobj.set_color_transform(ct);
@@ -149,27 +150,20 @@ pub fn color_transform_from_transform_object(transform_object: Object<'_>) -> Co
         .color_transform()
 }
 
-// FIXME - handle clamping. We're throwing away precision here in converting to an integer:
-// is that what we should be doing?
-pub fn object_to_color_transform(object: Object) -> ColorTransform {
-    let red_multiplier = object.get_slot(ct_slots::RED_MULTIPLIER).as_f64();
-    let green_multiplier = object.get_slot(ct_slots::GREEN_MULTIPLIER).as_f64();
-    let blue_multiplier = object.get_slot(ct_slots::BLUE_MULTIPLIER).as_f64();
-    let alpha_multiplier = object.get_slot(ct_slots::ALPHA_MULTIPLIER).as_f64();
-    let red_offset = object.get_slot(ct_slots::RED_OFFSET).as_f64();
-    let green_offset = object.get_slot(ct_slots::GREEN_OFFSET).as_f64();
-    let blue_offset = object.get_slot(ct_slots::BLUE_OFFSET).as_f64();
-    let alpha_offset = object.get_slot(ct_slots::ALPHA_OFFSET).as_f64();
+pub fn object_to_color_transform(object: Object, player_version: u8) -> ColorTransform {
+    let multiplier =
+        |slot| color_transform_multiplier(object.get_slot(slot).as_f64(), player_version);
+    let offset = |slot| color_transform_offset(object.get_slot(slot).as_f64(), player_version);
 
     ColorTransform {
-        r_multiply: Fixed8::from_f64(red_multiplier),
-        g_multiply: Fixed8::from_f64(green_multiplier),
-        b_multiply: Fixed8::from_f64(blue_multiplier),
-        a_multiply: Fixed8::from_f64(alpha_multiplier),
-        r_add: red_offset as i16,
-        g_add: green_offset as i16,
-        b_add: blue_offset as i16,
-        a_add: alpha_offset as i16,
+        r_multiply: multiplier(ct_slots::RED_MULTIPLIER),
+        g_multiply: multiplier(ct_slots::GREEN_MULTIPLIER),
+        b_multiply: multiplier(ct_slots::BLUE_MULTIPLIER),
+        a_multiply: multiplier(ct_slots::ALPHA_MULTIPLIER),
+        r_add: offset(ct_slots::RED_OFFSET),
+        g_add: offset(ct_slots::GREEN_OFFSET),
+        b_add: offset(ct_slots::BLUE_OFFSET),
+        a_add: offset(ct_slots::ALPHA_OFFSET),
     }
 }
 

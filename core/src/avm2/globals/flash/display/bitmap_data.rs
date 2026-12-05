@@ -695,7 +695,8 @@ pub fn color_transform<'gc>(
         let y_max = (y + height) as u32;
 
         let color_transform = args.get_object(activation, 1, "colorTransform")?;
-        let color_transform = object_to_color_transform(color_transform);
+        let color_transform =
+            object_to_color_transform(color_transform, activation.context.player_version);
 
         operations::color_transform(
             activation.gc(),
@@ -896,7 +897,8 @@ pub fn draw<'gc>(
         }
 
         if let Some(color_transform) = args.try_get_object(2) {
-            transform.color_transform = object_to_color_transform(color_transform);
+            transform.color_transform =
+                object_to_color_transform(color_transform, activation.context.player_version);
         }
 
         if let Some(mode) = args.try_get_string(3) {
@@ -969,7 +971,8 @@ pub fn draw_with_quality<'gc>(
         }
 
         if let Some(color_transform) = args.try_get_object(2) {
-            transform.color_transform = object_to_color_transform(color_transform);
+            transform.color_transform =
+                object_to_color_transform(color_transform, activation.context.player_version);
         }
 
         if let Some(mode) = args.try_get_string(3) {
