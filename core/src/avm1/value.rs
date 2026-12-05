@@ -796,7 +796,7 @@ fn f64_to_string<'gc>(activation: &mut Activation<'_, 'gc>, mut n: f64) -> AvmSt
         }
 
         // One final band-aid to eliminate any leading zeros.
-        let i = if is_negative { 1 } else { 0 };
+        let i = is_negative as usize;
         if buf.get(i) == Some(&b'0') && buf.get(i + 1) != Some(&b'.') {
             if i > 0 {
                 buf[i] = buf[i - 1];
