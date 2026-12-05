@@ -1,4 +1,8 @@
 num_ticks = 1
 
+[approximations]
+epsilon = 2
+number_patterns = ['(\d+) (\d+) (\d+) (\d+)$']
+
 [player_options]
 with_renderer = { optional = false }

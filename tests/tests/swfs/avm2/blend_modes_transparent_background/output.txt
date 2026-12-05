@@ -1,27 +1,26 @@
-normal, opaque, over nothing: as expected
-normal, half transparent, over nothing: as expected
-layer, opaque, over nothing: as expected
-layer, half transparent, over nothing: as expected
-multiply, opaque, over nothing: as expected
-multiply, half transparent, over nothing: as expected
-screen, opaque, over nothing: as expected
-screen, half transparent, over nothing: as expected
-lighten, opaque, over nothing: as expected
-lighten, half transparent, over nothing: as expected
-darken, opaque, over nothing: as expected
-darken, half transparent, over nothing: as expected
-difference, opaque, over nothing: as expected
-difference, half transparent, over nothing: as expected
-add, opaque, over nothing: as expected
-add, half transparent, over nothing: as expected
-subtract, opaque, over nothing: as expected
-subtract, half transparent, over nothing: as expected
-invert, opaque, over nothing: as expected
-invert, half transparent, over nothing: as expected
-overlay, opaque, over nothing: as expected
-overlay, half transparent, over nothing: as expected
-hardlight, opaque, over nothing: as expected
-hardlight, half transparent, over nothing: as expected
-invert, opaque, over half transparent: as expected
-invert, opaque, over opaque: as expected
-done
+normal, opaque, over nothing: 255 192 64 128
+normal, half transparent, over nothing: 127 193 64 128
+layer, opaque, over nothing: 255 192 64 128
+layer, half transparent, over nothing: 127 193 64 128
+multiply, opaque, over nothing: 255 192 64 128
+multiply, half transparent, over nothing: 127 193 64 128
+screen, opaque, over nothing: 255 192 64 128
+screen, half transparent, over nothing: 127 193 64 128
+lighten, opaque, over nothing: 255 192 64 128
+lighten, half transparent, over nothing: 127 193 64 128
+darken, opaque, over nothing: 255 192 64 128
+darken, half transparent, over nothing: 127 193 64 128
+difference, opaque, over nothing: 255 192 64 128
+difference, half transparent, over nothing: 127 193 64 128
+add, opaque, over nothing: 255 192 64 128
+add, half transparent, over nothing: 127 193 64 128
+subtract, opaque, over nothing: 255 0 0 0
+subtract, half transparent, over nothing: 127 0 0 0
+invert, opaque, over nothing: 255 255 255 255
+invert, half transparent, over nothing: 127 255 255 255
+overlay, opaque, over nothing: 255 192 64 128
+overlay, half transparent, over nothing: 127 193 64 128
+hardlight, opaque, over nothing: 255 191 64 127
+hardlight, half transparent, over nothing: 127 191 64 126
+invert, opaque, over half transparent: 255 223 159 239
+invert, opaque, over opaque: 255 191 63 223
