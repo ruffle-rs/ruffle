@@ -22,10 +22,70 @@ use std::path::Path;
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tracing::warn;
 use url::{ParseError, Url};
+
+/// A connected socket: either a plain TCP stream, or one wrapped in TLS.
+trait SocketStream: AsyncRead + AsyncWrite + Unpin + Send {}
+
+impl<T: AsyncRead + AsyncWrite + Unpin + Send> SocketStream for T {}
+
+/// Why a socket could not be connected.
+enum ConnectError {
+    TimedOut,
+    Io(io::Error),
+    #[cfg(any(feature = "native-tls", feature = "rustls-tls"))]
+    Tls(String),
+}
+
+/// Runs the TLS handshake on a connected stream, checking the server's
+/// certificate against `host` with the platform's trust store.
+#[cfg(feature = "native-tls")]
+async fn tls_handshake(
+    host: &str,
+    stream: TcpStream,
+) -> Result<Box<dyn SocketStream>, ConnectError> {
+    use tokio_native_tls::{TlsConnector, native_tls};
+
+    let connector =
+        native_tls::TlsConnector::new().map_err(|e| ConnectError::Tls(e.to_string()))?;
+    let stream = TlsConnector::from(connector)
+        .connect(host, stream)
+        .await
+        .map_err(|e| ConnectError::Tls(e.to_string()))?;
+    Ok(Box::new(stream))
+}
+
+/// Runs the TLS handshake on a connected stream with rustls, checking the
+/// server's certificate against `host` with the platform's verifier.
+#[cfg(all(feature = "rustls-tls", not(feature = "native-tls")))]
+async fn tls_handshake(
+    host: &str,
+    stream: TcpStream,
+) -> Result<Box<dyn SocketStream>, ConnectError> {
+    use rustls_platform_verifier::ConfigVerifierExt;
+    use tokio_rustls::TlsConnector;
+    use tokio_rustls::rustls::ClientConfig;
+    use tokio_rustls::rustls::pki_types::ServerName;
+
+    // Like reqwest in these builds, this needs the crypto provider the app installed.
+    if tokio_rustls::rustls::crypto::CryptoProvider::get_default().is_none() {
+        return Err(ConnectError::Tls(
+            "no rustls crypto provider is installed".to_string(),
+        ));
+    }
+    let config =
+        ClientConfig::with_platform_verifier().map_err(|e| ConnectError::Tls(e.to_string()))?;
+    let name =
+        ServerName::try_from(host.to_string()).map_err(|e| ConnectError::Tls(e.to_string()))?;
+    let stream = TlsConnector::from(Arc::new(config))
+        .connect(name, stream)
+        .await
+        .map_err(|e| ConnectError::Tls(e.to_string()))?;
+    Ok(Box::new(stream))
+}
 
 pub trait NavigatorInterface: Clone + Send + 'static {
     fn navigate_to_website(&self, url: Url);
@@ -300,11 +360,16 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
         url
     }
 
+    fn supports_secure_sockets(&self) -> bool {
+        cfg!(any(feature = "native-tls", feature = "rustls-tls"))
+    }
+
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         timeout: Duration,
+        secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
@@ -319,6 +384,12 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                 .await
                 .inspect_err(|err| tracing::warn!("Failed to send SocketAction: {}", err))
                 .is_ok()
+        }
+
+        if secure && !self.supports_secure_sockets() {
+            warn!("Secure sockets need the native-tls or rustls-tls feature");
+            let _ = sender.try_send(SocketAction::Connect(handle, ConnectionState::Failed));
+            return;
         }
 
         let addr = format!("{host}:{port}");
@@ -352,20 +423,25 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                 }
             }
 
-            let host2 = host.clone();
-
             let timeout = async {
                 Timer::after(timeout).await;
-                Result::<TcpStream, io::Error>::Err(io::Error::new(ErrorKind::TimedOut, ""))
+                Result::<Box<dyn SocketStream>, ConnectError>::Err(ConnectError::TimedOut)
             };
 
-            let mut stream = match TcpStream::connect((host, port)).or(timeout).await {
-                Err(e) if e.kind() == ErrorKind::TimedOut => {
-                    warn!("Connection to {}:{} timed out", host2, port);
-                    let action = SocketAction::Connect(handle, ConnectionState::TimedOut);
-                    let _ = send_action(&sender, action).await;
-                    return;
+            // NOTE: The timeout covers the TLS handshake of a secure socket too.
+            let connect = async {
+                let stream = TcpStream::connect((host.as_str(), port))
+                    .await
+                    .map_err(ConnectError::Io)?;
+
+                #[cfg(any(feature = "native-tls", feature = "rustls-tls"))]
+                if secure {
+                    return tls_handshake(&host, stream).await;
                 }
+                Ok(Box::new(stream) as Box<dyn SocketStream>)
+            };
+
+            let mut stream = match connect.or(timeout).await {
                 Ok(stream) => {
                     let action = SocketAction::Connect(handle, ConnectionState::Connected);
                     if !send_action(&sender, action).await {
@@ -373,9 +449,28 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                     }
                     stream
                 }
-                Err(err) => {
-                    warn!("Failed to connect to {}:{}, error: {}", host2, port, err);
+                Err(ConnectError::TimedOut) => {
+                    warn!("Connection to {}:{} timed out", host, port);
+                    let action = SocketAction::Connect(handle, ConnectionState::TimedOut);
+                    let _ = send_action(&sender, action).await;
+                    return;
+                }
+                Err(ConnectError::Io(e)) if e.kind() == ErrorKind::TimedOut => {
+                    warn!("Connection to {}:{} timed out", host, port);
+                    let action = SocketAction::Connect(handle, ConnectionState::TimedOut);
+                    let _ = send_action(&sender, action).await;
+                    return;
+                }
+                Err(ConnectError::Io(err)) => {
+                    warn!("Failed to connect to {}:{}, error: {}", host, port, err);
                     let action = SocketAction::Connect(handle, ConnectionState::Failed);
+                    let _ = send_action(&sender, action).await;
+                    return;
+                }
+                #[cfg(any(feature = "native-tls", feature = "rustls-tls"))]
+                Err(ConnectError::Tls(err)) => {
+                    warn!("TLS handshake with {}:{} failed: {}", host, port, err);
+                    let action = SocketAction::Connect(handle, ConnectionState::InvalidCertificate);
                     let _ = send_action(&sender, action).await;
                     return;
                 }
@@ -384,7 +479,7 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
             let sender = sender;
             //NOTE: We clone the sender here as we cant share it between async tasks.
             let sender2 = sender.clone();
-            let (mut read, mut write) = stream.split();
+            let (mut read, mut write) = tokio::io::split(&mut stream);
 
             let read = async move {
                 loop {
@@ -606,6 +701,7 @@ mod tests {
             addr.ip().to_string(),
             addr.port(),
             timeout,
+            false,
             dummy_handle!(),
             receiver,
             sender,

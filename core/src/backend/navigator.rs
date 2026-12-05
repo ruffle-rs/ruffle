@@ -332,6 +332,11 @@ pub trait NavigatorBackend: Any {
     /// URL (generally only if configured to do so by the user).
     fn pre_process_url(&self, url: Url) -> Url;
 
+    /// Whether [NavigatorBackend::connect_socket] supports secure sockets.
+    fn supports_secure_sockets(&self) -> bool {
+        false
+    }
+
     /// Handle any Socket connection request
     ///
     /// Use [SocketAction::Connect] to notify AVM that the connection failed or succeeded.
@@ -341,11 +346,17 @@ pub trait NavigatorBackend: Any {
     /// Use [SocketAction::Data] to send data to AVM side.
     ///
     /// When the Sender of the Receiver is dropped then this task should end.
+    ///
+    /// When `secure` is set, the connection is wrapped in TLS and the server's
+    /// certificate is checked against `host`; [SocketAction::Connect] is sent
+    /// once the handshake is over.
+    #[expect(clippy::too_many_arguments)]
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         timeout: Duration,
+        secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
@@ -485,6 +496,7 @@ impl NavigatorBackend for NullNavigatorBackend {
         _host: String,
         _port: u16,
         _timeout: Duration,
+        _secure: bool,
         handle: SocketHandle,
         _receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,

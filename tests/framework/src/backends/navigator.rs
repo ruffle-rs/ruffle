@@ -355,11 +355,16 @@ impl NavigatorBackend for TestNavigatorBackend {
         url
     }
 
+    fn supports_secure_sockets(&self) -> bool {
+        true
+    }
+
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         _timeout: Duration,
+        _secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
