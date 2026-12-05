@@ -390,6 +390,7 @@ impl<'gc> MovieClip<'gc> {
             "Called replace_movie on a clip with LoaderInfo set"
         );
 
+        self.invalidate_frame_construction();
         write.base.base.reset_for_movie_load();
         write.base.base.set_is_root(is_root);
 
@@ -847,7 +848,11 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn set_has_pending_script(self, value: bool) {
-        self.0.has_pending_script.set(value);
+        if self.0.has_pending_script.replace(value) != value {
+            // `construct_frame` keeps this up to date, so once it has changed,
+            // `construct_frame` has to visit this clip again.
+            self.invalidate_frame_construction();
+        }
     }
 
     /// Makes the next goto run frame scripts if this clip has one that would run.
@@ -1196,6 +1201,7 @@ impl<'gc> MovieClip<'gc> {
     /// This sets the current frame of this MovieClip to a given number.
     pub fn set_current_frame(self, current_frame: FrameNumber) {
         self.0.current_frame.set(current_frame);
+        self.invalidate_frame_construction();
     }
 
     /// The amount of frames loaded in this movieclip.
@@ -1542,6 +1548,8 @@ impl<'gc> MovieClip<'gc> {
             // in the meantime, it should absolutely run again.
             self.set_last_queued_script_frame(None);
         }
+        // `construct_frame` works out whether the new frame has a script.
+        self.invalidate_frame_construction();
         self.mark_runnable_frame_script(context);
     }
 
@@ -1744,6 +1752,9 @@ impl<'gc> MovieClip<'gc> {
         if is_implicit {
             self.0.set_loop_queued();
         }
+
+        // The frame is about to change, and with it what `construct_frame` has to do.
+        self.invalidate_frame_construction();
 
         // Step through the intermediate frames, and aggregate the deltas of each frame.
         let data = self.0.shared.get().swf_data.clone();
@@ -2214,6 +2225,8 @@ impl<'gc> MovieClip<'gc> {
             frame_scripts[index] = None;
         }
         drop(frame_scripts);
+        // `construct_frame` works out whether the current frame has a script.
+        self.invalidate_frame_construction();
         self.mark_runnable_frame_script(context);
     }
 
@@ -2558,6 +2571,25 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
+    /// Whether another `construct_frame` would do nothing for this clip and its children.
+    fn has_nothing_to_construct(self) -> bool {
+        let is_load_frame = !self.0.initialized();
+
+        // What `construct_frame` goes by: this is a loaded AVM2 clip,
+        self.movie().is_action_script_3()
+            && (self.frames_loaded() >= 1 || self.header_frames() == 0)
+            // it has its object,
+            && self.0.object2.get().is_some()
+            // its children aren't left for the `Sprite` constructor,
+            && !(is_load_frame && self.placed_by_avm2_script())
+            // it has no loop queued,
+            && !self.0.loop_queued()
+            // and none of its children has anything left to construct.
+            && self
+                .iter_render_list()
+                .all(|child| !child.needs_frame_construction())
+    }
+
     fn check_has_pending_script(self, context: &mut UpdateContext<'gc>) {
         let has_pending_script = self.has_frame_script(self.0.current_frame.get());
         self.set_has_pending_script(has_pending_script);
@@ -2632,6 +2664,11 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
     /// Construct objects placed on this frame.
     fn construct_frame(self, context: &mut UpdateContext<'gc>) {
+        // Nothing changed here since this clip and its children were last constructed.
+        if self.base().frame_constructed() {
+            return;
+        }
+
         // AVM1 code expects to execute in line with timeline instructions, so
         // it's exempted from frame construction.
         if self.movie().is_action_script_3()
@@ -2692,7 +2729,15 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
             // Check for frame-scripts before starting the frame-script phase,
             // to differentiate the pre-existing scripts from those introduced during frame-script phase.
             self.check_has_pending_script(context);
+
+            // Let the next `construct_frame` skip this clip if it has nothing left to do here.
+            self.base()
+                .set_frame_constructed(self.has_nothing_to_construct());
         }
+    }
+
+    fn needs_frame_construction(self) -> bool {
+        !self.base().frame_constructed()
     }
 
     fn run_frame_scripts(self, context: &mut UpdateContext<'gc>) {

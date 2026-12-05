@@ -115,6 +115,11 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
         }
     }
 
+    fn needs_frame_construction(self) -> bool {
+        // This isn't kept track of here: `construct_frame` always visits the children.
+        true
+    }
+
     fn post_instantiation(
         self,
         context: &mut UpdateContext<'gc>,
