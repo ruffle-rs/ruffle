@@ -590,8 +590,7 @@ impl<W: Write> Writer<W> {
             // as there's a variable size CodeTableOffset field in between.
             // We correct for it with a +4/+2 addition later.
             let mut offsets = Vec::with_capacity(num_glyphs);
-            let mut has_wide_offsets = false;
-            let has_wide_codes = !font.flags.contains(FontFlag::IS_ANSI);
+            let has_wide_codes = font.flags.contains(FontFlag::HAS_WIDE_CODES);
             let mut shape_buf = Vec::new();
             {
                 let mut shape_writer = Writer::new(&mut shape_buf, self.version);
@@ -607,9 +606,6 @@ impl<W: Write> Writer<W> {
                     // Store offset for later.
                     let offset = shape_writer.output.len();
                     offsets.push(offset);
-                    if offset > 0xFFFF {
-                        has_wide_offsets = true;
-                    }
 
                     shape_writer.write_u8(0b0001_0000)?;
                     let mut bits = shape_writer.bits();
@@ -621,15 +617,26 @@ impl<W: Write> Writer<W> {
                 }
             }
 
+            // The largest offset is CodeTableOffset, which also counts
+            // the OffsetTable and itself. Wide offsets are used when the font
+            // asks for them, or when that offset doesn't fit in 16 bits.
+            // The flag has to match, as that's how the tables are read back.
+            let needs_wide_offsets = (num_glyphs + 1) * 2 + shape_buf.len() > 0xFFFF;
+            let has_wide_offsets =
+                font.flags.contains(FontFlag::HAS_WIDE_OFFSETS) || needs_wide_offsets;
+            let mut flags = font.flags;
+            flags.set(FontFlag::HAS_WIDE_OFFSETS, has_wide_offsets);
+
             let mut writer = Writer::new(&mut buf, self.version);
             writer.write_character_id(font.id)?;
-            writer.write_u8(font.flags.bits())?;
+            writer.write_u8(flags.bits())?;
             writer.write_language(font.language)?;
             writer.write_u8(font.name.len() as u8)?;
             writer.output.write_all(font.name.as_bytes())?;
             writer.write_u16(num_glyphs as u16)?;
 
             // If there are no glyphs, then the following tables are omitted.
+            // Only CodeTableOffset is kept, and only if a layout follows it.
             if num_glyphs > 0 {
                 // OffsetTable size, plus CodeTableOffset size
                 let init_offset = if has_wide_offsets {
@@ -665,6 +672,15 @@ impl<W: Write> Writer<W> {
                     } else {
                         writer.write_u8(glyph.code as u8)?;
                     }
+                }
+            } else if font.layout.is_some() {
+                // The reader can't tell whether an empty font has
+                // a CodeTableOffset, and assumes it does. Without one,
+                // it would take the start of the layout for it.
+                if has_wide_offsets {
+                    writer.write_u32(4)?;
+                } else {
+                    writer.write_u16(2)?;
                 }
             }
 
