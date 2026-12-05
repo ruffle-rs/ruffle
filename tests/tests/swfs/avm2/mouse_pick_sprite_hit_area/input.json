@@ -228,5 +228,143 @@
       180
     ],
     "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      385,
+      180
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      385,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      385,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      445,
+      180
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      445,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      445,
+      180
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      145,
+      300
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      145,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      145,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      205,
+      300
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      205,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      205,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      265,
+      300
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      265,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      265,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseMove",
+    "pos": [
+      325,
+      300
+    ]
+  },
+  {
+    "type": "MouseDown",
+    "pos": [
+      325,
+      300
+    ],
+    "btn": "Left"
+  },
+  {
+    "type": "MouseUp",
+    "pos": [
+      325,
+      300
+    ],
+    "btn": "Left"
   }
 ]

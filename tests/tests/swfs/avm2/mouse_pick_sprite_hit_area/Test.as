@@ -63,6 +63,46 @@ public class Test extends Sprite {
         overlayE.hitArea = areaE;
         addChild(overlayE);
 
+        // F: like E, but the overlay is mouse-disabled and sits inside a
+        // mouse-enabled parent with no drawing of its own.
+        var areaF:Sprite = box("AreaF", 360, 120, 0x000000, 50, 120);
+        areaF.mouseEnabled = false;
+        areaF.visible = false;
+        addChild(areaF);
+        var parentF:Sprite = new Sprite();
+        parentF.name = "ParentF";
+        parentF.x = 360;
+        parentF.y = 120;
+        var overlayF:Sprite = box("OverlayF", 60, 0, 0x0000ff, 50, 120);
+        overlayF.mouseEnabled = false;
+        overlayF.hitArea = areaF;
+        parentF.addChild(overlayF);
+        addChild(parentF);
+
+        // G: like B, but the hitArea is inside a container that is never
+        // added to the stage. Positioned in that container's space, it covers
+        // the right half of the cell, while the overlay's own drawing covers
+        // the left half.
+        var containerG:Sprite = new Sprite();
+        var areaG:Sprite = box("AreaG", 180, 240, 0x000000, 50, 120);
+        containerG.addChild(areaG);
+        var overlayG:Sprite = box("OverlayG", 120, 240, 0x0000ff, 50, 120);
+        overlayG.hitArea = areaG;
+        addChild(overlayG);
+
+        // H: a child with a hitArea inside a parent without one. The parent's
+        // own drawing covers the whole cell; the child's drawing covers the
+        // left half and its invisible hitArea the right half.
+        var areaH:Sprite = box("AreaH", 300, 240, 0x000000, 50, 120);
+        areaH.mouseEnabled = false;
+        areaH.visible = false;
+        addChild(areaH);
+        var parentH:Sprite = box("ParentH", 240, 240, 0x00ff00);
+        var childH:Sprite = box("ChildH", 0, 0, 0x0000ff, 50, 120);
+        childH.hitArea = areaH;
+        parentH.addChild(childH);
+        addChild(parentH);
+
         // Report which area was clicked rather than the exact point, so the
         // expected output can be captured in Flash Player by clicking by hand.
         stage.addEventListener(MouseEvent.MOUSE_DOWN, function(e:MouseEvent):void {
@@ -80,7 +120,13 @@ public class Test extends Sprite {
         ["C child", 380, 20, 460, 100],
         ["D child", 140, 140, 220, 220],
         ["E hit area", 240, 120, 290, 240],
-        ["E drawing", 300, 120, 350, 240]
+        ["E drawing", 300, 120, 350, 240],
+        ["F hit area", 360, 120, 410, 240],
+        ["F drawing", 420, 120, 470, 240],
+        ["G drawing", 120, 240, 170, 360],
+        ["G hit area", 180, 240, 230, 360],
+        ["H child drawing", 240, 240, 290, 360],
+        ["H child hit area", 300, 240, 350, 360]
     ];
 
     private function areaAt(x:Number, y:Number):String {
