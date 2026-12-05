@@ -100,7 +100,26 @@ impl Twips {
     /// ```
     #[inline]
     pub fn from_pixels(pixels: f64) -> Self {
-        Self((pixels * Self::TWIPS_PER_PIXEL as f64) as i32)
+        fn clamp_to_i32(x: f64) -> i32 {
+            // Note: Similar to core::avm1::clamp
+            if x.is_nan() {
+                0
+            } else if x >= i32::MIN.into() && x <= i32::MAX.into() {
+                x as i32
+            } else {
+                i32::MIN
+            }
+        }
+        Self(clamp_to_i32(pixels * Self::TWIPS_PER_PIXEL as f64))
+    }
+
+    /// from_pixels for FP9 and below.
+    #[inline]
+    pub fn from_pixels_fp9(mut pixels: f64) -> Self {
+        if pixels.is_infinite() {
+            pixels = 0.0;
+        }
+        Self((pixels * Self::TWIPS_PER_PIXEL as f64) as i64 as i32)
     }
 
     /// Converts the given number of `pixels` into twips.
@@ -129,6 +148,11 @@ impl Twips {
     #[inline]
     pub fn to_pixels(self) -> f64 {
         f64::from(self.0) / Self::TWIPS_PER_PIXEL as f64
+    }
+
+    /// to_pixels for FP9 and below.
+    pub fn to_pixels_fp9(self) -> f64 {
+        (self.0 as f32 / Self::TWIPS_PER_PIXEL as f32) as f64
     }
 
     /// Truncates this twips to a pixel.
@@ -184,7 +208,7 @@ impl std::ops::Sub for Twips {
     type Output = Self;
     #[inline]
     fn sub(self, other: Self) -> Self {
-        Self(self.0 - other.0)
+        Self(i32::wrapping_sub(self.0, other.0))
     }
 }
 
