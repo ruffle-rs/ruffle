@@ -15,6 +15,7 @@ use crate::avm2::{Activation, Class, Error};
 use gc_arena::Gc;
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
+use std::num::NonZeroU16;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum ConstantValue {
@@ -60,6 +61,14 @@ struct OptValue<'gc> {
     // know that a `pushtrue` call will push `true`, represented by
     // `ConstantValue::True`.
     pub constant_value: Option<ConstantValue>,
+
+    // Whether this value is a numeric constant, and if it is, whether it is an
+    // integer that fits in an i32.
+    pub int32_constant: Option<bool>,
+
+    // If this value is the result of a `multiply` of two integers, the index
+    // of that op in the block being interpreted, plus one. See `use_as_int`.
+    pub integral_multiply: Option<NonZeroU16>,
 }
 impl<'gc> OptValue<'gc> {
     pub fn any() -> Self {
@@ -69,6 +78,18 @@ impl<'gc> OptValue<'gc> {
             contains_valid_unsigned: false,
             not_null: false,
             constant_value: None,
+            int32_constant: None,
+            integral_multiply: None,
+        }
+    }
+
+    // Returns true if Flash Player's JIT treats this value as a 32-bit integer
+    // when it is an operand of `multiply`: a value typed int or uint, or a
+    // constant that fits in an i32.
+    pub fn is_int32_operand(self, types: &Types<'gc>) -> bool {
+        match self.int32_constant {
+            Some(fits) => fits,
+            None => self.class == Some(types.int) || self.class == Some(types.uint),
         }
     }
 
@@ -363,6 +384,12 @@ impl<'gc> Stack<'gc> {
         self.0.push(value);
 
         Ok(())
+    }
+
+    fn forget_multiplies(&mut self) {
+        for value in &mut self.0 {
+            value.integral_multiply = None;
+        }
     }
 
     fn pop(&mut self, activation: &mut Activation<'_, 'gc>) -> Result<OptValue<'gc>, Error<'gc>> {
@@ -706,6 +733,7 @@ pub fn type_aware_optimize<'gc>(
             sets_local_0,
             &mut worklist,
             false,
+            method.is_interpreted(),
         )?;
     }
 
@@ -726,6 +754,7 @@ pub fn type_aware_optimize<'gc>(
                 sets_local_0,
                 &mut worklist,
                 true,
+                method.is_interpreted(),
             )?;
         }
     }
@@ -787,10 +816,14 @@ fn abstract_interpret_ops<'gc>(
     sets_local_0: bool,
     worklist: &mut Vec<usize>,
     do_optimize: bool,
+    is_interpreted: bool,
 ) -> Result<(), Error<'gc>> {
     let mut locals = initial_state.locals;
     let mut stack = initial_state.stack;
     let mut scope_stack = initial_state.scope_stack;
+
+    // `integral_multiply` is an index into this block.
+    stack.forget_multiplies();
 
     for (i, op) in ops.iter().enumerate() {
         if op.get().can_throw_error() {
@@ -834,6 +867,27 @@ fn abstract_interpret_ops<'gc>(
             };
         }
 
+        // Marks a value as being converted to an int or uint by the current op.
+        //
+        // NOTE: When the product of two integers is converted to an integer
+        // right away, Flash Player's JIT multiplies them as 32-bit integers
+        // instead of as Numbers. The result is different when the product is
+        // too large for a Number to hold exactly: the integer product keeps
+        // its low bits, like `multiply_i`. Content relies on this, for example
+        // in hashes written as `hash = (hash * prime) & 0xffffffff`.
+        // Code that Flash Player interprets, like script initializers, always
+        // multiplies as Numbers. So does the JIT when it knows the values of
+        // both operands, like two locals that were given constants, which
+        // isn't handled here.
+        macro_rules! use_as_int {
+            ($value:expr) => {{
+                let value: OptValue<'gc> = $value;
+                if do_optimize && let Some(index) = value.integral_multiply {
+                    ops[usize::from(index.get()) - 1].set(Op::MultiplyI);
+                }
+            }};
+        }
+
         match op.get() {
             Op::CoerceA => {
                 // This does actually inhibit optimizations in FP
@@ -870,6 +924,7 @@ fn abstract_interpret_ops<'gc>(
             }
             Op::CoerceI => {
                 let stack_value = stack.pop(activation)?;
+                use_as_int!(stack_value);
                 if stack_value.class == Some(types.int) || stack_value.contains_valid_integer {
                     optimize_op_to!(Op::Nop);
                 }
@@ -897,6 +952,7 @@ fn abstract_interpret_ops<'gc>(
             }
             Op::CoerceU => {
                 let stack_value = stack.pop(activation)?;
+                use_as_int!(stack_value);
                 if stack_value.class == Some(types.uint) || stack_value.contains_valid_unsigned {
                     optimize_op_to!(Op::Nop);
                 }
@@ -935,6 +991,7 @@ fn abstract_interpret_ops<'gc>(
             }
             Op::PushInt { value } => {
                 let mut new_value = OptValue::of_type(types.int);
+                new_value.int32_constant = Some(true);
                 new_value.contains_valid_integer = true;
                 if value >= 0 {
                     new_value.contains_valid_unsigned = true;
@@ -943,6 +1000,7 @@ fn abstract_interpret_ops<'gc>(
             }
             Op::PushUint { value } => {
                 let mut new_value = OptValue::of_type(types.uint);
+                new_value.int32_constant = Some(value <= (i32::MAX as u32));
                 new_value.contains_valid_unsigned = true;
                 if value <= (i32::MAX as u32) {
                     new_value.contains_valid_integer = true;
@@ -950,11 +1008,11 @@ fn abstract_interpret_ops<'gc>(
                 stack.push(activation, new_value)?;
             }
             Op::DecrementI => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::IncrementI => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::DecLocalI { index } => {
@@ -982,22 +1040,22 @@ fn abstract_interpret_ops<'gc>(
                 stack.push_class(activation, types.number)?;
             }
             Op::AddI => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::SubtractI => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::MultiplyI => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::NegateI => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::Add { .. } => {
@@ -1039,9 +1097,19 @@ fn abstract_interpret_ops<'gc>(
                 stack.push_class(activation, types.number)?;
             }
             Op::Multiply => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
-                stack.push_class(activation, types.number)?;
+                let value2 = stack.pop(activation)?;
+                let value1 = stack.pop(activation)?;
+
+                let mut new_value = OptValue::of_type(types.number);
+                if !is_interpreted
+                    && value1.is_int32_operand(types)
+                    && value2.is_int32_operand(types)
+                {
+                    // A block too long for the index to fit is left alone.
+                    new_value.integral_multiply =
+                        u16::try_from(i + 1).ok().and_then(NonZeroU16::new);
+                }
+                stack.push(activation, new_value)?;
             }
             Op::Divide => {
                 stack.pop(activation)?;
@@ -1054,41 +1122,43 @@ fn abstract_interpret_ops<'gc>(
                 stack.push_class(activation, types.number)?;
             }
             Op::BitNot => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::BitAnd => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::BitOr => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::BitXor => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::LShift => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::RShift => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::URShift => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.uint)?;
             }
-            Op::PushDouble { .. } => {
-                stack.push_class(activation, types.number)?;
+            Op::PushDouble { value } => {
+                let mut new_value = OptValue::of_type(types.number);
+                new_value.int32_constant = Some(value == f64::from(value as i32));
+                stack.push(activation, new_value)?;
             }
             Op::PushNamespace { .. } => {
                 stack.push_class_not_null(activation, types.namespace)?;
@@ -1282,7 +1352,9 @@ fn abstract_interpret_ops<'gc>(
                 stack.pop(activation)?;
             }
             Op::Dup => {
-                let stack_value = stack.pop(activation)?;
+                let mut stack_value = stack.pop(activation)?;
+                // With two uses, the multiply can't be changed for one of them.
+                stack_value.integral_multiply = None;
                 stack.push(activation, stack_value)?;
                 stack.push(activation, stack_value)?;
             }
@@ -1297,7 +1369,8 @@ fn abstract_interpret_ops<'gc>(
                 locals.set(index as usize, value);
             }
             Op::SetLocal { index } => {
-                let stack_value = stack.pop(activation)?;
+                let mut stack_value = stack.pop(activation)?;
+                stack_value.integral_multiply = None;
                 locals.set(index as usize, stack_value);
             }
             Op::GetLocal { index } => {
@@ -1514,6 +1587,10 @@ fn abstract_interpret_ops<'gc>(
 
                 vtable.set_slot_class(activation.gc(), slot_id, value_class);
 
+                if resolved_value_class.is_some_and(|c| c.is_builtin_int() || c.is_builtin_uint()) {
+                    use_as_int!(set_value);
+                }
+
                 // Skip the coercion when possible
                 if set_value.matches_type(resolved_value_class) {
                     optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
@@ -1620,6 +1697,12 @@ fn abstract_interpret_ops<'gc>(
 
                             vtable.set_slot_class(activation.gc(), slot_id, value_class);
 
+                            if resolved_value_class
+                                .is_some_and(|c| c.is_builtin_int() || c.is_builtin_uint())
+                            {
+                                use_as_int!(set_value);
+                            }
+
                             if set_value.matches_type(resolved_value_class) {
                                 optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
                             } else if resolved_value_class.is_some_and(|c| c.is_builtin_int()) {
@@ -1675,6 +1758,12 @@ fn abstract_interpret_ops<'gc>(
                             let resolved_value_class = value_class.get_class(activation)?;
 
                             vtable.set_slot_class(activation.gc(), slot_id, value_class);
+
+                            if resolved_value_class
+                                .is_some_and(|c| c.is_builtin_int() || c.is_builtin_uint())
+                            {
+                                use_as_int!(set_value);
+                            }
 
                             if set_value.matches_type(resolved_value_class) {
                                 optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
@@ -1855,6 +1944,7 @@ fn abstract_interpret_ops<'gc>(
                 let stack_value = stack.pop(activation)?;
 
                 if !multiname.has_lazy_component() {
+                    let mut int_args = vec![];
                     let opt_result = optimize_call_property(
                         activation,
                         types,
@@ -1862,7 +1952,11 @@ fn abstract_interpret_ops<'gc>(
                         stack_value,
                         &args,
                         true,
+                        &mut int_args,
                     )?;
+                    for arg in int_args {
+                        use_as_int!(arg);
+                    }
 
                     if let Some((new_op, return_type)) = opt_result {
                         optimize_op_to!(new_op);
@@ -1894,6 +1988,7 @@ fn abstract_interpret_ops<'gc>(
                 let stack_value = stack.pop(activation)?;
 
                 if !multiname.has_lazy_component() {
+                    let mut int_args = vec![];
                     let opt_result = optimize_call_property(
                         activation,
                         types,
@@ -1901,7 +1996,11 @@ fn abstract_interpret_ops<'gc>(
                         stack_value,
                         &args,
                         false,
+                        &mut int_args,
                     )?;
+                    for arg in int_args {
+                        use_as_int!(arg);
+                    }
 
                     if let Some((new_op, _)) = opt_result {
                         optimize_op_to!(new_op);
@@ -2036,31 +2135,31 @@ fn abstract_interpret_ops<'gc>(
             | Op::BkptLine { .. }
             | Op::Timestamp => {}
             Op::Si8 | Op::Si16 | Op::Si32 => {
-                stack.pop(activation)?;
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
+                use_as_int!(stack.pop(activation)?);
             }
             Op::Li8 | Op::Li16 => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 let mut value = OptValue::of_type(types.int);
                 value.contains_valid_integer = true;
                 stack.push(activation, value)?;
             }
             Op::Li32 => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.int)?;
             }
             Op::Sxi1 | Op::Sxi8 | Op::Sxi16 => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 let mut value = OptValue::of_type(types.int);
                 value.contains_valid_integer = true;
                 stack.push(activation, value)?;
             }
             Op::Sf32 | Op::Sf64 => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.pop(activation)?;
             }
             Op::Lf32 | Op::Lf64 => {
-                stack.pop(activation)?;
+                use_as_int!(stack.pop(activation)?);
                 stack.push_class(activation, types.number)?;
             }
 
@@ -2070,6 +2169,9 @@ fn abstract_interpret_ops<'gc>(
             }
             Op::ReturnValue { return_type } => {
                 let stack_value = stack.pop(activation)?;
+                if return_type == Some(types.int) || return_type == Some(types.uint) {
+                    use_as_int!(stack_value);
+                }
 
                 if stack_value.matches_type(return_type) {
                     optimize_op_to!(Op::ReturnValue { return_type: None });
@@ -2325,6 +2427,7 @@ fn optimize_call_property<'gc>(
     stack_value: OptValue<'gc>,
     passed_args: &[OptValue<'gc>],
     push_return_value: bool,
+    int_args: &mut Vec<OptValue<'gc>>,
 ) -> Result<Option<(Op<'gc>, Option<Class<'gc>>)>, Error<'gc>> {
     let num_args = passed_args.len() as u32;
 
@@ -2352,6 +2455,14 @@ fn optimize_call_property<'gc>(
                     push_return_value,
                 )?;
 
+                // The arguments for parameters typed int or uint are converted
+                // by the call.
+                for (arg, param) in passed_args.iter().zip(method.resolved_param_config()) {
+                    if param.param_type == Some(types.int) || param.param_type == Some(types.uint) {
+                        int_args.push(*arg);
+                    }
+                }
+
                 let return_type = method.resolved_return_type();
                 return Ok(Some((result_op, return_type)));
             }
@@ -2374,8 +2485,10 @@ fn optimize_call_property<'gc>(
                                 called_class,
                             ))
                         } else if called_class == types.int {
+                            int_args.push(passed_args[0]);
                             Some((Op::CoerceISwapPop, types.int))
                         } else if called_class == types.uint {
+                            int_args.push(passed_args[0]);
                             Some((Op::CoerceUSwapPop, types.uint))
                         } else if called_class == types.number {
                             Some((Op::CoerceDSwapPop, types.number))

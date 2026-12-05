@@ -1,0 +1,56 @@
+// In the script initializer
+(int * int) & mask: 1249491088
+var int = int * int: 1249491088
+// Converted to an integer right away
+(int * int) & mask: 1249491087
+(int * int) | 0: 1249491087
+(int * int) ^ 0: 1249491087
+(int * int) >> 0: 1249491087
+(int * int) >>> 0: 1249491087
+(int * int) << 0: 1249491087
+~(int * int): -1249491088
+int(int * int): 1249491087
+uint(int * int): 1249491087
+var int = int * int: 1249491087
+var uint = int * int: 1249491087
+(uint * uint) & mask: -897992561
+(uint * int) | 0: -897992561
+var uint = uint * uint: 3396974735
+(int * literal) | 0: 1249491087
+(literal * int) | 0: 1249491087
+(int * negative literal) | 0: -1249491087
+(int * Number literal) | 0: 1249491087
+(int * fractional literal) | 0: -1981278760
+(int * large uint literal) | 0: 1679088640
+(int * large Number literal) | 0: 1861152768
+mask & (int * int): 1249491087
+// Stored to a typed property
+int field = int * int: 1249491087
+uint field = int * int: 1249491087
+Number field = int * int: 35709398730520720
+static int = int * int: 1249491087
+int parameter: 1249491087
+int return: 1249491087
+Number return: 35709398730520720
+// Not two integers, or not converted right away
+(Number * int) | 0: 1249491088
+(untyped * int) | 0: 1249491088
+(int * int + int) & mask: 1249503432
+(int * int * int) | 0: -546494032
+(-(int * int)) | 0: -1249491088
+int * int as Number: 35709398730520720
+var Number = int * int: 35709398730520720
+// In a loop
+hash step 0: 957132539
+hash step 1: 2499223986
+hash step 2: 218746724
+hash step 3: 3782306881
+generator step 0: 231794736
+generator step 1: 1305586880
+generator step 2: 1634287104
+generator step 3: 2125698560
+multiply-only generator step 0: 231782385
+multiply-only generator step 1: 1867497373
+multiply-only generator step 2: 1103391705
+multiply-only generator step 3: 1549011301
+done
