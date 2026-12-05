@@ -15,9 +15,11 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 /// id follows, stream 0.
 pub const CONNECTION_FLOW: &[u8] = b"\x00TC\x04\x00";
 
-/// A hello goes unanswered this many times before the handshake is given up.
-const HELLO_TRIES: u32 = 11;
-/// The wait before a hello is repeated grows by this much each time.
+/// A handshake that hasn't finished this long after it began is given up, as
+/// in AIR.
+const HANDSHAKE_LIFE: Millis = 95_000;
+/// The wait before a hello or keying message is repeated grows by this much
+/// each time.
 const HELLO_INTERVAL: Millis = 1_500;
 /// A cookie handed to an initiator is good for this long.
 const COOKIE_LIFE: Millis = 95_000;
@@ -129,6 +131,8 @@ struct Handshake {
     addresses: Vec<SocketAddr>,
     tries: u32,
     next_try: Millis,
+    /// When the handshake is given up.
+    deadline: Millis,
     keying: Option<Keying>,
 }
 
@@ -402,6 +406,7 @@ impl Connection {
             addresses,
             tries: 0,
             next_try: now,
+            deadline: now.saturating_add(HANDSHAKE_LIFE),
             keying: None,
         });
         self.handle_timeout(now);
@@ -491,8 +496,7 @@ impl Connection {
                 index += 1;
                 continue;
             }
-            handshake.tries += 1;
-            if handshake.tries > HELLO_TRIES {
+            if now >= handshake.deadline {
                 let handshake = self.handshakes.remove(index);
                 match handshake.target {
                     Target::Server => self.events.push_back(Event::Failed),
@@ -503,7 +507,10 @@ impl Connection {
                 }
                 continue;
             }
-            handshake.next_try = now.saturating_add(HELLO_INTERVAL * Millis::from(handshake.tries));
+            handshake.tries += 1;
+            handshake.next_try = now
+                .saturating_add(HELLO_INTERVAL * Millis::from(handshake.tries))
+                .min(handshake.deadline);
             if let Some(keying) = &handshake.keying {
                 self.out
                     .push_back((keying.address, keying.datagram.clone()));
@@ -694,7 +701,7 @@ impl Connection {
 
         let handshake = &mut self.handshakes[index];
         handshake.tries = 1;
-        handshake.next_try = now.saturating_add(HELLO_INTERVAL);
+        handshake.next_try = now.saturating_add(HELLO_INTERVAL).min(handshake.deadline);
         handshake.keying = Some(Keying {
             near_id,
             address: from,
@@ -1057,6 +1064,35 @@ mod tests {
             }
             Ok(())
         })
+    }
+
+    #[test]
+    fn an_unanswered_connection_repeats_its_hello_then_fails_as_air_does() {
+        let server: SocketAddr = "203.0.113.1:1935".parse().unwrap();
+        let mut connection = Connection::new(config(), server, counting(), 0).unwrap();
+        let mut hellos = vec![];
+        let mut failed = None;
+        let mut now = 0;
+        while failed.is_none() && now <= 200_000 {
+            connection.handle_timeout(now);
+            while connection.poll_transmit().is_some() {
+                hellos.push(now);
+            }
+            while let Some(event) = connection.poll_event() {
+                if event == Event::Failed {
+                    failed = Some(now);
+                }
+            }
+            now = connection.next_timeout(now + 1);
+        }
+        // The times AIR 29 sends its hellos at, and gives up at, when nothing answers.
+        assert_eq!(
+            hellos,
+            [
+                0, 1_500, 4_500, 9_000, 15_000, 22_500, 31_500, 42_000, 54_000, 67_500, 82_500
+            ]
+        );
+        assert_eq!(failed, Some(95_000));
     }
 
     #[test]
