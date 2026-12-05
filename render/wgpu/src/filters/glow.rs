@@ -205,9 +205,9 @@ impl GlowFilter {
                     f32::from(filter.color.a) / 255.0,
                 ],
                 strength: filter.strength.to_f32(),
-                inner: if filter.is_inner() { 1 } else { 0 },
-                knockout: if filter.is_knockout() { 1 } else { 0 },
-                composite_source: if filter.composite_source() { 1 } else { 0 },
+                inner: filter.is_inner() as u32,
+                knockout: filter.is_knockout() as u32,
+                composite_source: filter.composite_source() as u32,
             }]));
         staging_belt
             .write_buffer(draw_encoder, &self.vertex_buffer, 0, self.vertices_size)

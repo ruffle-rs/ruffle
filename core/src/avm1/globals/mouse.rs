@@ -25,7 +25,7 @@ pub fn show_mouse<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let was_visible = activation.context.ui.mouse_visible();
     activation.context.ui.set_mouse_visible(true);
-    Ok(if was_visible { 0 } else { 1 }.into())
+    Ok((!was_visible as u8).into())
 }
 
 pub fn hide_mouse<'gc>(
@@ -35,7 +35,7 @@ pub fn hide_mouse<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let was_visible = activation.context.ui.mouse_visible();
     activation.context.ui.set_mouse_visible(false);
-    Ok(if was_visible { 0 } else { 1 }.into())
+    Ok((!was_visible as u8).into())
 }
 
 fn set_trailer<'gc>(

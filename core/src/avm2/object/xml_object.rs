@@ -672,7 +672,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         last_index: u32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<u32, Error<'gc>> {
-        Ok(if last_index == 0 { 1 } else { 0 })
+        Ok((last_index == 0) as u32)
     }
 
     fn get_enumerant_value(

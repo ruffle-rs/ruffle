@@ -1787,15 +1787,8 @@ impl ShaderProgram {
 
         let vertex_position_location = gl.get_attrib_location(&program, "position") as u32;
         let vertex_color_location = gl.get_attrib_location(&program, "color") as u32;
-        let num_vertex_attributes = if vertex_position_location != 0xffff_ffff {
-            1
-        } else {
-            0
-        } + if vertex_color_location != 0xffff_ffff {
-            1
-        } else {
-            0
-        };
+        let num_vertex_attributes = (vertex_position_location != 0xffff_ffff) as u32
+            + (vertex_color_location != 0xffff_ffff) as u32;
 
         Ok(ShaderProgram {
             program,

@@ -224,12 +224,10 @@ impl BevelFilter {
                 strength: filter.strength.to_f32(),
                 bevel_type: if filter.is_on_top() {
                     2
-                } else if filter.is_inner() {
-                    1
                 } else {
-                    0
+                    filter.is_inner() as u32
                 },
-                knockout: if filter.is_knockout() { 1 } else { 0 },
+                knockout: filter.is_knockout() as u32,
                 composite_source: 1,
             }]));
         staging_belt

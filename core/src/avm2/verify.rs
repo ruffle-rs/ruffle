@@ -76,7 +76,7 @@ pub fn verify_method<'gc>(
         return Err(make_error_1107(activation));
     }
 
-    if (max_locals as usize) < 1 + param_count + if method.is_variadic() { 1 } else { 0 } {
+    if (max_locals as usize) < 1 + param_count + method.is_variadic() as usize {
         // This matches FP's error message
         return Err(make_error_1025(activation, 1 + param_count as u32));
     }
