@@ -1,0 +1,47 @@
+posting then publish: G:027f0221050017dea7770f7ecff7ab3c20506546129e96bdeba2f544bb8e5414eb79786122210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e610004157075620517706f7374
+posting then publish (without): G:027f0221050017dea7770f7ecff7ab3c20506546129e96bdeba2f544bb8e5414eb79786122210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e6100
+posting then publish (authorizations): 04157075620517706f7374
+publish then posting: G:027f0221050017dea7770f7ecff7ab3c20506546129e96bdeba2f544bb8e5414eb79786122210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e610004157075620517706f7374
+publish then posting (without): G:027f0221050017dea7770f7ecff7ab3c20506546129e96bdeba2f544bb8e5414eb79786122210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e6100
+publish then posting (authorizations): 04157075620517706f7374
+everything: G:027f02010101032305733277038ef3881d2d6607b0deb33b09b15dda6c14ab35e653c44f3c14bac5075f82230773313f5b29d38ecfc4f6bd0f43a1be54ae82bb7ee3d7c27d93f9bfa34488294a9236020e61011b00070ae00000fe7530210b0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef04157075620517706f7374
+everything (without): G:027f02010101032305733277038ef3881d2d6607b0deb33b09b15dda6c14ab35e653c44f3c14bac5075f82230773313f5b29d38ecfc4f6bd0f43a1be54ae82bb7ee3d7c27d93f9bfa34488294a9236020e61011b00070ae00000fe7530210b0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+everything (authorizations): 04157075620517706f7374
+mixed additions: G:027f02210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e6100070ae00000fe7530070ae000000104d2210b0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef210bffeeddccbbaa99887766554433221100ffeeddccbbaa998877665544332211000517706f7374
+mixed additions (without): G:027f02210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e6100070ae00000fe7530070ae000000104d2210b0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef210bffeeddccbbaa99887766554433221100ffeeddccbbaa99887766554433221100
+mixed additions (authorizations): 0517706f7374
+password cleared with null: G:027f02020e6100
+password cleared with null (without): G:027f02020e6100
+password cleared with null (authorizations): 
+password set to empty: G:027f02020e6100
+password set to empty (without): G:027f02020e6100
+password set to empty (authorizations): 
+empty salt: G:027f02210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e61000517706f7374
+empty salt (without): G:027f02210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b020e6100
+empty salt (authorizations): 0517706f7374
+ipv6 multicast: G:027f02020e6100130aff0200000000000000000000000000017530
+ipv6 multicast (without): G:027f02020e6100130aff0200000000000000000000000000017530
+ipv6 multicast (authorizations): 
+port as text: G:027f02020e6100070ae00000fe7530
+port as text (without): G:027f02020e6100070ae00000fe7530
+port as text (authorizations): 
+version 1 with settings: G:0103210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b010c020e61011b000517706f7374
+version 1 with settings (without): G:0103210772231043bc1807e6f740b235eb7511ecb33255a6a375435631196de8a9750d4b010c020e61011b00
+version 1 with settings (authorizations): 0517706f7374
+version 3: no error, G:027f03020e6100
+version 0: no error, G:020e6100
+makeUnique: 84 chars, starts G:027f02020e61210e, ends 00
+makeUnique twice differs: true
+empty name: ArgumentError #0: Name can not be empty
+null name: ArgumentError #0: Name can not be empty
+no arguments: ArgumentError #1063: Error #1063: Argument count mismatch on flash.net::GroupSpecifier(). Expected 1, got 0.
+bad multicast address: ArgumentError #0: Invalid address
+multicast without port: ArgumentError #0: Invalid address
+short peer id: no error, G:027f02020e6100030babcd
+peer id not hex: no error, G:027f02020e6100210bzz23456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+encodePostingAuthorization(null): TypeError #2007: Error #2007: Parameter value must be non-null.
+encodePostingAuthorization empty: no error, 0117
+encodeIPMulticastAddressSpec with source: no error, 0b0ae00000fe75300a000001
+encodeIPMulticastAddressSpec joined: no error, 070ae00000fe7530
+upper case peer id: no error, 210b0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+TEST DONE
