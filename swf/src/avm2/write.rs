@@ -365,8 +365,11 @@ impl<W: Write> Writer<W> {
     fn write_metadata(&mut self, metadata: &Metadata) -> Result<()> {
         self.write_index(metadata.name)?;
         self.write_u30(metadata.items.len() as u32)?;
+        // All the keys come first, followed by all the values.
         for item in &metadata.items {
             self.write_index(item.key)?;
+        }
+        for item in &metadata.items {
             self.write_index(item.value)?;
         }
         Ok(())
@@ -981,6 +984,52 @@ pub mod tests {
         assert_eq!(write(2), &[2, 0, 0]);
         assert_eq!(write(77777), &[0b1101_0001, 0b0010_1111, 0b0000_0001]);
         assert_eq!(write(-77777), &[0b0010_1111, 0b1101_0000, 0b1111_1110]);
+    }
+
+    #[test]
+    fn write_metadata_with_multiple_items() {
+        let metadata = Metadata {
+            name: Index::new(1),
+            items: vec![
+                MetadataItem {
+                    key: Index::new(2),
+                    value: Index::new(4),
+                },
+                MetadataItem {
+                    key: Index::new(3),
+                    value: Index::new(5),
+                },
+            ],
+        };
+
+        let mut out = vec![];
+        Writer::new(&mut out).write_metadata(&metadata).unwrap();
+        assert_eq!(out, [1, 2, 2, 3, 4, 5]);
+
+        let abc_file = AbcFile {
+            major_version: 46,
+            minor_version: 16,
+            constant_pool: ConstantPool {
+                ints: vec![],
+                uints: vec![],
+                doubles: vec![],
+                strings: vec![vec![b's']; 5],
+                namespaces: vec![],
+                namespace_sets: vec![],
+                multinames: vec![],
+            },
+            methods: vec![],
+            metadata: vec![metadata],
+            instances: vec![],
+            classes: vec![],
+            scripts: vec![],
+            method_bodies: vec![],
+        };
+
+        let mut out = vec![];
+        Writer::new(&mut out).write(abc_file.clone()).unwrap();
+        let read = crate::avm2::read::Reader::new(&out).read().unwrap();
+        assert_eq!(read, abc_file);
     }
 
     #[test]
