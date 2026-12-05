@@ -4823,6 +4823,7 @@ dependencies = [
  "ruffle_common",
  "ruffle_macros",
  "ruffle_render",
+ "ruffle_rtmfp",
  "ruffle_video",
  "ruffle_wstr",
  "scopeguard",

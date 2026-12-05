@@ -40,8 +40,19 @@ pub struct AcceptedSocket {
 /// An event from a datagram socket.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DatagramEvent {
-    /// A datagram was received.
-    Received { from: SocketAddr, data: Vec<u8> },
+    /// The socket was opened.
+    Opened {
+        /// The address the host resolved to.
+        remote: SocketAddr,
+        /// The local addresses the socket can be reached at.
+        local: Vec<SocketAddr>,
+    },
+    /// The socket could not be opened, or is not allowed.
+    Failed,
+    Received {
+        from: SocketAddr,
+        data: Vec<u8>,
+    },
 }
 
 /// Attempt to convert a relative URL into an absolute URL, using the base URL
@@ -354,6 +365,25 @@ pub trait NavigatorBackend: Any {
     /// Changing http -> https for example. This function may alter any part of the
     /// URL (generally only if configured to do so by the user).
     fn pre_process_url(&self, url: Url) -> Url;
+
+    /// Opens a datagram socket for communicating with `host` and with the peers
+    /// it introduces (an RTMFP server and its peers).
+    ///
+    /// [DatagramEvent::Opened] or [DatagramEvent::Failed] is sent first, then
+    /// a [DatagramEvent::Received] for every received datagram. Datagrams
+    /// taken from `outgoing` are sent to the address paired with them.
+    ///
+    /// When the Sender of `outgoing` is dropped then this task should end,
+    /// after sending what is still queued.
+    fn open_datagram_socket(
+        &mut self,
+        _host: String,
+        _port: u16,
+        _outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) {
+        let _ = events.try_send(DatagramEvent::Failed);
+    }
 
     /// Binds a datagram socket to a local address (port 0 for any free port)
     /// and returns the address it was bound to, or `None` if it can't be bound

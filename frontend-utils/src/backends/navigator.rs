@@ -341,6 +341,65 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
         url
     }
 
+    fn open_datagram_socket(
+        &mut self,
+        host: String,
+        port: u16,
+        outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) {
+        let addr = format!("{host}:{port}");
+        let is_allowed = self.socket_allowed.contains(&addr);
+        let socket_mode = self.socket_mode;
+        let interface = self.interface.clone();
+
+        let future = Box::pin(async move {
+            let allowed = match (is_allowed, socket_mode) {
+                (false, SocketMode::Allow) | (true, _) => true,
+                (false, SocketMode::Deny) => {
+                    tracing::warn!(
+                        "SWF tried to open a datagram socket, but opening a socket is not allowed"
+                    );
+                    false
+                }
+                (false, SocketMode::Ask) => interface.confirm_socket(&host, port).await,
+            };
+
+            // Resolve the host to an IPv4 address, bind a socket, and find the local
+            // address that routes to it, which peers on the same network can use.
+            let opened = async {
+                if !allowed {
+                    return None;
+                }
+                let remote = tokio::net::lookup_host((host.as_str(), port))
+                    .await
+                    .ok()?
+                    .find(|address| address.is_ipv4())?;
+                let socket = UdpSocket::bind("0.0.0.0:0").await.ok()?;
+                let probe = UdpSocket::bind("0.0.0.0:0").await.ok()?;
+                probe.connect(remote).await.ok()?;
+                let mut local = probe.local_addr().ok()?;
+                local.set_port(socket.local_addr().ok()?.port());
+                Some((socket, remote, local))
+            };
+            let Some((socket, remote, local)) = opened.await else {
+                warn!("Failed to open a datagram socket for {}:{}", host, port);
+                let _ = events.send(DatagramEvent::Failed).await;
+                return;
+            };
+            let opened = DatagramEvent::Opened {
+                remote,
+                local: vec![local],
+            };
+            if events.send(opened).await.is_err() {
+                return;
+            }
+            forward_datagrams(socket, outgoing, events).await;
+        });
+
+        tokio::spawn(future);
+    }
+
     fn bind_datagram_socket(
         &mut self,
         address: SocketAddr,
