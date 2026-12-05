@@ -91,13 +91,48 @@ pub fn local_shared_object_key(
     let prefix = if name.contains('/') { "#" } else { "" };
     let full_name = format!("{movie_host}/{local_path}/{prefix}{name}");
 
-    // Avoid any paths with `..` to prevent SWFs from crawling the file system on desktop.
-    // Flash will generally fail to save shared objects with a path component starting with `.`,
-    // so let's disallow them altogether.
-    if full_name.split('/').any(|s| s.starts_with('.')) {
-        tracing::error!("SharedObject.get_local: Invalid path with .. segments");
+    // Avoid paths with `.` or `..` components to prevent SWFs from crawling the file
+    // system on desktop. Dot-prefixed directory names such as `.config` are valid.
+    if full_name.split('/').any(|s| s == "." || s == "..") {
+        tracing::error!("SharedObject.get_local: Invalid path with . or .. segments");
         return None;
     }
 
     Some(full_name)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::local_shared_object_key;
+
+    #[test]
+    fn allows_dot_prefixed_movie_directories() {
+        let key = local_shared_object_key(
+            "file:///home/user/.local/share/ruffle/game.swf",
+            "score",
+            None,
+            false,
+        );
+
+        assert_eq!(
+            key.as_deref(),
+            Some("localhost/home/user/.local/share/ruffle/game.swf/score")
+        );
+    }
+
+    #[test]
+    fn rejects_traversal_name_components() {
+        for name in [".", "..", "../score", "foo/../../score"] {
+            assert!(
+                local_shared_object_key(
+                    "file:///home/user/.local/share/ruffle/game.swf",
+                    name,
+                    None,
+                    false,
+                )
+                .is_none(),
+                "name {name:?} should be rejected"
+            );
+        }
+    }
 }
