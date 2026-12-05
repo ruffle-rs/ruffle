@@ -14,13 +14,14 @@ workspace = true
 [dependencies]
 clap = { workspace = true }
 futures = { workspace = true }
-ruffle_core = { path = "../core", features = ["default_font"] }
+ruffle_core = { path = "../core", features = ["default_font", "audio"] }
 ruffle_render_wgpu = { path = "../render/wgpu", features = ["clap"] }
 image = { workspace = true, features = ["png"] }
 walkdir = { workspace = true }
 indicatif = { workspace = true }
 rayon = { workspace = true }
 anyhow = { workspace = true }
+hound = "3.5.1"
 
 [features]
 avm2_debug = ["ruffle_core/avm2_debug"]
