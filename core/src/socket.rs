@@ -199,6 +199,24 @@ impl<'gc> Sockets<'gc> {
         }
     }
 
+    /// Sends the data written to a socket since it was last flushed.
+    pub fn flush(&self, handle: SocketHandle) {
+        if let Some(socket) = self.sockets.get(handle) {
+            Self::flush_socket(socket);
+        }
+    }
+
+    fn flush_socket(socket: &Socket<'gc>) {
+        if let SocketKind::Avm2(target) = socket.target {
+            let data = std::mem::take(&mut *target.write_buffer());
+            if !data.is_empty()
+                && let Err(e) = socket.sender.borrow().try_send(data)
+            {
+                tracing::error!("Failed to send data to socket: {:?}", e);
+            }
+        }
+    }
+
     pub fn update_sockets(context: &mut UpdateContext<'gc>) {
         let mut actions = vec![];
 
@@ -393,6 +411,14 @@ impl<'gc> Sockets<'gc> {
                         }
                     }
                 }
+            }
+        }
+
+        // Flash Player also sends unflushed data between frames, including
+        // what the handlers above wrote.
+        for socket in context.sockets.sockets.values() {
+            if socket.connected.get() {
+                Self::flush_socket(socket);
             }
         }
     }
