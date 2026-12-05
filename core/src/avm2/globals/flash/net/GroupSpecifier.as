@@ -90,8 +90,11 @@ package flash.net {
             }
             var hex:String = "";
             for each (var part:String in parts) {
-                if (!(/^[0-9]{1,3}$/.test(part)) || int(part) > 255) {
+                if (!(/^[0-9]+$/.test(part))) {
                     return null;
+                }
+                if (Number(part) > 255) {
+                    throw new RangeError();
                 }
                 hex += hexByte(int(part));
             }
@@ -99,6 +102,15 @@ package flash.net {
         }
 
         private static function parseIPv6(text:String):String {
+            // An IPv4 address at the end fills the last two groups.
+            var lastColon:int = text.lastIndexOf(":");
+            if (text.indexOf(".", lastColon) != -1) {
+                var ipv4:String = parseIPv4(text.substr(lastColon + 1));
+                if (ipv4 == null) {
+                    return null;
+                }
+                text = text.substr(0, lastColon + 1) + ipv4.substr(0, 4) + ":" + ipv4.substr(4);
+            }
             var halves:Array = text.split("::");
             if (halves.length > 2) {
                 return null;
@@ -124,10 +136,15 @@ package flash.net {
             return hex;
         }
 
+        // NOTE: Flash Player also accepts some malformed addresses that this
+        // rejects, such as "1.2.3.4.5", "1.2.3.4a", "g::1", or an IPv6
+        // address with a zone ID ("fe80::1%en0"), and encodes them in ways
+        // that aren't consistent enough to match.
         private static function parseIP(text:String):String {
             if (text == null) {
                 return null;
             }
+            text = text.replace(/^\s+|\s+$/g, "");
             if (text.charAt(0) == "[" && text.charAt(text.length - 1) == "]") {
                 text = text.substr(1, text.length - 2);
             }
@@ -162,9 +179,12 @@ package flash.net {
                 address = address.substr(0, colon);
             }
             var addressHex:String = parseIP(address);
-            var portNumber:Number = Number(port);
-            if (addressHex == null || isNaN(portNumber) || portNumber < 0 || portNumber > 65535) {
+            if (addressHex == null) {
                 throw new ArgumentError("Invalid address");
+            }
+            var portNumber:int = int(port);
+            if (portNumber > 65535 || portNumber <= -256) {
+                throw new RangeError();
             }
             var sourceHex:String = "";
             if (source != null) {
@@ -173,7 +193,8 @@ package flash.net {
                     throw new ArgumentError("Invalid address");
                 }
             }
-            var portHex:String = hexByte(int(portNumber) >> 8) + hexByte(int(portNumber));
+            // NOTE: Flash Player keeps only the low byte of a negative port.
+            var portHex:String = portNumber < 0 ? "00" + hexByte(portNumber) : hexByte(portNumber >> 8) + hexByte(portNumber);
             return option(0x0a, addressHex + portHex + sourceHex);
         }
 

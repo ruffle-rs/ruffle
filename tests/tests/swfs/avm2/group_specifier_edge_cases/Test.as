@@ -112,4 +112,27 @@ attempt("encodeIPMulticastAddressSpec with source", function():* { return GroupS
 attempt("encodeIPMulticastAddressSpec joined", function():* { return GroupSpecifier.encodeIPMulticastAddressSpec("224.0.0.254:30000"); });
 attempt("upper case peer id", function():* { return GroupSpecifier.encodeBootstrapPeerIDSpec("0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF"); });
 
+// Addresses and ports.
+var encode:Function = GroupSpecifier.encodeIPMulticastAddressSpec;
+attempt("ipv4 in ipv6", function():* { return encode("::ffff:1.2.3.4", 30000); });
+attempt("ipv4 in ipv6, joined", function():* { return encode("[::ffff:1.2.3.4]:30000"); });
+attempt("ipv4 in ipv6, upper case", function():* { return encode("::FFFF:1.2.3.4", 30000); });
+attempt("ipv4 in ipv6, prefix", function():* { return encode("64:ff9b::192.0.2.1", 30000); });
+attempt("ipv4 in ipv6, no prefix", function():* { return encode("::1.2.3.4", 30000); });
+attempt("ipv4 in ipv6 as source", function():* { return encode("ff02::1", 30000, "::ffff:1.2.3.4"); });
+attempt("ipv4 part over 255", function():* { return encode("256.1.1.1", 30000); });
+attempt("ipv4 part over 255 in ipv6", function():* { return encode("::ffff:256.2.3.4", 30000); });
+attempt("ipv4 with leading zeros", function():* { return encode("001.002.003.004", 30000); });
+attempt("ipv4 with three parts", function():* { return encode("1.2.3", 30000); });
+attempt("ipv6 with two ::", function():* { return encode("1::2::3", 30000); });
+attempt("ipv6 all zero", function():* { return encode("::", 30000); });
+attempt("ipv6 full", function():* { return encode("1:2:3:4:5:6:7:8", 30000); });
+attempt("ipv6 too long", function():* { return encode("1:2:3:4:5:6:7:8:9", 30000); });
+attempt("spaces around address", function():* { return encode(" 1.2.3.4 ", 30000); });
+attempt("spaces around ipv6", function():* { return encode(" ::1 ", 30000); });
+attempt("host name", function():* { return encode("localhost", 30000); });
+for each (var port:* in [0, 255, 256, 65535, 65536, -1, -255, -256, 1.5, 2.9, -0.5, "", "abc", "80abc", " 80", "0x10", "1e3", NaN, true]) {
+    attempt("port " + port, function():* { return encode("1.2.3.4", port); });
+}
+
 trace("TEST DONE");

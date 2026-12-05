@@ -44,4 +44,40 @@ encodePostingAuthorization empty: no error, 0117
 encodeIPMulticastAddressSpec with source: no error, 0b0ae00000fe75300a000001
 encodeIPMulticastAddressSpec joined: no error, 070ae00000fe7530
 upper case peer id: no error, 210b0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+ipv4 in ipv6: no error, 130a00000000000000000000ffff010203047530
+ipv4 in ipv6, joined: no error, 130a00000000000000000000ffff010203047530
+ipv4 in ipv6, upper case: no error, 130a00000000000000000000ffff010203047530
+ipv4 in ipv6, prefix: no error, 130a0064ff9b0000000000000000c00002017530
+ipv4 in ipv6, no prefix: no error, 130a000000000000000000000000010203047530
+ipv4 in ipv6 as source: no error, 230aff020000000000000000000000000001753000000000000000000000ffff01020304
+ipv4 part over 255: RangeError #0: 
+ipv4 part over 255 in ipv6: RangeError #0: 
+ipv4 with leading zeros: no error, 070a010203047530
+ipv4 with three parts: ArgumentError #0: Invalid address
+ipv6 with two ::: ArgumentError #0: Invalid address
+ipv6 all zero: no error, 130a000000000000000000000000000000007530
+ipv6 full: no error, 130a000100020003000400050006000700087530
+ipv6 too long: ArgumentError #0: Invalid address
+spaces around address: no error, 070a010203047530
+spaces around ipv6: no error, 130a000000000000000000000000000000017530
+host name: ArgumentError #0: Invalid address
+port 0: no error, 070a010203040000
+port 255: no error, 070a0102030400ff
+port 256: no error, 070a010203040100
+port 65535: no error, 070a01020304ffff
+port 65536: RangeError #0: 
+port -1: no error, 070a0102030400ff
+port -255: no error, 070a010203040001
+port -256: RangeError #0: 
+port 1.5: no error, 070a010203040001
+port 2.9: no error, 070a010203040002
+port -0.5: no error, 070a010203040000
+port : no error, 070a010203040000
+port abc: no error, 070a010203040000
+port 80abc: no error, 070a010203040000
+port  80: no error, 070a010203040050
+port 0x10: no error, 070a010203040010
+port 1e3: no error, 070a0102030403e8
+port NaN: no error, 070a010203040000
+port true: no error, 070a010203040001
 TEST DONE
