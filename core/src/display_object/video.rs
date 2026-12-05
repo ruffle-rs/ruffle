@@ -486,6 +486,10 @@ impl<'gc> TDisplayObject<'gc> for Video<'gc> {
         }
     }
 
+    fn needs_frame_construction(self) -> bool {
+        self.movie().is_action_script_3() && self.object2().is_none()
+    }
+
     fn on_ratio_changed(self, context: &mut UpdateContext<'gc>, new_ratio: u16) {
         self.seek(context, new_ratio.into());
     }

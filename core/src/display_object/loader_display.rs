@@ -58,6 +58,7 @@ impl<'gc> LoaderDisplay<'gc> {
 
         obj.set_placed_by_avm2_script(true);
         activation.context.orphan_manager.add_orphan_obj(obj.into());
+        activation.context.pending_frame_scripts.mark();
         obj
     }
 
@@ -112,6 +113,11 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
         for child in self.iter_render_list() {
             child.construct_frame(context);
         }
+    }
+
+    fn needs_frame_construction(self) -> bool {
+        // This isn't kept track of here: `construct_frame` always visits the children.
+        true
     }
 
     fn post_instantiation(

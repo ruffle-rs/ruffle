@@ -690,6 +690,14 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.contains_flag(DisplayObjectFlags::AVM1_PENDING_REMOVAL)
     }
 
+    pub fn frame_constructed(&self) -> bool {
+        self.contains_flag(DisplayObjectFlags::FRAME_CONSTRUCTED)
+    }
+
+    pub fn set_frame_constructed(&self, value: bool) {
+        self.set_flag(DisplayObjectFlags::FRAME_CONSTRUCTED, value);
+    }
+
     pub fn should_skip_next_enter_frame(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::SKIP_NEXT_ENTER_FRAME)
     }
@@ -1959,6 +1967,12 @@ pub trait TDisplayObject<'gc>:
         DisplayObjectBase::set_parent_ignoring_orphan_list(write, parent);
         let parent_removed = had_parent && parent.is_none();
 
+        // This object may bring clips with frame scripts to run to where a goto looks for them.
+        context.pending_frame_scripts.mark();
+        if let Some(parent) = parent {
+            parent.invalidate_frame_construction();
+        }
+
         if parent_removed {
             if let Some(int) = self.as_interactive() {
                 int.drop_focus(context);
@@ -2395,6 +2409,23 @@ pub trait TDisplayObject<'gc>:
     /// 2. That newly created children have been instantiated and are present
     ///    as properties on the class
     fn construct_frame(self, _context: &mut UpdateContext<'gc>) {}
+
+    /// Whether `construct_frame` has anything to do for this object or its children.
+    ///
+    /// A goto runs `construct_frame` for the whole stage, and this is what lets
+    /// it skip the parts of the display list where nothing changed.
+    fn needs_frame_construction(self) -> bool {
+        false
+    }
+
+    /// To be called when `construct_frame` may have work to do for this object
+    /// again: makes the next one reach it.
+    #[no_dynamic]
+    fn invalidate_frame_construction(self) {
+        for object in core::iter::successors(Some(self), |object| object.parent()) {
+            object.base().set_frame_constructed(false);
+        }
+    }
 
     /// To be called when an AVM2 display object has finished being constructed.
     ///
@@ -3060,6 +3091,10 @@ bitflags! {
         /// events before removing it. Removing it again with these methods in
         /// the meantime throws an error.
         const BEING_REMOVED_BY_AVM2   = 1 << 17;
+
+        /// Whether `construct_frame` has nothing left to do for this object and its children.
+        /// It's unset on an object and its ancestors whenever that may have changed.
+        const FRAME_CONSTRUCTED       = 1 << 18;
     }
 }
 
