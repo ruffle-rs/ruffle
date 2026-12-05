@@ -357,9 +357,6 @@ pub struct AudioManager<'gc> {
     /// Currently unused by Ruffle.
     /// [ActionScript 3.0: SoundMixer.bufferTime](https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/media/SoundMixer.html#bufferTime)
     stream_buffer_time: i32,
-
-    /// Whether a sound transform has been changed.
-    transforms_dirty: bool,
 }
 
 impl<'gc> AudioManager<'gc> {
@@ -382,7 +379,6 @@ impl<'gc> AudioManager<'gc> {
             sounds: Vec::with_capacity(Self::MAX_SOUNDS),
             global_sound_transform: Default::default(),
             stream_buffer_time: Self::DEFAULT_STREAM_BUFFER_TIME,
-            transforms_dirty: false,
         }
     }
 
@@ -483,7 +479,10 @@ impl<'gc> AudioManager<'gc> {
                 instance.transform = transform;
             }
 
-            audio.set_sound_transform(handle, self.transform_for_sound(&instance));
+            audio.set_sound_transform(
+                handle,
+                Self::transform_for_sound(self.global_sound_transform, &instance),
+            );
             self.sounds.push(instance);
             Some(handle)
         } else {
@@ -608,7 +607,10 @@ impl<'gc> AudioManager<'gc> {
                 avm2_object: None,
                 stream_start_frame: Some(clip_frame),
             };
-            audio.set_sound_transform(handle, self.transform_for_sound(&instance));
+            audio.set_sound_transform(
+                handle,
+                Self::transform_for_sound(self.global_sound_transform, &instance),
+            );
             self.sounds.push(instance);
             Some(handle)
         } else {
@@ -634,7 +636,10 @@ impl<'gc> AudioManager<'gc> {
                 avm2_object: None,
                 stream_start_frame: None,
             };
-            audio.set_sound_transform(handle, self.transform_for_sound(&instance));
+            audio.set_sound_transform(
+                handle,
+                Self::transform_for_sound(self.global_sound_transform, &instance),
+            );
             self.sounds.push(instance);
             Ok(handle)
         } else {
@@ -694,9 +699,13 @@ impl<'gc> AudioManager<'gc> {
         &self.global_sound_transform
     }
 
-    pub fn set_global_sound_transform(&mut self, sound_transform: display_object::SoundTransform) {
+    pub fn set_global_sound_transform(
+        &mut self,
+        audio: &mut dyn AudioBackend,
+        sound_transform: display_object::SoundTransform,
+    ) {
         self.global_sound_transform = sound_transform;
-        self.transforms_dirty = true;
+        self.update_sound_transforms(audio);
     }
 
     /// Get the local sound transform of a single sound instance.
@@ -719,37 +728,35 @@ impl<'gc> AudioManager<'gc> {
     /// Set the local sound transform of a single sound instance.
     pub fn set_local_sound_transform(
         &mut self,
-        instance: SoundInstanceHandle,
+        audio: &mut dyn AudioBackend,
+        instance_handle: SoundInstanceHandle,
         sound_transform: display_object::SoundTransform,
     ) {
-        if let Some(i) = self
+        if let Some(instance) = self
             .sounds
-            .iter()
-            .position(|other| other.instance == instance)
+            .iter_mut()
+            .find(|other| other.instance == instance_handle)
         {
-            let instance = &mut self.sounds[i];
-
             instance.transform = sound_transform;
-            self.transforms_dirty = true;
+
+            let transform = Self::transform_for_sound(self.global_sound_transform, instance);
+
+            audio.set_sound_transform(instance_handle, transform);
         }
     }
 
     pub fn set_sound_transform_with_handle(
         &mut self,
+        audio: &mut dyn AudioBackend,
         sound: SoundHandle,
         sound_transform: display_object::SoundTransform,
     ) {
-        let mut changed = false;
-
         for other in &mut self.sounds {
             if other.sound == Some(sound) {
                 other.transform = sound_transform;
-                changed = true;
+                let transform = Self::transform_for_sound(self.global_sound_transform, other);
+                audio.set_sound_transform(other.instance, transform);
             }
-        }
-
-        if changed {
-            self.transforms_dirty = true;
         }
     }
 
@@ -767,32 +774,28 @@ impl<'gc> AudioManager<'gc> {
         self.stream_buffer_time = stream_buffer_time;
     }
 
-    pub fn set_sound_transforms_dirty(&mut self) {
-        self.transforms_dirty = true;
-    }
-
-    fn transform_for_sound(&self, sound: &SoundInstance<'gc>) -> SoundTransform {
+    fn transform_for_sound(
+        global_sound_transform: display_object::SoundTransform,
+        sound: &SoundInstance<'gc>,
+    ) -> SoundTransform {
         let mut transform = sound.transform;
         let mut parent = sound.display_object;
         while let Some(display_object) = parent {
             transform = transform.concat(display_object.base().sound_transform());
             parent = display_object.parent();
         }
-        transform.concat(self.global_sound_transform).into()
+        transform.concat(global_sound_transform).into()
     }
 
     /// Update the sound transforms for all sounds.
     /// This should be called whenever a sound transform changes on a display object.
-    fn update_sound_transforms(&mut self, audio: &mut dyn AudioBackend) {
+    pub fn update_sound_transforms(&mut self, audio: &mut dyn AudioBackend) {
         // This updates the sound transform for all sounds, even though the transform has
         // only changed on a single display object. There are only a small amount
         // of sounds playing at any time, so this shouldn't be a big deal.
-        if self.transforms_dirty {
-            for sound in &self.sounds {
-                let transform = self.transform_for_sound(sound);
-                audio.set_sound_transform(sound.instance, transform);
-            }
-            self.transforms_dirty = false;
+        for sound in &self.sounds {
+            let transform = Self::transform_for_sound(self.global_sound_transform, sound);
+            audio.set_sound_transform(sound.instance, transform);
         }
     }
 
