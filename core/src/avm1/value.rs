@@ -3,7 +3,7 @@ use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::avm1::function::ExecutionReason;
 use crate::avm1::object::NativeObject;
-use crate::display_object::TDisplayObject;
+use crate::display_object::{DisplayObject, TDisplayObject};
 use crate::ecma_conversions::{
     f64_to_wrapping_i16, f64_to_wrapping_i32, f64_to_wrapping_u8, f64_to_wrapping_u16,
     f64_to_wrapping_u32,
@@ -370,10 +370,23 @@ impl<'gc> Value<'gc> {
 
     /// Convert `self` to an script object, if possible. Unlike `coerce_to_object`, this
     /// doesn't coerce primitives.
-    pub fn as_object(self, activation: &mut Activation<'_, 'gc>) -> Option<Object<'gc>> {
+    ///
+    /// Clip references are resolved to the clip they currently refer to.
+    pub fn as_object_resolving_clip(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Option<Object<'gc>> {
         match self {
             Value::Object(obj) => Some(obj),
             Value::MovieClip(mcr) => mcr.coerce_to_object(activation),
+            _ => None,
+        }
+    }
+
+    /// Returns the object if `self` is one, without resolving clip references.
+    pub fn as_object_ignoring_clip(self) -> Option<Object<'gc>> {
+        match self {
+            Value::Object(obj) => Some(obj),
             _ => None,
         }
     }
@@ -571,6 +584,29 @@ impl<'gc> Value<'gc> {
         Ok(result)
     }
 
+    /// ActionScript 2's `self === other`.
+    ///
+    /// Like `==`, this compares clip references by the paths they resolve
+    /// to, so references to removed clips with nothing at their paths are
+    /// equal to each other.
+    pub fn strict_eq(self, other: Value<'gc>, activation: &mut Activation<'_, 'gc>) -> bool {
+        if let (Value::MovieClip(a), Value::MovieClip(b)) = (self, other) {
+            let a_clip = a.resolve_reference(activation);
+            let b_clip = b.resolve_reference(activation);
+
+            // A clip has a single path, so this avoids building the paths.
+            if let (Some((_, _, a_clip)), Some((_, _, b_clip))) = (a_clip, b_clip)
+                && DisplayObject::ptr_eq(a_clip, b_clip)
+            {
+                return true;
+            }
+
+            return a.coerce_to_string(activation) == b.coerce_to_string(activation);
+        }
+
+        self == other
+    }
+
     /// ActionScript 2's `self instanceof Class`.
     pub fn instance_of(
         self,
@@ -582,7 +618,7 @@ impl<'gc> Value<'gc> {
             if let Some(class) = class.coerce_to_object(activation)?
                 && let Some(p) = class.prototype(activation)
                 && let Some(p) = p.coerce_to_object(activation)?
-                && let Some(obj) = self.as_object(activation)
+                && let Some(obj) = self.as_object_resolving_clip(activation)
             {
                 return obj.is_instance_of(activation, p);
             }
