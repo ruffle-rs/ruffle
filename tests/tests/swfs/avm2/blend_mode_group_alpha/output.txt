@@ -1,0 +1,13 @@
+normal: one child 4/4/0/0 where they overlap 6/1/0/3
+layer: one child 4/4/0/0 where they overlap 4/0/0/4
+multiply: one child 4/4/0/0 where they overlap 4/0/0/4
+screen: one child 4/4/0/0 where they overlap 4/0/0/4
+add: one child 4/4/0/0 where they overlap 4/0/0/4
+darken: one child 4/4/0/0 where they overlap 4/0/0/4
+alpha: one child 4/0/8/0 where they overlap 4/0/8/0
+erase: one child 4/0/8/0 where they overlap 4/0/8/0
+layer, alpha on the parent: one child 4/4/0/0 where they overlap 4/0/0/4
+normal, alpha on the parent: one child 4/4/0/0 where they overlap 6/1/0/3
+layer, color transform: one child 4/6/0/0 where they overlap 4/2/0/4
+normal, color transform: one child 4/6/0/0 where they overlap 6/3/0/3
+done

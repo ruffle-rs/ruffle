@@ -1,0 +1,25 @@
+alpha: half transparent fill: 4/8
+alpha: fully transparent fill: 0/8
+alpha: between the fills: 8/8
+alpha: below the fills, inside the bounds: 8/8
+alpha: outside the bounds: 8/8
+alpha: gradient, transparent half: 0/8
+alpha: gradient, 3/4 along: 4/8
+alpha: gradient, end: 8/8
+alpha: bitmap, fully transparent: 0/8
+alpha: bitmap, half transparent: 4/8
+alpha: bitmap, opaque: 8/8
+alpha: beside the bitmap: 8/8
+erase: half transparent fill: 4/8
+erase: fully transparent fill: 8/8
+erase: between the fills: 8/8
+erase: below the fills, inside the bounds: 8/8
+erase: outside the bounds: 8/8
+erase: gradient, transparent half: 8/8
+erase: gradient, 3/4 along: 4/8
+erase: gradient, end: 0/8
+erase: bitmap, fully transparent: 8/8
+erase: bitmap, half transparent: 4/8
+erase: bitmap, opaque: 0/8
+erase: beside the bitmap: 8/8
+done
