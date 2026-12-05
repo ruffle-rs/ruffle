@@ -9,7 +9,6 @@
 # "\r\r\n" line endings, which were turned into "\n".
 
 num_ticks = 1
-known_failure = true
 
 [[compilers]]
 type = "Asc"

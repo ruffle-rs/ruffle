@@ -1,9 +1,0 @@
-publisherID: 
-ignoreComments: false
-ignoreProcessingInstructions: false
-ignoreWhitespace: false
-children: element, element
-<application xmlns="http://ns.adobe.com/air/application/33.1">
-  <id>com.example.Game</id>
-  <versionNumber>1.0.0</versionNumber>
-</application>
