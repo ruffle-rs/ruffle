@@ -1406,10 +1406,10 @@ pub fn draw<'gc>(
         }
 
         if (blend_mode == BlendMode::Normal || blend_mode == BlendMode::Layer)
-            && transform.matrix.a == 1.0
-            && transform.matrix.b == 0.0
-            && transform.matrix.c == 0.0
-            && transform.matrix.d == 1.0
+            && transform.matrix.a.eq(&1.0)
+            && transform.matrix.b.eq(&0.0)
+            && transform.matrix.c.eq(&0.0)
+            && transform.matrix.d.eq(&1.0)
         {
             let mut source_region = PixelRegion::for_whole_size(source.width(), source.height());
             let mut dest_region = PixelRegion::for_whole_size(target.width(), target.height());

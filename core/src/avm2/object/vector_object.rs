@@ -190,7 +190,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
+            if (u32_index as f64).eq(&index) {
                 return self.0.vector.borrow().get(u32_index as usize, activation);
             } else if let Some(error) = self.fail_read_error(activation, name, index) {
                 return Err(error);
@@ -249,11 +249,11 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
-                return self.set_element(activation, u32_index as usize, value);
+            return if (u32_index as f64).eq(&index) {
+                self.set_element(activation, u32_index as usize, value)
             } else {
-                return Err(self.fail_write_error(activation, name, index));
-            }
+                Err(self.fail_write_error(activation, name, index))
+            };
         }
 
         // No properties can be set on Vector classes
@@ -282,14 +282,14 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
-                return self.0.vector.borrow().is_in_range(u32_index as usize);
+            return if (u32_index as f64).eq(&index) {
+                self.0.vector.borrow().is_in_range(u32_index as usize)
             } else {
                 // FIXME SWFv10 has different behavior; implementing it
                 // will require having access to an `activation` so that
                 // we can check `activation.caller_movie_or_root()`
-                return false;
-            }
+                false
+            };
         }
 
         self.base().has_own_property(name)

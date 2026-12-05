@@ -124,10 +124,10 @@ impl BitmapCache {
     }
 
     fn is_dirty(&self, other: &Matrix, source_width: u32, source_height: u32) -> bool {
-        self.matrix_a != other.a
-            || self.matrix_b != other.b
-            || self.matrix_c != other.c
-            || self.matrix_d != other.d
+        self.matrix_a.ne(&other.a)
+            || self.matrix_b.ne(&other.b)
+            || self.matrix_c.ne(&other.c)
+            || self.matrix_d.ne(&other.d)
             || self.source_width != source_width
             || self.source_height != source_height
             || self.bitmap.is_none()
@@ -473,7 +473,7 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     fn set_z(&self, tz: f64) -> bool {
-        let changed = self.tz.get() != tz;
+        let changed = self.tz.get().ne(&tz);
         self.set_transformed_by_script(true);
         self.tz.set(tz);
         changed
