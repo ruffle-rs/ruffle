@@ -1,0 +1,61 @@
+Swf(
+    version: 15,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DoAction(Rascal(
+            source: r#"
+                // Test that buttons properly enumerate their children.
+                trace(" // button._width:");
+                trace(button._width);
+            "#,
+        )),
+
+        // Frame 1
+        // Blue 200x200 rectangle
+        DefineShape(
+            id: 1,
+            bounds: (width: 200, height: 200),
+            shape: (
+                fill_styles: [Solid("#0000FF")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 200), fill_style_1: 1),
+                    StraightEdge(dy: -200),
+                    StraightEdge(dx: 200),
+                    StraightEdge(dy: 200),
+                    StraightEdge(dx: -200),
+                ],
+            ),
+        ),
+        // Sprite to hold the rectangle
+        DefineSprite(
+            id: 2,
+            tags: [
+                DoAction(Rascal(file: "button_child.as")),
+                PlaceObject2(depth: 1, character: 1),
+                ShowFrame,
+            ],
+        ),
+        // Button holding the sprite on an up frame
+        // TODO: Replace with DefineButton2 once it's supported,
+        // so we don't need to have an empty script in it.
+        DefineButton(
+            id: 3,
+            records: [
+                (states: [Up, Over, Down], character: 2, depth: 1),
+                (states: [HitTest], character: 1, depth: 1),
+            ],
+            actions: InlineBytes("00"),
+        ),
+        PlaceObject2(
+            depth: 1,
+            character: 3,
+            matrix: (translate_x: 200, translate_y: 100),
+            name: "button",
+        ),
+
+        ShowFrame,
+        End,
+    ],
+)
