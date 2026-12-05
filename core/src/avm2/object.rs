@@ -62,6 +62,7 @@ mod regexp_object;
 mod responder_object;
 mod script_object;
 mod security_domain_object;
+mod server_socket_object;
 mod shader_data_object;
 mod shared_object_object;
 mod socket_object;
@@ -159,6 +160,9 @@ pub use crate::avm2::object::script_object::{
 pub use crate::avm2::object::security_domain_object::{
     SecurityDomainObject, SecurityDomainObjectWeak,
 };
+pub use crate::avm2::object::server_socket_object::{
+    ServerSocketObject, ServerSocketObjectWeak, server_socket_allocator,
+};
 pub use crate::avm2::object::shader_data_object::{
     ShaderDataObject, ShaderDataObjectWeak, shader_data_allocator,
 };
@@ -245,6 +249,7 @@ use crate::font::Font;
         NetStreamObject(NetStreamObject<'gc>),
         NetConnectionObject(NetConnectionObject<'gc>),
         DatagramSocketObject(DatagramSocketObject<'gc>),
+        ServerSocketObject(ServerSocketObject<'gc>),
         ResponderObject(ResponderObject<'gc>),
         ShaderDataObject(ShaderDataObject<'gc>),
         SocketObject(SocketObject<'gc>),
@@ -807,6 +812,7 @@ impl<'gc> Object<'gc> {
         pub fn as_responder for ResponderObject;
         pub fn as_net_connection for NetConnectionObject;
         pub fn as_datagram_socket for DatagramSocketObject;
+        pub fn as_server_socket for ServerSocketObject;
         pub fn as_socket for SocketObject;
         pub fn as_local_connection_object for LocalConnectionObject;
         pub fn as_file_reference for FileReferenceObject;
@@ -1008,6 +1014,7 @@ define_weak_enum! {
         NetStreamObject(NetStreamObjectWeak<'gc>),
         NetConnectionObject(NetConnectionObjectWeak<'gc>),
         DatagramSocketObject(DatagramSocketObjectWeak<'gc>),
+        ServerSocketObject(ServerSocketObjectWeak<'gc>),
         ResponderObject(ResponderObjectWeak<'gc>),
         ShaderDataObject(ShaderDataObjectWeak<'gc>),
         SocketObject(SocketObjectWeak<'gc>),

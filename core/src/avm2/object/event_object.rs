@@ -340,6 +340,23 @@ impl<'gc> EventObject<'gc> {
         )
     }
 
+    pub fn server_socket_connect_event(
+        activation: &mut Activation<'_, 'gc>,
+        socket: Object<'gc>,
+    ) -> EventObject<'gc> {
+        let class = activation.avm2().classes().serversocketconnectevent;
+        Self::from_class_and_args(
+            activation,
+            class,
+            &[
+                istr!("connect").into(),
+                false.into(),
+                false.into(),
+                socket.into(),
+            ],
+        )
+    }
+
     pub fn io_error_event(
         activation: &mut Activation<'_, 'gc>,
         error_msg: &str,

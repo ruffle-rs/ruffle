@@ -45,6 +45,7 @@ fn allocate<'gc>(
             handle: Cell::new(None),
             secure,
             certificate_status: Cell::new(CertificateStatus::Unknown),
+            addresses: Cell::new(None),
             read_buffer: RefCell::new(VecDeque::new()),
             write_buffer: RefCell::new(vec![]),
         },
@@ -124,6 +125,15 @@ impl<'gc> SocketObject<'gc> {
 
     pub fn set_certificate_status(self, status: CertificateStatus) {
         self.0.certificate_status.set(status)
+    }
+
+    /// The local and remote addresses of the connection.
+    pub fn addresses(self) -> Option<(std::net::SocketAddr, std::net::SocketAddr)> {
+        self.0.addresses.get()
+    }
+
+    pub fn set_addresses(self, addresses: Option<(std::net::SocketAddr, std::net::SocketAddr)>) {
+        self.0.addresses.set(addresses)
     }
 
     pub fn handle(self) -> Option<SocketHandle> {
@@ -251,6 +261,9 @@ pub struct SocketObjectData<'gc> {
     /// The value of `SecureSocket.serverCertificateStatus`.
     #[collect(require_static)]
     certificate_status: Cell<CertificateStatus>,
+    /// The local and remote addresses, while connected.
+    #[collect(require_static)]
+    addresses: Cell<Option<(std::net::SocketAddr, std::net::SocketAddr)>>,
 
     endian: Cell<Endian>,
     object_encoding: Cell<ObjectEncoding>,

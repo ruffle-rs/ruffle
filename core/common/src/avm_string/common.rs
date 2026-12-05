@@ -123,6 +123,7 @@ ruffle_macros::define_common_strings! {
     "comment",
     "common",
     "complete",
+    "connect",
     "constructor",
     "ConvolutionFilter",
     "customItems",
