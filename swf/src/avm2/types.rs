@@ -339,6 +339,8 @@ pub enum Op {
         is_local_register: bool,
         register_name: Index<String>,
         register: u8,
+        /// Not used by the player; compilers store a line number here.
+        extra: u32,
     },
     DebugFile {
         file_name: Index<String>,
