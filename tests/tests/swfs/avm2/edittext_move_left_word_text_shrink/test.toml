@@ -1,5 +1,4 @@
 num_ticks = 2
-known_failure.panic = "string indices out of bounds"
 
 [[compilers]]
 type = "Asc"
