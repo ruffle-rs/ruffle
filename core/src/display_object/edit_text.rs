@@ -2646,13 +2646,6 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
         self.invalidate_cached_bitmap();
     }
 
-    fn width(self) -> f64 {
-        self.apply_autosize_bounds();
-
-        let bounds = self.0.bounds.get();
-        (self.base().matrix() * bounds).width().to_pixels()
-    }
-
     fn set_width(self, context: &mut UpdateContext<'gc>, value: f64) {
         self.apply_autosize_bounds();
 
@@ -2660,13 +2653,6 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
         bounds.set(bounds.get().with_width(Twips::from_pixels(value)));
         self.base().set_transformed_by_script(true);
         self.relayout(context);
-    }
-
-    fn height(self) -> f64 {
-        self.apply_autosize_bounds();
-
-        let bounds = self.0.bounds.get();
-        (self.base().matrix() * bounds).height().to_pixels()
     }
 
     fn set_height(self, context: &mut UpdateContext<'gc>, value: f64) {
