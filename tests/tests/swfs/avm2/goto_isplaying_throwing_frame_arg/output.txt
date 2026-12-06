@@ -1,0 +1,30 @@
+// Tick 1
+throwingToString after stop(): frame 2, isPlaying false
+[class Error]
+Error: toString
+	at Function/<anonymous>()
+	at flash.display::MovieClip/gotoAndPlay()
+	at Test/callGotoAndPlay()
+	at Test/onEnterFrame()
+throwingToString after gotoAndPlay(): frame 2, isPlaying false
+throwingValueOf after stop(): frame 2, isPlaying false
+[class TypeError]
+TypeError: Error #1006: toString is not a function.
+	at flash.display::MovieClip/gotoAndPlay()
+	at Test/callGotoAndPlay()
+	at Test/onEnterFrame()
+throwingValueOf after gotoAndPlay(): frame 2, isPlaying false
+workingToString after stop(): frame 2, isPlaying false
+workingToString after gotoAndPlay(): frame 3, isPlaying true
+throwingToString state: frame 2, isPlaying false
+throwingValueOf state: frame 2, isPlaying false
+workingToString state: frame 3, isPlaying true
+// Tick 2
+throwingToString state: frame 2, isPlaying false
+throwingValueOf state: frame 2, isPlaying false
+workingToString state: frame 4, isPlaying true
+// Tick 3
+throwingToString state: frame 2, isPlaying false
+throwingValueOf state: frame 2, isPlaying false
+workingToString state: frame 5, isPlaying true
+Done
