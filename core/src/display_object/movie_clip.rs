@@ -179,9 +179,6 @@ pub struct MovieClipData<'gc> {
     /// An unloadMovie operation is waiting for its handlers and cleanup.
     avm1_unload_pending: Cell<bool>,
 
-    /// Fresh AVM1 state belonging to the currently pending unload.
-    avm1_unload_object: Lock<Option<Avm1Object<'gc>>>,
-
     drop_target: Lock<Option<DisplayObject<'gc>>>,
 
     /// A DisplayObject (doesn't need to be visible) to use for hit tests instead of this clip.
@@ -254,7 +251,6 @@ impl<'gc> MovieClipData<'gc> {
             object1: Lock::new(None),
             object2: Lock::new(None),
             avm1_unload_pending: Cell::new(false),
-            avm1_unload_object: Lock::new(None),
             clip_event_handlers: OnceCell::new(),
             clip_event_flags: Cell::new(ClipEventFlag::empty()),
             flags: Cell::new(MovieClipFlags::empty()),
@@ -2445,26 +2441,12 @@ impl<'gc> MovieClip<'gc> {
         );
     }
 
-    /// Whether this object belongs to the clip's current or constructing state.
-    pub(crate) fn owns_avm1_object(self, object: Avm1Object<'gc>) -> bool {
-        self.0
-            .object1
-            .get()
-            .is_some_and(|current| current.as_ptr() == object.as_ptr())
-            || self
-                .0
-                .avm1_unload_object
-                .get()
-                .is_some_and(|pending| pending.as_ptr() == object.as_ptr())
-    }
-
     pub(crate) fn construct_avm1_unloaded_movie(
         self,
         context: &mut UpdateContext<'gc>,
         movie: SwfMovie<'gc>,
     ) {
         if !SwfMovie::ptr_eq(&self.movie(), &movie) {
-            self.0.avm1_unload_object.take();
             self.0.avm1_unload_pending.set(false);
             return;
         }
@@ -2482,13 +2464,6 @@ impl<'gc> MovieClip<'gc> {
             prototype,
             Avm1NativeObject::MovieClip(self),
         );
-
-        unlock!(
-            Gc::write(activation.gc(), self.0),
-            MovieClipData,
-            avm1_unload_object
-        )
-        .set(Some(object));
 
         // Keep the old object installed until its unload handlers have run.
         // References created by onConstruct can already access the fresh object.
@@ -2514,14 +2489,19 @@ impl<'gc> MovieClip<'gc> {
         movie: SwfMovie<'gc>,
         object: Avm1Object<'gc>,
     ) {
-        self.0.avm1_unload_object.take();
         self.0.avm1_unload_pending.set(false);
 
         // Skip publication if another movie has already replaced the unloaded movie.
         if !SwfMovie::ptr_eq(&self.movie(), &movie) {
+            object.invalidate_movie_clip_reference_target(context.gc());
             return;
         }
 
+        // The old state remains usable during onConstruct and onUnload, but
+        // cached references must stop using it once the new state is published.
+        if let Some(old_object) = self.0.object1.get() {
+            old_object.invalidate_movie_clip_reference_target(context.gc());
+        }
         unlock!(Gc::write(context.gc(), self.0), MovieClipData, object1).set(Some(object));
     }
 

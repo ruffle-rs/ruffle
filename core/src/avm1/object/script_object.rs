@@ -95,6 +95,8 @@ impl ObjectHandle {
 #[collect(no_drop)]
 struct ObjectData<'gc> {
     native: NativeObject<'gc>,
+    /// Whether a cached MovieClip reference may still resolve to this object.
+    valid_movie_clip_reference_target: bool,
     properties: PropertyMap<'gc, Property<'gc>>,
     interfaces: Option<Vec<Object<'gc>>>,
     watchers: PropertyMap<'gc, Watcher<'gc>>,
@@ -109,6 +111,16 @@ impl fmt::Debug for Object<'_> {
 }
 
 impl<'gc> Object<'gc> {
+    pub(crate) fn is_valid_movie_clip_reference_target(self) -> bool {
+        self.0.borrow().valid_movie_clip_reference_target
+    }
+
+    /// Stop cached MovieClip references from using replaced script state,
+    /// even if another object keeps that state alive.
+    pub(crate) fn invalidate_movie_clip_reference_target(self, mc: &Mutation<'gc>) {
+        self.0.borrow_mut(mc).valid_movie_clip_reference_target = false;
+    }
+
     pub fn as_weak(self) -> ObjectWeak<'gc> {
         ObjectWeak(Gc::downgrade(self.0))
     }
@@ -134,6 +146,7 @@ impl<'gc> Object<'gc> {
             context.gc(),
             RefLock::new(ObjectData {
                 native,
+                valid_movie_clip_reference_target: true,
                 properties: PropertyMap::new(),
                 interfaces: None,
                 watchers: PropertyMap::new(),
@@ -156,6 +169,7 @@ impl<'gc> Object<'gc> {
             gc_context,
             RefLock::new(ObjectData {
                 native: NativeObject::None,
+                valid_movie_clip_reference_target: true,
                 properties: PropertyMap::new(),
                 interfaces: None,
                 watchers: PropertyMap::new(),
