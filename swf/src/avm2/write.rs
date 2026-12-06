@@ -383,9 +383,9 @@ impl<W: Write> Writer<W> {
                 0x08
             } else {
                 0
-            } | if instance.is_interface { 0x04 } else { 0 }
-                | if instance.is_final { 0x02 } else { 0 }
-                | if instance.is_sealed { 0x01 } else { 0 },
+            } | (instance.is_interface as u8 * 0x04)
+                | (instance.is_final as u8 * 0x02)
+                | instance.is_sealed as u8,
         )?;
 
         if let Some(namespace) = instance.protected_namespace {

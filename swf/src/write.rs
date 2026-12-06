@@ -821,7 +821,7 @@ impl<W: Write> Writer<W> {
         {
             let mut writer = Writer::new(&mut buf, self.version);
             writer.write_u16(button.id)?;
-            let flags = if button.is_track_as_menu { 1 } else { 0 };
+            let flags = button.is_track_as_menu as u8;
             writer.write_u8(flags)?;
 
             let mut record_data = Vec::new();
@@ -1079,11 +1079,11 @@ impl<W: Write> Writer<W> {
                 }
 
                 if let Some(is_bitmap_cached) = place_object.is_bitmap_cached {
-                    writer.write_u8(if is_bitmap_cached { 1 } else { 0 })?;
+                    writer.write_u8(is_bitmap_cached as u8)?;
                 }
 
                 if let Some(is_visible) = place_object.is_visible {
-                    writer.write_u8(if is_visible { 1 } else { 0 })?;
+                    writer.write_u8(is_visible as u8)?;
                 }
 
                 if let Some(background_color) = place_object.background_color {
@@ -1232,8 +1232,7 @@ impl<W: Write> Writer<W> {
         self.write_clip_event_flags(clip_actions.all_event_flags)?;
         for action in &clip_actions.records {
             self.write_clip_event_flags(action.events)?;
-            let action_length =
-                action.action_data.len() as u32 + if action.key_code.is_some() { 1 } else { 0 };
+            let action_length = action.action_data.len() as u32 + action.key_code.is_some() as u32;
             self.write_u32(action_length)?;
             if let Some(k) = action.key_code {
                 self.write_u8(k)?;
@@ -1321,22 +1320,10 @@ impl<W: Write> Writer<W> {
 
     fn write_sound_info(&mut self, sound_info: &SoundInfo) -> Result<()> {
         let flags = ((sound_info.event as u8) << 4)
-            | if sound_info.in_sample.is_some() {
-                0b1
-            } else {
-                0
-            }
-            | if sound_info.out_sample.is_some() {
-                0b10
-            } else {
-                0
-            }
-            | if sound_info.num_loops > 1 { 0b100 } else { 0 }
-            | if sound_info.envelope.is_some() {
-                0b1000
-            } else {
-                0
-            };
+            | sound_info.in_sample.is_some() as u8
+            | (sound_info.out_sample.is_some() as u8 * 0b10)
+            | ((sound_info.num_loops > 1) as u8 * 0b100)
+            | (sound_info.envelope.is_some() as u8 * 0b1000);
         self.write_u8(flags)?;
         if let Some(n) = sound_info.in_sample {
             self.write_u32(n)?;
@@ -1365,7 +1352,7 @@ impl<W: Write> Writer<W> {
 
         let len = font_info.name.len()
             + if use_wide_codes { 2 } else { 1 } * font_info.code_table.len()
-            + if font_info.version >= 2 { 1 } else { 0 }
+            + (font_info.version >= 2) as usize
             + 4;
 
         let tag_id = if font_info.version == 1 {
@@ -1430,10 +1417,10 @@ impl<W: Write> Writer<W> {
 
             for record in &text.records {
                 let flags = 0b10000000
-                    | if record.font_id.is_some() { 0b1000 } else { 0 }
-                    | if record.color.is_some() { 0b100 } else { 0 }
-                    | if record.y_offset.is_some() { 0b10 } else { 0 }
-                    | if record.x_offset.is_some() { 0b1 } else { 0 };
+                    | (record.font_id.is_some() as u8 * 0b1000)
+                    | (record.color.is_some() as u8 * 0b100)
+                    | (record.y_offset.is_some() as u8 * 0b10)
+                    | record.x_offset.is_some() as u8;
                 writer.write_u8(flags)?;
                 if let Some(id) = record.font_id {
                     writer.write_character_id(id)?;
@@ -1527,7 +1514,7 @@ impl<W: Write> Writer<W> {
         self.write_u16(video.num_frames)?;
         self.write_u16(video.width)?;
         self.write_u16(video.height)?;
-        self.write_u8(((video.deblocking as u8) << 1) | if video.is_smoothed { 0b1 } else { 0 })?;
+        self.write_u8(((video.deblocking as u8) << 1) | video.is_smoothed as u8)?;
         self.write_u8(video.codec as u8)?;
         Ok(())
     }
