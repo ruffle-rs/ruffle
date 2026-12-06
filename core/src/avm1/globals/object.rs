@@ -4,7 +4,7 @@ use crate::avm_warn;
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::avm1::function::ExecutionReason;
-use crate::avm1::parameters::{ParametersExt, UndefinedAs};
+use crate::avm1::parameters::ParametersExt;
 use crate::avm1::property::Attribute;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{ArrayBuilder, Object, Value};
@@ -122,7 +122,7 @@ pub fn add_property<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(name) = args.get(0) {
-        let name = name.coerce_to_string(activation)?;
+        let name = name.coerce_to_property_name(activation)?;
         let getter = args.get(1).unwrap_or(&Value::Undefined);
         let setter = args.get(2).unwrap_or(&Value::Undefined);
 
@@ -251,7 +251,7 @@ fn watch<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     let name = if let Some(name) = args.get(0) {
-        name.coerce_to_string(activation)?
+        name.coerce_to_property_name(activation)?
     } else {
         return Ok(false.into());
     };
@@ -276,7 +276,7 @@ fn unwatch<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     let name = if let Some(name) = args.get(0) {
-        name.coerce_to_string(activation)?
+        name.coerce_to_property_name(activation)?
     } else {
         return Ok(false.into());
     };
@@ -292,9 +292,10 @@ fn broadcast_message<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let Some(event_name) = args.try_get_string(activation, 0, UndefinedAs::Some)? else {
+    let Some(event_name) = args.get_optional(0) else {
         return Ok(Value::Undefined);
     };
+    let event_name = event_name.coerce_to_property_name(activation)?;
 
     let call_args = &args[1..];
     let has_listeners = broadcast_internal(this, call_args, event_name, activation)?;

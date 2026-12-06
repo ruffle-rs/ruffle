@@ -820,7 +820,7 @@ fn create_empty_movie_clip<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let (new_instance_name, depth) = match &args.get(0..2) {
         Some([new_instance_name, depth]) => (
-            new_instance_name.coerce_to_string(activation)?,
+            new_instance_name.coerce_to_property_name(activation)?,
             depth
                 .coerce_to_i32(activation)?
                 .wrapping_add(AVM_DEPTH_BIAS),
@@ -886,7 +886,10 @@ fn create_text_field<'gc>(
 
     let text_field: DisplayObject<'gc> =
         EditText::new(activation.context, movie, x, y, width, height).into();
-    text_field.set_name(activation.gc(), instance_name.coerce_to_string(activation)?);
+    text_field.set_name(
+        activation.gc(),
+        instance_name.coerce_to_property_name(activation)?,
+    );
     movie_clip.replace_at_depth(
         activation.context,
         text_field,
@@ -908,7 +911,7 @@ fn duplicate_movie_clip<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     let name = match args.get(0) {
-        Some(name) => name.coerce_to_string(activation)?,
+        Some(name) => name.coerce_to_property_name(activation)?,
         None => {
             avm_error!(
                 activation,

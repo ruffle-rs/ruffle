@@ -585,7 +585,7 @@ fn sort_on<'gc>(
                 .map(|i| {
                     field_names_array
                         .get_element(activation, i)
-                        .coerce_to_string(activation)
+                        .coerce_to_property_name(activation)
                         .map(|field_name| (field_name, SortOptions::empty()))
                 })
                 .collect();
@@ -622,7 +622,7 @@ fn sort_on<'gc>(
         }
         (None, Some(field_name)) => {
             // Single field.
-            let field_name = field_name.coerce_to_string(activation)?;
+            let field_name = field_name.coerce_to_property_name(activation)?;
 
             let options = match args.get(1) {
                 Some(Value::Number(n)) => SortOptions::from_bits_truncate(f64_to_wrapping_i32(*n)),

@@ -303,6 +303,26 @@ impl<'gc> Value<'gc> {
         self.coerce_to_f64(activation).map(f64_to_wrapping_u32)
     }
 
+    /// Coerce a value to the name of a property or variable.
+    ///
+    /// This is `coerce_to_string`, except that in SWF 7 the number
+    /// `NaN` becomes the name `"0"`.
+    /// Flash Player does this for SWF 7 only: other versions use `"NaN"`.
+    ///
+    /// It applies to the names that opcodes take from the stack, to the
+    /// names of new clips and text fields and to `_name`, and to the names
+    /// given to `addProperty`, `watch`, `unwatch`, `broadcastMessage` and
+    /// `sortOn`.
+    pub fn coerce_to_property_name(
+        &self,
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Result<AvmString<'gc>, Error<'gc>> {
+        match self {
+            Value::Number(n) if n.is_nan() && activation.swf_version() == 7 => Ok(istr!("0")),
+            _ => self.coerce_to_string(activation),
+        }
+    }
+
     /// Coerce a value to a string.
     pub fn coerce_to_string(
         &self,
