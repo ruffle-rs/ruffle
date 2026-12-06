@@ -1,0 +1,12 @@
+[
+  { "type": "KeyDown", "key": "LeftControl" },
+  { "type": "KeyDown", "key": { "Char": "c" } },
+  { "type": "TextControl", "code": "Copy" },
+  { "type": "KeyUp", "key": { "Char": "c" } },
+  { "type": "KeyUp", "key": "LeftControl" },
+  { "type": "KeyDown", "key": "LeftControl" },
+  { "type": "KeyDown", "key": { "Char": "v" } },
+  { "type": "TextControl", "code": "Paste" },
+  { "type": "KeyUp", "key": { "Char": "v" } },
+  { "type": "KeyUp", "key": "LeftControl" }
+]
