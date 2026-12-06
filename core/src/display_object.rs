@@ -25,7 +25,7 @@ use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::num::NonZero;
-use swf::{CharacterId, Color, ColorTransform, Fixed8, Point, Rectangle, Twips};
+use swf::{CharacterId, Color, ColorTransform, Fixed8, Fixed16, Point, Rectangle, Twips};
 
 mod avm1_button;
 mod avm2_button;
@@ -276,6 +276,7 @@ pub struct DisplayObjectBase<'gc> {
     // Cached transform properties `_xscale`, `_yscale`, `_rotation`.
     // These are expensive to calculate, so they will be calculated and cached
     // when AS requests one of these properties.
+    // The rotation is kept as it was set, and is only normalized when read.
     rotation: Cell<Degrees>,
     scale_x: Cell<Percent>,
     scale_y: Cell<Percent>,
@@ -517,43 +518,123 @@ impl<'gc> DisplayObjectBase<'gc> {
 
     fn rotation(&self) -> Degrees {
         self.cache_scale_rotation();
-        self.rotation.get()
+        // Normalize into the range of [-180, 180].
+        let mut degrees = f64::from(self.rotation.get()) % 360.0;
+        if degrees < -180.0 {
+            degrees += 360.0
+        } else if degrees > 180.0 {
+            degrees -= 360.0
+        }
+        degrees.into()
     }
 
     fn set_rotation(&self, degrees: Degrees) -> bool {
         self.set_transformed_by_script(true);
         self.cache_scale_rotation();
+        // Not normalized before comparing: to FP, 360 is not the same value as 0,
+        // and setting it rebuilds the matrix.
+        // NaN never equals the stored value, so it always rebuilds, with rotation 0.
         let changed = self.rotation.get() != degrees;
-        self.rotation.set(degrees);
+        if changed {
+            self.rotation.set(degrees);
+            self.update_matrix_from_scale_rotation();
+        }
+        changed
+    }
 
-        // FIXME - this isn't quite correct. In Flash player,
-        // trying to set rotation to NaN does nothing if the current
-        // matrix 'b' and 'd' terms are both zero. However, if one
-        // of those terms is non-zero, then the entire matrix gets
-        // modified in a way that depends on its starting values.
-        // I haven't been able to figure out how to reproduce those
-        // values, so for now, we never modify the matrix if the
-        // rotation is NaN. Hopefully, there are no SWFs depending
-        // on the weird behavior when b or d is non-zero.
-        if degrees.into_radians().is_nan() {
-            return changed;
+    /// Rewrites the matrix from the cached scale, rotation and skew in 16.16 fixed point,
+    /// which is what setting any one of them does in FP.
+    fn update_matrix_from_scale_rotation(&self) {
+        fn to_fixed16(value: f64) -> Fixed16 {
+            // Out-of-range values become Fixed16::MIN, even positive ones.
+            // from_f64 truncates and turns NaN into 0.
+            if value.abs() >= 32768.0 {
+                Fixed16::MIN
+            } else {
+                Fixed16::from_f64(value)
+            }
         }
 
-        let skew = self.skew.get();
-        let cos_x = f64::cos(degrees.into_radians());
-        let sin_x = f64::sin(degrees.into_radians());
-        let cos_y = f64::cos(degrees.into_radians() + skew);
-        let sin_y = f64::sin(degrees.into_radians() + skew);
-        let scale_x = self.scale_x.get().unit();
-        let scale_y = self.scale_y.get().unit();
-        let mut matrix = self.matrix.get();
-        matrix.a = (scale_x * cos_x) as f32;
-        matrix.b = (scale_x * sin_x) as f32;
-        matrix.c = (scale_y * -sin_y) as f32;
-        matrix.d = (scale_y * cos_y) as f32;
-        self.matrix.set(matrix);
+        fn fixed16_mul_round(a: Fixed16, b: Fixed16) -> Fixed16 {
+            // FP rounds 16.16 products to nearest, with ties upward.
+            let half = 1 << (Fixed16::FRACTIONAL_BITS - 1);
+            let product =
+                (i64::from(a.get()) * i64::from(b.get()) + half) >> Fixed16::FRACTIONAL_BITS;
+            // Only MIN * -1 can overflow; it wraps back to MIN.
+            Fixed16::from_bits(product as i32)
+        }
 
-        changed
+        fn fixed16_sin_cos(degrees: Fixed16) -> (Fixed16, Fixed16) {
+            // Angles here are in 1/65536 deg: ONE is 1 deg, STEP 0.25 deg, QUADRANT 90 deg.
+            const ONE: i64 = Fixed16::ONE.get() as i64;
+            const STEP: i64 = ONE / 4;
+            const QUADRANT: i64 = 90 * ONE;
+            // floor(sin * 2^31) for every 0.25 deg from 0 to 90 deg.
+            // This table reproduces FP's output.
+            const SIN_TABLE: [u32; 361] = {
+                let mut table = [0; 361];
+                let mut i = 0;
+                while i <= 360 {
+                    // f64::sin isn't const, so this is its Taylor series,
+                    // x - x^3/3! + x^5/5! - ..., evaluated from the last term back.
+                    // Going up to x^17 matches FP's output exactly; more terms change one entry.
+                    let x = i as f64 * 0.25 * (std::f64::consts::PI / 180.0);
+                    let mut sum = 1.0;
+                    let mut k = 8;
+                    while k > 0 {
+                        sum = 1.0 - x * x / ((2 * k * (2 * k + 1)) as f64) * sum;
+                        k -= 1;
+                    }
+                    table[i] = (x * sum * 2147483648.0) as u32;
+                    i += 1;
+                }
+                table
+            };
+
+            fn sin_first_quadrant(angle: i64) -> i64 {
+                let (index, leftover) = ((angle / STEP) as usize, angle % STEP);
+                // At exactly 90 deg there's no next entry.
+                let (current, next) = (
+                    i64::from(SIN_TABLE[index]),
+                    i64::from(SIN_TABLE[(index + 1).min(360)]),
+                );
+                // FP divides the leftover by 1 deg, not by the 0.25 deg step, so it only
+                // covers a quarter of the gap to the next entry, rounded to nearest.
+                let interpolated = current + ((next - current) * leftover + ONE / 2) / ONE;
+                // sin * 2^31 to sin * 2^16, rounded.
+                (interpolated + (1 << 14)) >> 15
+            }
+
+            let sin = |angle: i64| {
+                let angle = angle.rem_euclid(4 * QUADRANT);
+                // Mirror into 0 to 90 deg.
+                let value = match angle / QUADRANT {
+                    0 => sin_first_quadrant(angle),
+                    1 => sin_first_quadrant(2 * QUADRANT - angle),
+                    2 => -sin_first_quadrant(angle - 2 * QUADRANT),
+                    _ => -sin_first_quadrant(4 * QUADRANT - angle),
+                };
+                Fixed16::from_bits(value as i32)
+            };
+            let degrees = i64::from(degrees.get());
+            // cos(x) = sin(x + 90 deg)
+            (sin(degrees), sin(degrees + QUADRANT))
+        }
+
+        let rotation = to_fixed16(self.rotation.get().into());
+        let skew = to_fixed16(self.skew.get().to_degrees());
+        let scale_x = to_fixed16(self.scale_x.get().unit());
+        let scale_y = to_fixed16(self.scale_y.get().unit());
+        let (sin_x, cos_x) = fixed16_sin_cos(rotation);
+        // Wraps at 32 bits, which shows past +-32768 deg.
+        let (sin_y, cos_y) = fixed16_sin_cos(rotation.wrapping_add(skew));
+        let mut matrix = self.matrix.get();
+        matrix.a = fixed16_mul_round(cos_x, scale_x).to_f32();
+        matrix.b = fixed16_mul_round(sin_x, scale_x).to_f32();
+        // Negated in 16.16: negating the f32 would turn -32768 into +32768, FP keeps -32768.
+        matrix.c = fixed16_mul_round(sin_y, scale_y).wrapping_neg().to_f32();
+        matrix.d = fixed16_mul_round(cos_y, scale_y).to_f32();
+        self.matrix.set(matrix);
     }
 
     fn scale_x(&self) -> Percent {
@@ -561,33 +642,14 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.scale_x.get()
     }
 
-    fn set_scale_x(&self, mut value: Percent) -> bool {
-        let changed = self.scale_x.get() != value;
+    fn set_scale_x(&self, value: Percent) -> bool {
         self.set_transformed_by_script(true);
         self.cache_scale_rotation();
-        self.scale_x.set(value);
-
-        // Note - in order to match Flash's behavior, the 'scale_x' field is set to NaN
-        // (which gets reported back to ActionScript), but we treat it as 0 for
-        // the purposes of updating the matrix
-        if value.percent().is_nan() {
-            value = 0.0.into();
+        let changed = self.scale_x.get() != value;
+        if changed {
+            self.scale_x.set(value);
+            self.update_matrix_from_scale_rotation();
         }
-
-        // Similarly, a rotation of `NaN` can be reported to ActionScript, but we
-        // treat it as 0.0 when calculating the matrix
-        let mut rot = self.rotation.get().into_radians();
-        if rot.is_nan() {
-            rot = 0.0;
-        }
-
-        let cos = f64::cos(rot);
-        let sin = f64::sin(rot);
-        let mut matrix = self.matrix.get();
-        matrix.a = (cos * value.unit()) as f32;
-        matrix.b = (sin * value.unit()) as f32;
-        self.matrix.set(matrix);
-
         changed
     }
 
@@ -596,34 +658,14 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.scale_y.get()
     }
 
-    fn set_scale_y(&self, mut value: Percent) -> bool {
-        let changed = self.scale_y.get() != value;
+    fn set_scale_y(&self, value: Percent) -> bool {
         self.set_transformed_by_script(true);
         self.cache_scale_rotation();
-        self.scale_y.set(value);
-
-        // Note - in order to match Flash's behavior, the 'scale_y' field is set to NaN
-        // (which gets reported back to ActionScript), but we treat it as 0 for
-        // the purposes of updating the matrix
-        if value.percent().is_nan() {
-            value = 0.0.into();
+        let changed = self.scale_y.get() != value;
+        if changed {
+            self.scale_y.set(value);
+            self.update_matrix_from_scale_rotation();
         }
-
-        // Similarly, a rotation of `NaN` can be reported to ActionScript, but we
-        // treat it as 0.0 when calculating the matrix
-        let mut rot = self.rotation.get().into_radians();
-        if rot.is_nan() {
-            rot = 0.0;
-        }
-
-        let skew = self.skew.get();
-        let cos = f64::cos(rot + skew);
-        let sin = f64::sin(rot + skew);
-        let mut matrix = self.matrix.get();
-        matrix.c = (-sin * value.unit()) as f32;
-        matrix.d = (cos * value.unit()) as f32;
-        self.matrix.set(matrix);
-
         changed
     }
 
@@ -1671,12 +1713,13 @@ pub trait TDisplayObject<'gc>:
         degrees
     }
 
-    /// Sets the rotation in degrees this display object in local space.
+    /// Sets this display object's rotation in degrees, in local space.
+    /// It doesn't have to be in [-180, 180].
     /// Set by the `_rotation`/`rotation` ActionScript properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     #[no_dynamic]
-    fn set_rotation(self, radians: Degrees) {
-        if self.base().set_rotation(radians) {
+    fn set_rotation(self, degrees: Degrees) {
+        if self.base().set_rotation(degrees) {
             self.set_scale_rotation_cached();
             if let Some(parent) = self.parent() {
                 // Self-transform changes are automatically handled,
