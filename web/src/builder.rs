@@ -276,11 +276,12 @@ impl RuffleInstanceBuilder {
     }
 
     #[wasm_bindgen(js_name = "addSocketProxy")]
-    pub fn add_socket_proxy(&mut self, host: String, port: u16, proxy_url: String) {
+    pub fn add_socket_proxy(&mut self, host: String, port: u16, proxy_url: String, secure: bool) {
         self.socket_proxy.push(SocketProxy {
             host,
             port,
             proxy_url,
+            secure,
         })
     }
 

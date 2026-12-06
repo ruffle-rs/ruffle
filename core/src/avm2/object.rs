@@ -35,6 +35,7 @@ mod class_object;
 mod collator_object;
 mod content_element_object;
 mod context3d_object;
+mod datagram_socket_object;
 mod date_object;
 mod dictionary_object;
 mod dispatch_object;
@@ -53,6 +54,7 @@ mod matrix3d_object;
 mod message_channel_object;
 mod namespace_object;
 mod net_connection_object;
+mod net_group_object;
 mod netstream_object;
 mod program_3d_object;
 mod proxy_object;
@@ -61,6 +63,7 @@ mod regexp_object;
 mod responder_object;
 mod script_object;
 mod security_domain_object;
+mod server_socket_object;
 mod shader_data_object;
 mod shared_object_object;
 mod socket_object;
@@ -97,6 +100,9 @@ pub use crate::avm2::object::content_element_object::{
     ContentElementObject, ContentElementObjectWeak, ElementData, content_element_allocator,
 };
 pub use crate::avm2::object::context3d_object::{Context3DObject, Context3DObjectWeak};
+pub use crate::avm2::object::datagram_socket_object::{
+    DatagramSocketObject, DatagramSocketObjectWeak, datagram_socket_allocator,
+};
 pub use crate::avm2::object::date_object::{DateObject, DateObjectWeak, date_allocator};
 pub use crate::avm2::object::dictionary_object::{
     DictionaryObject, DictionaryObjectWeak, dictionary_allocator,
@@ -138,6 +144,9 @@ pub use crate::avm2::object::namespace_object::{NamespaceObject, NamespaceObject
 pub use crate::avm2::object::net_connection_object::{
     NetConnectionObject, NetConnectionObjectWeak, net_connection_allocator,
 };
+pub use crate::avm2::object::net_group_object::{
+    NetGroupObject, NetGroupObjectWeak, net_group_allocator,
+};
 pub use crate::avm2::object::netstream_object::{
     NetStreamObject, NetStreamObjectWeak, netstream_allocator,
 };
@@ -155,11 +164,16 @@ pub use crate::avm2::object::script_object::{
 pub use crate::avm2::object::security_domain_object::{
     SecurityDomainObject, SecurityDomainObjectWeak,
 };
+pub use crate::avm2::object::server_socket_object::{
+    ServerSocketObject, ServerSocketObjectWeak, server_socket_allocator,
+};
 pub use crate::avm2::object::shader_data_object::{
     ShaderDataObject, ShaderDataObjectWeak, shader_data_allocator,
 };
 pub use crate::avm2::object::shared_object_object::{SharedObjectObject, SharedObjectObjectWeak};
-pub use crate::avm2::object::socket_object::{SocketObject, SocketObjectWeak, socket_allocator};
+pub use crate::avm2::object::socket_object::{
+    CertificateStatus, SocketObject, SocketObjectWeak, secure_socket_allocator, socket_allocator,
+};
 pub use crate::avm2::object::sound_object::{
     QueuedPlay, SoundLoadingState, SoundObject, SoundObjectHandle, SoundObjectWeak, sound_allocator,
 };
@@ -238,6 +252,9 @@ use crate::font::Font;
         Program3DObject(Program3DObject<'gc>),
         NetStreamObject(NetStreamObject<'gc>),
         NetConnectionObject(NetConnectionObject<'gc>),
+        NetGroupObject(NetGroupObject<'gc>),
+        DatagramSocketObject(DatagramSocketObject<'gc>),
+        ServerSocketObject(ServerSocketObject<'gc>),
         ResponderObject(ResponderObject<'gc>),
         ShaderDataObject(ShaderDataObject<'gc>),
         SocketObject(SocketObject<'gc>),
@@ -799,6 +816,9 @@ impl<'gc> Object<'gc> {
         pub fn as_netstream_object for NetStreamObject;
         pub fn as_responder for ResponderObject;
         pub fn as_net_connection for NetConnectionObject;
+        pub fn as_net_group for NetGroupObject;
+        pub fn as_datagram_socket for DatagramSocketObject;
+        pub fn as_server_socket for ServerSocketObject;
         pub fn as_socket for SocketObject;
         pub fn as_local_connection_object for LocalConnectionObject;
         pub fn as_file_reference for FileReferenceObject;
@@ -999,6 +1019,9 @@ define_weak_enum! {
         Program3DObject(Program3DObjectWeak<'gc>),
         NetStreamObject(NetStreamObjectWeak<'gc>),
         NetConnectionObject(NetConnectionObjectWeak<'gc>),
+        NetGroupObject(NetGroupObjectWeak<'gc>),
+        DatagramSocketObject(DatagramSocketObjectWeak<'gc>),
+        ServerSocketObject(ServerSocketObjectWeak<'gc>),
         ResponderObject(ResponderObjectWeak<'gc>),
         ShaderDataObject(ShaderDataObjectWeak<'gc>),
         SocketObject(SocketObjectWeak<'gc>),

@@ -4,16 +4,22 @@ use async_channel::{Receiver, Sender};
 use percent_encoding::percent_decode_str;
 use ruffle_core::backend::log::LogBackend;
 use ruffle_core::backend::navigator::{
-    ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor, NullSpawner, OwnedFuture,
-    Request, SuccessResponse, async_return, create_fetch_error,
+    AcceptedSocket, ErrorResponse, NavigationMethod, NavigatorBackend, NullExecutor, NullSpawner,
+    OwnedFuture, Request, SuccessResponse, async_return, create_fetch_error,
 };
 use ruffle_core::indexmap::IndexMap;
 use ruffle_core::loader::Error;
-use ruffle_core::socket::{ConnectionState, SocketAction, SocketHandle};
+use ruffle_core::socket::{
+    ConnectionState, DatagramHandle, ServerHandle, SocketAction, SocketHandle,
+};
 use ruffle_core::swf::Encoding;
 use ruffle_socket_format::SocketEvent;
 use std::borrow::Cow;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::num::NonZeroUsize;
+use std::rc::Rc;
 use std::time::Duration;
 use url::{ParseError, Url};
 use vfs::VfsPath;
@@ -102,6 +108,47 @@ impl SuccessResponse for TestResponse {
     }
 }
 
+/// The first port assigned to sockets that bind to port 0.
+const FIRST_PICKED_PORT: u16 = 49152;
+
+/// The datagram sockets bound by a movie. They can only reach each other,
+/// so tests never use the real network.
+#[derive(Default)]
+struct TestDatagramNetwork {
+    bound: HashMap<u16, (DatagramHandle, Sender<SocketAction>)>,
+}
+
+/// A listening socket bound by a movie.
+struct TestServerSocket {
+    handle: ServerHandle,
+    /// Receives a backlog when the movie starts listening. Closed when the
+    /// movie closes the socket.
+    start: Receiver<i32>,
+    listening: bool,
+    sender: Sender<SocketAction>,
+}
+
+/// The listening sockets bound by a movie. Only the movie's own sockets
+/// can connect to them.
+#[derive(Default)]
+struct TestServerNetwork {
+    bound: HashMap<u16, TestServerSocket>,
+    /// The number of connections made so far. Each one gets its own client port.
+    connected: u16,
+}
+
+impl TestServerNetwork {
+    /// Removes closed sockets and marks the ones that started listening.
+    fn update(&mut self) {
+        self.bound.retain(|_, server| {
+            if server.start.try_recv().is_ok() {
+                server.listening = true;
+            }
+            !server.start.is_closed()
+        });
+    }
+}
+
 /// A `NavigatorBackend` used by tests that supports logging fetch requests.
 ///
 /// This can be used by tests that fetch data to verify that the request is correct.
@@ -120,6 +167,8 @@ pub struct TestNavigatorBackend {
     spawner: NullSpawner,
     relative_base_path: VfsPath,
     socket_events: Option<Vec<SocketEvent>>,
+    datagrams: Rc<RefCell<TestDatagramNetwork>>,
+    servers: Rc<RefCell<TestServerNetwork>>,
     log: Option<TestLogBackend>,
 }
 
@@ -134,6 +183,8 @@ impl TestNavigatorBackend {
             spawner: executor.spawner(),
             relative_base_path: path,
             socket_events,
+            datagrams: Default::default(),
+            servers: Default::default(),
             log,
         })
     }
@@ -355,11 +406,94 @@ impl NavigatorBackend for TestNavigatorBackend {
         url
     }
 
+    fn supports_secure_sockets(&self) -> bool {
+        true
+    }
+
+    fn supports_datagram_sockets(&self) -> bool {
+        true
+    }
+
+    fn bind_datagram_socket(
+        &mut self,
+        address: SocketAddr,
+        handle: DatagramHandle,
+        outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        sender: Sender<SocketAction>,
+    ) -> Option<SocketAddr> {
+        let port = {
+            let mut network = self.datagrams.borrow_mut();
+            let port = match address.port() {
+                0 => {
+                    (FIRST_PICKED_PORT..=u16::MAX).find(|port| !network.bound.contains_key(port))?
+                }
+                port if network.bound.contains_key(&port) => return None,
+                port => port,
+            };
+            network.bound.insert(port, (handle, sender));
+            port
+        };
+
+        // All sockets on this network are local.
+        let from = if address.ip().is_unspecified() {
+            SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port)
+        } else {
+            SocketAddr::new(address.ip(), port)
+        };
+        let datagrams = self.datagrams.clone();
+        self.spawn_future(Box::pin(async move {
+            while let Ok((to, data)) = outgoing.recv().await {
+                let target = datagrams.borrow().bound.get(&to.port()).cloned();
+                if let Some((handle, sender)) = target {
+                    let _ = sender.try_send(SocketAction::Datagram(handle, from, data));
+                }
+            }
+            // The socket was closed.
+            datagrams.borrow_mut().bound.remove(&port);
+            Ok(())
+        }));
+
+        Some(SocketAddr::new(address.ip(), port))
+    }
+
+    fn supports_server_sockets(&self) -> bool {
+        true
+    }
+
+    fn bind_server_socket(
+        &mut self,
+        address: SocketAddr,
+        handle: ServerHandle,
+        start: Receiver<i32>,
+        sender: Sender<SocketAction>,
+    ) -> Option<SocketAddr> {
+        let mut network = self.servers.borrow_mut();
+        network.update();
+        let port = match address.port() {
+            0 => (FIRST_PICKED_PORT..=u16::MAX).find(|port| !network.bound.contains_key(port))?,
+            port if network.bound.contains_key(&port) => return None,
+            port => port,
+        };
+        let server = TestServerSocket {
+            handle,
+            start,
+            listening: false,
+            sender,
+        };
+        network.bound.insert(port, server);
+        Some(SocketAddr::new(address.ip(), port))
+    }
+
+    fn datagram_route(&self, _remote: SocketAddr) -> Option<IpAddr> {
+        Some(IpAddr::V4(Ipv4Addr::LOCALHOST))
+    }
+
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         _timeout: Duration,
+        _secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
@@ -369,7 +503,59 @@ impl NavigatorBackend for TestNavigatorBackend {
             log.avm_trace(&format!("    Host: {host}; Port: {port}"));
         }
 
-        if let Some(events) = self.socket_events.clone() {
+        // A listening socket bound by the movie takes priority over socket.json.
+        let listener = {
+            let mut network = self.servers.borrow_mut();
+            network.update();
+            let server = network
+                .bound
+                .get(&port)
+                .filter(|server| server.listening)
+                .map(|server| (server.handle, server.sender.clone()));
+            if server.is_some() {
+                network.connected += 1;
+            }
+            server.map(|server| (server, network.connected))
+        };
+        if let Some(((server_handle, server_sender), number)) = listener {
+            let server = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), port);
+            let client = SocketAddr::new(
+                IpAddr::V4(Ipv4Addr::LOCALHOST),
+                FIRST_PICKED_PORT.wrapping_add(number),
+            );
+            let (to_client, from_server) = async_channel::unbounded();
+            let (attach, attached) = async_channel::unbounded();
+            let accepted = AcceptedSocket {
+                local: server,
+                remote: client,
+                outgoing: to_client,
+                attach,
+            };
+            let _ = server_sender.try_send(SocketAction::Accepted(server_handle, accepted));
+            let _ = sender.try_send(SocketAction::Addresses(handle, client, server));
+            let _ = sender.try_send(SocketAction::Connect(handle, ConnectionState::Connected));
+
+            self.spawn_future(Box::pin(async move {
+                // The player gives the server's end a handle once it made a `Socket` for it.
+                let Ok(server_end) = attached.recv().await else {
+                    return Ok(());
+                };
+                while let Ok(data) = receiver.recv().await {
+                    let _ = server_sender.try_send(SocketAction::Data(server_end, data));
+                }
+                // The client closed the connection.
+                let _ = server_sender.try_send(SocketAction::Close(server_end));
+                Ok(())
+            }));
+            self.spawn_future(Box::pin(async move {
+                while let Ok(data) = from_server.recv().await {
+                    let _ = sender.try_send(SocketAction::Data(handle, data));
+                }
+                // The server closed the connection.
+                let _ = sender.try_send(SocketAction::Close(handle));
+                Ok(())
+            }));
+        } else if let Some(events) = self.socket_events.clone() {
             self.spawn_future(Box::pin(async move {
                 sender
                     .try_send(SocketAction::Connect(handle, ConnectionState::Connected))
@@ -406,6 +592,9 @@ impl NavigatorBackend for TestNavigatorBackend {
 
                 Ok(())
             }));
+        } else {
+            // Nothing is listening on this port.
+            let _ = sender.try_send(SocketAction::Connect(handle, ConnectionState::Failed));
         }
     }
 }

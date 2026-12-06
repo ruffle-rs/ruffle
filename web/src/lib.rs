@@ -215,6 +215,9 @@ pub struct SocketProxy {
     port: u16,
 
     proxy_url: String,
+
+    /// Whether the proxy connects to the host with TLS, for a `SecureSocket`.
+    secure: bool,
 }
 
 /// Metadata about the playing SWF file to be passed back to JavaScript.

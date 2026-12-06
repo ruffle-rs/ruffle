@@ -1,5 +1,5 @@
 use crate::avm2::amf::serialize_value;
-use crate::avm2::error::{make_error_2126, make_error_2146};
+use crate::avm2::error::{make_error_2126, make_error_2132, make_error_2146};
 use crate::avm2::function::FunctionArgs;
 pub use crate::avm2::object::net_connection_allocator;
 use crate::avm2::parameters::ParametersExt;
@@ -28,6 +28,14 @@ pub fn connect<'gc>(
         .as_net_connection()
         .expect("Must be NetConnection object");
 
+    // NOTE: connect() throws when called from the connection's own netStatus handler.
+    if connection
+        .handle()
+        .is_some_and(|handle| activation.context.net_connections.in_status_handler(handle))
+    {
+        return Err(make_error_2132(activation));
+    }
+
     let url = args.try_get_string(0);
 
     if let Some(url) = url {
@@ -46,6 +54,10 @@ pub fn connect<'gc>(
                 connection,
                 url.to_string(),
             );
+        } else if url_lower.starts_with(WStr::from_units(b"rtmfp://"))
+            && NetConnections::connect_to_rtmfp(activation.context, connection, url.to_string())
+        {
+            // The result is reported with a netStatus event.
         } else {
             avm2_stub_method!(
                 activation,
@@ -180,7 +192,7 @@ pub fn get_near_id<'gc>(
         .handle()
         .and_then(|handle| activation.context.net_connections.get_near_id(handle))
     {
-        return Ok(AvmString::new_utf8(activation.gc(), result).into());
+        return Ok(AvmString::new_utf8(activation.gc(), &result).into());
     }
 
     Err(make_error_2126(activation))

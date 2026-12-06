@@ -1,0 +1,22 @@
+[package]
+name = "ruffle_rtmfp"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "The Secure Real-Time Media Flow Protocol (RFC 7016) with the profile Flash Player uses (RFC 7425), without any I/O of its own"
+
+[lints]
+workspace = true
+
+[dependencies]
+aes = { workspace = true }
+cbc = { workspace = true }
+hmac = { workspace = true }
+num-bigint = { workspace = true }
+sha2 = { workspace = true }
+subtle = { workspace = true }
+tracing = { workspace = true }

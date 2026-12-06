@@ -161,6 +161,9 @@ pub struct SystemClasses<'gc> {
     pub shaderinput: ClassObject<'gc>,
     pub shaderparameter: ClassObject<'gc>,
     pub netstatusevent: ClassObject<'gc>,
+    pub datagramsocketdataevent: ClassObject<'gc>,
+    pub serversocketconnectevent: ClassObject<'gc>,
+    pub socket: ClassObject<'gc>,
     pub shaderfilter: ClassObject<'gc>,
     pub statusevent: ClassObject<'gc>,
     pub asyncerrorevent: ClassObject<'gc>,
@@ -344,6 +347,9 @@ impl<'gc> SystemClasses<'gc> {
             shaderinput: object,
             shaderparameter: object,
             netstatusevent: object,
+            datagramsocketdataevent: object,
+            serversocketconnectevent: object,
+            socket: object,
             shaderfilter: object,
             statusevent: object,
             asyncerrorevent: object,
@@ -741,6 +747,17 @@ pub fn init_native_system_classes(activation: &mut Activation<'_, '_>) {
             ("flash.events", "FullScreenEvent", fullscreenevent),
             ("flash.events", "UncaughtErrorEvents", uncaughterrorevents),
             ("flash.events", "NetStatusEvent", netstatusevent),
+            (
+                "flash.events",
+                "ServerSocketConnectEvent",
+                serversocketconnectevent
+            ),
+            ("flash.net", "Socket", socket),
+            (
+                "flash.events",
+                "DatagramSocketDataEvent",
+                datagramsocketdataevent
+            ),
             ("flash.events", "StatusEvent", statusevent),
             ("flash.events", "AsyncErrorEvent", asyncerrorevent),
             ("flash.events", "ContextMenuEvent", contextmenuevent),

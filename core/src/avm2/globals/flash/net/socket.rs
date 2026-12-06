@@ -11,8 +11,9 @@ use encoding_rs::Encoding;
 use encoding_rs::UTF_8;
 use flash_lso::amf0::read::AMF0Decoder;
 use flash_lso::amf3::read::AMF3Decoder;
-use flash_lso::types::{AMFVersion, Element};
+use flash_lso::types::AMFVersion;
 use ruffle_macros::istr;
+use std::net::SocketAddr;
 
 macro_rules! assert_socket_open {
     ($activation:expr, $socket:expr) => {
@@ -719,26 +720,9 @@ pub fn write_object<'gc>(
             ObjectEncoding::Amf3 => AMFVersion::AMF3,
         };
 
-        let amf = crate::avm2::amf::serialize_value(
-            activation,
-            obj,
-            amf_version,
-            &mut Default::default(),
-        );
-
-        let element = Element::new("", amf);
-        let mut lso = flash_lso::types::Lso::new(vec![element], "", amf_version);
-        let bytes =
-            flash_lso::write::write_to_bytes(&mut lso).map_err(|_| "Failed to serialize object")?;
-        // This is kind of hacky: We need to strip out the header and any padding so that we only write
-        // the value. In the future, there should be a method to do this in the flash_lso crate.
-        let element_padding = match amf_version {
-            AMFVersion::AMF0 => 8,
-            AMFVersion::AMF3 => 7,
-        };
-        socket.write_bytes(
-            &bytes[flash_lso::write::header_length(&lso.header) + element_padding..bytes.len() - 1],
-        );
+        let bytes = crate::avm2::amf::serialize_value_bytes(activation, obj, amf_version)
+            .ok_or("Failed to serialize object")?;
+        socket.write_bytes(&bytes);
     }
 
     Ok(Value::Undefined)
@@ -812,4 +796,56 @@ pub fn write_utf_bytes<'gc>(
     }
 
     Ok(Value::Undefined)
+}
+
+/// The local and remote addresses of a connected socket.
+fn addresses(this: Value<'_>) -> Option<(SocketAddr, SocketAddr)> {
+    this.as_object()
+        .and_then(|this| this.as_socket())
+        .and_then(|socket| socket.addresses())
+}
+
+fn ip_value<'gc>(activation: &mut Activation<'_, 'gc>, address: Option<SocketAddr>) -> Value<'gc> {
+    match address {
+        Some(address) => AvmString::new_utf8(activation.gc(), address.ip().to_string()).into(),
+        None => Value::Null,
+    }
+}
+
+pub fn get_local_address<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    let address = addresses(this).map(|(local, _)| local);
+    Ok(ip_value(activation, address))
+}
+
+pub fn get_local_port<'gc>(
+    _activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(addresses(this)
+        .map_or(0, |(local, _)| i32::from(local.port()))
+        .into())
+}
+
+pub fn get_remote_address<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    let address = addresses(this).map(|(_, remote)| remote);
+    Ok(ip_value(activation, address))
+}
+
+pub fn get_remote_port<'gc>(
+    _activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(addresses(this)
+        .map_or(0, |(_, remote)| i32::from(remote.port()))
+        .into())
 }

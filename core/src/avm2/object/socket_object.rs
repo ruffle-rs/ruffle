@@ -11,10 +11,26 @@ use std::cell::{Cell, RefCell, RefMut};
 use std::collections::VecDeque;
 use std::fmt;
 
-/// A class instance allocator that allocates ShaderData objects.
+/// A class instance allocator that allocates Socket objects.
 pub fn socket_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,
+) -> Result<Object<'gc>, Error<'gc>> {
+    allocate(class, activation, false)
+}
+
+/// A class instance allocator that allocates SecureSocket objects.
+pub fn secure_socket_allocator<'gc>(
+    class: ClassObject<'gc>,
+    activation: &mut Activation<'_, 'gc>,
+) -> Result<Object<'gc>, Error<'gc>> {
+    allocate(class, activation, true)
+}
+
+fn allocate<'gc>(
+    class: ClassObject<'gc>,
+    activation: &mut Activation<'_, 'gc>,
+    secure: bool,
 ) -> Result<Object<'gc>, Error<'gc>> {
     let base = ScriptObjectData::new(class);
 
@@ -27,11 +43,34 @@ pub fn socket_allocator<'gc>(
             object_encoding: Cell::new(ObjectEncoding::Amf3),
             timeout: Cell::new(0),
             handle: Cell::new(None),
+            secure,
+            certificate_status: Cell::new(CertificateStatus::Unknown),
+            addresses: Cell::new(None),
             read_buffer: RefCell::new(VecDeque::new()),
             write_buffer: RefCell::new(vec![]),
         },
     ))
     .into())
+}
+
+/// The state of a `SecureSocket`'s server certificate,
+/// as reported by `SecureSocket.serverCertificateStatus`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CertificateStatus {
+    Unknown,
+    Trusted,
+    Invalid,
+}
+
+impl CertificateStatus {
+    /// The matching `flash.security.CertificateStatus` constant.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            CertificateStatus::Unknown => "unknown",
+            CertificateStatus::Trusted => "trusted",
+            CertificateStatus::Invalid => "invalid",
+        }
+    }
 }
 
 #[derive(Clone, Collect, Copy)]
@@ -73,6 +112,28 @@ impl<'gc> SocketObject<'gc> {
         // NOTE: When a timeout of smaller than 250 milliseconds is provided,
         //       we clamp it to 250 milliseconds.
         self.0.timeout.set(std::cmp::max(250, timeout));
+    }
+
+    /// Whether this is a `SecureSocket`, which talks TLS to the server.
+    pub fn is_secure(self) -> bool {
+        self.0.secure
+    }
+
+    pub fn certificate_status(self) -> CertificateStatus {
+        self.0.certificate_status.get()
+    }
+
+    pub fn set_certificate_status(self, status: CertificateStatus) {
+        self.0.certificate_status.set(status)
+    }
+
+    /// The local and remote addresses of the connection.
+    pub fn addresses(self) -> Option<(std::net::SocketAddr, std::net::SocketAddr)> {
+        self.0.addresses.get()
+    }
+
+    pub fn set_addresses(self, addresses: Option<(std::net::SocketAddr, std::net::SocketAddr)>) {
+        self.0.addresses.set(addresses)
     }
 
     pub fn handle(self) -> Option<SocketHandle> {
@@ -194,6 +255,15 @@ pub struct SocketObjectData<'gc> {
     base: ScriptObjectData<'gc>,
 
     handle: Cell<Option<SocketHandle>>,
+
+    /// Whether the connection is wrapped in TLS (`SecureSocket`).
+    secure: bool,
+    /// The value of `SecureSocket.serverCertificateStatus`.
+    #[collect(require_static)]
+    certificate_status: Cell<CertificateStatus>,
+    /// The local and remote addresses, while connected.
+    #[collect(require_static)]
+    addresses: Cell<Option<(std::net::SocketAddr, std::net::SocketAddr)>>,
 
     endian: Cell<Endian>,
     object_encoding: Cell<ObjectEncoding>,

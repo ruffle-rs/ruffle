@@ -15,6 +15,7 @@ members = [
     "exporter/integration_tests",
 
     "frontend-utils",
+    "rtmfp",
 
     "render",
     "render/canvas",
@@ -94,6 +95,9 @@ regress = { git = "https://github.com/ruffle-rs/regras3", rev = "5ef4f51c97e1a8b
 wasm-bindgen = "=0.2.127"
 walkdir = "2.5.0"
 tokio = "1.52.3"
+tokio-native-tls = "0.3.1"
+tokio-rustls = { version = "0.26.6", default-features = false }
+rustls-platform-verifier = "0.7.1"
 rfd = { version = "0.17.2", default-features = false, features = ["wayland", "xdg-portal"] }
 memmap2 = "0.9.10"
 libtest-mimic = "0.8.2"
@@ -113,6 +117,11 @@ bitter = "0.9.1"
 indicatif = "0.18"
 rayon = "1.12.0"
 sha2 = "0.10.9"
+aes = "0.8.4"
+cbc = "0.1.2"
+hmac = "0.12.1"
+subtle = "2.6.1"
+num-bigint = "0.4.8"
 indexmap = "2.13.0"
 fnv = "1.0.7"
 hashbrown = "0.17.1"

@@ -1,0 +1,7 @@
+isSupported = true
+is a Socket = true
+new: status = unknown connected = false
+after connect(): status = unknown connected = false
+connect: status = trusted connected = true
+data: HTTP/
+close: status = trusted connected = false

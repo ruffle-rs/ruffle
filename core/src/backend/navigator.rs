@@ -1,7 +1,7 @@
 //! Browser-related platform functions
 
 use crate::loader::Error;
-use crate::socket::{ConnectionState, SocketAction, SocketHandle};
+use crate::socket::{ConnectionState, DatagramHandle, ServerHandle, SocketAction, SocketHandle};
 use crate::string::WStr;
 use async_channel::{Receiver, Sender};
 use encoding_rs::Encoding;
@@ -15,11 +15,54 @@ use std::fmt::Display;
 use std::fs::File;
 use std::future::Future;
 use std::io::Read;
+use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use std::time::Duration;
 use swf::avm1::types::SendVarsMethod;
 use url::{ParseError, Url};
+
+/// A connection accepted by a listening socket.
+#[derive(Debug)]
+pub struct AcceptedSocket {
+    /// The local address of the connection.
+    pub local: SocketAddr,
+    /// The remote address of the connection.
+    pub remote: SocketAddr,
+    /// Data sent here is written to the client. Dropping it closes the
+    /// connection.
+    pub outgoing: Sender<Vec<u8>>,
+    /// Receives the handle the player gives the connection. From then on the
+    /// backend reports the connection like a connected socket, with
+    /// [SocketAction::Data] and [SocketAction::Close].
+    pub attach: Sender<SocketHandle>,
+}
+
+// A TCP connection is identified by its two addresses.
+impl PartialEq for AcceptedSocket {
+    fn eq(&self, other: &Self) -> bool {
+        self.local == other.local && self.remote == other.remote
+    }
+}
+
+impl Eq for AcceptedSocket {}
+
+/// An event from a datagram socket opened with
+/// [NavigatorBackend::open_datagram_socket].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DatagramEvent {
+    /// The socket was opened.
+    Opened {
+        /// The address the host resolved to.
+        remote: SocketAddr,
+        /// The local addresses the socket can be reached at.
+        local: Vec<SocketAddr>,
+    },
+    /// The socket could not be opened, or is not allowed.
+    Failed,
+    /// A datagram was received.
+    Received { from: SocketAddr, data: Vec<u8> },
+}
 
 /// Attempt to convert a relative URL into an absolute URL, using the base URL
 /// if necessary.
@@ -332,6 +375,82 @@ pub trait NavigatorBackend: Any {
     /// URL (generally only if configured to do so by the user).
     fn pre_process_url(&self, url: Url) -> Url;
 
+    /// Whether [NavigatorBackend::connect_socket] supports secure sockets.
+    fn supports_secure_sockets(&self) -> bool {
+        false
+    }
+
+    /// Opens a datagram socket for communicating with `host` and with the peers
+    /// it introduces (an RTMFP server and its peers).
+    ///
+    /// [DatagramEvent::Opened] or [DatagramEvent::Failed] is sent first, then
+    /// a [DatagramEvent::Received] for every received datagram. Datagrams
+    /// taken from `outgoing` are sent to the address paired with them.
+    ///
+    /// When the Sender of `outgoing` is dropped then this task should end,
+    /// after sending what is still queued.
+    fn open_datagram_socket(
+        &mut self,
+        _host: String,
+        _port: u16,
+        _outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        events: Sender<DatagramEvent>,
+    ) {
+        let _ = events.try_send(DatagramEvent::Failed);
+    }
+
+    /// Whether [NavigatorBackend::bind_datagram_socket] can bind sockets.
+    fn supports_datagram_sockets(&self) -> bool {
+        false
+    }
+
+    /// Binds a datagram socket to a local address (port 0 for any free port)
+    /// and returns the address it was bound to, or `None` if it can't be bound
+    /// or isn't allowed.
+    ///
+    /// A [SocketAction::Datagram] is sent for every received datagram, and
+    /// each datagram taken from `outgoing` is sent to the address paired with
+    /// it. When the Sender of `outgoing` is dropped then this task should end,
+    /// after sending what is still queued.
+    fn bind_datagram_socket(
+        &mut self,
+        _address: SocketAddr,
+        _handle: DatagramHandle,
+        _outgoing: Receiver<(SocketAddr, Vec<u8>)>,
+        _sender: Sender<SocketAction>,
+    ) -> Option<SocketAddr> {
+        None
+    }
+
+    /// Whether [NavigatorBackend::bind_server_socket] can bind sockets.
+    fn supports_server_sockets(&self) -> bool {
+        false
+    }
+
+    /// Binds a listening socket to a local address (port 0 for any free port)
+    /// and returns the address it was bound to, or `None` if it can't be bound
+    /// or isn't allowed.
+    ///
+    /// The socket starts listening when a backlog is received on `start`
+    /// (0 for the system default). A [SocketAction::Accepted] is sent for
+    /// every connection accepted after that. When the Sender of `start` is
+    /// dropped then the socket is closed and this task should end. Accepted
+    /// connections stay open.
+    fn bind_server_socket(
+        &mut self,
+        _address: SocketAddr,
+        _handle: ServerHandle,
+        _start: Receiver<i32>,
+        _sender: Sender<SocketAction>,
+    ) -> Option<SocketAddr> {
+        None
+    }
+
+    /// Returns the local address that datagrams sent to `remote` come from.
+    fn datagram_route(&self, _remote: SocketAddr) -> Option<std::net::IpAddr> {
+        None
+    }
+
     /// Handle any Socket connection request
     ///
     /// Use [SocketAction::Connect] to notify AVM that the connection failed or succeeded.
@@ -341,11 +460,17 @@ pub trait NavigatorBackend: Any {
     /// Use [SocketAction::Data] to send data to AVM side.
     ///
     /// When the Sender of the Receiver is dropped then this task should end.
+    ///
+    /// When `secure` is set, the connection is wrapped in TLS and the server's
+    /// certificate is checked against `host`; [SocketAction::Connect] is sent
+    /// once the handshake is over.
+    #[expect(clippy::too_many_arguments)]
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         timeout: Duration,
+        secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
@@ -485,6 +610,7 @@ impl NavigatorBackend for NullNavigatorBackend {
         _host: String,
         _port: u16,
         _timeout: Duration,
+        _secure: bool,
         handle: SocketHandle,
         _receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,

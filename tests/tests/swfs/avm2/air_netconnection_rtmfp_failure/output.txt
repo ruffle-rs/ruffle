@@ -1,0 +1,8 @@
+null connection: 2007
+unconnected: 2126
+after connect: connected=false uri=rtmfp://invalid.invalid/app
+netStatus: NetConnection.Connect.Failed error
+connect in handler: 2132
+after failure: connected=false uri=rtmfp://invalid.invalid/app
+after close: connected=false
+done
