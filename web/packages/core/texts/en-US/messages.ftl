@@ -99,6 +99,7 @@ error-unknown =
         [true] If you are the server administrator, please try to upload a more recent version of Ruffle (current build is outdated: {$buildDate}).
         *[false] This isn't supposed to happen, so we'd really appreciate if you could file a bug!
     }
+context-menu-title = Player options
 hardware-acceleration-dialog = Hardware acceleration
 clipboard-permission-dialog = Clipboard permissions
 unsupported-video-dialog = Unsupported video

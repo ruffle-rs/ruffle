@@ -348,7 +348,22 @@
     margin: 0;
 
     .menu-item {
+        display: block;
+        width: 100%;
         padding: 7px 12px;
+        border: 0;
+        appearance: none;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+    }
+
+    .menu-item:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+        background-color: rgb(var(--modal-foreground-rgb), 0.15);
     }
 
     &.has-checkmarks .menu-item {
@@ -370,12 +385,12 @@
         filter: var(--modal-foreground-filter);
     }
 
-    .menu-item.disabled {
+    .menu-item:disabled {
         cursor: default;
         color: rgb(var(--modal-foreground-rgb), 0.5);
     }
 
-    .menu-item:not(.disabled):hover {
+    .menu-item:not(:disabled):hover {
         background-color: rgb(var(--modal-foreground-rgb), 0.15);
     }
 

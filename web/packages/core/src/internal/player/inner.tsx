@@ -177,6 +177,13 @@ export class InnerPlayer {
     // Firefox has a read-only "contextMenu" property,
     // so avoid shadowing it.
     private readonly contextMenuElement: HTMLElement;
+    private contextMenuPreviousFocus: HTMLElement | null = null;
+    // Preserve the original focus target while an item callback changes focus.
+    private contextMenuActionInProgress = false;
+    // Pointer clicks can move focus before their click event is dispatched.
+    private contextMenuPointerDown = false;
+    private contextMenuShortcutHandler?: (event: KeyboardEvent) => void;
+    private contextMenuShortcutCleanup: (() => void) | null = null;
 
     // Allows the user to permanently disable the context menu.
     private contextMenuForceDisabled = false;
@@ -279,6 +286,9 @@ export class InnerPlayer {
             "pointerdown",
             (event) => {
                 const path = event.composedPath();
+                this.contextMenuPointerDown = path.includes(
+                    this.contextMenuElement,
+                );
                 const onMovieSurface =
                     path[0] === this.element ||
                     (path.includes(this.container) &&
@@ -299,6 +309,7 @@ export class InnerPlayer {
                             return;
                         }
                         this.playerPointerCleanup = null;
+                        this.contextMenuPointerDown = false;
                         ownerDocument.removeEventListener(
                             "pointerup",
                             clear,
@@ -398,6 +409,164 @@ export class InnerPlayer {
         };
         this.contextMenuElement.addEventListener("contextmenu", preserveMenu);
         this.contextMenuElement.addEventListener("click", preserveMenu);
+        this.contextMenuOverlay.addEventListener("click", (event) => {
+            if (event.target === this.contextMenuOverlay) {
+                event.stopPropagation();
+                this.hideContextMenu(true);
+            }
+        });
+        this.contextMenuElement.addEventListener(
+            "keydown",
+            (event: KeyboardEvent) => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    this.hideContextMenu(true);
+                    return;
+                }
+
+                const menuItems = Array.from(
+                    this.contextMenuElement.querySelectorAll<HTMLButtonElement>(
+                        ".menu-item:not(:disabled)",
+                    ),
+                );
+                if (menuItems.length === 0) {
+                    return;
+                }
+
+                const activeIndex = menuItems.indexOf(
+                    this.shadow.activeElement as HTMLButtonElement,
+                );
+                let nextIndex: number | null = null;
+                switch (event.key) {
+                    case "ArrowDown":
+                        nextIndex =
+                            activeIndex < 0
+                                ? 0
+                                : (activeIndex + 1) % menuItems.length;
+                        break;
+                    case "ArrowUp":
+                        nextIndex =
+                            activeIndex < 0
+                                ? menuItems.length - 1
+                                : (activeIndex - 1 + menuItems.length) %
+                                  menuItems.length;
+                        break;
+                    case "Home":
+                        nextIndex = 0;
+                        break;
+                    case "End":
+                        nextIndex = menuItems.length - 1;
+                        break;
+                }
+
+                if (nextIndex !== null) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    menuItems[nextIndex]?.focus();
+                }
+            },
+        );
+        this.contextMenuElement.addEventListener(
+            "focusout",
+            (event: FocusEvent) => {
+                const closeMenu = () => {
+                    if (
+                        this.contextMenuPointerDown ||
+                        this.contextMenuOverlay.classList.contains("hidden")
+                    ) {
+                        return;
+                    }
+
+                    if (this.contextMenuActionInProgress) {
+                        // The action callback may move focus before it completes.
+                        // Keep the saved target until itemAction performs cleanup.
+                        this.contextMenuOverlay.classList.add("hidden");
+                    } else {
+                        this.hideContextMenu();
+                    }
+                };
+
+                const nextTarget = event.relatedTarget;
+                if (
+                    nextTarget instanceof Node &&
+                    this.contextMenuElement.contains(nextTarget)
+                ) {
+                    return;
+                }
+
+                if (nextTarget instanceof Node) {
+                    closeMenu();
+                } else {
+                    // Some browsers omit relatedTarget during focus changes
+                    // within a shadow tree. Wait until the focus handoff has
+                    // completed, then inspect the shadow root's actual focus.
+                    queueMicrotask(() => {
+                        const activeElement = this.shadow.activeElement;
+                        if (
+                            activeElement === null ||
+                            !this.contextMenuElement.contains(activeElement)
+                        ) {
+                            closeMenu();
+                        }
+                    });
+                }
+            },
+        );
+
+        // Shift+F10 and the Context Menu key are the keyboard equivalents of
+        // right-click. Listen on the document so the shortcut is still consumed
+        // if the browser moves focus away while the context menu is open.
+        const handleContextMenuShortcut = (event: KeyboardEvent) => {
+            const isContextMenuShortcut =
+                event.key === "ContextMenu" ||
+                (event.key === "F10" && event.shiftKey);
+            if (!isContextMenuShortcut) {
+                return;
+            }
+
+            const menuVisible =
+                !this.contextMenuOverlay.classList.contains("hidden");
+            if (
+                !menuVisible &&
+                (!this.isPlayerFocused() || event.defaultPrevented)
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            // A shortcut pressed while the menu is open must not reach
+            // the movie or invoke the browser's native context menu.
+            if (menuVisible) {
+                return;
+            }
+
+            // Don't open the context menu over a modal.
+            if (
+                this.shadow.querySelectorAll(".modal:not(.hidden)").length !== 0
+            ) {
+                return;
+            }
+
+            const focusedElement =
+                (this.shadow.activeElement as HTMLElement | null) ??
+                this.element;
+            const rect = focusedElement.getBoundingClientRect();
+            this.showContextMenu(
+                new MouseEvent("contextmenu", {
+                    bubbles: true,
+                    cancelable: true,
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.top + rect.height / 2,
+                }),
+                true,
+            );
+        };
+        this.contextMenuShortcutHandler = handleContextMenuShortcut;
+        this.attachContextMenuShortcutHandler();
+
         this.localize();
         window.addEventListener("languagechange", () => this.localize());
 
@@ -515,7 +684,10 @@ export class InnerPlayer {
         const activeElement =
             (this.shadow.activeElement as HTMLElement | null) ??
             (this.element.ownerDocument.activeElement as HTMLElement | null);
-        const previousFocus = activeElement;
+        const previousFocus =
+            activeElement && this.contextMenuElement.contains(activeElement)
+                ? this.contextMenuPreviousFocus
+                : activeElement;
 
         this.modalPreviousFocus.set(
             modalElement,
@@ -968,6 +1140,7 @@ export class InnerPlayer {
      */
     private async ensureFreshInstance(): Promise<void> {
         this.destroy();
+        this.attachContextMenuShortcutHandler();
 
         if (
             this.loadedConfig &&
@@ -1148,6 +1321,8 @@ export class InnerPlayer {
      * Destroys the currently running instance of Ruffle.
      */
     destroy(): void {
+        this.contextMenuShortcutCleanup?.();
+        this.contextMenuShortcutCleanup = null;
         this.playerPointerCleanup?.();
         if (this.instance) {
             this.stopBackgroundTick();
@@ -2127,7 +2302,23 @@ export class InnerPlayer {
         this._suppressContextMenu = true;
     }
 
-    private showContextMenu(event: MouseEvent | PointerEvent): void {
+    private attachContextMenuShortcutHandler(): void {
+        const handler = this.contextMenuShortcutHandler;
+        if (!handler || this.contextMenuShortcutCleanup) {
+            return;
+        }
+
+        const ownerDocument = this.element.ownerDocument;
+        ownerDocument.addEventListener("keydown", handler, true);
+        this.contextMenuShortcutCleanup = () => {
+            ownerDocument.removeEventListener("keydown", handler, true);
+        };
+    }
+
+    private showContextMenu(
+        event: MouseEvent | PointerEvent,
+        keyboard = false,
+    ): void {
         if (this.panicked) {
             return;
         }
@@ -2154,11 +2345,16 @@ export class InnerPlayer {
         // TODO Currently when opening context menu,
         //   mouse up event is fired on mouse up,
         //   but should be on context menu close.
-        if (event.type === "contextmenu") {
-            this.contextMenuSupported = true;
+        if (event.type === "contextmenu" || keyboard) {
+            // A keyboard invocation uses a synthetic event to share the menu
+            // positioning logic. It must not imply that the browser supports
+            // native contextmenu events (notably Safari on iOS).
+            if (event.type === "contextmenu" && !keyboard) {
+                this.contextMenuSupported = true;
+            }
             document.documentElement.addEventListener(
                 "click",
-                this.hideContextMenu.bind(this),
+                () => this.hideContextMenu(),
                 {
                     once: true,
                 },
@@ -2166,7 +2362,7 @@ export class InnerPlayer {
         } else {
             document.documentElement.addEventListener(
                 "pointerup",
-                this.hideContextMenu.bind(this),
+                () => this.hideContextMenu(),
                 { once: true },
             );
             event.stopPropagation();
@@ -2212,21 +2408,42 @@ export class InnerPlayer {
                 const { text, onClick, enabled, checked } = item;
 
                 const menuItem = (
-                    <li
-                        class={{
-                            "menu-item": true,
-                            disabled: enabled === false,
-                            checked: checked === true,
-                        }}
-                        data-text={text}
-                    >
-                        {text}
+                    <li role="none">
+                        <button
+                            type="button"
+                            role={
+                                checked === undefined
+                                    ? "menuitem"
+                                    : "menuitemcheckbox"
+                            }
+                            aria-checked={
+                                checked === undefined
+                                    ? undefined
+                                    : String(checked)
+                            }
+                            class={{
+                                "menu-item": true,
+                                disabled: enabled === false,
+                                checked: checked === true,
+                            }}
+                            data-text={text}
+                            disabled={enabled === false}
+                            tabIndex={-1}
+                        >
+                            {text}
+                        </button>
                     </li>
                 ) as HTMLElement;
                 this.contextMenuElement.appendChild(menuItem);
 
                 if (enabled !== false) {
+                    let actionInvoked = false;
                     const itemAction = async (event: MouseEvent) => {
+                        if (actionInvoked) {
+                            return;
+                        }
+                        actionInvoked = true;
+
                         // Prevent right-clicks from displaying the browser context menu.
                         event.preventDefault();
 
@@ -2235,15 +2452,25 @@ export class InnerPlayer {
                         // as the async callback may still use the menu in the future.
                         event.stopPropagation();
 
-                        await onClick(event);
-
-                        // Then we have to close the context menu manually after the callback finishes.
-                        this.hideContextMenu();
+                        this.contextMenuActionInProgress = true;
+                        try {
+                            await onClick(event);
+                        } finally {
+                            this.contextMenuActionInProgress = false;
+                            // Keyboard activation may move focus before the callback
+                            // finishes. Restore it unless the action opened a modal.
+                            this.hideContextMenu(event.detail === 0);
+                        }
                     };
+
+                    // Handle activation on the menu row so clicks anywhere
+                    // within the row trigger the item.
+                    menuItem.addEventListener("click", itemAction);
                     if (this.contextMenuSupported) {
-                        menuItem.addEventListener("click", itemAction);
                         menuItem.addEventListener("contextmenu", itemAction);
-                    } else {
+                    } else if (!keyboard) {
+                        // Touch browsers may activate long-press menu items on
+                        // pointerup instead of producing a click.
                         menuItem.addEventListener("pointerup", itemAction);
                     }
                 }
@@ -2251,6 +2478,14 @@ export class InnerPlayer {
         }
 
         this.contextMenuOverlay.classList.remove("hidden");
+        const activeElement = this.shadow.activeElement as HTMLElement | null;
+        this.contextMenuPreviousFocus =
+            activeElement && activeElement !== (this.virtualKeyboard as Element)
+                ? activeElement
+                : this.container;
+        this.contextMenuElement
+            .querySelector<HTMLButtonElement>(".menu-item:not(:disabled)")
+            ?.focus({ preventScroll: true });
 
         const playerRect = this.element.getBoundingClientRect();
         const contextMenuRect = this.contextMenuElement.getBoundingClientRect();
@@ -2306,9 +2541,26 @@ export class InnerPlayer {
         }
     }
 
-    private hideContextMenu(): void {
+    private hideContextMenu(restoreFocus = false): void {
+        const activeElement = this.shadow.activeElement;
+        const hasOpenModal =
+            this.shadow.querySelectorAll(".modal:not(.hidden)").length !== 0;
+        const shouldRestoreFocus =
+            !hasOpenModal &&
+            (this.contextMenuElement.contains(activeElement) || restoreFocus);
+        const previousFocus = this.contextMenuPreviousFocus;
+        this.contextMenuPreviousFocus = null;
+
         this.instance?.clear_custom_menu_items();
         this.contextMenuOverlay.classList.add("hidden");
+
+        if (shouldRestoreFocus) {
+            if (previousFocus?.isConnected) {
+                previousFocus.focus({ preventScroll: true });
+            } else {
+                this.focusMovie();
+            }
+        }
     }
 
     /**
