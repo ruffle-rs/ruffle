@@ -2,9 +2,10 @@
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
+use crate::avm2::bytearray::ByteArrayStorage;
 use crate::avm2::events::Event;
 use crate::avm2::object::script_object::ScriptObjectData;
-use crate::avm2::object::{ClassObject, Object, ScriptObject, TObject};
+use crate::avm2::object::{ByteArrayObject, ClassObject, Object, ScriptObject, TObject};
 use crate::avm2::value::Value;
 use crate::context::UpdateContext;
 use crate::display_object::TDisplayObject;
@@ -17,6 +18,7 @@ use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
 use std::cell::{Ref, RefMut};
 use std::fmt::Debug;
+use std::net::SocketAddr;
 
 /// A class instance allocator that allocates Event objects.
 pub fn event_allocator<'gc>(
@@ -307,6 +309,50 @@ impl<'gc> EventObject<'gc> {
                 shift_key.into(),
                 key_code.into(),
                 none_string.into(), // TODO implement direction
+            ],
+        )
+    }
+
+    pub fn datagram_socket_data_event(
+        activation: &mut Activation<'_, 'gc>,
+        from: SocketAddr,
+        local: SocketAddr,
+        data: Vec<u8>,
+    ) -> EventObject<'gc> {
+        let storage = ByteArrayStorage::from_vec(activation.context, data);
+        let bytes = ByteArrayObject::from_storage(activation.context, storage);
+        let from_address = AvmString::new_utf8(activation.gc(), from.ip().to_string());
+        let local_address = AvmString::new_utf8(activation.gc(), local.ip().to_string());
+        let class = activation.avm2().classes().datagramsocketdataevent;
+        Self::from_class_and_args(
+            activation,
+            class,
+            &[
+                istr!("data").into(),
+                false.into(),
+                false.into(),
+                from_address.into(),
+                i32::from(from.port()).into(),
+                local_address.into(),
+                i32::from(local.port()).into(),
+                bytes.into(),
+            ],
+        )
+    }
+
+    pub fn server_socket_connect_event(
+        activation: &mut Activation<'_, 'gc>,
+        socket: Object<'gc>,
+    ) -> EventObject<'gc> {
+        let class = activation.avm2().classes().serversocketconnectevent;
+        Self::from_class_and_args(
+            activation,
+            class,
+            &[
+                istr!("connect").into(),
+                false.into(),
+                false.into(),
+                socket.into(),
             ],
         )
     }

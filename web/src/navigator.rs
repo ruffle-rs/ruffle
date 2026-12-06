@@ -491,12 +491,18 @@ impl NavigatorBackend for WebNavigatorBackend {
         url
     }
 
+    fn supports_secure_sockets(&self) -> bool {
+        // The proxy makes the TLS connection, so it takes one meant for that.
+        self.socket_proxies.iter().any(|proxy| proxy.secure)
+    }
+
     fn connect_socket(
         &mut self,
         host: String,
         port: u16,
         // NOTE: WebSocket does not allow specifying a timeout, so this goes unused.
         _timeout: Duration,
+        secure: bool,
         handle: SocketHandle,
         receiver: Receiver<Vec<u8>>,
         sender: Sender<SocketAction>,
@@ -504,9 +510,17 @@ impl NavigatorBackend for WebNavigatorBackend {
         let Some(proxy) = self
             .socket_proxies
             .iter()
-            .find(|x| x.host == host && x.port == port)
+            .find(|x| x.host == host && x.port == port && x.secure == secure)
         else {
-            tracing::warn!("Missing WebSocket proxy for host {}, port {}", host, port);
+            if secure {
+                tracing::warn!(
+                    "Missing secure WebSocket proxy for host {}, port {}",
+                    host,
+                    port
+                );
+            } else {
+                tracing::warn!("Missing WebSocket proxy for host {}, port {}", host, port);
+            }
             sender
                 .try_send(SocketAction::Connect(handle, ConnectionState::Failed))
                 .expect("working channel send");

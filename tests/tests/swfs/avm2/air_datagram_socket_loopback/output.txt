@@ -1,0 +1,49 @@
+isSupported = true
+a new: bound=false connected=false localAddress=null localPort=0 remoteAddress=null remotePort=0
+receive() before bind: no error
+after receive() before bind: bound=true connected=false localAddress=0.0.0.0 localPort=picked remoteAddress= remotePort=0
+then bind(): Error #2002
+after that bind(): bound=true connected=false localAddress=0.0.0.0 localPort=picked remoteAddress= remotePort=0
+send() before bind, no address: ArgumentError #2004
+send() before bind, with an address: no error
+after send() before bind: bound=true connected=false localAddress=0.0.0.0 localPort=picked remoteAddress= remotePort=0
+a.bind(): no error
+a bound: bound=true connected=false localAddress=127.0.0.1 localPort=27311 remoteAddress= remotePort=0
+a.bind() again: Error #2002
+a after binding again: bound=true connected=false localAddress=127.0.0.1 localPort=27311 remoteAddress= remotePort=0
+b.bind(): no error
+b bound: bound=true connected=false localAddress=127.0.0.1 localPort=27312 remoteAddress= remotePort=0
+a.receive(): no error
+b.receive(): no error
+a.send(): no error
+b got: type=data srcAddress=127.0.0.1 srcPort=27311 dstAddress=127.0.0.1 dstPort=27312 length=5 text=hello
+b event: [DatagramSocketDataEvent type="data" bubbles=false cancelable=false srcAddress="127.0.0.1" srcPort=27311 dstAddress="127.0.0.1" dstPort=27312 data=hello]
+a got: srcPort=27312 dstPort=27311 position=0 text=rep
+send with offset past the end: no error
+send with length past the end: RangeError #2006
+send with null bytes: TypeError #2007
+send to a name, not an address: ArgumentError #2004
+send to port 0: RangeError #2003
+send to port 70000: RangeError #2003
+bind to port 70000: RangeError #2003
+bind to a port in use: Error #2002
+bind to a null address: no error
+bind to nonsense: ArgumentError #2004
+connect before bind: no error
+c connected: bound=true connected=true localAddress=127.0.0.1 localPort=picked remoteAddress=127.0.0.1 remotePort=27312
+connected, send with an address: Error #3225
+connected, send without one: no error
+connect to port 0: RangeError #2003
+connect to null: ArgumentError #2004
+d.bind() to any port: no error
+d bound to any port: bound=true localAddress=0.0.0.0 port is above 1023
+b got: type=data srcAddress=127.0.0.1 srcPort=picked dstAddress=127.0.0.1 dstPort=27312 length=6 text=from c
+b event: [DatagramSocketDataEvent type="data" bubbles=false cancelable=false srcAddress="127.0.0.1" srcPort=picked dstAddress="127.0.0.1" dstPort=27312 data=from c]
+a.close(): no error
+a closed: bound=false connected=false localAddress=null localPort=0 remoteAddress=null remotePort=0
+a.close() again: Error #2002
+a.send() after close: Error #2002
+a.bind() after close: Error #2002
+a.receive() after close: Error #2002
+close the rest: no error
+close one never bound: Error #2002

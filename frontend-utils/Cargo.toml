@@ -25,8 +25,8 @@ freetype = ["ui", "dep:freetype-rs"]
 # - `rustls-tls`: for platforms without a usable native-tls (e.g. Android).
 #     No crypto provider is included: the app must install one (e.g. from `ring`)
 #     before building any reqwest client, otherwise reqwest panics.
-native-tls = ["reqwest/native-tls"]
-rustls-tls = ["reqwest/rustls-no-provider"]
+native-tls = ["reqwest/native-tls", "dep:tokio-native-tls"]
+rustls-tls = ["reqwest/rustls-no-provider", "dep:tokio-rustls", "dep:rustls-platform-verifier"]
 
 [dependencies]
 toml_edit = { workspace = true, features = ["parse"] }
@@ -50,7 +50,10 @@ reqwest = { workspace = true, features = [
     "http2",
     "system-proxy",
 ] }
-tokio = { workspace = true, features = ["net", "macros"], optional = true }
+tokio = { workspace = true, features = ["net", "macros", "io-util"], optional = true }
+tokio-native-tls = { workspace = true, optional = true }
+tokio-rustls = { workspace = true, optional = true }
+rustls-platform-verifier = { workspace = true, optional = true }
 cpal = { workspace = true, optional = true }
 bytemuck = { workspace = true, optional = true }
 

@@ -340,6 +340,15 @@ export interface SocketProxy {
      * The proxy URL to use when SWF file tries to connect to the specified host and port.
      */
     proxyUrl: string;
+
+    /**
+     * Whether the proxy connects to the host with TLS and verifies its certificate.
+     *
+     * A SecureSocket only uses proxies with this set, and a Socket only uses proxies without it.
+     *
+     * @default false
+     */
+    secure?: boolean;
 }
 
 /**

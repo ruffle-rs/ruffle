@@ -110,7 +110,12 @@ export function configureBuilder(
 
     if (isExplicit(config.socketProxy)) {
         for (const proxy of config.socketProxy) {
-            builder.addSocketProxy(proxy.host, proxy.port, proxy.proxyUrl);
+            builder.addSocketProxy(
+                proxy.host,
+                proxy.port,
+                proxy.proxyUrl,
+                proxy.secure ?? false,
+            );
         }
     }
 
