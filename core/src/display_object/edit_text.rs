@@ -921,6 +921,10 @@ impl<'gc> EditText<'gc> {
         drop(text_spans);
 
         unlock!(Gc::write(context.gc(), self.0), EditTextData, layout).replace(new_layout);
+
+        // The text might have become shorter than the selection.
+        self.set_selection(self.selection());
+
         // reset scroll
         self.0.hscroll.set(0.0);
         self.0.scroll.set(1);

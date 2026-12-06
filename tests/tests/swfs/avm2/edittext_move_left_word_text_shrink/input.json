@@ -1,0 +1,7 @@
+[
+  { "type": "KeyDown", "key": "LeftControl" },
+  { "type": "KeyDown", "key": "ArrowLeft" },
+  { "type": "TextControl", "code": "MoveLeftWord" },
+  { "type": "KeyUp", "key": "ArrowLeft" },
+  { "type": "KeyUp", "key": "LeftControl" }
+]
