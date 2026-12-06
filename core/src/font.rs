@@ -342,6 +342,52 @@ impl<'gc> Font<'gc> {
         )))
     }
 
+    pub fn from_font1_tag(
+        gc_context: &Mutation<'gc>,
+        renderer: &mut dyn RenderBackend,
+        tag: swf::FontV1,
+    ) -> Self {
+        let glyphs: Vec<_> = tag
+            .glyphs
+            .into_iter()
+            .map(|shape_records| {
+                let glyph = Glyph::from_swf(
+                    '\0',
+                    swf::Glyph {
+                        shape_records,
+                        code: 0,
+                        advance: 0,
+                        bounds: None,
+                    },
+                );
+                glyph.glyph_render_data(renderer);
+                glyph
+            })
+            .collect();
+
+        Font(Gc::new(
+            gc_context,
+            FontData {
+                glyphs: if glyphs.is_empty() {
+                    GlyphSource::Empty
+                } else {
+                    GlyphSource::Memory {
+                        glyphs,
+                        code_point_to_glyph: fnv::FnvHashMap::default(),
+                        kerning_pairs: fnv::FnvHashMap::default(),
+                        metrics: FontMetrics {
+                            scale: 1024.0,
+                            ..FontMetrics::ZERO
+                        },
+                    }
+                },
+                descriptor: FontDescriptor::from_parts("", false, false),
+                font_type: FontType::Embedded,
+                has_layout: false,
+            },
+        ))
+    }
+
     pub fn from_swf_tag(
         gc_context: &Mutation<'gc>,
         renderer: &mut dyn RenderBackend,
