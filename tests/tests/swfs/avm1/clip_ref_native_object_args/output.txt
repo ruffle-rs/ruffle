@@ -1,0 +1,15 @@
+_root.point: newer
+localToGlobal: older.x: 101, newer.x: 2
+Function.apply: older
+Function.apply through apply: older
+ColorMatrixFilter: 1
+StyleSheet.transform: 1
+StyleSheet.transform through apply: 1
+attachMovie: older
+attachMovie through apply: older
+Function.call: older
+setInterval: older
+setInterval through apply: older
+setTimeout: older
+setTimeout through apply: older
+Done
