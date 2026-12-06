@@ -21,6 +21,7 @@ pub struct PlayerOptions {
     mode: Option<PlayerMode>,
     allow_networking: Option<NetworkingAccessMode>,
     with_default_font: bool,
+    tab_focus_exits_player: bool,
     device_font_renderer: FontRendererKind,
 }
 
@@ -88,6 +89,10 @@ impl PlayerOptions {
 
     pub fn device_font_renderer(&self) -> FontRendererKind {
         self.device_font_renderer
+    }
+
+    pub fn tab_focus_exits_player(&self) -> bool {
+        self.tab_focus_exits_player
     }
 
     pub fn viewport_dimensions(&self, movie: &SwfMovieData) -> ViewportDimensions {
