@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AIR application descriptor of this test. -->
+<application xmlns="http://ns.adobe.com/air/application/51.1" xmlns:x="urn:extra" minimumPatchLevel="0">
+    <!-- AIR trims the values. -->
+    <id>  rs.ruffle.test.descriptor  </id>
+    <filename>Test</filename>
+    <name>Descriptor Test</name>
+    <publisherID>fedcba9876543210fedcba9876543210fedcba98.1</publisherID>
+    <versionNumber>1.2.3</versionNumber>
+    <initialWindow>
+        <content>TestAir.swf</content>
+        <visible>false</visible>
+    </initialWindow>
+    <x:extra b="2" a="1"><![CDATA[kept & unchanged]]></x:extra>
+</application>

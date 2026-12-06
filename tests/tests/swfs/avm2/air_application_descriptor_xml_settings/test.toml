@@ -1,0 +1,12 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 44
+
+[player_options]
+runtime = "AIR"
+air_descriptor = "TestAir.xml"

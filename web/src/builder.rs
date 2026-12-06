@@ -707,7 +707,7 @@ impl RuffleInstanceBuilder {
             .with_letterbox(self.letterbox)
             .with_max_execution_duration(self.max_execution_duration)
             .with_player_version(self.player_version)
-            .with_player_runtime(self.player_runtime)
+            .with_runtime(self.player_runtime.into())
             .with_allow_networking(self.allow_networking)
             .with_compatibility_rules(self.compatibility_rules.clone())
             .with_quality(self.quality)

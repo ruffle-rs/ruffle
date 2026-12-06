@@ -1,4 +1,5 @@
 use crate::DEFAULT_PLAYER_VERSION;
+use crate::air::AirApplication;
 use crate::avm_rng::AvmRng;
 use crate::avm1::Attribute;
 use crate::avm1::Avm1;
@@ -330,7 +331,7 @@ pub struct Player {
 
     /// The runtime we're emulating (Flash Player or Adobe AIR).
     /// In Adobe AIR mode, additional classes are available
-    player_runtime: PlayerRuntime,
+    runtime: Runtime,
 
     /// Whether we're emulating the release or the debug build.
     player_mode: PlayerMode,
@@ -2086,7 +2087,7 @@ impl Player {
                 is_offscreen: false,
                 use_bitmap_cache: true,
                 stage,
-                player_runtime: this.player_runtime,
+                player_runtime: this.runtime.kind(),
             };
 
             stage.render_viewport(&mut render_context);
@@ -2322,6 +2323,7 @@ impl Player {
                 load_manager,
                 system: &mut this.system,
                 page_url: &mut this.page_url,
+                air_application: this.runtime.air_application(),
                 instance_counter: &mut this.instance_counter,
                 storage: this.storage.deref_mut(),
                 log: this.log.deref_mut(),
@@ -2646,7 +2648,7 @@ pub struct PlayerBuilder {
     compatibility_rules: CompatibilityRules,
     gamepad_button_mapping: HashMap<GamepadButton, KeyCode>,
     player_version: Option<u8>,
-    player_runtime: PlayerRuntime,
+    runtime: Runtime,
     player_mode: PlayerMode,
     tick_mode: TickMode,
     quality: StageQuality,
@@ -2706,7 +2708,7 @@ impl PlayerBuilder {
             compatibility_rules: CompatibilityRules::default(),
             gamepad_button_mapping: HashMap::new(),
             player_version: None,
-            player_runtime: PlayerRuntime::default(),
+            runtime: Runtime::default(),
             player_mode: PlayerMode::default(),
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
@@ -2899,9 +2901,9 @@ impl PlayerBuilder {
         self
     }
 
-    /// Configures the player runtime (default is `PlayerRuntime::FlashPlayer`)
-    pub fn with_player_runtime(mut self, runtime: PlayerRuntime) -> Self {
-        self.player_runtime = runtime;
+    /// Configures the player runtime (default is `Runtime::FlashPlayer`)
+    pub fn with_runtime(mut self, runtime: Runtime) -> Self {
+        self.runtime = runtime;
         self
     }
 
@@ -3071,6 +3073,7 @@ impl PlayerBuilder {
             .unwrap_or_else(|| Box::new(locale::DefaultLocaleBackend::new()));
 
         let player_version = self.player_version.unwrap_or(DEFAULT_PLAYER_VERSION);
+        let player_runtime = self.runtime.kind();
         let language = ui.language();
 
         // Instantiate the player.
@@ -3119,7 +3122,7 @@ impl PlayerBuilder {
                 transform_stack: TransformStack::new(),
                 instance_counter: 0,
                 player_version,
-                player_runtime: self.player_runtime,
+                runtime: self.runtime,
                 player_mode: self.player_mode,
                 tick_mode: self.tick_mode,
                 run_state: if self.autoplay {
@@ -3143,7 +3146,7 @@ impl PlayerBuilder {
                     Self::create_gc_root(
                         gc_context,
                         player_version,
-                        self.player_runtime,
+                        player_runtime,
                         self.fullscreen,
                         self.external_interface_provider,
                         self.fs_command_provider,
@@ -3301,6 +3304,41 @@ pub enum PlayerRuntime {
     #[default]
     FlashPlayer,
     AIR,
+}
+
+/// The runtime the player emulates, with the state that only exists in it.
+#[derive(Clone, Debug, Default)]
+pub enum Runtime {
+    #[default]
+    FlashPlayer,
+
+    /// Adobe AIR, with the application being run if its descriptor is known.
+    Air(Option<AirApplication>),
+}
+
+impl From<PlayerRuntime> for Runtime {
+    fn from(runtime: PlayerRuntime) -> Self {
+        match runtime {
+            PlayerRuntime::FlashPlayer => Runtime::FlashPlayer,
+            PlayerRuntime::AIR => Runtime::Air(None),
+        }
+    }
+}
+
+impl Runtime {
+    fn kind(&self) -> PlayerRuntime {
+        match self {
+            Runtime::FlashPlayer => PlayerRuntime::FlashPlayer,
+            Runtime::Air(_) => PlayerRuntime::AIR,
+        }
+    }
+
+    fn air_application(&self) -> Option<&AirApplication> {
+        match self {
+            Runtime::FlashPlayer => None,
+            Runtime::Air(application) => application.as_ref(),
+        }
+    }
 }
 
 impl fmt::Display for PlayerRuntime {

@@ -346,7 +346,7 @@ impl ActivePlayer {
             .with_spoofed_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_page_url(opt.player.spoof_url.clone().map(|url| url.to_string()))
             .with_player_version(opt.player.player_version)
-            .with_player_runtime(opt.player.player_runtime.unwrap_or_default())
+            .with_runtime(opt.player.player_runtime.unwrap_or_default().into())
             .with_frame_rate(opt.player.frame_rate)
             .with_avm2_early_binding_enabled(opt.avm2_early_binding_enabled)
             .with_avm2_dse_enabled(opt.avm2_dse_enabled);

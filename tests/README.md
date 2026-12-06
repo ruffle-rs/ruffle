@@ -110,6 +110,10 @@ with_video = false
 # The runtime to emulate ("FlashPlayer" or "AIR"). Defaults to "FlashPlayer".
 runtime = "AIR"
 
+# The AIR application descriptor (`application.xml`) to use, relative to the
+# test directory. Requires `runtime = "AIR"`. An invalid descriptor fails the test.
+air_descriptor = "application.xml"
+
 # The version of the player to emulate. If not set, it uses the newest one ruffle knows about.
 version = 32
 

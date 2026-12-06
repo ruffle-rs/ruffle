@@ -1,0 +1,18 @@
+applicationID: rs.ruffle.test.descriptor
+publisherID: FEDCBA9876543210FEDCBA9876543210FEDCBA98.1
+same object: true
+namespace: http://ns.adobe.com/air/application/51.1
+<application minimumPatchLevel="0" xmlns="http://ns.adobe.com/air/application/51.1" xmlns:x="urn:extra">
+  <id>rs.ruffle.test.descriptor</id>
+  <filename>Test</filename>
+  <name>Descriptor Test</name>
+  <publisherID>fedcba9876543210fedcba9876543210fedcba98.1</publisherID>
+  <versionNumber>1.2.3</versionNumber>
+  <initialWindow>
+    <content>TestAir.swf</content>
+    <visible>false</visible>
+  </initialWindow>
+  <x:extra b="2" a="1"><![CDATA[kept & unchanged]]></x:extra>
+</application>
+id after change: rs.ruffle.test.changed
+applicationID after change: rs.ruffle.test.descriptor

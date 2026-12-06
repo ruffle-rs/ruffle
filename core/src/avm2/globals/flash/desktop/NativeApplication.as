@@ -17,6 +17,7 @@ package flash.desktop {
 
         private var _openedWindows:Array = [];
         private var _idleThreshold:int = 300;
+        private var _applicationDescriptor:XML;
 
         public function NativeApplication() {
             super();
@@ -74,23 +75,37 @@ package flash.desktop {
             return 0;
         }
 
-        public function get applicationID():String {
-            stub_getter("flash.desktop.NativeApplication", "applicationID");
-            return "";
-        }
+        public native function get applicationID():String;
 
-        public function get publisherID():String {
-            stub_getter("flash.desktop.NativeApplication", "publisherID");
-            return "";
-        }
+        public native function get publisherID():String;
+
+        private native function getDescriptorText():String;
 
         public function get applicationDescriptor():XML {
-            stub_getter("flash.desktop.NativeApplication", "applicationDescriptor");
+            if (_applicationDescriptor != null) {
+                return _applicationDescriptor;
+            }
 
-            // Return some generic info in the descriptor so that SWFs that read
-            // from it don't error out
-            var genericDescriptor:XML = <application xmlns="http://ns.adobe.com/air/application/33.1"><id>com.example.Game</id><versionNumber>1.0.0</versionNumber></application>;
-            return genericDescriptor;
+            var text:String = getDescriptorText();
+            if (text == null) {
+                stub_getter("flash.desktop.NativeApplication", "applicationDescriptor");
+
+                // Return some generic info in the descriptor so that SWFs that read
+                // from it don't error out
+                _applicationDescriptor = <application xmlns="http://ns.adobe.com/air/application/33.1"><id>com.example.Game</id><versionNumber>1.0.0</versionNumber></application>;
+                return _applicationDescriptor;
+            }
+
+            // AIR's descriptor isn't affected by the XML settings, so parse it
+            // with the default ones.
+            var settings:Object = XML.settings();
+            XML.setSettings(XML.defaultSettings());
+            try {
+                _applicationDescriptor = new XML(text);
+            } finally {
+                XML.setSettings(settings);
+            }
+            return _applicationDescriptor;
         }
 
         public function get autoExit():Boolean {
