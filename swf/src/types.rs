@@ -1264,8 +1264,8 @@ bitflags! {
         const HAS_WIDE_CODES = 1 << 0;
         const IS_BOLD = 1 << 1;
         const IS_ITALIC = 1 << 2;
-        const IS_SHIFT_JIS = 1 << 3;
-        const IS_ANSI = 1 << 4;
+        const IS_ANSI = 1 << 3;
+        const IS_SHIFT_JIS = 1 << 4;
         const IS_SMALL_TEXT = 1 << 5;
     }
 }
