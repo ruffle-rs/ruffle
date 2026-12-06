@@ -1,0 +1,11 @@
+Swf(
+    version: 13,
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DoAbc(Asc(file: "TestSwf10.as", scripts: ["Test.as"])),
+        SymbolClass([(character: 0, name: "TestSwf10")]),
+        ShowFrame,
+        End,
+    ],
+)
