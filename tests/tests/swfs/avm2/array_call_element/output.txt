@@ -1,8 +1,2 @@
 called callbacks[0]
 called callbacks[1]
-called callbacks[0]
-called callbacks[1]
-result: undefined
-callCount: 4
-callbacks[2]: 1006
-callbacks[2] (string): 1006
