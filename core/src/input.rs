@@ -108,6 +108,25 @@ impl InputManager {
         }
     }
 
+    /// Clear the keys currently recorded as pressed.
+    pub fn clear_keys(&mut self) {
+        self.keys_down_phys_loc.clear();
+        self.keys_down.clear();
+    }
+
+    /// Synchronize Shift state with the browser's current modifier state.
+    ///
+    /// Shift+Tab can move focus into the player before its keydown is delivered
+    /// to the player, so the browser's modifier state must also be synchronized
+    /// on subsequent keyboard events.
+    pub fn set_shift_key_down(&mut self, is_down: bool) {
+        if is_down {
+            self.keys_down.insert(KeyCode::SHIFT);
+        } else {
+            self.keys_down.remove(&KeyCode::SHIFT);
+        }
+    }
+
     fn add_key(&mut self, key_code: KeyCode) {
         self.last_key = key_code;
         if key_code != KeyCode::UNKNOWN {
