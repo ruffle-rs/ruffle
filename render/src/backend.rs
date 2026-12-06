@@ -7,7 +7,7 @@ use crate::filters::Filter;
 use crate::pixel_bender::{PixelBenderShader, PixelBenderShaderHandle};
 use crate::pixel_bender_support::PixelBenderShaderArgument;
 use crate::quality::StageQuality;
-use crate::shape_utils::DistilledShape;
+use crate::shape_utils::{DistilledShape, TessellationScale};
 use ruffle_wstr::{FromWStr, WStr};
 use std::any::Any;
 use std::borrow::Cow;
@@ -36,11 +36,16 @@ pub trait RenderBackend: Any {
         bitmap_source: &dyn BitmapSource,
     ) -> ShapeHandle;
 
+    /// Whether shape registration depends on the scale at which a shape will be drawn.
+    fn supports_scaled_shapes(&self) -> bool {
+        false
+    }
+
     fn register_shape_with_scale(
         &mut self,
         shape: DistilledShape,
         bitmap_source: &dyn BitmapSource,
-        _scale: f32,
+        _scale: TessellationScale,
     ) -> ShapeHandle {
         // Default implementation ignores scale
         self.register_shape(shape, bitmap_source)
