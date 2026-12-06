@@ -509,15 +509,12 @@ impl<'a> Reader<'a> {
             OpCode::ConvertO => Op::ConvertO,
             OpCode::ConvertS => Op::ConvertS,
             OpCode::ConvertU => Op::ConvertU,
-            OpCode::Debug => {
-                let op = Op::Debug {
-                    is_local_register: self.read_u8()? != 0,
-                    register_name: self.read_index()?,
-                    register: self.read_u8()?,
-                };
-                self.read_u30()?; // Unused
-                op
-            }
+            OpCode::Debug => Op::Debug {
+                is_local_register: self.read_u8()? != 0,
+                register_name: self.read_index()?,
+                register: self.read_u8()?,
+                extra: self.read_u30()?,
+            },
             OpCode::DebugFile => Op::DebugFile {
                 file_name: self.read_index()?,
             },
@@ -827,6 +824,20 @@ pub mod tests {
         assert_eq!(
             orig_bytes, out,
             "Incorrectly written Avm2DefaultValue class"
+        );
+    }
+
+    #[test]
+    fn read_debug_op() {
+        let mut reader = Reader::new(b"\xEF\x01\x02\x03\xAC\x02");
+        assert_eq!(
+            reader.read_op().unwrap(),
+            Op::Debug {
+                is_local_register: true,
+                register_name: Index::new(2),
+                register: 3,
+                extra: 300,
+            }
         );
     }
 
