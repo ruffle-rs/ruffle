@@ -1,0 +1,8 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+swf_version = 7
+scripts = ["test.as"]
+optimizations = { fold_constants = false, promote_variables_to_registers = true }
