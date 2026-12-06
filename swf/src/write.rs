@@ -448,16 +448,23 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::DefineBitsJpeg3(ref jpeg) => {
+                // DefineBitsJPEG4 is DefineBitsJPEG3 with a deblocking parameter
+                // between the offset of the alpha data and the image data.
+                let (tag_code, header_len) = if jpeg.version >= 4 {
+                    (TagCode::DefineBitsJpeg4, 8)
+                } else {
+                    (TagCode::DefineBitsJpeg3, 6)
+                };
                 self.write_tag_header(
-                    TagCode::DefineBitsJpeg3,
-                    (jpeg.data.len() + jpeg.alpha_data.len() + 6) as u32,
+                    tag_code,
+                    (jpeg.data.len() + jpeg.alpha_data.len() + header_len) as u32,
                 )?;
                 self.write_u16(jpeg.id)?;
+                self.write_u32(jpeg.data.len() as u32)?;
+                // TODO(Herschel): Verify deblocking parameter is zero in version 3.
                 if jpeg.version >= 4 {
                     self.write_fixed8(jpeg.deblocking)?;
                 }
-                // TODO(Herschel): Verify deblocking parameter is zero in version 3.
-                self.write_u32(jpeg.data.len() as u32)?;
                 self.output.write_all(jpeg.data)?;
                 self.output.write_all(jpeg.alpha_data)?;
             }
@@ -2444,6 +2451,45 @@ mod tests {
             0,
         );
         assert_font_reads_back(&font, &font);
+    }
+
+    #[test]
+    fn write_define_bits_jpeg_4() {
+        use crate::read::Reader;
+
+        let tag = Tag::DefineBitsJpeg3(DefineBitsJpeg3 {
+            id: 1,
+            version: 4,
+            deblocking: Fixed8::from_f32(0.5),
+            data: b"abc",
+            alpha_data: b"xy",
+        });
+
+        let mut buf = Vec::new();
+        super::write_tag(&tag, 10, &mut buf).unwrap();
+        assert_eq!(
+            buf,
+            [
+                0b10_001101,
+                0b00010110, // DefineBitsJPEG4, 13 bytes
+                1,
+                0, // ID
+                3,
+                0,
+                0,
+                0, // Offset of the alpha data
+                0x80,
+                0, // Deblocking
+                b'a',
+                b'b',
+                b'c', // Image data
+                b'x',
+                b'y', // Alpha data
+            ]
+        );
+
+        let mut reader = Reader::new(&buf, 10);
+        assert_eq!(reader.read_tag().unwrap(), tag);
     }
 
     #[test]
