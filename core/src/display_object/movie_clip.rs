@@ -3181,6 +3181,14 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
             let mut options = HitTestOptions::SKIP_INVISIBLE;
             options.set(HitTestOptions::SKIP_MASK, self.maskee().is_none());
 
+            // `Sprite.hitArea` replaces this clip's own content for picking: its
+            // drawing, its non-interactive children, and hits on mouse-disabled
+            // children that would otherwise propagate up to this clip.
+            // Mouse-enabled interactive children are still picked as targets.
+            // Flash Player ignores the hit area of a mouse-disabled clip, whose
+            // content then passes hits up to its parent as usual.
+            let hit_area = self.hit_area().filter(|_| self.mouse_enabled());
+
             let mut found_propagate = None;
 
             let mut clip_layers = self
@@ -3228,7 +3236,8 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                             Avm2MousePick::Miss
                         }
                     }
-                } else if child.hit_test_shape(context, point, options)
+                } else if hit_area.is_none()
+                    && child.hit_test_shape(context, point, options)
                     && child
                         .masker()
                         .map(|mask| mask.hit_test_shape(context, point, options))
@@ -3268,7 +3277,9 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                         return res.combine_with_parent(self.into());
                     }
                     Avm2MousePick::PropagateToParent => {
-                        found_propagate = Some(res);
+                        if hit_area.is_none() {
+                            found_propagate = Some(res);
+                        }
                     }
                     Avm2MousePick::Miss => {}
                 }
@@ -3277,6 +3288,21 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
             // A 'propagated' event from a child seems to have lower 'priority' than anything else.
             if let Some(propagate) = found_propagate {
                 return propagate.combine_with_parent(self.into());
+            }
+
+            if let Some(area) = hit_area {
+                // The hit area may lie outside this clip's bounds, so this isn't gated
+                // on `world_bounds`. In Flash Player a hit area that isn't on the
+                // stage never hits, whatever its shape, which leaves the clip itself
+                // unpickable. `SKIP_MASK` rather than `MOUSE_PICK`: an invisible hit
+                // area still hits.
+                let hit = area.is_on_stage(context)
+                    && area.hit_test_shape(context, point, HitTestOptions::SKIP_MASK);
+                return if hit {
+                    Avm2MousePick::Hit(this)
+                } else {
+                    Avm2MousePick::Miss
+                };
             }
 
             // Check drawing, because this selects the current clip, it must have mouse enabled
