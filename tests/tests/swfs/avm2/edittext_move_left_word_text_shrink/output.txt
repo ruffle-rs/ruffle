@@ -1,0 +1,3 @@
+after shrink: text=ab cd begin=5 end=5 caret=5
+after Ctrl+Left: text=ab cd begin=3 end=3 caret=3
+Done
