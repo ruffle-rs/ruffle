@@ -1,0 +1,39 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 12,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+        // An empty clip.
+        DefineSprite(id: 1, tags: [ShowFrame, End]),
+        ExportAssets([(character: 1, name: "holder")]),
+        // A 20 px black square.
+        DefineShape(
+            id: 2,
+            bounds: (x: 0, y: 0, width: 20, height: 20),
+            shape: (
+                fill_styles: [Solid("#000000")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 20),
+                    StraightEdge(dy: 20),
+                    StraightEdge(dx: -20),
+                    StraightEdge(dy: -20),
+                ],
+            ),
+        ),
+        DefineSprite(id: 3, tags: [PlaceObject2(depth: 1, character: 2), ShowFrame, End]),
+        ExportAssets([(character: 3, name: "square")]),
+        // Rotated by round(cos 33.3 * 65536) = 54775 and round(sin 33.3 * 65536) = 35981.
+        PlaceObject2(depth: 10, character: 3, name: "placed_x", matrix: (scale_x: 0.8358001708984375, rotate_skew0: 0.5490264892578125, rotate_skew1: -0.5490264892578125, scale_y: 0.8358001708984375, translate_x: 200, translate_y: 100)),
+        PlaceObject2(depth: 11, character: 3, name: "placed_r", matrix: (scale_x: 0.8358001708984375, rotate_skew0: 0.5490264892578125, rotate_skew1: -0.5490264892578125, scale_y: 0.8358001708984375, translate_x: 250, translate_y: 100)),
+        // Skewed: x' = x + 0.5 y.
+        PlaceObject2(depth: 20, character: 3, name: "skew_r", matrix: (rotate_skew1: 0.5, translate_x: 200, translate_y: 200)),
+        PlaceObject2(depth: 21, character: 3, name: "skew_x", matrix: (rotate_skew1: 0.5, translate_x: 250, translate_y: 200)),
+        PlaceObject2(depth: 22, character: 3, name: "skew_y", matrix: (rotate_skew1: 0.5, translate_x: 300, translate_y: 200)),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
