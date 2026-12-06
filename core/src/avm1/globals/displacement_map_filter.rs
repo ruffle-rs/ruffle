@@ -294,6 +294,7 @@ impl<'gc> DisplacementMapFilter<'gc> {
             map_bitmap: filter
                 .map_bitmap
                 .get()
+                .filter(|b| !b.disposed())
                 .map(|b| b.bitmap_handle(context.gc(), context.renderer)),
             map_point: (map_point.x, map_point.y),
             mode: filter.mode.get(),

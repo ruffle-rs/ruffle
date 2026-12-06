@@ -1,0 +1,6 @@
+before dispose: filters=1
+after dispose: filter.mapBitmap=[object BitmapData]
+width: ArgumentError 2015
+applied disposed: filters=1
+fresh.mapBitmap=[object BitmapData]
+third filters=1
