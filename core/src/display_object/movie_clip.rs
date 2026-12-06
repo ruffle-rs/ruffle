@@ -830,8 +830,8 @@ impl<'gc> MovieClip<'gc> {
         self.0.playing()
     }
 
-    pub fn programmatically_played(self) -> bool {
-        self.0.programmatically_played()
+    pub fn avm2_is_playing(self) -> bool {
+        self.0.avm2_is_playing()
     }
 
     pub fn drop_target(self) -> Option<DisplayObject<'gc>> {
@@ -858,10 +858,12 @@ impl<'gc> MovieClip<'gc> {
         self.0.last_queued_script_frame.set(frame);
     }
 
-    pub fn set_programmatically_played(self) {
+    pub fn set_avm2_is_playing(self, value: bool) {
         if self.header_frames() > 1 {
-            self.0.set_programmatically_played()
+            self.0.set_avm2_is_playing(value);
         }
+        // If there is only one header frame, `avm2_is_playing` cannot be set
+        // (i.e. it is always `false`, the value it starts out as).
     }
 
     pub fn next_frame(self, context: &mut UpdateContext<'gc>) {
@@ -899,6 +901,18 @@ impl<'gc> MovieClip<'gc> {
             .contains_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT)
     }
 
+    pub fn set_is_executing_avm2_frame_script(self, value: bool) {
+        self.0
+            .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, value);
+    }
+
+    /// Whether this MovieClip is currently in the middle of performing some
+    /// action that should result in gotos being queued rather than running
+    /// immediately, such as running a frame script.
+    pub fn should_queue_gotos(self) -> bool {
+        self.is_executing_avm2_frame_script()
+    }
+
     pub fn stop(self, context: &mut UpdateContext<'gc>) {
         self.0.stop(context)
     }
@@ -932,12 +946,12 @@ impl<'gc> MovieClip<'gc> {
 
         // AVM2 does not allow a clip to goto while it is executing a frame script.
         // The goto is instead queued and run once the frame script is completed.
-        if self.is_executing_avm2_frame_script() {
+        if self.should_queue_gotos() {
             if self.swf_version() <= 9 && goto_info.frame == self.current_frame() {
                 // When in SWFv9 and a "queued" goto is triggered to the current
                 // frame, the goto will be run immediately. This will result in
                 // a no-op goto running and `skip_next_enter_frame` being set.
-                self.goto_frame_now(context, goto_info);
+                self.goto_frame_now(context, goto_info, false);
             } else {
                 // On all other versions, as well as in SWFv9 for gotos not to
                 // the current frame, the goto is properly queued.
@@ -956,14 +970,35 @@ impl<'gc> MovieClip<'gc> {
         } else {
             // If we're not currently running a frame script, we can just perform
             // the goto right now.
-            self.goto_frame_now(context, goto_info)
+            self.goto_frame_now(context, goto_info, false);
         }
     }
 
-    fn goto_frame_now(self, context: &mut UpdateContext<'gc>, goto_info: GotoInfo) {
+    fn goto_frame_now(
+        self,
+        context: &mut UpdateContext<'gc>,
+        goto_info: GotoInfo,
+        is_queued: bool,
+    ) {
         match goto_info.stop_or_play {
             StopOrPlay::Stop => self.stop(context),
             StopOrPlay::Play => self.play(),
+        }
+
+        if is_queued {
+            match goto_info.stop_or_play {
+                StopOrPlay::Stop => {
+                    // Queued stops don't clear the `AVM2_IS_PLAYING` flag. See
+                    // the documentation on that flag for more information.
+                }
+                StopOrPlay::Play => {
+                    self.set_avm2_is_playing(true);
+                }
+            }
+        } else {
+            // For non-queued gotos, `avm2_is_playing` is (sometimes) already
+            // set by the caller of `goto_frame` (the AS3 `MovieClip` native
+            // methods)
         }
 
         // In AS3, no-op gotos have side effects that are visible to user
@@ -2491,8 +2526,7 @@ impl<'gc> MovieClip<'gc> {
 
                     self.set_last_queued_script_frame(Some(frame_id));
                     self.set_has_pending_script(false);
-                    self.0
-                        .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, true);
+                    self.set_is_executing_avm2_frame_script(true);
 
                     let movie = self.movie();
                     let domain = context
@@ -2516,15 +2550,14 @@ impl<'gc> MovieClip<'gc> {
                         );
                     }
 
-                    self.0
-                        .set_flag(MovieClipFlags::EXECUTING_AVM2_FRAME_SCRIPT, false);
+                    self.set_is_executing_avm2_frame_script(false);
                 }
             }
         }
 
         let goto_info = self.0.queued_goto.take();
         if let Some(goto_info) = goto_info {
-            self.goto_frame_now(context, goto_info);
+            self.goto_frame_now(context, goto_info, true);
 
             // In SWFv10+, the `goto_frame_now` above will trigger an inner goto
             // frame, which will call `construct_frame`. However, this is not
@@ -3393,12 +3426,12 @@ impl<'gc> MovieClipData<'gc> {
         self.set_flag(MovieClipFlags::PLAYING, value);
     }
 
-    fn programmatically_played(&self) -> bool {
-        self.contains_flag(MovieClipFlags::PROGRAMMATICALLY_PLAYED)
+    fn avm2_is_playing(&self) -> bool {
+        self.contains_flag(MovieClipFlags::AVM2_IS_PLAYING)
     }
 
-    fn set_programmatically_played(&self) {
-        self.set_flag(MovieClipFlags::PROGRAMMATICALLY_PLAYED, true);
+    fn set_avm2_is_playing(&self, value: bool) {
+        self.set_flag(MovieClipFlags::AVM2_IS_PLAYING, value);
     }
 
     fn loop_queued(&self) -> bool {
@@ -5035,11 +5068,32 @@ bitflags! {
         /// Whether this `MovieClip` is playing or stopped.
         const PLAYING                 = 1 << 1;
 
-        /// Whether this `MovieClip` has been played as a result of an AS3 command.
+        /// Whether AS3 code believes this `MovieClip` is playing.
         ///
-        /// The AS3 `isPlaying` property is broken and yields false until you first
-        /// call `play` to unbreak it. This flag tracks that bug.
-        const PROGRAMMATICALLY_PLAYED = 1 << 2;
+        /// The AS3 `isPlaying` property often does not correspond to whether
+        /// this `MovieClip` is actually playing. For example, it will always
+        /// report `false` before `play()` or `gotoAndPlay()` is called.
+        ///
+        /// The rules seem to be as follows:
+        ///  - The property is set to `false` on newly created clips.
+        ///  - The property is set to `true` when `play()` is called on this
+        ///    clip, unless this clip has only one frame.
+        ///  - The property is set to `false` when `stop()` is called on this
+        ///    clip.
+        ///  - The property is set to `true` when an immediately-executing
+        ///    `gotoAndPlay()`, `nextScene()`, or `prevScene()` is called on
+        ///    this clip, unless this clip has only one frame.
+        ///  - The property is set to `true` when a queued `gotoAndPlay()`,
+        ///    `nextScene()`, or `prevScene()` executes on this clip. (This
+        ///    situation is impossible if the clip has only one frame, as queued
+        ///    gotos don't execute on single-frame clips).
+        ///
+        /// Notably, the property is NOT set to `false` when a `gotoAndStop()`,
+        /// `nextFrame()`, or `prevFrame()` executes on this clip (regardless of
+        /// whether or not it is queued); nor is it ever changed when the user
+        /// manually interacts with the root movie using the default context
+        /// menu (with the "Play", "Rewind", "Forward", and "Back" entries).
+        const AVM2_IS_PLAYING = 1 << 2;
 
         /// Executing an AVM2 frame script.
         ///
