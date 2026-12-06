@@ -463,6 +463,7 @@ impl<'gc> EditText<'gc> {
                 .replace(FormatSpans::from_text(text.into(), default_format));
         }
 
+        self.clamp_selection();
         self.relayout(context);
     }
 
@@ -494,6 +495,7 @@ impl<'gc> EditText<'gc> {
 
         if self.is_effectively_html() {
             self.0.parse_html(text);
+            self.clamp_selection();
             self.relayout(context);
         } else {
             self.set_text(text, context);
@@ -760,6 +762,7 @@ impl<'gc> EditText<'gc> {
         let original_html_text = self.0.original_html_text.borrow().clone();
         if let Some(html) = original_html_text {
             self.0.parse_html(&html);
+            self.clamp_selection();
         }
         self.relayout(context);
     }
@@ -851,7 +854,13 @@ impl<'gc> EditText<'gc> {
         context: &mut UpdateContext<'gc>,
     ) {
         self.0.text_spans.borrow_mut().replace_text(from, to, text);
+        self.clamp_selection();
         self.relayout(context);
+    }
+
+    /// Clamps the selection to the text, which might have become shorter.
+    fn clamp_selection(self) {
+        self.set_selection(self.selection());
     }
 
     /// Returns the variable that this text field is bound to.
