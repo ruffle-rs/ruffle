@@ -3,9 +3,19 @@
  */
 export function HardwareAcceleration() {
     return (
-        <div id="hardware-acceleration-modal" class="modal hidden">
+        <div
+            id="hardware-acceleration-modal"
+            class="modal hidden"
+            role="dialog"
+            data-i18n-aria-label-key="hardware-acceleration-dialog"
+        >
             <div class="modal-area">
-                <span class="close-modal"></span>
+                <button
+                    type="button"
+                    class="close-modal"
+                    aria-label="Close"
+                    data-i18n-aria-label-key="close-modal"
+                ></button>
                 <span
                     id="acceleration-text"
                     data-i18n-key="enable-hardware-acceleration"

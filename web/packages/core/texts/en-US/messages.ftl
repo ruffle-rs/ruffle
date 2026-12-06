@@ -16,7 +16,12 @@ ruffle-wiki = View Ruffle Wiki
 enable-hardware-acceleration = It looks like hardware acceleration is disabled. While Ruffle may work, it could be very slow. You can find out how to enable hardware acceleration by following the link below:
 enable-hardware-acceleration-link = FAQ - Chrome Hardware Acceleration
 view-error-details = View Error Details
+error-details-title = Error details
+close-modal = Close
+copy-error-details = Copy error details
+copy-to-clipboard = Copy to clipboard
 open-in-new-tab = Open in a new tab
+play = Play
 click-to-unmute = Click to unmute
 clipboard-message-title = Copying and pasting in Ruffle
 clipboard-message-description =
@@ -94,3 +99,8 @@ error-unknown =
         [true] If you are the server administrator, please try to upload a more recent version of Ruffle (current build is outdated: {$buildDate}).
         *[false] This isn't supposed to happen, so we'd really appreciate if you could file a bug!
     }
+hardware-acceleration-dialog = Hardware acceleration
+clipboard-permission-dialog = Clipboard permissions
+unsupported-video-dialog = Unsupported video
+save-manager-dialog = Save manager
+volume-controls-dialog = Volume controls

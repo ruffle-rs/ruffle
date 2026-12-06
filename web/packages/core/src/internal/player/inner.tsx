@@ -156,7 +156,13 @@ export class InnerPlayer {
     private preparingForTabExit = false;
     private tabExitPrepared = false;
     private tabExitPreviousFocus: HTMLElement | null = null;
-    private playerPointerAbortController: AbortController | null = null;
+    private playerPointerCleanup: (() => void) | null = null;
+    private readonly modalPreviousFocus = new WeakMap<
+        HTMLDivElement,
+        HTMLElement
+    >();
+    private modalFocusTrapCleanup: (() => void) | null = null;
+    private panicFocusTrapCleanup: (() => void) | null = null;
     private readonly playButton: HTMLElement;
     private readonly unmuteOverlay: HTMLElement;
     private readonly splashScreen: HTMLElement;
@@ -238,7 +244,7 @@ export class InnerPlayer {
             if (
                 this.preparingForTabExit ||
                 this.tabExitPrepared ||
-                this.playerPointerAbortController !== null
+                this.playerPointerCleanup !== null
             ) {
                 return;
             }
@@ -246,12 +252,16 @@ export class InnerPlayer {
             // Only redirect focus when the host itself receives focus. Focus on
             // native controls inside the shadow root must remain on the control.
             if (event.composedPath()[0] === this.element) {
+                // Clear stale pointer modality when keyboard navigation re-enters
+                // the host after a pointer interaction has ended.
+                this.element.classList.remove("pointer-focused");
                 this.focusMovie();
             }
         });
         this.element.addEventListener(
             "keydown",
             () => {
+                this.element.classList.remove("pointer-focused");
                 // Focusing an already-focused host does not fire focusin again.
                 // Restore movie focus on the next key unless focus was deliberately
                 // moved to the host to let the browser leave the player.
@@ -265,13 +275,6 @@ export class InnerPlayer {
             },
             { capture: true },
         );
-        const clearPlayerPointerDown = (controller: AbortController) => {
-            if (this.playerPointerAbortController !== controller) {
-                return;
-            }
-            this.playerPointerAbortController = null;
-            controller.abort();
-        };
         this.element.addEventListener(
             "pointerdown",
             (event) => {
@@ -284,32 +287,38 @@ export class InnerPlayer {
                 // away from the hidden virtual keyboard. This includes custom
                 // context-menu entries, which are siblings of the movie container.
                 if (path.includes(this.shadow) || path[0] === this.element) {
-                    this.playerPointerAbortController?.abort();
-                    const controller = new AbortController();
-                    this.playerPointerAbortController = controller;
+                    this.element.classList.add("pointer-focused");
+                    this.playerPointerCleanup?.();
 
                     // Listen on the owning document because a drag can be
                     // released on an element outside the player's host.
-                    const clear = () => clearPlayerPointerDown(controller);
-                    const options: AddEventListenerOptions = {
-                        capture: true,
-                        signal: controller.signal,
+                    const ownerDocument = this.element.ownerDocument;
+                    const ownerWindow = ownerDocument.defaultView;
+                    const clear = () => {
+                        if (this.playerPointerCleanup !== clear) {
+                            return;
+                        }
+                        this.playerPointerCleanup = null;
+                        ownerDocument.removeEventListener(
+                            "pointerup",
+                            clear,
+                            true,
+                        );
+                        ownerDocument.removeEventListener(
+                            "pointercancel",
+                            clear,
+                            true,
+                        );
+                        ownerWindow?.removeEventListener("blur", clear, true);
                     };
-                    this.element.ownerDocument.addEventListener(
-                        "pointerup",
-                        clear,
-                        options,
-                    );
-                    this.element.ownerDocument.addEventListener(
+                    this.playerPointerCleanup = clear;
+                    ownerDocument.addEventListener("pointerup", clear, true);
+                    ownerDocument.addEventListener(
                         "pointercancel",
                         clear,
-                        options,
+                        true,
                     );
-                    this.element.ownerDocument.defaultView?.addEventListener(
-                        "blur",
-                        clear,
-                        options,
-                    );
+                    ownerWindow?.addEventListener("blur", clear, true);
 
                     if (onMovieSurface) {
                         if (
@@ -320,7 +329,7 @@ export class InnerPlayer {
                         }
                         queueMicrotask(() => {
                             if (
-                                this.playerPointerAbortController !== null &&
+                                this.playerPointerCleanup !== null &&
                                 !this.isVirtualKeyboardFocused() &&
                                 !this.isMovieFocused()
                             ) {
@@ -336,6 +345,10 @@ export class InnerPlayer {
         this.playButton.addEventListener("click", () => this.play());
 
         this.unmuteOverlay = this.shadow.getElementById("unmute-overlay")!;
+        this.unmuteOverlay.addEventListener(
+            "click",
+            this.unmuteOverlayClicked.bind(this),
+        );
         this.splashScreen = this.shadow.getElementById("splash-screen")!;
         this.virtualKeyboard = this.shadow.getElementById(
             "virtual-keyboard",
@@ -385,7 +398,6 @@ export class InnerPlayer {
         };
         this.contextMenuElement.addEventListener("contextmenu", preserveMenu);
         this.contextMenuElement.addEventListener("click", preserveMenu);
-
         this.localize();
         window.addEventListener("languagechange", () => this.localize());
 
@@ -455,24 +467,140 @@ export class InnerPlayer {
     config: URLLoadOptions | DataLoadOptions | object = {};
 
     /**
+     * Returns the visible, enabled focusable descendants of a modal.
+     *
+     * @param modalElement The modal to inspect.
+     * @returns The modal's focusable descendants in DOM order.
+     */
+    private modalFocusableElements(
+        modalElement: HTMLDivElement,
+    ): HTMLElement[] {
+        return Array.from(
+            modalElement.querySelectorAll<HTMLElement>(
+                'a[href], area[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), iframe, video[controls], audio[controls], [contenteditable="true"], [tabindex]:not([tabindex="-1"])',
+            ),
+        ).filter(
+            (element) =>
+                !element.closest("[inert], [aria-hidden='true']") &&
+                element.getClientRects().length > 0 &&
+                getComputedStyle(element).visibility !== "hidden",
+        );
+    }
+
+    private activeModal(): HTMLDivElement | null {
+        const modals = this.shadow.querySelectorAll<HTMLDivElement>(
+            ".modal:not(.hidden)",
+        );
+        return modals[modals.length - 1] ?? null;
+    }
+
+    private focusModal(modalElement: HTMLDivElement): void {
+        const firstFocusable = this.modalFocusableElements(modalElement)[0];
+        (firstFocusable ?? modalElement).focus({ preventScroll: true });
+    }
+
+    private restoreModalFocus(previousFocus: HTMLElement | null): void {
+        if (
+            previousFocus?.isConnected &&
+            !previousFocus.closest(".hidden") &&
+            previousFocus.getClientRects().length > 0
+        ) {
+            previousFocus.focus({ preventScroll: true });
+        } else {
+            this.focusMovie();
+        }
+    }
+
+    private openModal(modalElement: HTMLDivElement): void {
+        const activeElement =
+            (this.shadow.activeElement as HTMLElement | null) ??
+            (this.element.ownerDocument.activeElement as HTMLElement | null);
+        const previousFocus = activeElement;
+
+        this.modalPreviousFocus.set(
+            modalElement,
+            previousFocus ?? this.container,
+        );
+        modalElement.classList.remove("hidden");
+        this.focusModal(modalElement);
+    }
+
+    /**
+     * Hide a modal and restore the focus target saved when it was opened.
+     *
+     * This is shared by user dismissal and programmatic dismissal (for example,
+     * after deleting a save), so both paths preserve the same focus behavior.
+     *
+     * @param modalElement The modal to hide.
+     */
+    private closeModal(modalElement: HTMLDivElement): void {
+        if (modalElement.classList.contains("hidden")) {
+            return;
+        }
+
+        const previousFocus = this.modalPreviousFocus.get(modalElement);
+        this.modalPreviousFocus.delete(modalElement);
+        modalElement.classList.add("hidden");
+
+        const videoHolder = modalElement.querySelector("#video-holder");
+        if (videoHolder) {
+            videoHolder.textContent = "";
+        }
+
+        this.restoreModalFocus(previousFocus ?? null);
+    }
+
+    /**
      * Add functions to open and close a modal.
      *
      * @param modalElement The element containing the modal.
      */
     private addModalJavaScript(modalElement: HTMLDivElement): void {
-        const videoHolder = modalElement.querySelector("#video-holder");
-        const hideModal = () => {
-            const hadFocus = modalElement.contains(this.shadow.activeElement);
-            modalElement.classList.add("hidden");
-            if (videoHolder) {
-                videoHolder.textContent = "";
-            }
-            if (hadFocus) {
-                this.focusMovie();
-            }
-        };
+        modalElement.tabIndex = -1;
 
-        modalElement.parentNode!.addEventListener("click", hideModal);
+        modalElement.addEventListener("keydown", (event: KeyboardEvent) => {
+            if (this.activeModal() !== modalElement) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                this.closeModal(modalElement);
+                return;
+            }
+
+            if (event.key !== "Tab" || event.defaultPrevented) {
+                return;
+            }
+
+            const focusable = this.modalFocusableElements(modalElement);
+            const activeElement = this.shadow.activeElement;
+            if (focusable.length === 0) {
+                event.preventDefault();
+                modalElement.focus({ preventScroll: true });
+            } else if (
+                event.shiftKey &&
+                (activeElement === focusable[0] ||
+                    !modalElement.contains(activeElement))
+            ) {
+                event.preventDefault();
+                focusable[focusable.length - 1]!.focus({
+                    preventScroll: true,
+                });
+            } else if (
+                !event.shiftKey &&
+                (activeElement === focusable[focusable.length - 1] ||
+                    !modalElement.contains(activeElement))
+            ) {
+                event.preventDefault();
+                focusable[0]!.focus({ preventScroll: true });
+            }
+        });
+
+        modalElement.parentNode!.addEventListener("click", () =>
+            this.closeModal(modalElement),
+        );
         const modalArea = modalElement.querySelector(".modal-area");
         if (modalArea) {
             modalArea.addEventListener("click", (event) =>
@@ -481,8 +609,62 @@ export class InnerPlayer {
         }
         const closeModal = modalElement.querySelector(".close-modal");
         if (closeModal) {
-            closeModal.addEventListener("click", hideModal);
+            closeModal.addEventListener("click", () =>
+                this.closeModal(modalElement),
+            );
         }
+    }
+
+    /**
+     * Start containing focus in native dialogs while the player is connected.
+     */
+    public connect(): void {
+        if (this.modalFocusTrapCleanup !== null) {
+            return;
+        }
+
+        const supportedModals = [
+            this.saveManager,
+            this.volumeControls,
+            this.videoModal,
+            this.hardwareAccelerationModal,
+            this.clipboardModal,
+        ];
+        const keepFocusInModal = () => {
+            // Keep this trap local to the player. Its overlay only covers
+            // this instance, so focus in another player or elsewhere on the
+            // page must not be redirected back here.
+            const modalElement = this.activeModal();
+            if (!modalElement || !supportedModals.includes(modalElement)) {
+                return;
+            }
+
+            const activeElement = this.shadow.activeElement;
+            if (
+                activeElement !== null &&
+                modalElement.contains(activeElement)
+            ) {
+                return;
+            }
+
+            this.focusModal(modalElement);
+        };
+        // One listener is sufficient: only the topmost open dialog contains
+        // focus, and all dialogs belong to this player's shadow tree.
+        this.shadow.addEventListener("focusin", keepFocusInModal, true);
+        this.modalFocusTrapCleanup = () => {
+            this.shadow.removeEventListener("focusin", keepFocusInModal, true);
+        };
+    }
+
+    /**
+     * Stop this player's shadow-root focus listeners when it is disconnected.
+     */
+    public disconnect(): void {
+        this.modalFocusTrapCleanup?.();
+        this.modalFocusTrapCleanup = null;
+        this.panicFocusTrapCleanup?.();
+        this.panicFocusTrapCleanup = null;
     }
 
     /**
@@ -515,12 +697,13 @@ export class InnerPlayer {
             "#volume-slider-text",
         ) as HTMLSpanElement;
 
-        const setVolumeIcon = () => {
+        const setVolumeIcon = (): HTMLButtonElement => {
             if (this.volumeSettings.isMuted) {
                 volumeMuteIcon.style.display = "inline-block";
                 volumeIcons.forEach((icon) => {
                     icon.style.display = "none";
                 });
+                return volumeMuteIcon;
             } else {
                 volumeMuteIcon.style.display = "none";
                 const iconIndex = Math.round(this.volumeSettings.volume / 50);
@@ -528,6 +711,7 @@ export class InnerPlayer {
                     icon.style.display =
                         i === iconIndex ? "inline-block" : "none";
                 });
+                return volumeIcons[iconIndex]!;
             }
         };
 
@@ -540,17 +724,25 @@ export class InnerPlayer {
         // The visible icon is a button. Its accessible name describes the action
         // it performs, not the current volume state.
         volumeMuteIcon.addEventListener("click", () => {
+            const wasFocused = this.shadow.activeElement === volumeMuteIcon;
             this.volumeSettings.isMuted = false;
             volumeSlider.disabled = false;
             this.instance?.set_volume(this.volumeSettings.get_volume());
-            setVolumeIcon();
+            const nextButton = setVolumeIcon();
+            if (wasFocused) {
+                nextButton.focus({ preventScroll: true });
+            }
         });
         volumeIcons.forEach((icon) => {
             icon.addEventListener("click", () => {
+                const wasFocused = this.shadow.activeElement === icon;
                 this.volumeSettings.isMuted = true;
                 volumeSlider.disabled = true;
                 this.instance?.set_volume(this.volumeSettings.get_volume());
                 setVolumeIcon();
+                if (wasFocused) {
+                    volumeMuteIcon.focus({ preventScroll: true });
+                }
             });
         });
         volumeSlider.addEventListener("input", () => {
@@ -915,14 +1107,6 @@ export class InnerPlayer {
                     this.unmuteOverlay.style.display = "block";
                 }
 
-                this.container.addEventListener(
-                    "click",
-                    this.unmuteOverlayClicked.bind(this),
-                    {
-                        once: true,
-                    },
-                );
-
                 const audioContext = this.instance?.audio_context();
                 if (audioContext) {
                     audioContext.onstatechange = () => {
@@ -964,8 +1148,7 @@ export class InnerPlayer {
      * Destroys the currently running instance of Ruffle.
      */
     destroy(): void {
-        this.playerPointerAbortController?.abort();
-        this.playerPointerAbortController = null;
+        this.playerPointerCleanup?.();
         if (this.instance) {
             this.stopBackgroundTick();
             this.instance.destroy();
@@ -1138,8 +1321,12 @@ export class InnerPlayer {
      */
     play(): void {
         if (this.instance) {
+            const hadFocus = this.shadow.activeElement === this.playButton;
             this.instance.play();
             this.playButton.style.display = "none";
+            if (hadFocus) {
+                this.focusMovie();
+            }
         }
     }
 
@@ -1330,7 +1517,7 @@ export class InnerPlayer {
                         }
                         this.reload();
                         this.populateSaves();
-                        this.saveManager.classList.add("hidden");
+                        this.closeModal(this.saveManager);
                     }
                     return;
                 }
@@ -1340,7 +1527,7 @@ export class InnerPlayer {
                     localStorage.removeItem(solKey);
                 }
                 this.populateSaves();
-                this.saveManager.classList.add("hidden");
+                this.closeModal(this.saveManager);
             }
         }
     }
@@ -1526,7 +1713,7 @@ export class InnerPlayer {
      * Opens the hardware acceleration info modal.
      */
     private openHardwareAccelerationModal(): void {
-        this.hardwareAccelerationModal.classList.remove("hidden");
+        this.openModal(this.hardwareAccelerationModal);
     }
 
     /**
@@ -1534,14 +1721,14 @@ export class InnerPlayer {
      */
     private async openSaveManager(): Promise<void> {
         this.populateSaves();
-        this.saveManager.classList.remove("hidden");
+        this.openModal(this.saveManager);
     }
 
     /**
      * Opens the volume controls.
      */
     private openVolumeControls(): void {
-        this.volumeControls.classList.remove("hidden");
+        this.openModal(this.volumeControls);
     }
 
     /**
@@ -1653,6 +1840,18 @@ export class InnerPlayer {
      * @param event The keydown event that initiated the focus handoff.
      */
     public finishTabExit(event: KeyboardEvent): void {
+        // The visible play and unmute overlays are native tab stops before the
+        // movie. Reverse Tab from either one should return to the movie rather
+        // than leaving the player's shadow tree.
+        if (
+            this.tabExitPreviousFocus === this.playButton ||
+            this.tabExitPreviousFocus === this.unmuteOverlay
+        ) {
+            event.preventDefault();
+            this.focusMovie();
+            return;
+        }
+
         setTimeout(() => {
             if (!this.tabExitPrepared) {
                 return;
@@ -1687,7 +1886,7 @@ export class InnerPlayer {
     }
 
     public isPlayerPointerDown(): boolean {
-        return this.playerPointerAbortController !== null;
+        return this.playerPointerCleanup !== null;
     }
 
     protected isVirtualKeyboardFocused(): boolean {
@@ -1699,8 +1898,28 @@ export class InnerPlayer {
         return (
             this.isPlayerFocused() &&
             activeElement !== null &&
+            activeElement !== this.playButton &&
+            activeElement !== this.unmuteOverlay &&
             this.container.contains(activeElement)
         );
+    }
+
+    /**
+     * Whether a visible play or unmute overlay should be reachable through
+     * the browser's sequential Tab navigation before returning to the movie.
+     *
+     * @returns Whether either overlay button is visible and enabled.
+     */
+    public hasVisibleOverlayButton(): boolean {
+        return [this.playButton, this.unmuteOverlay].some((button) => {
+            const style = getComputedStyle(button);
+            return (
+                !button.hasAttribute("disabled") &&
+                style.display !== "none" &&
+                style.visibility !== "hidden" &&
+                button.getClientRects().length > 0
+            );
+        });
     }
 
     protected isPlayerFocused(): boolean {
@@ -2115,6 +2334,7 @@ export class InnerPlayer {
 
     private unmuteOverlayClicked(): void {
         if (this.instance) {
+            const hadFocus = this.shadow.activeElement === this.unmuteOverlay;
             if (this.audioState() !== "running") {
                 const audioContext = this.instance.audio_context();
                 if (audioContext) {
@@ -2122,6 +2342,9 @@ export class InnerPlayer {
                 }
             }
             this.unmuteOverlay.style.display = "none";
+            if (hadFocus) {
+                this.focusMovie();
+            }
         }
     }
 
@@ -2360,7 +2583,13 @@ export class InnerPlayer {
         errorArray.push(this.getPanicData());
 
         // Clears out any existing content (ie play button or canvas) and replaces it with the error screen
-        showPanicScreen(this.container, originalError, errorArray, this.swfUrl);
+        this.panicFocusTrapCleanup?.();
+        this.panicFocusTrapCleanup = showPanicScreen(
+            this.container,
+            originalError,
+            errorArray,
+            this.swfUrl,
+        );
 
         // Do this last, just in case it causes any cascading issues.
         this.destroy();
@@ -2513,7 +2742,7 @@ export class InnerPlayer {
             );
             videoHolder.textContent = "";
             videoHolder.appendChild(video);
-            this.videoModal.classList.remove("hidden");
+            this.openModal(this.videoModal);
         }
     }
 
@@ -2525,7 +2754,7 @@ export class InnerPlayer {
             description.textContent = text("clipboard-message-description", {
                 variant: accessDenied ? "access-denied" : "unsupported",
             });
-            this.clipboardModal.classList.remove("hidden");
+            this.openModal(this.clipboardModal);
         }
     }
 

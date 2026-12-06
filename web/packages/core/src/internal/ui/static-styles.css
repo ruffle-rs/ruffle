@@ -22,6 +22,19 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+:host(:focus) {
+    outline: none;
+}
+
+:host(:focus-within) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+}
+
+:host(.pointer-focused) {
+    outline: none;
+}
+
 /* Ruffle's width/height CSS interferes with Safari's fullscreen CSS. */
 
 /* Ensure that Safari's fullscreen mode actually fills the screen. */
@@ -62,8 +75,19 @@
 
 #play-button,
 #unmute-overlay {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
     cursor: pointer;
     display: none;
+}
+
+#play-button:focus,
+#unmute-overlay:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
 }
 
 #unmute-overlay .background {
@@ -162,6 +186,10 @@
         right: 40px;
         width: 16px;
         height: 16px;
+        padding: 0;
+        border: 0;
+        appearance: none;
+        background-color: transparent;
         background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='16px' viewBox='0 -960 960 960' width='16px' fill='black'><path d='M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z'/></svg>");
         cursor: pointer;
         filter: var(--modal-foreground-filter);
@@ -182,6 +210,11 @@
             pointer-events: none;
             cursor: default;
         }
+    }
+
+    .panic-copy-button:focus {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
     }
 
     textarea {
@@ -440,18 +473,36 @@
     width: 16px;
     height: 16px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='16px' viewBox='0 -960 960 960' width='16px' fill='black'%3E%3Cpath d='M480-392 300-212q-18 18-44 18t-44-18q-18-18-18-44t18-44l180-180-180-180q-18-18-18-44t18-44q18-18 44-18t44 18l180 180 180-180q18-18 44-18t44 18q18 18 18 44t-18 44L568-480l180 180q18 18 18 44t-18 44q-18 18-44 18t-44-18L480-392Z'/%3E%3C/svg%3E");
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    appearance: none;
+    background-color: transparent;
     cursor: pointer;
     filter: var(--modal-foreground-filter);
+}
+
+.close-modal:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
 }
 
 .modal-button {
     display: inline-block;
     background-color: rgb(var(--modal-foreground-rgb), 0.2);
     color: rgb(var(--modal-foreground-rgb));
+    font: inherit;
+    border: 0;
+    appearance: none;
     text-decoration: none;
     padding: 4px 8px;
     border-radius: 6px;
     cursor: pointer;
+}
+
+.modal-button:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
 }
 
 :not(#volume-controls) > .close-modal {
@@ -489,10 +540,21 @@
     display: inline-block;
     width: 24px;
     height: 24px;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background-color: transparent;
+    font: inherit;
+    line-height: 0;
     cursor: pointer;
     filter: var(--modal-foreground-filter);
     vertical-align: middle;
     opacity: 0.4;
+}
+
+.save-option:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
 }
 
 #local-saves > tr:hover .save-option {
@@ -543,12 +605,23 @@
     display: none;
 }
 
-label[for="mute-checkbox"] {
+#volume-controls > button:not(.close-modal) {
     width: 24px;
     height: 24px;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-size: contain;
     line-height: 0;
     cursor: pointer;
     filter: var(--modal-foreground-filter);
+}
+
+#volume-controls > button:not(.close-modal):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
 }
 
 #volume-mute {

@@ -203,6 +203,9 @@ unsafe extern "C" {
     #[wasm_bindgen(method, js_name = "isMovieFocused")]
     fn is_movie_focused(this: &JavascriptPlayer) -> bool;
 
+    #[wasm_bindgen(method, js_name = "hasVisibleOverlayButton")]
+    fn has_visible_overlay_button(this: &JavascriptPlayer) -> bool;
+
     #[wasm_bindgen(method, js_name = "isPlayerFocused")]
     fn is_player_focused(this: &JavascriptPlayer) -> bool;
 
@@ -835,7 +838,15 @@ impl RuffleHandle {
                                 prepare_for_tab_exit = Some(instance.js_player.clone());
                             }
 
-                            if movie_is_focused {
+                            // Give visible native overlay buttons their own
+                            // sequential Tab stop before resuming SWF traversal.
+                            let tab_for_overlay = is_tab_key
+                                && !js_event.shift_key()
+                                && !js_event.default_prevented()
+                                && movie_is_focused
+                                && instance.js_player.has_visible_overlay_button();
+
+                            if movie_is_focused && !tab_for_overlay {
                                 let mut paste_event = false;
                                 let mut tab_event_handled = false;
                                 let _ = instance.with_core_mut(|core| {

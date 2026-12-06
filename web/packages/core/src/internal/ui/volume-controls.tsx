@@ -3,39 +3,53 @@
  */
 export function VolumeControls() {
     return (
-        <div id="volume-controls-modal" class="modal hidden">
+        <div
+            id="volume-controls-modal"
+            class="modal hidden"
+            role="dialog"
+            data-i18n-aria-label-key="volume-controls-dialog"
+        >
             <div class="modal-area">
                 <div id="volume-controls">
-                    <input id="mute-checkbox" type="checkbox" />
-                    <label
+                    <button
+                        type="button"
                         id="volume-mute"
-                        for="mute-checkbox"
                         data-i18n-title-key="volume-controls-unmute"
-                    ></label>
-                    <label
+                        data-i18n-aria-label-key="volume-controls-unmute"
+                    ></button>
+                    <button
+                        type="button"
                         id="volume-min"
-                        for="mute-checkbox"
                         data-i18n-title-key="volume-controls-mute"
-                    ></label>
-                    <label
+                        data-i18n-aria-label-key="volume-controls-mute"
+                    ></button>
+                    <button
+                        type="button"
                         id="volume-mid"
-                        for="mute-checkbox"
                         data-i18n-title-key="volume-controls-mute"
-                    ></label>
-                    <label
+                        data-i18n-aria-label-key="volume-controls-mute"
+                    ></button>
+                    <button
+                        type="button"
                         id="volume-max"
-                        for="mute-checkbox"
                         data-i18n-title-key="volume-controls-mute"
-                    ></label>
+                        data-i18n-aria-label-key="volume-controls-mute"
+                    ></button>
                     <input
                         id="volume-slider"
                         type="range"
+                        data-i18n-aria-label-key="volume-controls-volume-slider"
                         min="0"
                         max="100"
                         step="1"
                     />
                     <span id="volume-slider-text"></span>
-                    <span class="close-modal"></span>
+                    <button
+                        type="button"
+                        class="close-modal"
+                        aria-label="Close"
+                        data-i18n-aria-label-key="close-modal"
+                    ></button>
                 </div>
             </div>
         </div>
