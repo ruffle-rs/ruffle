@@ -3804,34 +3804,8 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         reader: &mut SwfStream<'a>,
     ) -> Result<(), Error> {
         let font = reader.read_define_font_1()?;
-        let glyphs = font
-            .glyphs
-            .into_iter()
-            .map(|g| swf::Glyph {
-                shape_records: g,
-                code: 0,
-                advance: 0,
-                bounds: None,
-            })
-            .collect::<Vec<_>>();
-
         let font_id = font.id;
-        let font = swf::Font {
-            id: font.id,
-            version: 1,
-            name: "".into(),
-            glyphs,
-            language: swf::Language::Unknown,
-            layout: None,
-            flags: swf::FontFlag::empty(),
-        };
-        let font_object = Font::from_swf_tag(
-            context.gc(),
-            context.renderer,
-            font,
-            reader.encoding(),
-            FontType::Embedded,
-        );
+        let font_object = Font::from_font1_tag(context.gc(), context.renderer, font);
         self.library_mut(context)
             .register_character(font_id, Character::Font(font_object));
         Ok(())
