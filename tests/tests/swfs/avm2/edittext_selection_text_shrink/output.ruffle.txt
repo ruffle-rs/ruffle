@@ -1,0 +1,31 @@
+text (11, 11): text=ab begin=11 end=11 caret=11 selectedText=
+text (3, 9): text=ab begin=3 end=9 caret=9 selectedText=
+text (9, 3): text=ab begin=3 end=9 caret=3 selectedText=
+text (1, 9): text=ab begin=1 end=9 caret=9 selectedText=b
+text (1, 1): text=ab begin=1 end=1 caret=1 selectedText=
+htmlText (11, 11): text=ab begin=11 end=11 caret=11 selectedText=
+htmlText (3, 9): text=ab begin=3 end=9 caret=9 selectedText=
+htmlText (9, 3): text=ab begin=3 end=9 caret=3 selectedText=
+htmlText (1, 9): text=ab begin=1 end=9 caret=9 selectedText=b
+htmlText (1, 1): text=ab begin=1 end=1 caret=1 selectedText=
+replaceText (11, 11): text=he begin=11 end=11 caret=11 selectedText=
+replaceText (3, 9): text=he begin=3 end=9 caret=9 selectedText=
+replaceText (9, 3): text=he begin=3 end=9 caret=3 selectedText=
+replaceText (1, 9): text=he begin=1 end=9 caret=9 selectedText=e
+replaceText (1, 1): text=he begin=1 end=1 caret=1 selectedText=
+text empty (11, 11): text= begin=11 end=11 caret=11 selectedText=
+text empty (3, 9): text= begin=3 end=9 caret=9 selectedText=
+text empty (9, 3): text= begin=3 end=9 caret=3 selectedText=
+text empty (1, 9): text= begin=1 end=9 caret=9 selectedText=
+text empty (1, 1): text= begin=1 end=1 caret=1 selectedText=
+text same length (11, 11): text=abcdefghijk begin=11 end=11 caret=11 selectedText=
+text same length (3, 9): text=abcdefghijk begin=3 end=9 caret=9 selectedText=defghi
+text same length (9, 3): text=abcdefghijk begin=3 end=9 caret=3 selectedText=defghi
+text same length (1, 9): text=abcdefghijk begin=1 end=9 caret=9 selectedText=bcdefghi
+text same length (1, 1): text=abcdefghijk begin=1 end=1 caret=1 selectedText=
+text longer (11, 11): text=abcdefghijklmnop begin=11 end=11 caret=11 selectedText=
+text longer (3, 9): text=abcdefghijklmnop begin=3 end=9 caret=9 selectedText=defghi
+text longer (9, 3): text=abcdefghijklmnop begin=3 end=9 caret=3 selectedText=defghi
+text longer (1, 9): text=abcdefghijklmnop begin=1 end=9 caret=9 selectedText=bcdefghi
+text longer (1, 1): text=abcdefghijklmnop begin=1 end=1 caret=1 selectedText=
+Done
