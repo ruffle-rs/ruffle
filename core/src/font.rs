@@ -485,9 +485,7 @@ impl<'gc> Font<'gc> {
         } else {
             Ok(Self::empty_font(
                 gc_context,
-                &name,
-                tag.is_bold,
-                tag.is_italic,
+                descriptor,
                 FontType::EmbeddedCFF,
             ))
         }
@@ -511,13 +509,9 @@ impl<'gc> Font<'gc> {
 
     pub fn empty_font(
         gc_context: &Mutation<'gc>,
-        name: &str,
-        is_bold: bool,
-        is_italic: bool,
+        descriptor: FontDescriptor,
         font_type: FontType,
     ) -> Font<'gc> {
-        let descriptor = FontDescriptor::from_parts(name, is_bold, is_italic);
-
         Font(Gc::new(
             gc_context,
             FontData {

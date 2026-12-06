@@ -2,7 +2,7 @@
 pub mod context;
 
 use crate::drawing::Drawing;
-use crate::font::{DefaultFont, EvalParameters, Font, FontLike, FontSet, FontType};
+use crate::font::{DefaultFont, EvalParameters, Font, FontDescriptor, FontLike, FontSet, FontType};
 use crate::html::dimensions::{BoxBounds, Position, Size};
 use crate::html::layout::context::LayoutContext;
 use crate::html::text_format::{FormatSpans, TextFormat, TextSpan};
@@ -514,13 +514,12 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
             span: &TextSpan,
             font_type: FontType,
         ) -> FontSet<'gc> {
-            let font = Font::empty_font(
-                context.gc(),
+            let descriptor = FontDescriptor::from_parts(
                 &span.font.face.to_utf8_lossy(),
                 span.style.bold,
                 span.style.italic,
-                font_type,
             );
+            let font = Font::empty_font(context.gc(), descriptor, font_type);
             FontSet::from_one_font(context.gc(), font)
         }
 
