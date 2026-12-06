@@ -1168,6 +1168,7 @@ fn translate_op<'gc>(
             is_local_register,
             register_name,
             register,
+            extra: _,
         } => {
             let register_name = translation_unit.pool_string_or_err(register_name, activation)?;
 
