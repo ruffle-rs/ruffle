@@ -381,8 +381,12 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         // Note: normally this would just call into ScriptObjectData::call_property_local
         // but because calling into ScriptObjectData borrows it for entire duration,
         // we run a risk of a double borrow if the inner call borrows again.
+        //
+        // The lookup must go through `self.get_property_local` rather than the base
+        // object, so that subclasses with their own storage (e.g. Array elements)
+        // are honoured: `array[0]()` has to find the function stored at index 0.
         let self_val: Value<'gc> = Value::from(self.into());
-        let result = self.base().get_property_local(multiname, activation)?;
+        let result = self.get_property_local(multiname, activation)?;
 
         result.call(activation, self_val, arguments)
     }
