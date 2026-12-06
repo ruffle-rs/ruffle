@@ -394,7 +394,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
         ),
         (
             1,
-            Tag::DefineFont(FontV1 {
+            Tag::DefineFont(Font1 {
                 id: 1,
                 glyphs: vec![
                     vec![
@@ -447,7 +447,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
          *
         (
             3,
-            Tag::DefineFont2(Box::new(Font {
+            Tag::DefineFont2(Box::new(Font2 {
                 version: 2,
                 id: 1,
                 name: "Verdana".to_string(),
@@ -521,7 +521,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
 
         (
             8,
-            Tag::DefineFont2(Box::new(Font {
+            Tag::DefineFont2(Box::new(Font2 {
                 version: 3,
                 id: 1,
                 name: "Dummy\u{0}".to_string(), // TODO(Herschel): Extra null byte?
@@ -583,7 +583,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
         /* Commented out because font name has a trailing null byte in the SWF.
          (
             11,
-            Tag::DefineFont2(Box::new(Font {
+            Tag::DefineFont2(Box::new(Font2 {
                 version: 3,
                 id: 1,
                 name: "_sans",

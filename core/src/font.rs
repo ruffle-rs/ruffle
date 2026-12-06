@@ -345,7 +345,7 @@ impl<'gc> Font<'gc> {
     pub fn from_font1_tag(
         gc_context: &Mutation<'gc>,
         renderer: &mut dyn RenderBackend,
-        tag: swf::FontV1,
+        tag: swf::Font1,
     ) -> Self {
         let glyphs: Vec<_> = tag
             .glyphs
@@ -388,16 +388,16 @@ impl<'gc> Font<'gc> {
         ))
     }
 
-    pub fn from_swf_tag(
+    pub fn from_font2_tag(
         gc_context: &Mutation<'gc>,
         renderer: &mut dyn RenderBackend,
-        tag: swf::Font,
+        tag: swf::Font2,
         encoding: &'static swf::Encoding,
         font_type: FontType,
     ) -> Font<'gc> {
         let mut code_point_to_glyph = fnv::FnvHashMap::default();
 
-        let descriptor = FontDescriptor::from_swf_tag(&tag, encoding);
+        let descriptor = FontDescriptor::from_font2_tag(&tag, encoding);
         let (ascent, descent, leading) = if let Some(layout) = &tag.layout {
             (layout.ascent as i32, layout.descent as i32, layout.leading)
         } else {
@@ -436,7 +436,7 @@ impl<'gc> Font<'gc> {
             fnv::FnvHashMap::default()
         };
 
-        // DefineFont3 stores coordinates at 20x the scale of DefineFont1/2.
+        // DefineFont3 stores coordinates at 20x the scale of DefineFont2.
         // (SWF19 p.164)
         let scale = if tag.version >= 3 { 20480.0 } else { 1024.0 };
         Font(Gc::new(

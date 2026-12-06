@@ -2071,7 +2071,7 @@ mod tests {
     fn write_font_3() {
         use crate::read::Reader;
 
-        let font = Font {
+        let font = Font2 {
             version: 3,
             id: 1,
             name: SwfStr::from_bytes(b"font"),
@@ -2332,9 +2332,9 @@ mod tests {
         assert_eq!(reread, Tag::DefineText2(Box::new(text)));
     }
 
-    fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font<'static> {
+    fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font2<'static> {
         let has_layout = flags.contains(FontFlag::HAS_LAYOUT);
-        Font {
+        Font2 {
             version: 3,
             id: 1,
             name: SwfStr::from_bytes(b"Font"),
@@ -2362,7 +2362,7 @@ mod tests {
     }
 
     /// Writes a font, and checks what reading it back gives.
-    fn assert_font_reads_back(font: &Font, expected: &Font) {
+    fn assert_font_reads_back(font: &Font2, expected: &Font2) {
         use crate::read::Reader;
 
         let mut buf = Vec::new();

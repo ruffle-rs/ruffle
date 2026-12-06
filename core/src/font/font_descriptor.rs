@@ -37,7 +37,7 @@ impl Hash for FontDescriptor {
 
 impl FontDescriptor {
     /// Obtain a font descriptor from a SWF font tag.
-    pub fn from_swf_tag(val: &swf::Font, encoding: &'static swf::Encoding) -> Self {
+    pub fn from_font2_tag(val: &swf::Font2, encoding: &'static swf::Encoding) -> Self {
         let name = val.name.to_string_lossy(encoding);
         let lowercase_name = name.to_lowercase();
 

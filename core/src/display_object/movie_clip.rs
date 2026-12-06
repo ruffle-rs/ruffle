@@ -3821,7 +3821,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     ) -> Result<(), Error> {
         let font = reader.read_define_font_2(2)?;
         let font_id = font.id;
-        let font_object = Font::from_swf_tag(
+        let font_object = Font::from_font2_tag(
             context.gc(),
             context.renderer,
             font,
@@ -3841,7 +3841,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     ) -> Result<(), Error> {
         let font = reader.read_define_font_2(3)?;
         let font_id = font.id;
-        let font_object = Font::from_swf_tag(
+        let font_object = Font::from_font2_tag(
             context.gc(),
             context.renderer,
             font,

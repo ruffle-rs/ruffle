@@ -540,7 +540,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    pub(crate) fn write_define_font_1(&mut self, font: &FontV1) -> Result<()> {
+    pub(crate) fn write_define_font_1(&mut self, font: &Font1) -> Result<()> {
         let num_glyphs = font.glyphs.len();
         let mut offsets = Vec::with_capacity(num_glyphs);
         let mut buf = vec![];
@@ -579,7 +579,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    pub(crate) fn write_define_font_2(&mut self, font: &Font) -> Result<()> {
+    pub(crate) fn write_define_font_2(&mut self, font: &Font2) -> Result<()> {
         let mut buf = Vec::new();
         {
             let num_glyphs = font.glyphs.len();
