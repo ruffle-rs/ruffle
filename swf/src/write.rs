@@ -2001,11 +2001,11 @@ mod tests {
                 end: shape(vec![]),
             }))
         };
-        let font = Tag::DefineFont(FontV1 {
+        let font = Tag::DefineFont(Font1 {
             id: 1,
             glyphs: glyphs.clone(),
         });
-        let font_2 = Tag::DefineFont2(Box::new(Font {
+        let font_2 = Tag::DefineFont2(Box::new(Font2 {
             glyphs: glyphs
                 .into_iter()
                 .zip(0..)
@@ -2453,7 +2453,7 @@ mod tests {
     fn write_font_3() {
         use crate::read::Reader;
 
-        let font = Font {
+        let font = Font2 {
             version: 3,
             id: 1,
             name: SwfStr::from_bytes(b"font"),
@@ -3021,9 +3021,9 @@ mod tests {
         }
     }
 
-    fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font<'static> {
+    fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font2<'static> {
         let has_layout = flags.contains(FontFlag::HAS_LAYOUT);
-        Font {
+        Font2 {
             version: 3,
             id: 1,
             name: SwfStr::from_bytes(b"Font"),
@@ -3051,7 +3051,7 @@ mod tests {
     }
 
     /// Writes a font, and checks what reading it back gives.
-    fn assert_font_reads_back(font: &Font, expected: &Font) {
+    fn assert_font_reads_back(font: &Font2, expected: &Font2) {
         use crate::read::Reader;
 
         let mut buf = Vec::new();
@@ -3063,7 +3063,7 @@ mod tests {
         assert_eq!(reread, Tag::DefineFont2(Box::new(expected.clone())));
     }
 
-    fn assert_font_is_invalid(font: &Font) {
+    fn assert_font_is_invalid(font: &Font2) {
         let mut writer = Writer::new(Vec::new(), 10);
         let result = writer.write_define_font_2(font);
         assert!(matches!(result, Err(Error::InvalidData(_))));

@@ -565,7 +565,7 @@ impl<'a> Reader<'a> {
         ))
     }
 
-    pub fn read_define_font_1(&mut self) -> Result<FontV1> {
+    pub fn read_define_font_1(&mut self) -> Result<Font1> {
         let id = self.read_u16()?;
         let num_glyphs = self.read_u16()? / 2;
 
@@ -590,10 +590,10 @@ impl<'a> Reader<'a> {
             glyphs.push(glyph);
         }
 
-        Ok(FontV1 { id, glyphs })
+        Ok(Font1 { id, glyphs })
     }
 
-    pub fn read_define_font_2(&mut self, version: u8) -> Result<Font<'a>> {
+    pub fn read_define_font_2(&mut self, version: u8) -> Result<Font2<'a>> {
         let id = self.read_character_id()?;
         let flags = FontFlag::from_bits_truncate(self.read_u8()?);
         let language = self.read_language()?;
@@ -714,7 +714,7 @@ impl<'a> Reader<'a> {
             None
         };
 
-        Ok(Font {
+        Ok(Font2 {
             version,
             id,
             name,
