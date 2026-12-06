@@ -266,6 +266,9 @@ pub struct SystemProperties {
     pub cpu_architecture: CpuArchitecture,
     /// The highest supported h264 decoder level
     pub idc_level: String,
+    /// The application descriptor of the AIR application being played (the
+    /// text of its `META-INF/AIR/application.xml`), when the frontend found one.
+    pub air_application_descriptor: Option<String>,
 }
 
 impl SystemProperties {
@@ -288,6 +291,7 @@ impl SystemProperties {
             os: OperatingSystem::Linux,
             cpu_architecture: CpuArchitecture::X86,
             idc_level: "5.1".into(),
+            air_application_descriptor: None,
         }
     }
 
