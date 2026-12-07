@@ -49,7 +49,7 @@ homepage = "https://ruffle.rs"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/ruffle-rs/ruffle"
 rust-version = "1.100"
-version = "0.8.0"
+version = "0.9.0-nightly.2026.12.7"
 
 [workspace.dependencies]
 rand = { version = "0.10.1", default-features = false }
