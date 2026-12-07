@@ -76,7 +76,7 @@ pub struct ClassObjectData<'gc> {
     /// we get a param of `null`.
     applications: RefLock<FnvHashMap<Option<Class<'gc>>, ClassObject<'gc>>>,
 
-    /// VTable used for instances of this class.
+    /// `VTable` used for instances of this class.
     ///
     /// Newly-created `ClassObject`s begin with a dummy vtable: the
     /// `init_instance_vtable` method should be called to replace it with the
@@ -129,7 +129,7 @@ impl<'gc> ClassObject<'gc> {
 
     /// Like `from_class`, but skips the method binding, class validation, and
     /// class initializer execution steps. This method is used for Vector.<T>
-    /// ClassObject creation, since Vector.<T> classes have their methods
+    /// `ClassObject` creation, since Vector.<T> classes have their methods
     /// already bound and do not need to be validated or have their initializers
     /// run.
     fn from_class_partial(
@@ -295,7 +295,7 @@ impl<'gc> ClassObject<'gc> {
         Ok(())
     }
 
-    /// Bind all the methods declared by the ClassObject to itself.
+    /// Bind all the methods declared by the `ClassObject` to itself.
     pub fn bind_methods(self, activation: &mut Activation<'_, 'gc>) -> Result<(), Error<'gc>> {
         let i_class = self.inner_class_definition();
         let c_class = i_class

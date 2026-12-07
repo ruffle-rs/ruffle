@@ -160,8 +160,8 @@ impl<'gc> LoaderInfoObject<'gc> {
     }
 
     /// Gets the `ContentType`, 'hiding' it by returning `ContentType::Unknown`
-    /// if we haven't yet fired the 'init' event. The real ContentType first becomes
-    /// visible to ActionScript in the 'init' event.
+    /// if we haven't yet fired the 'init' event. The real `ContentType` first becomes
+    /// visible to `ActionScript` in the 'init' event.
     pub fn content_type_hide_before_init(self) -> ContentType {
         if self.0.init_event_fired.get() {
             self.0.content_type.get()
@@ -268,7 +268,7 @@ impl<'gc> LoaderInfoObject<'gc> {
         self.0.expose_content.get()
     }
 
-    /// Makes the 'content' visible to ActionScript.
+    /// Makes the 'content' visible to `ActionScript`.
     /// This is used by certain special loaders (the stage and root movie),
     /// which expose the loaded content before the 'init' event is fired.
     pub fn set_expose_content(self) {

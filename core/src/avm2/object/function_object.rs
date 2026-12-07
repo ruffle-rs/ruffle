@@ -57,7 +57,7 @@ impl<'gc> FunctionObject<'gc> {
     /// will override any user-specified `this` parameter.
     ///
     /// It is the caller's responsibility to ensure that the `receiver` passed
-    /// to this method is not Value::Null or Value::Undefined.
+    /// to this method is not `Value::Null` or `Value::Undefined`.
     pub fn from_method(
         context: &mut UpdateContext<'gc>,
         method: Method<'gc>,

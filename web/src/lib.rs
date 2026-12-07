@@ -251,7 +251,7 @@ impl RuffleHandle {
     ///
     /// This method should only be called once per player.
     ///
-    /// `parameters` are *extra* parameters to set on the LoaderInfo -
+    /// `parameters` are *extra* parameters to set on the `LoaderInfo` -
     /// parameters from `movie_url` query parameters will be automatically added.
     pub fn stream_from(&self, movie_url: String, parameters: JsValue) -> Result<(), JsValue> {
         let _ = self.with_core_mut(|core| {
@@ -497,7 +497,7 @@ impl RuffleHandle {
         });
     }
 
-    /// Returns the web AudioContext used by this player.
+    /// Returns the web `AudioContext` used by this player.
     /// Returns `None` if the audio backend does not use Web Audio.
     pub fn audio_context(&self) -> Option<web_sys::AudioContext> {
         self.with_core_mut(|core| {

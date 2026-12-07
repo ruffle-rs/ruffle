@@ -7,7 +7,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::Cell;
 
-/// A class instance allocator that allocates SoundTransform objects.
+/// A class instance allocator that allocates `SoundTransform` objects.
 pub fn sound_transform_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

@@ -1,4 +1,4 @@
-//! ActionScript Virtual Machine 2 (AS3) support
+//! `ActionScript` Virtual Machine 2 (AS3) support
 
 use crate::avm2::bytearray::ObjectEncoding;
 use crate::avm2::class::{AllocatorFn, CustomConstructorFn};
@@ -125,7 +125,7 @@ pub struct Avm2<'gc> {
 
     /// The domain associated with 'stage.loaderInfo.applicationDomain'.
     /// Note that this is a parent of the root movie clip's domain
-    /// (which can be observed from ActionScript)
+    /// (which can be observed from `ActionScript`)
     stage_domain: Domain<'gc>,
 
     /// System classes.
@@ -666,7 +666,7 @@ impl<'gc> Avm2<'gc> {
 
     /// Gets the public namespace, versioned based on the current root SWF.
     /// See `AvmCore::findPublicNamespace()`
-    /// https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AvmCore.cpp#L5809C25-L5809C25
+    /// <https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AvmCore.cpp#L5809C25-L5809C25>
     pub fn find_public_namespace(&self) -> Namespace<'gc> {
         self.namespaces.public_for(self.root_api_version)
     }

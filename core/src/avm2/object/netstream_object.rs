@@ -1,4 +1,4 @@
-//! Object representation for NetStreams
+//! Object representation for `NetStreams`
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;

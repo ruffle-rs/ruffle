@@ -1,4 +1,4 @@
-//! Object representation for TextFormat
+//! Object representation for `TextFormat`
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
@@ -10,7 +10,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::{Ref, RefCell, RefMut};
 
-/// A class instance allocator that allocates TextFormat objects.
+/// A class instance allocator that allocates `TextFormat` objects.
 pub fn textformat_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

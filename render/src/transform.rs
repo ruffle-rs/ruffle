@@ -2,7 +2,7 @@ use crate::matrix::Matrix;
 use crate::perspective_projection::PerspectiveProjection;
 use swf::ColorTransform;
 
-/// Represents the transform for a DisplayObject.
+/// Represents the transform for a `DisplayObject`.
 /// This includes both the transformation matrix and the color transform.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Transform {

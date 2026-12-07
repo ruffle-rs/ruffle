@@ -1,4 +1,4 @@
-//! TextSnapshot object
+//! `TextSnapshot` object
 
 use gc_arena::Collect;
 use ruffle_common::avm_string::AvmString;

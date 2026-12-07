@@ -154,7 +154,7 @@ pub fn swf_is_closing(c: char) -> bool {
     )
 }
 
-/// This is the same idea as std::str::Chars, except it uses flash's weird UTF-8 decoding rules,
+/// This is the same idea as `std::str::Chars`, except it uses flash's weird UTF-8 decoding rules,
 /// and works on raw bytes. It also does not return `char`, but raw u32's that may or may not be valid chars.
 ///
 /// The main difference between UTF-8 decoding in flash and regular UTF-8 decoding is that invalid UTF-8 sequences
@@ -216,7 +216,7 @@ impl Iterator for DecodeAvmUtf8<'_> {
     }
 }
 
-/// Encodes a raw character point into UTF16. Unlike char::encode_utf16, this does not require
+/// Encodes a raw character point into UTF16. Unlike `char::encode_utf16`, this does not require
 /// that the character point is valid.
 pub fn encode_raw_utf16(mut ch: u32, dst: &mut Vec<u16>) {
     if ch < 0x10000 {

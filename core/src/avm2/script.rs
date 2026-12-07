@@ -77,7 +77,7 @@ struct TranslationUnitData<'gc> {
     /// Make sure to check for that before using them.
     multinames: Box<[OnceLock<Gc<'gc, Multiname<'gc>>>]>,
 
-    /// The movie that this TranslationUnit was loaded from.
+    /// The movie that this `TranslationUnit` was loaded from.
     movie: SwfMovie<'gc>,
 }
 
@@ -126,7 +126,7 @@ impl<'gc> TranslationUnit<'gc> {
         Ok(())
     }
 
-    /// Manually set a loaded class in this TranslationUnit. This is useful for
+    /// Manually set a loaded class in this `TranslationUnit`. This is useful for
     /// early class setup.
     pub fn set_class(self, mc: &Mutation<'gc>, index: usize, class: Class<'gc>) {
         let classes = field!(Gc::write(mc, self.0), TranslationUnitData, classes).as_deref();

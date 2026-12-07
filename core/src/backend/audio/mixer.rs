@@ -201,7 +201,7 @@ struct SoundInstance {
 }
 
 impl SoundInstance {
-    /// Creates a new `SoundInstance` from a `Stream`, with a SoundHandle.
+    /// Creates a new `SoundInstance` from a `Stream`, with a `SoundHandle`.
     fn new_sound(handle: SoundHandle, stream: Box<dyn Stream>) -> Self {
         SoundInstance {
             handle: Some(handle),
@@ -295,7 +295,7 @@ impl AudioMixer {
     ///
     /// A seekable decoder is used for:
     ///  * "Event" sounds on the timeline with custom start/loop settings
-    ///  * ActionScript sounds that may have a custom start and loop setting
+    ///  * `ActionScript` sounds that may have a custom start and loop setting
     fn make_seekable_decoder(
         format: &swf::SoundFormat,
         data: Cursor<ArcAsRef>,

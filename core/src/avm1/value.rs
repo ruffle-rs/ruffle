@@ -148,7 +148,7 @@ impl<'gc> Value<'gc> {
         !matches!(self, Value::Object(_) | Value::MovieClip(_))
     }
 
-    /// ECMA-262 2nd edition s. 9.3 ToNumber (after calling `to_primitive_num`)
+    /// ECMA-262 2nd edition s. 9.3 `ToNumber` (after calling `to_primitive_num`)
     ///
     /// Flash diverges from spec in a number of ways. These ways are, as far as
     /// we are aware, version-gated:
@@ -171,7 +171,7 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    /// ECMA-262 2nd edition s. 9.3 ToNumber
+    /// ECMA-262 2nd edition s. 9.3 `ToNumber`
     pub fn coerce_to_f64(&self, activation: &mut Activation<'_, 'gc>) -> Result<f64, Error<'gc>> {
         Ok(match self {
             Value::Object(_) => self
@@ -184,7 +184,7 @@ impl<'gc> Value<'gc> {
         })
     }
 
-    /// ECMA-262 2nd edition s. 9.1 ToPrimitive (hint: Number)
+    /// ECMA-262 2nd edition s. 9.1 `ToPrimitive` (hint: Number)
     ///
     /// Flash diverges from spec in a number of ways. These ways are, as far as
     /// we are aware, version-gated:
@@ -217,7 +217,7 @@ impl<'gc> Value<'gc> {
     /// * This is only used by the `Add2` action in AVM1, not the `Equals2` action.
     /// * `valueOf`/`toString` are called even if they aren't functions, resulting in `undefined`.
     /// * Date objects will not fall back to `valueOf` if `toString` does not return a primitive.
-    /// * Date objects coerce to Number in SWFv5.
+    /// * Date objects coerce to Number in `SWFv5`.
     pub fn to_primitive(
         self,
         activation: &mut Activation<'_, 'gc>,
@@ -483,7 +483,7 @@ impl<'gc> Value<'gc> {
 
 /// Value operators.
 impl<'gc> Value<'gc> {
-    /// ActionScript 2's `typeof self`.
+    /// `ActionScript` 2's `typeof self`.
     pub fn type_of(&self, activation: &mut Activation<'_, 'gc>) -> AvmString<'gc> {
         match self {
             Value::Undefined => istr!("undefined"),
@@ -584,7 +584,7 @@ impl<'gc> Value<'gc> {
         Ok(result)
     }
 
-    /// ActionScript 2's `self instanceof Class`.
+    /// `ActionScript` 2's `self instanceof Class`.
     pub fn instance_of(
         self,
         class: Value<'gc>,
@@ -631,7 +631,7 @@ fn decimal_shift(mut value: f64, mut exp: i32) -> f64 {
     value
 }
 
-/// Converts an `f64` to an AvmString with (hopefully) the same output as Flash AVM1.
+/// Converts an `f64` to an `AvmString` with (hopefully) the same output as Flash AVM1.
 /// 15 digits are displayed (not including leading 0s in a decimal <1).
 /// Exponential notation is used for numbers <= 1e-5 and >= 1e15.
 /// Rounding done with ties rounded away from zero.

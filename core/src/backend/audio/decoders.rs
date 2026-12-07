@@ -110,8 +110,8 @@ impl<T: Decoder + ?Sized> Decoder for Box<T> {
 /// Audio stream decoder.
 ///
 /// A "stream" sound is a sound that has its data distributed across `SoundStreamBlock` tags,
-/// one per each frame of a MovieClip. The sound is synced to the MovieClip's timeline, and will
-/// stop/seek as the MovieClip stops/seeks.
+/// one per each frame of a `MovieClip`. The sound is synced to the `MovieClip`'s timeline, and will
+/// stop/seek as the `MovieClip` stops/seeks.
 ///
 /// In the Flash IDE, the is created by changing the "Sync" setting of the sound
 /// to "Stream."
@@ -127,8 +127,8 @@ struct StandardStreamDecoder {
 }
 
 impl StandardStreamDecoder {
-    /// Constructs a new `StandardStreamDecoder.
-    /// `swf_data` should be the tag data of the MovieClip that contains the stream.
+    /// Constructs a new `StandardStreamDecoder`.
+    /// `swf_data` should be the tag data of the `MovieClip` that contains the stream.
     fn new(stream_info: &swf::SoundStreamHead, swf_data: SwfSlice) -> Result<Self, Error> {
         // Create a tag reader to get the audio data from SoundStreamBlock tags.
         let tag_reader = StreamTagReader::new(stream_info, swf_data);
@@ -222,7 +222,7 @@ impl Iterator for AdpcmStreamDecoder {
     }
 }
 
-/// Makes a `StreamDecoder` for the given stream. `swf_data` should be the MovieClip's tag data.
+/// Makes a `StreamDecoder` for the given stream. `swf_data` should be the `MovieClip`'s tag data.
 /// Generally this will return a `StandardStreamDecoder`, except for ADPCM streams.
 pub fn make_stream_decoder(
     stream_info: &swf::SoundStreamHead,
@@ -283,7 +283,7 @@ struct StreamTagReader {
 
 impl StreamTagReader {
     /// Builds a new `StreamTagReader` from the given SWF data.
-    /// `swf_data` should be the tag data of a MovieClip.
+    /// `swf_data` should be the tag data of a `MovieClip`.
     fn new(stream_info: &swf::SoundStreamHead, swf_data: SwfSlice) -> Self {
         let current_audio_data = swf_data.copy_empty();
         Self {
@@ -516,7 +516,7 @@ struct StandardSubstreamDecoder {
 
 impl StandardSubstreamDecoder {
     /// Constructs a new `StandardSubstreamDecoder`.
-    /// `swf_data` should be the tag data of the MovieClip that contains the stream.
+    /// `swf_data` should be the tag data of the `MovieClip` that contains the stream.
     fn new(stream_info: &SoundStreamInfo, data_stream: Substream) -> Result<Self, Error> {
         // Create a tag reader to get the audio data from SoundStreamBlock tags.
         let tag_reader = SubstreamTagReader::new(stream_info, data_stream);

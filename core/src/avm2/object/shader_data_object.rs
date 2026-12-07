@@ -10,7 +10,7 @@ use ruffle_common::utils::HasPrefixField;
 use ruffle_render::pixel_bender::PixelBenderShaderHandle;
 use std::cell::Cell;
 
-/// A class instance allocator that allocates ShaderData objects.
+/// A class instance allocator that allocates `ShaderData` objects.
 pub fn shader_data_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

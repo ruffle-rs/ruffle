@@ -80,12 +80,12 @@ impl<'gc> BitmapClass<'gc> {
 }
 
 /// A Bitmap display object is a raw bitmap on the stage.
-/// This can only be instanitated on the display list in SWFv9 AVM2 files.
+/// This can only be instanitated on the display list in `SWFv9` AVM2 files.
 /// In AVM1, this is only a library symbol that is referenced by `Graphic`.
 /// Normally bitmaps are drawn in Flash as part of a Shape tag (`Graphic`),
 /// but starting in AVM2, a raw `Bitmap` display object can be created
 /// with the `PlaceObject3` tag.
-/// It can also be created in ActionScript using the `Bitmap` class.
+/// It can also be created in `ActionScript` using the `Bitmap` class.
 #[derive(Clone, Collect, Copy)]
 #[collect(no_drop)]
 pub struct Bitmap<'gc>(Gc<'gc, BitmapGraphicData<'gc>>);
@@ -111,7 +111,7 @@ pub struct BitmapGraphicData<'gc> {
     /// storing an AVM1 object.
     avm2_object: Lock<Option<Avm2StageObject<'gc>>>,
 
-    /// LoaderInfo for a bitmap loaded as an independent image.
+    /// `LoaderInfo` for a bitmap loaded as an independent image.
     loader_info: Lock<Option<LoaderInfoObject<'gc>>>,
 
     /// The class associated with this Bitmap.
@@ -120,9 +120,9 @@ pub struct BitmapGraphicData<'gc> {
     /// The current bitmap data object.
     bitmap_data: Lock<BitmapData<'gc>>,
 
-    /// The width and height values are cached from the BitmapData
+    /// The width and height values are cached from the `BitmapData`
     /// when this Bitmap instance is first created,
-    /// and continue to be reported even if the BitmapData is disposed.
+    /// and continue to be reported even if the `BitmapData` is disposed.
     width: Cell<u32>,
     height: Cell<u32>,
 

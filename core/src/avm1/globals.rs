@@ -78,7 +78,7 @@ pub(crate) mod xml;
 mod xml_node;
 pub(crate) mod xml_socket;
 
-/// This file is built by 'core/build_playerglobal/'
+/// This file is built by '`core/build_playerglobal`/'
 const PLAYERGLOBAL: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/playerglobal_avm1.swf"));
 
 mod method {
@@ -778,9 +778,9 @@ pub fn create_globals<'gc>(
     )
 }
 
-/// Depths used/returned by ActionScript are offset by this amount from depths used inside the SWF/by the VM.
+/// Depths used/returned by `ActionScript` are offset by this amount from depths used inside the SWF/by the VM.
 /// The depth of objects placed on the timeline in the Flash IDE start from 0 in the SWF,
-/// but are negative when queried from MovieClip.getDepth().
+/// but are negative when queried from `MovieClip.getDepth()`.
 /// Add this to convert from AS -> SWF depth.
 pub const AVM_DEPTH_BIAS: i32 = 16384;
 

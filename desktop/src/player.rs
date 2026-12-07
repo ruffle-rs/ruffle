@@ -38,7 +38,7 @@ use url::Url;
 use winit::event_loop::EventLoopProxy;
 use winit::window::Window;
 
-/// Options used when creating a Player (& passed through to a PlayerBuilder).
+/// Options used when creating a Player (& passed through to a `PlayerBuilder`).
 /// These may be primed by command line arguments.
 #[derive(Debug, Clone)]
 pub struct LaunchOptions {
@@ -436,7 +436,7 @@ impl ActivePlayer {
     }
 }
 
-/// Owner of a Ruffle Player (via ActivePlayer),
+/// Owner of a Ruffle Player (via `ActivePlayer`),
 /// responsible for either creating, destroying or communicating with that player.
 pub struct PlayerController {
     player: Option<ActivePlayer>,

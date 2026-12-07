@@ -240,7 +240,7 @@ impl VertexAttributeFormat {
 
 /// Combines information extracted from the AGAL bytecode itself
 /// with information provided from the AVM side of ruffle
-/// (based on the Context3D methods that ActionScript called)
+/// (based on the `Context3D` methods that `ActionScript` called)
 #[derive(Debug)]
 pub struct ShaderConfig<'a> {
     pub shader_type: ShaderType,

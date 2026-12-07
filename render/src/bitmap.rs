@@ -602,11 +602,11 @@ impl PixelRegion {
         self.y_max - self.y_min
     }
 
-    /// Clamps this PixelRegion to a theoretical overlap of another PixelRegion,
+    /// Clamps this `PixelRegion` to a theoretical overlap of another `PixelRegion`,
     /// referring to "overlapping pixels" (such as a copy destination vs copy source),
-    /// in such a way that only pixels that are valid for both PixelRegions are valid.
+    /// in such a way that only pixels that are valid for both `PixelRegions` are valid.
     ///
-    /// The other PixelRegion is also clamped to reflect the same overlap.
+    /// The other `PixelRegion` is also clamped to reflect the same overlap.
     ///
     /// The overlap of two regions starts at `self_point` on `self`, and `other_point` on `other`,
     /// and is at most `size` big.

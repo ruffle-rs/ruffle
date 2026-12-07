@@ -83,8 +83,8 @@ pub fn decode_define_bits_jpeg_dimensions(data: &[u8]) -> Result<(u32, u32), Err
     }
 }
 
-/// Glues the JPEG encoding tables from a JPEGTables SWF tag to the JPEG data
-/// in a DefineBits tag, producing complete JPEG data suitable for a decoder.
+/// Glues the JPEG encoding tables from a `JPEGTables` SWF tag to the JPEG data
+/// in a `DefineBits` tag, producing complete JPEG data suitable for a decoder.
 fn glue_tables_to_jpeg<'a>(jpeg_data: &'a [u8], jpeg_tables: Option<&'a [u8]>) -> Cow<'a, [u8]> {
     if let Some(jpeg_tables) = jpeg_tables
         && jpeg_tables.len() >= 2
@@ -107,7 +107,7 @@ fn glue_tables_to_jpeg<'a>(jpeg_data: &'a [u8], jpeg_tables: Option<&'a [u8]>) -
     jpeg_data.into()
 }
 
-/// Removes potential invalid JPEG data from SWF DefineBitsJPEG tags.
+/// Removes potential invalid JPEG data from SWF `DefineBitsJPEG` tags.
 /// These bytes need to be removed for the JPEG to decode properly.
 fn remove_invalid_jpeg_data(data: &[u8]) -> Cow<'_, [u8]> {
     // SWF19 errata p.138:
@@ -261,8 +261,8 @@ fn decode_jpeg(
     ))
 }
 
-/// Decodes the bitmap data in DefineBitsLossless tag into RGBA.
-/// DefineBitsLossless is Zlib encoded pixel data (similar to PNG), possibly
+/// Decodes the bitmap data in `DefineBitsLossless` tag into RGBA.
+/// `DefineBitsLossless` is Zlib encoded pixel data (similar to PNG), possibly
 /// palletized.
 pub fn decode_define_bits_lossless(
     swf_tag: &swf::DefineBitsLossless<impl AsRef<[u8]>>,
@@ -367,8 +367,8 @@ fn decode_png_dimensions(data: &[u8]) -> Result<(u32, u32), Error> {
     Ok((reader.info().width, reader.info().height))
 }
 
-/// Decodes the bitmap data in DefineBitsLossless tag into RGBA.
-/// DefineBitsLossless is Zlib encoded pixel data (similar to PNG), possibly
+/// Decodes the bitmap data in `DefineBitsLossless` tag into RGBA.
+/// `DefineBitsLossless` is Zlib encoded pixel data (similar to PNG), possibly
 /// palletized.
 fn decode_png(data: &[u8]) -> Result<Bitmap<'static>, Error> {
     use png::{ColorType, Transformations};
@@ -443,8 +443,8 @@ fn decode_gif_dimensions(data: &[u8]) -> Result<(u16, u16), Error> {
     Ok((reader.width(), reader.height()))
 }
 
-/// Decodes the bitmap data in DefineBitsLossless tag into RGBA.
-/// DefineBitsLossless is Zlib encoded pixel data (similar to PNG), possibly
+/// Decodes the bitmap data in `DefineBitsLossless` tag into RGBA.
+/// `DefineBitsLossless` is Zlib encoded pixel data (similar to PNG), possibly
 /// palletized.
 fn decode_gif(data: &[u8]) -> Result<Bitmap<'static>, Error> {
     let mut decode_options = gif::DecodeOptions::new();

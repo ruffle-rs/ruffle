@@ -38,7 +38,7 @@ fn get_or_create_object_id<'gc>(
     Ok(id)
 }
 
-/// Serialize a Value to an AmfValue
+/// Serialize a Value to an `AmfValue`
 pub fn serialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     elem: Value<'gc>,
@@ -282,7 +282,7 @@ fn class_to_alias<'gc>(activation: &mut Activation<'_, 'gc>, class: Class<'gc>) 
 
 /// Whether Flash serializes the dynamic properties of instances of `class`.
 /// `XMLList` is dynamic, but its children aren't stored as dynamic properties.
-/// See https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AvmSerializer.cpp#L294-L297
+/// See <https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AvmSerializer.cpp#L294-L297>
 fn serializes_dynamic_properties<'gc>(
     activation: &mut Activation<'_, 'gc>,
     class: Class<'gc>,
@@ -377,7 +377,7 @@ fn get_or_create_value<'gc>(
     serialize_value(activation, val, amf_version, object_table)
 }
 
-/// Deserialize a AmfValue to a Value
+/// Deserialize a `AmfValue` to a Value
 pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,

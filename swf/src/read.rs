@@ -61,7 +61,7 @@ pub fn extract_swz(input: &[u8]) -> Result<Vec<u8>> {
 /// Returns an `Error` if this is not a valid SWF file.
 ///
 /// This will also parse the first two tags of the SWF file searching
-/// for the FileAttributes and SetBackgroundColor tags; this info is
+/// for the `FileAttributes` and `SetBackgroundColor` tags; this info is
 /// returned as an extended header.
 ///
 /// # Example
@@ -2279,8 +2279,8 @@ pub mod tests {
         }
     }
 
-    /// Ensure that we can read a PlaceObject3 tag that
-    /// inccorrectly omits the 'is_bitmap_cached' u8
+    /// Ensure that we can read a `PlaceObject3` tag that
+    /// inccorrectly omits the '`is_bitmap_cached`' u8
     /// Extracted from #7098
     #[test]
     fn read_incorrect_place_object_3() {

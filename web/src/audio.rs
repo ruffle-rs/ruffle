@@ -82,7 +82,7 @@ impl WebAudioBackend {
         Ok(audio)
     }
 
-    /// Returns the JavaScript AudioContext.
+    /// Returns the JavaScript `AudioContext`.
     pub fn audio_context(&self) -> &AudioContext {
         &self.context
     }

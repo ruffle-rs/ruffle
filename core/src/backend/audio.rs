@@ -112,7 +112,7 @@ pub trait AudioBackend: Any {
     ) -> Result<SoundInstanceHandle, DecodeError>;
 
     /// Starts playing a "stream" sound, which is an audio stream that is distributed
-    /// among the frames of a Flash MovieClip.
+    /// among the frames of a Flash `MovieClip`.
     fn start_stream(
         &mut self,
         clip_data: crate::tag_utils::SwfSlice,
@@ -121,7 +121,7 @@ pub trait AudioBackend: Any {
 
     /// Starts playing a "stream" sound, which is an audio stream that is
     /// distributed among multiple chunks of a larger data stream such as a
-    /// Flash MovieClip or video container format.
+    /// Flash `MovieClip` or video container format.
     ///
     /// The `handle` parameter should refer to an actual SWF `SoundStreamHead`
     /// tag for SWF-wrapped audio. Other container formats will need to have
@@ -145,7 +145,7 @@ pub trait AudioBackend: Any {
     /// No-op if the sound is not playing.
     fn stop_sound(&mut self, sound: SoundInstanceHandle);
 
-    /// Good ol' stopAllSounds() :-)
+    /// Good ol' `stopAllSounds()` :-)
     fn stop_all_sounds(&mut self);
 
     /// Get the position of a sound instance in milliseconds.

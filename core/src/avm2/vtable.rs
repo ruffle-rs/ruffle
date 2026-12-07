@@ -34,10 +34,10 @@ struct VTableData<'gc> {
 
     disp_metadata_table: HashMap<usize, Box<[Metadata<'gc>]>>,
 
-    /// slot_table is indexed by `slot_id`
+    /// `slot_table` is indexed by `slot_id`
     slot_table: Box<[SlotInfo<'gc>]>,
 
-    /// method_table is indexed by `disp_id`
+    /// `method_table` is indexed by `disp_id`
     method_table: Box<[ClassBoundMethod<'gc>]>,
 }
 
@@ -563,7 +563,7 @@ impl<'gc> VTable<'gc> {
     /// will return the existing one instead of creating a new one.
     ///
     /// It is the caller's responsibility to ensure that the `receiver` passed
-    /// to this method is not Value::Null or Value::Undefined.
+    /// to this method is not `Value::Null` or `Value::Undefined`.
     pub fn get_or_init_bound_method(
         self,
         context: &mut UpdateContext<'gc>,

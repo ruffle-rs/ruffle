@@ -5,7 +5,7 @@ use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
 use flash_lso::types::Value as AmfValue;
 use ruffle_macros::istr;
 
-/// AMF0 serializes an object as a TypedObject if its constructor has a class
+/// AMF0 serializes an object as a `TypedObject` if its constructor has a class
 /// name registered through `Object.registerClass`; otherwise it serializes it as
 /// an anonymous object. The registered name is written as the AMF0 class name.
 /// Flash determines this name by resolving the object's constructor, avoiding
@@ -67,7 +67,7 @@ pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
         .value
 }
 
-/// Serialize all LocalConnection arguments with one AMF0 reference table.
+/// Serialize all `LocalConnection` arguments with one AMF0 reference table.
 /// Flash writes the arguments last-to-first and shares references between them.
 pub(crate) fn serialize_arguments_with_shared_references<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -96,7 +96,7 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
     values
 }
 
-/// Parse a numeric array key the way Flash's NetConnection AMF serializer does.
+/// Parse a numeric array key the way Flash's `NetConnection` AMF serializer does.
 /// Leading zeroes are accepted, but leading plus signs, whitespace, and negative
 /// values remain associative property names.
 fn net_connection_array_index(name: &str) -> Option<u32> {
@@ -181,7 +181,7 @@ fn serialize_array_to_writer<'gc>(
     }
 }
 
-/// Determine whether a LocalConnection array needs ECMA encoding to preserve
+/// Determine whether a `LocalConnection` array needs ECMA encoding to preserve
 /// entries that would otherwise be indistinguishable from holes in a strict array.
 fn array_requires_ecma_encoding<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -218,11 +218,11 @@ fn array_element_for_serialization<'gc>(
 /// The context determines both array representation and XML reference handling.
 #[derive(Clone, Copy)]
 pub(crate) enum SerializationContext {
-    /// SharedObject LSO serialization.
+    /// `SharedObject` LSO serialization.
     SharedObject,
-    /// LocalConnection message serialization.
+    /// `LocalConnection` message serialization.
     LocalConnection,
-    /// NetConnection remoting serialization.
+    /// `NetConnection` remoting serialization.
     NetConnection,
 }
 
@@ -362,7 +362,7 @@ fn serialize_array_element_to_writer<'gc>(
     }
 }
 
-/// Helper to serialize a specific value into the ObjWriter cache architecture.
+/// Helper to serialize a specific value into the `ObjWriter` cache architecture.
 fn serialize_value_to_writer<'gc>(
     activation: &mut Activation<'_, 'gc>,
     name: &str,

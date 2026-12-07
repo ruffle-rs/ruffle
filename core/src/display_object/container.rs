@@ -1051,7 +1051,7 @@ impl<'gc> ChildContainer<'gc> {
         self.has_pending_removals = self.depth_list.values().any(|c| c.avm1_pending_removal());
     }
 
-    /// Set the pending_removals flag
+    /// Set the `pending_removals` flag
     pub fn set_pending_removals(&mut self, pending: bool) {
         self.has_pending_removals = pending;
     }

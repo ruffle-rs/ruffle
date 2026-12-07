@@ -128,7 +128,7 @@ impl<'gc> Avm1Button<'gc> {
         shared.over_to_up_sound = sounds.over_to_up_sound;
     }
 
-    /// Handles the ancient DefineButtonCxform SWF tag.
+    /// Handles the ancient `DefineButtonCxform` SWF tag.
     /// Set the color transform for all children of each state.
     pub fn set_colors(self, color_transforms: &[swf::ColorTransform]) {
         let mut shared = self.0.shared.cell.borrow_mut();

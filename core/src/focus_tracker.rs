@@ -33,7 +33,7 @@ pub enum Highlight {
 
     /// The focus is highlighted, but the highlight is not visible on the screen.
     ///
-    /// Some keyboard events (KeyUp, KeyDown) require this logic.
+    /// Some keyboard events (`KeyUp`, `KeyDown`) require this logic.
     ActiveHidden,
 
     /// The focus is not highlighted.

@@ -15,10 +15,10 @@ use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-/// An intermediate format of representing shared data between ActionScript and elsewhere.
+/// An intermediate format of representing shared data between `ActionScript` and elsewhere.
 ///
 /// Regardless of the capabilities of both sides, all data will be translated to this potentially
-/// lossy format. Any recursion or additional metadata in ActionScript will not be translated.
+/// lossy format. Any recursion or additional metadata in `ActionScript` will not be translated.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Value {
     Undefined,

@@ -2,7 +2,7 @@
 
 use crate::string::WStr;
 
-/// An index into an AVM2 Array, Vector, or ByteArray.
+/// An index into an AVM2 Array, Vector, or `ByteArray`.
 ///
 /// This is exactly the same as an ordinary `u32`, with the exception that it
 /// never holds `u32::MAX`, which matches how avmplus deals with indexes into
@@ -59,7 +59,7 @@ impl ArrayIndex {
 /// array indices and object uint keys.
 ///
 /// This method forbids numbers with leading zeroes and sign. See
-/// String::getIntAtom` and `String::parseIndex` in avmplus.
+/// `String::getIntAtom` and `String::parseIndex` in avmplus.
 pub fn parse_u32_index(name: &WStr, highest_permitted: u32) -> Option<u32> {
     if name.is_empty() {
         return None;

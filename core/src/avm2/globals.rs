@@ -549,7 +549,7 @@ pub fn init_early_classes<'gc>(
     Ok(())
 }
 
-/// This file is built by 'core/build_playerglobal/'
+/// This file is built by '`core/build_playerglobal`/'
 /// See that tool, and 'core/src/avm2/globals/README.md', for more details
 const PLAYERGLOBAL: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/playerglobal_avm2.swf"));
 
@@ -838,7 +838,7 @@ pub fn init_native_system_classes(activation: &mut Activation<'_, '_>) {
     );
 }
 
-/// Loads classes from our custom 'playerglobal' (which are written in ActionScript)
+/// Loads classes from our custom 'playerglobal' (which are written in `ActionScript`)
 /// into the environment. See 'core/src/avm2/globals/README.md' for more information
 pub fn load_playerglobal<'gc>(context: &mut UpdateContext<'gc>, domain: Domain<'gc>) {
     context.avm2.native_method_table = native::NATIVE_METHOD_TABLE;

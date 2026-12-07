@@ -1,4 +1,4 @@
-//! Object representation for IndexBuffer3D objects
+//! Object representation for `IndexBuffer3D` objects
 
 use crate::avm2::activation::Activation;
 use crate::avm2::object::script_object::ScriptObjectData;

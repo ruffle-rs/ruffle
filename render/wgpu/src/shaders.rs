@@ -9,7 +9,7 @@ pub struct Shaders {
     /// This has a pipeline-overridable `bool` constant, `late_saturate`,
     /// with a default of `false`. It switches to performing saturation
     /// after re-multiplying the alpha, rather than before. This is used
-    /// for the Stage3D `bitmap_opaque` pipeline, which needs to be able to
+    /// for the `Stage3D` `bitmap_opaque` pipeline, which needs to be able to
     /// avoid changing initially-in-range rgb values (regadless of whether
     /// dividing by the alpha value would produce an out-of-range value).
     pub bitmap_shader: wgpu::ShaderModule,

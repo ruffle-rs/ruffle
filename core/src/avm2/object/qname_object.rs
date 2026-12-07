@@ -1,4 +1,4 @@
-//! Boxed QNames
+//! Boxed `QNames`
 
 use crate::avm2::AvmString;
 use crate::avm2::Error;
@@ -13,7 +13,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
 
-/// An Object which represents a boxed QName.
+/// An Object which represents a boxed `QName`.
 #[derive(Collect, Clone, Copy)]
 #[collect(no_drop)]
 pub struct QNameObject<'gc>(pub Gc<'gc, QNameObjectData<'gc>>);

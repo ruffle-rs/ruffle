@@ -185,7 +185,7 @@ pub struct Activation<'a, 'gc: 'a> {
 
     /// The value of `this`.
     ///
-    /// While this is not *usually* modified, ActionScript does allow `this` to be modified
+    /// While this is not *usually* modified, `ActionScript` does allow `this` to be modified
     this: Value<'gc>,
 
     /// The function object being called.
@@ -197,7 +197,7 @@ pub struct Activation<'a, 'gc: 'a> {
     local_registers: &'a [Cell<Value<'gc>>],
 
     /// The base clip of this stack frame.
-    /// This will be the MovieClip that contains the bytecode.
+    /// This will be the `MovieClip` that contains the bytecode.
     base_clip: DisplayObject<'gc>,
 
     /// The current target display object of this stack frame.
@@ -2498,7 +2498,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// Retrieve a given register value.
     ///
     /// If a given register does not exist, this function yields
-    /// Value::Undefined, which is also a valid register value.
+    /// `Value::Undefined`, which is also a valid register value.
     pub fn current_register(&self, id: u8) -> Value<'gc> {
         let id = id as usize;
         if let Some(reg) = self.local_registers.get(id) {
@@ -3001,7 +3001,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         }
     }
 
-    /// Returns a reference to the DisplayObject that is the parent of the root.
+    /// Returns a reference to the `DisplayObject` that is the parent of the root.
     pub fn get_root_parent_container(&self) -> Option<DisplayObjectContainer<'gc>> {
         self.base_clip().avm1_stage().as_container()
     }

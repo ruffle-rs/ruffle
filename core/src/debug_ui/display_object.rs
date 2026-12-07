@@ -99,7 +99,7 @@ pub struct DisplayObjectWindow {
     /// Which frame to scroll to in the frame list, if any
     scroll_to_frame: Option<usize>,
 
-    /// A buffer for editing EditText
+    /// A buffer for editing `EditText`
     html_text: String,
 
     /// A rendered preview of the display object, if one has been requested.

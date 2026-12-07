@@ -26,7 +26,7 @@ pub enum DynamicKey<'gc> {
     Object(Object<'gc>),
 }
 
-/// A HashMap designed for dynamic properties on an object.
+/// A `HashMap` designed for dynamic properties on an object.
 ///
 /// Uses `HashTable` directly to expose stable bucket indices, which are
 /// needed for correct iteration when entries are added or removed mid-iteration.

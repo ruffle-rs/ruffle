@@ -43,7 +43,7 @@ const METADATA_NATIVE_ACCESSIBLE: &str = "NativeAccessible";
 /// Like `METADATA_NATIVE_ACCESSIBLE`, but for methods instead of slots.
 const METADATA_NATIVE_CALLABLE: &str = "NativeCallable";
 /// Indicates that this method does not read any properties of the Activation
-/// passed to it except UpdateContext fields. This is used as an optimization.
+/// passed to it except `UpdateContext` fields. This is used as an optimization.
 const METADATA_FAST_CALL: &str = "FastCall";
 // The name for metadata for namespace versioning- the Flex SDK doesn't
 // strip versioning metadata, so we have to allow this metadata name

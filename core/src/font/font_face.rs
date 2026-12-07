@@ -78,7 +78,7 @@ impl std::fmt::Debug for FontFileData {
 /// This should be shared and reused where possible, and it's reparsed every
 /// time a new glyph is required.
 ///
-/// Parsing of a font is near-free (according to [ttf_parser::Face::parse]),
+/// Parsing of a font is near-free (according to [`ttf_parser::Face::parse`]),
 /// but the storage isn't.
 ///
 /// Font files may contain multiple individual font faces, but those font faces

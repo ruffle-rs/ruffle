@@ -10,7 +10,7 @@ use crate::avm2::value::Value;
 use core::fmt;
 use gc_arena::{Collect, Gc, Mutation};
 
-/// Represents a Scope that can be on either a ScopeChain or local ScopeStack.
+/// Represents a Scope that can be on either a `ScopeChain` or local `ScopeStack`.
 #[derive(Collect, Clone, Copy, Debug)]
 #[collect(no_drop)]
 pub struct Scope<'gc> {
@@ -28,7 +28,7 @@ impl<'gc> Scope<'gc> {
     /// Creates a new regular Scope.
     ///
     /// It is the caller's responsibility to ensure that the `values` passed
-    /// to this method is not Value::Null or Value::Undefined.
+    /// to this method is not `Value::Null` or `Value::Undefined`.
     pub fn new(values: Value<'gc>) -> Self {
         Self {
             values,
@@ -39,7 +39,7 @@ impl<'gc> Scope<'gc> {
     /// Creates a new `with` Scope.
     ///
     /// It is the caller's responsibility to ensure that the `values` passed
-    /// to this method is not Value::Null or Value::Undefined.
+    /// to this method is not `Value::Null` or `Value::Undefined`.
     pub fn new_with(values: Value<'gc>) -> Self {
         Self { values, with: true }
     }
@@ -53,19 +53,19 @@ impl<'gc> Scope<'gc> {
     }
 }
 
-/// A ScopeChain "chains" scopes together.
+/// A `ScopeChain` "chains" scopes together.
 ///
-/// A ScopeChain is used for "remembering" what a scope looked like. A ScopeChain also
+/// A `ScopeChain` is used for "remembering" what a scope looked like. A `ScopeChain` also
 /// contains an associated Domain that should be the domain that was in use during it's
 /// initial creation.
 ///
-/// A ScopeChain is either created by chaining new scopes on top of an already existing
-/// ScopeChain, or if we haven't created one yet (like during script initialization), you can
-/// create an empty ScopeChain with only a Domain. A ScopeChain should **always** have a Domain.
+/// A `ScopeChain` is either created by chaining new scopes on top of an already existing
+/// `ScopeChain`, or if we haven't created one yet (like during script initialization), you can
+/// create an empty `ScopeChain` with only a Domain. A `ScopeChain` should **always** have a Domain.
 ///
-/// ScopeChain's are copy-on-write, meaning when we chain new scopes on top of a ScopeChain, we
-/// actually create a completely brand new ScopeChain. The Domain of the ScopeChain we are chaining
-/// on top of will be used for the new ScopeChain.
+/// `ScopeChain`'s are copy-on-write, meaning when we chain new scopes on top of a `ScopeChain`, we
+/// actually create a completely brand new `ScopeChain`. The Domain of the `ScopeChain` we are chaining
+/// on top of will be used for the new `ScopeChain`.
 #[derive(Collect, Clone, Copy)]
 #[collect(no_drop)]
 pub struct ScopeChain<'gc> {
@@ -82,7 +82,7 @@ impl fmt::Debug for ScopeChain<'_> {
 }
 
 impl<'gc> ScopeChain<'gc> {
-    /// Creates a brand new ScopeChain with a domain. The domain should be the current domain in use.
+    /// Creates a brand new `ScopeChain` with a domain. The domain should be the current domain in use.
     pub fn new(domain: Domain<'gc>) -> Self {
         Self {
             scopes: None,
@@ -90,7 +90,7 @@ impl<'gc> ScopeChain<'gc> {
         }
     }
 
-    /// Creates a new ScopeChain by chaining new scopes on top of this ScopeChain
+    /// Creates a new `ScopeChain` by chaining new scopes on top of this `ScopeChain`
     pub fn chain(&self, mc: &Mutation<'gc>, new_scopes: &[Scope<'gc>]) -> Self {
         if new_scopes.is_empty() {
             // If we are not actually adding any new scopes, we don't need to do anything.
@@ -133,7 +133,7 @@ impl<'gc> ScopeChain<'gc> {
         self.scopes.map(|scopes| scopes.is_empty()).unwrap_or(true)
     }
 
-    /// Returns the domain associated with this ScopeChain.
+    /// Returns the domain associated with this `ScopeChain`.
     pub fn domain(&self) -> Domain<'gc> {
         self.domain
     }

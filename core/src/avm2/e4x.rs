@@ -89,8 +89,8 @@ pub fn handle_input_multiname<'gc>(
 
 pub use is_xml_name::is_xml_name;
 
-/// The underlying XML node data, based on E4XNode in avmplus
-/// This wrapped by XMLObject when necessary (see `E4XOrXml`)
+/// The underlying XML node data, based on `E4XNode` in avmplus
+/// This wrapped by `XMLObject` when necessary (see `E4XOrXml`)
 #[derive(Copy, Clone, Collect, Debug)]
 #[collect(no_drop)]
 pub struct E4XNode<'gc>(Gc<'gc, E4XNodeData<'gc>>);
@@ -263,22 +263,22 @@ impl<'gc> E4XNode<'gc> {
         ))
     }
 
-    /// Returns true when the node is an attribute (E4XNodeKind::Attribute)
+    /// Returns true when the node is an attribute (`E4XNodeKind::Attribute`)
     pub fn is_attribute(self) -> bool {
         matches!(&*self.kind(), E4XNodeKind::Attribute(_))
     }
 
-    /// Returns true when the node is an element (E4XNodeKind::Element)
+    /// Returns true when the node is an element (`E4XNodeKind::Element`)
     pub fn is_element(self) -> bool {
         matches!(&*self.kind(), E4XNodeKind::Element { .. })
     }
 
-    /// Returns true when the node is text (E4XNodeKind::Text or E4XNodeKind::CData)
+    /// Returns true when the node is text (`E4XNodeKind::Text` or `E4XNodeKind::CData`)
     pub fn is_text(self) -> bool {
         matches!(&*self.kind(), E4XNodeKind::Text(_) | E4XNodeKind::CData(_))
     }
 
-    /// Returns true when the node is a comment (E4XNodeKind::Comment)
+    /// Returns true when the node is a comment (`E4XNodeKind::Comment`)
     pub fn is_comment(self) -> bool {
         matches!(&*self.kind(), E4XNodeKind::Comment(_))
     }

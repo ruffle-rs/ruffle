@@ -262,7 +262,7 @@ impl PixelBenderWgpuShader {
 }
 
 /// The texture format to use for the temporary texture we create when passing
-/// raw bytes (ByteArray or Vector.<Number>) as a shader input. We use a Float texture to be able to
+/// raw bytes (`ByteArray` or Vector.<Number>) as a shader input. We use a Float texture to be able to
 /// pass in floating-point values directly, without converting on the host side.
 /// In the special case with 3 channels, we use `Rgba32Float` since wgpu lacks a `Rgb32Float`
 /// texture. We handle this by manually inserting padding to keep the pixels

@@ -6,7 +6,7 @@ pub struct TestStorageBackend {
 }
 
 impl TestStorageBackend {
-    /// Creates a storage backend preloaded with the provided SharedObject data.
+    /// Creates a storage backend preloaded with the provided `SharedObject` data.
     pub fn with_initial_data(map: HashMap<String, Vec<u8>>) -> Self {
         Self { map }
     }
