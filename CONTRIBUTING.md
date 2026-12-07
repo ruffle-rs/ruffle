@@ -368,7 +368,7 @@ If you are adding a new test, commit both your SWF source (`.fla` and/or `.as` f
 Here is a sample commit message:
 
 ```
-web: Fix incorrect rendering of gradients (close #23)
+web: Fix incorrect rendering of gradients
 ```
 
 * If applicable, prefix the first line with a tag indicating the relevant area of changes:
