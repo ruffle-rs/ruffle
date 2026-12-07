@@ -50,8 +50,7 @@ pub fn get_baseline_font_description<'gc>(
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
     Ok(this
         .baseline_font_description()
-        .map(Value::from)
-        .unwrap_or(Value::Null))
+        .map_or(Value::Null, Value::from))
 }
 
 pub fn set_baseline_font_description<'gc>(
@@ -196,10 +195,9 @@ pub fn get_tab_stops<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
-    Ok(this
-        .tab_stops()
-        .map(|v| Value::from(VectorObject::from_vector(v.storage().clone(), activation)))
-        .unwrap_or(Value::Null))
+    Ok(this.tab_stops().map_or(Value::Null, |v| {
+        Value::from(VectorObject::from_vector(v.storage().clone(), activation))
+    }))
 }
 
 pub fn set_tab_stops<'gc>(
@@ -226,10 +224,7 @@ pub fn get_text_justifier<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
-    Ok(this
-        .text_justifier()
-        .map(Value::from)
-        .unwrap_or(Value::Null))
+    Ok(this.text_justifier().map_or(Value::Null, Value::from))
 }
 
 pub fn set_text_justifier<'gc>(
@@ -254,7 +249,7 @@ pub fn get_content<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
-    Ok(this.content().map(Value::from).unwrap_or(Value::Null))
+    Ok(this.content().map_or(Value::Null, Value::from))
 }
 
 pub fn set_content<'gc>(
@@ -291,8 +286,7 @@ pub fn get_text_line_creation_result<'gc>(
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
     Ok(this
         .text_line_creation_result()
-        .map(|v| v.as_avm2_str(activation).into())
-        .unwrap_or(Value::Null))
+        .map_or(Value::Null, |v| v.as_avm2_str(activation).into()))
 }
 
 pub fn get_first_invalid_line<'gc>(

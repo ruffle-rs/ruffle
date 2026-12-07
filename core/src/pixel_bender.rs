@@ -122,8 +122,7 @@ impl PixelBenderTypeExt for PixelBenderType {
             PixelBenderTypeOpcode::TString => Ok(PixelBenderType::TString(
                 vals.next()
                     .and_then(|v| v.coerce_to_string(activation).ok())
-                    .map(|s| s.to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|s| s.to_string()),
             )),
             PixelBenderTypeOpcode::TBool => Ok(PixelBenderType::TBool(next_val(
                 activation, &mut vals,

@@ -574,8 +574,7 @@ impl<'gc> Object<'gc> {
             .borrow()
             .properties
             .get(name, activation.is_case_sensitive())
-            .map(|p| p.id())
-            .unwrap_or_default();
+            .map_or_default(|p| p.id());
 
         let watcher = self
             .0

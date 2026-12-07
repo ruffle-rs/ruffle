@@ -80,8 +80,7 @@ pub fn concat<'gc>(
 
     let mut base_array = this
         .as_array_storage()
-        .map(|a| a.clone())
-        .unwrap_or_else(|| ArrayStorage::new(0));
+        .map_or(ArrayStorage::new(0), |a| a.clone());
 
     for arg in args {
         if let Some(other_array) = arg

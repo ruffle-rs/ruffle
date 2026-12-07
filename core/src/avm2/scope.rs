@@ -130,7 +130,7 @@ impl<'gc> ScopeChain<'gc> {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.scopes.map(|scopes| scopes.is_empty()).unwrap_or(true)
+        self.scopes.is_none_or(|scopes| scopes.is_empty())
     }
 
     /// Returns the domain associated with this ScopeChain.

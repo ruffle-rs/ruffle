@@ -358,8 +358,7 @@ impl<'gc> Method<'gc> {
                 .constant_pool
                 .strings
                 .get(name_index - 1)
-                .map(|s| String::from_utf8_lossy(s))
-                .unwrap_or(Cow::Borrowed("")),
+                .map_or(Cow::Borrowed(""), |s| String::from_utf8_lossy(s)),
         )
     }
 

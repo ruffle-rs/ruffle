@@ -437,7 +437,7 @@ impl<'gc> Multiname<'gc> {
             .namespace_set()
             .iter()
             .any(|ns| ns.is_any() || ns.matches_ns(name.namespace()));
-        let name_match = self.name.map(|n| n == name.local_name()).unwrap_or(true);
+        let name_match = self.name.is_none_or(|n| n == name.local_name());
 
         ns_match && name_match
     }
@@ -456,7 +456,7 @@ impl<'gc> Multiname<'gc> {
         let mut uri = WString::new();
         let ns = match self.ns.get(0).filter(|_| self.ns.len() == 1) {
             Some(ns) if ns.is_any() => WStr::from_units(b"*"),
-            Some(ns) => ns.as_uri_opt().map(|uri| uri.as_wstr()).unwrap_or_default(),
+            Some(ns) => ns.as_uri_opt().map_or_default(|uri| uri.as_wstr()),
             None => WStr::empty(),
         };
 

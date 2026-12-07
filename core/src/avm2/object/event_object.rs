@@ -136,9 +136,7 @@ impl<'gc> EventObject<'gc> {
                 // localY
                 local.y.to_pixels().into(),
                 // relatedObject
-                related_object
-                    .map(|o| o.as_displayobject().object2_or_null())
-                    .unwrap_or(Value::Null),
+                related_object.map_or(Value::Null, |o| o.as_displayobject().object2_or_null()),
                 // ctrlKey
                 activation
                     .context
@@ -301,9 +299,7 @@ impl<'gc> EventObject<'gc> {
                 event_type.into(),
                 true.into(),
                 cancelable.into(),
-                related_object
-                    .map(|o| o.as_displayobject().object2_or_null())
-                    .unwrap_or(Value::Null),
+                related_object.map_or(Value::Null, |o| o.as_displayobject().object2_or_null()),
                 shift_key.into(),
                 key_code.into(),
                 none_string.into(), // TODO implement direction

@@ -217,33 +217,21 @@ impl TextFormat {
             // This does not apply to enabling HTML dynamically.
             swf::TextAlign::Left
         } else {
-            et.layout().map(|l| l.align).unwrap_or_default()
+            et.layout().map_or_default(|l| l.align)
         };
-        let left_margin = et
-            .layout()
-            .map(|l| l.left_margin.to_pixels())
-            .unwrap_or_default();
-        let right_margin = et
-            .layout()
-            .map(|l| l.right_margin.to_pixels())
-            .unwrap_or_default();
+        let left_margin = et.layout().map_or_default(|l| l.left_margin.to_pixels());
+        let right_margin = et.layout().map_or_default(|l| l.right_margin.to_pixels());
         let indent = et
             .layout()
-            .map(|l| l.indent.to_pixels().round_ties_even())
-            .unwrap_or_default();
-        let leading = et
-            .layout()
-            .map(|l| l.leading.to_pixels())
-            .unwrap_or_default();
+            .map_or_default(|l| l.indent.to_pixels().round_ties_even());
+        let leading = et.layout().map_or_default(|l| l.leading.to_pixels());
 
         Self {
             font: Some(font_class),
-            size: Some(et.height().map(|h| h.to_pixels()).unwrap_or(12.0)),
-            color: Some(
-                et.color()
-                    .map(|color| swf::Color::from_rgb(color.to_rgb(), 0))
-                    .unwrap_or_else(|| swf::Color::TRANSPARENT),
-            ),
+            size: Some(et.height().map_or(12.0, |h| h.to_pixels())),
+            color: Some(et.color().map_or(swf::Color::TRANSPARENT, |color| {
+                swf::Color::from_rgb(color.to_rgb(), 0)
+            })),
             align: Some(align),
             bold: if et.is_html() {
                 Some(false)
@@ -1355,8 +1343,7 @@ impl FormatSpans {
         let start_pos = self.resolve_position_as_span(from).unwrap_or((0, 0)).0;
         let end_pos = min(
             self.resolve_position_as_span(to.saturating_sub(1))
-                .map(|(pos, i)| (pos.saturating_add(1), i))
-                .unwrap_or_else(|| (self.spans.len(), 0))
+                .map_or((self.spans.len(), 0), |(pos, i)| (pos.saturating_add(1), i))
                 .0,
             self.spans.len(),
         );

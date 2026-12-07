@@ -155,8 +155,7 @@ pub fn resolve_path_property<'gc>(
         return Some(
             dobj.avm1_parent()
                 .map(|dn| dn.object1_or_bare(activation.gc()))
-                .map(Value::Object)
-                .unwrap_or(Value::Undefined),
+                .map_or(Value::Undefined, Value::Object),
         );
     } else if activation.swf_version() >= 6 && name.eq_with_case(b"_global", case_sensitive) {
         // _global is available only in SWF6+
@@ -182,8 +181,7 @@ pub fn parse_level<'gc>(name: &WStr, activation: &mut Activation<'_, 'gc>) -> Op
             let level_id = parse_level_id(&name[6..]);
             let level = activation
                 .get_level(level_id)
-                .map(|o| o.object1_or_undef())
-                .unwrap_or(Value::Undefined);
+                .map_or(Value::Undefined, |o| o.object1_or_undef());
             return Some(level);
         }
     }

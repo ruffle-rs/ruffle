@@ -66,8 +66,8 @@ fn format_signature(params: &[ParamConfig], is_variadic: bool) -> Vec<ParamInfo>
             type_info: param
                 .param_type_name
                 .and_then(|m| m.local_name())
-                .map(|n| n.to_string())
-                .unwrap_or_else(|| "*".to_string()),
+                .map_or("*".to_string(), |n| n.to_string()),
+
             value: param.default_value.and_then(|v| format_value(&v)),
             variadic: false,
         });
@@ -160,8 +160,7 @@ impl FunctionInfo {
             returns: method
                 .return_type()
                 .and_then(|m| m.local_name())
-                .map(|n| n.to_string())
-                .unwrap_or_else(|| "void".to_string()),
+                .map_or("void".to_string(), |n| n.to_string()),
             args: format_signature(method.signature(), method.is_variadic()),
             stubbed,
         }
@@ -172,8 +171,7 @@ impl FunctionInfo {
             returns: executable
                 .return_type()
                 .and_then(|m| m.local_name())
-                .map(|n| n.to_string())
-                .unwrap_or_else(|| "void".to_string()),
+                .map_or("void".to_string(), |n| n.to_string()),
             args: format_signature(executable.signature(), executable.is_variadic()),
             stubbed,
         }
@@ -433,8 +431,7 @@ impl Definition {
                                 method
                                     .return_type()
                                     .and_then(|m| m.local_name())
-                                    .map(|n| n.to_string())
-                                    .unwrap_or_else(|| "*".to_string()),
+                                    .map_or("*".to_string(), |n| n.to_string()),
                             ),
                             value: None,
                             stubbed,
@@ -452,8 +449,7 @@ impl Definition {
                                     .first()
                                     .and_then(|p| p.param_type_name)
                                     .and_then(|m| m.local_name())
-                                    .map(|t| t.to_string())
-                                    .unwrap_or_else(|| "*".to_string()),
+                                    .map_or("*".to_string(), |t| t.to_string()),
                             ),
                             value: None,
                             stubbed,

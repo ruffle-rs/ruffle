@@ -1027,13 +1027,15 @@ impl<'gc> ChildContainer<'gc> {
                     .render_list
                     .iter()
                     .position(|x| DisplayObject::ptr_eq(*x, *below_child))
-                    .map(|pos| pos + 1)
-                    .unwrap_or_else(|| {
-                        tracing::error!(
-                            "ChildContainer::swap_at_depth: below_child is missing in the render list"
-                        );
-                        0
-                    });
+                    .map_or_else(
+                        || {
+                            tracing::error!(
+                                "ChildContainer::swap_at_depth: below_child is missing in the render list"
+                            );
+                            0
+                        },
+                        |pos| pos + 1,
+                    );
                 self.render_list_mut().insert(new_position, child);
             } else {
                 self.render_list_mut().insert(0, child);

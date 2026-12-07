@@ -113,8 +113,9 @@ pub fn get_current_label<'gc>(
     {
         return Ok(mc
             .current_label()
-            .map(|(label, _start_frame)| AvmString::new(activation.gc(), label).into())
-            .unwrap_or(Value::Null));
+            .map_or(Value::Null, |(label, _start_frame)| {
+                AvmString::new(activation.gc(), label).into()
+            }));
     }
 
     Ok(Value::Undefined)

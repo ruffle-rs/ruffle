@@ -738,8 +738,7 @@ impl DisplayObjectWindow {
         let line_text = serde_json::to_string(
             &text
                 .slice(line.text_range())
-                .map(|s| s.to_string())
-                .unwrap_or_default(),
+                .map_or_default(|s| s.to_string()),
         )
         .expect("Serializing string shouldn't fail");
         CollapsingHeader::new(format!("Line {line_index:0>2} ({line_text})"))
@@ -848,8 +847,7 @@ impl DisplayObjectWindow {
         let box_text = serde_json::to_string(
             &text
                 .slice(lbox.text_range())
-                .map(|s| s.to_string())
-                .unwrap_or_default(),
+                .map_or_default(|s| s.to_string()),
         )
         .expect("Serializing string shouldn't fail");
 
@@ -1181,8 +1179,7 @@ impl DisplayObjectWindow {
                                 scenes
                                     .iter()
                                     .find(|s| s.start <= frame && (s.start + s.length) > frame)
-                                    .map(|s| s.name.to_string())
-                                    .unwrap_or_default(),
+                                    .map_or_default(|s| s.name.to_string()),
                             );
                         });
                         row.col(|ui| {
@@ -1190,8 +1187,7 @@ impl DisplayObjectWindow {
                                 object
                                     .labels_in_range(frame, frame + 1)
                                     .first()
-                                    .map(|(l, _)| l.to_string())
-                                    .unwrap_or_default(),
+                                    .map_or_default(|(l, _)| l.to_string()),
                             );
                         });
                         row.col(|ui| {
@@ -1634,9 +1630,7 @@ impl DisplayObjectWindow {
                 ui.label("Name");
                 // &mut of a temporary thing because we don't want to actually be able to change this
                 // If we disable it, the user can't highlight or interact with it, so this makes it readonly but enabled
-                ui.text_edit_singleline(
-                    &mut object.name().map(|s| s.to_string()).unwrap_or_default(),
-                );
+                ui.text_edit_singleline(&mut object.name().map_or_default(|s| s.to_string()));
                 ui.end_row();
 
                 if let Some(object) = object.object1() {

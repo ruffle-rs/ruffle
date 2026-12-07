@@ -247,8 +247,7 @@ fn node_type<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     Ok(this
         .as_xml_node()
-        .map(|n| n.node_type().into())
-        .unwrap_or_else(|| Value::Undefined))
+        .map_or(Value::Undefined, |n| n.node_type().into()))
 }
 
 fn node_value<'gc>(
@@ -259,8 +258,7 @@ fn node_value<'gc>(
     Ok(this
         .as_xml_node()
         .and_then(|n| n.node_value())
-        .map(|v| v.into())
-        .unwrap_or_else(|| Value::Null))
+        .map_or(Value::Null, |v| v.into()))
 }
 
 fn prefix<'gc>(
@@ -295,8 +293,7 @@ fn first_child<'gc>(
         return Ok(node
             .children()
             .next()
-            .map(|child| child.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .map_or(Value::Null, |child| child.script_object(activation).into()));
     }
 
     Ok(Value::Undefined)
@@ -311,8 +308,7 @@ fn last_child<'gc>(
         return Ok(node
             .children()
             .next_back()
-            .map(|child| child.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .map_or(Value::Null, |child| child.script_object(activation).into()));
     }
 
     Ok(Value::Undefined)
@@ -324,10 +320,9 @@ fn parent_node<'gc>(
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(node) = this.as_xml_node() {
-        return Ok(node
-            .parent()
-            .map(|parent| parent.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+        return Ok(node.parent().map_or(Value::Null, |parent| {
+            parent.script_object(activation).into()
+        }));
     }
 
     Ok(Value::Undefined)
@@ -341,8 +336,7 @@ fn previous_sibling<'gc>(
     if let Some(node) = this.as_xml_node() {
         return Ok(node
             .prev_sibling()
-            .map(|prev| prev.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .map_or(Value::Null, |prev| prev.script_object(activation).into()));
     }
 
     Ok(Value::Undefined)
@@ -356,8 +350,7 @@ fn next_sibling<'gc>(
     if let Some(node) = this.as_xml_node() {
         return Ok(node
             .next_sibling()
-            .map(|next| next.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .map_or(Value::Null, |next| next.script_object(activation).into()));
     }
 
     Ok(Value::Undefined)

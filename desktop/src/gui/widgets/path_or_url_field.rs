@@ -78,9 +78,7 @@ impl PathOrUrlField {
         Self {
             picker,
             value: Arc::new(Mutex::new(
-                default_content
-                    .map(PathOrUrlFieldValue::new)
-                    .unwrap_or_default(),
+                default_content.map_or_default(PathOrUrlFieldValue::new),
             )),
             hint,
         }

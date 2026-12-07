@@ -147,7 +147,7 @@ impl OpenH264Codec {
         let sha256digest = Sha256::digest(std::fs::read(&filepath)?);
 
         if sha256digest[..] != hex::decode(sha256sum)?[..] {
-            let size = filepath.metadata().map(|f| f.len()).unwrap_or_default();
+            let size = filepath.metadata().map_or_default(|f| f.len());
             return Err(format!(
                 "SHA256 checksum mismatch for {filename}; expected {sha256sum}, found {} (with a size of {size} bytes)",
                 hex::encode(sha256digest),

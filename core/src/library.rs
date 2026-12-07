@@ -590,7 +590,7 @@ impl<'gc> Library<'gc> {
             renderer,
             gc_context,
         );
-        font.map(|font| vec![font]).unwrap_or_default()
+        font.map_or_default(|font| vec![font])
     }
 
     pub fn get_or_sort_device_fonts(

@@ -34,11 +34,10 @@ pub fn show_about_dialog(locale: &LanguageIdentifier, egui_ctx: &egui::Context) 
                         let build_time = env!("VERGEN_BUILD_TIMESTAMP");
                         if build_time != VERGEN_UNKNOWN {
                             ui.label(text(locale, "about-ruffle-build-time"));
-                            ui.label(
-                                DateTime::parse_from_rfc3339(build_time)
-                                    .map(|t| t.format("%c").to_string())
-                                    .unwrap_or_else(|_| build_time.to_string()),
-                            );
+                            ui.label(DateTime::parse_from_rfc3339(build_time).map_or_else(
+                                |_| build_time.to_string(),
+                                |t| t.format("%c").to_string(),
+                            ));
                             ui.end_row();
                         }
 
@@ -55,11 +54,10 @@ pub fn show_about_dialog(locale: &LanguageIdentifier, egui_ctx: &egui::Context) 
                         let commit_time = env!("VERGEN_GIT_COMMIT_TIMESTAMP");
                         if sha != VERGEN_UNKNOWN {
                             ui.label(text(locale, "about-ruffle-commit-time"));
-                            ui.label(
-                                DateTime::parse_from_rfc3339(commit_time)
-                                    .map(|t| t.format("%c").to_string())
-                                    .unwrap_or_else(|_| commit_time.to_string()),
-                            );
+                            ui.label(DateTime::parse_from_rfc3339(commit_time).map_or_else(
+                                |_| commit_time.to_string(),
+                                |t| t.format("%c").to_string(),
+                            ));
                             ui.end_row();
                         }
 
