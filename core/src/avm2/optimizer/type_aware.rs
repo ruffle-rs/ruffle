@@ -763,7 +763,7 @@ fn process_jump<'gc>(
     } else {
         // We don't have any state in the state list yet, so we use the provided one
         abstract_states[target_block_id] = Some(current_state.to_owned());
-    };
+    }
 
     // FP reschedules blocks to the front of queue (for us, it'd be back of the vec).
     // I don't know if there's any good reason for that, but not doing it is faster.

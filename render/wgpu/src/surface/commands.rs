@@ -379,7 +379,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
                 DrawVertices::CustomPosUvQuad(bytemuck::cast_slice(vertices)),
                 command_builder,
             );
-        };
+        }
     }
 
     fn render_stage3d(&mut self, bitmap: BitmapHandle, mut transform: Transform) {

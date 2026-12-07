@@ -627,7 +627,7 @@ fn decimal_shift(mut value: f64, mut exp: i32) -> f64 {
             exp >>= 1;
             base *= base;
         }
-    };
+    }
     value
 }
 
@@ -755,7 +755,7 @@ fn f64_to_string<'gc>(activation: &mut Activation<'_, 'gc>, mut n: f64) -> AvmSt
                     buf.push(digit());
                 }
             }
-        };
+        }
 
         // Rounding: Peek at the next generated digit and round accordingly.
         // Ties round away from zero.

@@ -660,7 +660,7 @@ impl<'a> PixelBenderShaderAssembly<'a> {
                 } else {
                     if let RegisterSize::Matrix(size) = size {
                         mask += size;
-                    };
+                    }
                     mask
                 }
             }
