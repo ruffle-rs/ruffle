@@ -1,4 +1,4 @@
-//! XMLList builtin and prototype
+//! `XMLList` builtin and prototype
 
 use crate::avm2::function::FunctionArgs;
 pub use crate::avm2::object::xml_list_allocator;

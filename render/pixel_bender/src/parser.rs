@@ -1,5 +1,5 @@
 //! Pixel bender bytecode parsing code.
-//! This is heavily based on https://github.com/jamesward/pbjas and https://github.com/HaxeFoundation/format/tree/master/format/pbj
+//! This is heavily based on <https://github.com/jamesward/pbjas> and <https://github.com/HaxeFoundation/format/tree/master/format/pbj>
 
 use byteorder::{BigEndian, LittleEndian, ReadBytesExt};
 use num_traits::FromPrimitive;
@@ -352,7 +352,7 @@ pub struct PixelBenderMetadata {
     pub is_meta2: bool,
 }
 
-/// Parses PixelBender bytecode
+/// Parses `PixelBender` bytecode
 pub fn parse_shader(mut data: &[u8], validate: bool) -> Result<PixelBenderShader> {
     let mut shader = PixelBenderShader {
         name: String::new(),

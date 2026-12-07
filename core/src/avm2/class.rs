@@ -163,16 +163,16 @@ pub struct ClassData<'gc> {
     custom_constructor: Option<CustomConstructor>,
 
     /// The Class this Class is linked to. If this class represents instance info,
-    /// this will be a ClassLink::LinkToClass. If this class represents class info,
-    /// this will be a ClassLink::LinkToInstance. This must be one of the two,
+    /// this will be a `ClassLink::LinkToClass`. If this class represents class info,
+    /// this will be a `ClassLink::LinkToInstance`. This must be one of the two,
     /// unless this class has not yet been fully initialized, in which case it will
-    /// be set to ClassLink::Unlinked.
+    /// be set to `ClassLink::Unlinked`.
     linked_class: Lock<ClassLink<'gc>>,
 
     /// The special builtin class that this class represents. For example, this
     /// is only set to `BuiltinType::Uint` for the builtin `uint` class.
     /// This allows identifying builtin classes without having to compare them
-    /// against the classes stored in SystemClassDefs.
+    /// against the classes stored in `SystemClassDefs`.
     #[collect(require_static)]
     builtin_type: Cell<Option<BuiltinType>>,
 
@@ -187,7 +187,7 @@ struct ClassDataMut<'gc> {
     /// Only applicable if this class is generic.
     applications: FnvHashMap<Option<Class<'gc>>, Class<'gc>>,
 
-    /// The ClassObjects for this class.
+    /// The `ClassObjects` for this class.
     /// In almost all cases, this will either be empty or have a single object.
     /// However, a swf can run `newclass` multiple times on the same class
     /// to create multiple `ClassObjects`.
@@ -384,7 +384,7 @@ impl<'gc> Class<'gc> {
         Ok(i_class)
     }
 
-    /// Loads an i_class from a `TranslationUnit`, without loading its c_class.
+    /// Loads an `i_class` from a `TranslationUnit`, without loading its `c_class`.
     pub fn instance_from_abc_index(
         unit: TranslationUnit<'gc>,
         class_index: u32,
@@ -489,7 +489,7 @@ impl<'gc> Class<'gc> {
         Ok(Class(Gc::new(activation.gc(), class)))
     }
 
-    /// Loads a c_class from a `TranslationUnit`, without loading its i_class.
+    /// Loads a `c_class` from a `TranslationUnit`, without loading its `i_class`.
     pub fn class_from_abc_index(
         unit: TranslationUnit<'gc>,
         class_index: u32,
@@ -558,7 +558,7 @@ impl<'gc> Class<'gc> {
         Ok(())
     }
 
-    /// Loads traits for an i_class from the instance traits declared in the ABC file.
+    /// Loads traits for an `i_class` from the instance traits declared in the ABC file.
     pub fn load_instance_traits(
         self,
         activation: &mut Activation<'_, 'gc>,
@@ -574,7 +574,7 @@ impl<'gc> Class<'gc> {
         self.load_abc_traits(activation, unit, &abc_instance.traits)
     }
 
-    /// Loads traits for a c_class from the class traits declared in the ABC file.
+    /// Loads traits for a `c_class` from the class traits declared in the ABC file.
     pub fn load_class_traits(
         self,
         activation: &mut Activation<'_, 'gc>,
@@ -612,7 +612,7 @@ impl<'gc> Class<'gc> {
     ///
     /// This should be called at class creation time once the superclass name
     /// has been resolved. It will return Ok for a valid class, and a
-    /// VerifyError for any invalid class.
+    /// `VerifyError` for any invalid class.
     pub fn validate_class(
         self,
         activation: &mut Activation<'_, 'gc>,
@@ -730,9 +730,9 @@ impl<'gc> Class<'gc> {
         Ok(())
     }
 
-    /// Like validate_class, but instead validates the method signatures of
+    /// Like `validate_class`, but instead validates the method signatures of
     /// all methods, getters, and setters in the class. This should be called
-    /// at ClassObject construction time, after all classes are loaded.
+    /// at `ClassObject` construction time, after all classes are loaded.
     pub fn validate_signatures(
         self,
         activation: &mut Activation<'_, 'gc>,
@@ -867,7 +867,7 @@ impl<'gc> Class<'gc> {
     }
 
     /// Associate all the methods defined on this class with the specified
-    /// MethodAssociation.
+    /// `MethodAssociation`.
     pub fn bind_methods(
         self,
         activation: &mut Activation<'_, 'gc>,

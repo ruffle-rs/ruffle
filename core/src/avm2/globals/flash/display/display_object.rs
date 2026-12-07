@@ -28,7 +28,7 @@ use ruffle_render::filters::Filter;
 use std::str::FromStr;
 use swf::{Color, Point, Rectangle, Twips};
 
-/// Initializes a DisplayObject created from ActionScript.
+/// Initializes a `DisplayObject` created from `ActionScript`.
 /// This should be called from the AVM2 class's native allocator
 /// (e.g. `sprite_allocator`)
 pub fn initialize_for_allocator<'gc>(

@@ -173,7 +173,7 @@ impl<'gc> Avm2Button<'gc> {
         shared.over_to_up_sound = sounds.over_to_up_sound;
     }
 
-    /// Handles the ancient DefineButtonCxform SWF tag.
+    /// Handles the ancient `DefineButtonCxform` SWF tag.
     /// Set the color transform for all children of each state.
     pub fn set_colors(self, color_transforms: &[swf::ColorTransform]) {
         let mut shared = self.0.shared.cell.borrow_mut();
@@ -186,9 +186,9 @@ impl<'gc> Avm2Button<'gc> {
     }
 
     /// Construct a given state of the button and return it's containing
-    /// DisplayObject.
+    /// `DisplayObject`.
     ///
-    /// In contrast to AVM1Button, the AVM2 variety constructs all of it's
+    /// In contrast to `AVM1Button`, the AVM2 variety constructs all of it's
     /// children once and stores them in four named slots, either on their own
     /// (if they are singular) or in `Sprite`s created specifically to store
     /// button children. This means that, for example, a child that exists in

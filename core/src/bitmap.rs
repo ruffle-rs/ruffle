@@ -4,16 +4,16 @@ pub mod turbulence;
 
 /// Determine if a particular bitmap data size is valid.
 ///
-/// This enforces limits on BitmapData as specified in the Flash documentation.
+/// This enforces limits on `BitmapData` as specified in the Flash documentation.
 /// Specifically, from <https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/display/BitmapData.html>:
 ///
-/// "In AIR 1.5 and Flash Player 10, the maximum size for a BitmapData object
+/// "In AIR 1.5 and Flash Player 10, the maximum size for a `BitmapData` object
 /// is 8,191 pixels in width or height, and the total number of pixels cannot
-/// exceed 16,777,215 pixels. (So, if a BitmapData object is 8,191 pixels wide,
+/// exceed 16,777,215 pixels. (So, if a `BitmapData` object is 8,191 pixels wide,
 /// it can only be 2,048 pixels high.) In Flash Player 9 and earlier and
 /// AIR 1.1 and earlier, the limitation is 2,880 pixels in height and 2,880 in
 /// width. Starting with AIR 3 and Flash player 11, the size limits for a
-/// BitmapData object have been removed. The maximum size of a bitmap is now
+/// `BitmapData` object have been removed. The maximum size of a bitmap is now
 /// dependent on the operating system."
 ///
 /// In addition, we found the following undocumented limits:

@@ -8,7 +8,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_wstr::{WStr, WString};
 
-/// A class instance allocator that allocates StyleSheet objects.
+/// A class instance allocator that allocates `StyleSheet` objects.
 pub fn style_sheet_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

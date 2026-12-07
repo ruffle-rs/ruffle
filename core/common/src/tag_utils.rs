@@ -72,7 +72,7 @@ impl<'gc> SwfMovieWeak<'gc> {
 type SwfBufAndVersion = (Vec<u8>, u8);
 
 /// An open, fully parsed SWF movie ready to play back, either in a Player or a
-/// MovieClip.
+/// `MovieClip`.
 #[derive(Clone, Collect)]
 #[collect(require_static)]
 pub struct SwfMovieData {
@@ -98,7 +98,7 @@ pub struct SwfMovieData {
     /// The compressed length of the entire datastream
     compressed_len: usize,
 
-    /// Whether this SwfMovieData actually represents a loaded movie or fills in for
+    /// Whether this `SwfMovieData` actually represents a loaded movie or fills in for
     /// something else, like an loaded image, filler movie, or error state.
     is_movie: bool,
 
@@ -379,7 +379,7 @@ impl SwfMovieData {
         self.header.uncompressed_len()
     }
 
-    /// Whether the SWF's FileAttributes tag declares the SWF to be AVM2.
+    /// Whether the SWF's `FileAttributes` tag declares the SWF to be AVM2.
     pub fn is_declared_action_script_3(&self) -> bool {
         self.header.is_action_script_3()
     }
@@ -459,7 +459,7 @@ impl AsRef<[u8]> for SwfSlice {
 }
 
 impl SwfSlice {
-    /// Creates an empty SwfSlice.
+    /// Creates an empty `SwfSlice`.
     #[inline]
     pub fn empty(movie: SwfMovie<'_>) -> Self {
         Self {
@@ -469,7 +469,7 @@ impl SwfSlice {
         }
     }
 
-    /// Creates an empty SwfSlice of the same movie.
+    /// Creates an empty `SwfSlice` of the same movie.
     #[inline]
     pub fn copy_empty(&self) -> Self {
         Self {
@@ -479,7 +479,7 @@ impl SwfSlice {
         }
     }
 
-    /// Construct a new SwfSlice from a regular slice.
+    /// Construct a new `SwfSlice` from a regular slice.
     ///
     /// This function panics if the given slice is not a subslice of the current
     /// slice.
@@ -498,7 +498,7 @@ impl SwfSlice {
         }
     }
 
-    /// Construct a new SwfSlice from a movie subslice.
+    /// Construct a new `SwfSlice` from a movie subslice.
     ///
     /// This function allows subslices outside the current slice to be formed,
     /// as long as they are valid subslices of the movie itself.
@@ -518,7 +518,7 @@ impl SwfSlice {
         }
     }
 
-    /// Construct a new SwfSlice from a SwfStream.
+    /// Construct a new `SwfSlice` from a `SwfStream`.
     ///
     /// This is intended to allow constructing references to the contents of a
     /// given SWF tag.
@@ -530,12 +530,12 @@ impl SwfSlice {
         self.to_subslice(reader.get_ref())
     }
 
-    /// Convert the SwfSlice into a standard data slice.
+    /// Convert the `SwfSlice` into a standard data slice.
     pub fn data(&self) -> &[u8] {
         &self.entire_data.0[self.start..self.end]
     }
 
-    /// Access the entire data of the movie backing this SwfSlice.
+    /// Access the entire data of the movie backing this `SwfSlice`.
     pub fn entire_data(&self) -> &[u8] {
         &self.entire_data.0
     }
@@ -553,7 +553,7 @@ impl SwfSlice {
         swf::read::Reader::new(&self.data()[from as usize..], swf_version)
     }
 
-    /// Get the length of the SwfSlice.
+    /// Get the length of the `SwfSlice`.
     pub fn len(&self) -> usize {
         self.end - self.start
     }

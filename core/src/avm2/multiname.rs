@@ -64,19 +64,19 @@ bitflags! {
         /// Whether the name needs to be read at runtime before use
         /// This should only be set when lazy-initialized in Activation.
         const HAS_LAZY_NAME = 1 << 1;
-        /// Whether this was a 'MultinameA' - used for XML attribute lookups
+        /// Whether this was a `MultinameA` - used for XML attribute lookups
         const ATTRIBUTE = 1 << 2;
 
         /// Represents the XML concept of "qualified name".
         /// This also distinguishes a QName(x, y) from Multiname(x, [y])
         /// Basically, marks multinames that come from multinames of kind `(RT)QName(L)(A)`
         ///   (and dynamically-generated multinames that are supposed to be equivalent to one).
-        /// TODO: There are places (getQName()) where FP sets this where we don't have a direct equivalent,
+        /// TODO: There are places (`getQName()`) where FP sets this where we don't have a direct equivalent,
         /// these should probably be audited eventually
         const IS_QNAME = 1 << 3;
 
-        /// Whether this multiname was initially a Multiname, MultinameA,
-        /// MultinameL, or MultinameLA.
+        /// Whether this multiname was initially a `Multiname`, `MultinameA`,
+        /// `MultinameL`, or `MultinameLA`.
         const HAS_MULTIPLE_NS = 1 << 4;
     }
 }
@@ -431,7 +431,7 @@ impl<'gc> Multiname<'gc> {
         }
     }
 
-    /// Determine if this multiname matches a given QName.
+    /// Determine if this multiname matches a given `QName`.
     pub fn contains_name(&self, name: &QName<'gc>) -> bool {
         let ns_match = self
             .namespace_set()

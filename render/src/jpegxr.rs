@@ -1,7 +1,7 @@
 //! JPEG-XR decoding, backed by the pure-Rust `jxr` crate.
 //!
 //! Shared by `DefineBitsJPEG`/`Loader` image decoding and by ATF texture
-//! uploads in Stage3D.
+//! uploads in `Stage3D`.
 
 use crate::error::Error;
 use jxr::{

@@ -27,7 +27,7 @@ impl LehmerRng {
     }
 
     /// Generate the next value in the sequence via the following formula
-    /// X_(k+1) = a * X_k mod m
+    /// X_(k+1) = a * `X_k` mod m
     pub fn random(&mut self) -> u32 {
         self.x = ((self.x as u64).overflowing_mul(16_807).0 % 2_147_483_647) as u32;
         self.x
@@ -392,7 +392,7 @@ pub struct BitmapRawData<'gc> {
     /// this does not need to hold an AVM1 object.
     avm2_object: Option<BitmapDataObject<'gc>>,
 
-    /// A list of display objects that are backed by this BitmapData
+    /// A list of display objects that are backed by this `BitmapData`
     display_objects: Vec<DisplayObjectWeak<'gc>>,
 
     #[collect(require_static)]
@@ -439,13 +439,13 @@ mod wrapper {
     /// to the underlying `BitmapData`, even if we wouldn't be accessing the pixels.
     /// Implementing more fine-grained tracking turned out to be extremely invasive,
     /// and made the code much less readable. This should be enough for the simple
-    /// case where ActionScript calls `BitmapData.draw`, and then doesn't interact
+    /// case where `ActionScript` calls `BitmapData.draw`, and then doesn't interact
     /// with the Bitmap/BitmapData object at all for some time.
     ///
     /// There are three ways that this type gets used:
     /// 1. Blocking on the current GPU->CPU sync via the `sync` method,
     ///    and obtainng a `GcRefLock<'gc, BitmapData<'gc>>` (or implicily through `as_bitmap_data`).
-    ///    This is done for the vast majority of BitmapData AS2/AS3 methods, as they need to access CPU-side pixels.
+    ///    This is done for the vast majority of `BitmapData` AS2/AS3 methods, as they need to access CPU-side pixels.
     /// 2. Ignoring the current GPU->CPU sync state. This is done by the `render` method defined on this type,
     ///    since rendering only uses GPU-side data, and ignores CPU-side pixels entirely.
     /// 3. Explicitly cancelling any in-progress GPU->CPU sync via `overwrite_cpu_pixels_from_gpu`. This is
@@ -546,7 +546,7 @@ mod wrapper {
         /// Provides access to the underlying `BitmapHandle`.
         /// If the CPU pixels are dirty, syncs them to the GPU.
         /// If the GPU pixels are dirty, then handle is returned immediately
-        /// without waiting for the sync to complete, as a BitmapHandle can
+        /// without waiting for the sync to complete, as a `BitmapHandle` can
         /// only be used to access the GPU data. Unlike `overwrite_cpu_pixels_from_gpu`,
         /// this does not cancel the GPU -> CPU sync.
         pub fn bitmap_handle(
@@ -580,7 +580,7 @@ mod wrapper {
             (self.0, dirty_rect)
         }
 
-        /// Provides read access to the BitmapData pixels.
+        /// Provides read access to the `BitmapData` pixels.
         /// Only the provided region is guaranteed to be up-to-date.
         /// It is an error to access any other pixels outside of that region.
         pub fn read_area(

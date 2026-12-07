@@ -25,18 +25,18 @@ pub struct Error<'gc>(Box<ErrorData<'gc>>);
 
 enum ErrorData<'gc> {
     /// A thrown error. This can be produced by an explicit 'throw' opcode.
-    /// This can be caught by any catch blocks created by ActionScript code.
+    /// This can be caught by any catch blocks created by `ActionScript` code.
     AvmValue(Value<'gc>, CallStack<'gc>),
 
     /// A thrown `ErrorObject`. This can be produced by an explicit 'throw'
     /// opcode, or by a native implementation that throws an exception. This can
-    /// be caught by any catch blocks created by ActionScript code. This is
+    /// be caught by any catch blocks created by `ActionScript` code. This is
     /// mostly equivalent to the `AvmValue` enum variant; the only difference is
     /// that the call stack used for `AvmError`s is the call stack of the
     /// `ErrorObject`, not a separately stored call stack.
     AvmError(ErrorObject<'gc>),
 
-    /// An internal VM error. This cannot be caught by ActionScript code -
+    /// An internal VM error. This cannot be caught by `ActionScript` code -
     /// it will either be logged by Ruffle, or cause the player to
     /// stop executing.
     RustError(Box<dyn std::error::Error>),
@@ -145,7 +145,7 @@ fn make_error_no_args<'gc, const CODE: u32>(
     make_error_no_args_runtime(activation, CODE, f)
 }
 
-/// Generate a "make_error" function definition for simple arguments.
+/// Generate a "`make_error`" function definition for simple arguments.
 macro_rules! make_error_fn {
     ($(#[$attr:meta])* $name:ident, $code:literal, $kind:ident) => {
         $(#[$attr])*

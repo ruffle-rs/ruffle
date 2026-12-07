@@ -71,12 +71,12 @@ pub struct Opt {
     #[clap(long, short)]
     pub power: Option<PowerPreference>,
 
-    /// GameMode preference.
+    /// `GameMode` preference.
     ///
-    /// This allows enabling or disabling GameMode manually.
-    /// When enabled, GameMode will be requested only when a movie is loaded.
+    /// This allows enabling or disabling `GameMode` manually.
+    /// When enabled, `GameMode` will be requested only when a movie is loaded.
     ///
-    /// The default preference enables GameMode when power preference is set to high.
+    /// The default preference enables `GameMode` when power preference is set to high.
     /// This option temporarily overrides any stored preference.
     ///
     /// See <https://github.com/FeralInteractive/gamemode>.
@@ -174,7 +174,7 @@ pub struct Opt {
     #[clap(long)]
     pub letterbox: Option<Letterbox>,
 
-    /// Spoofs the root SWF URL provided to ActionScript.
+    /// Spoofs the root SWF URL provided to `ActionScript`.
     #[clap(long, value_parser)]
     pub spoof_url: Option<Url>,
 

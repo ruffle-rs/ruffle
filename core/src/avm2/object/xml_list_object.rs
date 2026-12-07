@@ -24,7 +24,7 @@ use std::fmt::{self, Debug};
 
 use super::{ClassObject, XmlObject};
 
-/// A class instance allocator that allocates XMLList objects.
+/// A class instance allocator that allocates `XMLList` objects.
 pub fn xml_list_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,
@@ -360,7 +360,7 @@ pub struct XmlListObjectData<'gc> {
     /// The children stored by this list.
     children: RefLock<Vec<E4XOrXml<'gc>>>,
 
-    /// The XML or XMLList object that this list was created from.
+    /// The XML or `XMLList` object that this list was created from.
     /// If `Some`, then modifications to this list are reflected
     /// in the original object.
     target_object: Lock<Option<XmlOrXmlListObject<'gc>>>,
@@ -401,8 +401,8 @@ impl<'gc> E4XOrXml<'gc> {
     }
 }
 
-/// Represents either a XmlObject or a XmlListObject. Used
-/// for resolving the value of empty XMLLists.
+/// Represents either a `XmlObject` or a `XmlListObject`. Used
+/// for resolving the value of empty `XMLLists`.
 #[derive(Clone, Collect, Copy, Debug)]
 #[collect(no_drop)]
 pub enum XmlOrXmlListObject<'gc> {

@@ -9,7 +9,7 @@ use std::{borrow::Cow, fmt};
 ///   Use `Reader::encoding` or [`SwfStr::encoding_for_version`] to get the
 ///   proper encoding.
 /// * Invalid data for any particular encoding is allowed;
-///   any conversions to std::String will be lossy for invalid data.
+///   any conversions to `std::String` will be lossy for invalid data.
 ///
 /// To convert this to a standard Rust string, use [`SwfStr::to_str_lossy`].
 #[derive(Eq, PartialEq)]

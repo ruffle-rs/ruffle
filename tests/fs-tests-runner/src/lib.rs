@@ -3,7 +3,7 @@
 //! Filesystem-based tests are tests that are defined in directories with
 //! specific descriptor files (e.g. test.toml).
 //!
-//! libtest_mimic is used so that the runner is compatible with `cargo test`.
+//! `libtest_mimic` is used so that the runner is compatible with `cargo test`.
 
 use anyhow::Context;
 pub use libtest_mimic::Conclusion;
@@ -19,10 +19,10 @@ use vfs::VfsPath;
 /// Convert the filter (e.g. from the CLI) to a test name.
 ///
 /// These two values may differ due to how
-/// libtest_mimic handles test kind annotations:
+/// `libtest_mimic` handles test kind annotations:
 /// a test may be named `test` or `[kind] test` when a kind is present.
 /// This function removes the "kind" prefix from
-/// the name to match tests similarly to libtest_mimic.
+/// the name to match tests similarly to `libtest_mimic`.
 ///
 /// See [`Arguments::is_filtered_out()`].
 /// See [`libtest_mimic::TestInfo::test_name_with_kind()`].
