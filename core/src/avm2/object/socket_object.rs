@@ -11,7 +11,7 @@ use std::cell::{Cell, RefCell, RefMut};
 use std::collections::VecDeque;
 use std::fmt;
 
-/// A class instance allocator that allocates ShaderData objects.
+/// A class instance allocator that allocates `ShaderData` objects.
 pub fn socket_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

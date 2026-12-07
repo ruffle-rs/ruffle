@@ -9,7 +9,7 @@ use ruffle_common::utils::HasPrefixField;
 use ruffle_render::matrix3d::Matrix3D;
 use std::cell::{Ref, RefCell, RefMut};
 
-/// A class instance allocator that allocates Matrix3D objects.
+/// A class instance allocator that allocates `Matrix3D` objects.
 pub fn matrix_3d_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

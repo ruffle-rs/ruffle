@@ -1,4 +1,4 @@
-//! Object representation for Context3D objects
+//! Object representation for `Context3D` objects
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;

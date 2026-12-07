@@ -1055,7 +1055,7 @@ pub enum PhysicalKey {
 /// any characters (such as `F1...Fn` keys, `Home`, `Ctrl`, etc.) will be mapped into
 /// [`LogicalKey::Named`], which is similar to a physical key, but:
 /// * it does not take into account duplicate keys, e.g. there's only one Shift,
-/// * it respects the keyboard layout, so that e.g. pressing <kbd>CapsLock</kbd>
+/// * it respects the keyboard layout, so that e.g. pressing <kbd>`CapsLock`</kbd>
 ///   with Colemak can produce `Backspace`.
 ///
 /// See <https://w3c.github.io/uievents-key/>.

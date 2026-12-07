@@ -122,7 +122,7 @@ pub fn create_class<'gc>(
     class
 }
 
-/// The constructor, also called on the objects of TextField display objects.
+/// The constructor, also called on the objects of `TextField` display objects.
 /// Besides defining the lazily defined prototype properties, which happens
 /// even for `new TextField()` without a display object, it gives the object
 /// its own listeners.

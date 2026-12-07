@@ -310,7 +310,7 @@ impl WgpuContext3D {
 pub struct IndexBufferWrapper {
     pub buffer: wgpu::Buffer,
     /// A cpu-side copy of the buffer data. This is used to allow us to
-    /// perform unaligned writes to the GPU buffer, which is required by ActionScript.
+    /// perform unaligned writes to the GPU buffer, which is required by `ActionScript`.
     pub data: Vec<u8>,
 }
 

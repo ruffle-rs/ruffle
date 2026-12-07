@@ -1,4 +1,4 @@
-//! Object representation for BitmapData
+//! Object representation for `BitmapData`
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
@@ -11,7 +11,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::{Collect, Gc, GcWeak, Mutation, lock::Lock};
 use ruffle_common::utils::HasPrefixField;
 
-/// A class instance allocator that allocates BitmapData objects.
+/// A class instance allocator that allocates `BitmapData` objects.
 pub fn bitmap_data_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,
@@ -85,8 +85,8 @@ impl<'gc> BitmapDataObject<'gc> {
         instance
     }
 
-    /// Construct a BitmapData for a given BitmapDataWrapper. The resulting
-    /// object will have the BitmapData class.
+    /// Construct a `BitmapData` for a given `BitmapDataWrapper`. The resulting
+    /// object will have the `BitmapData` class.
     pub fn from_bitmap_data(
         context: &mut UpdateContext<'gc>,
         bitmap_data: BitmapData<'gc>,

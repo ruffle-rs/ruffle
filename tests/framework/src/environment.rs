@@ -30,14 +30,14 @@ pub trait Environment {
 
     /// Creates a render backend for a new test run.
     ///
-    /// This method must return both a [RenderBackend] and [RenderInterface] as a pair.
+    /// This method must return both a [`RenderBackend`] and [`RenderInterface`] as a pair.
     ///
-    /// All relevant methods in the [RenderInterface] will receive the same [RenderBackend]
+    /// All relevant methods in the [`RenderInterface`] will receive the same [`RenderBackend`]
     /// that was provided here with that interface.
     ///
     /// If None is returned, a test will be performed without any renderer.
     ///
-    /// If [Self::is_render_supported] returned false, this won't be attempted.
+    /// If [`Self::is_render_supported`] returned false, this won't be attempted.
     fn create_renderer(
         &self,
         _width: u32,
