@@ -2464,9 +2464,8 @@ pub fn select_file_dialog_avm1<'gc>(
     run_file_dialog(uc, dialog, move |uc, dialog_result| {
         let target_object = handle.fetch(uc);
 
-        let file_ref = match target_object.native() {
-            NativeObject::FileReference(fr) => fr,
-            _ => panic!("NativeObject must be FileReference"),
+        let NativeObject::FileReference(file_ref) = target_object.native() else {
+            panic!("NativeObject must be FileReference")
         };
 
         let mut activation = Activation::from_stub(uc, ActivationIdentifier::root("[File Dialog]"));

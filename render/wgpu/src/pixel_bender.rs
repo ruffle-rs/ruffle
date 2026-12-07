@@ -502,9 +502,8 @@ pub(super) fn run_pixelbender_shader_impl(
             PixelBenderShaderArgument::ValueInput { index, value } => {
                 let param = &compiled_shader.shader.params[*index as usize];
 
-                let name = match param {
-                    PixelBenderParam::Normal { name, .. } => name,
-                    _ => unreachable!(),
+                let PixelBenderParam::Normal { name, .. } = param else {
+                    unreachable!()
                 };
 
                 if name == OUT_COORD_NAME {

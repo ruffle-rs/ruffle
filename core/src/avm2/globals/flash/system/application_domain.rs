@@ -93,9 +93,8 @@ pub fn has_definition<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(appdomain) = this.as_application_domain() {
-        let name = match args.try_get_string(0) {
-            Some(arg) => arg,
-            None => return Ok(false.into()),
+        let Some(name) = args.try_get_string(0) else {
+            return Ok(false.into());
         };
 
         let result = appdomain.has_defined_value_handling_vector(activation, name);

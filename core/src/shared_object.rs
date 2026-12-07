@@ -18,9 +18,7 @@ pub fn local_shared_object_key(
         return None;
     }
 
-    let mut movie_url = if let Ok(url) = url::Url::parse(movie_url) {
-        url
-    } else {
+    let Ok(mut movie_url) = url::Url::parse(movie_url) else {
         tracing::error!("SharedObject::get_local: Unable to parse movie URL");
         return None;
     };

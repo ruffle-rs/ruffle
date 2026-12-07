@@ -926,13 +926,13 @@ impl<'gc> NetStream<'gc> {
         tag_needs_preloading: bool,
     ) {
         let source = self.source();
-        let (video_handle, frame_id) = match *source.stream_type.borrow() {
-            Some(NetStreamType::Flv {
-                video_stream,
-                frame_id,
-                ..
-            }) => (video_stream, frame_id),
-            _ => unreachable!(),
+        let Some(NetStreamType::Flv {
+            video_stream: video_handle,
+            frame_id,
+            ..
+        }) = *source.stream_type.borrow()
+        else {
+            unreachable!();
         };
         let codec = VideoCodec::from_u8(video_data.codec_id as u8);
         let buffer = slice.data();
