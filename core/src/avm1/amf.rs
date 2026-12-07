@@ -513,6 +513,17 @@ pub(crate) fn recursive_serialize<'gc>(
     }
 }
 
+/// Selects the Flash-specific behavior used when deserializing an AMF0 value.
+#[derive(Clone, Copy)]
+enum DeserializationContext {
+    /// NetConnection remoting: XML values participate in the reference table.
+    NetConnection,
+    /// LocalConnection: Date construction is deferred and XML is not referenceable.
+    LocalConnection,
+    /// SharedObject LSO: XML values do not participate in the reference table.
+    SharedObject,
+}
+
 /// Deserialize an AmfValue to a Value, using AMF remoting reference-table semantics.
 pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -524,8 +535,9 @@ pub fn deserialize_value<'gc>(
         activation,
         val,
         reference_cache,
-        true,
-        &mut DateConstruction::Deferred(deferred_dates),
+        DeserializationContext::NetConnection,
+        deferred_dates,
+        None,
     )
 }
 
@@ -537,12 +549,14 @@ pub(crate) fn deserialize_lso_value<'gc>(
     reference_cache: &mut Amf0ReferenceCache<'gc>,
     date_constructor: Option<Object<'gc>>,
 ) -> Value<'gc> {
+    let mut deferred_dates = Vec::new();
     deserialize_value_inner(
         activation,
         val,
         reference_cache,
-        false,
-        &mut DateConstruction::Immediate(date_constructor),
+        DeserializationContext::SharedObject,
+        &mut deferred_dates,
+        date_constructor,
     )
 }
 
@@ -557,8 +571,9 @@ fn deserialize_local_connection_lso_value<'gc>(
         activation,
         val,
         reference_cache,
-        false,
-        &mut DateConstruction::Deferred(deferred_dates),
+        DeserializationContext::LocalConnection,
+        deferred_dates,
+        None,
     )
 }
 
@@ -572,21 +587,13 @@ fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
     length.try_into().unwrap_or(i32::MAX)
 }
 
-/// How AMF0 Date values are constructed during deserialization.
-enum DateConstruction<'a, 'gc> {
-    /// Collect Dates here, to be constructed after the receiving callback.
-    Deferred(&'a mut Vec<DeferredDateConstruction<'gc>>),
-
-    /// Construct Dates immediately, with the given native constructor.
-    Immediate(Option<Object<'gc>>),
-}
-
 fn deserialize_value_inner<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
-    xml_is_referenceable: bool,
-    dates: &mut DateConstruction<'_, 'gc>,
+    deserialization_context: DeserializationContext,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
+    date_constructor: Option<Object<'gc>>,
 ) -> Value<'gc> {
     match val {
         AmfValue::Null => Value::Null,
@@ -607,8 +614,9 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     entry.value(),
                     reference_cache,
-                    xml_is_referenceable,
-                    dates,
+                    deserialization_context,
+                    deferred_dates,
+                    date_constructor,
                 );
 
                 if let Some(i) = parse_canonical_array_index(from_utf8(entry.name()).as_ref()) {
@@ -643,8 +651,9 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     item,
                     reference_cache,
-                    xml_is_referenceable,
-                    dates,
+                    deserialization_context,
+                    deferred_dates,
+                    date_constructor,
                 );
                 obj.set_element(activation, i as i32, child).unwrap();
             }
@@ -668,8 +677,9 @@ fn deserialize_value_inner<'gc>(
                     activation,
                     entry.value(),
                     reference_cache,
-                    xml_is_referenceable,
-                    dates,
+                    deserialization_context,
+                    deferred_dates,
+                    date_constructor,
                 );
                 let name = AvmString::new_utf8(activation.gc(), &entry.name);
                 obj.define_value(activation.gc(), name, child, Attribute::empty());
@@ -678,12 +688,12 @@ fn deserialize_value_inner<'gc>(
             value
         }
         AmfValue::Date { data, .. } => {
-            let value = match dates {
-                DateConstruction::Deferred(deferred_dates) => {
+            let value = match deserialization_context {
+                DeserializationContext::NetConnection | DeserializationContext::LocalConnection => {
                     deferred_date_from_amf0(activation, data.time, deferred_dates)
                 }
-                DateConstruction::Immediate(date_constructor) => {
-                    date_from_amf0_with_native_constructor(activation, *date_constructor, data.time)
+                DeserializationContext::SharedObject => {
+                    date_from_amf0_with_native_constructor(activation, date_constructor, data.time)
                 }
             };
 
@@ -695,7 +705,10 @@ fn deserialize_value_inner<'gc>(
             // without invoking the script-visible XML constructor.
             let value = xml_from_amf0(activation, content);
 
-            if xml_is_referenceable {
+            if matches!(
+                deserialization_context,
+                DeserializationContext::NetConnection
+            ) {
                 reference_cache.insert(value);
             }
             value
