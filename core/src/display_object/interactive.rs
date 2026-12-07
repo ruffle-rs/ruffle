@@ -79,9 +79,7 @@ fn dispatch_roll_events<'gc>(
 ) -> bool {
     let lca = lowest_common_ancestor(
         object,
-        related
-            .map(|r| r.as_displayobject())
-            .unwrap_or_else(|| activation.context.stage.into()),
+        related.map_or(activation.context.stage.into(), |r| r.as_displayobject()),
     );
 
     let mut handled = false;
@@ -636,9 +634,7 @@ pub trait TInteractiveObject<'gc>:
     ) {
         let self_do = self.as_displayobject();
         if let Some(object) = self_do.object1() {
-            let other = other
-                .map(|d| d.as_displayobject().object1_or_null())
-                .unwrap_or(Avm1Value::Null);
+            let other = other.map_or(Avm1Value::Null, |d| d.as_displayobject().object1_or_null());
 
             let method_name = if focused {
                 istr!(context, "onSetFocus")

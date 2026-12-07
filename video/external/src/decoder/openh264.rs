@@ -148,7 +148,7 @@ impl OpenH264Codec {
         let result: [u8; 32] = sha256digest.into();
 
         if result[..] != hex::decode(sha256sum)?[..] {
-            let size = filepath.metadata().map(|f| f.len()).unwrap_or_default();
+            let size = filepath.metadata().map_or_default(|f| f.len());
             return Err(format!(
                 "SHA256 checksum mismatch for {filename}; expected {sha256sum}, found {sha256digest:x} (with a size of {size} bytes)",
             )

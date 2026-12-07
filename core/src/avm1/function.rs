@@ -152,7 +152,7 @@ impl<'gc> Avm1Function<'gc> {
         name: ExecutionName<'gc>,
         args: &[Value<'gc>],
     ) -> String {
-        let mut result = match self.name.map(ExecutionName::Dynamic).unwrap_or(name) {
+        let mut result = match self.name.map_or(name, ExecutionName::Dynamic) {
             ExecutionName::Static(n) => n.to_owned(),
             ExecutionName::Dynamic(n) => n.to_utf8_lossy().into_owned(),
         };
@@ -207,7 +207,7 @@ impl<'gc> Avm1Function<'gc> {
         arguments.define_value(
             frame.gc(),
             istr!(frame, "caller"),
-            caller.map(Value::from).unwrap_or(Value::Null),
+            caller.map_or(Value::Null, Value::from),
             Attribute::DONT_ENUM,
         );
 
@@ -303,8 +303,7 @@ impl<'gc> Avm1Function<'gc> {
         let base_clip = if is_closure || reason == ExecutionReason::Special {
             self.base_clip
                 .resolve_reference(activation)
-                .map(|(_, _, dobj)| dobj)
-                .unwrap_or(this_do)
+                .map_or(this_do, |(_, _, dobj)| dobj)
         } else {
             this_do
         };

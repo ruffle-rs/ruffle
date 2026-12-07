@@ -315,8 +315,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         if self.0.vector.borrow().length() as u32 >= index {
             Ok(index
                 .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+                .map_or(Value::Null, |index| index.into()))
         } else {
             Ok(Value::Null)
         }

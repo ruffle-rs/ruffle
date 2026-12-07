@@ -1006,31 +1006,27 @@ impl<'gc> MovieClip<'gc> {
                  length: _,
              }| {
                 *start <= current_frame
-                    && best
-                        .map(
-                            |Scene {
-                                 name: _,
-                                 start: best_start,
-                                 length: _,
-                             }| start >= best_start,
-                        )
-                        .unwrap_or(true)
+                    && best.is_none_or(
+                        |Scene {
+                             name: _,
+                             start: best_start,
+                             length: _,
+                         }| start >= best_start,
+                    )
             },
         )
     }
 
     /// Return the previous scene.
     pub fn previous_scene(self) -> Option<Scene> {
-        let current_frame = self
-            .current_scene()
-            .map(
-                |Scene {
-                     name: _,
-                     start,
-                     length: _,
-                 }| start,
-            )
-            .unwrap_or_else(|| self.current_frame());
+        let current_frame = self.current_scene().map_or(
+            self.current_frame(),
+            |Scene {
+                 name: _,
+                 start,
+                 length: _,
+             }| start,
+        );
 
         self.filter_scenes(
             |best,
@@ -1040,15 +1036,13 @@ impl<'gc> MovieClip<'gc> {
                  length: _,
              }| {
                 *start < current_frame
-                    && best
-                        .map(
-                            |Scene {
-                                 name: _,
-                                 start: best_start,
-                                 length: _,
-                             }| start >= best_start,
-                        )
-                        .unwrap_or(true)
+                    && best.is_none_or(
+                        |Scene {
+                             name: _,
+                             start: best_start,
+                             length: _,
+                         }| start >= best_start,
+                    )
             },
         )
         .or(self.current_scene())
@@ -1066,15 +1060,13 @@ impl<'gc> MovieClip<'gc> {
                  length: _,
              }| {
                 *start > current_frame
-                    && best
-                        .map(
-                            |Scene {
-                                 name: _,
-                                 start: best_start,
-                                 length: _,
-                             }| start <= best_start,
-                        )
-                        .unwrap_or(true)
+                    && best.is_none_or(
+                        |Scene {
+                             name: _,
+                             start: best_start,
+                             length: _,
+                         }| start <= best_start,
+                    )
             },
         )
         .or(self.current_scene())
@@ -1117,7 +1109,7 @@ impl<'gc> MovieClip<'gc> {
                 continue;
             }
 
-            if best.map(|v| *frame >= v.1).unwrap_or(true) {
+            if best.is_none_or(|v| *frame >= v.1) {
                 best = Some((label, *frame));
             }
         }
@@ -1672,7 +1664,7 @@ impl<'gc> MovieClip<'gc> {
         if cfg!(feature = "timeline_debug") {
             tracing::debug!(
                 "[{}]: {} from frame {} to frame {}",
-                self.name().map(|s| s.to_string()).unwrap_or_default(),
+                self.name().map_or_default(|s| s.to_string()),
                 if is_implicit { "looping" } else { "goto" },
                 self.current_frame(),
                 frame
@@ -2691,8 +2683,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
         let include_strokes = mode.includes_strokes();
 
         self.drawing()
-            .map(|d| d.self_bounds(include_strokes))
-            .unwrap_or_default()
+            .map_or_default(|d| d.self_bounds(include_strokes))
     }
 
     fn hit_test_shape(
@@ -3229,8 +3220,7 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                 } else if child.hit_test_shape(context, point, options)
                     && child
                         .masker()
-                        .map(|mask| mask.hit_test_shape(context, point, options))
-                        .unwrap_or(true)
+                        .is_none_or(|mask| mask.hit_test_shape(context, point, options))
                 {
                     if self.mouse_enabled() {
                         Avm2MousePick::Hit(this)
@@ -4159,8 +4149,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
             let end = sfl_data
                 .scenes
                 .get(i + 1)
-                .map(|fld| fld.frame_num as u16 + 1)
-                .unwrap_or_else(|| self.header_frames + 1);
+                .map_or(self.header_frames + 1, |fld| fld.frame_num as u16 + 1);
 
             let scene = Scene {
                 name: label.decode(reader.encoding()).into_owned(),

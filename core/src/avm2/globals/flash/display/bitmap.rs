@@ -115,8 +115,7 @@ pub fn get_bitmap_data<'gc>(
         let value = bitmap
             .bitmap_data()
             .object2()
-            .map(|o| o.into())
-            .unwrap_or(Value::Null);
+            .map_or(Value::Null, |o| o.into());
 
         return Ok(value);
     }

@@ -1407,8 +1407,7 @@ pub trait TDisplayObject<'gc>:
         // interactive is also highlighted even if not included in world bounds.
         let highlight_bounds = self
             .as_interactive()
-            .map(|int| int.highlight_bounds())
-            .unwrap_or_default();
+            .map_or_default(|int| int.highlight_bounds());
         self.world_bounds(BoundsMode::Engine)
             .union(&highlight_bounds)
     }
@@ -2611,14 +2610,12 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn object1_or_undef(self) -> Avm1Value<'gc> {
-        self.object1()
-            .map(|o| o.into())
-            .unwrap_or(Avm1Value::Undefined)
+        self.object1().map_or(Avm1Value::Undefined, |o| o.into())
     }
 
     #[no_dynamic]
     fn object1_or_null(self) -> Avm1Value<'gc> {
-        self.object1().map(|o| o.into()).unwrap_or(Avm1Value::Null)
+        self.object1().map_or(Avm1Value::Null, |o| o.into())
     }
 
     /// Equivalent to `self.object1_or_undef().coerce_to_object_or_bare()`, but avoids
@@ -2638,7 +2635,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn object2_or_null(self) -> Avm2Value<'gc> {
-        self.object2().map(|o| o.into()).unwrap_or(Avm2Value::Null)
+        self.object2().map_or(Avm2Value::Null, |o| o.into())
     }
 
     /// Tests if a given stage position point intersects with the world bounds of this object.

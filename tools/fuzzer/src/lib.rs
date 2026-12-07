@@ -122,16 +122,14 @@ fn corpus_for(target: &str) -> PathBuf {
 }
 
 fn list_fuzz_targets_in(dir: &Path) -> BTreeSet<String> {
-    fs::read_dir(dir)
-        .map(|entries| {
-            entries
-                .filter_map(|e| {
-                    let name = e.ok()?.file_name().into_string().ok()?;
-                    name.strip_suffix(".rs").map(str::to_owned)
-                })
-                .collect()
-        })
-        .unwrap_or_default()
+    fs::read_dir(dir).map_or_default(|entries| {
+        entries
+            .filter_map(|e| {
+                let name = e.ok()?.file_name().into_string().ok()?;
+                name.strip_suffix(".rs").map(str::to_owned)
+            })
+            .collect()
+    })
 }
 
 fn list_targets_afl() -> BTreeSet<String> {
@@ -432,10 +430,8 @@ fn libfuzzer_stats(artifacts_dir: &Path) -> RunStats {
 }
 
 fn afl_dir_count(path: &Path) -> usize {
-    fs::read_dir(path)
-        .map(|e| {
-            e.filter(|e| e.as_ref().is_ok_and(|e| e.file_name() != "README.txt"))
-                .count()
-        })
-        .unwrap_or(0)
+    fs::read_dir(path).map_or(0, |e| {
+        e.filter(|e| e.as_ref().is_ok_and(|e| e.file_name() != "README.txt"))
+            .count()
+    })
 }

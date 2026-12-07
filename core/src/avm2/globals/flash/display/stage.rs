@@ -184,8 +184,7 @@ pub fn get_focus<'gc>(
         .focus_tracker
         .get()
         .map(|o| o.as_displayobject())
-        .map(|focus_dobj| focus_dobj.object2_or_null())
-        .unwrap_or(Value::Null))
+        .map_or(Value::Null, |focus_dobj| focus_dobj.object2_or_null()))
 }
 
 /// Implement `focus`'s setter

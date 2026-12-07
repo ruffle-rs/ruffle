@@ -161,8 +161,7 @@ fn new_lso<'gc>(activation: &mut Activation<'_, 'gc>, name: &str, data: Object<'
         &name
             .split('/')
             .next_back()
-            .map(|e| e.to_string())
-            .unwrap_or_else(|| "<unknown>".to_string()),
+            .map_or("<unknown>".to_string(), |e| e.to_string()),
     )
 }
 

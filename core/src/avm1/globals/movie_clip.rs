@@ -238,8 +238,7 @@ pub fn hit_test<'gc>(
         let y = args.get(1).unwrap().coerce_to_f64(activation)?;
         let shape = args
             .get(2)
-            .map(|v| v.as_bool(activation.swf_version()))
-            .unwrap_or(false);
+            .is_some_and(|v| v.as_bool(activation.swf_version()));
         if x.is_finite() && y.is_finite() {
             // The docs say the point is in "Stage coordinates", but actually they are in root coordinates.
             // root can be moved via _root._x etc., so we actually have to transform from root to world space.
@@ -1226,8 +1225,7 @@ fn start_drag<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let lock_center = args
         .get(0)
-        .map(|o| o.as_bool(activation.swf_version()))
-        .unwrap_or(false);
+        .is_some_and(|o| o.as_bool(activation.swf_version()));
 
     let constraint_args = if args.len() > 1 {
         let x_min = args

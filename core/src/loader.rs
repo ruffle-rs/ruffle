@@ -725,8 +725,7 @@ impl<'gc> MovieLoader<'gc> {
                 replacing_root_movie = uc
                     .stage
                     .root_clip()
-                    .map(|root| DisplayObject::ptr_eq(clip, root))
-                    .unwrap_or(false);
+                    .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
 
                 if let Some(mc) = clip.as_movie_clip() {
                     if !mc.movie().is_action_script_3() {
@@ -968,8 +967,7 @@ pub fn load_root_movie<'gc>(
             .lock()
             .unwrap()
             .spoofed_url()
-            .map(|u| u.to_string())
-            .unwrap_or(swf_url);
+            .map_or(swf_url, |u| u.to_string());
 
         let mut movie = SwfMovieData::from_data(&body, spoofed_or_swf_url, None, None)
             .inspect_err(|error| {

@@ -512,8 +512,7 @@ fn draw<'gc>(
     let color_transform = args
         .get(2)
         .and_then(|v| ColorTransformObject::cast(*v))
-        .map(|color_transform| (*color_transform).clone().into())
-        .unwrap_or_default();
+        .map_or_default(|color_transform| (*color_transform).clone().into());
 
     let mut blend_mode = BlendMode::Normal;
     if let Some(value) = args.get(3) {
