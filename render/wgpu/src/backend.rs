@@ -1108,7 +1108,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                             output = Some(new_pixels);
                         } else {
                             output = Some(raw_pixels.to_vec());
-                        };
+                        }
                     }),
                 )?;
                 Ok(PixelBenderOutput::Bytes(output.unwrap()))

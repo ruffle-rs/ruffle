@@ -395,7 +395,7 @@ impl<'gc> FocusTracker<'gc> {
     pub fn render_highlight(&self, context: &mut RenderContext<'_, 'gc>) {
         if !self.highlight().is_visible() {
             return;
-        };
+        }
 
         let Some(focus) = self.get() else {
             return;

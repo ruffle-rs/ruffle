@@ -40,7 +40,7 @@ fn is_candidate(test_name: &str, filter: Option<&str>, exact: bool, skip: &[Stri
             true if test_name != expected_test_name => return false,
             false if !test_name.contains(&expected_test_name) => return false,
             _ => {}
-        };
+        }
     }
 
     for skip_filter in skip {
@@ -179,7 +179,7 @@ impl<T> FsTestsRunner<T> {
                     self.load_test(file.path(), &name, &mut tests)
                 }
             }
-        };
+        }
 
         tests.append(&mut self.additional_tests);
 

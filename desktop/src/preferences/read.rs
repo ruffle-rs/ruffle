@@ -29,31 +29,31 @@ pub fn read_preferences(input: &str) -> ParseDetails<SavedGlobalPreferences> {
 
     if let Some(value) = document.parse_from_str(&mut cx, "graphics_backend") {
         result.graphics_backend = value;
-    };
+    }
 
     if let Some(value) = document.parse_from_str(&mut cx, "graphics_power_preference") {
         result.graphics_power_preference = value;
-    };
+    }
 
     if let Some(value) = document.parse_from_str(&mut cx, "language") {
         result.language = value;
-    };
+    }
 
     if let Some(value) = document.parse_from_str(&mut cx, "output_device") {
         result.output_device = Some(value);
-    };
+    }
 
     if let Some(value) = document.get_float(&mut cx, "volume") {
         result.volume = value.clamp(0.0, 1.0) as f32;
-    };
+    }
 
     if let Some(value) = document.get_bool(&mut cx, "mute") {
         result.mute = value;
-    };
+    }
 
     if let Some(value) = document.get_bool(&mut cx, "enable_openh264") {
         result.enable_openh264 = value;
-    };
+    }
 
     if let Some(value) = document.get_integer(&mut cx, "recent_limit") {
         result.recent_limit = value as usize;
@@ -78,7 +78,7 @@ pub fn read_preferences(input: &str) -> ParseDetails<SavedGlobalPreferences> {
     document.get_table_like(&mut cx, "log", |cx, log| {
         if let Some(value) = log.parse_from_str(cx, "filename_pattern") {
             result.log.filename_pattern = value;
-        };
+        }
     });
 
     document.get_table_like(&mut cx, "storage", |cx, storage| {

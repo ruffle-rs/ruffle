@@ -276,7 +276,7 @@ impl MenuBar {
                                 ));
                             }
                         }
-                    };
+                    }
                 })
                 .inner;
 

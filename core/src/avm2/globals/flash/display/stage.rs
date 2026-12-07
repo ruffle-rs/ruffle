@@ -205,7 +205,7 @@ pub fn set_focus<'gc>(
 
             focus.set(Some(dobj), activation.context);
         }
-    };
+    }
 
     Ok(Value::Undefined)
 }

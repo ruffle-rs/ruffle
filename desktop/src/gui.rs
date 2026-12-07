@@ -136,7 +136,7 @@ impl RuffleGui {
             {
                 self.close_context_menu(player);
             }
-        };
+        }
     }
 
     pub fn show_context_menu(
