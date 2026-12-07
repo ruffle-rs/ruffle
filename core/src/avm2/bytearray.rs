@@ -55,7 +55,7 @@ pub enum ObjectEncoding {
 
 #[derive(Clone, Debug)]
 pub struct ByteArrayStorage {
-    /// Underlying ByteArray
+    /// Underlying `ByteArray`
     bytes: Vec<u8>,
 
     /// The current position to read/write from
@@ -69,7 +69,7 @@ pub struct ByteArrayStorage {
 }
 
 impl ByteArrayStorage {
-    /// Create a new ByteArrayStorage
+    /// Create a new `ByteArrayStorage`
     pub fn new(context: &mut UpdateContext<'_>) -> ByteArrayStorage {
         ByteArrayStorage {
             bytes: Vec::new(),
@@ -79,7 +79,7 @@ impl ByteArrayStorage {
         }
     }
 
-    /// Create a new ByteArrayStorage using an already existing vector
+    /// Create a new `ByteArrayStorage` using an already existing vector
     pub fn from_vec(context: &mut UpdateContext<'_>, bytes: Vec<u8>) -> ByteArrayStorage {
         ByteArrayStorage {
             bytes,
@@ -89,7 +89,7 @@ impl ByteArrayStorage {
         }
     }
 
-    /// Write bytes at the next position in the ByteArray, growing if needed.
+    /// Write bytes at the next position in the `ByteArray`, growing if needed.
     #[inline]
     pub fn write_bytes(&mut self, buf: &[u8]) -> Result<(), ByteArrayError> {
         self.write_at(buf, self.position.get())?;
@@ -104,7 +104,7 @@ impl ByteArrayStorage {
         Ok(())
     }
 
-    /// Reads any amount of bytes from the current position in the ByteArray
+    /// Reads any amount of bytes from the current position in the `ByteArray`
     #[inline]
     pub fn read_bytes(&self, amnt: usize) -> Result<&[u8], ByteArrayError> {
         let bytes = self.read_at(amnt, self.position.get())?;
@@ -126,7 +126,7 @@ impl ByteArrayStorage {
         Ok(bytes)
     }
 
-    /// Reads any amount of bytes at any offset in the ByteArray
+    /// Reads any amount of bytes at any offset in the `ByteArray`
     #[inline]
     pub fn read_at(&self, amnt: usize, offset: usize) -> Result<&[u8], ByteArrayError> {
         self.bytes
@@ -135,8 +135,8 @@ impl ByteArrayStorage {
             .ok_or(ByteArrayError::EndOfFile)
     }
 
-    /// Write bytes at any offset in the ByteArray
-    /// Will automatically grow the ByteArray to fit the new buffer
+    /// Write bytes at any offset in the `ByteArray`
+    /// Will automatically grow the `ByteArray` to fit the new buffer
     pub fn write_at(&mut self, buf: &[u8], offset: usize) -> Result<(), ByteArrayError> {
         if offset.saturating_add(buf.len()) > u32::MAX as usize {
             return Err(ByteArrayError::IndexOutOfBounds);
@@ -154,8 +154,8 @@ impl ByteArrayStorage {
         Ok(())
     }
 
-    /// Write bytes at any offset in the ByteArray
-    /// Will return an error if the new buffer does not fit the ByteArray
+    /// Write bytes at any offset in the `ByteArray`
+    /// Will return an error if the new buffer does not fit the `ByteArray`
     pub fn write_at_nongrowing(&mut self, buf: &[u8], offset: usize) -> Result<(), ByteArrayError> {
         self.bytes
             .get_mut(offset..)
@@ -165,8 +165,8 @@ impl ByteArrayStorage {
         Ok(())
     }
 
-    /// Write bytes at any offset in the ByteArray from within the current ByteArray using a memmove.
-    /// Will automatically grow the ByteArray to fit the new buffer
+    /// Write bytes at any offset in the `ByteArray` from within the current `ByteArray` using a memmove.
+    /// Will automatically grow the `ByteArray` to fit the new buffer
     pub fn write_at_within(
         &mut self,
         start: usize,
@@ -194,7 +194,7 @@ impl ByteArrayStorage {
         Ok(())
     }
 
-    /// Compress the ByteArray into a temporary buffer.
+    /// Compress the `ByteArray` into a temporary buffer.
     pub fn compress(&mut self, algorithm: CompressionAlgorithm) -> Vec<u8> {
         let mut buffer = Vec::new();
         let error: Option<Box<dyn std::error::Error>> = match algorithm {
@@ -223,7 +223,7 @@ impl ByteArrayStorage {
         buffer
     }
 
-    /// Decompress the ByteArray into a temporary buffer.
+    /// Decompress the `ByteArray` into a temporary buffer.
     pub fn decompress(&mut self, algorithm: CompressionAlgorithm) -> Option<Vec<u8>> {
         let mut buffer = Vec::new();
         let error: Option<Box<dyn std::error::Error>> = match algorithm {

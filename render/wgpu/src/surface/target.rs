@@ -63,7 +63,7 @@ pub struct FrameBuffer {
 /// Holds either a `PoolEntry` texture, or an `Arc`-wrapped texture.
 /// This is used to select between using a texture pool for our framebuffer/resolve-buffer
 /// (when rendering to the main screen), or rendering to a non-pooled `Texture`
-/// (when doing an offscreen render to a BitmapData texture)
+/// (when doing an offscreen render to a `BitmapData` texture)
 pub enum PoolOrArcTexture {
     Pool(PoolEntry<(wgpu::Texture, wgpu::TextureView), AlwaysCompatible>),
     Manual((wgpu::Texture, wgpu::TextureView)),

@@ -109,7 +109,7 @@ impl<'gc> From<Avm1Object<'gc>> for NetConnectionObject<'gc> {
     }
 }
 
-/// Manages the collection of NetConnections.
+/// Manages the collection of `NetConnections`.
 #[derive(Collect)]
 #[collect(no_drop)]
 pub struct NetConnections<'gc> {

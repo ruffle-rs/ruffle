@@ -67,10 +67,10 @@ pub struct StageData<'gc> {
     /// The AVM2 view of this stage object.
     avm2_object: Lock<Option<Avm2StageObject<'gc>>>,
 
-    /// The AVM2 'LoaderInfo' object for this stage object
+    /// The AVM2 '`LoaderInfo`' object for this stage object
     loader_info: Lock<Option<LoaderInfoObject<'gc>>>,
 
-    /// An array of AVM2 'Stage3D' instances
+    /// An array of AVM2 '`Stage3D`' instances
     stage3ds: RefLock<Vec<Avm2Stage3DObject<'gc>>>,
 
     /// A tracker for the current keyboard focused element
@@ -83,10 +83,10 @@ pub struct StageData<'gc> {
     movie_size: Cell<(u32, u32)>,
 
     /// The final viewport transformation matrix applied
-    /// when rendering the stage. This includes the HiDPI scale factor,
+    /// when rendering the stage. This includes the `HiDPI` scale factor,
     /// and stage alignment translation. Neither of those are included
     /// in the ActionScript-exposed `Stage.matrix` (which is always the
-    /// identity matrix unless explicitly set from ActionScript)
+    /// identity matrix unless explicitly set from `ActionScript`)
     viewport_matrix: Cell<Matrix>,
 
     /// Matrix used for rendering the letterbox.
@@ -110,7 +110,7 @@ pub struct StageData<'gc> {
     /// The quality settings of the stage.
     quality: Cell<StageQuality>,
 
-    /// The dimensions of the stage, as reported to ActionScript.
+    /// The dimensions of the stage, as reported to `ActionScript`.
     stage_size: Cell<(u32, u32)>,
 
     /// The scale mode of the stage.
@@ -619,7 +619,7 @@ impl<'gc> Stage<'gc> {
     /// This differs from rendering the stage directly, because it takes into
     /// account the viewport matrix, the letterbox, etc.
     ///
-    /// You can easily observe the difference between render_viewport and render
+    /// You can easily observe the difference between `render_viewport` and render
     /// in FP by checking which stuff can be rendered using `BitmapData.draw`.
     pub fn render_viewport(self, context: &mut RenderContext<'_, 'gc>) {
         context.transform_stack.push(&Transform {
@@ -802,7 +802,7 @@ impl<'gc> Stage<'gc> {
         self.0.focus_tracker
     }
 
-    /// Updates the status of all the Stage3Ds.
+    /// Updates the status of all the `Stage3Ds`.
     ///
     /// If any of them have requested a context, they will create one and set
     /// it on themselves.

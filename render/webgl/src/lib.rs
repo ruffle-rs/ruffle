@@ -113,13 +113,13 @@ impl From<TessVertex> for Vertex {
 }
 
 pub struct WebGlRenderBackend {
-    /// WebGL1 context
+    /// `WebGL1` context
     gl: Gl,
 
     // WebGL2 context, if available.
     gl2: Option<Gl2>,
 
-    /// In WebGL1, VAOs are only available as an extension.
+    /// In `WebGL1`, VAOs are only available as an extension.
     vao_ext: OesVertexArrayObject,
 
     // The frame buffers used for resolving MSAA.

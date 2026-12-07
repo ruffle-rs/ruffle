@@ -42,7 +42,7 @@ impl<'a> Value<'a> {
     /// Strings are yielded as byte arrays, as there is no guidance in the FLV
     /// specification as to how they are to be decoded.
     ///
-    /// data_size is the size of the entire script data structure.
+    /// `data_size` is the size of the entire script data structure.
     pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let value_type = reader.read_u8()?;
 
@@ -100,7 +100,7 @@ impl<'a> Value<'a> {
     }
 }
 
-/// An individual object in a ScriptData tag.
+/// An individual object in a `ScriptData` tag.
 ///
 /// This corresponds to both the `SCRIPTDATAOBJECT` and `SCRIPTDATAVARIABLE`
 /// structures as defined in the FLV specification. These structures are

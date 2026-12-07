@@ -233,7 +233,7 @@ pub fn prepend_scale<'gc>(
 
 /// Implements `Matrix3D.appendRotation`.
 ///
-/// Based on OpenFL: https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx
+/// Based on `OpenFL`: <https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx>
 pub fn append_rotation<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
@@ -688,7 +688,7 @@ pub fn invert<'gc>(
 
 /// Implements `Matrix3D.recompose`.
 ///
-/// Based on OpenFL: https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx#L1437
+/// Based on `OpenFL`: <https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx#L1437>
 pub fn recompose<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
@@ -788,7 +788,7 @@ pub fn recompose<'gc>(
 
 /// Implements `Matrix3D.decompose`.
 ///
-/// Based on OpenFL: https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx#L437
+/// Based on `OpenFL`: <https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx#L437>
 pub fn decompose<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,

@@ -76,7 +76,7 @@ pub struct Activation<'a, 'gc: 'a> {
     /// or the interpreter is used. Most methods are executed in "JIT mode", but
     /// in some cases "interpreter mode" is used instead: for example, script
     /// initializers always execute in "interpreter mode". We keep track of
-    /// whether the current method would be interpreted or JITted in this flag.
+    /// whether the current method would be interpreted or `JITted` in this flag.
     /// See `MethodData.is_interpreted` for more information.
     is_interpreter: bool,
 
@@ -332,7 +332,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Construct an activation for the execution of a particular bytecode
     /// method.
-    /// NOTE: this is intended to be used immediately after from_nothing(),
+    /// NOTE: this is intended to be used immediately after `from_nothing()`,
     /// as a more efficient replacement for direct `Activation::from_method()`
     #[expect(clippy::too_many_arguments)]
     pub fn init_from_method(
@@ -460,7 +460,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Returns whether this Activation is running in "interpreter mode" as
     /// opposed to "JIT mode". Note that these modes do not actually correspond
-    /// to whether the method is being interpreted or JITted.
+    /// to whether the method is being interpreted or `JITted`.
     pub fn is_interpreter(&self) -> bool {
         self.is_interpreter
     }
@@ -480,7 +480,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         self.outer = new_outer;
     }
 
-    /// Creates a new ScopeChain by chaining the current state of this
+    /// Creates a new `ScopeChain` by chaining the current state of this
     /// activation's scope stack with the outer scope.
     pub fn create_scopechain(&self) -> ScopeChain<'gc> {
         self.outer.chain(self.gc(), self.scope_frame())

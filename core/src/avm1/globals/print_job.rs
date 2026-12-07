@@ -1,4 +1,4 @@
-//! PrintJob object
+//! `PrintJob` object
 
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;

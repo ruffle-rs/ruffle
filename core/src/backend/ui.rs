@@ -14,7 +14,7 @@ pub type FullscreenError = Cow<'static, str>;
 pub static US_ENGLISH: LanguageIdentifier = langid!("en-US");
 
 pub enum FontDefinition<'a> {
-    /// A singular DefineFont tag extracted from a swf.
+    /// A singular `DefineFont` tag extracted from a swf.
     SwfTag(swf::Font<'a>, &'static swf::Encoding),
 
     /// A font contained in an external file, such as a ttf.
@@ -42,9 +42,9 @@ pub struct FileFilter {
     /// A semicolon ';' delimited list of acceptable windows file extensions that can be selected
     /// in this category, with a */wildcard before each extension
     pub extensions: String,
-    /// A semicolon ';' delimited list of acceptable MacOs file extensions that can be selected in
+    /// A semicolon ';' delimited list of acceptable `MacOs` file extensions that can be selected in
     /// this category, with a */wildcard before each extension
-    /// Note that a list of file filters will either all have Some(_) mac_type or all will have None
+    /// Note that a list of file filters will either all have Some(_) `mac_type` or all will have None
     pub mac_type: Option<String>,
 }
 
@@ -76,7 +76,7 @@ pub trait FileDialogSelection: Any {
     }
     fn contents(&self) -> &[u8];
     /// Write the given data to the chosen file and refresh any internal metadata.
-    /// Any future calls to other functions (such as [FileDialogSelection::size]) will reflect
+    /// Any future calls to other functions (such as [`FileDialogSelection::size`]) will reflect
     /// the state at the time of the last refresh
     fn write_and_refresh(&mut self, data: &[u8]);
 }
@@ -210,7 +210,7 @@ pub enum MouseCursor {
     Grab,
 }
 
-/// UiBackend that does nothing.
+/// `UiBackend` that does nothing.
 pub struct NullUiBackend {}
 
 impl NullUiBackend {

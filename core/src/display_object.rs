@@ -115,7 +115,7 @@ pub struct BitmapCache {
 }
 
 impl BitmapCache {
-    /// Forcefully make this BitmapCache invalid and require regeneration.
+    /// Forcefully make this `BitmapCache` invalid and require regeneration.
     /// This should be used for changes that aren't automatically detected, such as children.
     pub fn make_dirty(&mut self) {
         // Setting the old transform to something invalid is a cheap way of making it invalid,
@@ -308,11 +308,11 @@ pub struct DisplayObjectBase<'gc> {
     flags: Cell<DisplayObjectFlags>,
 
     /// The 'internal' scroll rect used for rendering and methods like 'localToGlobal'.
-    /// This is updated from 'pre_render'
+    /// This is updated from '`pre_render`'
     scroll_rect: Cell<Option<Rectangle<Twips>>>,
 
-    /// The 'next' scroll rect, which we will copy to 'scroll_rect' from 'pre_render'.
-    /// This is used by the ActionScript 'DisplayObject.scrollRect' getter, which sees
+    /// The 'next' scroll rect, which we will copy to '`scroll_rect`' from '`pre_render`'.
+    /// This is used by the `ActionScript` 'DisplayObject.scrollRect' getter, which sees
     /// changes immediately (without needing wait for a render)
     next_scroll_rect: Cell<Rectangle<Twips>>,
 
@@ -933,14 +933,14 @@ impl<'gc> DisplayObjectBase<'gc> {
 /// In most cases `BoundsMode::Engine` should be used.
 #[derive(Copy, Clone, Debug)]
 pub enum BoundsMode {
-    /// The bounds visible on the stage (e.g. takes MorphShape ratio into
+    /// The bounds visible on the stage (e.g. takes `MorphShape` ratio into
     /// account). Used for hit testing and rendering.
     Engine,
 
-    /// The bounds returned by ActionScript (e.g. doesn't take MorphShape
+    /// The bounds returned by `ActionScript` (e.g. doesn't take `MorphShape`
     /// ratio into account - always uses ratio 0 AKA start shape).
-    /// This is used in AVM1 in MovieClip::getBounds(), getRect(), _width, _height, hitTest (object)
-    /// Used in AVM2 in DO::getBounds(), width, height, hitTestObject()
+    /// This is used in AVM1 in `MovieClip::getBounds()`, `getRect()`, _width, _height, hitTest (object)
+    /// Used in AVM2 in `DO::getBounds()`, width, height, `hitTestObject()`
     /// Used in both AVM1 and AVM2 for Transform.pixelBounds.
     Script,
 
@@ -1332,13 +1332,13 @@ pub trait TDisplayObject<'gc>:
         Gc::as_ptr(self.base()).cast()
     }
 
-    /// The `SCALE_ROTATION_CACHED` flag should only be set in SWFv5+.
-    /// So scaling/rotation values always have to get recalculated from the matrix in SWFv4.
+    /// The `SCALE_ROTATION_CACHED` flag should only be set in `SWFv5`+.
+    /// So scaling/rotation values always have to get recalculated from the matrix in `SWFv4`.
     /// SWF version 0 means non-SWF content (a loaded image); since loading images requires
-    /// `loadMovie` (SWFv5+) or `MovieClipLoader` (SWFv6+), this can't occur in a SWFv4 context.
+    /// `loadMovie` (`SWFv5`+) or `MovieClipLoader` (`SWFv6`+), this can't occur in a `SWFv4` context.
     /// Therefore, loaded images are supposed to work the way SWF >= 5 movies do in this regard,
-    /// but the SWF version of the MovieClips created for loaded images can't inherit their
-    /// version from the loading movie - they have to be reported as -1 to ActionScript.
+    /// but the SWF version of the `MovieClips` created for loaded images can't inherit their
+    /// version from the loading movie - they have to be reported as -1 to `ActionScript`.
     #[no_dynamic]
     fn set_scale_rotation_cached(self) {
         if self.swf_version() == 0 || self.swf_version() >= 5 {
@@ -1359,17 +1359,17 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The untransformed inherent bounding box of this object.
-    /// These bounds do **not** include child DisplayObjects.
+    /// These bounds do **not** include child `DisplayObjects`.
     /// To get the bounds including children, use `bounds`, `local_bounds`, or `world_bounds`.
     ///
     /// The `mode` parameter indicates which kind of bounds to return:
     /// - `BoundsMode::Engine`: Actual visual bounds (for hit testing, rendering)
-    /// - `BoundsMode::Script`: Bounds as reported by ActionScript (some objects like MorphShape
+    /// - `BoundsMode::Script`: Bounds as reported by `ActionScript` (some objects like `MorphShape`
     ///   always return the start shape's bounds)
     ///
     /// Implementors must override this method.
-    /// Leaf DisplayObjects should return their bounds.
-    /// Composite DisplayObjects that only contain children should return `Default::default()`
+    /// Leaf `DisplayObjects` should return their bounds.
+    /// Composite `DisplayObjects` that only contain children should return `Default::default()`
     fn self_bounds(self, mode: BoundsMode) -> Rectangle<Twips>;
 
     /// The untransformed bounding box of this object including children.
@@ -1606,13 +1606,13 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The `x` position in pixels of this display object in local space.
-    /// Returned by the `_x`/`x` ActionScript properties.
+    /// Returned by the `_x`/`x` `ActionScript` properties.
     fn x(self) -> Twips {
         self.base().x()
     }
 
     /// Sets the `x` position in pixels of this display object in local space.
-    /// Set by the `_x`/`x` ActionScript properties.
+    /// Set by the `_x`/`x` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     fn set_x(self, x: Twips) {
         if self.base().set_x(x)
@@ -1625,13 +1625,13 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The `y` position in pixels of this display object in local space.
-    /// Returned by the `_y`/`y` ActionScript properties.
+    /// Returned by the `_y`/`y` `ActionScript` properties.
     fn y(self) -> Twips {
         self.base().y()
     }
 
     /// Sets the `y` position in pixels of this display object in local space.
-    /// Set by the `_y`/`y` ActionScript properties.
+    /// Set by the `_y`/`y` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     fn set_y(self, y: Twips) {
         if self.base().set_y(y)
@@ -1644,13 +1644,13 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The `z` position in local space.
-    /// Returned by the `z` ActionScript properties.
+    /// Returned by the `z` `ActionScript` properties.
     fn z(self) -> f64 {
         self.base().z()
     }
 
     /// Sets the `z` position of this display object in local space.
-    /// Set by the `z` ActionScript properties.
+    /// Set by the `z` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     fn set_z(self, z: f64) {
         if self.base().set_z(z)
@@ -1663,7 +1663,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The rotation in degrees this display object in local space.
-    /// Returned by the `_rotation`/`rotation` ActionScript properties.
+    /// Returned by the `_rotation`/`rotation` `ActionScript` properties.
     #[no_dynamic]
     fn rotation(self) -> Degrees {
         let degrees = self.base().rotation();
@@ -1672,7 +1672,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Sets the rotation in degrees this display object in local space.
-    /// Set by the `_rotation`/`rotation` ActionScript properties.
+    /// Set by the `_rotation`/`rotation` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     #[no_dynamic]
     fn set_rotation(self, radians: Degrees) {
@@ -1687,7 +1687,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The X axis scale for this display object in local space.
-    /// Returned by the `_xscale`/`scaleX` ActionScript properties.
+    /// Returned by the `_xscale`/`scaleX` `ActionScript` properties.
     #[no_dynamic]
     fn scale_x(self) -> Percent {
         let percent = self.base().scale_x();
@@ -1696,7 +1696,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Sets the X axis scale for this display object in local space.
-    /// Set by the `_xscale`/`scaleX` ActionScript properties.
+    /// Set by the `_xscale`/`scaleX` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     #[no_dynamic]
     fn set_scale_x(self, value: Percent) {
@@ -1711,7 +1711,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// The Y axis scale for this display object in local space.
-    /// Returned by the `_yscale`/`scaleY` ActionScript properties.
+    /// Returned by the `_yscale`/`scaleY` `ActionScript` properties.
     #[no_dynamic]
     fn scale_y(self) -> Percent {
         let percent = self.base().scale_y();
@@ -1720,7 +1720,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Sets the Y axis scale for this display object in local space.
-    /// Returned by the `_yscale`/`scaleY` ActionScript properties.
+    /// Returned by the `_yscale`/`scaleY` `ActionScript` properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     #[no_dynamic]
     fn set_scale_y(self, value: Percent) {
@@ -1735,14 +1735,14 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Gets the pixel width of the AABB containing this display object in local space.
-    /// Returned by the ActionScript `_width`/`width` properties.
+    /// Returned by the `ActionScript` `_width`/`width` properties.
     fn width(self) -> f64 {
         self.local_bounds(BoundsMode::Script).width().to_pixels()
     }
 
     /// Sets the pixel width of this display object in local space.
     /// The width is based on the AABB of the object.
-    /// Set by the ActionScript `_width`/`width` properties.
+    /// Set by the `ActionScript` `_width`/`width` properties.
     /// This does odd things on rotated clips to match the behavior of Flash.
     fn set_width(self, _context: &mut UpdateContext<'gc>, value: f64) {
         let object_bounds = self.bounds(BoundsMode::Script);
@@ -1783,13 +1783,13 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Gets the pixel height of the AABB containing this display object in local space.
-    /// Returned by the ActionScript `_height`/`height` properties.
+    /// Returned by the `ActionScript` `_height`/`height` properties.
     fn height(self) -> f64 {
         self.local_bounds(BoundsMode::Script).height().to_pixels()
     }
 
     /// Sets the pixel height of this display object in local space.
-    /// Set by the ActionScript `_height`/`height` properties.
+    /// Set by the `ActionScript` `_height`/`height` properties.
     /// This does odd things on rotated clips to match the behavior of Flash.
     fn set_height(self, _context: &mut UpdateContext<'gc>, value: f64) {
         let object_bounds = self.bounds(BoundsMode::Script);
@@ -1845,7 +1845,7 @@ pub trait TDisplayObject<'gc>:
 
     /// The opacity of this display object.
     /// 1 is fully opaque.
-    /// Returned by the `_alpha`/`alpha` ActionScript properties.
+    /// Returned by the `_alpha`/`alpha` `ActionScript` properties.
     #[no_dynamic]
     fn alpha(self) -> f64 {
         self.base().alpha()
@@ -1853,7 +1853,7 @@ pub trait TDisplayObject<'gc>:
 
     /// Sets the opacity of this display object.
     /// 1 is fully opaque.
-    /// Set by the `_alpha`/`alpha` ActionScript properties.
+    /// Set by the `_alpha`/`alpha` `ActionScript` properties.
     /// This invalidates any cacheAsBitmap automatically.
     #[no_dynamic]
     fn set_alpha(self, value: f64) {
@@ -1976,7 +1976,7 @@ pub trait TDisplayObject<'gc>:
     ///
     /// This version of the function implements the concept of parenthood as
     /// seen in AVM1. Notably, it disallows access to the `Stage` and to
-    /// non-AVM1 DisplayObjects; for an unfiltered concept of parent,
+    /// non-AVM1 `DisplayObjects`; for an unfiltered concept of parent,
     /// use the `parent` method.
     #[no_dynamic]
     fn avm1_parent(self) -> Option<DisplayObject<'gc>> {
@@ -2120,7 +2120,7 @@ pub trait TDisplayObject<'gc>:
 
     /// Whether this display object is visible.
     /// Invisible objects are not rendered, but otherwise continue to exist normally.
-    /// Returned by the `_visible`/`visible` ActionScript properties.
+    /// Returned by the `_visible`/`visible` `ActionScript` properties.
     #[no_dynamic]
     fn visible(self) -> bool {
         self.base().visible()
@@ -2128,7 +2128,7 @@ pub trait TDisplayObject<'gc>:
 
     /// Sets whether this display object will be visible.
     /// Invisible objects are not rendered, but otherwise continue to exist normally.
-    /// Returned by the `_visible`/`visible` ActionScript properties.
+    /// Returned by the `_visible`/`visible` `ActionScript` properties.
     #[no_dynamic]
     fn set_visible(self, context: &mut UpdateContext<'gc>, value: bool) {
         if self.base().set_visible(value)
@@ -2228,27 +2228,27 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Whether this display object is used as the _root of itself and its children.
-    /// Returned by the `_lockroot` ActionScript property.
+    /// Returned by the `_lockroot` `ActionScript` property.
     #[no_dynamic]
     fn lock_root(self) -> bool {
         self.base().lock_root()
     }
 
     /// Sets whether this display object is used as the _root of itself and its children.
-    /// Returned by the `_lockroot` ActionScript property.
+    /// Returned by the `_lockroot` `ActionScript` property.
     #[no_dynamic]
     fn set_lock_root(self, value: bool) {
         self.base().set_lock_root(value);
     }
 
-    /// Whether this display object has been transformed by ActionScript.
+    /// Whether this display object has been transformed by `ActionScript`.
     /// When this flag is set, changes from SWF `PlaceObject` tags are ignored.
     #[no_dynamic]
     fn transformed_by_script(self) -> bool {
         self.base().transformed_by_script()
     }
 
-    /// Sets whether this display object has been transformed by ActionScript.
+    /// Sets whether this display object has been transformed by `ActionScript`.
     /// When this flag is set, changes from SWF `PlaceObject` tags are ignored.
     #[no_dynamic]
     fn set_transformed_by_script(self, value: bool) {
@@ -2256,7 +2256,7 @@ pub trait TDisplayObject<'gc>:
     }
 
     /// Whether this display object prefers to be cached into a bitmap rendering.
-    /// This is the PlaceObject `cacheAsBitmap` flag - and may be overridden if filters are applied.
+    /// This is the `PlaceObject` `cacheAsBitmap` flag - and may be overridden if filters are applied.
     /// Consider `is_bitmap_cached` for if a bitmap cache is actually in use.
     #[no_dynamic]
     fn is_bitmap_cached_preference(self) -> bool {
@@ -2288,19 +2288,19 @@ pub trait TDisplayObject<'gc>:
         self.base().set_has_scroll_rect(value)
     }
 
-    /// Whether this display object has been created by ActionScript 1/2.
+    /// Whether this display object has been created by `ActionScript` 1/2.
     #[no_dynamic]
     fn placed_by_avm1_script(self) -> bool {
         self.base().placed_by_avm1_script()
     }
 
-    /// Sets whether this display object has been created by ActionScript 1/2.
+    /// Sets whether this display object has been created by `ActionScript` 1/2.
     #[no_dynamic]
     fn set_placed_by_avm1_script(self, value: bool) {
         self.base().set_placed_by_avm1_script(value);
     }
 
-    /// Whether this display object has been created by ActionScript 3.
+    /// Whether this display object has been created by `ActionScript` 3.
     /// When this flag is set, changes from SWF `RemoveObject` tags are
     /// ignored.
     #[no_dynamic]
@@ -2399,15 +2399,15 @@ pub trait TDisplayObject<'gc>:
     /// To be called when an AVM2 display object has finished being constructed.
     ///
     /// This function must be called once and ONLY once, after the object's
-    /// AVM2 side has been constructed. Typically, this is in construct_frame,
+    /// AVM2 side has been constructed. Typically, this is in `construct_frame`,
     /// unless your object needs to construct itself earlier or later. When
     /// this function is called on the child, it will fire its add events and,
     /// if possible, set a named property on the parent matching the name of
     /// the object.
     ///
     /// This still needs to be called for objects placed by AVM2, since we
-    /// need to stop the underlying MovieClip if the constructed class
-    /// does not extend MovieClip.
+    /// need to stop the underlying `MovieClip` if the constructed class
+    /// does not extend `MovieClip`.
     ///
     /// Since we construct AVM2 display objects after they are allocated and
     /// placed on the render list, these steps have to be done by the child
@@ -2602,7 +2602,7 @@ pub trait TDisplayObject<'gc>:
         }
     }
 
-    /// Called when this object should be replaced by a PlaceObject tag.
+    /// Called when this object should be replaced by a `PlaceObject` tag.
     fn replace_with(self, _context: &mut UpdateContext<'gc>, _id: CharacterId) {
         // Noop for most symbols; only shapes can replace their innards with another Graphic.
     }
@@ -2737,7 +2737,7 @@ pub trait TDisplayObject<'gc>:
         root
     }
 
-    /// Obtain the top-most Stage or LoaderDisplay object of the display tree hierarchy, for use in mixed AVM.
+    /// Obtain the top-most Stage or `LoaderDisplay` object of the display tree hierarchy, for use in mixed AVM.
     #[no_dynamic]
     fn avm1_stage(self) -> DisplayObject<'gc> {
         let mut root = self;
@@ -2784,7 +2784,7 @@ pub trait TDisplayObject<'gc>:
     ///
     /// This implements the AVM2 concept of `stage`. Notably, it deliberately
     /// will fail to locate the current player's stage for objects that are not
-    /// rooted to the DisplayObject hierarchy correctly. If you just want to
+    /// rooted to the `DisplayObject` hierarchy correctly. If you just want to
     /// access the current player's stage, grab it from the context.
     #[no_dynamic]
     fn avm2_stage(self, _context: &UpdateContext<'gc>) -> Option<DisplayObject<'gc>> {
@@ -2992,11 +2992,11 @@ bitflags! {
         /// Whether the `_xscale`, `_yscale` and `_rotation` of the object have been calculated and cached.
         const SCALE_ROTATION_CACHED    = 1 << 2;
 
-        /// Whether this object has been transformed by ActionScript.
+        /// Whether this object has been transformed by `ActionScript`.
         /// When this flag is set, changes from SWF `PlaceObject` tags are ignored.
         const TRANSFORMED_BY_SCRIPT    = 1 << 3;
 
-        /// Whether this object has been placed in a container by ActionScript 3.
+        /// Whether this object has been placed in a container by `ActionScript 3`.
         /// When this flag is set, changes from SWF `RemoveObject` tags are ignored.
         // TODO [KJ] Can we repurpose it to cover PLACED_BY_AVM1_SCRIPT too?
         const PLACED_BY_AVM2_SCRIPT    = 1 << 4;
@@ -3024,7 +3024,7 @@ bitflags! {
 
         /// Flag set when we should skip running our next 'enterFrame'
         /// for ourself and our children.
-        /// This is set for objects constructed from ActionScript,
+        /// This is set for objects constructed from `ActionScript`,
         /// which are observed to lag behind objects placed by the timeline
         /// (even if they are both placed in the same frame)
         const SKIP_NEXT_ENTER_FRAME    = 1 << 11;
@@ -3065,19 +3065,19 @@ bitflags! {
 
 bitflags! {
     /// Defines how hit testing should be performed.
-    /// Used for mouse picking and ActionScript's hitTestClip functions.
+    /// Used for mouse picking and `ActionScript`'s hitTestClip functions.
     #[derive(Clone, Copy)]
     pub struct HitTestOptions: u8 {
         /// Ignore objects used as masks (setMask / clipDepth).
         const SKIP_MASK = 1 << 0;
 
-        /// Ignore objects with the ActionScript's visibility flag turned off.
+        /// Ignore objects with the `ActionScript`'s visibility flag turned off.
         const SKIP_INVISIBLE = 1 << 1;
 
         /// Check only the specified object. Ignore any children of that object.
         const SKIP_CHILDREN = 1 << 2;
 
-        /// The options used for `hitTest` calls in ActionScript.
+        /// The options used for `hitTest` calls in `ActionScript`.
         const AVM_HIT_TEST = Self::SKIP_MASK.bits();
 
         /// The options used for mouse picking, such as clicking on buttons.
@@ -3085,7 +3085,7 @@ bitflags! {
     }
 }
 
-/// A binding from a property of an AVM1 StageObject to an EditText text field.
+/// A binding from a property of an AVM1 `StageObject` to an `EditText` text field.
 #[derive(Copy, Clone, Collect)]
 #[collect(no_drop)]
 pub struct Avm1TextFieldBinding<'gc> {
@@ -3141,7 +3141,7 @@ impl<'gc> Avm1TextFieldBinding<'gc> {
     }
 }
 
-/// Represents the sound transform of sounds played inside a Flash MovieClip.
+/// Represents the sound transform of sounds played inside a Flash `MovieClip`.
 /// Every value is a percentage (0-100), but out of range values are allowed.
 /// In AVM1, this is returned by `Sound.getTransform`.
 /// In AVM2, this is returned by `Sprite.soundTransform`.
@@ -3157,7 +3157,7 @@ pub struct SoundTransform {
 impl SoundTransform {
     pub const MAX_VOLUME: i32 = 100;
 
-    /// Applies another SoundTransform on top of this SoundTransform.
+    /// Applies another `SoundTransform` on top of this `SoundTransform`.
     #[must_use]
     pub fn concat(mut self, other: SoundTransform) -> SoundTransform {
         const MAX_VOLUME: i64 = SoundTransform::MAX_VOLUME as i64;

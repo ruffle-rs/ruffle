@@ -288,10 +288,10 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     }
 
     /// Get a dynamic property on this Object by name. This is like
-    /// `get_property_local`, but it skips dynamic-dispatch TObject logic
-    /// and always gets a dynamic property on the base ScriptObject. If the
+    /// `get_property_local`, but it skips dynamic-dispatch `TObject` logic
+    /// and always gets a dynamic property on the base `ScriptObject`. If the
     /// object is sealed, or the dynamic property does not exist on the
-    /// ScriptObject, this returns `None`.
+    /// `ScriptObject`, this returns `None`.
     #[no_dynamic]
     fn get_dynamic_property(self, local_name: AvmString<'gc>) -> Option<Value<'gc>> {
         use crate::avm2::object::script_object::maybe_int_property;
@@ -327,8 +327,8 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     }
 
     /// Set a dynamic property on this Object by name. This is like
-    /// `set_property_local`, but it skips dynamic-dispatch TObject logic
-    /// and always sets a dynamic property on the base ScriptObject.
+    /// `set_property_local`, but it skips dynamic-dispatch `TObject` logic
+    /// and always sets a dynamic property on the base `ScriptObject`.
     ///
     /// Note that calling this method on a non-dynamic (sealed) object will
     /// panic, as sealed objects cannot have dynamic properties set on them.
@@ -387,10 +387,10 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         result.call(activation, self_val, arguments)
     }
 
-    /// Delete a property by QName, after multiname resolution and all other
+    /// Delete a property by `QName`, after multiname resolution and all other
     /// considerations have been taken.
     ///
-    /// This required method is only intended to be called by other TObject
+    /// This required method is only intended to be called by other `TObject`
     /// methods.
     fn delete_property_local(
         self,
@@ -403,8 +403,8 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     }
 
     /// Delete a dynamic property on this Object by name. This is like
-    /// `delete_property_local`, but it skips dynamic-dispatch TObject logic
-    /// and always tries to delete a dynamic property on the base ScriptObject.
+    /// `delete_property_local`, but it skips dynamic-dispatch `TObject` logic
+    /// and always tries to delete a dynamic property on the base `ScriptObject`.
     ///
     /// This method will panic when called on a non-dynamic (sealed) object, as
     /// sealed objects don't have dynamic properties to delete anyway.
@@ -481,7 +481,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         self.base().has_own_property(name)
     }
 
-    /// Same as has_own_property, but constructs a public Multiname for you.
+    /// Same as `has_own_property`, but constructs a public Multiname for you.
     fn has_own_property_string(
         self,
         name: AvmString<'gc>,

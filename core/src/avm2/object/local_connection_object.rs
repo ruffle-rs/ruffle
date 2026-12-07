@@ -16,7 +16,7 @@ use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
 use std::cell::RefCell;
 
-/// A class instance allocator that allocates LocalConnection objects.
+/// A class instance allocator that allocates `LocalConnection` objects.
 pub fn local_connection_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

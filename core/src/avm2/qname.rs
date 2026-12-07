@@ -13,7 +13,7 @@ use super::Multiname;
 use super::api_version::ApiVersion;
 
 /// Qualified name.
-/// NOTE: this struct doesn't actually directly correspond to an AVM2 QName concept.
+/// NOTE: this struct doesn't actually directly correspond to an AVM2 `QName` concept.
 /// Currently, we mostly use this struct simply to wrap a name+namespace pair,
 /// and try to reduce its future use if possible.
 #[derive(Clone, Copy, Collect)]
@@ -78,9 +78,9 @@ impl<'gc> QName<'gc> {
     /// Constructs a `QName` from a fully qualified name.
     ///
     /// A fully qualified name can be any of the following formats:
-    /// NAMESPACE::LOCAL_NAME
-    /// NAMESPACE.LOCAL_NAME (Where the LAST dot is used to split the namespace & local_name)
-    /// LOCAL_NAME (Use the public namespace)
+    /// `NAMESPACE::LOCAL_NAME`
+    /// `NAMESPACE.LOCAL_NAME` (Where the LAST dot is used to split the namespace & `local_name`)
+    /// `LOCAL_NAME` (Use the public namespace)
     ///
     /// If no namespace is specified, the public namespace with the highest version
     /// will be used. Otherwise, the namespace with the root API version will be
@@ -160,7 +160,7 @@ impl<'gc> QName<'gc> {
         self.ns
     }
 
-    /// Get the string value of this QName, including the namespace URI.
+    /// Get the string value of this `QName`, including the namespace URI.
     pub fn as_uri(&self, mc: &Mutation<'gc>) -> AvmString<'gc> {
         let ns_uri = self.ns.as_uri_opt();
         let ns = match &ns_uri {

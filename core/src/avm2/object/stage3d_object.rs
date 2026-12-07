@@ -1,4 +1,4 @@
-//! Object representation for Stage3D objects
+//! Object representation for `Stage3D` objects
 
 use crate::avm2::Avm2;
 use crate::avm2::object::script_object::ScriptObjectData;
@@ -114,7 +114,7 @@ pub struct Stage3DObjectData<'gc> {
     /// Base script object
     base: ScriptObjectData<'gc>,
 
-    /// The state context3D object associated with this Stage3D object.
+    /// The state context3D object associated with this `Stage3D` object.
     context3d_status: Lock<Context3DStatus<'gc>>,
 
     visible: Cell<bool>,

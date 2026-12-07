@@ -1,4 +1,4 @@
-//! ActionScript Virtual Machine 1 (AS1 & AS2) support.
+//! `ActionScript` Virtual Machine 1 (AS1 & AS2) support.
 
 #[cfg(test)]
 #[macro_use]

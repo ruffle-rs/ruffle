@@ -12,7 +12,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::{Cell, RefCell};
 
-/// A class instance allocator that allocates SoundChannel objects.
+/// A class instance allocator that allocates `SoundChannel` objects.
 pub fn sound_channel_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,
@@ -74,7 +74,7 @@ pub enum SoundChannelData {
 }
 
 impl<'gc> SoundChannelObject<'gc> {
-    /// Create an empty SoundChannel instance.
+    /// Create an empty `SoundChannel` instance.
     pub fn empty(activation: &mut Activation<'_, 'gc>) -> Self {
         let class = activation.avm2().classes().soundchannel;
         let base = ScriptObjectData::new(class);

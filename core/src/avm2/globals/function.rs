@@ -11,7 +11,7 @@ use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 
 /// Create a dummy function using Function.createDummyFunction. The Function class
-/// must be stored properly in SystemClasses; otherwise, this method will panic.
+/// must be stored properly in `SystemClasses`; otherwise, this method will panic.
 fn create_dummy_function<'gc>(activation: &mut Activation<'_, 'gc>) -> FunctionObject<'gc> {
     let function_class = activation.avm2().classes().function;
 
@@ -29,7 +29,7 @@ fn create_dummy_function<'gc>(activation: &mut Activation<'_, 'gc>) -> FunctionO
 }
 
 /// Implements `Function`'s custom constructor.
-/// This is used when ActionScript manually calls 'new Function()',
+/// This is used when `ActionScript` manually calls 'new `Function()`',
 /// which produces a dummy function that just returns `Value::Undefined`
 /// when called.
 pub fn function_constructor<'gc>(

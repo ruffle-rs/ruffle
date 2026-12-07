@@ -48,12 +48,12 @@ pub struct H264Decoder {
     /// How many bytes are used to store the length of the NALU (1, 2, 3, or 4).
     length_size: u8,
 
-    /// The WebCodecs decoder object.
+    /// The `WebCodecs` decoder object.
     decoder: WebVideoDecoder,
 
-    /// The decoder output callback writes this, and the decode_frame method reads it.
+    /// The decoder output callback writes this, and the `decode_frame` method reads it.
     ///
-    /// This in itself results in one frame of delay (because we can't block decode_frame
+    /// This in itself results in one frame of delay (because we can't block `decode_frame`
     /// until the callback is invoked), but it shouldn't matter in practice.
     last_frame: Rc<RefCell<LastFrame>>,
 
@@ -75,7 +75,7 @@ impl H264Decoder {
     /// `extradata` should hold "AVCC (MP4) format" decoder configuration, including PPS and SPS.
     /// Make sure it has any start code emulation prevention "three bytes" removed.
     ///
-    /// The log_subscriber is needed so that we have proper logging from within the callbacks.
+    /// The `log_subscriber` is needed so that we have proper logging from within the callbacks.
     pub fn new(log_subscriber: Arc<Layered<WASMLayer, Registry>>) -> Result<Self, Error> {
         let last_frame = Rc::new(RefCell::new(LastFrame {
             status: Err(Error::DecoderNoOutputFrame),

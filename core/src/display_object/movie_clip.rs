@@ -79,24 +79,24 @@ enum NextFrame {
 }
 
 /// A movie clip is a display object with its own timeline that runs independently of the root timeline.
-/// The SWF19 spec calls this "Sprite" and the SWF tag defines it is "DefineSprite".
-/// However, in AVM2, Sprite is a separate display object, and MovieClip is a subclass of Sprite.
+/// The SWF19 spec calls this "Sprite" and the SWF tag defines it is "`DefineSprite`".
+/// However, in AVM2, Sprite is a separate display object, and `MovieClip` is a subclass of Sprite.
 ///
 /// (SWF19 pp. 201-203)
 ///
-/// # MovieClip States
-/// A MovieClip can be in different states.
-/// The state of a MovieClip consists of the values of all properties and the results of some getter
-/// functions of the MovieClip.
+/// # `MovieClip` States
+/// A `MovieClip` can be in different states.
+/// The state of a `MovieClip` consists of the values of all properties and the results of some getter
+/// functions of the `MovieClip`.
 /// Most of these states are inaccessible in AVM2.
 ///
-/// The states a MovieClip can be in are the following:
+/// The states a `MovieClip` can be in are the following:
 ///
 /// ## Default State
-/// This is the default state a MovieClip is in after it's created (in AVM1 with createEmptyMovieClip).
+/// This is the default state a `MovieClip` is in after it's created (in AVM1 with createEmptyMovieClip).
 ///
 /// ## Initial Loading State
-/// This state is entered when FP / Ruffle try to load the MovieClip. As soon as FP / Ruffle either
+/// This state is entered when FP / Ruffle try to load the `MovieClip`. As soon as FP / Ruffle either
 /// load the first frame of the SWF or realise the movie can't be loaded, a different state is
 /// entered.
 ///
@@ -120,11 +120,11 @@ enum NextFrame {
 /// This state is entered on the next frame after the movie has been unloaded.
 ///
 /// ## States in AVM2
-/// In AVM2, only the success state is accessible to the ActionScript code. The Ruffle MovieClip
+/// In AVM2, only the success state is accessible to the `ActionScript` code. The Ruffle `MovieClip`
 /// can still be in the default state, initial loading state and error state, however it is only
-/// passed to the code (via the ActionScript Loader) after it has reached the success state. If
-/// an image is loaded in AVM2, the ActionScript code doesn't get any MovieClip object, even if
-/// the MovieClip exists in Ruffle and is in the image state.
+/// passed to the code (via the `ActionScript` Loader) after it has reached the success state. If
+/// an image is loaded in AVM2, the `ActionScript` code doesn't get any `MovieClip` object, even if
+/// the `MovieClip` exists in Ruffle and is in the image state.
 ///
 /// The unloaded state can only be reached in AVM1 through the unloadMovie function.
 #[derive(Clone, Collect, Copy)]
@@ -183,7 +183,7 @@ pub struct MovieClipData<'gc> {
 
     drop_target: Lock<Option<DisplayObject<'gc>>>,
 
-    /// A DisplayObject (doesn't need to be visible) to use for hit tests instead of this clip.
+    /// A `DisplayObject` (doesn't need to be visible) to use for hit tests instead of this clip.
     hit_area: Lock<Option<DisplayObject<'gc>>>,
 
     /// List of tags queued up for the current frame.
@@ -192,7 +192,7 @@ pub struct MovieClipData<'gc> {
     /// Attached audio (AVM1)
     attached_audio: Lock<Option<NetStream<'gc>>>,
 
-    /// The next MovieClip in the AVM1 execution list.
+    /// The next `MovieClip` in the AVM1 execution list.
     ///
     /// `None` in an AVM2 movie.
     next_avm1_clip: Lock<Option<MovieClip<'gc>>>,
@@ -363,7 +363,7 @@ impl<'gc> MovieClip<'gc> {
         Self(Gc::new(mc, (*self.0).clone()))
     }
 
-    /// Replace the current MovieClipData with a completely new movie.
+    /// Replace the current `MovieClipData` with a completely new movie.
     ///
     /// If no movie is provided, then the movie clip will be replaced with an
     /// empty movie of the same SWF version.
@@ -1166,7 +1166,7 @@ impl<'gc> MovieClip<'gc> {
             .and_then(|&v| v)
     }
 
-    /// This sets the current preload frame of this MovieClipto a given number (resulting
+    /// This sets the current preload frame of this `MovieClipto` a given number (resulting
     /// in the _framesloaded / framesLoaded property being the given number - 1).
     pub fn set_cur_preload_frame(self, cur_preload_frame: u16) {
         self.0
@@ -1177,7 +1177,7 @@ impl<'gc> MovieClip<'gc> {
             .set(cur_preload_frame);
     }
 
-    /// This sets the current frame of this MovieClip to a given number.
+    /// This sets the current frame of this `MovieClip` to a given number.
     pub fn set_current_frame(self, current_frame: FrameNumber) {
         self.0.current_frame.set(current_frame);
     }
@@ -1318,7 +1318,7 @@ impl<'gc> MovieClip<'gc> {
         self.0.clip_event_flags.get()
     }
 
-    /// Gets the clip events for this MovieClip.
+    /// Gets the clip events for this `MovieClip`.
     pub fn clip_actions(self) -> &'gc [ClipEventHandler] {
         match Gc::as_ref(self.0).clip_event_handlers.get() {
             Some(handlers) => handlers,
@@ -1326,9 +1326,9 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
-    /// Sets the clip actions (a.k.a. clip events) for this MovieClip.
+    /// Sets the clip actions (a.k.a. clip events) for this `MovieClip`.
     /// Clip actions are created in the Flash IDE by using the `onEnterFrame`
-    /// tag on a MovieClip instance.
+    /// tag on a `MovieClip` instance.
     pub fn init_clip_event_handlers(
         self,
         all_event_flags: ClipEventFlag,
@@ -2156,8 +2156,8 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
-    /// Called on an AVM1 MovieClip that has been loaded by AVM2 (i.e. a
-    /// mixed-AVM MovieClip) to create its AVM2-side `AVM1Movie` object.
+    /// Called on an AVM1 `MovieClip` that has been loaded by AVM2 (i.e. a
+    /// mixed-AVM `MovieClip`) to create its AVM2-side `AVM1Movie` object.
     pub fn set_avm1movie(self, context: &mut UpdateContext<'gc>) {
         let class_object = context.avm2.classes().avm1movie;
         let object = Avm2StageObject::for_display_object(context.gc(), self.into(), class_object);
@@ -2197,7 +2197,7 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
-    /// Handle a RemoveObject tag when running a goto action.
+    /// Handle a `RemoveObject` tag when running a goto action.
     #[inline]
     #[expect(clippy::too_many_arguments)]
     fn goto_remove_object<'a>(
@@ -2388,10 +2388,10 @@ impl<'gc> MovieClip<'gc> {
         unqueued
     }
 
-    /// This unloads the MovieClip.
+    /// This unloads the `MovieClip`.
     ///
-    /// This means that one frame after this method has been called, avm1_unload and
-    /// transform_to_unloaded_state get called and the MovieClip enters the unloaded
+    /// This means that one frame after this method has been called, `avm1_unload` and
+    /// `transform_to_unloaded_state` get called and the `MovieClip` enters the unloaded
     /// state in which some attributes have certain values.
     // TODO: Look at where avm1_unload gets called directly. Does Flash also execute these
     // calls with one frame delay? Does transform_to_unloaded_state need to get executed
@@ -2429,13 +2429,13 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
-    /// This makes the MovieClip enter the unloaded state in which some attributes have
+    /// This makes the `MovieClip` enter the unloaded state in which some attributes have
     /// certain values.
     /// An unloaded state movie stub which provides the correct values is created and
     /// loaded.
     ///
-    /// This happens if a MovieClip has been unloaded. The state is then changed one
-    /// frame after the command to unload the MovieClip has been read.
+    /// This happens if a `MovieClip` has been unloaded. The state is then changed one
+    /// frame after the command to unload the `MovieClip` has been read.
     fn transform_to_unloaded_state(self, context: &mut UpdateContext<'gc>) {
         let movie = if let Some(DisplayObject::MovieClip(parent_mc)) = self.parent() {
             let parent_movie = parent_mc.movie();
@@ -3432,7 +3432,7 @@ impl<'gc> MovieClipData<'gc> {
         self.shared.get().swf_data.len()
     }
 
-    /// Handles a PlaceObject tag when running a goto action.
+    /// Handles a `PlaceObject` tag when running a goto action.
     #[inline]
     fn goto_place_object<'a>(
         &self,
@@ -3483,8 +3483,8 @@ impl<'gc> MovieClipData<'gc> {
         }
     }
 
-    /// Fetch the avm1 constructor associated with this MovieClip by `Object.registerClass`.
-    /// Return `None` if this MovieClip isn't exported, or if no constructor is associated
+    /// Fetch the avm1 constructor associated with this `MovieClip` by `Object.registerClass`.
+    /// Return `None` if this `MovieClip` isn't exported, or if no constructor is associated
     /// to its symbol name.
     fn get_registered_avm1_constructor(
         &self,
@@ -4228,7 +4228,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         Ok(())
     }
 
-    /// Handles a DoAbc or DoAbc2 tag
+    /// Handles a `DoAbc` or `DoAbc2` tag
     #[inline]
     fn preload_bytecode_tag(
         &self,
@@ -4701,7 +4701,7 @@ struct MovieClipShared<'gc> {
     /// Used for looking up constructors registered with `Object.registerClass`.
     exported_name: Lock<Option<AvmString<'gc>>>,
     avm2_class: Lock<Option<Avm2ClassObject<'gc>>>,
-    /// Only set if this MovieClip is the root movie in an SWF
+    /// Only set if this `MovieClip` is the root movie in an SWF
     /// (either the root SWF initially loaded by the player,
     /// or an SWF dynamically loaded by `Loader`)
     ///
@@ -4826,11 +4826,11 @@ struct GotoPlaceObject<'a> {
     /// not possible and we want to add children after the goto completes.
     tag_start: u64,
 
-    /// The version of the PlaceObject tag at `tag_start`.
+    /// The version of the `PlaceObject` tag at `tag_start`.
     version: u8,
 }
 
-/// Reads a PlaceObject tag of the given version.
+/// Reads a `PlaceObject` tag of the given version.
 fn read_place_object<'a>(
     reader: &mut SwfStream<'a>,
     version: u8,
@@ -5044,7 +5044,7 @@ bitflags! {
 
         /// Flag set when AVM2 loops to the next frame.
         ///
-        /// Because AVM2 queues PlaceObject tags to run later, explicit gotos
+        /// Because AVM2 queues `PlaceObject` tags to run later, explicit gotos
         /// that happen while those tags run should cancel the loop.
         const LOOP_QUEUED = 1 << 4;
 
@@ -5075,7 +5075,7 @@ pub struct ClipEventHandler {
 }
 
 impl ClipEventHandler {
-    /// Build an event handler from a SWF movie and a parsed ClipAction.
+    /// Build an event handler from a SWF movie and a parsed `ClipAction`.
     pub fn new(
         swf_action: swf::ClipAction,
         movie: SwfMovie,

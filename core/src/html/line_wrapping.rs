@@ -37,7 +37,7 @@ use itertools::Itertools;
 /// note that it is possible for this function to return `0`; that
 /// indicates that the string itself cannot fit on the line and should
 /// break onto the next one.
-/// If is_start_of_line, the function is guaranteed to not return 0.
+/// If `is_start_of_line`, the function is guaranteed to not return 0.
 ///
 /// This function yields `None` if the line is not broken.
 pub fn wrap_line<'gc, T: FontLike<'gc>>(

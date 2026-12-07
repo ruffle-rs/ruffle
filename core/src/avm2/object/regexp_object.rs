@@ -12,7 +12,7 @@ use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
 use std::cell::{Ref, RefMut};
 
-/// A class instance allocator that allocates RegExp objects.
+/// A class instance allocator that allocates `RegExp` objects.
 pub fn reg_exp_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

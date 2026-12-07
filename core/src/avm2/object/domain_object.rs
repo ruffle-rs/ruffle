@@ -10,7 +10,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::{Collect, Gc, GcWeak, Mutation, lock::Lock};
 use ruffle_common::utils::HasPrefixField;
 
-/// A class instance allocator that allocates AppDomain objects.
+/// A class instance allocator that allocates `AppDomain` objects.
 pub fn application_domain_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

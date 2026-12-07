@@ -1,11 +1,11 @@
-//! FSCommand handling
+//! `FSCommand` handling
 
 use crate::avm_warn;
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::string::WStr;
 
-/// Parse an FSCommand URL.
+/// Parse an `FSCommand` URL.
 pub fn parse(url: &WStr) -> Option<&WStr> {
     url.strip_prefix_ignore_case(WStr::from_units(b"fscommand:"))
 }

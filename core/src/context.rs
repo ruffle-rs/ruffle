@@ -187,7 +187,7 @@ pub struct UpdateContext<'gc> {
     /// The AVM2 global state.
     pub avm2: &'gc mut Avm2<'gc>,
 
-    /// External interface for (for example) JavaScript <-> ActionScript interaction
+    /// External interface for (for example) JavaScript <-> `ActionScript` interaction
     pub external_interface: &'gc mut ExternalInterface<'gc>,
 
     /// The instant at which the SWF was launched.
@@ -203,7 +203,7 @@ pub struct UpdateContext<'gc> {
     /// A tracker for the current keyboard focused element
     pub focus_tracker: FocusTracker<'gc>,
 
-    /// How many times getTimer() was called so far. Used to detect busy-loops.
+    /// How many times `getTimer()` was called so far. Used to detect busy-loops.
     pub times_get_time_called: u32,
 
     /// This frame's current fake time offset, used to pretend passage of time in time functions
@@ -228,7 +228,7 @@ pub struct UpdateContext<'gc> {
 
     pub sockets: &'gc mut Sockets<'gc>,
 
-    /// List of active NetConnection instances.
+    /// List of active `NetConnection` instances.
     pub net_connections: &'gc mut NetConnections<'gc>,
 
     pub local_connections: &'gc mut LocalConnections<'gc>,
@@ -493,11 +493,11 @@ impl<'gc> UpdateContext<'gc> {
     }
 }
 
-/// A queued ActionScript call.
+/// A queued `ActionScript` call.
 #[derive(Collect)]
 #[collect(no_drop)]
 pub struct QueuedAction<'gc> {
-    /// The movie clip this ActionScript is running on.
+    /// The movie clip this `ActionScript` is running on.
     pub clip: DisplayObject<'gc>,
 
     /// The type of action this is, along with the corresponding bytecode/method data.

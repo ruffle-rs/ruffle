@@ -53,7 +53,7 @@ impl<T> DocumentHolder<T> {
         }
     }
 
-    /// Allows editing of this DocumentHolder.
+    /// Allows editing of this `DocumentHolder`.
     ///
     /// The provided function is expected to:
     /// - Only edit the toml **as little as is required** for the given change
@@ -62,7 +62,7 @@ impl<T> DocumentHolder<T> {
         fun(&mut self.inner, &mut self.toml_document)
     }
 
-    /// Takes the saved values from this DocumentHolder, discarding the document.
+    /// Takes the saved values from this `DocumentHolder`, discarding the document.
     /// Useful when you need the result of parsing, without needing to write to it again later.
     pub fn take(self) -> T {
         self.inner

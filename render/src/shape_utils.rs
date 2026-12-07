@@ -278,7 +278,7 @@ impl PathSegment {
     }
 }
 
-/// The internal path structure used by ShapeConverter.
+/// The internal path structure used by `ShapeConverter`.
 ///
 /// Each path is uniquely identified by its fill/stroke style. But Flash gives
 /// the path edges as an "edge soup" -- they can arrive in an arbitrary order.
@@ -599,7 +599,7 @@ impl<'a> ShapeConverter<'a> {
  */
 
 /// Test whether the given point in object space is contained within the contour of the given shape.
-/// local_matrix is used to calculate the proper stroke widths.
+/// `local_matrix` is used to calculate the proper stroke widths.
 pub fn shape_hit_test(
     shape: &swf::Shape,
     test_point: swf::Point<Twips>,
@@ -763,7 +763,7 @@ pub fn draw_command_fill_hit_test(
 }
 
 /// Test whether the given point is contained within the strokes specified by the draw commands.
-/// local_matrix is used to calculate the minimum stroke width.
+/// `local_matrix` is used to calculate the minimum stroke width.
 pub fn draw_command_stroke_hit_test(
     commands: &[DrawCommand],
     stroke_width: Twips,
@@ -1135,7 +1135,7 @@ const COEFFICIENT_EPSILON: f64 = 0.0000001;
 /// The roots may not be unique. NAN is returned for invalid roots. The first root will be where
 /// the curve is sloping upward, the second root will be where the curve is slopping downward.
 /// Uses the "Citardauq" formula for numerical stability.
-/// See https://math.stackexchange.com/questions/866331
+/// See <https://math.stackexchange.com/questions/866331>
 fn solve_quadratic(a: f64, b: f64, c: f64) -> (f64, f64) {
     if a.abs() <= COEFFICIENT_EPSILON {
         // Nearly linear, solve as linear equation.
@@ -1164,7 +1164,7 @@ fn solve_quadratic(a: f64, b: f64, c: f64) -> (f64, f64) {
 }
 
 /// Returns the roots of a cubic polynomial, ax^3 + bx^2 + cx + d = 0
-/// from http://www.cplusplus.com/forum/beginner/234717/
+/// from <http://www.cplusplus.com/forum/beginner/234717>/
 /// The roots are not necessarily unique.
 /// TODO: This probably isn't numerically robust
 #[expect(clippy::many_single_char_names)]

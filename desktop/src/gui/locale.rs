@@ -51,7 +51,7 @@ pub fn text_with_args(
     reorder_bidi(locale, text)
 }
 
-/// Reorder BiDi text so that RTL text runs are reversed.
+/// Reorder `BiDi` text so that RTL text runs are reversed.
 /// The default direction is based on the locale.
 ///
 /// TODO This is stupid, but it at least allows people to read RTL languages

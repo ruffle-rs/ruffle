@@ -81,7 +81,7 @@ fn get_point_x_y<'gc>(
     Ok((x, y))
 }
 
-/// Copy the static data from a given Bitmap into a new BitmapData.
+/// Copy the static data from a given Bitmap into a new `BitmapData`.
 ///
 /// `bd` is assumed to be an uninstantiated library symbol, associated with the
 /// class named by `name`.

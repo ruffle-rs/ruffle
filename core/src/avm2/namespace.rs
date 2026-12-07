@@ -23,7 +23,7 @@ pub struct Namespace<'gc>(
 #[collect(no_drop)]
 enum NamespaceData<'gc> {
     /// A public namespace with any URI, corresponding to ABC's both
-    /// Namespace and PackageNamespace
+    /// Namespace and `PackageNamespace`
     Public(AvmAtom<'gc>, #[collect(require_static)] ApiVersion),
     PackageInternal(AvmAtom<'gc>),
     Protected(AvmAtom<'gc>),
@@ -78,9 +78,9 @@ fn strip_version_mark(url: &WStr, is_playerglobals: bool) -> Option<(&WStr, ApiV
 impl<'gc> Namespace<'gc> {
     /// Read a namespace declaration from the ABC constant pool and copy it to
     /// a namespace value.
-    /// NOTE: you should use the TranslationUnit.pool_namespace instead of calling this.
+    /// NOTE: you should use the `TranslationUnit.pool_namespace` instead of calling this.
     /// otherwise you run a risk of creating a duplicate of private ns singleton.
-    /// Based on https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AbcParser.cpp#L1459
+    /// Based on <https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/AbcParser.cpp#L1459>
     pub fn from_abc_namespace(
         activation: &mut Activation<'_, 'gc>,
         translation_unit: TranslationUnit<'gc>,

@@ -307,7 +307,7 @@ pub fn derive_has_prefix_field(input: TokenStream) -> TokenStream {
 /// A helper used to define common strings.
 ///
 /// Generates field names and string values and passes them along to
-/// define_common_strings_impl to implement the structure.
+/// `define_common_strings_impl` to implement the structure.
 #[proc_macro]
 pub fn define_common_strings(input: TokenStream) -> TokenStream {
     struct Input {

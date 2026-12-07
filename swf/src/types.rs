@@ -87,8 +87,8 @@ impl Header {
 
 /// The extended metadata of an SWF file.
 ///
-/// This includes the SWF header data as well as metadata from the FileAttributes and
-/// SetBackgroundColor tags.
+/// This includes the SWF header data as well as metadata from the `FileAttributes` and
+/// `SetBackgroundColor` tags.
 ///
 /// This metadata may not reflect the actual data inside a malformed SWF; for example,
 /// the root timeline my actually contain fewer frames than `HeaderExt::num_frames` if it is
@@ -141,9 +141,9 @@ impl HeaderExt {
         }
     }
 
-    /// The background color of the SWF from the SetBackgroundColor tag.
+    /// The background color of the SWF from the `SetBackgroundColor` tag.
     ///
-    /// `None` will be returned if the SetBackgroundColor tag was not found.
+    /// `None` will be returned if the `SetBackgroundColor` tag was not found.
     #[inline]
     pub fn background_color(&self) -> Option<Color> {
         self.background_color
@@ -173,7 +173,7 @@ impl HeaderExt {
         &self.header
     }
 
-    /// Whether this SWF uses ActionScript 3.0 (AVM2).
+    /// Whether this SWF uses `ActionScript` 3.0 (AVM2).
     #[inline]
     pub fn is_action_script_3(&self) -> bool {
         self.file_attributes
@@ -270,7 +270,7 @@ bitflags! {
         /// Whether this SWF contains XMP metadata in a Metadata tag.
         const HAS_METADATA = 1 << 4;
 
-        /// Whether this SWF uses ActionScript 3 (AVM2).
+        /// Whether this SWF uses `ActionScript` 3 (AVM2).
         const IS_ACTION_SCRIPT_3 = 1 << 3;
 
         /// Whether this SWF should be placed in the network sandbox when run locally.
@@ -447,7 +447,7 @@ impl FromStr for BlendMode {
     }
 }
 
-/// An clip action (a.k.a. clip event) placed on a MovieClip instance.
+/// An clip action (a.k.a. clip event) placed on a `MovieClip` instance.
 /// Created in the Flash IDE using `onClipEvent` or `on` blocks.
 ///
 /// [SWF19 pp.37-38 ClipActionRecord](https://www.adobe.com/content/dam/acom/en/devnet/pdf/swf-file-format-spec.pdf#page=39)
@@ -465,7 +465,7 @@ pub struct ClipActions<'a> {
 }
 
 bitflags! {
-    /// An event that can be attached to a MovieClip instance using an `onClipEvent` or `on` block.
+    /// An event that can be attached to a `MovieClip` instance using an `onClipEvent` or `on` block.
     ///
     /// [SWF19 pp.48-50 ClipEvent](https://www.adobe.com/content/dam/acom/en/devnet/pdf/swf-file-format-spec.pdf#page=50)
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -503,7 +503,7 @@ pub type KeyCode = u8;
 /// Represents a tag in an SWF file.
 ///
 /// The SWF format is made up of a stream of tags. Each tag either
-/// defines a character (Graphic, Sound, MovieClip), or places/modifies
+/// defines a character (Graphic, Sound, `MovieClip`), or places/modifies
 /// an instance of these characters on the display list.
 ///
 // [SWF19 p.29](https://www.adobe.com/content/dam/acom/en/devnet/pdf/swf-file-format-spec.pdf#page=29)
@@ -1822,7 +1822,7 @@ pub type DebugId = [u8; 16];
 
 /// An undocumented and unused tag to set the instance name of a character.
 /// This seems to have no effect in the official Flash Player.
-/// Superseded by the PlaceObject2 tag.
+/// Superseded by the `PlaceObject2` tag.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NameCharacter<'a> {
     pub id: CharacterId,

@@ -1,4 +1,4 @@
-//! The TextLine display object, backing flash.text.engine.TextLine.
+//! The `TextLine` display object, backing flash.text.engine.TextLine.
 
 use crate::avm1::Object as Avm1Object;
 use crate::avm2::StageObject as Avm2StageObject;

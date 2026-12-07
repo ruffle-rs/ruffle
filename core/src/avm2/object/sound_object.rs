@@ -88,7 +88,7 @@ pub struct SoundObjectData<'gc> {
     /// The sound this object holds.
     sound_data: RefLock<SoundData<'gc>>,
 
-    /// ID3Info Object
+    /// `ID3Info` Object
     id3: Lock<Option<Object<'gc>>>,
 }
 

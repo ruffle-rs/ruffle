@@ -108,9 +108,9 @@ impl<'gc> QueuedMessageKind<'gc> {
     }
 }
 
-/// An opaque handle to an actively listening LocalConnection.
-/// Owning this handle represents ownership of a LocalConnection;
-/// However, a LocalConnection must be manually closed, you can't just Drop this handle.
+/// An opaque handle to an actively listening `LocalConnection`.
+/// Owning this handle represents ownership of a `LocalConnection`;
+/// However, a `LocalConnection` must be manually closed, you can't just Drop this handle.
 #[derive(Debug)]
 pub struct LocalConnectionHandle(WString);
 

@@ -70,9 +70,9 @@ pub enum AutoSizeMode {
 ///
 /// In the Flash IDE, this is created by changing the text field type to "Dynamic".
 /// In AS2, this is created using `MovieClip.createTextField`.
-/// In AS3, this is created with the `TextField` class. (https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/text/TextField.html)
+/// In AS3, this is created with the `TextField` class. (<https://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/text/TextField.html>)
 ///
-/// (SWF19 DefineEditText pp. 171-174)
+/// (SWF19 `DefineEditText` pp. 171-174)
 #[derive(Clone, Collect, Copy)]
 #[collect(no_drop)]
 pub struct EditText<'gc>(Gc<'gc, EditTextData<'gc>>);
@@ -89,7 +89,7 @@ impl fmt::Debug for EditText<'_> {
 #[collect(no_drop)]
 #[repr(C, align(8))]
 pub struct EditTextData<'gc> {
-    /// DisplayObject and InteractiveObject common properties.
+    /// `DisplayObject` and `InteractiveObject` common properties.
     base: InteractiveObjectBase<'gc>,
 
     /// Data shared among all instances of this `EditText`.
@@ -113,7 +113,7 @@ pub struct EditTextData<'gc> {
     /// The underlying text format spans of the `EditText`.
     ///
     /// This is generated from HTML (with optional CSS) or set directly, and
-    /// can be directly manipulated by ActionScript. It can also be raised to
+    /// can be directly manipulated by `ActionScript`. It can also be raised to
     /// an equivalent HTML representation, as long as no stylesheet is present.
     ///
     /// It is lowered further into layout boxes, which are used for actual
@@ -140,7 +140,7 @@ pub struct EditTextData<'gc> {
 
     ime_data: RefCell<Option<ImeData>>,
 
-    /// The color of the background fill. Only applied when has_border and has_background.
+    /// The color of the background fill. Only applied when `has_border` and `has_background`.
     background_color: Cell<Color>,
 
     /// The color of the border.
@@ -192,7 +192,7 @@ pub struct EditTextData<'gc> {
     /// Flags specifying how layout debug boxes should be drawn.
     layout_debug_boxes_flags: Cell<LayoutDebugBoxesFlag>,
 
-    /// Whether this EditText represents an AVM2 TextLine.
+    /// Whether this `EditText` represents an AVM2 `TextLine`.
     ///
     /// FTE (Flash Text Engine) is a low-level API for sophisticated text control.
     ///
@@ -397,7 +397,7 @@ impl<'gc> EditText<'gc> {
         text_field
     }
 
-    /// Create a new, dynamic `EditText` representing an AVM2 TextLine.
+    /// Create a new, dynamic `EditText` representing an AVM2 `TextLine`.
     pub fn new_fte(
         context: &mut UpdateContext<'gc>,
         swf_movie: SwfMovie<'gc>,
@@ -2839,7 +2839,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
 }
 
 impl<'gc> EditText<'gc> {
-    /// Draw the box (border + background) for EditText with device fonts.
+    /// Draw the box (border + background) for `EditText` with device fonts.
     ///
     /// Notes on FP's behavior:
     ///  * the box is never drawn when there's any rotation, shear, or reflection,
@@ -2918,7 +2918,7 @@ impl<'gc> EditText<'gc> {
         }
     }
 
-    /// Draw the box (border + background) for EditText with embedded fonts.
+    /// Draw the box (border + background) for `EditText` with embedded fonts.
     ///
     /// Notes on FP's behavior:
     ///  * the box is always drawn (in contrast to device fonts) and may be transformed,
