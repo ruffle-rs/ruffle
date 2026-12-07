@@ -303,7 +303,7 @@ fn decode<'gc>(
             for _ in 1..n {
                 if chars.next() != Some(Ok('%')) {
                     return Err(make_error_1052(activation, func_name));
-                }; // consume %
+                } // consume %
 
                 let Some(byte) = handle_percent(&mut chars) else {
                     return Err(make_error_1052(activation, func_name));

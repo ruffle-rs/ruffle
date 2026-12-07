@@ -720,7 +720,7 @@ impl<W: Write> Writer<W> {
         let mut tag_len = 4 + font.name.len();
         if let Some(data) = font.data {
             tag_len += data.len()
-        };
+        }
         self.write_tag_header(TagCode::DefineFont4, tag_len as u32)?;
         self.write_character_id(font.id)?;
         self.write_u8(

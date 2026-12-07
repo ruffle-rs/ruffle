@@ -150,7 +150,7 @@ impl ActivePlayer {
             Err(e) => {
                 tracing::error!("Unable to create audio device: {}", e);
             }
-        };
+        }
 
         let mut content = PlayingContent::DirectFile(content_descriptor.clone());
         if let Some(path) = content_descriptor.url.to_local_file_path() {

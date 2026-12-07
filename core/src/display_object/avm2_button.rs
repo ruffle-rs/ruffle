@@ -234,7 +234,7 @@ impl<'gc> Avm2Button<'gc> {
                             record.id,
                         );
                     }
-                };
+                }
             }
         }
 
@@ -781,7 +781,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm2Button<'gc> {
                     None | Some(Avm2MousePick::Miss) => {}
                     // Selecting a child of a button is equivalent to selecting the button itself
                     _ => return Avm2MousePick::Hit(self.into()),
-                };
+                }
             }
 
             if let Some(hit_area) = self.0.hit_area.get() {

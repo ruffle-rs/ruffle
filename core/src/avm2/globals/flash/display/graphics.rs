@@ -1299,7 +1299,7 @@ pub fn draw_graphics_data<'gc>(
                     handle_igraphics_data(activation, &mut drawing, &obj)?;
                 }
             }
-        };
+        }
     }
 
     Ok(Value::Undefined)

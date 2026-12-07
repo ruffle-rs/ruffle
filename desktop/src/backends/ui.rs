@@ -315,7 +315,7 @@ impl UiBackend for DesktopUiBackend {
         match webbrowser::open(url.as_str()) {
             Ok(_output) => {}
             Err(e) => tracing::error!("Could not open URL {}: {}", url, e),
-        };
+        }
     }
 
     fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition)) {

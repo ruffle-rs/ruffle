@@ -1093,7 +1093,7 @@ impl<'gc> NetStream<'gc> {
         match &mut *source.stream_type.borrow_mut() {
             Some(NetStreamType::Flv { frame_id, .. }) => *frame_id += 1,
             _ => unreachable!(),
-        };
+        }
     }
 
     /// Process a parsed FLV script tag.
@@ -1427,7 +1427,7 @@ impl<'gc> NetStream<'gc> {
                 )?;
             }
             None => {}
-        };
+        }
 
         Ok(())
     }

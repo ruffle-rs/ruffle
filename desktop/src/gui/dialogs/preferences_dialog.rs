@@ -502,7 +502,7 @@ impl PreferencesDialog {
             }
             if ui.small_button(text(locale, "show-license")).clicked() {
                 self.openh264_license_visible = true;
-            };
+            }
             let available_size = egui_ctx.content_rect().size();
             egui::Window::new(text(locale, "openh264-license"))
                 .collapsible(false)

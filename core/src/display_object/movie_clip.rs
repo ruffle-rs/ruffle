@@ -4904,7 +4904,7 @@ impl<'a> GotoPlaceObject<'a> {
                 cur_place.action = new;
                 self.frame = next.frame;
             }
-        };
+        }
         if next_place.matrix.is_some() {
             cur_place.matrix = next_place.matrix.take();
         }

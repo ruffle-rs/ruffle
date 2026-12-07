@@ -311,7 +311,7 @@ impl NavigatorBackend for WebNavigatorBackend {
                     let _ = window.open_with_url_and_target(url.as_str(), target);
                 }
             }
-        };
+        }
     }
 
     fn fetch(&self, request: Request) -> OwnedFuture<Box<dyn SuccessResponse>, ErrorResponse> {
@@ -558,7 +558,7 @@ impl NavigatorBackend for WebNavigatorBackend {
                     }
                     // The connection was closed.
                     _ => break,
-                };
+                }
             }
 
             let ws = ws_write

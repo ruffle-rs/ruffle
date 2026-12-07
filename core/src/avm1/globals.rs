@@ -417,7 +417,7 @@ pub fn escape_internal(s: &WStr) -> WString {
                 const DIGITS: &[u8; 16] = b"0123456789ABCDEF";
                 buffer.extend([b'%', DIGITS[(c / 16) as usize], DIGITS[(c % 16) as usize]]);
             }
-        };
+        }
     }
 
     WString::from_buf(buffer)

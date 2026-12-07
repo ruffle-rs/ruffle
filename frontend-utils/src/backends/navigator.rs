@@ -404,7 +404,7 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                                 return;
                             }
                         }
-                    };
+                    }
                 }
             };
 

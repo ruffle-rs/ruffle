@@ -264,7 +264,7 @@ impl<'gc> Video<'gc> {
         if let VideoStream::Uninstantiated(_) = self.0.stream.get() {
             self.0.stream.set(VideoStream::Uninstantiated(frame_id));
             return;
-        };
+        }
 
         let num_frames = match self.0.source.get() {
             VideoSource::Swf(swf_source) => swf_source.streamdef.num_frames as usize,

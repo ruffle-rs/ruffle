@@ -13,19 +13,17 @@ impl FsCommandProvider for DesktopFSCommandProvider {
             "quit" => {
                 let _ = self.event_loop.send_event(RuffleEvent::ExitRequested);
             }
-            "fullscreen" => {
-                match args {
-                    "true" => {
-                        let _ = self.event_loop.send_event(RuffleEvent::EnterFullScreen);
-                    }
-                    "false" => {
-                        let _ = self.event_loop.send_event(RuffleEvent::ExitFullScreen);
-                    }
-                    _ => {}
-                };
-            }
+            "fullscreen" => match args {
+                "true" => {
+                    let _ = self.event_loop.send_event(RuffleEvent::EnterFullScreen);
+                }
+                "false" => {
+                    let _ = self.event_loop.send_event(RuffleEvent::ExitFullScreen);
+                }
+                _ => {}
+            },
             _ => return false,
-        };
+        }
 
         true
     }

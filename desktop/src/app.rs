@@ -247,7 +247,7 @@ impl MainWindow {
                     ElementState::Released => {
                         self.handle_player_event(PlayerEvent::KeyUp { key });
                     }
-                };
+                }
             }
             WindowEvent::Ime(ime) => match ime {
                 Ime::Enabled => {}

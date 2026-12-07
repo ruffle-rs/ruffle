@@ -26,7 +26,7 @@ const SAMPLE_DELTA_CALCULATOR: [fn(u16, u32) -> u16; 4] = [
         let mut delta = step >> 1;
         if magnitude & 1 != 0 {
             delta += step;
-        };
+        }
         delta
     },
     // 3 bits

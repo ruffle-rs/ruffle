@@ -195,7 +195,7 @@ fn set_scroll_rect<'gc>(
         }
     } else {
         this.set_has_scroll_rect(false);
-    };
+    }
     Ok(())
 }
 
@@ -224,7 +224,7 @@ fn set_scale_9_grid<'gc>(
         }
     } else {
         this.set_scaling_grid(Rectangle::default());
-    };
+    }
     Ok(())
 }
 
@@ -1384,7 +1384,7 @@ fn swap_depths<'gc>(
         }
     } else {
         avm_warn!(activation, "MovieClip.swapDepths: Invalid target");
-    };
+    }
 
     if let Some(depth) = depth {
         if depth < 0 || depth > AVM_MAX_DEPTH {
