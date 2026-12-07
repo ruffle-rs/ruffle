@@ -114,7 +114,7 @@ impl<'gc> TObject<'gc> for NamespaceObject<'gc> {
     ) -> Result<Value<'gc>, Error<'gc>> {
         Ok(match index {
             1 => self.namespace().as_uri(activation.strings()).into(),
-            2 => self.prefix().map(Into::into).unwrap_or(Value::Undefined),
+            2 => self.prefix().map_or(Value::Undefined, Into::into),
             _ => Value::Undefined,
         })
     }

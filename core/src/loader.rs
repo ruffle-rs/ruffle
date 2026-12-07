@@ -967,8 +967,7 @@ pub fn load_root_movie<'gc>(
             .lock()
             .unwrap()
             .spoofed_url()
-            .map(|u| u.to_string())
-            .unwrap_or(swf_url);
+            .map_or(swf_url, |u| u.to_string());
 
         let mut movie = SwfMovieData::from_data(&body, spoofed_or_swf_url, None, None)
             .inspect_err(|error| {

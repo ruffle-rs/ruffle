@@ -122,8 +122,7 @@ pub fn get_bytes_loaded<'gc>(
             }
             Ok(root
                 .as_movie_clip()
-                .map(|mc| mc.compressed_loaded_bytes())
-                .unwrap_or_default()
+                .map_or_default(|mc| mc.compressed_loaded_bytes())
                 .into())
         }
     }

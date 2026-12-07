@@ -58,18 +58,13 @@ impl Exporter {
     pub fn start_exporting_movie(&self, swf_path: &Path) -> Result<MovieExport> {
         let movie = movie_from_path(swf_path, None).map_err(|e| anyhow!(e.to_string()))?;
 
-        let width = self
-            .size
-            .width
-            .map(f64::from)
-            .unwrap_or_else(|| movie.width().to_pixels());
+        let width = self.size.width.map_or(movie.width().to_pixels(), f64::from);
         let width = (width * self.size.scale).round() as u32;
 
         let height = self
             .size
             .height
-            .map(f64::from)
-            .unwrap_or_else(|| movie.height().to_pixels());
+            .map_or(movie.height().to_pixels(), f64::from);
         let height = (height * self.size.scale).round() as u32;
 
         let target = TextureTarget::new(&self.descriptors.device, (width, height))

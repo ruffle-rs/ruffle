@@ -117,9 +117,7 @@ pub trait FontLike<'gc> {
                 let mut advance = glyph.advance();
                 if kerning_enabled {
                     let next_char = char_indices.peek().map(|(_, ch)| *ch);
-                    let kerning = next_char
-                        .map(|ch| self.get_kerning_offset(c, ch))
-                        .unwrap_or_default();
+                    let kerning = next_char.map_or_default(|ch| self.get_kerning_offset(c, ch));
                     advance += kerning;
                 }
                 let twips_advance = if self.font_type() == FontType::Device {

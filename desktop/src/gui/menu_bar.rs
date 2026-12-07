@@ -257,12 +257,7 @@ impl MenuBar {
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
                     ui.set_min_width(250.0);
 
-                    if self
-                        .cached_recents
-                        .as_ref()
-                        .map(|x| x.is_empty())
-                        .unwrap_or(true)
-                    {
+                    if self.cached_recents.as_ref().is_none_or(|x| x.is_empty()) {
                         ui.label(text(locale, "file-menu-recents-empty"));
                     }
 

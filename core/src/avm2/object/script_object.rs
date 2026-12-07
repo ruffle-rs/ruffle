@@ -306,8 +306,7 @@ impl<'gc> ScriptObjectWrapper<'gc> {
     pub fn get_next_enumerant(self, last_index: u32) -> u32 {
         self.values()
             .next(last_index as usize)
-            .map(|val| val as u32)
-            .unwrap_or(0)
+            .map_or(0, |val| val as u32)
     }
 
     pub fn get_enumerant_name(self, index: u32) -> Option<Value<'gc>> {

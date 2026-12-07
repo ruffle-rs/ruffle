@@ -103,9 +103,7 @@ pub enum TraitKind<'gc> {
 
 impl<'gc> Trait<'gc> {
     pub fn new_slot(name: QName<'gc>, class: Option<Class<'gc>>) -> Self {
-        let slot_type = class
-            .map(PropertyClass::Class)
-            .unwrap_or(PropertyClass::Any);
+        let slot_type = class.map_or(PropertyClass::Any, PropertyClass::Class);
 
         Trait {
             name,

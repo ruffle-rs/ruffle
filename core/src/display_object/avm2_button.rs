@@ -818,9 +818,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm2Button<'gc> {
 
     fn highlight_bounds(self) -> Rectangle<Twips> {
         let hit_area = self.0.hit_area.get();
-        let hit_bounds = hit_area
-            .map(|hit| hit.bounds(BoundsMode::Engine))
-            .unwrap_or(Rectangle::INVALID);
+        let hit_bounds = hit_area.map_or(Rectangle::INVALID, |hit| hit.bounds(BoundsMode::Engine));
         self.local_to_global_matrix() * hit_bounds
     }
 }

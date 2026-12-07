@@ -101,8 +101,7 @@ fn char_at<'gc>(
         .ok()
         .and_then(|i| string.get(i))
         .map(WString::from_unit)
-        .map(|ret| AvmString::new(activation.gc(), ret))
-        .unwrap_or_else(|| istr!(""));
+        .map_or(istr!(""), |ret| AvmString::new(activation.gc(), ret));
 
     Ok(ret.into())
 }
@@ -121,8 +120,7 @@ fn char_code_at<'gc>(
     let is_swf5 = activation.swf_version() == 5;
     let ret = if i >= 0 {
         this.get(i as usize)
-            .map(f64::from)
-            .unwrap_or(if is_swf5 { 0.into() } else { f64::NAN })
+            .map_or(if is_swf5 { 0.into() } else { f64::NAN }, f64::from)
     } else {
         f64::NAN
     };
@@ -182,8 +180,7 @@ fn index_of<'gc>(
         .and_then(|s| s.find(&pattern))
         .map(|i| i + start_index)
         .map(Value::from_usize_lossy)
-        .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Out of range or not found
+        .map_or(Ok((-1).into()), Ok) // Out of range or not found
 }
 
 fn last_index_of<'gc>(
@@ -209,8 +206,7 @@ fn last_index_of<'gc>(
         .unwrap_or(&this)
         .rfind(&pattern)
         .map(Value::from_usize_lossy)
-        .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Not found
+        .map_or(Ok((-1).into()), Ok) // Not found
 }
 
 fn slice<'gc>(

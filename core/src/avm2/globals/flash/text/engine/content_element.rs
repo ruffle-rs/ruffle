@@ -112,7 +112,7 @@ pub fn get_event_mirror<'gc>(
         .unwrap()
         .as_content_element_object()
         .unwrap();
-    Ok(this.event_mirror().map(|v| v.into()).unwrap_or(Value::Null))
+    Ok(this.event_mirror().map_or(Value::Null, |v| v.into()))
 }
 
 pub fn set_event_mirror<'gc>(

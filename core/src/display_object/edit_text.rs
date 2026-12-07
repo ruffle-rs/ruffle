@@ -730,9 +730,7 @@ impl<'gc> EditText<'gc> {
     ) {
         self.set_style_sheet(
             context,
-            style_sheet
-                .map(EditTextStyleSheet::Avm1)
-                .unwrap_or_default(),
+            style_sheet.map_or_default(EditTextStyleSheet::Avm1),
         );
     }
 
@@ -744,9 +742,7 @@ impl<'gc> EditText<'gc> {
         self.set_is_html(true);
         self.set_style_sheet(
             context,
-            style_sheet
-                .map(EditTextStyleSheet::Avm2)
-                .unwrap_or_default(),
+            style_sheet.map_or_default(EditTextStyleSheet::Avm2),
         );
     }
 
@@ -1192,12 +1188,10 @@ impl<'gc> EditText<'gc> {
 
         let x_start = line
             .char_x_bounds(local_start)
-            .map(|b| b.0)
-            .unwrap_or_else(|| line_bounds.offset_x());
+            .map_or(line_bounds.offset_x(), |b| b.0);
         let x_end = line
             .char_x_bounds(local_end - 1)
-            .map(|b| b.1)
-            .unwrap_or_else(|| line_bounds.extent_x());
+            .map_or(line_bounds.extent_x(), |b| b.1);
 
         let width = x_end - x_start;
         let height = line_bounds.height() + leading;
@@ -2021,8 +2015,7 @@ impl<'gc> EditText<'gc> {
             .nth(1)
             .map(|p| p.0)
             .and_then(|utf8_index| to_utf8.utf16_index(utf8_index))
-            .map(|utf16_index| pos + utf16_index)
-            .unwrap_or_else(|| self.text().len())
+            .map_or(self.text().len(), |utf16_index| pos + utf16_index)
     }
 
     /// Find the nearest line boundary before or at `pos`.

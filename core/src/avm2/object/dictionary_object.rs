@@ -56,8 +56,7 @@ impl<'gc> DictionaryObject<'gc> {
         self.base()
             .values()
             .get(&DynamicKey::Object(name))
-            .map(|v| v.value)
-            .unwrap_or(Value::Undefined)
+            .map_or(Value::Undefined, |v| v.value)
     }
 
     /// Set a value in the dictionary's object space.

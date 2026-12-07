@@ -255,8 +255,7 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
         if arr_len >= index {
             Ok(index
                 .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+                .map_or(Value::Null, |index| index.into()))
         } else {
             Ok(self
                 .base()

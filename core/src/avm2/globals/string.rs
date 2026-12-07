@@ -90,7 +90,7 @@ pub fn char_code_at<'gc>(
         }
 
         let index = if !n.is_nan() { n as usize } else { 0 };
-        let ret = s.get(index).map(f64::from).unwrap_or(f64::NAN);
+        let ret = s.get(index).map_or(f64::NAN, f64::from);
         return Ok(ret.into());
     }
 
@@ -145,8 +145,7 @@ pub fn index_of<'gc>(
         .and_then(|s| s.find(&pattern))
         .map(|i| i + start_index)
         .map(Value::from_usize_lossy)
-        .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Out of range or not found
+        .map_or(Ok((-1).into()), Ok) // Out of range or not found
 }
 
 /// Implements `String.lastIndexOf`
@@ -175,8 +174,7 @@ pub fn last_index_of<'gc>(
         .unwrap_or(&this)
         .rfind(&pattern)
         .map(Value::from_usize_lossy)
-        .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Not found
+        .map_or(Ok((-1).into()), Ok) // Not found
 }
 
 /// Implements String.localeCompare
