@@ -847,7 +847,9 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn set_has_pending_script(self, value: bool) {
-        self.0.has_pending_script.set(value);
+        if self.0.has_pending_script.replace(value) != value && value {
+            self.invalidate_frame_scripts();
+        }
     }
 
     pub fn last_queued_script_frame(self) -> Option<FrameNumber> {
@@ -943,6 +945,7 @@ impl<'gc> MovieClip<'gc> {
                 // the current frame, the goto is properly queued.
 
                 self.0.queued_goto.set(Some(goto_info));
+                self.invalidate_frame_scripts();
 
                 // In SWFv9, the goto doesn't run a nested frame, so if we have
                 // a frame script on that frame, add ourselves to the frame
@@ -2538,6 +2541,19 @@ impl<'gc> MovieClip<'gc> {
         }
     }
 
+    /// Whether another `run_frame_scripts` would do nothing for this clip and its children.
+    fn has_no_frame_scripts_to_run(self) -> bool {
+        // `run_local_frame_scripts` runs a pending script and a queued goto, and nothing else.
+        let queued_goto = self.0.queued_goto.take();
+        self.0.queued_goto.set(queued_goto);
+
+        !self.has_pending_script()
+            && queued_goto.is_none()
+            && self
+                .iter_render_list()
+                .all(|child| !child.may_have_frame_scripts_to_run())
+    }
+
     fn check_has_pending_script(self) {
         let has_pending_script = self.has_frame_script(self.0.current_frame.get());
         self.set_has_pending_script(has_pending_script);
@@ -2675,11 +2691,24 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
     }
 
     fn run_frame_scripts(self, context: &mut UpdateContext<'gc>) {
+        // Nothing that could run a frame script has changed here since the last time.
+        if self.base().frame_scripts_idle() {
+            return;
+        }
+
         self.run_local_frame_scripts(context);
 
         for child in self.iter_render_list() {
             child.run_frame_scripts(context);
         }
+
+        // Let the next `run_frame_scripts` skip this clip if it and its children have nothing left to run.
+        self.base()
+            .set_frame_scripts_idle(self.has_no_frame_scripts_to_run());
+    }
+
+    fn may_have_frame_scripts_to_run(self) -> bool {
+        !self.base().frame_scripts_idle()
     }
 
     fn render_self(self, context: &mut RenderContext<'_, 'gc>) {
