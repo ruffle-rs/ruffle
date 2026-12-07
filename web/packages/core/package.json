@@ -28,7 +28,7 @@
         "@types/jsdom": "^30.0.0",
         "@types/mocha": "^10.0.10",
         "autoprefixer": "^10.7.1",
-        "cssnano": "^9.9.0",
+        "cssnano": "^10.0.1",
         "cssnano-preset-advanced": "^10.0.0",
         "esbuild": "^0.28.2",
         "jsdom": "^31.0.1",
