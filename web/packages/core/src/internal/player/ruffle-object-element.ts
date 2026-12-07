@@ -1,4 +1,5 @@
 import { copyElement, RufflePlayerElement } from "./ruffle-player-element.js";
+import { hasOptOut } from "../../opt-out.js";
 import {
     getPolyfillOptions,
     isFallbackElement,
@@ -165,6 +166,11 @@ export class RuffleObjectElement extends RufflePlayerElement {
     static isInterdictable(elem: Element): boolean {
         // Don't polyfill if the element is inside a specific node.
         if (isFallbackElement(elem)) {
+            return false;
+        }
+
+        // Don't polyfill if the element or one of its ancestors opts out.
+        if (hasOptOut(elem)) {
             return false;
         }
 
