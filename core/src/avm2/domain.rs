@@ -425,7 +425,7 @@ impl<'gc> Domain<'gc> {
         match unlock!(write, DomainData, default_domain_memory).set(memory) {
             Ok(_) => unlock!(write, DomainData, domain_memory).set(Some(memory)),
             Err(_) => panic!("Already initialized domain memory!"),
-        };
+        }
     }
 
     pub fn as_ptr(self) -> *const DomainPtr {

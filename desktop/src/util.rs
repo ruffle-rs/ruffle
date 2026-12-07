@@ -401,5 +401,5 @@ pub fn open_url(url: &Url) {
     match webbrowser::open(url.as_str()) {
         Ok(_output) => {}
         Err(e) => tracing::error!("Could not open URL {}: {}", url.as_str(), e),
-    };
+    }
 }

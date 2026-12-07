@@ -86,7 +86,7 @@ pub fn max<'gc>(
             return Ok(f64::NAN.into());
         } else if val.total_cmp(&cur_max).is_gt() {
             cur_max = val;
-        };
+        }
     }
     Ok(cur_max.into())
 }
