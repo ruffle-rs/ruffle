@@ -83,14 +83,11 @@ pub fn check_shared_objects(
 
         let stored_lsos = test_storage.get_stored_data();
 
-        let actual_bytes = match stored_lsos.get(name) {
-            Some(bytes) => bytes,
-            None => {
-                let available_keys: Vec<_> = stored_lsos.keys().cloned().collect();
-                anyhow::bail!(
-                    "SharedObject '{name}' was expected by the test config but wasn't created by the SWF.\nAvailable SharedObjects in storage: {available_keys:?}"
-                );
-            }
+        let Some(actual_bytes) = stored_lsos.get(name) else {
+            let available_keys: Vec<_> = stored_lsos.keys().cloned().collect();
+            anyhow::bail!(
+                "SharedObject '{name}' was expected by the test config but wasn't created by the SWF.\nAvailable SharedObjects in storage: {available_keys:?}"
+            );
         };
 
         if so_config.nondeterministic {

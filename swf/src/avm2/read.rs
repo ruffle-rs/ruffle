@@ -426,11 +426,8 @@ impl<'a> Reader<'a> {
         use num_traits::FromPrimitive;
 
         let byte = self.read_u8()?;
-        let opcode = match OpCode::from_u8(byte) {
-            Some(o) => o,
-            None => {
-                return Err(AbcParseError::IllegalOpcode { opcode: byte });
-            }
+        let Some(opcode) = OpCode::from_u8(byte) else {
+            return Err(AbcParseError::IllegalOpcode { opcode: byte });
         };
 
         let op = match opcode {

@@ -252,9 +252,8 @@ impl NavigatorBackend for WebNavigatorBackend {
         match vars_method {
             Some((navmethod, formvars)) => {
                 let document = window.document().expect("document()");
-                let body = match document.body() {
-                    Some(body) => body,
-                    None => return,
+                let Some(body) = document.body() else {
+                    return;
                 };
 
                 let form: HtmlFormElement = document
@@ -362,15 +361,12 @@ impl NavigatorBackend for WebNavigatorBackend {
                 init.set_body(&blob);
             }
 
-            let web_request = match WebRequest::new_with_str_and_init(url.as_str(), &init) {
-                Ok(web_request) => web_request,
-                Err(_) => {
-                    return Err(create_specific_fetch_error(
-                        "Unable to create request for",
-                        url.as_str(),
-                        "",
-                    ));
-                }
+            let Ok(web_request) = WebRequest::new_with_str_and_init(url.as_str(), &init) else {
+                return Err(create_specific_fetch_error(
+                    "Unable to create request for",
+                    url.as_str(),
+                    "",
+                ));
             };
 
             let headers = web_request.headers();

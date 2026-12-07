@@ -1491,9 +1491,8 @@ impl<'gc> MovieClip<'gc> {
 
         for (_, tag) in remove_actions {
             let mut reader = data.read_from(tag.tag_start);
-            let version = match tag.tag_type {
-                QueuedTagAction::Remove(v) => v,
-                _ => unreachable!(),
+            let QueuedTagAction::Remove(version) = tag.tag_type else {
+                unreachable!()
             };
 
             if let Err(e) = self.remove_object(context, &mut reader, version) {
@@ -2597,9 +2596,8 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
             for (_, tag) in place_actions {
                 let mut reader = data.read_from(tag.tag_start);
-                let version = match tag.tag_type {
-                    QueuedTagAction::Place(v) => v,
-                    _ => unreachable!(),
+                let QueuedTagAction::Place(version) = tag.tag_type else {
+                    unreachable!()
                 };
 
                 if let Err(e) = self.place_object(context, &mut reader, version) {

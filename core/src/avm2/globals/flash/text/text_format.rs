@@ -44,12 +44,9 @@ pub fn set_align<'gc>(
 
     if let Some(mut text_format) = this.as_text_format_mut() {
         let value = args.try_get_string(0);
-        let value = match value {
-            Some(value) => value,
-            None => {
-                text_format.align = None;
-                return Ok(Value::Undefined);
-            }
+        let Some(value) = value else {
+            text_format.align = None;
+            return Ok(Value::Undefined);
         };
 
         text_format.align = if value == WStr::from_units(b"left") {

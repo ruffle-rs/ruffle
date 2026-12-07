@@ -417,9 +417,8 @@ pub fn is_xml_name(name: AvmString<'_>) -> bool {
     }
 
     let mut name = name.chars();
-    let first_char = match name.next().expect("At least one character should exist") {
-        Ok(c) => c,
-        Err(_) => return false,
+    let Ok(first_char) = name.next().expect("At least one character should exist") else {
+        return false;
     };
 
     if !is_letter(first_char) && first_char != '_' {
