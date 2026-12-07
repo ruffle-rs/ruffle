@@ -47,4 +47,4 @@ tracing-subscriber = { workspace = true }
 [[test]]
 name = "tests"
 harness = false
-path = "tests/regression_tests.rs"
+path = "tests/conformance_tests.rs"

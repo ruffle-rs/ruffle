@@ -220,7 +220,7 @@ impl TestRunner {
                 //
                 // Note that when Ruffle actually runs frames, we can
                 // execute frames faster than this in order to 'catch up'
-                // if we've fallen behind. However, in order to make regression
+                // if we've fallen behind. However, in order to make conformance
                 // tests deterministic, we always call 'update_timers' with
                 // an elapsed time of 'frame_time'. By sleeping for 'frame_time_duration',
                 // we ensure that the result of 'flash.utils.getTimer()' is consistent

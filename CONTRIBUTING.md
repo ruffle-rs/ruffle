@@ -178,7 +178,7 @@ panache format .
 ## Test Guidelines
 
 Most tests are SWF-based, with the SWFs stored in `tests/tests/swfs/`.
-They are configured in `tests/tests/regression_tests.rs`.
+They are configured in `tests/tests/conformance_tests.rs`.
 Most test SWFs include `trace()` statements, the output of which is compared to the expected output from Flash Player.
 To view the output from Flash Player, first download the [debug Flash Player](https://web.archive.org/web/20220401020702/https://www.adobe.com/support/flashplayer/debug_downloads.html) for your platform.
 Then create a plain text file called `mm.cfg` with the following contents:
