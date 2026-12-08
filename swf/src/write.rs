@@ -1371,7 +1371,9 @@ impl<W: Write> Writer<W> {
             self.write_u16(sound_info.num_loops)?;
         }
         if let Some(ref envelope) = sound_info.envelope {
-            self.write_u8(envelope.len() as u8)?;
+            let num_points = u8::try_from(envelope.len())
+                .map_err(|_| Error::invalid_data("Sound envelope has more than 255 points"))?;
+            self.write_u8(num_points)?;
             for point in envelope {
                 self.write_u32(point.sample)?;
                 self.write_u16((point.left_volume * 32768f32) as u16)?;
@@ -2648,6 +2650,56 @@ mod tests {
         let tag = reader.read_tag().unwrap();
 
         assert_eq!(tag, Tag::DefineButton2(Box::new(button)));
+    }
+
+    #[test]
+    fn write_sound_envelope_too_many_points() {
+        use crate::read::Reader;
+
+        let sound_info = |num_points| SoundInfo {
+            event: SoundEvent::Event,
+            in_sample: None,
+            out_sample: None,
+            num_loops: 1,
+            envelope: Some(vec![
+                SoundEnvelopePoint {
+                    sample: 100,
+                    left_volume: 1.0,
+                    right_volume: 0.5,
+                };
+                num_points
+            ]),
+        };
+        let tags = |num_points| {
+            [
+                Tag::StartSound(StartSound {
+                    id: 1,
+                    sound_info: Box::new(sound_info(num_points)),
+                }),
+                Tag::StartSound2 {
+                    class_name: "Sound".into(),
+                    sound_info: Box::new(sound_info(num_points)),
+                },
+                Tag::DefineButtonSound(Box::new(ButtonSounds {
+                    id: 1,
+                    over_to_up_sound: Some((2, sound_info(num_points))),
+                    up_to_over_sound: None,
+                    over_to_down_sound: None,
+                    down_to_over_sound: None,
+                })),
+            ]
+        };
+
+        for tag in tags(255) {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+        }
+
+        for tag in tags(256) {
+            let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
     }
 
     #[test]
