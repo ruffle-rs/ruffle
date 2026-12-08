@@ -55,7 +55,7 @@ impl FontDescriptor {
 
         if let Some(first_null) = name.find('\0') {
             name.truncate(first_null);
-        };
+        }
         let lowercase_name = name.to_lowercase();
 
         Self {

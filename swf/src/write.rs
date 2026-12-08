@@ -1059,16 +1059,16 @@ impl<W: Write> Writer<W> {
             }
             if let Some(ref matrix) = place_object.matrix {
                 writer.write_matrix(matrix)?;
-            };
+            }
             if let Some(ref color_transform) = place_object.color_transform {
                 writer.write_color_transform(color_transform, true)?;
-            };
+            }
             if let Some(ratio) = place_object.ratio {
                 writer.write_u16(ratio)?;
             }
             if let Some(name) = place_object.name {
                 writer.write_string(name)?;
-            };
+            }
             if let Some(clip_depth) = place_object.clip_depth {
                 writer.write_u16(clip_depth)?;
             }

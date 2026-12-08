@@ -101,8 +101,8 @@ impl NagaBuilder<'_> {
                         output_struct_index: None,
                     })
                 }
-            };
-        };
+            }
+        }
 
         self.varying_registers.varying_pointers[index]
             .unwrap()

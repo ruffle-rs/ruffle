@@ -330,7 +330,7 @@ impl<'gc> Object<'gc> {
             Entry::Vacant(entry) => {
                 entry.insert(Property::new_stored(value, Attribute::empty()));
             }
-        };
+        }
 
         Ok(())
     }
@@ -600,7 +600,7 @@ impl<'gc> Object<'gc> {
                     // Propagate any other errors (e.g. stack overflow).
                     result = Err(e);
                 }
-            };
+            }
         }
 
         result

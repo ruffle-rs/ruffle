@@ -357,7 +357,7 @@ impl<'gc> TDisplayObject<'gc> for Bitmap<'gc> {
                         err,
                         "Error running AVM2 construction for bitmap",
                     );
-                };
+                }
 
                 self.set_avm2_object(activation.gc(), Some(bitmap_obj));
 

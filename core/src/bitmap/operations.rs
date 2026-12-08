@@ -1988,7 +1988,7 @@ pub fn encode(
 
             encoder.write_image(&data, region.width(), region.height(), color_type)?;
         }
-    };
+    }
 
     Ok(())
 }

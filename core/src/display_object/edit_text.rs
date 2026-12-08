@@ -1897,7 +1897,7 @@ impl<'gc> EditText<'gc> {
                 self.set_selection(new_selection);
             }
             ImeEvent::Commit(text) => self.text_input(text, context),
-        };
+        }
     }
 
     fn ensure_ime_started(self, context: &mut UpdateContext<'gc>) -> ImeData {

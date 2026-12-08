@@ -760,7 +760,7 @@ fn set_transform<'gc>(
             owner.set_sound_transform(activation.context, transform);
         } else {
             activation.context.set_global_sound_transform(transform);
-        };
+        }
     }
     Ok(Value::Undefined)
 }

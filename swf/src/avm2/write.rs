@@ -940,7 +940,7 @@ impl<W: Write> Writer<W> {
             Op::Timestamp => self.write_opcode(OpCode::Timestamp)?,
             Op::TypeOf => self.write_opcode(OpCode::TypeOf)?,
             Op::URShift => self.write_opcode(OpCode::URShift)?,
-        };
+        }
 
         Ok(())
     }

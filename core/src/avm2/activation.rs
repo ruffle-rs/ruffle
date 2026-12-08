@@ -2476,7 +2476,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     cur_index = proto.get_next_enumerant(cur_index, self)?;
                 }
             }
-        };
+        }
 
         while let (Some(cur_object), 0) = (object, cur_index) {
             cur_index = cur_object.get_next_enumerant(cur_index, self)?;
@@ -2613,7 +2613,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
         if type_object.as_class_object().is_none() && type_object.as_function_object().is_none() {
             return Err(make_error_1040(self));
-        };
+        }
 
         let value = self.pop_stack();
 

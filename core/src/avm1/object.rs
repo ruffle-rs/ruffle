@@ -485,7 +485,7 @@ pub fn search_prototype<'gc>(
                     let value = result.unwrap_or(Value::Undefined);
                     return Ok(Some((value, depth)));
                 }
-            };
+            }
         }
 
         if let Some(value) = p.get_local_stored(name, activation) {

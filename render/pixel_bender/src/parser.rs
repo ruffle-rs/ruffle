@@ -681,7 +681,7 @@ fn read_op<R: Read>(
             }
             shader.operations.push(op);
         }
-    };
+    }
     Ok(())
 }
 
@@ -695,7 +695,7 @@ fn validate_op(op: &Operation) -> Result<()> {
             return Err(PixelBenderParsingError::UnsupportedRegisterKinds);
         }
         _ => {}
-    };
+    }
 
     Ok(())
 }

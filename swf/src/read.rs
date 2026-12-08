@@ -182,7 +182,7 @@ pub fn decompress_swf<'a, R: Read + 'a>(mut input: R) -> Result<SwfBuf> {
         {
             background_color = Some(color);
             break;
-        };
+        }
         tag = reader.read_raw_tag();
     }
 

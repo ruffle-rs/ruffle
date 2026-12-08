@@ -200,7 +200,7 @@ pub fn locale_compare<'gc>(
                 }
             }
             _ => {}
-        };
+        }
     }
 
     let other = other_value.coerce_to_string(activation)?;
@@ -487,7 +487,7 @@ pub fn substr<'gc>(
             let wrapped_around = this.len() as f64 + len;
             if wrapped_around as usize + start_index >= this.len() {
                 return Ok(istr!("").into());
-            };
+            }
             wrapped_around
         } else {
             (len as isize) as f64

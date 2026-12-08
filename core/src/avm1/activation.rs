@@ -841,7 +841,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     call_frame = Some((clip, frame.into()));
                 }
             }
-        };
+        }
 
         if let Some((clip, frame)) = call_frame {
             if frame <= u16::MAX as u32 {
@@ -1044,7 +1044,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             }
         } else if !self.scope().locals().has_property(self, name) {
             self.scope().define_local(name, Value::Undefined, self)?;
-        };
+        }
         Ok(FrameControl::Continue)
     }
 
@@ -2041,7 +2041,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             }
         } else {
             avm_warn!(self, "SetProperty: Invalid target {:?}", path);
-        };
+        }
 
         Ok(FrameControl::Continue)
     }
@@ -2091,7 +2091,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 let target = target.coerce_to_string(self)?;
                 return self.set_target(&target);
             }
-        };
+        }
 
         let clip_obj = self.target_clip_or_base_clip().object1_or_bare(self.gc());
 
@@ -3086,7 +3086,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     return false;
                 }
                 _ => (),
-            };
+            }
         }
 
         false
