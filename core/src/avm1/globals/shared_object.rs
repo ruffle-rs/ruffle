@@ -1,5 +1,6 @@
 use crate::avm1::amf::{
-    Amf0ReferenceCache, SerializationContext, deserialize_lso_value, recursive_serialize,
+    Amf0ReferenceCache, DeserializationContext, SerializationContext, deserialize_value,
+    recursive_serialize,
 };
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
@@ -114,14 +115,17 @@ fn deserialize_lso<'gc>(
     // still reserves reference-table slot 0 for that implicit root object.
     reference_cache.insert(obj.into());
 
+    let mut deferred_dates = Vec::new();
     for child in &lso.body {
         obj.define_value(
             activation.gc(),
             AvmString::new_utf8(activation.gc(), &child.name),
-            deserialize_lso_value(
+            deserialize_value(
                 activation,
                 child.value(),
                 &mut reference_cache,
+                DeserializationContext::SharedObject,
+                &mut deferred_dates,
                 date_constructor,
             ),
             Attribute::empty(),
