@@ -83,17 +83,32 @@ pub fn serialize_net_connection<'gc>(
     serialize_with_context(activation, value, SerializationContext::NetConnection)
 }
 
+enum Amf0PrimitiveValue<'gc> {
+    Undefined,
+    Null,
+    Bool(bool),
+    Number(f64),
+    String(AvmString<'gc>),
+    MovieClip,
+}
+
+fn serialize_primitive_value(value: Amf0PrimitiveValue<'_>) -> AmfValue {
+    match value {
+        Amf0PrimitiveValue::Undefined => AmfValue::Undefined,
+        Amf0PrimitiveValue::Null => AmfValue::Null,
+        Amf0PrimitiveValue::Bool(bool) => AmfValue::Bool(bool),
+        Amf0PrimitiveValue::Number(number) => AmfValue::Number(number),
+        Amf0PrimitiveValue::String(string) => AmfValue::String(string.to_string()),
+        Amf0PrimitiveValue::MovieClip => AmfValue::Undefined,
+    }
+}
+
 fn serialize_with_context<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
     serialization_context: SerializationContext,
 ) -> AmfValue {
     match value {
-        Value::Undefined => AmfValue::Undefined,
-        Value::Null => AmfValue::Null,
-        Value::Bool(bool) => AmfValue::Bool(bool),
-        Value::Number(number) => AmfValue::Number(number),
-        Value::String(string) => AmfValue::String(string.to_string()),
         Value::Object(object) => {
             if object.as_display_object().is_some() {
                 AmfValue::Undefined
@@ -129,7 +144,12 @@ fn serialize_with_context<'gc>(
                 }
             }
         }
-        Value::MovieClip(_) => AmfValue::Undefined,
+        Value::Undefined => serialize_primitive_value(Amf0PrimitiveValue::Undefined),
+        Value::Null => serialize_primitive_value(Amf0PrimitiveValue::Null),
+        Value::Bool(bool) => serialize_primitive_value(Amf0PrimitiveValue::Bool(bool)),
+        Value::Number(number) => serialize_primitive_value(Amf0PrimitiveValue::Number(number)),
+        Value::String(string) => serialize_primitive_value(Amf0PrimitiveValue::String(string)),
+        Value::MovieClip(_) => serialize_primitive_value(Amf0PrimitiveValue::MovieClip),
     }
 }
 
@@ -529,11 +549,29 @@ fn serialize_value_to_writer<'gc>(
                 }
             }
         }
-        Value::Number(f) => writer.number(name, f),
-        Value::String(s) => writer.string(name, s.to_utf8_lossy().as_ref()),
-        Value::Undefined | Value::MovieClip(_) => writer.undefined(name),
-        Value::Null => writer.null(name),
-        Value::Bool(b) => writer.bool(name, b),
+        Value::Undefined => writer.add_element(
+            name,
+            serialize_primitive_value(Amf0PrimitiveValue::Undefined),
+        ),
+        Value::Null => {
+            writer.add_element(name, serialize_primitive_value(Amf0PrimitiveValue::Null))
+        }
+        Value::Bool(bool) => writer.add_element(
+            name,
+            serialize_primitive_value(Amf0PrimitiveValue::Bool(bool)),
+        ),
+        Value::Number(number) => writer.add_element(
+            name,
+            serialize_primitive_value(Amf0PrimitiveValue::Number(number)),
+        ),
+        Value::String(string) => writer.add_element(
+            name,
+            serialize_primitive_value(Amf0PrimitiveValue::String(string)),
+        ),
+        Value::MovieClip(_) => writer.add_element(
+            name,
+            serialize_primitive_value(Amf0PrimitiveValue::MovieClip),
+        ),
     }
 }
 
@@ -1011,6 +1049,37 @@ mod tests {
     use super::*;
     use crate::avm1::error::Error;
     use crate::avm1::test_utils::with_avm;
+
+    #[test]
+    fn serialize_primitive_values() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            assert_eq!(
+                serialize_primitive_value(Amf0PrimitiveValue::Undefined),
+                AmfValue::Undefined
+            );
+            assert_eq!(
+                serialize_primitive_value(Amf0PrimitiveValue::Null),
+                AmfValue::Null
+            );
+            assert_eq!(
+                serialize_primitive_value(Amf0PrimitiveValue::Bool(true)),
+                AmfValue::Bool(true)
+            );
+            assert_eq!(
+                serialize_primitive_value(Amf0PrimitiveValue::Number(42.5)),
+                AmfValue::Number(42.5)
+            );
+            assert_eq!(
+                serialize_primitive_value(Amf0PrimitiveValue::String(AvmString::new_utf8(
+                    activation.gc(),
+                    "value",
+                ))),
+                AmfValue::String("value".to_string())
+            );
+
+            Ok(())
+        });
+    }
 
     #[test]
     fn reference_cache_stops_at_the_amf0_reference_limit() {
