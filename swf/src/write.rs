@@ -1396,7 +1396,9 @@ impl<W: Write> Writer<W> {
         self.write_u16(font_info.id)?;
 
         // SWF19 has ANSI and Shift-JIS backwards?
-        self.write_u8(font_info.name.len() as u8)?;
+        let name_len = u8::try_from(font_info.name.len())
+            .map_err(|_| Error::invalid_data("Font info name is longer than 255 bytes"))?;
+        self.write_u8(name_len)?;
         self.output.write_all(font_info.name.as_bytes())?;
 
         self.write_u8(font_info.flags.bits())?;
@@ -3249,6 +3251,24 @@ mod tests {
         let reread = reader.read_tag().unwrap();
 
         assert_eq!(reread, Tag::DefineFontInfo(Box::new(font_info)));
+    }
+
+    #[test]
+    fn write_define_font_info_name_too_long() {
+        let write = |name: &[u8]| {
+            let font_info = FontInfo {
+                id: 1,
+                version: 1,
+                name: SwfStr::from_bytes(name),
+                flags: FontInfoFlag::empty(),
+                language: Language::Unknown,
+                code_table: vec![],
+            };
+            Writer::new(Vec::new(), 6).write_define_font_info(&font_info)
+        };
+
+        write(&[b'A'; 255]).unwrap();
+        assert!(matches!(write(&[b'A'; 256]), Err(Error::InvalidData(_))));
     }
 
     #[test]
