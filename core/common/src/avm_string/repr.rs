@@ -2,6 +2,7 @@ use gc_arena::{Collect, Gc};
 use ruffle_wstr::{WStr, WString, panic_on_invalid_length, ptr as wptr, wstr_impl_traits};
 use std::cell::Cell;
 use std::ops::Deref;
+use std::ptr::NonNull;
 
 /// Internal representation of `AvmAtom`s and (owned) `AvmString`s.
 ///
@@ -11,7 +12,7 @@ use std::ops::Deref;
 #[collect(unsafe_drop)]
 pub struct AvmStringRepr<'gc> {
     #[collect(require_static)]
-    ptr: *mut (),
+    ptr: NonNull<()>,
 
     // Length and is_wide bit.
     #[collect(require_static)]
@@ -34,7 +35,7 @@ pub struct AvmStringRepr<'gc> {
 
 impl<'gc> AvmStringRepr<'gc> {
     pub fn from_raw(s: WString, interned: bool) -> Self {
-        let (ptr, meta, cap) = s.into_raw_parts();
+        let (ptr, meta, cap) = s.into_parts();
         let capacity = Cell::new(wptr::WStrMetadata::new32(cap, interned));
         Self {
             ptr,
@@ -66,7 +67,7 @@ impl<'gc> AvmStringRepr<'gc> {
     ) -> Self {
         Self {
             owner,
-            ptr: wstr as *const WStr as *mut (),
+            ptr: NonNull::from_ref(wstr).cast(),
             // SAFETY: `&WStr` references always have valid metadata
             meta: unsafe { wptr::WStrMetadata::of(wstr) },
             chars_used: Cell::new(0),
@@ -91,8 +92,8 @@ impl<'gc> AvmStringRepr<'gc> {
             note: it's possible that left == left_origin.
         */
         unsafe {
-            let left_origin_ptr = left_origin.ptr as *const u8;
-            let left_ptr = left.ptr as *const u8;
+            let left_origin_ptr = left_origin.ptr.as_ptr() as *const u8;
+            let left_ptr = left.ptr.as_ptr() as *const u8;
 
             /*
             Assume a="abc", b=a+"d", c=a.substr(1), we're running d=c+"e"
@@ -163,7 +164,7 @@ impl<'gc> AvmStringRepr<'gc> {
     #[inline]
     pub fn as_wstr(&self) -> &WStr {
         // SAFETY: we own a `WString`.
-        unsafe { &*wptr::from_raw_parts(self.ptr, self.meta) }
+        unsafe { &*wptr::from_raw_parts(self.ptr.as_ptr(), self.meta) }
     }
 
     pub fn is_interned(&self) -> bool {
@@ -186,7 +187,7 @@ impl Drop for AvmStringRepr<'_> {
         if cap > 0 {
             // SAFETY: we drop the `WString` we logically own.
             debug_assert!(self.owner.is_none());
-            let _ = unsafe { WString::from_raw_parts(self.ptr, self.meta, cap) };
+            let _ = unsafe { WString::from_parts(self.ptr, self.meta, cap) };
         } else {
             // Nothing to do, this is a Static or a Dependant string.
             // It could also have been an empty owned WString, but
