@@ -1,6 +1,12 @@
 use crate::error::Error;
 use crate::reader::FlvReader;
-use std::io::Seek;
+
+/// The size of the smallest possible variable: an empty name (which still has a
+/// 16-bit length), and a value consisting of only its type.
+///
+/// Terminators are commonly elided at the end of script data blocks, so having
+/// less data left than this also ends any objects and arrays being parsed.
+const MIN_VARIABLE_SIZE: usize = 3;
 
 fn parse_string_u32<'a>(reader: &mut FlvReader<'a>) -> Result<&'a [u8], Error> {
     let length = reader.read_u32()?;
@@ -42,7 +48,7 @@ impl<'a> Value<'a> {
     /// Strings are yielded as byte arrays, as there is no guidance in the FLV
     /// specification as to how they are to be decoded.
     ///
-    /// data_size is the size of the entire script data structure.
+    /// The reader must be limited to the script data block containing the value.
     pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let value_type = reader.read_u8()?;
 
@@ -53,6 +59,10 @@ impl<'a> Value<'a> {
             3 => {
                 let mut variables = vec![];
                 loop {
+                    if reader.remaining() < MIN_VARIABLE_SIZE {
+                        return Ok(Self::Object(variables));
+                    }
+
                     let terminator = reader.peek_u24()?;
                     if terminator == 9 {
                         reader.read_u24()?;
@@ -71,6 +81,10 @@ impl<'a> Value<'a> {
                 let mut variables = Vec::with_capacity(length_hint as usize);
 
                 loop {
+                    if reader.remaining() < MIN_VARIABLE_SIZE {
+                        return Ok(Self::EcmaArray(variables));
+                    }
+
                     let terminator = reader.peek_u24()?;
                     if terminator == 9 {
                         reader.read_u24()?;
@@ -128,15 +142,12 @@ impl<'a> ScriptData<'a> {
     ///
     /// No data size parameter is accepted; we parse until we reach an object
     /// terminator, reach invalid data, or we run out of bytes in the reader.
-    pub fn parse(reader: &mut FlvReader<'a>, data_size: u32) -> Result<Self, Error> {
-        let start = reader.stream_position().expect("valid position");
+    pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let _trash = reader.read_u8()?;
         let mut vars = vec![];
 
         loop {
-            let cur_length = reader.stream_position().expect("valid position") - start;
-            if cur_length >= data_size as u64 {
-                // Terminators are commonly elided from script data blocks.
+            if reader.remaining() < MIN_VARIABLE_SIZE {
                 return Ok(Self(vars));
             }
 
@@ -373,7 +384,7 @@ mod tests {
         let mut reader = FlvReader::from_source(&data);
 
         assert_eq!(
-            ScriptData::parse(&mut reader, 16),
+            ScriptData::parse(&mut reader),
             Ok(ScriptData(vec![
                 Variable {
                     name: &[0x01, 0x02, 0x03],
