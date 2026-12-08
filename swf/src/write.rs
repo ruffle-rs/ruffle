@@ -1409,7 +1409,10 @@ impl<W: Write> Writer<W> {
             if use_wide_codes {
                 self.write_u16(code)?;
             } else {
-                self.write_u8(code as u8)?;
+                let code = u8::try_from(code).map_err(|_| {
+                    Error::invalid_data("Font info codes above 255 require wide codes")
+                })?;
+                self.write_u8(code)?;
             }
         }
         Ok(())
@@ -3246,5 +3249,29 @@ mod tests {
         let reread = reader.read_tag().unwrap();
 
         assert_eq!(reread, Tag::DefineFontInfo(Box::new(font_info)));
+    }
+
+    #[test]
+    fn write_define_font_info_code_out_of_range() {
+        for version in 1..=2 {
+            let mut font_info = FontInfo {
+                id: 1,
+                version,
+                name: SwfStr::from_bytes(b"A"),
+                flags: FontInfoFlag::empty(),
+                language: Language::Unknown,
+                code_table: vec![255],
+            };
+            let write =
+                |font_info: &FontInfo| Writer::new(Vec::new(), 6).write_define_font_info(font_info);
+
+            write(&font_info).unwrap();
+
+            font_info.code_table = vec![256];
+            assert!(matches!(write(&font_info), Err(Error::InvalidData(_))));
+
+            font_info.flags = FontInfoFlag::HAS_WIDE_CODES;
+            write(&font_info).unwrap();
+        }
     }
 }
