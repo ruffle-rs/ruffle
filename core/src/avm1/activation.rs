@@ -976,11 +976,20 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             action,
             self.scope(),
             constant_pool,
-            // `base_clip` should always be a living `MovieClip` so this can't fail during "normal" execution
-            // However, the playerglobal doesn't have any movie clips, so we want to fall back to "something" for that
+            // `base_clip` is usually a living `MovieClip`, so this can't fail most of the time.
             MovieClipReference::try_from_stage_object(self, bc).unwrap_or_else(|| {
+                // TODO: Can the base clip ever be something else besides the root
+                // when `scope.class()` is `Global`? If not, then we can just fall
+                // back to `base_clip.path()` for both of these cases.
                 if self.scope.class() == ScopeClass::Global {
+                    // The playerglobal doesn't have any movie clips,
+                    // so we need to fall back to "something" for this.
                     MovieClipReference::from_path(self.gc(), WStr::from_units(b"_root"))
+                } else if self.base_clip.as_avm1_button().is_some() {
+                    // It's possible to get here from a button being inside
+                    // another button, in which case functions run relative
+                    // to the parent button.
+                    MovieClipReference::from_path(self.gc(), &self.base_clip.path())
                 } else {
                     panic!("No base clip for function")
                 }
