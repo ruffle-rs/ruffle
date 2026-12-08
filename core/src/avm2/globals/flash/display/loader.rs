@@ -32,7 +32,8 @@ pub fn loader_allocator<'gc>(
 ) -> Result<Object<'gc>, Error<'gc>> {
     // Loader does not have an associated `Character` variant, and can never be
     // instantiated from the timeline.
-    let display_object = LoaderDisplay::empty(activation, *activation.context.root_swf).into();
+    let owner_movie = activation.caller_movie_or_root();
+    let display_object = LoaderDisplay::empty(activation, owner_movie).into();
     let loader = initialize_for_allocator(activation.context, display_object, class);
 
     // Note that the initialization of `_contentLoaderInfo` is intentionally done here,
