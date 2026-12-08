@@ -42,7 +42,7 @@ impl<W: Write> Writer<W> {
             4 => TagCode::DefineShape4,
             _ => return Err(Error::invalid_data("Invalid DefineShape version.")),
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -403,7 +403,7 @@ impl<W: Write> Writer<W> {
         } else {
             TagCode::DefineMorphShape2
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -584,7 +584,7 @@ impl<W: Write> Writer<W> {
             }
         }
 
-        let tag_len = (2 + 2 * font.glyphs.len() + buf.len()) as u32;
+        let tag_len = 2 + 2 * font.glyphs.len() + buf.len();
         self.write_tag_header(TagCode::DefineFont, tag_len)?;
         self.write_u16(font.id)?;
         for offset in offsets {
@@ -725,7 +725,7 @@ impl<W: Write> Writer<W> {
         } else {
             TagCode::DefineFont3
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -735,7 +735,7 @@ impl<W: Write> Writer<W> {
         if let Some(data) = font.data {
             tag_len += data.len()
         };
-        self.write_tag_header(TagCode::DefineFont4, tag_len as u32)?;
+        self.write_tag_header(TagCode::DefineFont4, tag_len)?;
         self.write_character_id(font.id)?;
         self.write_u8(
             if font.data.is_some() { 0b100 } else { 0 }
