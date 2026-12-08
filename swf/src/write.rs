@@ -1264,7 +1264,9 @@ impl<W: Write> Writer<W> {
             self.write_u32(bits)?;
         } else {
             // SWF19 pp. 48-50: For SWFv5, ClipEventFlags only had 2 bytes of flags.
-            self.write_u16(bits as u16)?;
+            let bits = u16::try_from(bits)
+                .map_err(|_| Error::invalid_data("Clip event flags above 16 bits require SWF 6"))?;
+            self.write_u16(bits)?;
         }
         Ok(())
     }
@@ -2393,6 +2395,59 @@ mod tests {
         let tag = reader.read_tag().unwrap();
 
         assert_eq!(tag, Tag::DefineFont2(Box::new(font)));
+    }
+
+    #[test]
+    fn write_clip_event_flags_out_of_range() {
+        use crate::read::Reader;
+
+        let place_object = |all_event_flags, events| {
+            Tag::PlaceObject(Box::new(PlaceObject {
+                version: 2,
+                action: PlaceObjectAction::Place(1),
+                depth: 1,
+                matrix: None,
+                color_transform: None,
+                ratio: None,
+                name: None,
+                clip_depth: None,
+                class_name: None,
+                filters: None,
+                background_color: None,
+                blend_mode: None,
+                clip_actions: Some(ClipActions {
+                    all_event_flags,
+                    records: vec![ClipAction {
+                        events,
+                        key_code: None,
+                        action_data: &[0],
+                    }],
+                }),
+                has_image: false,
+                is_bitmap_cached: None,
+                is_visible: None,
+                amf_data: None,
+            }))
+        };
+        let assert_reads_back = |version, tag| {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, version, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, version).read_tag().unwrap(), tag);
+        };
+        let assert_invalid = |version, tag| {
+            let result = super::write_tag(&tag, version, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        };
+
+        // The last flag that fits in 16 bits, and the first one that doesn't.
+        let fits = ClipEventFlag::DRAG_OVER;
+        let too_large = ClipEventFlag::DRAG_OUT;
+
+        assert_reads_back(5, place_object(fits, fits));
+        assert_invalid(5, place_object(too_large, fits));
+        assert_invalid(5, place_object(fits, too_large));
+
+        assert_reads_back(6, place_object(too_large, too_large));
     }
 
     #[test]
