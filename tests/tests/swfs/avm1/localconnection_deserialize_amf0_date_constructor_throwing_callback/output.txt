@@ -1,0 +1,8 @@
+LocalConnection connected=true
+LocalConnection send returned
+--- Throwing LocalConnection callback ---
+Date type: object
+Date prototype marker: ScriptDate prototype
+Constructor calls inside callback: 0
+Constructor marker inside callback: undefined
+Warning: Uncaught exception, Intentional LocalConnection callback exception

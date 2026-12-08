@@ -1,0 +1,49 @@
+--- Starting deferred AMF0 Date constructor throw test ---
+String NetConnection connected
+Navigator::fetch:
+  URL: http://localhost:8000/test1
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 11, 74, 65, 73, 74, 2E, 72, 65, 63, 65, 69, 76, 65, 44, 61, 74, 65, 73, 00, 02, 2F, 31, 00, 00, 00, 05, 0A, 00, 00, 00, 00]
+--- String-throw NetConnection callback ---
+Constructor calls inside callback: 0
+A prototype: StringThrowDate prototype
+B prototype: StringThrowDate prototype
+C prototype: StringThrowDate prototype
+STRING Date constructor 1
+STRING Date constructor 2
+Warning: Uncaught exception, undefined
+--- After string constructor failure ---
+Constructor calls: 2
+A initialized: undefined
+B initialized: undefined
+C initialized: true
+Error NetConnection connected
+Navigator::fetch:
+  URL: http://localhost:8000/test1
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 11, 74, 65, 73, 74, 2E, 72, 65, 63, 65, 69, 76, 65, 44, 61, 74, 65, 73, 00, 02, 2F, 31, 00, 00, 00, 05, 0A, 00, 00, 00, 00]
+--- Error-throw NetConnection callback ---
+Constructor calls inside callback: 0
+A prototype: ErrorThrowDate prototype
+B prototype: ErrorThrowDate prototype
+C prototype: ErrorThrowDate prototype
+ERROR Date constructor 1
+ERROR Date constructor 2
+Warning: Uncaught exception, undefined
+--- After Error constructor failure ---
+Constructor calls: 2
+A initialized: undefined
+B initialized: undefined
+C initialized: true
+Recursive NetConnection connected
+Navigator::fetch:
+  URL: http://localhost:8000/test1
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 11, 74, 65, 73, 74, 2E, 72, 65, 63, 65, 69, 76, 65, 44, 61, 74, 65, 73, 00, 02, 2F, 31, 00, 00, 00, 05, 0A, 00, 00, 00, 00]
+--- Recursion-limit NetConnection callback ---
+Constructor calls inside callback: 0
+RECURSIVE Date constructor 1
+Warning: Stack overflow

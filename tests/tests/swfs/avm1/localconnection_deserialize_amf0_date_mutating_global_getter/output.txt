@@ -1,0 +1,10 @@
+LocalConnection connected: true
+Getter installed: true
+GLOBAL Date getter invoked: 1
+Deleted getter property: true
+--- Mutating Date getter ---
+Getter calls: 1
+Date type: object
+Date prototype source: getter return
+Constructor already ran: false
+CONSTRUCTOR ReturnedDate; callbackActive=false
