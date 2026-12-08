@@ -1,7 +1,7 @@
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::avm1::property_decl::{DeclContext, StaticDeclarations};
-use crate::avm1::{Object, Value};
+use crate::avm1::{Avm1StrRepresentable, Object, Value};
 use crate::string::AvmString;
 use crate::system_properties::SystemCapabilities;
 
@@ -107,11 +107,12 @@ pub fn get_player_type<'gc>(
     _this: Object<'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    Ok(AvmString::new_utf8(
-        activation.gc(),
-        activation.context.system.player_type.to_string(),
-    )
-    .into())
+    Ok(activation
+        .context
+        .system
+        .player_type
+        .as_avm1_str(activation)
+        .into())
 }
 
 pub fn get_screen_color<'gc>(
