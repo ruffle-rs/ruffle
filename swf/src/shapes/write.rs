@@ -273,9 +273,13 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_gradient_flags(&mut self, gradient: &Gradient) -> Result<()> {
+        let num_records = gradient.records.len();
+        if num_records > 0b1111 {
+            return Err(Error::invalid_data("Gradient has more than 15 records"));
+        }
         let flags = ((gradient.spread as u8) << 6)
             | ((gradient.interpolation as u8) << 4)
-            | ((gradient.records.len() as u8) & 0b1111);
+            | num_records as u8;
         self.write_u8(flags)?;
         Ok(())
     }

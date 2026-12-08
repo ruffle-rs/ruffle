@@ -1954,6 +1954,67 @@ mod tests {
     }
 
     #[test]
+    fn write_gradient_too_many_records() {
+        use crate::read::Reader;
+
+        let fill_styles = |num_records| {
+            vec![FillStyle::LinearGradient(Gradient {
+                matrix: Matrix::IDENTITY,
+                spread: GradientSpread::Reflect,
+                interpolation: GradientInterpolation::LinearRgb,
+                records: vec![
+                    GradientRecord {
+                        ratio: 100,
+                        color: Color::BLACK,
+                    };
+                    num_records
+                ],
+            })]
+        };
+        let shape = |num_records| {
+            Tag::DefineShape(Box::new(Shape {
+                version: 4,
+                id: 1,
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                flags: ShapeFlag::empty(),
+                styles: ShapeStyles {
+                    fill_styles: fill_styles(num_records),
+                    line_styles: vec![],
+                },
+                shape: vec![],
+            }))
+        };
+        let morph_shape = |num_records| {
+            let shape = MorphShape {
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                fill_styles: fill_styles(num_records),
+                line_styles: vec![],
+                shape: vec![],
+            };
+            Tag::DefineMorphShape(Box::new(DefineMorphShape {
+                version: 2,
+                id: 1,
+                flags: DefineMorphShapeFlag::empty(),
+                start: shape.clone(),
+                end: shape,
+            }))
+        };
+
+        for tag in [shape(15), morph_shape(15)] {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+        }
+
+        for tag in [shape(16), morph_shape(16)] {
+            let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
+    }
+
+    #[test]
     fn write_button_sound_zero_id() {
         let tag = Tag::DefineButtonSound(Box::new(ButtonSounds {
             id: 3,
