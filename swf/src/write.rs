@@ -3011,6 +3011,41 @@ mod tests {
     }
 
     #[test]
+    fn write_define_font_2_code_out_of_range() {
+        // Codes of the glyphs are consecutive and start from 0.
+        let font = font_with_glyphs(FontFlag::empty(), 256);
+        assert_font_reads_back(&font, &font);
+
+        let font = font_with_glyphs(FontFlag::empty(), 257);
+        assert_font_is_invalid(&font);
+
+        let font = font_with_glyphs(FontFlag::HAS_WIDE_CODES, 257);
+        assert_font_reads_back(&font, &font);
+    }
+
+    #[test]
+    fn write_define_font_2_kerning_code_out_of_range() {
+        let font = |flags, left_code, right_code| {
+            let mut font = font_with_glyphs(FontFlag::HAS_LAYOUT | flags, 2);
+            font.layout.as_mut().unwrap().kerning = vec![KerningRecord {
+                left_code,
+                right_code,
+                adjustment: Twips::new(7),
+            }];
+            font
+        };
+
+        let narrow = font(FontFlag::empty(), 255, 255);
+        assert_font_reads_back(&narrow, &narrow);
+
+        assert_font_is_invalid(&font(FontFlag::empty(), 256, 255));
+        assert_font_is_invalid(&font(FontFlag::empty(), 255, 256));
+
+        let wide = font(FontFlag::HAS_WIDE_CODES, 256, 256);
+        assert_font_reads_back(&wide, &wide);
+    }
+
+    #[test]
     fn write_define_font_2_large_offset_table() {
         // The glyph shapes alone fit in 16 bits,
         // but their offsets from the start of the OffsetTable do not.

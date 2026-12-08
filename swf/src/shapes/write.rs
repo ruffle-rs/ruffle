@@ -685,11 +685,7 @@ impl<W: Write> Writer<W> {
 
                 // CodeTable
                 for glyph in &font.glyphs {
-                    if has_wide_codes {
-                        writer.write_u16(glyph.code)?;
-                    } else {
-                        writer.write_u8(glyph.code as u8)?;
-                    }
+                    writer.write_font_code(glyph.code, has_wide_codes)?;
                 }
             } else if font.layout.is_some() {
                 // The reader can't tell whether an empty font has
@@ -753,18 +749,24 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
+    fn write_font_code(&mut self, code: u16, has_wide_codes: bool) -> Result<()> {
+        if has_wide_codes {
+            self.write_u16(code)?;
+        } else {
+            let code = u8::try_from(code)
+                .map_err(|_| Error::invalid_data("Font codes above 255 require wide codes"))?;
+            self.write_u8(code)?;
+        }
+        Ok(())
+    }
+
     fn write_kerning_record(
         &mut self,
         kerning: &KerningRecord,
         has_wide_codes: bool,
     ) -> Result<()> {
-        if has_wide_codes {
-            self.write_u16(kerning.left_code)?;
-            self.write_u16(kerning.right_code)?;
-        } else {
-            self.write_u8(kerning.left_code as u8)?;
-            self.write_u8(kerning.right_code as u8)?;
-        }
+        self.write_font_code(kerning.left_code, has_wide_codes)?;
+        self.write_font_code(kerning.right_code, has_wide_codes)?;
         self.write_i16(kerning.adjustment.get() as i16)?; // TODO(Herschel): Handle overflow
         Ok(())
     }
