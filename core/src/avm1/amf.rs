@@ -1,5 +1,5 @@
 use crate::avm1::object::parse_canonical_array_index;
-use crate::avm1::{Activation, Attribute, NativeObject, Object, Value};
+use crate::avm1::{Activation, ArrayBuilder, Attribute, NativeObject, Object, Value};
 use crate::string::{AvmString, from_utf8};
 use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
 use flash_lso::types::{
@@ -547,6 +547,16 @@ pub(crate) fn deserialize_lso_value<'gc>(
     deserialize_value_inner(activation, val, reference_cache, false)
 }
 
+/// Convert an AMF0 array length to AVM1's signed 32-bit representation.
+///
+/// AMF0 lengths are unsigned, but AVM1 stores array lengths as an `i32`. Clamp
+/// oversized values to `i32::MAX` rather than wrapping them to a negative
+/// length.
+fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
+    // TODO: Determine how Flash handles ECMAArray lengths above `i32::MAX`.
+    length.try_into().unwrap_or(i32::MAX)
+}
+
 fn deserialize_value_inner<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
@@ -560,25 +570,7 @@ fn deserialize_value_inner<'gc>(
         AmfValue::String(s) => Value::String(AvmString::new_utf8(activation.gc(), s)),
         AmfValue::Bool(b) => (*b).into(),
         AmfValue::ECMAArray { data, .. } => {
-            // TODO(moulins): how exactly is the Array object instantiated? this matters when
-            // the Array class was monkeypatched by the user.
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], &[Value::from(data.length)])
-            else {
-                // The value still occupies a reference-table slot, even if it could not be
-                // instantiated in AVM1. Its children must also be visited to keep subsequent
-                // reference indices aligned.
-                reference_cache.insert(Value::Undefined);
-                for entry in &data.elements {
-                    let _ = deserialize_value_inner(
-                        activation,
-                        entry.value(),
-                        reference_cache,
-                        xml_is_referenceable,
-                    );
-                }
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(data.length));
 
             let value: Value<'gc> = obj.into();
 
@@ -610,26 +602,7 @@ fn deserialize_value_inner<'gc>(
             value
         }
         AmfValue::StrictArray { values, .. } => {
-            // TODO(moulins): how exactly is the Array object instantiated? this matters when
-            // the Array class was monkeypatched by the user.
-            let args = &[Value::from_usize_lossy(values.len())];
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], args)
-            else {
-                // The value still occupies a reference-table slot, even if it could not be
-                // instantiated in AVM1. Its children must also be visited to keep subsequent
-                // reference indices aligned.
-                reference_cache.insert(Value::Undefined);
-                for item in values {
-                    let _ = deserialize_value_inner(
-                        activation,
-                        item,
-                        reference_cache,
-                        xml_is_referenceable,
-                    );
-                }
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(values.len()));
 
             let value: Value<'gc> = obj.into();
 
@@ -714,44 +687,45 @@ fn deserialize_value_inner<'gc>(
 
 const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 
+/// Add AMF0 reference counts without overflowing `usize`, then enforce the
+/// 16-bit reference-table limit. The `usize` saturation is defensive: both
+/// operands are capped at 65,536, so it cannot itself be reached by an
+/// in-memory AMF0 value. The protocol limit is the behaviorally relevant cap.
+fn add_amf0_reference_counts(count: usize, additional: usize) -> usize {
+    count.saturating_add(additional).min(MAX_AMF0_REFERENCES)
+}
+
 /// Count the referenceable values contained in an AMF0 value, including the
 /// value itself when it is a complex type.
 fn count_amf0_references(value: &AmfValue) -> usize {
-    let count = match value {
-        AmfValue::Object { data, .. } => 1usize.saturating_add(
-            data.elements
-                .iter()
-                .map(|element| count_amf0_references(element.value()))
-                .fold(0, usize::saturating_add),
-        ),
+    match value {
+        AmfValue::Object { data, .. } => data
+            .elements
+            .iter()
+            .map(|element| count_amf0_references(element.value()))
+            .fold(1, add_amf0_reference_counts),
         AmfValue::ECMAArray { data, .. } => {
             let dense_count = data
                 .dense
                 .iter()
                 .map(count_amf0_references)
-                .fold(0, usize::saturating_add);
+                .fold(0, add_amf0_reference_counts);
 
             let element_count = data
                 .elements
                 .iter()
                 .map(|element| count_amf0_references(element.value()))
-                .fold(0, usize::saturating_add);
+                .fold(0, add_amf0_reference_counts);
 
-            1usize
-                .saturating_add(dense_count)
-                .saturating_add(element_count)
+            add_amf0_reference_counts(add_amf0_reference_counts(1, dense_count), element_count)
         }
-        AmfValue::StrictArray { values, .. } => 1usize.saturating_add(
-            values
-                .iter()
-                .map(count_amf0_references)
-                .fold(0, usize::saturating_add),
-        ),
+        AmfValue::StrictArray { values, .. } => values
+            .iter()
+            .map(count_amf0_references)
+            .fold(1, add_amf0_reference_counts),
         AmfValue::Date { .. } | AmfValue::XML { .. } => 1,
         _ => 0,
-    };
-
-    count.min(MAX_AMF0_REFERENCES)
+    }
 }
 
 /// Create a LocalConnection reference table containing the top-level argument
@@ -792,19 +766,16 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 let child = deserialize_lso_value(activation, entry.value(), &mut reference_cache);
                 let name = AvmString::new_utf8(activation.gc(), &entry.name);
                 obj.define_value(activation.gc(), name, child, Attribute::empty());
-                references_before_property = references_before_property
-                    .saturating_add(count_amf0_references(entry.value()))
-                    .min(MAX_AMF0_REFERENCES);
+                references_before_property = add_amf0_reference_counts(
+                    references_before_property,
+                    count_amf0_references(entry.value()),
+                );
             }
 
             root
         }
         AmfValue::ECMAArray { data, .. } => {
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], &[Value::from(data.length)])
-            else {
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(data.length));
             let root: Value<'gc> = obj.into();
             let mut references_before_property = 1;
 
@@ -813,9 +784,10 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                     local_connection_reference_cache(root, references_before_property);
                 let child = deserialize_lso_value(activation, item, &mut reference_cache);
                 obj.set_element(activation, index as i32, child).unwrap();
-                references_before_property = references_before_property
-                    .saturating_add(count_amf0_references(item))
-                    .min(MAX_AMF0_REFERENCES);
+                references_before_property = add_amf0_reference_counts(
+                    references_before_property,
+                    count_amf0_references(item),
+                );
             }
 
             for entry in &data.elements {
@@ -835,20 +807,16 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                     );
                 }
 
-                references_before_property = references_before_property
-                    .saturating_add(count_amf0_references(entry.value()))
-                    .min(MAX_AMF0_REFERENCES);
+                references_before_property = add_amf0_reference_counts(
+                    references_before_property,
+                    count_amf0_references(entry.value()),
+                );
             }
 
             root
         }
         AmfValue::StrictArray { values, .. } => {
-            let args = &[Value::from_usize_lossy(values.len())];
-            let Ok(Some(Value::Object(obj))) =
-                activation.instantiate_class_fast([istr!("Array")], args)
-            else {
-                return Value::Undefined;
-            };
+            let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(values.len()));
             let root: Value<'gc> = obj.into();
             let mut references_before_property = 1;
 
@@ -858,9 +826,10 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 let child = deserialize_lso_value(activation, item, &mut reference_cache);
                 obj.set_element(activation, index as i32, child)
                     .expect("Failed to set a dense LocalConnection array element");
-                references_before_property = references_before_property
-                    .saturating_add(count_amf0_references(item))
-                    .min(MAX_AMF0_REFERENCES);
+                references_before_property = add_amf0_reference_counts(
+                    references_before_property,
+                    count_amf0_references(item),
+                );
             }
 
             root
