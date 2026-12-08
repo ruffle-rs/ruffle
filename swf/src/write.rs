@@ -2976,6 +2976,23 @@ mod tests {
         assert_eq!(reread, Tag::DefineFont2(Box::new(expected.clone())));
     }
 
+    fn assert_font_is_invalid(font: &Font) {
+        let mut writer = Writer::new(Vec::new(), 10);
+        let result = writer.write_define_font_2(font);
+        assert!(matches!(result, Err(Error::InvalidData(_))));
+    }
+
+    #[test]
+    fn write_define_font_2_name_too_long() {
+        let mut font = font_with_glyphs(FontFlag::HAS_LAYOUT, 2);
+
+        font.name = SwfStr::from_bytes(&[b'A'; 255]);
+        assert_font_reads_back(&font, &font);
+
+        font.name = SwfStr::from_bytes(&[b'A'; 256]);
+        assert_font_is_invalid(&font);
+    }
+
     #[test]
     fn write_define_font_2_wide_offsets_flag() {
         // The font asks for wide offsets, even though narrow ones would fit.
