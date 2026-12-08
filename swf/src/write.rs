@@ -1919,6 +1919,106 @@ mod tests {
     }
 
     #[test]
+    fn write_shape_new_styles() {
+        use crate::read::Reader;
+
+        let style_change = StyleChangeData {
+            move_to: None,
+            fill_style_0: None,
+            fill_style_1: None,
+            line_style: None,
+            new_styles: None,
+        };
+        let records = vec![
+            ShapeRecord::StyleChange(Box::new(StyleChangeData {
+                new_styles: Some(ShapeStyles {
+                    fill_styles: vec![FillStyle::Color(Color::BLACK); 2],
+                    line_styles: vec![LineStyle::new()],
+                }),
+                ..style_change.clone()
+            })),
+            ShapeRecord::StyleChange(Box::new(StyleChangeData {
+                fill_style_0: Some(2),
+                line_style: Some(1),
+                ..style_change.clone()
+            })),
+        ];
+        // New styles of a glyph don't affect the next one.
+        let glyphs = vec![
+            records.clone(),
+            vec![ShapeRecord::StyleChange(Box::new(StyleChangeData {
+                fill_style_0: Some(1),
+                ..style_change
+            }))],
+        ];
+
+        let shape = |version| {
+            Tag::DefineShape(Box::new(Shape {
+                version,
+                id: 1,
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                // Not written below DefineShape4, read as this.
+                flags: ShapeFlag::HAS_NON_SCALING_STROKES,
+                styles: ShapeStyles {
+                    fill_styles: vec![],
+                    line_styles: vec![],
+                },
+                shape: records.clone(),
+            }))
+        };
+        let morph_shape = |version| {
+            let shape = |shape| MorphShape {
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                fill_styles: vec![],
+                line_styles: vec![],
+                shape,
+            };
+            Tag::DefineMorphShape(Box::new(DefineMorphShape {
+                version,
+                id: 1,
+                // Not written below DefineMorphShape2, read as this.
+                flags: DefineMorphShapeFlag::HAS_NON_SCALING_STROKES,
+                start: shape(records.clone()),
+                end: shape(vec![]),
+            }))
+        };
+        let font = Tag::DefineFont(FontV1 {
+            id: 1,
+            glyphs: glyphs.clone(),
+        });
+        let font_2 = Tag::DefineFont2(Box::new(Font {
+            glyphs: glyphs
+                .into_iter()
+                .zip(0..)
+                .map(|(shape_records, code)| Glyph {
+                    shape_records,
+                    code,
+                    advance: 0,
+                    bounds: None,
+                })
+                .collect(),
+            ..font_with_glyphs(FontFlag::empty(), 0)
+        }));
+
+        for tag in [
+            shape(1),
+            shape(2),
+            shape(3),
+            shape(4),
+            morph_shape(1),
+            morph_shape(2),
+            font,
+            font_2,
+        ] {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+        }
+    }
+
+    #[test]
     fn write_tags() {
         for (swf_version, tag, expected_tag_bytes) in test_data::tag_tests() {
             let mut written_tag_bytes = Vec::new();

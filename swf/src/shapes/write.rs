@@ -155,12 +155,10 @@ impl<W: Write> Writer<W> {
                 if let Some(line_style_index) = style_change.line_style {
                     bits.write_ubits(num_line_bits, line_style_index)?;
                 }
+                // SWF19 p. 127 says that new styles are used only by DefineShape2 and
+                // DefineShape3, but they can be represented in any shape,
+                // and the reader supports that.
                 if let Some(ref new_styles) = style_change.new_styles {
-                    if context.shape_version < 2 {
-                        return Err(Error::invalid_data(
-                            "Only DefineShape2 and higher may change styles.",
-                        ));
-                    }
                     let mut writer = Writer::new(bits.writer()?, context.swf_version);
                     let (num_fill_bits, num_line_bits) =
                         writer.write_shape_styles(new_styles, context.shape_version)?;
@@ -609,13 +607,14 @@ impl<W: Write> Writer<W> {
                 let mut shape_writer = Writer::new(&mut shape_buf, self.version);
 
                 // ShapeTable
-                let mut shape_context = ShapeContext {
-                    swf_version: self.version,
-                    shape_version: 1,
-                    num_fill_bits: 1,
-                    num_line_bits: 0,
-                };
                 for glyph in &font.glyphs {
+                    let mut shape_context = ShapeContext {
+                        swf_version: self.version,
+                        shape_version: 1,
+                        num_fill_bits: 1,
+                        num_line_bits: 0,
+                    };
+
                     // Store offset for later.
                     let offset = shape_writer.output.len();
                     offsets.push(offset);
