@@ -1,0 +1,30 @@
+Date getter installed=true
+LocalConnection connected=true
+--- SEND normal ---
+GLOBAL Date getter C; pass=normal
+GLOBAL Date getter Y; pass=normal
+GLOBAL Date getter X; pass=normal
+GLOBAL Date getter A; pass=normal
+--- CALLBACK normal ---
+Constructor calls inside callback=0
+Date A lookup label=A
+Date X lookup label=X
+Date Y lookup label=Y
+Date C lookup label=C
+CONSTRUCTOR A; argument=A; pass=normal
+CONSTRUCTOR X; argument=X; pass=normal
+CONSTRUCTOR Y; argument=Y; pass=normal
+CONSTRUCTOR C; argument=C; pass=normal
+--- SEND throwing ---
+GLOBAL Date getter C; pass=throwing
+GLOBAL Date getter Y; pass=throwing
+GLOBAL Date getter X; pass=throwing
+GLOBAL Date getter A; pass=throwing
+--- CALLBACK throwing ---
+Constructor calls inside callback=0
+Date A lookup label=A
+Date X lookup label=X
+Date Y lookup label=Y
+Date C lookup label=C
+CONSTRUCTOR A; argument=A; pass=throwing
+Warning: Uncaught exception, undefined

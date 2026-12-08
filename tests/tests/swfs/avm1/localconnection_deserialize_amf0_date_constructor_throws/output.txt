@@ -1,0 +1,12 @@
+sender enumeration: abcd
+connected=true
+callback, calls=0 receiver enumeration: abcd
+CONSTRUCTOR 1 time=undefined
+CONSTRUCTOR 2 time=undefined
+CONSTRUCTOR 3 time=undefined
+Warning: Uncaught exception, undefined
+after: calls=3
+a.idx=1 b.idx=2 c.idx=3 d.idx=undefined
+recursive callback, constructor calls=0
+RECURSIVE Date constructor 1
+Warning: Stack overflow

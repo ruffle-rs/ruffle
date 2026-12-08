@@ -1,0 +1,23 @@
+--- Missing Date binding ---
+Missing.saved: true
+Missing.hasDate: true
+Date type: undefined
+Date is undefined: true
+--- Non-callable Date binding ---
+Non-callable.saved: true
+Non-callable.hasDate: true
+Date type: undefined
+Date is undefined: true
+--- Script-defined Date binding ---
+Global Date is ScriptDate: true
+Global Date type: function
+Script-defined is undefined: true
+Script-defined result type: undefined
+Constructor calls: 0
+--- Retry after restoring Date ---
+Restored.saved: true
+Restored.hasDate: true
+Restored result type: object
+Restored Date type: object
+Restored Date is native: true
+Restored Date timestamp: 2147483647

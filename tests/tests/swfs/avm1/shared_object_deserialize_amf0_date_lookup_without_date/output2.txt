@@ -1,0 +1,5 @@
+Date getter installed: true
+--- Reload SharedObject ---
+Saved: true
+Payload: No Date values
+Date getter calls: 0

@@ -1,0 +1,22 @@
+Navigator::fetch:
+  URL: http://localhost:8000/test1
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 1E, 70, 72, 6F, 62, 65, 2E, 61, 72, 72, 61, 79, 43, 6F, 6E, 73, 74, 72, 75, 63, 74, 6F, 72, 46, 61, 6C, 6C, 62, 61, 63, 6B, 00, 02, 2F, 31, 00, 00, 00, 05, 0A, 00, 00, 00, 00]
+Global Array is null: true
+StrictArray.type=object
+StrictArray.isNull=false
+StrictArray.isUndefined=false
+StrictArray.isArray=false
+StrictArray.length=2
+StrictArray[0]=strict-zero
+StrictArray[1]=strict-one
+StrictArray.extra=undefined
+ECMAArray.type=object
+ECMAArray.isNull=false
+ECMAArray.isUndefined=false
+ECMAArray.isArray=false
+ECMAArray.length=1
+ECMAArray[0]=ecma-zero
+ECMAArray[1]=undefined
+ECMAArray.extra=ecma-extra
