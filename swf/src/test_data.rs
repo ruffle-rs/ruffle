@@ -654,6 +654,18 @@ pub fn tag_tests() -> Vec<TagTestData> {
             6,
             Tag::DefineFontInfo(Box::new(FontInfo {
                 id: 1,
+                version: 1,
+                name: SwfStr::from_str_with_encoding("Verdana", WINDOWS_1252).unwrap(),
+                flags: FontInfoFlag::IS_ANSI,
+                language: Language::Unknown,
+                code_table: vec![45, 95],
+            })),
+            read_tag_bytes_from_file("tests/swfs/DefineFont-MX.swf", TagCode::DefineFontInfo),
+        ),
+        (
+            6,
+            Tag::DefineFontInfo(Box::new(FontInfo {
+                id: 1,
                 version: 2,
                 name: "Verdana".into(),
                 flags: FontInfoFlag::HAS_WIDE_CODES
@@ -664,6 +676,18 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 code_table: vec![45, 95],
             })),
             read_tag_bytes_from_file("tests/swfs/DefineText2-MX.swf", TagCode::DefineFontInfo2),
+        ),
+        (
+            6,
+            Tag::DefineFontInfo(Box::new(FontInfo {
+                id: 1,
+                version: 2,
+                name: "A".into(),
+                flags: FontInfoFlag::IS_ANSI,
+                language: Language::Latin,
+                code_table: vec![45, 95],
+            })),
+            vec![0x88, 0x0F, 1, 0, 1, b'A', 0b0001_0000, 1, 45, 95],
         ),
         (
             9,

@@ -1380,9 +1380,7 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_define_font_info(&mut self, font_info: &FontInfo) -> Result<()> {
-        let use_wide_codes = self.version >= 6
-            || font_info.version >= 2
-            || font_info.flags.contains(FontInfoFlag::HAS_WIDE_CODES);
+        let use_wide_codes = font_info.flags.contains(FontInfoFlag::HAS_WIDE_CODES);
 
         let len = font_info.name.len()
             + if use_wide_codes { 2 } else { 1 } * font_info.code_table.len()
@@ -1401,9 +1399,7 @@ impl<W: Write> Writer<W> {
         self.write_u8(font_info.name.len() as u8)?;
         self.output.write_all(font_info.name.as_bytes())?;
 
-        let mut flags = font_info.flags;
-        flags.set(FontInfoFlag::HAS_WIDE_CODES, use_wide_codes);
-        self.write_u8(flags.bits())?;
+        self.write_u8(font_info.flags.bits())?;
 
         // TODO(Herschel): Assert language is unknown for v1.
         if font_info.version >= 2 {
