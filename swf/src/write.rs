@@ -410,7 +410,7 @@ impl<W: Write> Writer<W> {
 
             Tag::Protect(password) => {
                 if let Some(password_md5) = password {
-                    self.write_tag_header(TagCode::Protect, password_md5.len() as u32 + 3)?;
+                    self.write_tag_header(TagCode::Protect, password_md5.len() + 3)?;
                     self.write_u16(0)?; // Two null bytes? Not specified in SWF19.
                     self.write_string(password_md5)?;
                 } else {
@@ -436,13 +436,13 @@ impl<W: Write> Writer<W> {
             Tag::DefineBinaryData(ref binary_data) => self.write_define_binary_data(binary_data)?,
 
             Tag::DefineBits { id, jpeg_data } => {
-                self.write_tag_header(TagCode::DefineBits, jpeg_data.len() as u32 + 2)?;
+                self.write_tag_header(TagCode::DefineBits, jpeg_data.len() + 2)?;
                 self.write_u16(id)?;
                 self.output.write_all(jpeg_data)?;
             }
 
             Tag::DefineBitsJpeg2 { id, jpeg_data } => {
-                self.write_tag_header(TagCode::DefineBitsJpeg2, jpeg_data.len() as u32 + 2)?;
+                self.write_tag_header(TagCode::DefineBitsJpeg2, jpeg_data.len() + 2)?;
                 self.write_u16(id)?;
                 self.output.write_all(jpeg_data)?;
             }
@@ -457,7 +457,7 @@ impl<W: Write> Writer<W> {
                 };
                 self.write_tag_header(
                     tag_code,
-                    (jpeg.data.len() + jpeg.alpha_data.len() + header_len) as u32,
+                    jpeg.data.len() + jpeg.alpha_data.len() + header_len,
                 )?;
                 self.write_u16(jpeg.id)?;
                 self.write_u32(jpeg.data.len() as u32)?;
@@ -480,7 +480,7 @@ impl<W: Write> Writer<W> {
                 } else {
                     TagCode::DefineBitsLossless2
                 };
-                self.write_tag_header(tag_code, length as u32)?;
+                self.write_tag_header(tag_code, length)?;
                 self.write_character_id(tag.id)?;
                 let format_id = match tag.format {
                     BitmapFormat::ColorMap8 { .. } => 3,
@@ -509,7 +509,7 @@ impl<W: Write> Writer<W> {
                         writer.write_color_transform(color_transform, false)?;
                     }
                 }
-                self.write_tag_header(TagCode::DefineButtonCxform, buf.len() as u32)?;
+                self.write_tag_header(TagCode::DefineButtonCxform, buf.len())?;
                 self.output.write_all(&buf)?;
             }
 
@@ -523,7 +523,7 @@ impl<W: Write> Writer<W> {
                     writer.write_button_sound(button_sounds.over_to_down_sound.as_ref())?;
                     writer.write_button_sound(button_sounds.down_to_over_sound.as_ref())?;
                 }
-                self.write_tag_header(TagCode::DefineButtonSound, buf.len() as u32)?;
+                self.write_tag_header(TagCode::DefineButtonSound, buf.len())?;
                 self.output.write_all(&buf)?;
             }
 
@@ -538,7 +538,7 @@ impl<W: Write> Writer<W> {
                 thickness,
                 ref zones,
             } => {
-                self.write_tag_header(TagCode::DefineFontAlignZones, 3 + 10 * zones.len() as u32)?;
+                self.write_tag_header(TagCode::DefineFontAlignZones, 3 + 10 * zones.len())?;
                 self.write_character_id(id)?;
                 self.write_u8((thickness as u8) << 6)?;
                 for zone in zones {
@@ -559,7 +559,7 @@ impl<W: Write> Writer<W> {
                 copyright_info,
             } => {
                 let len = name.len() + copyright_info.len() + 4;
-                self.write_tag_header(TagCode::DefineFontName, len as u32)?;
+                self.write_tag_header(TagCode::DefineFontName, len)?;
                 self.write_character_id(id)?;
                 self.write_string(name)?;
                 self.write_string(copyright_info)?;
@@ -579,7 +579,7 @@ impl<W: Write> Writer<W> {
                     writer.write_u16(id)?;
                     writer.write_rectangle(splitter_rect)?;
                 }
-                self.write_tag_header(TagCode::DefineScalingGrid, buf.len() as u32)?;
+                self.write_tag_header(TagCode::DefineScalingGrid, buf.len())?;
                 self.output.write_all(&buf)?;
             }
 
@@ -590,40 +590,40 @@ impl<W: Write> Writer<W> {
             Tag::DefineText2(ref text) => self.write_define_text(text, 2)?,
             Tag::DefineVideoStream(ref video) => self.write_define_video_stream(video)?,
             Tag::DoAbc(data) => {
-                self.write_tag_header(TagCode::DoAbc, data.len() as u32)?;
+                self.write_tag_header(TagCode::DoAbc, data.len())?;
                 self.output.write_all(data)?;
             }
             Tag::DoAbc2(ref do_abc) => {
                 let len = do_abc.data.len() + do_abc.name.len() + 5;
-                self.write_tag_header(TagCode::DoAbc2, len as u32)?;
+                self.write_tag_header(TagCode::DoAbc2, len)?;
                 self.write_u32(do_abc.flags.bits())?;
                 self.write_string(do_abc.name)?;
                 self.output.write_all(do_abc.data)?;
             }
             Tag::DoAction(action_data) => {
-                self.write_tag_header(TagCode::DoAction, action_data.len() as u32)?;
+                self.write_tag_header(TagCode::DoAction, action_data.len())?;
                 self.output.write_all(action_data)?;
             }
             Tag::DoInitAction { id, action_data } => {
-                self.write_tag_header(TagCode::DoInitAction, action_data.len() as u32 + 2)?;
+                self.write_tag_header(TagCode::DoInitAction, action_data.len() + 2)?;
                 self.write_u16(id)?;
                 self.output.write_all(action_data)?;
             }
 
             Tag::EnableDebugger(password_md5) => {
-                let len = password_md5.len() as u32 + 1;
+                let len = password_md5.len() + 1;
                 self.write_tag_header(TagCode::EnableDebugger, len)?;
                 self.write_string(password_md5)?;
             }
             Tag::EnableDebugger2(password_md5) => {
-                let len = password_md5.len() as u32 + 1;
+                let len = password_md5.len() + 1;
                 self.write_tag_header(TagCode::EnableDebugger2, len + 2)?;
                 self.write_u16(0)?; // Reserved
                 self.write_string(password_md5)?;
             }
 
             Tag::EnableTelemetry { password_hash } => {
-                self.write_tag_header(TagCode::EnableTelemetry, password_hash.len() as u32 + 2)?;
+                self.write_tag_header(TagCode::EnableTelemetry, password_hash.len() + 2)?;
                 self.write_u16(0)?;
                 self.output.write_all(password_hash)?;
             }
@@ -633,10 +633,8 @@ impl<W: Write> Writer<W> {
             Tag::ImportAssets { url, ref imports } | Tag::ImportAssets2 { url, ref imports } => {
                 let num_imports = u16::try_from(imports.len())
                     .map_err(|_| Error::invalid_data("More than 65535 imported assets"))?;
-                let len = imports.iter().map(|e| e.name.len() as u32 + 3).sum::<u32>()
-                    + url.len() as u32
-                    + 1
-                    + 2;
+                let len =
+                    imports.iter().map(|e| e.name.len() + 3).sum::<usize>() + url.len() + 1 + 2;
                 if matches!(tag, Tag::ImportAssets2 { .. }) {
                     self.write_tag_header(TagCode::ImportAssets2, len + 2)?;
                     self.write_string(url)?;
@@ -654,12 +652,12 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::JpegTables(data) => {
-                self.write_tag_header(TagCode::JpegTables, data.len() as u32)?;
+                self.write_tag_header(TagCode::JpegTables, data.len())?;
                 self.output.write_all(data)?;
             }
 
             Tag::Metadata(metadata) => {
-                self.write_tag_header(TagCode::Metadata, metadata.len() as u32 + 1)?;
+                self.write_tag_header(TagCode::Metadata, metadata.len() + 1)?;
                 self.write_string(metadata)?;
             }
 
@@ -703,7 +701,7 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::SoundStreamBlock(data) => {
-                self.write_tag_header(TagCode::SoundStreamBlock, data.len() as u32)?;
+                self.write_tag_header(TagCode::SoundStreamBlock, data.len())?;
                 self.output.write_all(data)?;
             }
 
@@ -726,7 +724,7 @@ impl<W: Write> Writer<W> {
                     }
                     + if sound_info.num_loops > 1 { 2 } else { 0 }
                     + if let Some(ref e) = sound_info.envelope {
-                        e.len() as u32 * 8 + 1
+                        e.len() * 8 + 1
                     } else {
                         0
                     };
@@ -739,7 +737,7 @@ impl<W: Write> Writer<W> {
                 class_name,
                 ref sound_info,
             } => {
-                let length = class_name.len() as u32
+                let length = class_name.len()
                     + 2
                     + if sound_info.in_sample.is_some() { 4 } else { 0 }
                     + if sound_info.out_sample.is_some() {
@@ -749,7 +747,7 @@ impl<W: Write> Writer<W> {
                     }
                     + if sound_info.num_loops > 1 { 2 } else { 0 }
                     + if let Some(ref e) = sound_info.envelope {
-                        e.len() as u32 * 8 + 1
+                        e.len() * 8 + 1
                     } else {
                         0
                     };
@@ -763,8 +761,8 @@ impl<W: Write> Writer<W> {
                     .map_err(|_| Error::invalid_data("More than 65535 symbol classes"))?;
                 let len = symbols
                     .iter()
-                    .map(|e| e.class_name.len() as u32 + 3)
-                    .sum::<u32>()
+                    .map(|e| e.class_name.len() + 3)
+                    .sum::<usize>()
                     + 2;
                 self.write_tag_header(TagCode::SymbolClass, len)?;
                 self.write_u16(num_symbols)?;
@@ -775,7 +773,7 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::VideoFrame(ref frame) => {
-                self.write_tag_header(TagCode::VideoFrame, 4 + frame.data.len() as u32)?;
+                self.write_tag_header(TagCode::VideoFrame, 4 + frame.data.len())?;
                 self.write_character_id(frame.stream_id)?;
                 self.write_u16(frame.frame_num)?;
                 self.output.write_all(frame.data)?;
@@ -787,7 +785,7 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::FrameLabel(FrameLabel { label, is_anchor }) => {
-                let length = label.len() as u32 + if is_anchor { 2 } else { 1 };
+                let length = label.len() + if is_anchor { 2 } else { 1 };
                 self.write_tag_header(TagCode::FrameLabel, length)?;
                 self.write_string(label)?;
                 if is_anchor {
@@ -802,7 +800,7 @@ impl<W: Write> Writer<W> {
             Tag::DebugId(ref debug_id) => self.write_debug_id(debug_id)?,
             Tag::NameCharacter(ref name_character) => self.write_name_character(name_character)?,
             Tag::Unknown { tag_code, data } => {
-                self.write_tag_code_and_length(tag_code, data.len() as u32)?;
+                self.write_tag_code_and_length(tag_code, data.len())?;
                 self.output.write_all(data)?;
             }
         }
@@ -821,7 +819,7 @@ impl<W: Write> Writer<W> {
             // TODO: Assert we have some action.
             writer.output.write_all(button.actions[0].action_data)?;
         }
-        self.write_tag_header(TagCode::DefineButton, buf.len() as u32)?;
+        self.write_tag_header(TagCode::DefineButton, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -868,7 +866,7 @@ impl<W: Write> Writer<W> {
                 writer.output.write_all(action.action_data)?;
             }
         }
-        self.write_tag_header(TagCode::DefineButton2, buf.len() as u32)?;
+        self.write_tag_header(TagCode::DefineButton2, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -891,13 +889,13 @@ impl<W: Write> Writer<W> {
                 writer.write_string(frame_label.label)?;
             }
         }
-        self.write_tag_header(TagCode::DefineSceneAndFrameLabelData, buf.len() as u32)?;
+        self.write_tag_header(TagCode::DefineSceneAndFrameLabelData, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
 
     fn write_define_sound(&mut self, sound: &Sound) -> Result<()> {
-        self.write_tag_header(TagCode::DefineSound, 7 + sound.data.len() as u32)?;
+        self.write_tag_header(TagCode::DefineSound, 7 + sound.data.len())?;
         self.write_u16(sound.id)?;
         self.write_sound_format(&sound.format)?;
         self.write_u32(sound.num_samples)?;
@@ -913,7 +911,7 @@ impl<W: Write> Writer<W> {
             writer.write_u16(sprite.num_frames)?;
             writer.write_tag_list(&sprite.tags)?;
         };
-        self.write_tag_header(TagCode::DefineSprite, buf.len() as u32)?;
+        self.write_tag_header(TagCode::DefineSprite, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -921,9 +919,7 @@ impl<W: Write> Writer<W> {
     fn write_export_assets(&mut self, exports: &[ExportedAsset]) -> Result<()> {
         let num_exports = u16::try_from(exports.len())
             .map_err(|_| Error::invalid_data("More than 65535 exported assets"))?;
-        let len = exports.iter().map(|e| e.name.len() as u32 + 1).sum::<u32>()
-            + exports.len() as u32 * 2
-            + 2;
+        let len = exports.iter().map(|e| e.name.len() + 1).sum::<usize>() + exports.len() * 2 + 2;
         self.write_tag_header(TagCode::ExportAssets, len)?;
         self.write_u16(num_exports)?;
         for &ExportedAsset { id, name } in exports {
@@ -987,7 +983,7 @@ impl<W: Write> Writer<W> {
                 writer.write_color_transform(color_transform, false)?;
             }
         }
-        self.write_tag_header(TagCode::PlaceObject, buf.len() as u32)?;
+        self.write_tag_header(TagCode::PlaceObject, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -1117,7 +1113,7 @@ impl<W: Write> Writer<W> {
             4 => TagCode::PlaceObject4,
             _ => return Err(Error::invalid_data("Invalid PlaceObject version.")),
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -1398,7 +1394,7 @@ impl<W: Write> Writer<W> {
         } else {
             TagCode::DefineFontInfo2
         };
-        self.write_tag_header(tag_id, len as u32)?;
+        self.write_tag_header(tag_id, len)?;
         self.write_u16(font_info.id)?;
 
         // SWF19 has ANSI and Shift-JIS backwards?
@@ -1424,7 +1420,7 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_define_binary_data(&mut self, binary_data: &DefineBinaryData) -> Result<()> {
-        self.write_tag_header(TagCode::DefineBinaryData, binary_data.data.len() as u32 + 6)?;
+        self.write_tag_header(TagCode::DefineBinaryData, binary_data.data.len() + 6)?;
         self.write_u16(binary_data.id)?;
         self.write_u32(0)?; // Reserved
         self.output.write_all(binary_data.data)?;
@@ -1491,9 +1487,9 @@ impl<W: Write> Writer<W> {
             writer.write_u8(0)?; // End of text records.
         }
         if version == 1 {
-            self.write_tag_header(TagCode::DefineText, buf.len() as u32)?;
+            self.write_tag_header(TagCode::DefineText, buf.len())?;
         } else {
-            self.write_tag_header(TagCode::DefineText2, buf.len() as u32)?;
+            self.write_tag_header(TagCode::DefineText2, buf.len())?;
         }
         self.output.write_all(&buf)?;
         Ok(())
@@ -1543,7 +1539,7 @@ impl<W: Write> Writer<W> {
             }
         }
 
-        self.write_tag_header(TagCode::DefineEditText, buf.len() as u32)?;
+        self.write_tag_header(TagCode::DefineEditText, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -1571,27 +1567,28 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_debug_id(&mut self, debug_id: &DebugId) -> Result<()> {
-        self.write_tag_header(TagCode::DebugId, debug_id.len() as u32)?;
+        self.write_tag_header(TagCode::DebugId, debug_id.len())?;
         self.output.write_all(debug_id)?;
         Ok(())
     }
 
     fn write_name_character(&mut self, name_character: &NameCharacter) -> Result<()> {
-        self.write_tag_header(TagCode::NameCharacter, 3 + name_character.name.len() as u32)?;
+        self.write_tag_header(TagCode::NameCharacter, 3 + name_character.name.len())?;
         self.write_character_id(name_character.id)?;
         self.write_string(name_character.name)?;
         Ok(())
     }
 
-    pub(crate) fn write_tag_header(&mut self, tag_code: TagCode, length: u32) -> Result<()> {
+    pub(crate) fn write_tag_header(&mut self, tag_code: TagCode, length: usize) -> Result<()> {
         self.write_tag_code_and_length(tag_code as u16, length)
     }
 
-    fn write_tag_code_and_length(&mut self, tag_code: u16, length: u32) -> Result<()> {
-        // TODO: Test for length overflow.
+    fn write_tag_code_and_length(&mut self, tag_code: u16, length: usize) -> Result<()> {
         if tag_code > 0b11_1111_1111 {
             return Err(Error::invalid_data("Tag code doesn't fit in 10 bits"));
         }
+        let length = u32::try_from(length)
+            .map_err(|_| Error::invalid_data("Tag length doesn't fit in 32 bits"))?;
         let mut tag_code_and_length = tag_code << 6;
         if length < 0b111111 {
             tag_code_and_length |= length as u16;
@@ -2310,6 +2307,23 @@ mod tests {
         assert_eq!(Reader::new(&buf, 1).read_tag().unwrap(), tag(1023));
 
         let result = super::write_tag(&tag(1024), 1, Vec::new());
+        assert!(matches!(result, Err(Error::InvalidData(_))));
+    }
+
+    #[test]
+    #[cfg(target_pointer_width = "64")]
+    fn write_tag_length_out_of_range() {
+        use crate::read::Reader;
+
+        let mut buf = Vec::new();
+        Writer::new(&mut buf, 1)
+            .write_tag_header(TagCode::DoAction, 0xFFFF_FFFF)
+            .unwrap();
+        let (tag_code, length) = Reader::new(&buf, 1).read_tag_code_and_length().unwrap();
+        assert_eq!(tag_code, TagCode::DoAction as u16);
+        assert_eq!(length, 0xFFFF_FFFF);
+
+        let result = Writer::new(Vec::new(), 1).write_tag_header(TagCode::DoAction, 0x1_0000_0000);
         assert!(matches!(result, Err(Error::InvalidData(_))));
     }
 
