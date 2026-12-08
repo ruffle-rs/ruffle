@@ -631,6 +631,8 @@ impl<W: Write> Writer<W> {
             Tag::End => self.write_tag_header(TagCode::End, 0)?,
 
             Tag::ImportAssets { url, ref imports } | Tag::ImportAssets2 { url, ref imports } => {
+                let num_imports = u16::try_from(imports.len())
+                    .map_err(|_| Error::invalid_data("More than 65535 imported assets"))?;
                 let len = imports.iter().map(|e| e.name.len() as u32 + 3).sum::<u32>()
                     + url.len() as u32
                     + 1
@@ -644,7 +646,7 @@ impl<W: Write> Writer<W> {
                     self.write_tag_header(TagCode::ImportAssets, len)?;
                     self.write_string(url)?;
                 }
-                self.write_u16(imports.len() as u16)?;
+                self.write_u16(num_imports)?;
                 for &ExportedAsset { id, name } in imports {
                     self.write_u16(id)?;
                     self.write_string(name)?;
@@ -757,13 +759,15 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::SymbolClass(ref symbols) => {
+                let num_symbols = u16::try_from(symbols.len())
+                    .map_err(|_| Error::invalid_data("More than 65535 symbol classes"))?;
                 let len = symbols
                     .iter()
                     .map(|e| e.class_name.len() as u32 + 3)
                     .sum::<u32>()
                     + 2;
                 self.write_tag_header(TagCode::SymbolClass, len)?;
-                self.write_u16(symbols.len() as u16)?;
+                self.write_u16(num_symbols)?;
                 for &SymbolClassLink { id, class_name } in symbols {
                     self.write_u16(id)?;
                     self.write_string(class_name)?;
@@ -915,11 +919,13 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_export_assets(&mut self, exports: &[ExportedAsset]) -> Result<()> {
+        let num_exports = u16::try_from(exports.len())
+            .map_err(|_| Error::invalid_data("More than 65535 exported assets"))?;
         let len = exports.iter().map(|e| e.name.len() as u32 + 1).sum::<u32>()
             + exports.len() as u32 * 2
             + 2;
         self.write_tag_header(TagCode::ExportAssets, len)?;
-        self.write_u16(exports.len() as u16)?;
+        self.write_u16(num_exports)?;
         for &ExportedAsset { id, name } in exports {
             self.write_u16(id)?;
             self.write_string(name)?;
@@ -2318,6 +2324,53 @@ mod tests {
         expected.extend_from_slice(&[0; 100]);
         expected.extend_from_slice(&[0, 0]);
         assert_eq!(buf, expected);
+    }
+
+    #[test]
+    fn write_too_many_assets() {
+        use crate::read::Reader;
+
+        let assets = |num_assets| {
+            vec![
+                ExportedAsset {
+                    id: 1,
+                    name: "a".into(),
+                };
+                num_assets
+            ]
+        };
+        let tags = |num_assets| {
+            [
+                Tag::ExportAssets(assets(num_assets)),
+                Tag::ImportAssets {
+                    url: "a.swf".into(),
+                    imports: assets(num_assets),
+                },
+                Tag::ImportAssets2 {
+                    url: "a.swf".into(),
+                    imports: assets(num_assets),
+                },
+                Tag::SymbolClass(vec![
+                    SymbolClassLink {
+                        id: 1,
+                        class_name: "a".into(),
+                    };
+                    num_assets
+                ]),
+            ]
+        };
+
+        for tag in tags(0xFFFF) {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            // Don't use `assert_eq`, as its message would be huge.
+            assert!(Reader::new(&buf, 10).read_tag().unwrap() == tag);
+        }
+
+        for tag in tags(0x10000) {
+            let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
     }
 
     #[test]
