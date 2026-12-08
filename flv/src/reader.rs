@@ -29,6 +29,12 @@ impl<'a> FlvReader<'a> {
         (self.source, self.position)
     }
 
+    /// The number of bytes left in the buffer after the current position.
+    pub fn remaining(&self) -> usize {
+        // It's possible to seek past the end of the buffer.
+        self.source.len().saturating_sub(self.position)
+    }
+
     /// Read a certain number of bytes from the buffer.
     ///
     /// This works like `Read`, but returns borrowed slices of the source

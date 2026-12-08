@@ -86,9 +86,11 @@ impl<'a> Tag<'a> {
                     18 => Tag {
                         timestamp,
                         stream_id,
-                        data: match ScriptData::parse(reader, data_size) {
+                        data: match ScriptData::parse(&mut FlvReader::from_source(
+                            reader.read(data_size as usize)?,
+                        )) {
                             Ok(data) => TagData::Script(data),
-                            Err(Error::EndOfData) => return Err(Error::EndOfData),
+                            Err(Error::EndOfData) => TagData::Invalid(Error::ShortScriptBlock),
                             Err(e) => TagData::Invalid(e),
                         },
                     },
@@ -209,6 +211,71 @@ mod tests {
                 })
             })
         )
+    }
+
+    #[test]
+    fn read_tag_scriptdata_unterminated() {
+        // An object nested in an ECMA array, both without terminators, followed
+        // by an audio tag. Reading on into the audio tag must be avoided.
+        let data = [
+            0x00, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, // Tag header
+            0x02, 0x00, 0x01, 0x61, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x62, 0x03, 0x00,
+            0x01, 0x63, 0x01, 0x01, // Script data
+            0x00, 0x00, 0x00, 0x1D, 0x08, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, // Tag header
+            0xBF, 0x12, 0x34, 0x56, 0x78, // Audio data
+        ];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(
+            Tag::parse(&mut reader),
+            Ok(Tag {
+                timestamp: 0,
+                stream_id: 0,
+                data: TagData::Script(ScriptData(vec![Variable {
+                    name: b"a",
+                    data: Value::EcmaArray(vec![Variable {
+                        name: b"b",
+                        data: Value::Object(vec![Variable {
+                            name: b"c",
+                            data: Value::Boolean(true)
+                        }])
+                    }])
+                }]))
+            })
+        );
+        assert!(matches!(
+            Tag::parse(&mut reader),
+            Ok(Tag {
+                data: TagData::Audio(_),
+                ..
+            })
+        ));
+    }
+
+    #[test]
+    fn read_tag_scriptdata_short() {
+        // The string is longer than the script data block.
+        let data = [
+            0x00, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x02, 0x00, 0x01, 0x61, 0x02, 0x00, 0x03, 0x01, 0x02, 0x03,
+        ];
+
+        assert_eq!(
+            Tag::parse(&mut FlvReader::from_source(&data)),
+            Ok(Tag {
+                timestamp: 0,
+                stream_id: 0,
+                data: TagData::Invalid(Error::ShortScriptBlock)
+            })
+        );
+
+        // The script data block is longer than the available data.
+        assert_eq!(
+            Tag::parse(&mut FlvReader::from_source(&data[..20])),
+            Err(Error::EndOfData)
+        );
     }
 
     #[test]

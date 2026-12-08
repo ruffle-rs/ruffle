@@ -14,6 +14,9 @@ pub enum Error {
     #[error("the data stream does not have a valid FLV header signature")]
     WrongMagic,
 
+    #[error("the FLV contains a script data block that is too short")]
+    ShortScriptBlock,
+
     #[error("the FLV contains a script data block with a value of unknown type")]
     UnknownValueType,
 
@@ -69,6 +72,7 @@ impl PartialEq for Error {
             (Self::EndOfData, Self::EndOfData) => true,
             (Self::PointerTooBig, Self::PointerTooBig) => true,
             (Self::WrongMagic, Self::WrongMagic) => true,
+            (Self::ShortScriptBlock, Self::ShortScriptBlock) => true,
             (Self::UnknownValueType, Self::UnknownValueType) => true,
             (Self::ShortAudioBlock, Self::ShortAudioBlock) => true,
             (Self::UnknownAudioFormatType(s), Self::UnknownAudioFormatType(o)) => s == o,
