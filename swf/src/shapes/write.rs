@@ -647,7 +647,9 @@ impl<W: Write> Writer<W> {
             writer.write_character_id(font.id)?;
             writer.write_u8(flags.bits())?;
             writer.write_language(font.language)?;
-            writer.write_u8(font.name.len() as u8)?;
+            let name_len = u8::try_from(font.name.len())
+                .map_err(|_| Error::invalid_data("Font name is longer than 255 bytes"))?;
+            writer.write_u8(name_len)?;
             writer.output.write_all(font.name.as_bytes())?;
             writer.write_u16(num_glyphs as u16)?;
 
