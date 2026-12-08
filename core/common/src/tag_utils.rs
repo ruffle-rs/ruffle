@@ -1,6 +1,7 @@
-use crate::sandbox::SandboxType;
+use crate::sandbox::{SandboxType, domain::DomainPermissions};
 
 use gc_arena::{Collect, Gc, GcWeak, Mutation};
+use std::cell::{Ref, RefCell};
 use std::fmt::{Debug, Formatter};
 use std::hash::{Hash, Hasher};
 use std::ops::Deref;
@@ -10,14 +11,44 @@ use url::Url;
 
 pub type SwfStream<'a> = swf::read::Reader<'a>;
 
-/// A shared pointer to a `SwfMovieData`.
+/// A handle to one loaded copy of a movie.
+///
+/// The same `SwfMovieData` may be loaded more than once; each load gets its own
+/// instance, which is also the scope of grants made via
+/// `flash.system.Security.allowDomain`.
 #[derive(Clone, Collect, Copy, Debug)]
 #[collect(no_drop)]
-pub struct SwfMovie<'gc>(Gc<'gc, SwfMovieData>);
+pub struct SwfMovie<'gc>(Gc<'gc, SwfMovieInstance>);
+
+#[derive(Collect, Debug)]
+#[collect(require_static)]
+struct SwfMovieInstance {
+    /// The parsed movie, shared by every handle to this instance.
+    data: SwfMovieData,
+    /// Grants registered by this load's scripts target this load only.
+    domain_permissions: RefCell<DomainPermissions>,
+}
 
 impl<'gc> SwfMovie<'gc> {
     pub fn new(mc: &Mutation<'gc>, data: SwfMovieData) -> Self {
-        SwfMovie(Gc::new(mc, data))
+        SwfMovie(Gc::new(
+            mc,
+            SwfMovieInstance {
+                data,
+                domain_permissions: RefCell::default(),
+            },
+        ))
+    }
+
+    pub fn domain_permissions(&self) -> Ref<'_, DomainPermissions> {
+        self.0.domain_permissions.borrow()
+    }
+
+    pub fn allow_domain(self, value: &str, insecure: bool) {
+        self.0
+            .domain_permissions
+            .borrow_mut()
+            .allow(value, insecure);
     }
 
     pub fn downgrade(self) -> SwfMovieWeak<'gc> {
@@ -25,11 +56,11 @@ impl<'gc> SwfMovie<'gc> {
     }
 
     pub fn as_ptr(self) -> *const SwfMovieData {
-        Gc::as_ptr(self.0)
+        &self.0.data
     }
 
     pub fn ptr_eq(this: &Self, other: &Self) -> bool {
-        std::ptr::eq(this.as_ptr(), other.as_ptr())
+        Gc::ptr_eq(this.0, other.0)
     }
 }
 
@@ -37,7 +68,7 @@ impl Deref for SwfMovie<'_> {
     type Target = SwfMovieData;
 
     fn deref(&self) -> &Self::Target {
-        &self.0
+        &self.0.data
     }
 }
 
@@ -56,9 +87,11 @@ impl Hash for SwfMovie<'_> {
 }
 
 /// Like `SwfMovie`, but is a weak reference.
+///
+/// An upgrade returns the same loaded instance, and therefore the same grants.
 #[derive(Clone, Collect, Copy, Debug)]
 #[collect(no_drop)]
-pub struct SwfMovieWeak<'gc>(GcWeak<'gc, SwfMovieData>);
+pub struct SwfMovieWeak<'gc>(GcWeak<'gc, SwfMovieInstance>);
 
 impl<'gc> SwfMovieWeak<'gc> {
     pub fn upgrade(&self, mc: &Mutation<'gc>) -> Option<SwfMovie<'gc>> {
@@ -66,7 +99,7 @@ impl<'gc> SwfMovieWeak<'gc> {
     }
 }
 
-// Bundles the a data buffer with its SWF version, so `SwfSlice::read_from` can construct
+// Bundles the data buffer with its SWF version, so `SwfSlice::read_from` can construct
 // a reader (which needs to specify the SWF version) without having access to the full
 // `SwfMovieData`.
 type SwfBufAndVersion = (Vec<u8>, u8);
@@ -267,7 +300,7 @@ impl SwfMovieData {
     /// Construct a movie based on a loaded image (JPEG, GIF or PNG).
     pub fn from_loaded_image(
         url: String,
-        is_from_bytes: bool,
+        load_bytes_info: Option<LoadBytesInfo>,
         length: usize,
         width: u32,
         height: u32,
@@ -276,7 +309,9 @@ impl SwfMovieData {
             .with_width(Twips::from_pixels_i32(width as i32))
             .with_height(Twips::from_pixels_i32(height as i32));
         let header = HeaderExt::default_with_uncompressed_len(length as i32, stage_size);
-        let sandbox_type = SandboxType::infer(url.as_str(), &header);
+        let sandbox_type = load_bytes_info
+            .map(|i| i.loader_sandbox_type)
+            .unwrap_or_else(|| SandboxType::infer(url.as_str(), &header));
         let mut movie = Self {
             data: Arc::new((Vec::new(), header.version())),
             header,
@@ -287,7 +322,7 @@ impl SwfMovieData {
             compressed_len: length,
             is_movie: false,
             force_avm1: false,
-            is_from_bytes,
+            is_from_bytes: load_bytes_info.is_some(),
             sandbox_type,
         };
         movie.append_parameters_from_url();
