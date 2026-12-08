@@ -231,9 +231,15 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
+    fn write_line_width(&mut self, width: Twips) -> Result<()> {
+        let width = u16::try_from(width.get())
+            .map_err(|_| Error::invalid_data("Line width doesn't fit in 16 bits"))?;
+        self.write_u16(width)?;
+        Ok(())
+    }
+
     fn write_line_style(&mut self, line_style: &LineStyle, shape_version: u8) -> Result<()> {
-        // TODO(Herschel): Handle overflow.
-        self.write_u16(line_style.width.get() as u16)?;
+        self.write_line_width(line_style.width)?;
         if shape_version >= 4 {
             // LineStyle2
             self.write_u16(line_style.flags.bits())?;
@@ -504,9 +510,8 @@ impl<W: Write> Writer<W> {
         shape_version: u8,
     ) -> Result<()> {
         if shape_version < 2 {
-            // TODO(Herschel): Handle overflow.
-            self.write_u16(start.width.get() as u16)?;
-            self.write_u16(end.width.get() as u16)?;
+            self.write_line_width(start.width)?;
+            self.write_line_width(end.width)?;
             match (&start.fill_style, &end.fill_style) {
                 (FillStyle::Color(start), FillStyle::Color(end)) => {
                     self.write_rgba(*start)?;
@@ -525,9 +530,8 @@ impl<W: Write> Writer<W> {
                 ));
             }
 
-            // TODO(Herschel): Handle overflow.
-            self.write_u16(start.width.get() as u16)?;
-            self.write_u16(end.width.get() as u16)?;
+            self.write_line_width(start.width)?;
+            self.write_line_width(end.width)?;
 
             // MorphLineStyle2
             self.write_u16(start.flags.bits())?;
