@@ -1,4 +1,7 @@
 inner button clicked
+this: _level0.instance1
+_parent: _level0
+traceProps():
   this: _level0.instance1
   _x: 10
   _y: 10
