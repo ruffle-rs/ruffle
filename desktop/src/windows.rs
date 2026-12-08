@@ -24,10 +24,10 @@ impl Console {
         // SAFETY: STD_OUTPUT_HANDLE is a valid standard device constant.
         let stdout_handle = NonNull::new(unsafe { GetStdHandle(STD_OUTPUT_HANDLE) });
 
-        let should_attach = stdout_handle.is_none_or(|mut handle| {
+        let should_attach = stdout_handle.is_none_or(|handle| {
             // SAFETY: GetFileType accepts any handle value including INVALID_HANDLE_VALUE,
             // returning FILE_TYPE_UNKNOWN in that case.
-            let file_type = unsafe { GetFileType(handle.as_mut()) };
+            let file_type = unsafe { GetFileType(handle.as_ptr()) };
 
             // If output is redirected to a file or pipe, don't attach to console
             // as that would bypass the redirection
