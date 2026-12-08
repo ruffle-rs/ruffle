@@ -1588,7 +1588,10 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_tag_code_and_length(&mut self, tag_code: u16, length: u32) -> Result<()> {
-        // TODO: Test for tag code/length overflow.
+        // TODO: Test for length overflow.
+        if tag_code > 0b11_1111_1111 {
+            return Err(Error::invalid_data("Tag code doesn't fit in 10 bits"));
+        }
         let mut tag_code_and_length = tag_code << 6;
         if length < 0b111111 {
             tag_code_and_length |= length as u16;
@@ -2291,6 +2294,23 @@ mod tests {
         let mut buf = Vec::new();
         super::write_tag(&Tag::End, 1, &mut buf).unwrap();
         assert_eq!(buf, [0, 0]);
+    }
+
+    #[test]
+    fn write_tag_code_out_of_range() {
+        use crate::read::Reader;
+
+        let tag = |tag_code| Tag::Unknown {
+            tag_code,
+            data: &[1, 2, 3],
+        };
+
+        let mut buf = Vec::new();
+        super::write_tag(&tag(1023), 1, &mut buf).unwrap();
+        assert_eq!(Reader::new(&buf, 1).read_tag().unwrap(), tag(1023));
+
+        let result = super::write_tag(&tag(1024), 1, Vec::new());
+        assert!(matches!(result, Err(Error::InvalidData(_))));
     }
 
     #[test]
