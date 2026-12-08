@@ -1,0 +1,8 @@
+unloaded #2099 #2099 #2099
+root true true true
+coerce domain
+domain methods returned
+local SWF true true true
+local PNG true true true
+SWF bytes true true true
+PNG bytes true true true
