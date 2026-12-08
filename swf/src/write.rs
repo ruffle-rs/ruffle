@@ -1929,6 +1929,68 @@ mod tests {
         }
     }
 
+    #[test]
+    fn write_shape_edge_out_of_range() {
+        use crate::read::Reader;
+
+        let write = |record: &ShapeRecord| {
+            let tag = Tag::DefineShape(Box::new(Shape {
+                version: 4,
+                id: 1,
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                flags: ShapeFlag::empty(),
+                styles: ShapeStyles {
+                    fill_styles: vec![],
+                    line_styles: vec![],
+                },
+                shape: vec![record.clone()],
+            }));
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf)?;
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+            Ok(())
+        };
+
+        // Puts the value in each of the deltas.
+        let edges = |value| {
+            let value = Twips::new(value);
+            let one = Twips::new(1);
+            let straight = |dx, dy| ShapeRecord::StraightEdge {
+                delta: PointDelta::new(dx, dy),
+            };
+            let curved = |cx, cy, ax, ay| ShapeRecord::CurvedEdge {
+                control_delta: PointDelta::new(cx, cy),
+                anchor_delta: PointDelta::new(ax, ay),
+            };
+            [
+                straight(value, Twips::ZERO),
+                straight(Twips::ZERO, value),
+                straight(value, one),
+                straight(one, value),
+                curved(value, one, one, one),
+                curved(one, value, one, one),
+                curved(one, one, value, one),
+                curved(one, one, one, value),
+            ]
+        };
+
+        for value in [65535, -65536] {
+            for edge in edges(value) {
+                write(&edge).unwrap();
+            }
+        }
+
+        for value in [65536, -65537, i32::MAX, i32::MIN] {
+            for edge in edges(value) {
+                assert!(
+                    matches!(write(&edge), Err(Error::InvalidData(_))),
+                    "{edge:?}"
+                );
+            }
+        }
+    }
+
     /// Style counts of 0xff are followed by an extended count in all shape versions.
     #[test]
     fn shape_extended_style_counts() {

@@ -88,7 +88,7 @@ impl<W: Write> Writer<W> {
                     .max(count_sbits_twips(delta.dy))
                     .max(2);
                 let is_axis_aligned = delta.dx == Twips::ZERO || delta.dy == Twips::ZERO;
-                bits.write_ubits_ct::<4>(num_bits - 2)?;
+                Self::write_edge_num_bits(num_bits, bits)?;
                 bits.write_bit(!is_axis_aligned)?;
                 let is_vertical = is_axis_aligned && delta.dx == Twips::ZERO;
                 if is_axis_aligned {
@@ -111,7 +111,7 @@ impl<W: Write> Writer<W> {
                     .max(count_sbits_twips(anchor_delta.dx))
                     .max(count_sbits_twips(anchor_delta.dy))
                     .max(2);
-                bits.write_ubits_ct::<4>(num_bits - 2)?;
+                Self::write_edge_num_bits(num_bits, bits)?;
                 bits.write_sbits_twips(num_bits, control_delta.dx)?;
                 bits.write_sbits_twips(num_bits, control_delta.dy)?;
                 bits.write_sbits_twips(num_bits, anchor_delta.dx)?;
@@ -169,6 +169,15 @@ impl<W: Write> Writer<W> {
                 }
             }
         }
+        Ok(())
+    }
+
+    fn write_edge_num_bits<T: Write>(num_bits: u32, bits: &mut BitWriter<T>) -> Result<()> {
+        // The number of bits is stored minus 2, in 4 bits.
+        if num_bits > 0b1111 + 2 {
+            return Err(Error::invalid_data("Shape edge doesn't fit in 17 bits"));
+        }
+        bits.write_ubits_ct::<4>(num_bits - 2)?;
         Ok(())
     }
 
