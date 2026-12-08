@@ -6,7 +6,6 @@ output_path = "output.flash.txt"
 [subtests.air]
 output_path = "output.air.txt"
 player_options.runtime = "AIR"
-known_failure = true
 
 [[compilers]]
 type = "Asc"
