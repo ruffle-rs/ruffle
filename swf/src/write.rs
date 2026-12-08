@@ -1157,7 +1157,9 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_gradient_filter(&mut self, filter: &GradientFilter) -> Result<()> {
-        self.write_u8(filter.colors.len() as u8)?;
+        let num_colors = u8::try_from(filter.colors.len())
+            .map_err(|_| Error::invalid_data("Gradient filter has more than 255 colors"))?;
+        self.write_u8(num_colors)?;
         for gradient_record in &filter.colors {
             self.write_rgba(gradient_record.color)?;
         }
@@ -2683,6 +2685,46 @@ mod tests {
 
         for tag in [button(256), place_object(256)] {
             let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
+    }
+
+    #[test]
+    fn write_gradient_filter_too_many_colors() {
+        use crate::read::Reader;
+
+        let filter = |num_colors| {
+            Box::new(GradientFilter {
+                colors: vec![
+                    GradientRecord {
+                        ratio: 100,
+                        color: Color::BLACK,
+                    };
+                    num_colors
+                ],
+                blur_x: Fixed16::from_f32(3.1),
+                blur_y: Fixed16::from_f32(5.5),
+                angle: Fixed16::from_f32(180.0),
+                distance: Fixed16::from_f32(10.8),
+                strength: Fixed8::from_f32(3.1),
+                flags: GradientFilterFlags::COMPOSITE_SOURCE,
+            })
+        };
+
+        for filter in [
+            Filter::GradientGlowFilter(filter(255)),
+            Filter::GradientBevelFilter(filter(255)),
+        ] {
+            let mut buf = Vec::new();
+            Writer::new(&mut buf, 15).write_filter(&filter).unwrap();
+            assert_eq!(Reader::new(&buf, 15).read_filter().unwrap(), filter);
+        }
+
+        for filter in [
+            Filter::GradientGlowFilter(filter(256)),
+            Filter::GradientBevelFilter(filter(256)),
+        ] {
+            let result = Writer::new(Vec::new(), 15).write_filter(&filter);
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
