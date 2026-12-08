@@ -640,6 +640,30 @@ impl<'gc> Avm1<'gc> {
         true
     }
 
+    /// Handle errors raised by deferred AMF0 Date constructors.
+    ///
+    /// Flash reports thrown values from these constructors as undefined and
+    /// recursion-limit errors as a stack-overflow warning. Keep this behavior
+    /// scoped to this path; ordinary AVM1 recursion errors use the generic
+    /// error handler.
+    pub fn handle_deferred_date_constructor_error(
+        activation: &mut Activation<'_, 'gc>,
+        error: Error<'gc>,
+    ) {
+        let error = match error {
+            Error::ThrownValue(_) => Error::ThrownValue(Value::Undefined),
+            error => error,
+        };
+
+        match error {
+            Error::FunctionRecursionLimit(_) => {
+                activation.context.avm_warning("Stack overflow");
+                activation.context.avm1.halt();
+            }
+            error => Self::handle_error(activation, error),
+        }
+    }
+
     pub fn handle_error(activation: &mut Activation<'_, 'gc>, error: Error<'gc>) {
         match &error {
             Error::ThrownValue(value) => {
