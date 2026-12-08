@@ -843,7 +843,9 @@ impl<W: Write> Writer<W> {
             if button.actions.is_empty() {
                 writer.write_u16(0)?;
             } else {
-                writer.write_u16(record_data.len() as u16 + 2)?;
+                let action_offset = u16::try_from(record_data.len() + 2)
+                    .map_err(|_| Error::invalid_data("Button records are too long"))?;
+                writer.write_u16(action_offset)?;
             }
 
             writer.output.write_all(&record_data)?;
@@ -851,7 +853,8 @@ impl<W: Write> Writer<W> {
             let mut iter = button.actions.iter().peekable();
             while let Some(action) = iter.next() {
                 if iter.peek().is_some() {
-                    let length = action.action_data.len() as u16 + 4;
+                    let length = u16::try_from(action.action_data.len() + 4)
+                        .map_err(|_| Error::invalid_data("Button action is too long"))?;
                     writer.write_u16(length)?;
                 } else {
                     writer.write_u16(0)?;
@@ -2257,6 +2260,77 @@ mod tests {
         let tag = reader.read_tag().unwrap();
 
         assert_eq!(tag, Tag::DefineButton2(Box::new(button)));
+    }
+
+    fn button_with_actions<'a>(num_records: usize, actions: &[&'a [u8]]) -> Button<'a> {
+        Button {
+            id: 3,
+            is_track_as_menu: false,
+            records: vec![
+                ButtonRecord {
+                    states: ButtonState::UP,
+                    id: 2,
+                    depth: 1,
+                    matrix: Matrix::IDENTITY,
+                    color_transform: ColorTransform::IDENTITY,
+                    filters: vec![],
+                    blend_mode: BlendMode::Normal,
+                };
+                num_records
+            ],
+            actions: actions
+                .iter()
+                .map(|action_data| ButtonAction {
+                    conditions: ButtonActionCondition::OVER_DOWN_TO_OVER_UP,
+                    action_data,
+                })
+                .collect(),
+        }
+    }
+
+    /// Writes a button, and checks that reading it back gives the same one.
+    fn assert_button_2_reads_back(button: Button) {
+        use crate::read::Reader;
+
+        let mut buf = Vec::new();
+        let mut writer = Writer::new(&mut buf, 15);
+        writer.write_define_button_2(&button).unwrap();
+
+        let mut reader = Reader::new(&buf, 15);
+        let tag = reader.read_tag().unwrap();
+        assert_eq!(tag, Tag::DefineButton2(Box::new(button)));
+    }
+
+    fn assert_button_2_is_invalid(button: Button) {
+        let mut writer = Writer::new(Vec::new(), 15);
+        let result = writer.write_define_button_2(&button);
+        assert!(matches!(result, Err(Error::InvalidData(_))));
+    }
+
+    #[test]
+    fn write_define_button_2_action_too_long() {
+        // The length of an action includes its 4-byte header.
+        let longest = vec![0; 0xFFFF - 4];
+        let too_long = vec![0; 0xFFFF - 3];
+
+        assert_button_2_reads_back(button_with_actions(1, &[&longest, &[0]]));
+        assert_button_2_is_invalid(button_with_actions(1, &[&too_long, &[0]]));
+
+        // The length of the last action isn't written.
+        assert_button_2_reads_back(button_with_actions(1, &[&[0], &too_long]));
+    }
+
+    #[test]
+    fn write_define_button_2_records_too_long() {
+        // Each record takes up 7 bytes. The offset of the actions
+        // also counts the end of the records and itself.
+        let max_records = (0xFFFF - 3) / 7;
+
+        assert_button_2_reads_back(button_with_actions(max_records, &[&[0]]));
+        assert_button_2_is_invalid(button_with_actions(max_records + 1, &[&[0]]));
+
+        // There's no offset without actions.
+        assert_button_2_reads_back(button_with_actions(max_records + 1, &[]));
     }
 
     #[test]
