@@ -612,14 +612,13 @@ impl<W: Write> Writer<W> {
 
             Tag::EnableDebugger(password_md5) => {
                 let len = password_md5.len() as u32 + 1;
-                if self.version >= 6 {
-                    // SWF v6+ uses EnableDebugger2 tag.
-                    self.write_tag_header(TagCode::EnableDebugger2, len + 2)?;
-                    self.write_u16(0)?; // Reserved
-                } else {
-                    self.write_tag_header(TagCode::EnableDebugger, len)?;
-                }
-
+                self.write_tag_header(TagCode::EnableDebugger, len)?;
+                self.write_string(password_md5)?;
+            }
+            Tag::EnableDebugger2(password_md5) => {
+                let len = password_md5.len() as u32 + 1;
+                self.write_tag_header(TagCode::EnableDebugger2, len + 2)?;
+                self.write_u16(0)?; // Reserved
                 self.write_string(password_md5)?;
             }
 
@@ -1996,21 +1995,6 @@ mod tests {
         let mut expected = vec![0b00_111111, 0b10000000, 100, 0, 0, 0];
         expected.extend_from_slice(&[0; 100]);
         assert_eq!(buf, expected);
-    }
-
-    #[test]
-    fn write_tag_swf_version() {
-        let tag = Tag::EnableDebugger(SwfStr::from_bytes(b"pw"));
-
-        // EnableDebugger
-        let mut buf = Vec::new();
-        super::write_tag(&tag, 5, &mut buf).unwrap();
-        assert_eq!(buf, [0b10_000011, 0b00001110, b'p', b'w', 0]);
-
-        // EnableDebugger2
-        let mut buf = Vec::new();
-        super::write_tag(&tag, 6, &mut buf).unwrap();
-        assert_eq!(buf, [0b00_000101, 0b00010000, 0, 0, b'p', b'w', 0]);
     }
 
     #[test]

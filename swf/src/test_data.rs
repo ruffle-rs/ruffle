@@ -1735,8 +1735,23 @@ pub fn tag_tests() -> Vec<TagTestData> {
             read_tag_bytes_from_file("tests/swfs/DoInitAction-CS6.swf", TagCode::DoInitAction),
         ),
         (
+            5,
+            Tag::EnableDebugger("pw".into()),
+            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+        ),
+        (
             6,
-            Tag::EnableDebugger("$1$ve$EG3LE6bumvJ2pR8F5qXny/".into()),
+            Tag::EnableDebugger("pw".into()),
+            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+        ),
+        (
+            5,
+            Tag::EnableDebugger2("pw".into()),
+            vec![0b00_000101, 0b00010000, 0, 0, b'p', b'w', 0],
+        ),
+        (
+            6,
+            Tag::EnableDebugger2("$1$ve$EG3LE6bumvJ2pR8F5qXny/".into()),
             read_tag_bytes_from_file(
                 "tests/swfs/EnableDebugger2-CS6.swf",
                 TagCode::EnableDebugger2,
