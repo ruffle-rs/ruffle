@@ -2202,6 +2202,71 @@ mod tests {
     }
 
     #[test]
+    fn write_line_width_out_of_range() {
+        use crate::read::Reader;
+
+        let line_styles = |width| vec![LineStyle::new().with_width(Twips::new(width))];
+        let shape = |version, width| {
+            Tag::DefineShape(Box::new(Shape {
+                version,
+                id: 1,
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                // Not written below DefineShape4, read as this.
+                flags: ShapeFlag::HAS_NON_SCALING_STROKES,
+                styles: ShapeStyles {
+                    fill_styles: vec![],
+                    line_styles: line_styles(width),
+                },
+                shape: vec![],
+            }))
+        };
+        let morph_shape = |version, start_width, end_width| {
+            let shape = |width| MorphShape {
+                shape_bounds: Default::default(),
+                edge_bounds: Default::default(),
+                fill_styles: vec![],
+                line_styles: line_styles(width),
+                shape: vec![],
+            };
+            Tag::DefineMorphShape(Box::new(DefineMorphShape {
+                version,
+                id: 1,
+                // Not written below DefineMorphShape2, read as this.
+                flags: DefineMorphShapeFlag::HAS_NON_SCALING_STROKES,
+                start: shape(start_width),
+                end: shape(end_width),
+            }))
+        };
+        // Puts the width in each of the line styles.
+        let tags = |width| {
+            [
+                shape(1, width),
+                shape(4, width),
+                morph_shape(1, width, 1),
+                morph_shape(1, 1, width),
+                morph_shape(2, width, 1),
+                morph_shape(2, 1, width),
+            ]
+        };
+
+        for width in [0, 0xFFFF] {
+            for tag in tags(width) {
+                let mut buf = Vec::new();
+                super::write_tag(&tag, 10, &mut buf).unwrap();
+                assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+            }
+        }
+
+        for width in [-1, 0x10000] {
+            for tag in tags(width) {
+                let result = super::write_tag(&tag, 10, Vec::new());
+                assert!(matches!(result, Err(Error::InvalidData(_))), "{tag:?}");
+            }
+        }
+    }
+
+    #[test]
     fn write_tag_without_end() {
         let mut buf = Vec::new();
         super::write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
