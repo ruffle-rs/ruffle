@@ -1460,7 +1460,9 @@ impl<W: Write> Writer<W> {
                 if let Some(height) = record.height {
                     writer.write_u16(height.get() as u16)?;
                 }
-                writer.write_u8(record.glyphs.len() as u8)?;
+                let num_glyphs = u8::try_from(record.glyphs.len())
+                    .map_err(|_| Error::invalid_data("Text record has more than 255 glyphs"))?;
+                writer.write_u8(num_glyphs)?;
                 let mut bits = writer.bits();
                 for glyph in &record.glyphs {
                     bits.write_ubits(num_glyph_bits, glyph.index)?;
@@ -2321,6 +2323,44 @@ mod tests {
         let reread = reader.read_tag().unwrap();
 
         assert_eq!(reread, Tag::DefineText2(Box::new(text)));
+    }
+
+    #[test]
+    fn write_define_text_too_many_glyphs() {
+        use crate::read::Reader;
+
+        let text = |num_glyphs| {
+            Box::new(Text {
+                id: 1,
+                bounds: Rectangle::default(),
+                matrix: Matrix::IDENTITY,
+                records: vec![TextRecord {
+                    font_id: None,
+                    color: None,
+                    x_offset: None,
+                    y_offset: None,
+                    height: None,
+                    glyphs: vec![
+                        GlyphEntry {
+                            index: 1,
+                            advance: 20,
+                        };
+                        num_glyphs
+                    ],
+                }],
+            })
+        };
+
+        for tag in [Tag::DefineText(text(255)), Tag::DefineText2(text(255))] {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+        }
+
+        for tag in [Tag::DefineText(text(256)), Tag::DefineText2(text(256))] {
+            let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
     }
 
     fn font_with_glyphs(flags: FontFlag, num_glyphs: u16) -> Font<'static> {
