@@ -18,6 +18,30 @@ fn parse_string_u16<'a>(reader: &mut FlvReader<'a>) -> Result<&'a [u8], Error> {
     reader.read(length as usize)
 }
 
+/// Parse variables until a terminator, or the end of the script data block.
+///
+/// `length_hint` is only used for preallocation.
+fn parse_variables<'a>(
+    reader: &mut FlvReader<'a>,
+    length_hint: u32,
+) -> Result<Vec<Variable<'a>>, Error> {
+    // The hint can be wildly incorrect, so limit it to what could fit.
+    let max_length = reader.remaining() / MIN_VARIABLE_SIZE;
+    let mut variables = Vec::with_capacity((length_hint as usize).min(max_length));
+
+    while reader.remaining() >= MIN_VARIABLE_SIZE {
+        let terminator = reader.peek_u24()?;
+        if terminator == 9 {
+            reader.read_u24()?;
+            break;
+        }
+
+        variables.push(Variable::parse(reader)?);
+    }
+
+    Ok(variables)
+}
+
 #[repr(u8)]
 #[derive(PartialEq, Debug, Clone)]
 pub enum Value<'a> {
@@ -56,45 +80,14 @@ impl<'a> Value<'a> {
             0 => Ok(Self::Number(reader.read_f64()?)),
             1 => Ok(Self::Boolean(reader.read_u8()? != 0)),
             2 => Ok(Self::String(parse_string_u16(reader)?)),
-            3 => {
-                let mut variables = vec![];
-                loop {
-                    if reader.remaining() < MIN_VARIABLE_SIZE {
-                        return Ok(Self::Object(variables));
-                    }
-
-                    let terminator = reader.peek_u24()?;
-                    if terminator == 9 {
-                        reader.read_u24()?;
-                        return Ok(Self::Object(variables));
-                    }
-
-                    variables.push(Variable::parse(reader)?);
-                }
-            }
+            3 => Ok(Self::Object(parse_variables(reader, 0)?)),
             4 => Ok(Self::MovieClip(parse_string_u16(reader)?)),
             5 => Ok(Self::Null),
             6 => Ok(Self::Undefined),
             7 => Ok(Self::Reference(reader.read_u16()?)),
             8 => {
                 let length_hint = reader.read_u32()?;
-                // The hint can be wildly incorrect, so limit it to what could fit.
-                let max_length = reader.remaining() / MIN_VARIABLE_SIZE;
-                let mut variables = Vec::with_capacity((length_hint as usize).min(max_length));
-
-                loop {
-                    if reader.remaining() < MIN_VARIABLE_SIZE {
-                        return Ok(Self::EcmaArray(variables));
-                    }
-
-                    let terminator = reader.peek_u24()?;
-                    if terminator == 9 {
-                        reader.read_u24()?;
-                        return Ok(Self::EcmaArray(variables));
-                    }
-
-                    variables.push(Variable::parse(reader)?);
-                }
+                Ok(Self::EcmaArray(parse_variables(reader, length_hint)?))
             }
             10 => {
                 let length = reader.read_u32()?;
@@ -147,21 +140,7 @@ impl<'a> ScriptData<'a> {
     /// terminator, reach invalid data, or we run out of bytes in the reader.
     pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let _trash = reader.read_u8()?;
-        let mut vars = vec![];
-
-        loop {
-            if reader.remaining() < MIN_VARIABLE_SIZE {
-                return Ok(Self(vars));
-            }
-
-            let is_return = reader.peek_u24()?;
-            if is_return == 9 {
-                reader.read_u24()?;
-                return Ok(Self(vars));
-            }
-
-            vars.push(Variable::parse(reader)?);
-        }
+        Ok(Self(parse_variables(reader, 0)?))
     }
 }
 
