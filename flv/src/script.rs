@@ -78,7 +78,9 @@ impl<'a> Value<'a> {
             7 => Ok(Self::Reference(reader.read_u16()?)),
             8 => {
                 let length_hint = reader.read_u32()?;
-                let mut variables = Vec::with_capacity(length_hint as usize);
+                // The hint can be wildly incorrect, so limit it to what could fit.
+                let max_length = reader.remaining() / MIN_VARIABLE_SIZE;
+                let mut variables = Vec::with_capacity((length_hint as usize).min(max_length));
 
                 loop {
                     if reader.remaining() < MIN_VARIABLE_SIZE {
@@ -96,7 +98,8 @@ impl<'a> Value<'a> {
             }
             10 => {
                 let length = reader.read_u32()?;
-                let mut values = Vec::with_capacity(length as usize);
+                // Every value takes up at least one byte.
+                let mut values = Vec::with_capacity((length as usize).min(reader.remaining()));
 
                 for _ in 0..length {
                     values.push(Value::parse(reader)?);
@@ -164,6 +167,7 @@ impl<'a> ScriptData<'a> {
 
 #[cfg(test)]
 mod tests {
+    use crate::error::Error;
     use crate::reader::FlvReader;
     use crate::script::{ScriptData, Value, Variable, parse_string_u16, parse_string_u32};
 
@@ -362,6 +366,30 @@ mod tests {
                 }
             ]))
         );
+    }
+
+    #[test]
+    fn read_value_ecmaarray_hugelen() {
+        let data = [
+            0x08, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x03, 0x01, 0x02, 0x03, 0x06, 0x00, 0x00, 0x09,
+        ];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(
+            Value::parse(&mut reader),
+            Ok(Value::EcmaArray(vec![Variable {
+                name: &[0x01, 0x02, 0x03],
+                data: Value::Undefined
+            }]))
+        );
+    }
+
+    #[test]
+    fn read_value_strictarray_hugelen() {
+        let data = [0x0A, 0xFF, 0xFF, 0xFF, 0xFF, 0x06, 0x05];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(Value::parse(&mut reader), Err(Error::EndOfData));
     }
 
     #[test]
