@@ -535,8 +535,8 @@ pub enum Tag<'a> {
     DefineButtonColorTransform(ButtonColorTransform),
     DefineButtonSound(Box<ButtonSounds>),
     DefineEditText(Box<EditText<'a>>),
-    DefineFont(FontV1),
-    DefineFont2(Box<Font<'a>>),
+    DefineFont(Font1),
+    DefineFont2(Box<Font2<'a>>),
     DefineFont4(Font4<'a>),
     DefineFontAlignZones {
         id: CharacterId,
@@ -1186,13 +1186,14 @@ pub struct MorphShape {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct FontV1 {
+pub struct Font1 {
     pub id: CharacterId,
     pub glyphs: Vec<Vec<ShapeRecord>>,
 }
 
+/// Font data shared by DefineFont2 and DefineFont3.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Font<'a> {
+pub struct Font2<'a> {
     pub version: u8,
     pub id: CharacterId,
     pub name: &'a SwfStr,

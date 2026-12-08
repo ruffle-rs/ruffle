@@ -342,16 +342,62 @@ impl<'gc> Font<'gc> {
         )))
     }
 
-    pub fn from_swf_tag(
+    pub fn from_font1_tag(
         gc_context: &Mutation<'gc>,
         renderer: &mut dyn RenderBackend,
-        tag: swf::Font,
+        tag: swf::Font1,
+    ) -> Self {
+        let glyphs: Vec<_> = tag
+            .glyphs
+            .into_iter()
+            .map(|shape_records| {
+                let glyph = Glyph::from_swf(
+                    '\0',
+                    swf::Glyph {
+                        shape_records,
+                        code: 0,
+                        advance: 0,
+                        bounds: None,
+                    },
+                );
+                glyph.glyph_render_data(renderer);
+                glyph
+            })
+            .collect();
+
+        Font(Gc::new(
+            gc_context,
+            FontData {
+                glyphs: if glyphs.is_empty() {
+                    GlyphSource::Empty
+                } else {
+                    GlyphSource::Memory {
+                        glyphs,
+                        code_point_to_glyph: fnv::FnvHashMap::default(),
+                        kerning_pairs: fnv::FnvHashMap::default(),
+                        metrics: FontMetrics {
+                            scale: 1024.0,
+                            ..FontMetrics::ZERO
+                        },
+                    }
+                },
+                descriptor: FontDescriptor::from_parts("", false, false),
+                font_type: FontType::Embedded,
+                has_layout: false,
+            },
+        ))
+    }
+
+    pub fn from_font2_tag(
+        gc_context: &Mutation<'gc>,
+        renderer: &mut dyn RenderBackend,
+        tag: swf::Font2,
         encoding: &'static swf::Encoding,
         font_type: FontType,
     ) -> Font<'gc> {
         let mut code_point_to_glyph = fnv::FnvHashMap::default();
 
-        let descriptor = FontDescriptor::from_swf_tag(&tag, encoding);
+        let descriptor = FontDescriptor::from_font2_tag(&tag, encoding);
         let (ascent, descent, leading) = if let Some(layout) = &tag.layout {
             (layout.ascent as i32, layout.descent as i32, layout.leading)
         } else {
@@ -390,7 +436,7 @@ impl<'gc> Font<'gc> {
             fnv::FnvHashMap::default()
         };
 
-        // DefineFont3 stores coordinates at 20x the scale of DefineFont1/2.
+        // DefineFont3 stores coordinates at 20x the scale of DefineFont2.
         // (SWF19 p.164)
         let scale = if tag.version >= 3 { 20480.0 } else { 1024.0 };
         Font(Gc::new(
@@ -439,9 +485,7 @@ impl<'gc> Font<'gc> {
         } else {
             Ok(Self::empty_font(
                 gc_context,
-                &name,
-                tag.is_bold,
-                tag.is_italic,
+                descriptor,
                 FontType::EmbeddedCFF,
             ))
         }
@@ -465,13 +509,9 @@ impl<'gc> Font<'gc> {
 
     pub fn empty_font(
         gc_context: &Mutation<'gc>,
-        name: &str,
-        is_bold: bool,
-        is_italic: bool,
+        descriptor: FontDescriptor,
         font_type: FontType,
     ) -> Font<'gc> {
-        let descriptor = FontDescriptor::from_parts(name, is_bold, is_italic);
-
         Font(Gc::new(
             gc_context,
             FontData {
