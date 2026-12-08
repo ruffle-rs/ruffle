@@ -409,6 +409,14 @@ If all goes well, your PR should be merged without much delay.
 We use both standard merge commits and fast-forward merges depending on the size of the changes.
 Thanks for your contribution!
 
+### Large refactors
+
+Large refactors are hard to review and easy to get wrong without knowing the project well.
+Before opening a pull request with one, you must:
+
+1. Have already contributed functional patches (e.g. bug fixes or new features) that show you understand the codebase and the contribution process.
+2. Discuss the refactor with us first, e.g. on our [Discord server](https://discord.gg/ruffle).
+
 ## AI Tool Use Policy
 
 Using LLMs to generate code is allowed, and our policy is based on the [LLVM AI Tool Use Policy](https://llvm.org/docs/AIToolPolicy.html).
