@@ -264,22 +264,22 @@ impl WString {
     /// - the length (number of codepoints) and wideness;
     /// - the total capacity, in term of codepoints (guaranteed to be less than `WStr::MAX_LEN`).
     ///
-    /// `Self::from_raw_parts` can then be called later to rebuild the `WString` back.
+    /// `Self::from_parts` can then be called later to rebuild the `WString` back.
     #[inline]
-    pub fn into_raw_parts(self) -> (*mut (), WStrMetadata, u32) {
+    pub fn into_parts(self) -> (NonNull<()>, WStrMetadata, u32) {
         // Don't drop the contnts; they are managed by the caller now.
         let this = ManuallyDrop::new(self);
-        (this.data.as_ptr(), this.meta, this.capacity)
+        (this.data, this.meta, this.capacity)
     }
 
     /// Rebuilds a `WString` from its raw components.
     ///
     /// # Safety
-    /// The arguments must come from a previous call to `Self::into_raw_parts`.
+    /// The arguments must come from a previous call to `Self::into_parts`.
     #[inline]
-    pub unsafe fn from_raw_parts(ptr: *mut (), meta: WStrMetadata, capacity: u32) -> Self {
+    pub unsafe fn from_parts(data: NonNull<()>, meta: WStrMetadata, capacity: u32) -> Self {
         Self {
-            data: unsafe { NonNull::new_unchecked(ptr) },
+            data,
             meta,
             capacity,
         }
