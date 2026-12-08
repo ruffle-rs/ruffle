@@ -945,10 +945,7 @@ impl<W: Write> Writer<W> {
         if tag_version >= 2 {
             self.write_color_transform(&record.color_transform, true)?;
             if !record.filters.is_empty() {
-                self.write_u8(record.filters.len() as u8)?;
-                for filter in &record.filters {
-                    self.write_filter(filter)?;
-                }
+                self.write_filters(&record.filters)?;
             }
             if record.blend_mode != BlendMode::Normal {
                 self.write_blend_mode(record.blend_mode)?;
@@ -1077,10 +1074,7 @@ impl<W: Write> Writer<W> {
 
             if place_object_version >= 3 {
                 if let Some(filters) = &place_object.filters {
-                    writer.write_u8(filters.len() as u8)?;
-                    for filter in filters {
-                        writer.write_filter(filter)?;
-                    }
+                    writer.write_filters(filters)?;
                 }
 
                 if let Some(blend_mode) = place_object.blend_mode {
@@ -1195,6 +1189,16 @@ impl<W: Write> Writer<W> {
     fn write_color_matrix_filter(&mut self, filter: &ColorMatrixFilter) -> Result<()> {
         for m in filter.matrix {
             self.write_f32(m)?;
+        }
+        Ok(())
+    }
+
+    fn write_filters(&mut self, filters: &[Filter]) -> Result<()> {
+        let num_filters = u8::try_from(filters.len())
+            .map_err(|_| Error::invalid_data("Object has more than 255 filters"))?;
+        self.write_u8(num_filters)?;
+        for filter in filters {
+            self.write_filter(filter)?;
         }
         Ok(())
     }
@@ -2626,6 +2630,61 @@ mod tests {
         let reread = reader.read_filter().unwrap();
 
         assert_eq!(reread, filter);
+    }
+
+    #[test]
+    fn write_too_many_filters() {
+        use crate::read::Reader;
+
+        let filters = |num_filters| vec![Filter::ColorMatrixFilter(Box::default()); num_filters];
+        let button = |num_filters| {
+            Tag::DefineButton2(Box::new(Button {
+                id: 1,
+                is_track_as_menu: false,
+                records: vec![ButtonRecord {
+                    states: ButtonState::UP,
+                    id: 2,
+                    depth: 1,
+                    matrix: Matrix::IDENTITY,
+                    color_transform: ColorTransform::IDENTITY,
+                    filters: filters(num_filters),
+                    blend_mode: BlendMode::Normal,
+                }],
+                actions: vec![],
+            }))
+        };
+        let place_object = |num_filters| {
+            Tag::PlaceObject(Box::new(PlaceObject {
+                version: 3,
+                action: PlaceObjectAction::Place(1),
+                depth: 1,
+                matrix: None,
+                color_transform: None,
+                ratio: None,
+                name: None,
+                clip_depth: None,
+                class_name: None,
+                filters: Some(filters(num_filters)),
+                background_color: None,
+                blend_mode: None,
+                clip_actions: None,
+                has_image: false,
+                is_bitmap_cached: None,
+                is_visible: None,
+                amf_data: None,
+            }))
+        };
+
+        for tag in [button(255), place_object(255)] {
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf).unwrap();
+            assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
+        }
+
+        for tag in [button(256), place_object(256)] {
+            let result = super::write_tag(&tag, 10, Vec::new());
+            assert!(matches!(result, Err(Error::InvalidData(_))));
+        }
     }
 
     #[test]
