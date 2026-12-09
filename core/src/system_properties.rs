@@ -1,7 +1,10 @@
+use crate::avm1::Avm1StrRepresentable;
 use crate::context::UpdateContext;
+use crate::player::PlayerRuntime;
 use bitflags::bitflags;
 use core::fmt;
 use fluent_templates::{LanguageIdentifier, langid};
+use ruffle_macros::{Avm1Enum, Avm2Enum};
 
 /// Available cpu architectures
 pub enum CpuArchitecture {
@@ -195,21 +198,37 @@ impl fmt::Display for ScreenColor {
     }
 }
 /// The type of the player
+#[derive(Clone, Copy, Avm1Enum, Avm2Enum)]
 pub enum PlayerType {
+    #[avm1_variant("StandAlone")]
+    #[avm2_variant("StandAlone")]
     StandAlone,
+    #[avm1_variant("External")]
+    #[avm2_variant("External")]
     External,
+    #[avm1_variant("PlugIn")]
+    #[avm2_variant("PlugIn")]
     PlugIn,
+    #[avm1_variant("ActiveX")]
+    #[avm2_variant("ActiveX")]
     ActiveX,
+    #[avm1_variant("Desktop")]
+    #[avm2_variant("Desktop")]
+    Desktop,
 }
 
-impl fmt::Display for PlayerType {
-    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt.write_str(match self {
-            PlayerType::StandAlone => "StandAlone",
-            PlayerType::External => "External",
-            PlayerType::PlugIn => "PlugIn",
-            PlayerType::ActiveX => "ActiveX",
-        })
+impl PlayerType {
+    fn new(player_runtime: PlayerRuntime) -> Self {
+        // TODO: Find out when Flash Player reports "External".
+        match player_runtime {
+            PlayerRuntime::FlashPlayer => {
+                cfg_select! {
+                    target_family = "wasm" => PlayerType::PlugIn,
+                    _ => PlayerType::StandAlone,
+                }
+            }
+            PlayerRuntime::AIR => PlayerType::Desktop,
+        }
     }
 }
 
@@ -269,14 +288,14 @@ pub struct SystemProperties {
 }
 
 impl SystemProperties {
-    pub fn new(language: LanguageIdentifier) -> Self {
+    pub fn new(language: LanguageIdentifier, player_runtime: PlayerRuntime) -> Self {
         SystemProperties {
             //TODO: default to true on fp>=7, false <= 6
             exact_settings: true,
             //TODO: default to false on fp>=7, true <= 6
             use_codepage: false,
             capabilities: SystemCapabilities::empty(),
-            player_type: PlayerType::StandAlone,
+            player_type: PlayerType::new(player_runtime),
             screen_color: ScreenColor::Color,
             // TODO: note for fp <7 this should be the locale and the ui lang for >= 7, on windows
             language: language.into(),
@@ -374,7 +393,7 @@ impl SystemProperties {
             .append_pair("OS", &self.encode_string(&self.os.to_string()))
             .append_pair("L", self.language.get_language_code(context.player_version))
             .append_pair("IME", self.encode_capability(SystemCapabilities::IME))
-            .append_pair("PT", &self.player_type.to_string())
+            .append_pair("PT", &self.player_type.as_avm1_str(context).to_utf8_lossy())
             .append_pair(
                 "AVD",
                 self.encode_not_capability(SystemCapabilities::AV_HARDWARE),

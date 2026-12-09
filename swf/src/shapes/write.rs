@@ -42,7 +42,7 @@ impl<W: Write> Writer<W> {
             4 => TagCode::DefineShape4,
             _ => return Err(Error::invalid_data("Invalid DefineShape version.")),
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -88,7 +88,7 @@ impl<W: Write> Writer<W> {
                     .max(count_sbits_twips(delta.dy))
                     .max(2);
                 let is_axis_aligned = delta.dx == Twips::ZERO || delta.dy == Twips::ZERO;
-                bits.write_ubits_ct::<4>(num_bits - 2)?;
+                Self::write_edge_num_bits(num_bits, bits)?;
                 bits.write_bit(!is_axis_aligned)?;
                 let is_vertical = is_axis_aligned && delta.dx == Twips::ZERO;
                 if is_axis_aligned {
@@ -111,7 +111,7 @@ impl<W: Write> Writer<W> {
                     .max(count_sbits_twips(anchor_delta.dx))
                     .max(count_sbits_twips(anchor_delta.dy))
                     .max(2);
-                bits.write_ubits_ct::<4>(num_bits - 2)?;
+                Self::write_edge_num_bits(num_bits, bits)?;
                 bits.write_sbits_twips(num_bits, control_delta.dx)?;
                 bits.write_sbits_twips(num_bits, control_delta.dy)?;
                 bits.write_sbits_twips(num_bits, anchor_delta.dx)?;
@@ -155,12 +155,10 @@ impl<W: Write> Writer<W> {
                 if let Some(line_style_index) = style_change.line_style {
                     bits.write_ubits(num_line_bits, line_style_index)?;
                 }
+                // SWF19 p. 127 says that new styles are used only by DefineShape2 and
+                // DefineShape3, but they can be represented in any shape,
+                // and the reader supports that.
                 if let Some(ref new_styles) = style_change.new_styles {
-                    if context.shape_version < 2 {
-                        return Err(Error::invalid_data(
-                            "Only DefineShape2 and higher may change styles.",
-                        ));
-                    }
                     let mut writer = Writer::new(bits.writer()?, context.swf_version);
                     let (num_fill_bits, num_line_bits) =
                         writer.write_shape_styles(new_styles, context.shape_version)?;
@@ -169,6 +167,15 @@ impl<W: Write> Writer<W> {
                 }
             }
         }
+        Ok(())
+    }
+
+    fn write_edge_num_bits<T: Write>(num_bits: u32, bits: &mut BitWriter<T>) -> Result<()> {
+        // The number of bits is stored minus 2, in 4 bits.
+        if num_bits > 0b1111 + 2 {
+            return Err(Error::invalid_data("Shape edge doesn't fit in 17 bits"));
+        }
+        bits.write_ubits_ct::<4>(num_bits - 2)?;
         Ok(())
     }
 
@@ -224,9 +231,15 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
+    fn write_line_width(&mut self, width: Twips) -> Result<()> {
+        let width = u16::try_from(width.get())
+            .map_err(|_| Error::invalid_data("Line width doesn't fit in 16 bits"))?;
+        self.write_u16(width)?;
+        Ok(())
+    }
+
     fn write_line_style(&mut self, line_style: &LineStyle, shape_version: u8) -> Result<()> {
-        // TODO(Herschel): Handle overflow.
-        self.write_u16(line_style.width.get() as u16)?;
+        self.write_line_width(line_style.width)?;
         if shape_version >= 4 {
             // LineStyle2
             self.write_u16(line_style.flags.bits())?;
@@ -273,9 +286,13 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_gradient_flags(&mut self, gradient: &Gradient) -> Result<()> {
+        let num_records = gradient.records.len();
+        if num_records > 0b1111 {
+            return Err(Error::invalid_data("Gradient has more than 15 records"));
+        }
         let flags = ((gradient.spread as u8) << 6)
             | ((gradient.interpolation as u8) << 4)
-            | ((gradient.records.len() as u8) & 0b1111);
+            | num_records as u8;
         self.write_u8(flags)?;
         Ok(())
     }
@@ -386,7 +403,7 @@ impl<W: Write> Writer<W> {
         } else {
             TagCode::DefineMorphShape2
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -493,9 +510,8 @@ impl<W: Write> Writer<W> {
         shape_version: u8,
     ) -> Result<()> {
         if shape_version < 2 {
-            // TODO(Herschel): Handle overflow.
-            self.write_u16(start.width.get() as u16)?;
-            self.write_u16(end.width.get() as u16)?;
+            self.write_line_width(start.width)?;
+            self.write_line_width(end.width)?;
             match (&start.fill_style, &end.fill_style) {
                 (FillStyle::Color(start), FillStyle::Color(end)) => {
                     self.write_rgba(*start)?;
@@ -514,9 +530,8 @@ impl<W: Write> Writer<W> {
                 ));
             }
 
-            // TODO(Herschel): Handle overflow.
-            self.write_u16(start.width.get() as u16)?;
-            self.write_u16(end.width.get() as u16)?;
+            self.write_line_width(start.width)?;
+            self.write_line_width(end.width)?;
 
             // MorphLineStyle2
             self.write_u16(start.flags.bits())?;
@@ -569,7 +584,7 @@ impl<W: Write> Writer<W> {
             }
         }
 
-        let tag_len = (2 + 2 * font.glyphs.len() + buf.len()) as u32;
+        let tag_len = 2 + 2 * font.glyphs.len() + buf.len();
         self.write_tag_header(TagCode::DefineFont, tag_len)?;
         self.write_u16(font.id)?;
         for offset in offsets {
@@ -596,13 +611,14 @@ impl<W: Write> Writer<W> {
                 let mut shape_writer = Writer::new(&mut shape_buf, self.version);
 
                 // ShapeTable
-                let mut shape_context = ShapeContext {
-                    swf_version: self.version,
-                    shape_version: 1,
-                    num_fill_bits: 1,
-                    num_line_bits: 0,
-                };
                 for glyph in &font.glyphs {
+                    let mut shape_context = ShapeContext {
+                        swf_version: self.version,
+                        shape_version: 1,
+                        num_fill_bits: 1,
+                        num_line_bits: 0,
+                    };
+
                     // Store offset for later.
                     let offset = shape_writer.output.len();
                     offsets.push(offset);
@@ -631,7 +647,9 @@ impl<W: Write> Writer<W> {
             writer.write_character_id(font.id)?;
             writer.write_u8(flags.bits())?;
             writer.write_language(font.language)?;
-            writer.write_u8(font.name.len() as u8)?;
+            let name_len = u8::try_from(font.name.len())
+                .map_err(|_| Error::invalid_data("Font name is longer than 255 bytes"))?;
+            writer.write_u8(name_len)?;
             writer.output.write_all(font.name.as_bytes())?;
             writer.write_u16(num_glyphs as u16)?;
 
@@ -667,11 +685,7 @@ impl<W: Write> Writer<W> {
 
                 // CodeTable
                 for glyph in &font.glyphs {
-                    if has_wide_codes {
-                        writer.write_u16(glyph.code)?;
-                    } else {
-                        writer.write_u8(glyph.code as u8)?;
-                    }
+                    writer.write_font_code(glyph.code, has_wide_codes)?;
                 }
             } else if font.layout.is_some() {
                 // The reader can't tell whether an empty font has
@@ -711,7 +725,7 @@ impl<W: Write> Writer<W> {
         } else {
             TagCode::DefineFont3
         };
-        self.write_tag_header(tag_code, buf.len() as u32)?;
+        self.write_tag_header(tag_code, buf.len())?;
         self.output.write_all(&buf)?;
         Ok(())
     }
@@ -721,7 +735,7 @@ impl<W: Write> Writer<W> {
         if let Some(data) = font.data {
             tag_len += data.len()
         };
-        self.write_tag_header(TagCode::DefineFont4, tag_len as u32)?;
+        self.write_tag_header(TagCode::DefineFont4, tag_len)?;
         self.write_character_id(font.id)?;
         self.write_u8(
             if font.data.is_some() { 0b100 } else { 0 }
@@ -735,18 +749,24 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
+    fn write_font_code(&mut self, code: u16, has_wide_codes: bool) -> Result<()> {
+        if has_wide_codes {
+            self.write_u16(code)?;
+        } else {
+            let code = u8::try_from(code)
+                .map_err(|_| Error::invalid_data("Font codes above 255 require wide codes"))?;
+            self.write_u8(code)?;
+        }
+        Ok(())
+    }
+
     fn write_kerning_record(
         &mut self,
         kerning: &KerningRecord,
         has_wide_codes: bool,
     ) -> Result<()> {
-        if has_wide_codes {
-            self.write_u16(kerning.left_code)?;
-            self.write_u16(kerning.right_code)?;
-        } else {
-            self.write_u8(kerning.left_code as u8)?;
-            self.write_u8(kerning.right_code as u8)?;
-        }
+        self.write_font_code(kerning.left_code, has_wide_codes)?;
+        self.write_font_code(kerning.right_code, has_wide_codes)?;
         self.write_i16(kerning.adjustment.get() as i16)?; // TODO(Herschel): Handle overflow
         Ok(())
     }

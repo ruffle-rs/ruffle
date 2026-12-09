@@ -1,0 +1,40 @@
+num_ticks = 6
+
+# Flash warns about the local vars.txt download, Ruffle doesn't.
+log_warnings = false
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "unload_movie.swf"
+scripts = ["unload_movie.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "load_movie.swf"
+scripts = ["load_movie.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "load_variables.swf"
+scripts = ["load_variables.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "child.swf"
+scripts = ["child.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "undefined_target.swf"
+scripts = ["undefined_target.as"]
+swf_version = 8

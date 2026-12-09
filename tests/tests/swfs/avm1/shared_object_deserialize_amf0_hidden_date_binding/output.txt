@@ -1,0 +1,5 @@
+SharedObject saved: true
+Has Date property: true
+Date type: undefined
+Date is native: false
+Date getTime: undefined

@@ -568,6 +568,7 @@ pub enum Tag<'a> {
         action_data: &'a [u8],
     },
     EnableDebugger(&'a SwfStr),
+    EnableDebugger2(&'a SwfStr),
     EnableTelemetry {
         password_hash: &'a [u8],
     },

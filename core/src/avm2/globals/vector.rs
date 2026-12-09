@@ -275,9 +275,8 @@ pub fn filter<'gc>(
 
     let mut new_storage = VectorStorage::new(0, false, value_type);
 
-    let callback = match args.try_get_function(0) {
-        None => return Ok(VectorObject::from_vector(new_storage, activation).into()),
-        Some(callback) => callback,
+    let Some(callback) = args.try_get_function(0) else {
+        return Ok(VectorObject::from_vector(new_storage, activation).into());
     };
     let receiver = args.get_value(1);
 
@@ -372,21 +371,18 @@ pub fn map<'gc>(
 
     let mut new_storage = VectorStorage::new(0, false, value_type);
 
-    let callback = match args.try_get_function(0) {
-        None => {
-            // `myVector.map(null)` returns an empty vector with the same
-            // `length` as `myVector`
-            let own_length = this
-                .as_vector_storage()
-                .expect("Receiver is vector")
-                .length();
-            new_storage
-                .resize(own_length, activation)
-                .expect("Vector isn't fixed");
+    let Some(callback) = args.try_get_function(0) else {
+        // `myVector.map(null)` returns an empty vector with the same
+        // `length` as `myVector`
+        let own_length = this
+            .as_vector_storage()
+            .expect("Receiver is vector")
+            .length();
+        new_storage
+            .resize(own_length, activation)
+            .expect("Vector isn't fixed");
 
-            return Ok(VectorObject::from_vector(new_storage, activation).into());
-        }
-        Some(callback) => callback,
+        return Ok(VectorObject::from_vector(new_storage, activation).into());
     };
     let receiver = args.get_value(1);
 

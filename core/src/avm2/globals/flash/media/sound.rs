@@ -235,10 +235,9 @@ pub fn load<'gc>(
         return Err(make_error_2037(activation));
     }
 
-    let url_request = match args.try_get_object(0) {
-        Some(request) => request,
+    let Some(url_request) = args.try_get_object(0) else {
         // FP ignores calls of `load(null)`
-        None => return Ok(Value::Undefined),
+        return Ok(Value::Undefined);
     };
 
     if activation.context.allow_networking == NetworkingAccessMode::None {
@@ -284,9 +283,7 @@ pub fn load_compressed_data_from_byte_array<'gc>(
     let bytes_length = args.get_u32(1);
     let bytearray = bytearray.as_bytearray().unwrap();
 
-    let bytes = if let Ok(bytes) = bytearray.read_bytes(bytes_length as usize) {
-        bytes
-    } else {
+    let Ok(bytes) = bytearray.read_bytes(bytes_length as usize) else {
         // This is the error Flash throws
         return Err(make_error_2084(activation));
     };

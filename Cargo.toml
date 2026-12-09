@@ -62,10 +62,10 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 naga = { version = "30.0.2", features = ["wgsl-out"] }
 wgpu = "30.0.2"
 wgpu-profiler = "0.28.0"
-egui = "0.36.1"
-egui_extras = { version = "0.36.1", default-features = false }
-egui-wgpu = "0.36.1"
-egui-winit = "0.36.1"
+egui = "0.37.0"
+egui_extras = { version = "0.37.0", default-features = false }
+egui-wgpu = "0.37.0"
+egui-winit = "0.37.0"
 clap = { version = "4.6.1", features = ["derive"] }
 clap_complete = "4.6"
 cpal = "0.16.0"
@@ -145,6 +145,7 @@ enum_glob_use = "deny"
 branches_sharing_code = "warn"
 needless_pass_by_ref_mut = "warn"
 elidable_lifetime_names = "warn"
+manual_let_else = "warn"
 
 # TODO Enable used_underscore_binding when false positives get fixed.
 
