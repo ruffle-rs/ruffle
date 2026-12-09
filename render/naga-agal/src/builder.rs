@@ -422,7 +422,7 @@ impl<'a> NagaBuilder<'a> {
                 }
             }
 
-            operations.push((opcode, dest, source1, source2))
+            operations.push((opcode, dest, source1, source2));
         }
 
         Ok(ParsedBytecode {
@@ -1491,7 +1491,7 @@ impl<'a> NagaBuilder<'a> {
                     after_else: Block::new(),
                     in_after_if: true,
                     condition: all_match,
-                })
+                });
             }
             Opcode::Els => {
                 if let BlockStackEntry::IfElse {

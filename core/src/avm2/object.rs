@@ -517,7 +517,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     fn set_proto(self, mc: &Mutation<'gc>, proto: Object<'gc>) {
         let base = self.base();
 
-        base.set_proto(mc, proto)
+        base.set_proto(mc, proto);
     }
 
     /// Get the next enumerant index in enumerant space.
@@ -592,7 +592,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     ) {
         let base = self.base();
 
-        base.set_local_property_is_enumerable(mc, name, is_enumerable)
+        base.set_local_property_is_enumerable(mc, name, is_enumerable);
     }
 
     /// Construct a parameterization of this particular type and return it.

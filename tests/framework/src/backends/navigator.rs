@@ -175,7 +175,7 @@ impl NavigatorBackend for TestNavigatorBackend {
                         .map(|(key, val)| format!("{key}: {val}"))
                         .collect::<Vec<_>>()
                         .join("\n")
-                ))
+                ));
             }
             if let Some((body, mime_type)) = request.body() {
                 log.avm_trace(&format!("  Mime-Type: {mime_type}"));
