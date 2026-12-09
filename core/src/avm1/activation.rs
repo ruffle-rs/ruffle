@@ -1883,7 +1883,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     fn action_play(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         if let Some(clip) = self.target_clip() {
             if let Some(clip) = clip.as_movie_clip() {
-                clip.play()
+                clip.play();
             } else {
                 avm_warn!(self, "Play: Target is not a MovieClip");
             }
@@ -2365,7 +2365,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             match catch_vars {
                 CatchVar::Var(name) => {
                     let name = AvmString::new(activation.gc(), name.decode(activation.encoding()));
-                    activation.set_variable(name, value.to_owned())?
+                    activation.set_variable(name, value.to_owned())?;
                 }
                 CatchVar::Register(id) => activation.set_current_register(*id, value.to_owned()),
             }
@@ -3144,7 +3144,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// This inserts a value as a stored property on the local scope. If the property already
     /// exists, it will be forcefully overwritten. Used internally to initialize objects.
     pub fn force_define_local(&mut self, name: AvmString<'gc>, value: Value<'gc>) {
-        self.scope.force_define_local(name, value, self.gc())
+        self.scope.force_define_local(name, value, self.gc());
     }
 
     /// Returns value of `this` as a reference.

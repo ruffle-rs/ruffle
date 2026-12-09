@@ -78,7 +78,7 @@ fn main() {
         .with_args_from_libtest_mimic()
         .with_descriptor_name(Cow::Borrowed(TEST_TOML_NAME))
         .with_test_loader(Box::new(|params, register_trial| {
-            register_trial(load_test(params))
+            register_trial(load_test(params));
         }))
         .sorted_by_name();
 

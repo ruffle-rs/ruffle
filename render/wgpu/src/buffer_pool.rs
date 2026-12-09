@@ -203,7 +203,7 @@ impl<Type, Description: BufferDescription> Drop for PoolEntry<Type, Description>
         {
             pool.lock()
                 .expect("Should not be able to lock recursively")
-                .push((item, self.description.clone()))
+                .push((item, self.description.clone()));
         }
     }
 }

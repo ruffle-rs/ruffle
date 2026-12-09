@@ -506,7 +506,7 @@ pub fn push<'gc>(
 
     if let Some(mut array) = this.as_array_storage_mut(activation.gc()) {
         for arg in args {
-            array.push(arg)
+            array.push(arg);
         }
         return Ok(Value::from_usize_lossy(array.length()));
     }
@@ -534,9 +534,9 @@ pub fn reverse<'gc>(
         for i in (0..last_non_hole_index.unwrap_or_else(|| array.length().saturating_sub(1))).rev()
         {
             if let Some(value) = array.get(i) {
-                new_array.push(value)
+                new_array.push(value);
             } else {
-                new_array.push_hole()
+                new_array.push_hole();
             }
         }
 
@@ -575,7 +575,7 @@ pub fn unshift<'gc>(
 
     if let Some(mut array) = this.as_array_storage_mut(activation.gc()) {
         for arg in args.iter().rev() {
-            array.unshift(arg)
+            array.unshift(arg);
         }
         return Ok(Value::from_usize_lossy(array.length()));
     }

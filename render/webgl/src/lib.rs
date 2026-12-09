@@ -1035,7 +1035,7 @@ impl RenderBackend for WebGlRenderBackend {
         let _ = self.build_msaa_buffers();
         self.gl
             .viewport(0, 0, self.renderbuffer_width, self.renderbuffer_height);
-        self.viewport_scale_factor = dimensions.scale_factor
+        self.viewport_scale_factor = dimensions.scale_factor;
     }
 
     fn register_shape(
@@ -1183,7 +1183,7 @@ impl RenderBackend for WebGlRenderBackend {
                 val.ok()
                     .and_then(|val| val.as_string())
                     .unwrap_or_else(|| "<unknown>".to_string())
-            ))
+            ));
         };
 
         add_line("Adapter Vendor", self.gl.get_parameter(Gl::VENDOR));
@@ -1521,19 +1521,19 @@ impl CommandHandler for WebGlRenderBackend {
     }
 
     fn draw_rect(&mut self, color: Color, matrix: Matrix) {
-        self.draw_quad::<{ Gl::TRIANGLE_FAN }, -1>(color, matrix)
+        self.draw_quad::<{ Gl::TRIANGLE_FAN }, -1>(color, matrix);
     }
 
     fn draw_line(&mut self, color: Color, mut matrix: Matrix) {
         matrix.tx += Twips::HALF_PX;
         matrix.ty += Twips::HALF_PX;
-        self.draw_quad::<{ Gl::LINE_STRIP }, 2>(color, matrix)
+        self.draw_quad::<{ Gl::LINE_STRIP }, 2>(color, matrix);
     }
 
     fn draw_line_rect(&mut self, color: Color, mut matrix: Matrix) {
         matrix.tx += Twips::HALF_PX;
         matrix.ty += Twips::HALF_PX;
-        self.draw_quad::<{ Gl::LINE_LOOP }, -1>(color, matrix)
+        self.draw_quad::<{ Gl::LINE_LOOP }, -1>(color, matrix);
     }
 
     fn push_mask(&mut self) {

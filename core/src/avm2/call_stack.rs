@@ -20,7 +20,7 @@ impl<'gc> CallStack<'gc> {
     }
 
     pub fn push(&mut self, method: Method<'gc>) {
-        self.stack.push(method)
+        self.stack.push(method);
     }
 
     pub fn pop(&mut self) {

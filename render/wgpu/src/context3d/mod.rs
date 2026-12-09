@@ -972,7 +972,7 @@ impl Context3D for WgpuContext3D {
             Context3DCommand::SetShaders { module } => {
                 let shaders = module.map(|shader| Rc::<dyn Any>::downcast(shader).unwrap());
 
-                self.current_pipeline.set_shaders(shaders)
+                self.current_pipeline.set_shaders(shaders);
             }
             Context3DCommand::SetProgramConstants {
                 program_type,

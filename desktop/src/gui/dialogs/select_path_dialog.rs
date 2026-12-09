@@ -94,7 +94,7 @@ impl SelectPathDialog {
             .collapsible(false)
             .default_height(300.0)
             .show(egui_ctx, |ui| {
-                should_close = self.render_window_contents(locale, ui)
+                should_close = self.render_window_contents(locale, ui);
             });
 
         keep_open && !should_close

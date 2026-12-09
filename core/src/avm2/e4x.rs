@@ -469,7 +469,7 @@ impl<'gc> E4XNode<'gc> {
             for child in children.iter() {
                 unlock!(Gc::write(gc_context, child.0), E4XNodeData, parent).set(None);
             }
-            children.clear()
+            children.clear();
         }
     }
 
@@ -575,7 +575,7 @@ impl<'gc> E4XNode<'gc> {
             // 11.a. Call the [[Replace]] method of x with arguments i and V
             if let E4XNodeKind::Element { children, .. } = &mut *self.kind_mut(activation.gc()) {
                 // NOTE: Make room for the replace operation.
-                children.insert(index, E4XNode::dummy(activation.gc()))
+                children.insert(index, E4XNode::dummy(activation.gc()));
             }
             self.replace(index, value, activation)?;
         }
@@ -763,7 +763,7 @@ impl<'gc> E4XNode<'gc> {
                     // 2.b.iii. Else
                     } else {
                         // 2.b.iii.1. Let i = i + 1
-                        index += 1
+                        index += 1;
                     }
                 // 2.c. Else
                 } else {
@@ -1388,7 +1388,7 @@ impl<'gc> E4XNode<'gc> {
                 if child.matches_name(name) {
                     out.push(E4XOrXml::E4X(*child));
                 }
-                child.descendants(name, out)
+                child.descendants(name, out);
             }
         }
     }
@@ -1577,7 +1577,7 @@ fn to_xml_string_inner<'gc>(
         if !ancestor_namespaces.contains(&ns) {
             // 10.a.i. Let ns1 be a copy of ns
             // 10.a.ii. Let namespaceDeclarations = namespaceDeclarations ∪ { ns1 }
-            namespace_declarations.push(ns)
+            namespace_declarations.push(ns);
         }
     }
 

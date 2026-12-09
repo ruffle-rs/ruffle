@@ -67,7 +67,7 @@ impl FileReferenceObject<'_> {
     }
 
     pub fn set_loaded(self, value: bool) {
-        self.0.loaded.set(value)
+        self.0.loaded.set(value);
     }
 
     pub fn loaded(self) -> bool {

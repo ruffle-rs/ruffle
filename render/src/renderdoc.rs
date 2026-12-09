@@ -14,7 +14,7 @@ pub fn start_frame_capture() {
             Ok(renderdoc) => renderdoc.start_frame_capture(std::ptr::null(), std::ptr::null()),
             Err(e) => tracing::error!("Renderdoc was not initialized: {:?}", e),
         }
-    })
+    });
 }
 
 pub fn end_frame_capture() {
@@ -26,5 +26,5 @@ pub fn end_frame_capture() {
         if let Ok(renderdoc) = renderdoc {
             renderdoc.end_frame_capture(std::ptr::null(), std::ptr::null());
         }
-    })
+    });
 }

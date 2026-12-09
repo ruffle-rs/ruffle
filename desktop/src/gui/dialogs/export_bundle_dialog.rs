@@ -162,7 +162,7 @@ impl ExportBundleDialog {
             .anchor(Align2::CENTER_CENTER, egui::Vec2::ZERO)
             .collapsible(false)
             .show(egui_ctx, |ui| {
-                should_close = self.render_window_contents(locale, ui)
+                should_close = self.render_window_contents(locale, ui);
             });
 
         keep_open && !should_close

@@ -471,7 +471,7 @@ impl NavigatorBackend for WebNavigatorBackend {
             if let Err(e) = future.await {
                 tracing::error!("Asynchronous error occurred: {}", e);
             }
-        })
+        });
     }
 
     fn pre_process_url(&self, mut url: Url) -> Url {

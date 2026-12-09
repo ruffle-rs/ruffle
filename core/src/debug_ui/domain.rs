@@ -35,7 +35,7 @@ impl DomainListWindow {
                 let domain = context.avm2.playerglobals_domain();
                 egui::ScrollArea::both().show(ui, |ui| {
                     ui.push_id("domain_scroll_content", |ui| {
-                        Self::show_domain(ui, context, domain, messages, &search, 0)
+                        Self::show_domain(ui, context, domain, messages, &search, 0);
                     });
                 });
             });

@@ -188,7 +188,7 @@ impl ActivePlayer {
                     name: content.name(),
                 },
                 recent_limit,
-            )
+            );
         }) {
             tracing::warn!("Couldn't update recents: {e}");
         }

@@ -347,7 +347,7 @@ impl<'gc> Avm1<'gc> {
     pub fn halt(&mut self) {
         if !self.halted {
             self.halted = true;
-            tracing::error!("No more actions will be executed in this movie.")
+            tracing::error!("No more actions will be executed in this movie.");
         }
     }
 
@@ -425,7 +425,7 @@ impl<'gc> Avm1<'gc> {
     }
 
     pub fn set_max_recursion_depth(&mut self, max_recursion_depth: u16) {
-        self.max_recursion_depth = max_recursion_depth
+        self.max_recursion_depth = max_recursion_depth;
     }
 
     /// The Flash Player version we're emulating.

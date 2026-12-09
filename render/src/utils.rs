@@ -500,7 +500,7 @@ fn premultiply_alpha_rgba(rgba: &mut [u8]) {
         rgba[0] = (f32::from(rgba[0]) * a) as u8;
         rgba[1] = (f32::from(rgba[1]) * a) as u8;
         rgba[2] = (f32::from(rgba[2]) * a) as u8;
-    })
+    });
 }
 
 /// Converts premultiplied RBGA to unmultipled RGBA.
@@ -513,7 +513,7 @@ pub fn unmultiply_alpha_rgba(rgba: &mut [u8]) {
             rgba[1] = (f32::from(rgba[1]) / a) as u8;
             rgba[2] = (f32::from(rgba[2]) / a) as u8;
         }
-    })
+    });
 }
 
 /// Decodes zlib-compressed data.

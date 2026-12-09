@@ -506,7 +506,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
                     for child in list.children().iter().skip(1) {
                         // 6.b.ii.2.a. Let s be the result of concatenating s, the string " " (space) and ToString(c[i])
                         out.push_char(' ');
-                        out.push_str(child.node().xml_to_string(activation).as_wstr())
+                        out.push_str(child.node().xml_to_string(activation).as_wstr());
                     }
                 }
 

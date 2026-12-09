@@ -210,7 +210,7 @@ impl ImageDiff {
             let mut difference_alpha =
                 Vec::with_capacity(self.width as usize * self.height as usize);
             for p in self.difference_data.as_chunks::<4>().0 {
-                difference_alpha.push(p[3])
+                difference_alpha.push(p[3]);
             }
 
             image::GrayImage::from_raw(self.width, self.height, difference_alpha)

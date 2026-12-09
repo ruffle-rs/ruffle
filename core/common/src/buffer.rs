@@ -42,14 +42,14 @@ impl Buffer {
     }
 
     pub fn reserve(&mut self, additional: usize) {
-        self.0.write().expect("unlock write").reserve(additional)
+        self.0.write().expect("unlock write").reserve(additional);
     }
 
     pub fn reserve_exact(&mut self, additional: usize) {
         self.0
             .write()
             .expect("unlock write")
-            .reserve_exact(additional)
+            .reserve_exact(additional);
     }
 
     pub fn as_slice(&self) -> Slice {
@@ -62,14 +62,14 @@ impl Buffer {
     }
 
     pub fn append(&mut self, other: &mut Vec<u8>) {
-        self.0.write().expect("unlock write").append(other)
+        self.0.write().expect("unlock write").append(other);
     }
 
     pub fn extend_from_slice(&mut self, other: &[u8]) {
         self.0
             .write()
             .expect("unlock write")
-            .extend_from_slice(other)
+            .extend_from_slice(other);
     }
 
     pub fn get<T: RangeBounds<usize>>(&self, range: T) -> Option<Slice> {

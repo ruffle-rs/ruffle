@@ -221,20 +221,20 @@ impl DisplayObjectWindow {
                     Panel::Children => self.show_children(ui, context, object, messages),
                     Panel::TypeSpecific => {
                         if let DisplayObject::MovieClip(object) = object {
-                            self.show_movieclip(ui, context, object)
+                            self.show_movieclip(ui, context, object);
                         } else if let DisplayObject::EditText(object) = object {
-                            self.show_edit_text(ui, context, object, messages)
+                            self.show_edit_text(ui, context, object, messages);
                         } else if let DisplayObject::Bitmap(object) = object {
-                            self.show_bitmap(ui, context, object)
+                            self.show_bitmap(ui, context, object);
                         } else if let DisplayObject::Stage(object) = object {
-                            self.show_stage(ui, context, object, messages)
+                            self.show_stage(ui, context, object, messages);
                         } else if let DisplayObject::Avm2Button(object) = object {
-                            self.show_avm2_button(ui, context, object, messages)
+                            self.show_avm2_button(ui, context, object, messages);
                         }
                     }
                     Panel::Interactive => {
                         if let Some(int) = object.as_interactive() {
-                            self.show_interactive(ui, context, int)
+                            self.show_interactive(ui, context, int);
                         }
                     }
                     Panel::Preview => self.show_preview(ui, context, object, messages),
@@ -1122,7 +1122,7 @@ impl DisplayObjectWindow {
                 // table UI code, instead, we store which frame to scroll to, and do the scrolling
                 // here.
                 if let Some(frame) = self.scroll_to_frame.take() {
-                    table = table.scroll_to_row(frame, Some(egui::Align::Center))
+                    table = table.scroll_to_row(frame, Some(egui::Align::Center));
                 }
                 let mut table = table.header(row_h, |mut row| {
                     row.col(|ui| {
