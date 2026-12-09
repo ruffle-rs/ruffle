@@ -1,8 +1,9 @@
 //! LocalConnection-specific AMF0 deserialization behavior.
 
-use super::{
-    Amf0ArrayEntry, Amf0ReferenceCache, DeserializationContext, amf0_array_length,
-    deserialize_array_entries, deserialize_value,
+use super::amf0_array_length;
+use super::deserialization::{
+    Amf0ArrayEntry, Amf0ReferenceCache, DeserializationContext, deserialize_array_entries,
+    deserialize_value,
 };
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::{Activation, ArrayBuilder, Value};
@@ -22,12 +23,12 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
     match val {
         AmfValue::ECMAArray { data, .. } => {
             let array = ArrayBuilder::empty_with_len(activation, amf0_array_length(data.length));
-            let root = Value::from(array);
+            let root: Value<'gc> = array.into();
             reference_cache.insert(root);
 
             // The parser can represent leading ECMA-array entries separately
-            // from its associative properties. They share the argument's
-            // reference table and must be visited in wire order.
+            // from associative properties. They share the argument's reference
+            // table and must be visited in wire order.
             let dense_entries = data
                 .dense
                 .iter()
