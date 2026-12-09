@@ -108,12 +108,7 @@ impl DisplayObjectSearchWindow {
     }
 
     fn object_matches(&self, object: DisplayObject, cursor: Point<Twips>) -> bool {
-        if self.only_mouse_enabled
-            && !object
-                .as_interactive()
-                .map(|i| i.mouse_enabled())
-                .unwrap_or_default()
-        {
+        if self.only_mouse_enabled && !object.as_interactive().is_some_and(|i| i.mouse_enabled()) {
             return false;
         }
         object.debug_rect_bounds().contains(cursor)
