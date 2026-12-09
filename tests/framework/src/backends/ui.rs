@@ -103,7 +103,7 @@ impl TestUiBackend {
             device_font_renderer,
             #[cfg(feature = "freetype")]
             font_atlases: FontAtlases::new(),
-            clipboard: "".to_string(),
+            clipboard: String::new(),
         }
     }
 }

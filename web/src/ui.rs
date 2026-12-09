@@ -154,7 +154,7 @@ impl WebUiBackend {
             canvas: canvas.clone(),
             cursor_visible: true,
             cursor: MouseCursor::Arrow,
-            clipboard_content: "".into(),
+            clipboard_content: String::new(),
             dialog_open: false,
             use_canvas_font_renderer,
             font_atlases: FontAtlases::new(),

@@ -78,7 +78,7 @@ mod tests {
                 content_descriptor: ContentDescriptor::new_remote(
                     Url::parse(crate::INVALID_URL).unwrap(),
                 ),
-                name: "".to_string(),
+                name: String::new(),
             }],
             result.values()
         );
@@ -90,7 +90,7 @@ mod tests {
                 content_descriptor: ContentDescriptor::new_remote(
                     Url::parse(crate::INVALID_URL).unwrap(),
                 ),
-                name: "".to_string(),
+                name: String::new(),
             }],
             result.values()
         );
@@ -173,13 +173,13 @@ mod tests {
                     content_descriptor: ContentDescriptor::new_remote(
                         Url::parse(crate::INVALID_URL).unwrap(),
                     ),
-                    name: "".to_string(),
+                    name: String::new(),
                 },
                 Bookmark {
                     content_descriptor: ContentDescriptor::new_remote(
                         Url::parse(crate::INVALID_URL).unwrap(),
                     ),
-                    name: "".to_string(),
+                    name: String::new(),
                 },
                 Bookmark {
                     content_descriptor: ContentDescriptor::new_remote(
@@ -247,7 +247,7 @@ mod tests {
                     url: Url::parse(crate::INVALID_URL).unwrap(),
                     root_content_path: Some(std::path::PathBuf::from("/home/user")),
                 },
-                name: "".to_string(),
+                name: String::new(),
             },],
             result.values()
         );

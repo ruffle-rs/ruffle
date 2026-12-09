@@ -164,7 +164,7 @@ mod tests {
                         content_descriptor: ContentDescriptor::new_remote(
                             Url::parse("file:///no_crash.swf").unwrap(),
                         ),
-                        name: "".to_string(),
+                        name: String::new(),
                     },
                     0,
                 )

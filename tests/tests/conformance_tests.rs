@@ -56,7 +56,7 @@ fn main() {
 
     let ruffle_test_opts = match std::env::var("RUFFLE_TEST_OPTS") {
         Ok(val) => val,
-        Err(std::env::VarError::NotPresent) => "".to_owned(),
+        Err(std::env::VarError::NotPresent) => String::new(),
         e @ Err(_) => panic!("{e:?}"),
     };
     let ruffle_test_opts = RuffleTestOpts::parse_from(
