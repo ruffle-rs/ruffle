@@ -11,11 +11,16 @@ trace("_level0.as3Loader.defined_avm1_name: " + _level0.as3Loader.defined_avm1_n
 trace("typeof _level0.as3Loader: " + typeof _level0.as3Loader);
 trace("_level0.as3Loader._target: " + _level0.as3Loader._target);
 
+createEmptyMovieClip("createdChild", this.getNextHighestDepth());
+trace("this.createdChild: " + this.createdChild);
+trace("createdChild: " + createdChild);
+
 _level0.createEmptyMovieClip("level0Clip", 20);
-_level0.as3Loader.createEmptyMovieClip("as3LoaderClip", 20);
 trace("_level0.level0Clip: " + _level0.level0Clip);
-trace("_level0.as3Loader.as3LoaderClip: " + _level0.as3Loader.as3LoaderClip);
 trace("typeof _level0.level0Clip: " + typeof _level0.level0Clip);
+
+_level0.as3Loader.createEmptyMovieClip("as3LoaderClip", 20);
+trace("_level0.as3Loader.as3LoaderClip: " + _level0.as3Loader.as3LoaderClip);
 trace("typeof _level0.as3Loader.as3LoaderClip: " + typeof _level0.as3Loader.as3LoaderClip);
 
 _level0.as3Loader._x = 50;
