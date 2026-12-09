@@ -62,3 +62,62 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
         ),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{DeserializationContext, deserialize_local_connection_value};
+    use crate::avm1::Value;
+    use crate::avm1::error::Error;
+    use crate::avm1::test_utils::with_avm;
+    use crate::string::AvmString;
+    use flash_lso::types::{
+        ECMAArrayObjectValue, Element, ObjectId, ObjectValue, Value as AmfValue,
+    };
+
+    #[test]
+    fn local_connection_deserializes_dense_ecma_array_values() {
+        with_avm(8, |activation, _this| -> Result<(), Error> {
+            let value = AmfValue::ECMAArray {
+                id: ObjectId::INVALID,
+                data: ECMAArrayObjectValue {
+                    dense: vec![
+                        AmfValue::Object {
+                            id: ObjectId::INVALID,
+                            data: ObjectValue {
+                                elements: vec![Element::new(
+                                    "marker",
+                                    AmfValue::String("dense".to_string()),
+                                )],
+                                class_definition: None,
+                            },
+                        },
+                        AmfValue::Number(42.0),
+                    ],
+                    elements: Vec::new(),
+                    length: 2,
+                },
+            };
+
+            let mut deferred_dates = Vec::new();
+            let array = deserialize_local_connection_value(
+                activation,
+                &value,
+                DeserializationContext::LocalConnection,
+                &mut deferred_dates,
+            )
+            .as_object_ignoring_clip()
+            .expect("LocalConnection ECMA array should deserialize to an array");
+
+            let Value::Object(first) = array.get_element(activation, 0) else {
+                panic!("First dense ECMA array value should be an object");
+            };
+            assert_eq!(
+                first.get(AvmString::new_utf8(activation.gc(), "marker"), activation)?,
+                Value::String(AvmString::new_utf8(activation.gc(), "dense")),
+            );
+            assert_eq!(array.get_element(activation, 1), 42.0.into());
+
+            Ok(())
+        });
+    }
+}
