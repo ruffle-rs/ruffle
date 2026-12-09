@@ -1037,7 +1037,7 @@ impl DisplayObjectWindow {
                         Default::default(),
                     )
                 });
-                ui.image((texture.id(), texture.size_vec2()));
+                ui.image((texture.id(), texture.resolution_vec2()));
             });
     }
 
@@ -1613,7 +1613,7 @@ impl DisplayObjectWindow {
         match &self.preview {
             Some(preview) => {
                 let texture = preview.texture();
-                ui.image((texture.id(), texture.size_vec2()));
+                ui.image((texture.id(), texture.resolution_vec2()));
             }
             None => {
                 ui.weak("(not rendered - click \"Render\" to capture a snapshot)");
