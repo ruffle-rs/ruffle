@@ -50,7 +50,6 @@ impl MovieListWindow {
                 let search = self.url_search.to_ascii_lowercase();
 
                 TableBuilder::new(ui)
-                    .striped(true)
                     .resizable(true)
                     .cell_layout(Layout::left_to_right(Align::Center))
                     .column(Column::auto())
