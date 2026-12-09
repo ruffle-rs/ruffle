@@ -19,7 +19,7 @@ fn is_false(b: &bool) -> bool {
     !(*b)
 }
 
-fn escape_string(string: AvmString) -> String {
+fn escape_string(string: AvmString<'_>) -> String {
     let mut output = "".to_string();
     output.push('\"');
 
@@ -46,7 +46,7 @@ fn escape_string(string: AvmString) -> String {
     output
 }
 
-fn format_value(value: &Value) -> Option<String> {
+fn format_value(value: &Value<'_>) -> Option<String> {
     match value.normalize() {
         Value::Undefined => None,
         Value::Null => Some("null".to_string()),
@@ -58,7 +58,7 @@ fn format_value(value: &Value) -> Option<String> {
     }
 }
 
-fn format_signature(params: &[ParamConfig], is_variadic: bool) -> Vec<ParamInfo> {
+fn format_signature(params: &[ParamConfig<'_>], is_variadic: bool) -> Vec<ParamInfo> {
     let mut result = Vec::with_capacity(params.len());
 
     for param in params {
@@ -155,7 +155,7 @@ struct FunctionInfo {
 }
 
 impl FunctionInfo {
-    pub fn from_method(method: Method, stubbed: bool) -> Self {
+    pub fn from_method(method: Method<'_>, stubbed: bool) -> Self {
         Self {
             returns: method
                 .return_type()
@@ -167,7 +167,7 @@ impl FunctionInfo {
         }
     }
 
-    pub fn from_bound_method(executable: &BoundMethod, stubbed: bool) -> Self {
+    pub fn from_bound_method(executable: &BoundMethod<'_>, stubbed: bool) -> Self {
         Self {
             returns: executable
                 .return_type()
@@ -466,7 +466,7 @@ impl Definition {
     }
 }
 
-pub fn capture_specification(context: &mut UpdateContext, output: &Path) {
+pub fn capture_specification(context: &mut UpdateContext<'_>, output: &Path) {
     let stubs = crate::stub::get_known_stubs();
 
     let mut definitions = FnvHashMap::<String, Definition>::default();

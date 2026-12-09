@@ -1533,7 +1533,7 @@ impl<'gc> MovieClip<'gc> {
         context: &mut UpdateContext<'gc>,
         id: CharacterId,
         depth: Depth,
-        place_object: &swf::PlaceObject,
+        place_object: &swf::PlaceObject<'_>,
     ) -> Option<DisplayObject<'gc>> {
         if self.has_child_at_depth(depth) {
             context.avm_warning(&format!("Failed to place object at depth {depth}."));
@@ -2913,7 +2913,7 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
     fn filter_clip_event(
         self,
         context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> ClipEventResult {
         if event.is_button_event() {
             if !self.visible() && !matches!(event, ClipEvent::ReleaseOutside) {
@@ -3617,7 +3617,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     fn preload_video_frame(
         &self,
         context: &mut UpdateContext<'gc>,
-        reader: &mut SwfStream,
+        reader: &mut SwfStream<'_>,
     ) -> Result<(), Error> {
         let vframe = reader.read_video_frame()?;
         match self.library_mut(context).character_by_id(vframe.stream_id) {
@@ -3932,7 +3932,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     fn define_video_stream(
         &self,
         context: &mut UpdateContext<'gc>,
-        reader: &mut SwfStream,
+        reader: &mut SwfStream<'_>,
     ) -> Result<(), Error> {
         let streamdef = reader.read_define_video_stream()?;
         let id = streamdef.id;
@@ -5077,8 +5077,8 @@ pub struct ClipEventHandler {
 impl ClipEventHandler {
     /// Build an event handler from a SWF movie and a parsed ClipAction.
     pub fn new(
-        swf_action: swf::ClipAction,
-        movie: SwfMovie,
+        swf_action: swf::ClipAction<'_>,
+        movie: SwfMovie<'_>,
         all_event_flags: ClipEventFlag,
     ) -> Self {
         let declared_events = swf_action.events;

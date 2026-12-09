@@ -321,7 +321,7 @@ impl UiBackend for DesktopUiBackend {
         };
     }
 
-    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition)) {
+    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition<'_>)) {
         let name = &query.name;
         let is_bold = query.is_bold;
         let is_italic = query.is_italic;
@@ -386,7 +386,7 @@ impl UiBackend for DesktopUiBackend {
     fn sort_device_fonts(
         &self,
         query: &FontQuery,
-        register: &mut dyn FnMut(FontDefinition),
+        register: &mut dyn FnMut(FontDefinition<'_>),
     ) -> Vec<FontQuery> {
         cfg_select! {
             all(unix, feature = "fontconfig") => {
@@ -558,7 +558,7 @@ mod fontconfig {
 
     pub fn sort_device_fonts(
         query: &FontQuery,
-        register: &mut dyn FnMut(FontDefinition),
+        register: &mut dyn FnMut(FontDefinition<'_>),
         device_font_renderer: DeviceFontRenderer,
         atlases: &FontAtlases,
     ) -> Result<Vec<FontQuery>, FontconfigError> {

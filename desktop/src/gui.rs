@@ -169,7 +169,7 @@ impl RuffleGui {
         &mut self,
         opt: LaunchOptions,
         content_descriptor: ContentDescriptor,
-        mut player: MutexGuard<Player>,
+        mut player: MutexGuard<'_, Player>,
     ) {
         self.menu_bar.currently_opened = Some((content_descriptor.clone(), opt.clone()));
 

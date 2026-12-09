@@ -130,6 +130,8 @@ jxr = "0.5.2"
 renamed_and_removed_lints = "allow"
 unknown_lints = "allow"
 
+elided_lifetimes_in_paths = "warn"
+
 [workspace.lints.clippy]
 # Notice: this is an important lint in Ruffle as we have a lot of trivially
 # copyable objects (e.g. Gc pointers). It may produce false positives depending

@@ -24,7 +24,7 @@ impl MovieListWindow {
     pub fn show(
         &mut self,
         egui_ctx: &egui::Context,
-        context: &mut UpdateContext,
+        context: &mut UpdateContext<'_>,
         messages: &mut Vec<Message>,
     ) -> bool {
         let mut keep_open = true;
@@ -215,7 +215,7 @@ impl MovieWindow {
             });
     }
 
-    fn show_information(&mut self, ui: &mut Ui, movie: SwfMovie, messages: &mut Vec<Message>) {
+    fn show_information(&mut self, ui: &mut Ui, movie: SwfMovie<'_>, messages: &mut Vec<Message>) {
         if !movie.data().is_empty() && ui.button("Save File...").clicked() {
             save_swf(movie, messages);
         }
@@ -305,7 +305,7 @@ impl MovieWindow {
     }
 }
 
-pub fn movie_name(movie: SwfMovie) -> String {
+pub fn movie_name(movie: SwfMovie<'_>) -> String {
     format!("SWF {:p}", movie.as_ptr())
 }
 
@@ -320,7 +320,7 @@ pub fn open_movie_button<'gc>(
     }
 }
 
-pub fn open_character_button(ui: &mut Ui, character: Character) {
+pub fn open_character_button(ui: &mut Ui, character: Character<'_>) {
     let name = match character {
         Character::EditText(_) => "EditText",
         Character::Graphic(_) => "Graphic",
@@ -338,7 +338,7 @@ pub fn open_character_button(ui: &mut Ui, character: Character) {
     ui.label(name);
 }
 
-fn save_swf(movie: SwfMovie, messages: &mut Vec<Message>) {
+fn save_swf(movie: SwfMovie<'_>, messages: &mut Vec<Message>) {
     let suggested_name = if let Ok(url) = Url::parse(movie.url()) {
         url.path_segments()
             .and_then(|mut segments| segments.next_back())

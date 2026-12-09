@@ -402,7 +402,7 @@ impl<'gc> UpdateContext<'gc> {
         activation.context.ui.set_mouse_visible(true);
 
         let swf = *activation.context.root_swf;
-        let root: DisplayObject = MovieClip::player_root_movie(&mut activation, swf).into();
+        let root: DisplayObject<'_> = MovieClip::player_root_movie(&mut activation, swf).into();
 
         // The Stage `LoaderInfo` is permanently in the 'not yet loaded' state,
         // and has no associated `Loader` instance.
@@ -709,7 +709,7 @@ impl ActionType<'_> {
 }
 
 impl fmt::Debug for ActionType<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ActionType::Normal { bytecode, name } => f
                 .debug_struct("ActionType::Normal")

@@ -212,7 +212,7 @@ impl Filters {
         draw_encoder: &mut wgpu::CommandEncoder,
         texture_pool: &mut TexturePool,
         staging_belt: &mut StagingBelt,
-        source: FilterSource,
+        source: FilterSource<'_>,
         filter: Filter,
     ) -> CommandTarget {
         let target = match filter {
@@ -328,7 +328,7 @@ pub struct FilterVertex {
     pub uv: [f32; 2],
 }
 
-pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS: [Option<wgpu::VertexBufferLayout>; 1] =
+pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS: [Option<wgpu::VertexBufferLayout<'_>>; 1] =
     [Some(wgpu::VertexBufferLayout {
         array_stride: std::mem::size_of::<FilterVertex>() as u64,
         step_mode: wgpu::VertexStepMode::Vertex,
@@ -346,7 +346,7 @@ pub struct FilterVertexWithBlur {
     pub blur_uv: [f32; 2],
 }
 
-pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_BLUR: [Option<wgpu::VertexBufferLayout>; 1] =
+pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_BLUR: [Option<wgpu::VertexBufferLayout<'_>>; 1] =
     [Some(wgpu::VertexBufferLayout {
         array_stride: std::mem::size_of::<FilterVertexWithBlur>() as u64,
         step_mode: wgpu::VertexStepMode::Vertex,
@@ -366,8 +366,9 @@ pub struct FilterVertexWithDoubleBlur {
     pub blur_uv_right: [f32; 2],
 }
 
-pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_DOUBLE_BLUR: [Option<wgpu::VertexBufferLayout>;
-    1] = [Some(wgpu::VertexBufferLayout {
+pub const VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_DOUBLE_BLUR: [Option<
+    wgpu::VertexBufferLayout<'_>,
+>; 1] = [Some(wgpu::VertexBufferLayout {
     array_stride: std::mem::size_of::<FilterVertexWithDoubleBlur>() as u64,
     step_mode: wgpu::VertexStepMode::Vertex,
     attributes: &vertex_attr_array![

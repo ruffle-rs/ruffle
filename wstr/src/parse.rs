@@ -15,7 +15,7 @@ pub trait FromWStr: Sized {
 pub struct ParseNumError(());
 
 impl fmt::Display for ParseNumError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "failed to parse integer")
     }
 }

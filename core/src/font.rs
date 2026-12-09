@@ -350,7 +350,7 @@ impl<'gc> Font<'gc> {
     pub fn from_swf_tag(
         gc_context: &Mutation<'gc>,
         renderer: &mut dyn RenderBackend,
-        tag: swf::Font,
+        tag: swf::Font<'_>,
         encoding: &'static swf::Encoding,
         font_type: FontType,
     ) -> Font<'gc> {
@@ -426,7 +426,7 @@ impl<'gc> Font<'gc> {
 
     pub fn from_font4_tag(
         gc_context: &Mutation<'gc>,
-        tag: swf::Font4,
+        tag: swf::Font4<'_>,
         encoding: &'static swf::Encoding,
     ) -> Result<Font<'gc>, ttf_parser::FaceParsingError> {
         let name = tag.name.to_str_lossy(encoding);

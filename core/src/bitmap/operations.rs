@@ -93,7 +93,12 @@ pub fn set_pixel32<'gc>(
     write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
 }
 
-pub fn get_pixel32(target: BitmapData, renderer: &mut dyn RenderBackend, x: u32, y: u32) -> u32 {
+pub fn get_pixel32(
+    target: BitmapData<'_>,
+    renderer: &mut dyn RenderBackend,
+    x: u32,
+    y: u32,
+) -> u32 {
     if x >= target.width() || y >= target.height() {
         return 0;
     }
@@ -129,7 +134,7 @@ pub fn set_pixel<'gc>(
     write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
 }
 
-pub fn get_pixel(target: BitmapData, renderer: &mut dyn RenderBackend, x: u32, y: u32) -> u32 {
+pub fn get_pixel(target: BitmapData<'_>, renderer: &mut dyn RenderBackend, x: u32, y: u32) -> u32 {
     if x >= target.width() || y >= target.height() {
         return 0;
     }
@@ -803,7 +808,7 @@ pub fn compare<'gc>(
 
 pub fn hit_test_point(
     renderer: &mut dyn RenderBackend,
-    target: BitmapData,
+    target: BitmapData<'_>,
     alpha_threshold: u8,
     test_point: (i32, i32),
 ) -> bool {
@@ -823,7 +828,7 @@ pub fn hit_test_point(
 
 pub fn hit_test_rectangle(
     renderer: &mut dyn RenderBackend,
-    target: BitmapData,
+    target: BitmapData<'_>,
     alpha_threshold: u8,
     top_left: (i32, i32),
     size: (i32, i32),
@@ -905,7 +910,7 @@ pub fn hit_test_bitmapdata<'gc>(
 
 pub fn color_bounds_rect(
     renderer: &mut dyn RenderBackend,
-    target: BitmapData,
+    target: BitmapData<'_>,
     find_color: bool,
     mut mask: u32,
     mut color: u32,
@@ -1571,7 +1576,7 @@ pub fn draw<'gc>(
 }
 
 pub fn get_vector<'gc>(
-    target: BitmapData,
+    target: BitmapData<'_>,
     renderer: &mut dyn RenderBackend,
     x: i32,
     y: i32,
@@ -1638,7 +1643,7 @@ pub fn set_vector<'gc>(
 
 pub fn get_pixels_as_byte_array<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    target: BitmapData,
+    target: BitmapData<'_>,
     x: i32,
     y: i32,
     width: i32,
@@ -1782,8 +1787,8 @@ pub fn pixel_dissolve<'gc>(
     }
 
     fn write_pixel(
-        write: &mut RefMut<'_, BitmapRawData>,
-        different_source_than_target: &Option<Ref<'_, BitmapRawData>>,
+        write: &mut RefMut<'_, BitmapRawData<'_>>,
+        different_source_than_target: &Option<Ref<'_, BitmapRawData<'_>>>,
         fill_color: u32,
         transparency: bool,
         base_point: (u32, u32),
@@ -1930,7 +1935,7 @@ pub enum EncodeOptions {
 }
 
 pub fn encode(
-    bitmap: BitmapData,
+    bitmap: BitmapData<'_>,
     renderer: &mut dyn RenderBackend,
     region: PixelRegion,
     options: EncodeOptions,

@@ -1382,7 +1382,7 @@ impl<'gc> NetStream<'gc> {
         avm_object: Option<NetStreamKind<'gc>>,
         context: &mut UpdateContext<'gc>,
         variable_name: &[u8],
-        variable_data: FlvValue,
+        variable_data: FlvValue<'_>,
     ) -> Result<(), Avm2Error<'gc>> {
         match avm_object {
             Some(NetStreamKind::Avm1(object)) => {

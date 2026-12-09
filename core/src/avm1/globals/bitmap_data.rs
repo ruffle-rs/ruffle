@@ -128,7 +128,7 @@ enum BitmapDataResult<'gc> {
     NotBitmapData(Object<'gc>),
 }
 
-fn get_bitmap_data(object: Object) -> BitmapDataResult {
+fn get_bitmap_data(object: Object<'_>) -> BitmapDataResult<'_> {
     if let NativeObject::BitmapData(bitmap_data) = object.native() {
         if bitmap_data.disposed() {
             BitmapDataResult::Disposed
@@ -1312,7 +1312,7 @@ fn load_bitmap<'gc>(
 
     let library = &*activation.context.library;
 
-    let movie = <DisplayObject as crate::display_object::TDisplayObject>::movie(
+    let movie = <DisplayObject<'_> as crate::display_object::TDisplayObject>::movie(
         activation.target_clip_or_root(),
     );
 

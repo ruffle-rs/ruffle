@@ -241,7 +241,10 @@ impl GlobalPreferences {
         fun(&self.recents.lock().expect("Recents is not reentrant"))
     }
 
-    pub fn write_preferences(&self, fun: impl FnOnce(&mut PreferencesWriter)) -> Result<(), Error> {
+    pub fn write_preferences(
+        &self,
+        fun: impl FnOnce(&mut PreferencesWriter<'_>),
+    ) -> Result<(), Error> {
         let mut preferences = self
             .preferences
             .lock()
@@ -256,7 +259,7 @@ impl GlobalPreferences {
             .context("Could not write preferences to disk")
     }
 
-    pub fn write_bookmarks(&self, fun: impl FnOnce(&mut BookmarksWriter)) -> Result<(), Error> {
+    pub fn write_bookmarks(&self, fun: impl FnOnce(&mut BookmarksWriter<'_>)) -> Result<(), Error> {
         let mut bookmarks = self.bookmarks.lock().expect("Bookmarks is not reentrant");
 
         let mut writer = BookmarksWriter::new(&mut bookmarks);
@@ -267,7 +270,7 @@ impl GlobalPreferences {
             .context("Could not write bookmarks to disk")
     }
 
-    pub fn write_recents(&self, fun: impl FnOnce(&mut RecentsWriter)) -> Result<(), Error> {
+    pub fn write_recents(&self, fun: impl FnOnce(&mut RecentsWriter<'_>)) -> Result<(), Error> {
         let mut recents = self.recents.lock().expect("Recents is not reentrant");
 
         let mut writer = RecentsWriter::new(&mut recents);

@@ -140,7 +140,7 @@ struct SoundData<'gc> {
 }
 
 impl fmt::Debug for Sound<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Sound")
             .field("ptr", &Gc::as_ptr(self.0))
             .field("sound", &self.0.sound.get())

@@ -551,7 +551,7 @@ impl<'gc> XmlNode<'gc> {
 }
 
 impl fmt::Debug for XmlNode<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("XmlNodeData")
             .field("ptr", &Gc::as_ptr(self.0))
             .field(

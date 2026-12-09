@@ -38,7 +38,7 @@ impl ShapeTessellator {
     #[instrument(level = "debug", skip_all)]
     pub fn tessellate_shape(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
     ) -> Mesh {
         self.tessellate_shape_with_scale(shape, bitmap_source, 1.0)
@@ -47,7 +47,7 @@ impl ShapeTessellator {
     #[instrument(level = "debug", skip_all)]
     pub fn tessellate_shape_with_scale(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         scale: f32,
     ) -> Mesh {
@@ -453,7 +453,7 @@ struct RuffleVertexCtor {
 }
 
 impl FillVertexConstructor<Vertex> for RuffleVertexCtor {
-    fn new_vertex(&mut self, vertex: FillVertex) -> Vertex {
+    fn new_vertex(&mut self, vertex: FillVertex<'_>) -> Vertex {
         Vertex {
             x: vertex.position().x,
             y: vertex.position().y,
@@ -463,7 +463,7 @@ impl FillVertexConstructor<Vertex> for RuffleVertexCtor {
 }
 
 impl StrokeVertexConstructor<Vertex> for RuffleVertexCtor {
-    fn new_vertex(&mut self, vertex: StrokeVertex) -> Vertex {
+    fn new_vertex(&mut self, vertex: StrokeVertex<'_, '_>) -> Vertex {
         Vertex {
             x: vertex.position().x,
             y: vertex.position().y,

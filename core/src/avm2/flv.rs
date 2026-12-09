@@ -8,7 +8,7 @@ use flv_rs::{Value as FlvValue, Variable as FlvVariable};
 
 fn avm2_object_from_flv_variables<'gc>(
     context: &mut UpdateContext<'gc>,
-    variables: Vec<FlvVariable>,
+    variables: Vec<FlvVariable<'_>>,
 ) -> Avm2Value<'gc> {
     let info_object = ScriptObject::new_object(context);
 
@@ -27,7 +27,7 @@ fn avm2_object_from_flv_variables<'gc>(
 
 fn avm2_array_from_flv_values<'gc>(
     context: &mut UpdateContext<'gc>,
-    values: Vec<FlvValue>,
+    values: Vec<FlvValue<'_>>,
 ) -> Avm2Value<'gc> {
     let storage = values
         .iter()

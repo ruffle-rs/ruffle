@@ -316,7 +316,7 @@ pub fn define_common_strings(input: TokenStream) -> TokenStream {
     }
 
     impl Parse for Input {
-        fn parse(input: ParseStream) -> syn::Result<Self> {
+        fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
             let ascii_ident: syn::Ident = input.parse()?;
             input.parse::<syn::Token![,]>()?;
 
@@ -419,7 +419,7 @@ fn atom_internal(
     }
 
     impl Parse for Input {
-        fn parse(input: ParseStream) -> syn::Result<Self> {
+        fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
             let mut context = None;
             if !input.peek(syn::LitStr) {
                 context = Some(input.parse()?);

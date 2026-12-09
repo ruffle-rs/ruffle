@@ -486,7 +486,7 @@ impl<'gc> TabOrder<'gc> {
 }
 
 trait TabOrdering {
-    fn key(&self, object: InteractiveObject) -> Option<impl Ord + Copy>;
+    fn key(&self, object: InteractiveObject<'_>) -> Option<impl Ord + Copy>;
 
     fn ignore_duplicates(&self) -> bool;
 }
@@ -497,7 +497,7 @@ trait TabOrdering {
 struct CustomTabOrdering;
 
 impl TabOrdering for CustomTabOrdering {
-    fn key(&self, object: InteractiveObject) -> Option<impl Ord + Copy> {
+    fn key(&self, object: InteractiveObject<'_>) -> Option<impl Ord + Copy> {
         object.tab_index()
     }
 
@@ -536,7 +536,7 @@ impl TabOrdering for CustomTabOrdering {
 struct AutomaticTabOrdering;
 
 impl TabOrdering for AutomaticTabOrdering {
-    fn key(&self, object: InteractiveObject) -> Option<impl Ord + Copy> {
+    fn key(&self, object: InteractiveObject<'_>) -> Option<impl Ord + Copy> {
         let bounds = object.highlight_bounds();
 
         let x = bounds.x_min.get() as i64;
@@ -616,7 +616,7 @@ struct NavigationOrdering {
 /// (e.g. past iteration order), however this inaccuracy is not very important as keyboard
 /// navigation is performed by the user, and they may always navigate in some other way.
 impl NavigationOrdering {
-    fn new(origin: InteractiveObject, direction: NavigationDirection) -> Self {
+    fn new(origin: InteractiveObject<'_>, direction: NavigationDirection) -> Self {
         Self {
             origin_bounds: origin.highlight_bounds(),
             direction,
@@ -625,7 +625,7 @@ impl NavigationOrdering {
 }
 
 impl TabOrdering for NavigationOrdering {
-    fn key(&self, other: InteractiveObject) -> Option<impl Ord + Copy> {
+    fn key(&self, other: InteractiveObject<'_>) -> Option<impl Ord + Copy> {
         let origin = &self.origin_bounds;
         let other = &other.highlight_bounds();
 

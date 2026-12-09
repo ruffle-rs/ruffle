@@ -27,7 +27,7 @@ impl<W: Write> Writer<W> {
         self.write_u64(n.to_bits().rotate_left(32))
     }
 
-    pub fn write_action(&mut self, action: &Action) -> Result<()> {
+    pub fn write_action(&mut self, action: &Action<'_>) -> Result<()> {
         match action {
             Action::Add => self.write_small_action(OpCode::Add),
             Action::Add2 => self.write_small_action(OpCode::Add2),
@@ -167,7 +167,7 @@ impl<W: Write> Writer<W> {
         self.write_action_header(opcode, 0)
     }
 
-    fn write_constant_pool_raw(&mut self, action: &ConstantPoolStrings) -> Result<()> {
+    fn write_constant_pool_raw(&mut self, action: &ConstantPoolStrings<'_>) -> Result<()> {
         use crate::extensions::ReadSwfExt;
 
         let raw = action.inner.as_slice();
@@ -187,7 +187,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_function(&mut self, action: &DefineFunction) -> Result<()> {
+    fn write_define_function(&mut self, action: &DefineFunction<'_>) -> Result<()> {
         // 1 zero byte for string name, 1 zero byte per param, 2 bytes for # of params,
         // 2 bytes for code length
         let len = action.name.len()
@@ -206,7 +206,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_function_2(&mut self, action: &DefineFunction2) -> Result<()> {
+    fn write_define_function_2(&mut self, action: &DefineFunction2<'_>) -> Result<()> {
         let len = action.name.len()
             + 1
             + 3
@@ -230,7 +230,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_get_url(&mut self, action: &GetUrl) -> Result<()> {
+    fn write_get_url(&mut self, action: &GetUrl<'_>) -> Result<()> {
         self.write_action_header(OpCode::GetUrl, action.url.len() + action.target.len() + 2)?;
         self.write_string(action.url)?;
         self.write_string(action.target)?;
@@ -261,7 +261,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_goto_label(&mut self, action: &GotoLabel) -> Result<()> {
+    fn write_goto_label(&mut self, action: &GotoLabel<'_>) -> Result<()> {
         self.write_action_header(OpCode::GotoLabel, action.label.len() + 1)?;
         self.write_string(action.label)?;
         Ok(())
@@ -279,14 +279,14 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_push_raw(&mut self, action: &PushValues) -> Result<()> {
+    fn write_push_raw(&mut self, action: &PushValues<'_>) -> Result<()> {
         let raw = action.as_strict_slice();
         self.write_action_header(OpCode::Push, raw.len())?;
         self.output.write_all(raw)?;
         Ok(())
     }
 
-    pub fn write_push(&mut self, values: &[Value]) -> Result<()> {
+    pub fn write_push(&mut self, values: &[Value<'_>]) -> Result<()> {
         let len = values
             .iter()
             .map(|v| match *v {
@@ -308,7 +308,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_push_value(&mut self, value: &Value) -> Result<()> {
+    fn write_push_value(&mut self, value: &Value<'_>) -> Result<()> {
         match *value {
             Value::Str(string) => {
                 self.write_u8(0)?;
@@ -353,7 +353,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_set_target(&mut self, action: &SetTarget) -> Result<()> {
+    fn write_set_target(&mut self, action: &SetTarget<'_>) -> Result<()> {
         self.write_action_header(OpCode::SetTarget, action.target.len() + 1)?;
         self.write_string(action.target)?;
         Ok(())
@@ -365,7 +365,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_try(&mut self, action: &Try) -> Result<()> {
+    fn write_try(&mut self, action: &Try<'_>) -> Result<()> {
         let len = 7 + if let Some((CatchVar::Var(name), _)) = action.catch_body {
             name.len() + 1
         } else {
@@ -427,14 +427,14 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_with(&mut self, action: &With) -> Result<()> {
+    fn write_with(&mut self, action: &With<'_>) -> Result<()> {
         self.write_action_header(OpCode::With, 2)?;
         self.write_u16_len(action.actions.len(), "with body length")?;
         self.output.write_all(action.actions)?;
         Ok(())
     }
 
-    fn write_unknown(&mut self, action: &Unknown) -> Result<()> {
+    fn write_unknown(&mut self, action: &Unknown<'_>) -> Result<()> {
         self.write_opcode_and_length(action.opcode, action.data.len())?;
         self.output.write_all(action.data)?;
         Ok(())
@@ -472,13 +472,13 @@ mod tests {
         }
     }
 
-    fn write(action: &Action) -> Result<Vec<u8>> {
+    fn write(action: &Action<'_>) -> Result<Vec<u8>> {
         let mut written_bytes = Vec::new();
         Writer::new(&mut written_bytes).write_action(action)?;
         Ok(written_bytes)
     }
 
-    fn assert_action_too_long(action: &Action, expected_message: &str) {
+    fn assert_action_too_long(action: &Action<'_>, expected_message: &str) {
         let err = write(action).expect_err("writing an oversized action should fail");
         assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
         assert_eq!(err.to_string(), expected_message);

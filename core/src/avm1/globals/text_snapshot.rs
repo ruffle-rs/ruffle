@@ -17,7 +17,7 @@ use crate::display_object::{MovieClip, TextSnapshot};
 pub struct TextSnapshotObject<'gc>(TextSnapshot<'gc>);
 
 impl std::fmt::Debug for TextSnapshotObject<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("TextSnapshotObject")
             .field("text_snapshot", &self.0)
             .finish()

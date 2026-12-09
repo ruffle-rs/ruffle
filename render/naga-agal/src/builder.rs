@@ -156,7 +156,7 @@ impl VertexAttributeFormat {
     fn extend_to_float4(
         self,
         base_expr: Handle<Expression>,
-        builder: &mut NagaBuilder,
+        builder: &mut NagaBuilder<'_>,
     ) -> Result<Handle<Expression>> {
         Ok(match self {
             // This does 'vec4f(my_vec1, 0.0, 0.0, 1.0)', 'vec4f(my_vec2, 0.0, 1.0)',

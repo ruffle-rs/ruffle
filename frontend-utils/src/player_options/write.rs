@@ -216,7 +216,7 @@ impl<'a> PlayerOptionsWriter<'a> {
     }
 }
 
-pub fn write_player_options(writer: &mut PlayerOptionsWriter, options: &PlayerOptions) {
+pub fn write_player_options(writer: &mut PlayerOptionsWriter<'_>, options: &PlayerOptions) {
     writer.remove_parameters();
     for (key, value) in &options.parameters {
         writer.add_parameter(key, value);

@@ -927,7 +927,7 @@ impl<'gc> TInteractiveObject<'gc> for Stage<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        _event: ClipEvent,
+        _event: ClipEvent<'_>,
     ) -> ClipEventResult {
         ClipEventResult::Handled
     }

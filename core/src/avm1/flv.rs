@@ -6,7 +6,7 @@ use ruffle_macros::istr;
 
 fn avm1_object_from_flv_variables<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    variables: Vec<FlvVariable>,
+    variables: Vec<FlvVariable<'_>>,
 ) -> Avm1Value<'gc> {
     let object_proto = activation.prototypes().object;
     let info_object = Object::new(activation.strings(), Some(object_proto));
@@ -43,7 +43,7 @@ fn avm1_date_from_flv_date<'gc>(
 
 fn avm1_array_from_flv_values<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    values: Vec<FlvValue>,
+    values: Vec<FlvValue<'_>>,
 ) -> Avm1Value<'gc> {
     ArrayBuilder::new(activation)
         .with(values.iter().map(|v| v.clone().to_avm1_value(activation)))

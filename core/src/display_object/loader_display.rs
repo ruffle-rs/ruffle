@@ -147,7 +147,7 @@ impl<'gc> TInteractiveObject<'gc> for LoaderDisplay<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        _event: ClipEvent,
+        _event: ClipEvent<'_>,
     ) -> ClipEventResult {
         if !self.visible() {
             return ClipEventResult::NotHandled;

@@ -269,7 +269,7 @@ pub trait TInteractiveObject<'gc>:
     fn filter_clip_event(
         self,
         context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> ClipEventResult;
 
     /// Propagate the event to children.
@@ -745,7 +745,7 @@ pub trait TInteractiveObject<'gc>:
     fn should_fire_event_handlers(
         self,
         context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> bool {
         // Event handlers are supported only by SWF6+.
         if self.as_displayobject().movie().version() < 6 {

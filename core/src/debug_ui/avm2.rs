@@ -322,12 +322,12 @@ impl Avm2ObjectWindow {
         object: Object<'gc>,
         messages: &mut Vec<Message>,
         activation: &mut Activation<'_, 'gc>,
-        body: &mut TableBody,
+        body: &mut TableBody<'_>,
         name: &str,
         ns: Namespace<'gc>,
         prop: Property,
     ) {
-        let label_col = |row: &mut TableRow| {
+        let label_col = |row: &mut TableRow<'_, '_>| {
             row.col(|ui| {
                 ui.label(name).on_hover_ui(|ui| {
                     ui.label(format!("{ns:?}"));

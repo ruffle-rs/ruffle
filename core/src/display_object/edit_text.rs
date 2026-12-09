@@ -264,7 +264,7 @@ impl<'gc> EditText<'gc> {
     pub fn from_swf_tag(
         context: &mut UpdateContext<'gc>,
         swf_movie: SwfMovie<'gc>,
-        swf_tag: swf::EditText,
+        swf_tag: swf::EditText<'_>,
     ) -> Self {
         let default_format = TextFormat::from_swf_tag(swf_tag.clone(), swf_movie, context);
         let encoding = swf_movie.encoding();
@@ -2695,7 +2695,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
             return;
         }
 
-        fn is_transform_positive_scale_only(context: &mut RenderContext) -> bool {
+        fn is_transform_positive_scale_only(context: &mut RenderContext<'_, '_>) -> bool {
             let Matrix { a, b, c, d, .. } = context.transform_stack.transform().matrix;
             // Flash does allow small shear. The following value is higher than
             // expected due to the fact that the final calculated shear differs
@@ -2991,7 +2991,7 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> ClipEventResult {
         match event {
             ClipEvent::Press { .. } | ClipEvent::MouseWheel { .. } | ClipEvent::MouseMove => {

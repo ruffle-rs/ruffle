@@ -16,7 +16,7 @@ use ruffle_wstr::{WStr, WString};
 pub struct StyleSheetObject<'gc>(StyleSheet<'gc>);
 
 impl fmt::Debug for StyleSheetObject<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("StyleSheetObject")
             .field("style_sheet", &self.0)
             .finish()

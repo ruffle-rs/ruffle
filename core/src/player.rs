@@ -1531,7 +1531,7 @@ impl Player {
             } else {
                 None
             };
-            let mut events: smallvec::SmallVec<[(InteractiveObject<'_>, ClipEvent); 2]> =
+            let mut events: smallvec::SmallVec<[(InteractiveObject<'_>, ClipEvent<'_>); 2]> =
                 Default::default();
 
             if is_mouse_moved {

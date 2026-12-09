@@ -1104,7 +1104,7 @@ impl Context3D for WgpuContext3D {
                     let texture_wrapper =
                         <dyn Any>::downcast_ref::<TextureWrapper>(texture.as_ref()).unwrap();
 
-                    let mut view: wgpu::TextureViewDescriptor = Default::default();
+                    let mut view: wgpu::TextureViewDescriptor<'_> = Default::default();
                     if cube {
                         view.dimension = Some(wgpu::TextureViewDimension::Cube);
                         view.array_layer_count = Some(6);

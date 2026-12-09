@@ -92,7 +92,7 @@ pub trait FontLike<'gc> {
         &self,
         text: &WStr, // TODO: take an `IntoIterator<Item=char>`, to not depend on string representation?
         params: EvalParameters,
-        mut glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
+        mut glyph_func: impl FnMut(usize, &Transform, GlyphRef<'_>, Twips, Twips),
     ) {
         let mut transform: Transform = Default::default();
         transform.color_transform.set_mult_color(params.color);

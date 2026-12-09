@@ -104,7 +104,7 @@ pub struct Avm2ButtonData<'gc> {
 
 impl<'gc> Avm2Button<'gc> {
     pub fn from_swf_tag(
-        button: &swf::Button,
+        button: &swf::Button<'_>,
         movie: SwfMovie<'gc>,
         context: &mut UpdateContext<'gc>,
         construct_blank_states: bool,
@@ -698,7 +698,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm2Button<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> ClipEventResult {
         if !self.visible() {
             return ClipEventResult::NotHandled;

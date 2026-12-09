@@ -76,7 +76,7 @@ fn truncate_to_line_boundary(text: String, max_len: usize) -> String {
     format!("{truncated}[...]")
 }
 
-fn panic_hook(info: &PanicHookInfo) {
+fn panic_hook(info: &PanicHookInfo<'_>) {
     CALLSTACK.with(|callstack| {
         if let Some(callstack) = &*callstack.borrow() {
             callstack.avm2(|callstack| println!("AVM2 stack trace: {callstack}"))

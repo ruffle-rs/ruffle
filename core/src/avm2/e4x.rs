@@ -1473,7 +1473,7 @@ pub fn simple_content_to_string<'gc>(
 }
 
 // Implementation of `EscapeAttributeValue` from ECMA-357 (10.2.1.2)
-pub fn escape_attribute_value(s: AvmString) -> WString {
+pub fn escape_attribute_value(s: AvmString<'_>) -> WString {
     let mut r = WString::with_capacity(s.len(), s.is_wide());
     for c in &s {
         let escape: &[u8] = match u8::try_from(c) {
@@ -1496,7 +1496,7 @@ pub fn escape_attribute_value(s: AvmString) -> WString {
 }
 
 // Implementation of `EscapeElementValue` from ECMA-357 (10.2.1.1)
-pub fn escape_element_value(s: AvmString) -> WString {
+pub fn escape_element_value(s: AvmString<'_>) -> WString {
     let mut r = WString::with_capacity(s.len(), s.is_wide());
     for c in &s {
         let escape: &[u8] = match u8::try_from(c) {

@@ -233,7 +233,7 @@ fn parse_gradient_type<'gc>(
     }
 }
 
-fn parse_interpolation_method(gradient_type: AvmString) -> GradientInterpolation {
+fn parse_interpolation_method(gradient_type: AvmString<'_>) -> GradientInterpolation {
     if &gradient_type == b"linearRGB" {
         GradientInterpolation::LinearRgb
     } else {
@@ -241,7 +241,7 @@ fn parse_interpolation_method(gradient_type: AvmString) -> GradientInterpolation
     }
 }
 
-fn parse_spread_method(spread_method: AvmString) -> GradientSpread {
+fn parse_spread_method(spread_method: AvmString<'_>) -> GradientSpread {
     if &spread_method == b"repeat" {
         GradientSpread::Repeat
     } else if &spread_method == b"reflect" {
@@ -310,7 +310,7 @@ pub fn end_fill<'gc>(
     Ok(Value::Undefined)
 }
 
-fn caps_to_cap_style(caps: Option<AvmString>) -> LineCapStyle {
+fn caps_to_cap_style(caps: Option<AvmString<'_>>) -> LineCapStyle {
     if let Some(caps) = caps {
         if &caps == b"none" {
             LineCapStyle::None
@@ -324,7 +324,7 @@ fn caps_to_cap_style(caps: Option<AvmString>) -> LineCapStyle {
     }
 }
 
-fn joints_to_join_style(joints: Option<AvmString>, miter_limit: f64) -> LineJoinStyle {
+fn joints_to_join_style(joints: Option<AvmString<'_>>, miter_limit: f64) -> LineJoinStyle {
     if let Some(joints) = joints {
         if &joints == b"miter" {
             LineJoinStyle::Miter(Fixed8::from_f64(miter_limit))
@@ -1210,7 +1210,7 @@ impl TriangleData {
     }
 }
 
-fn make_point([x, y]: &[Value; 2]) -> Point<Twips> {
+fn make_point([x, y]: &[Value<'_>; 2]) -> Point<Twips> {
     let x = Twips::from_pixels(x.as_f64());
     let y = Twips::from_pixels(y.as_f64());
 
@@ -1225,7 +1225,7 @@ enum TriangleCulling {
 }
 
 impl TriangleCulling {
-    fn from_string(value: AvmString) -> Option<Self> {
+    fn from_string(value: AvmString<'_>) -> Option<Self> {
         if &value == b"none" {
             Some(Self::None)
         } else if &value == b"positive" {

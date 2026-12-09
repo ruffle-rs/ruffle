@@ -518,7 +518,7 @@ fn build_gradient_records<'gc>(
     Ok(Some(records))
 }
 
-fn parse_gradient_type(gradient_type: AvmString) -> Option<GradientType> {
+fn parse_gradient_type(gradient_type: AvmString<'_>) -> Option<GradientType> {
     if &gradient_type == b"linear" {
         Some(GradientType::Linear)
     } else if &gradient_type == b"radial" {
@@ -528,7 +528,7 @@ fn parse_gradient_type(gradient_type: AvmString) -> Option<GradientType> {
     }
 }
 
-fn parse_spread_method(spread_method: Option<AvmString>) -> GradientSpread {
+fn parse_spread_method(spread_method: Option<AvmString<'_>>) -> GradientSpread {
     match spread_method.as_deref() {
         Some(v) if v == b"reflect" => GradientSpread::Reflect,
         Some(v) if v == b"repeat" => GradientSpread::Repeat,
@@ -536,7 +536,9 @@ fn parse_spread_method(spread_method: Option<AvmString>) -> GradientSpread {
     }
 }
 
-fn parse_interpolation_method(interpolation_method: Option<AvmString>) -> GradientInterpolation {
+fn parse_interpolation_method(
+    interpolation_method: Option<AvmString<'_>>,
+) -> GradientInterpolation {
     match interpolation_method.as_deref() {
         Some(v) if v == b"linearRGB" => GradientInterpolation::LinearRgb,
         _ => GradientInterpolation::Rgb,
