@@ -64,7 +64,7 @@ impl GameModeGuard {
         if let Some(gamemode) = &gamemode
             && let Err(err) = gamemode.register(std::process::id()).await
         {
-            tracing::warn!("Failed to register a game with gamemode: {}", err)
+            tracing::warn!("Failed to register a game with gamemode: {}", err);
         }
 
         Self { gamemode }
@@ -76,7 +76,7 @@ impl Drop for GameModeGuard {
         if let Some(gamemode) = mem::take(&mut self.gamemode) {
             tokio::spawn(async move {
                 if let Err(err) = gamemode.unregister(std::process::id()).await {
-                    tracing::warn!("Failed to unregister a game with gamemode: {}", err)
+                    tracing::warn!("Failed to unregister a game with gamemode: {}", err);
                 }
             });
         }

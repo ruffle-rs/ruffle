@@ -158,7 +158,7 @@ impl<'gc> XmlListObject<'gc> {
             if i != 0 {
                 out.push_char('\n');
             }
-            out.push_str(child.node().xml_to_xml_string(activation).as_wstr())
+            out.push_str(child.node().xml_to_xml_string(activation).as_wstr());
         }
         AvmString::new(activation.gc(), out)
     }

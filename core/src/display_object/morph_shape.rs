@@ -75,7 +75,7 @@ impl<'gc> TDisplayObject<'gc> for MorphShape<'gc> {
             .get_morph_shape(id)
         {
             unlock!(Gc::write(context.gc(), self.0), MorphShapeData, shared)
-                .set(new_morph_shape.0.shared.get())
+                .set(new_morph_shape.0.shared.get());
         } else {
             tracing::warn!("PlaceObject: expected morph shape at character ID {}", id);
         }
@@ -92,7 +92,7 @@ impl<'gc> TDisplayObject<'gc> for MorphShape<'gc> {
 
     fn set_object2(self, context: &mut UpdateContext<'gc>, to: Avm2StageObject<'gc>) {
         let mc = context.gc();
-        unlock!(Gc::write(mc, self.0), MorphShapeData, object).set(Some(to))
+        unlock!(Gc::write(mc, self.0), MorphShapeData, object).set(Some(to));
     }
 
     /// Construct objects placed on this frame.

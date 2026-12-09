@@ -604,7 +604,7 @@ impl ApplicationHandler<RuffleEvent> for App {
             (Some(main_window), RuffleEvent::TaskPoll(task)) => main_window.player.poll(task),
 
             (Some(main_window), RuffleEvent::OnMetadata(swf_header)) => {
-                main_window.on_metadata(swf_header)
+                main_window.on_metadata(swf_header);
             }
 
             (Some(main_window), RuffleEvent::ContextMenuItemClicked(index)) => {

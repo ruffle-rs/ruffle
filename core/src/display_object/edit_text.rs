@@ -1157,7 +1157,7 @@ impl<'gc> EditText<'gc> {
         let (start, end) = (selection.start(), selection.end());
 
         self.render_lines(context, |context, line| {
-            self.render_selection_background_for_line(context, line, start, end)
+            self.render_selection_background_for_line(context, line, start, end);
         });
     }
 
@@ -1571,7 +1571,7 @@ impl<'gc> EditText<'gc> {
     }
 
     pub fn set_render_settings(self, settings: TextRenderSettings) {
-        self.0.render_settings.set(settings)
+        self.0.render_settings.set(settings);
     }
 
     pub fn hscroll(self) -> f64 {
@@ -1783,7 +1783,7 @@ impl<'gc> EditText<'gc> {
             | TextControlCode::SelectRightDocument => {
                 if selection.to < self.text().len() {
                     let new_pos = self.find_new_position(control_code, selection.to);
-                    self.set_selection(Some(TextSelection::for_range(selection.from, new_pos)))
+                    self.set_selection(Some(TextSelection::for_range(selection.from, new_pos)));
                 }
             }
             TextControlCode::SelectAll => {

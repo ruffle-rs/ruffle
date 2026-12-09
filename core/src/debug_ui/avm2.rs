@@ -73,24 +73,24 @@ impl Avm2ObjectWindow {
 
                 match self.open_panel {
                     Panel::Information => {
-                        self.show_information(object, messages, &mut activation, ui)
+                        self.show_information(object, messages, &mut activation, ui);
                     }
                     Panel::Properties => {
-                        self.show_properties(object, messages, &mut activation, ui)
+                        self.show_properties(object, messages, &mut activation, ui);
                     }
                     Panel::Elements => {
                         if let Some(array) = object.as_array_storage() {
-                            self.show_elements(array, messages, activation.context, ui)
+                            self.show_elements(array, messages, activation.context, ui);
                         }
                     }
                     Panel::Class => {
                         if let Some(class) = object.as_class_object() {
-                            self.show_class(class, messages, activation.context, ui)
+                            self.show_class(class, messages, activation.context, ui);
                         }
                     }
                     Panel::StyleSheet => {
                         if let Some(style_sheet) = object.as_style_sheet() {
-                            self.show_style_sheet(style_sheet, ui)
+                            self.show_style_sheet(style_sheet, ui);
                         }
                     }
                 }
@@ -459,7 +459,7 @@ pub fn show_avm2_value<'gc>(
     value: Value<'gc>,
     messages: &mut Vec<Message>,
 ) {
-    ValueWidget::new(context, value).show(ui, messages)
+    ValueWidget::new(context, value).show(ui, messages);
 }
 
 fn object_name<'gc>(mc: &Mutation<'gc>, object: Object<'gc>) -> String {

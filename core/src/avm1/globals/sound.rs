@@ -98,7 +98,7 @@ impl<'gc> ExternalSound<'gc> {
     }
 
     pub fn set_is_loading(self, is_loading: bool) {
-        self.0.is_loading.set(is_loading)
+        self.0.is_loading.set(is_loading);
     }
 
     pub fn load_id(self) -> u32 {

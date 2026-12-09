@@ -325,7 +325,7 @@ pub fn transform_dashes_to_camel_case(input: &WStr) -> Cow<'_, WStr> {
             0x002D if !make_upper => make_upper = true, // - as u16, can't use `as` in arm
             _ if make_upper => {
                 make_upper = false;
-                result.push_str(&input[pos..=pos].to_ascii_uppercase())
+                result.push_str(&input[pos..=pos].to_ascii_uppercase());
             }
             _ => result.push(char),
         }
@@ -393,7 +393,7 @@ mod tests {
             stream.parse_selectors(),
             Ok(vec![WStr::from_units(b"name")])
         );
-        assert_eq!(stream.pos(), 6)
+        assert_eq!(stream.pos(), 6);
     }
 
     #[test]
@@ -403,7 +403,7 @@ mod tests {
             stream.parse_selectors(),
             Ok(vec![WStr::from_units(b"name")])
         );
-        assert_eq!(stream.pos(), 20)
+        assert_eq!(stream.pos(), 20);
     }
 
     #[test]
@@ -417,7 +417,7 @@ mod tests {
             properties
         });
         assert_eq!(stream.parse(), Ok(result));
-        assert_eq!(stream.pos(), 25)
+        assert_eq!(stream.pos(), 25);
     }
 
     #[test]
@@ -430,7 +430,7 @@ mod tests {
             properties
         });
         assert_eq!(stream.parse(), Ok(result));
-        assert_eq!(stream.pos(), 19)
+        assert_eq!(stream.pos(), 19);
     }
 
     #[test]
@@ -445,7 +445,7 @@ mod tests {
                 WStr::from_units(b"four")
             ])
         );
-        assert_eq!(stream.pos(), 25)
+        assert_eq!(stream.pos(), 25);
     }
 
     #[test]
@@ -461,14 +461,14 @@ mod tests {
     fn parse_selectors_empty() {
         let mut stream = CssStream::new(WStr::from_units(b"{"));
         assert_eq!(stream.parse_selectors(), Ok(vec![WStr::from_units(b"")]));
-        assert_eq!(stream.pos(), 1)
+        assert_eq!(stream.pos(), 1);
     }
 
     #[test]
     fn parse_selectors_just_end() {
         let mut stream = CssStream::new(WStr::from_units(b"     {"));
         assert_eq!(stream.parse_selectors(), Ok(vec![WStr::from_units(b"")]));
-        assert_eq!(stream.pos(), 6)
+        assert_eq!(stream.pos(), 6);
     }
 
     #[test]
@@ -481,7 +481,7 @@ mod tests {
     fn parse_properties_empty() {
         let mut stream = CssStream::new(WStr::from_units(b""));
         assert_eq!(stream.parse_properties(), Ok(FnvHashMap::default()));
-        assert_eq!(stream.pos(), 0)
+        assert_eq!(stream.pos(), 0);
     }
 
     #[test]
@@ -491,7 +491,7 @@ mod tests {
         result.insert(WStr::from_units(b";;key"), WStr::from_units(b"value"));
         result.insert(WStr::from_units(b";other"), WStr::from_units(b"value"));
         assert_eq!(stream.parse_properties(), Ok(result));
-        assert_eq!(stream.pos(), 28)
+        assert_eq!(stream.pos(), 28);
     }
 
     #[test]
@@ -500,7 +500,7 @@ mod tests {
         let mut result = FnvHashMap::default();
         result.insert(WStr::from_units(b"name}b{"), WStr::from_units(b"value"));
         assert_eq!(stream.parse_properties(), Ok(result));
-        assert_eq!(stream.pos(), 14)
+        assert_eq!(stream.pos(), 14);
     }
 
     #[test]
@@ -512,7 +512,7 @@ mod tests {
             WStr::from_units(b"test    value    "),
         );
         assert_eq!(stream.parse_properties(), Ok(result));
-        assert_eq!(stream.pos(), 34)
+        assert_eq!(stream.pos(), 34);
     }
 
     #[test]
@@ -530,7 +530,7 @@ mod tests {
         let mut result = FnvHashMap::default();
         result.insert(WStr::from_units(b"key"), WStr::from_units(b""));
         assert_eq!(stream.parse_properties(), Ok(result));
-        assert_eq!(stream.pos(), 5)
+        assert_eq!(stream.pos(), 5);
     }
 
     #[test]
@@ -539,14 +539,14 @@ mod tests {
         let mut result = FnvHashMap::default();
         result.insert(WStr::from_units(b"key"), WStr::from_units(b""));
         assert_eq!(stream.parse_properties(), Ok(result));
-        assert_eq!(stream.pos(), 5)
+        assert_eq!(stream.pos(), 5);
     }
 
     #[test]
     fn parse_empty() {
         let mut stream = CssStream::new(WStr::from_units(b""));
         assert_eq!(stream.parse(), Ok(FnvHashMap::default()));
-        assert_eq!(stream.pos(), 0)
+        assert_eq!(stream.pos(), 0);
     }
 
     #[test]
@@ -564,7 +564,7 @@ mod tests {
             properties
         });
         assert_eq!(stream.parse(), Ok(result));
-        assert_eq!(stream.pos(), 19)
+        assert_eq!(stream.pos(), 19);
     }
 
     #[test]

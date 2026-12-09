@@ -35,7 +35,7 @@ impl ThemeController {
             freedesktop_settings: FreedesktopSettings::new()
                 .await
                 .inspect_err(|err| {
-                    tracing::warn!("Failed to instantiate FreedesktopSettings: {err}")
+                    tracing::warn!("Failed to instantiate FreedesktopSettings: {err}");
                 })
                 .ok(),
         })));

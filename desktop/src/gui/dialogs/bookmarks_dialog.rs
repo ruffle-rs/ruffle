@@ -79,7 +79,7 @@ impl BookmarkAddDialog {
                                         .url
                                         .result()
                                         .expect("is_valid() ensured value exists"),
-                                })
+                                });
                             }) {
                                 tracing::warn!("Couldn't update bookmarks: {e}");
                             }
@@ -218,7 +218,7 @@ impl BookmarksDialog {
                                     action = Some(BookmarkAction::Start {
                                         content_descriptor: bookmark.content_descriptor.clone(),
                                         name: bookmark.name.clone(),
-                                    })
+                                    });
                                 }
                                 if ui.button(text(locale, "remove")).clicked() {
                                     ui.close();

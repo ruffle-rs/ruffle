@@ -247,5 +247,5 @@ impl error::Error for UnexpectedEof {}
 #[test]
 fn test_error_send_sync() {
     fn assert_send_sync<T: Send + Sync>() {}
-    assert_send_sync::<Error>()
+    assert_send_sync::<Error>();
 }

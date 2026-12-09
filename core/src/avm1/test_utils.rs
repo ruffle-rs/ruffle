@@ -26,5 +26,5 @@ where
         if let Err(e) = result {
             panic!("Encountered exception during test: {e}");
         }
-    })
+    });
 }

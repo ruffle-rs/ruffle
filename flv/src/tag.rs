@@ -168,7 +168,7 @@ mod tests {
                     data: AudioDataType::Raw(&[0x12, 0x34, 0x56, 0x78])
                 })
             })
-        )
+        );
     }
 
     #[test]
@@ -186,7 +186,7 @@ mod tests {
                 stream_id: 0x5000,
                 data: TagData::Invalid(Error::UnknownAudioFormatType(0x0C))
             })
-        )
+        );
     }
 
     #[test]
@@ -208,7 +208,7 @@ mod tests {
                     data: VideoPacket::Data(&[0x12, 0x34, 0x56, 0x78])
                 })
             })
-        )
+        );
     }
 
     #[test]
@@ -236,7 +236,7 @@ mod tests {
                     }
                 ]))
             })
-        )
+        );
     }
 
     #[test]
@@ -330,6 +330,6 @@ mod tests {
                     ])
                 }]))
             })
-        )
+        );
     }
 }

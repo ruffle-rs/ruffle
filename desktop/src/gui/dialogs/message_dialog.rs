@@ -33,7 +33,7 @@ impl MessageDialog {
             .resizable(false)
             .show(egui_ctx, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| {
-                    should_close = self.render_window_contents(locale, ui)
+                    should_close = self.render_window_contents(locale, ui);
                 });
             });
 

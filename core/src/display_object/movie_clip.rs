@@ -860,7 +860,7 @@ impl<'gc> MovieClip<'gc> {
 
     pub fn set_programmatically_played(self) {
         if self.header_frames() > 1 {
-            self.0.set_programmatically_played()
+            self.0.set_programmatically_played();
         }
     }
 
@@ -876,7 +876,7 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn play(self) {
-        self.0.play()
+        self.0.play();
     }
 
     pub fn prev_frame(self, context: &mut UpdateContext<'gc>) {
@@ -900,7 +900,7 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn stop(self, context: &mut UpdateContext<'gc>) {
-        self.0.stop(context)
+        self.0.stop(context);
     }
 
     /// Does this clip have a unload handler
@@ -956,7 +956,7 @@ impl<'gc> MovieClip<'gc> {
         } else {
             // If we're not currently running a frame script, we can just perform
             // the goto right now.
-            self.goto_frame_now(context, goto_info)
+            self.goto_frame_now(context, goto_info);
         }
     }
 
@@ -1874,7 +1874,7 @@ impl<'gc> MovieClip<'gc> {
                     tracing::error!(
                         "Unexpected PlaceObject during goto: {:?}",
                         params.place_object
-                    )
+                    );
                 }
             }
         };
@@ -2822,7 +2822,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
     fn on_parent_removed(self, context: &mut UpdateContext<'gc>) {
         if self.movie().is_action_script_3() {
-            context.orphan_manager.add_orphan_obj(self.into())
+            context.orphan_manager.add_orphan_obj(self.into());
         }
     }
 
@@ -4369,16 +4369,16 @@ impl<'gc, 'a> MovieClip<'gc> {
 
                         match library.character_by_id(id) {
                             Some(Character::EditText(edit_text)) => {
-                                edit_text.set_avm2_class(activation.gc(), class_object)
+                                edit_text.set_avm2_class(activation.gc(), class_object);
                             }
                             Some(Character::Graphic(graphic)) => {
-                                graphic.set_avm2_class(activation.gc(), class_object)
+                                graphic.set_avm2_class(activation.gc(), class_object);
                             }
                             Some(Character::MovieClip(mc)) => {
-                                mc.set_avm2_class(activation.gc(), Some(class_object))
+                                mc.set_avm2_class(activation.gc(), Some(class_object));
                             }
                             Some(Character::Avm2Button(btn)) => {
-                                btn.set_avm2_class(activation.gc(), class_object)
+                                btn.set_avm2_class(activation.gc(), class_object);
                             }
                             Some(Character::BinaryData(_)) => {}
                             Some(Character::Font(_)) => {}

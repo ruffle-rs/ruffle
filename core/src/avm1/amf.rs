@@ -375,7 +375,7 @@ fn serialize_value_to_writer<'gc>(
             if o.as_function().is_some() {
                 // Flash entirely skips functions during object serialization.
             } else if o.as_display_object().is_some() {
-                writer.undefined(name)
+                writer.undefined(name);
             } else if o.is_native_array() {
                 let length = o.length(activation).unwrap_or(0).max(0) as usize;
                 let keys = o.get_keys(activation, false);
@@ -448,7 +448,7 @@ fn serialize_value_to_writer<'gc>(
                     name,
                     date.get().time(),
                     None,
-                )
+                );
             } else {
                 let key = CacheKey::from_ptr(o.as_ptr());
 

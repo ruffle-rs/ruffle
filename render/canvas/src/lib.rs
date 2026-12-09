@@ -845,7 +845,7 @@ impl CommandHandler for WebCanvasRenderBackend {
     }
 
     fn draw_line_rect(&mut self, color: Color, matrix: Matrix) {
-        self.draw_lines(color, matrix, true)
+        self.draw_lines(color, matrix, true);
     }
 
     fn push_mask(&mut self) {
@@ -913,10 +913,10 @@ fn draw_commands_to_path2d(commands: &[DrawCommand], is_closed: bool) -> Path2d 
     for command in commands {
         match command {
             DrawCommand::MoveTo(move_to) => {
-                path.move_to(move_to.x.get().into(), move_to.y.get().into())
+                path.move_to(move_to.x.get().into(), move_to.y.get().into());
             }
             DrawCommand::LineTo(line_to) => {
-                path.line_to(line_to.x.get().into(), line_to.y.get().into())
+                path.line_to(line_to.x.get().into(), line_to.y.get().into());
             }
             DrawCommand::QuadraticCurveTo { control, anchor } => path.quadratic_curve_to(
                 control.x.get().into(),

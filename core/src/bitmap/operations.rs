@@ -174,7 +174,7 @@ pub fn flood_fill<'gc>(
                     pending.push((x, y - 1));
                 }
                 if x < write.width() - 1 {
-                    pending.push((x + 1, y))
+                    pending.push((x + 1, y));
                 }
                 if y < write.height() - 1 {
                     pending.push((x, y + 1));
@@ -252,7 +252,7 @@ pub fn noise<'gc>(
         }
     }
     let region = PixelRegion::for_whole_size(write.width(), write.height());
-    write.set_cpu_dirty(mc, region)
+    write.set_cpu_dirty(mc, region);
 }
 
 #[expect(clippy::too_many_arguments)]
@@ -369,7 +369,7 @@ pub fn perlin_noise<'gc>(
         }
     }
     let region = PixelRegion::for_whole_size(write.width(), write.height());
-    write.set_cpu_dirty(mc, region)
+    write.set_cpu_dirty(mc, region);
 }
 
 #[expect(clippy::too_many_arguments)]
@@ -523,7 +523,7 @@ pub fn color_transform<'gc>(
                 x,
                 y,
                 Color::from(color).to_premultiplied_alpha(transparency),
-            )
+            );
         }
     }
     write.set_cpu_dirty(
@@ -678,7 +678,7 @@ pub fn scroll<'gc>(
     }
 
     let region = PixelRegion::for_whole_size(write.width(), write.height());
-    write.set_cpu_dirty(mc, region)
+    write.set_cpu_dirty(mc, region);
 }
 
 pub fn palette_map<'gc>(
@@ -1298,7 +1298,7 @@ pub fn apply_filter<'gc>(
     match sync_handle {
         Some(sync_handle) => write.set_gpu_dirty(context.gc(), sync_handle, region),
         None => {
-            tracing::warn!("BitmapData.apply_filter: Renderer not yet implemented")
+            tracing::warn!("BitmapData.apply_filter: Renderer not yet implemented");
         }
     }
 }
@@ -1698,7 +1698,7 @@ pub fn set_pixels_from_byte_array<'gc>(
             }
         }
 
-        write.set_cpu_dirty(mc, region)
+        write.set_cpu_dirty(mc, region);
     }
 
     Ok(())

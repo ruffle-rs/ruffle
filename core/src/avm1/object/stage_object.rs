@@ -490,9 +490,9 @@ fn set_rotation<'gc>(
         // Normalize into the range of [-180, 180].
         degrees %= 360.0;
         if degrees < -180.0 {
-            degrees += 360.0
+            degrees += 360.0;
         } else if degrees > 180.0 {
-            degrees -= 360.0
+            degrees -= 360.0;
         }
         this.set_rotation(degrees.into());
     }

@@ -41,7 +41,7 @@ pub fn method<'gc>(
 
     match index {
         GET_TEST_AUTOMATION_CONFIGURATION => {
-            avm1_stub!(activation, CNAME, "getTestAutomationConfiguration")
+            avm1_stub!(activation, CNAME, "getTestAutomationConfiguration");
         }
         GET_DEVICE_CONFIGURATION => avm1_stub!(activation, CNAME, "getDeviceConfiguration"),
         SET_DEVICE_CONFIGURATION => avm1_stub!(activation, CNAME, "setDeviceConfiguration"),

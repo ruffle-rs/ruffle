@@ -230,7 +230,7 @@ impl Drawing {
         }
 
         self.cursor = command.end_point();
-        self.mark_dirty()
+        self.mark_dirty();
     }
 
     pub fn add_bitmap(&mut self, bitmap: BitmapInfo) -> u16 {
@@ -272,7 +272,7 @@ impl Drawing {
                     style: &fill.style,
                     commands: fill.commands.to_owned(),
                     winding_rule: fill.rule,
-                })
+                });
             }
 
             for line in &self.pending_lines {
@@ -287,7 +287,7 @@ impl Drawing {
                     style: &line.style,
                     commands,
                     is_closed,
-                })
+                });
             }
 
             if let Some(line) = &self.current_line {
@@ -302,7 +302,7 @@ impl Drawing {
                     style: &line.style,
                     commands,
                     is_closed,
-                })
+                });
             }
 
             let shape = DistilledShape {

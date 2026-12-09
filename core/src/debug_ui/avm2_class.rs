@@ -153,7 +153,7 @@ pub fn show_avm2_class<'gc>(
     class: Class<'gc>,
     messages: &mut Vec<Message>,
 ) {
-    ClassWidget::new(context, class).show(ui, messages)
+    ClassWidget::new(context, class).show(ui, messages);
 }
 
 pub fn class_name<'gc>(mc: &Mutation<'gc>, class: Class<'gc>) -> String {

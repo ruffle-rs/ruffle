@@ -13,8 +13,8 @@ impl<'a> RecentsWriter<'a> {
     fn with_underlying_table(&mut self, fun: impl FnOnce(&mut Recents, &mut ArrayOfTables)) {
         self.0.edit(|values, toml_document| {
             let table = toml_document.get_or_create_array_of_tables("recent");
-            fun(values, table)
-        })
+            fun(values, table);
+        });
     }
 
     pub fn clear(&mut self) {
@@ -101,7 +101,7 @@ mod tests {
                         name: "Test 1".to_string(),
                     },
                     10,
-                )
+                );
             },
             "[[recent]]\nurl = \"file:///1.swf\"\nname = \"Test 1\"\n",
         );
@@ -120,7 +120,7 @@ mod tests {
                         name: "Important File".to_string(),
                     },
                     2,
-                )
+                );
             },
             "[[recent]]\nurl = \"file:///3.swf\"\n\n[[recent]]\nurl = \"file:///very_important_file.swf\"\nname = \"Important File\"\n",
         );
@@ -139,7 +139,7 @@ mod tests {
                         name: "Important File".to_string(),
                     },
                     3,
-                )
+                );
             },
             "[[recent]]\nurl = \"file:///2.swf\"\n[[recent]]\nurl = \"file:///3.swf\"\n\n[[recent]]\nurl = \"file:///very_important_file.swf\"\nname = \"Important File\"\n",
         );
@@ -167,7 +167,7 @@ mod tests {
                         name: "".to_string(),
                     },
                     0,
-                )
+                );
             },
             "",
         );
@@ -186,7 +186,7 @@ mod tests {
                         name: "The cake is a lie!".to_string(),
                     },
                     10,
-                )
+                );
             },
             "[[recent]]\nurl = \"file:///cake.swf\"\nname = \"The cake is a lie!\"\n",
         );
@@ -207,7 +207,7 @@ mod tests {
                         name: "game".to_string(),
                     },
                     10,
-                )
+                );
             },
             "[[recent]]\nurl = \"file:///home/dir/game.swf\"\ndir = \"/home/dir\"\nname = \"game\"\n",
         );

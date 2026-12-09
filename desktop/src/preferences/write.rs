@@ -27,21 +27,21 @@ impl<'a> PreferencesWriter<'a> {
         self.0.edit(|values, toml_document| {
             toml_document["graphics_backend"] = value(backend.as_str());
             values.graphics_backend = backend;
-        })
+        });
     }
 
     pub fn set_graphics_power_preference(&mut self, preference: PowerPreference) {
         self.0.edit(|values, toml_document| {
             toml_document["graphics_power_preference"] = value(preference.as_str());
             values.graphics_power_preference = preference;
-        })
+        });
     }
 
     pub fn set_language(&mut self, language: LanguageIdentifier) {
         self.0.edit(|values, toml_document| {
             toml_document["language"] = value(language.to_string());
             values.language = language;
-        })
+        });
     }
 
     pub fn set_output_device(&mut self, name: Option<String>) {
@@ -52,49 +52,49 @@ impl<'a> PreferencesWriter<'a> {
                 toml_document.remove("output_device");
             }
             values.output_device = name;
-        })
+        });
     }
 
     pub fn set_mute(&mut self, mute: bool) {
         self.0.edit(|values, toml_document| {
             toml_document["mute"] = value(mute);
             values.mute = mute;
-        })
+        });
     }
 
     pub fn set_volume(&mut self, volume: f32) {
         self.0.edit(|values, toml_document| {
             toml_document["volume"] = value(volume as f64);
             values.volume = volume;
-        })
+        });
     }
 
     pub fn set_enable_openh264(&mut self, enable: bool) {
         self.0.edit(|values, toml_document| {
             toml_document["enable_openh264"] = value(enable);
             values.enable_openh264 = enable;
-        })
+        });
     }
 
     pub fn set_log_filename_pattern(&mut self, pattern: FilenamePattern) {
         self.0.edit(|values, toml_document| {
             toml_document["log"]["filename_pattern"] = value(pattern.as_str());
             values.log.filename_pattern = pattern;
-        })
+        });
     }
 
     pub fn set_storage_backend(&mut self, backend: StorageBackend) {
         self.0.edit(|values, toml_document| {
             toml_document["storage"]["backend"] = value(backend.as_str());
             values.storage.backend = backend;
-        })
+        });
     }
 
     pub fn set_recent_limit(&mut self, limit: usize) {
         self.0.edit(|values, toml_document| {
             toml_document["recent_limit"] = value(limit as i64);
             values.recent_limit = limit;
-        })
+        });
     }
 
     pub fn set_theme_preference(&mut self, theme_preference: ThemePreference) {

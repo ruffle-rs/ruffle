@@ -108,7 +108,7 @@ impl<'gc> Sockets<'gc> {
         if let Some(existing_handle) = target.set_handle(handle) {
             // As written in the AS3 docs, we are supposed to close the existing connection,
             // when a new one is created.
-            self.close(existing_handle)
+            self.close(existing_handle);
         }
     }
 
@@ -141,7 +141,7 @@ impl<'gc> Sockets<'gc> {
         if let Some(existing_handle) = xml_socket.set_handle(handle) {
             // NOTE: AS2 docs don't specify what happens when connect is called with open connection,
             //       but we will close the existing connection anyway.
-            self.close(existing_handle)
+            self.close(existing_handle);
         }
     }
 
@@ -202,7 +202,7 @@ impl<'gc> Sockets<'gc> {
         let mut actions = vec![];
 
         while let Ok(action) = context.sockets.receiver.try_recv() {
-            actions.push(action)
+            actions.push(action);
         }
 
         for action in actions {

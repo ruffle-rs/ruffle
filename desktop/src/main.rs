@@ -79,7 +79,7 @@ fn truncate_to_line_boundary(text: String, max_len: usize) -> String {
 fn panic_hook(info: &PanicHookInfo) {
     CALLSTACK.with(|callstack| {
         if let Some(callstack) = &*callstack.borrow() {
-            callstack.avm2(|callstack| println!("AVM2 stack trace: {callstack}"))
+            callstack.avm2(|callstack| println!("AVM2 stack trace: {callstack}"));
         }
     });
 
@@ -234,7 +234,7 @@ fn migrate_logs(
                     "Failed to move log file {} -> {}: {err}",
                     src.to_string_lossy(),
                     dest.to_string_lossy()
-                )
+                );
             }
         }
     }

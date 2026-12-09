@@ -640,7 +640,7 @@ impl<'gc> Avm2<'gc> {
 
     /// Pushes an executable on the call stack
     pub fn push_call(&self, mc: &Mutation<'gc>, method: Method<'gc>) {
-        self.call_stack.borrow_mut(mc).push(method)
+        self.call_stack.borrow_mut(mc).push(method);
     }
 
     /// Pops an executable off the call stack
