@@ -29,6 +29,7 @@ use crate::bitmap::is_size_valid;
 use crate::bitmap::operations::{self, EncodeOptions};
 use crate::character::{Character, CompressedBitmap};
 use crate::ecma_conversions::round_to_even;
+use crate::string::AvmString;
 use crate::swf::BlendMode;
 use image::ImageError;
 use ruffle_render::bitmap::PixelRegion;
@@ -1223,8 +1224,22 @@ pub fn palette_map<'gc>(
             let mut array = [0_u32; 256];
             for (i, item) in array.iter_mut().enumerate() {
                 *item = if let Some(arg) = arg {
-                    arg.get_enumerant_value(i as u32, activation)?
-                        .coerce_to_u32(activation)?
+                    let length = arg.as_array_storage().map_or(0, |array| array.length());
+                    let element = arg.as_array_storage().and_then(|array| array.get(i));
+
+                    // Holes are looked up on the prototype chain, but values
+                    // past the end of the array map to 0.
+                    let value = if i >= length {
+                        Value::Undefined
+                    } else if let Some(element) = element {
+                        element
+                    } else {
+                        let key = AvmString::new_utf8(activation.gc(), i.to_string());
+
+                        Value::from(arg).get_public_property(key, activation)?
+                    };
+
+                    value.coerce_to_u32(activation)?
                 } else {
                     // This is an "identity mapping", fulfilling the part of the spec that
                     // says that channels which have no array provided are simply copied.
