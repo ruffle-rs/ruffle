@@ -1,0 +1,28 @@
+// beginFill(0xFFFFFFFF)
+false
+false
+false
+// beginFill(0xFFFFFFFE)
+true
+true
+true
+// beginFill(0xFFFFFFFF) overwriting previous fill color
+false
+false
+false
+// GraphicsSolidFill(0xFFFFFFFF) in drawGraphicsData()
+false
+false
+false
+// GraphicsSolidFill(0xFFFFFFFE) in drawGraphicsData()
+true
+true
+true
+// GraphicsSolidFill(0xFFFFFFFF) in GraphicsStroke.fill
+true
+true
+true
+// GraphicsSolidFill(0xFFFFFFFE) in GraphicsStroke.fill
+true
+true
+true
