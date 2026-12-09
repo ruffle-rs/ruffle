@@ -316,7 +316,7 @@ impl FontWindow {
                                     )
                                 })
                                 .clone();
-                            let size = texture.size_vec2();
+                            let size = texture.resolution_vec2();
                             ui.label(format!("{}x{}", size.x as u32, size.y as u32));
                             ui.image((texture.id(), size));
                         });
