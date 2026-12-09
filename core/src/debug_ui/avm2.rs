@@ -202,7 +202,6 @@ impl Avm2ObjectWindow {
         ui: &mut Ui,
     ) {
         TableBuilder::new(ui)
-            .striped(true)
             .resizable(true)
             .column(Column::initial(40.0))
             .column(Column::remainder())
@@ -285,7 +284,6 @@ impl Avm2ObjectWindow {
         let search = self.search.to_ascii_lowercase();
 
         TableBuilder::new(ui)
-            .striped(true)
             .resizable(true)
             .column(Column::auto())
             .column(Column::remainder())
