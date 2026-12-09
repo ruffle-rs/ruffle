@@ -327,9 +327,7 @@ impl<'gc> Video<'gc> {
     /// valid, hence the fact that it's not `pub`. To do a seek that accounts
     /// for keyframes, see `Video.seek`.
     fn seek_internal(self, context: &mut UpdateContext<'gc>, frame_id: u32) {
-        let stream = if let VideoStream::Instantiated(stream) = self.0.stream.get() {
-            stream
-        } else {
+        let VideoStream::Instantiated(stream) = self.0.stream.get() else {
             tracing::error!("Attempted to seek uninstantiated video stream.");
             return;
         };

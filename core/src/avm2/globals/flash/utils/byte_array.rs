@@ -739,9 +739,8 @@ pub fn compress<'gc>(
 
     if let Some(mut bytearray) = this.as_bytearray_mut() {
         let algorithm = args.get_string_non_null(activation, 0, "algorithm")?;
-        let algorithm = match CompressionAlgorithm::from_avm2_str(&algorithm) {
-            Some(algorithm) => algorithm,
-            None => return Err(make_error_2058(activation)),
+        let Some(algorithm) = CompressionAlgorithm::from_avm2_str(&algorithm) else {
+            return Err(make_error_2058(activation));
         };
         let buffer = bytearray.compress(algorithm);
         bytearray.clear();
@@ -763,13 +762,11 @@ pub fn uncompress<'gc>(
 
     if let Some(mut bytearray) = this.as_bytearray_mut() {
         let algorithm = args.get_string_non_null(activation, 0, "algorithm")?;
-        let algorithm = match CompressionAlgorithm::from_avm2_str(&algorithm) {
-            Some(algorithm) => algorithm,
-            None => return Err(make_error_2058(activation)),
+        let Some(algorithm) = CompressionAlgorithm::from_avm2_str(&algorithm) else {
+            return Err(make_error_2058(activation));
         };
-        let buffer = match bytearray.decompress(algorithm) {
-            Some(buffer) => buffer,
-            None => return Err(make_error_2058(activation)),
+        let Some(buffer) = bytearray.decompress(algorithm) else {
+            return Err(make_error_2058(activation));
         };
         bytearray.clear();
         bytearray

@@ -1,6 +1,7 @@
 import { replaceInFileSync } from "replace-in-file";
 import fs from "fs";
 import postcss from "postcss";
+import autoprefixer from "autoprefixer";
 import cssnanoPlugin from "cssnano";
 import postcssNesting from "postcss-nesting";
 
@@ -10,9 +11,8 @@ const originalCss = fs
 
 const processor = postcss([
     postcssNesting,
-    cssnanoPlugin({
-        preset: ["advanced", { autoprefixer: { add: true } }],
-    }),
+    autoprefixer,
+    cssnanoPlugin({ preset: "advanced" }),
 ]);
 processor
     .process(originalCss, { from: "src/internal/ui/static-styles.css" })

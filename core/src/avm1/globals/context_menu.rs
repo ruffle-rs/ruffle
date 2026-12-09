@@ -70,18 +70,12 @@ pub fn make_context_menu_state<'gc>(
         for i in 0..length {
             let item = custom_items.get_element(activation, i);
             if let Value::Object(item) = item {
-                let caption =
-                    if let Ok(Value::String(caption)) = item.get(istr!("caption"), activation) {
-                        caption
-                    } else {
-                        continue;
-                    };
-                let on_select =
-                    if let Ok(Value::Object(on_select)) = item.get(istr!("onSelect"), activation) {
-                        on_select
-                    } else {
-                        continue;
-                    };
+                let Ok(Value::String(caption)) = item.get(istr!("caption"), activation) else {
+                    continue;
+                };
+                let Ok(Value::Object(on_select)) = item.get(istr!("onSelect"), activation) else {
+                    continue;
+                };
                 // false if `false`, everything else is true
                 let visible = !matches!(
                     item.get(istr!("visible"), activation),

@@ -1,0 +1,34 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+[subtests.initialize]
+output_path = "output1.txt"
+
+[subtests.initialize.shared_objects."localhost//DateMissing"]
+expected = "DateMissing"
+
+[subtests.initialize.shared_objects."localhost//DateNonCallable"]
+expected = "DateNonCallable"
+
+[subtests.initialize.shared_objects."localhost//DateScriptDefined"]
+expected = "DateScriptDefined"
+
+[subtests.reload]
+output_path = "output2.txt"
+
+[subtests.reload.shared_objects."localhost//DateMissing"]
+load = "DateMissing"
+expected = "DateMissing"
+
+[subtests.reload.shared_objects."localhost//DateNonCallable"]
+load = "DateNonCallable"
+expected = "DateNonCallable"
+
+[subtests.reload.shared_objects."localhost//DateScriptDefined"]
+load = "DateScriptDefined"
+expected = "DateScriptDefined"

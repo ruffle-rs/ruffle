@@ -56,8 +56,8 @@ use std::cmp::max;
 use std::collections::HashMap;
 use swf::extensions::ReadSwfExt;
 use swf::{
-    CharacterId, ClipEventFlag, DefineBitsLossless, FrameLabelData, Point, Rectangle, TagCode,
-    Twips, UTF_8,
+    CharacterId, ClipEventFlag, DefineBitsLossless, FontInfoFlag, FrameLabelData, Point, Rectangle,
+    TagCode, Twips, UTF_8,
 };
 
 use super::BitmapClass;
@@ -1491,9 +1491,8 @@ impl<'gc> MovieClip<'gc> {
 
         for (_, tag) in remove_actions {
             let mut reader = data.read_from(tag.tag_start);
-            let version = match tag.tag_type {
-                QueuedTagAction::Remove(v) => v,
-                _ => unreachable!(),
+            let QueuedTagAction::Remove(version) = tag.tag_type else {
+                unreachable!()
             };
 
             if let Err(e) = self.remove_object(context, &mut reader, version) {
@@ -2597,9 +2596,8 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
             for (_, tag) in place_actions {
                 let mut reader = data.read_from(tag.tag_start);
-                let version = match tag.tag_type {
-                    QueuedTagAction::Place(v) => v,
-                    _ => unreachable!(),
+                let QueuedTagAction::Place(version) = tag.tag_type else {
+                    unreachable!()
                 };
 
                 if let Err(e) = self.place_object(context, &mut reader, version) {
@@ -3820,7 +3818,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         let font_id = font.id;
         let font = swf::Font {
             id: font.id,
-            version: 0,
+            version: 1,
             name: "".into(),
             glyphs,
             language: swf::Language::Unknown,
@@ -3901,15 +3899,13 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     ) -> Result<(), Error> {
         let font_info = reader.read_define_font_info(version)?;
 
-        // For some reason Flash doesn't seem to use font_info's flags
-        // (bold, italic) here.
-        //
-        // TODO Maybe there are some cases where it is used?
         let character_id = font_info.id;
         let font_name = &font_info.name.to_str_lossy(reader.encoding());
+        let is_bold = font_info.flags.contains(FontInfoFlag::IS_BOLD);
+        let is_italic = font_info.flags.contains(FontInfoFlag::IS_ITALIC);
 
         self.library_mut(context)
-            .register_font_name(character_id, font_name);
+            .register_font_name(character_id, font_name, is_bold, is_italic);
         Ok(())
     }
 

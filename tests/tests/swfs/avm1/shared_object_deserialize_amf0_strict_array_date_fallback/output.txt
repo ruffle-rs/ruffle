@@ -1,0 +1,12 @@
+Date getter installed: true
+Date getter: 1
+Saved marker: true
+Date getter calls: 1
+Dates type: object
+StrictArray length: 1
+Date type: object
+Date prototype marker: undefined
+Date is ScriptDate: false
+Date getTime type: function
+Date constructor own property: false
+ScriptDate constructor calls: 0

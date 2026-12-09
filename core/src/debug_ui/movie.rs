@@ -3,7 +3,7 @@ use crate::context::UpdateContext;
 use crate::debug_ui::handle::MovieHandle;
 use crate::debug_ui::{ItemToSave, Message};
 use crate::tag_utils::SwfMovie;
-use egui::{Align, Button, CollapsingHeader, Grid, Id, Layout, TextEdit, Ui, Window};
+use egui::{Align, CollapsingHeader, Grid, Id, Layout, TextEdit, Ui, Window};
 use egui_extras::{Column, TableBuilder};
 use swf::CharacterId;
 use url::Url;
@@ -34,25 +34,17 @@ impl MovieListWindow {
             .scroll([true, true])
             .show(egui_ctx, |ui| {
                 ui.horizontal(|ui| {
-                    let row_height = ui.spacing().interact_size.y;
-                    let spacing = ui.spacing().item_spacing.x;
+                    // Lay out the button first, so that the text field fills the remaining space.
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        if ui.button("✖").clicked() {
+                            self.url_search.clear();
+                        }
 
-                    let button_size = row_height;
-                    let input_width = ui.available_width() - button_size - spacing;
-
-                    ui.add_sized(
-                        [input_width, row_height],
-                        TextEdit::singleline(&mut self.url_search)
-                            .desired_width(f32::INFINITY)
-                            .hint_text("Search"),
-                    );
-
-                    if ui
-                        .add_sized([button_size, row_height], Button::new("✕"))
-                        .clicked()
-                    {
-                        self.url_search.clear();
-                    }
+                        ui.add_sized(
+                            ui.available_size(),
+                            TextEdit::singleline(&mut self.url_search).hint_text("Search"),
+                        );
+                    });
                 });
 
                 let search = self.url_search.to_ascii_lowercase();
@@ -150,7 +142,7 @@ impl MovieWindow {
         let mut keep_open = true;
 
         Window::new(movie_name(movie))
-            .id(Id::new(movie.as_ptr()))
+            .id(Id::unique(movie.as_ptr()))
             .open(&mut keep_open)
             .scroll([true, true])
             .show(egui_ctx, |ui| {
@@ -190,7 +182,7 @@ impl MovieWindow {
             .hint_text("Search for name or ID")
             .show(ui);
 
-        Grid::new(ui.id().with("characters"))
+        Grid::new(ui.scope_id().with("characters"))
             .num_columns(3)
             .show(ui, |ui| {
                 let mut sorted_keys: Vec<CharacterId> = characters.keys().cloned().collect();
@@ -228,7 +220,7 @@ impl MovieWindow {
             save_swf(movie, messages);
         }
 
-        Grid::new(ui.id().with("information"))
+        Grid::new(ui.scope_id().with("information"))
             .num_columns(2)
             .show(ui, |ui| {
                 ui.label("URL");
@@ -296,10 +288,10 @@ impl MovieWindow {
 
         if !movie.parameters().is_empty() {
             CollapsingHeader::new("Parameters")
-                .id_salt(ui.id().with("parameters"))
+                .id_salt(ui.scope_id().with("parameters"))
                 .default_open(false)
                 .show(ui, |ui| {
-                    Grid::new(ui.id().with("parameters"))
+                    Grid::new(ui.scope_id().with("parameters"))
                         .num_columns(2)
                         .show(ui, |ui| {
                             for (key, value) in movie.parameters() {

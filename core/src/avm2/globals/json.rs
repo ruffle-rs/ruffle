@@ -284,9 +284,7 @@ pub fn parse_core<'gc>(
 
     let reviver = args.try_get_function(1);
 
-    let parsed = if let Ok(parsed) = serde_json::from_str(&input.to_utf8_lossy()) {
-        parsed
-    } else {
+    let Ok(parsed) = serde_json::from_str(&input.to_utf8_lossy()) else {
         return Err(make_error_1132(activation));
     };
 

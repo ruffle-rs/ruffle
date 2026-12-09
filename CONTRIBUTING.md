@@ -178,7 +178,7 @@ panache format .
 ## Test Guidelines
 
 Most tests are SWF-based, with the SWFs stored in `tests/tests/swfs/`.
-They are configured in `tests/tests/regression_tests.rs`.
+They are configured in `tests/tests/conformance_tests.rs`.
 Most test SWFs include `trace()` statements, the output of which is compared to the expected output from Flash Player.
 To view the output from Flash Player, first download the [debug Flash Player](https://web.archive.org/web/20220401020702/https://www.adobe.com/support/flashplayer/debug_downloads.html) for your platform.
 Then create a plain text file called `mm.cfg` with the following contents:
@@ -408,6 +408,14 @@ One of [our regular contributors](https://github.com/orgs/ruffle-rs/people) will
 If all goes well, your PR should be merged without much delay.
 We use both standard merge commits and fast-forward merges depending on the size of the changes.
 Thanks for your contribution!
+
+### Large refactors
+
+Large refactors are hard to review and easy to get wrong without knowing the project well.
+Before opening a pull request with one, you must:
+
+1. Have already contributed functional patches (e.g. bug fixes or new features) that show you understand the codebase and the contribution process.
+2. Discuss the refactor with us first, e.g. on our [Discord server](https://discord.gg/ruffle).
 
 ## AI Tool Use Policy
 

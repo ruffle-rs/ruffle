@@ -865,9 +865,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         ip: usize,
         original_error: Error<'gc>,
     ) -> Result<usize, Error<'gc>> {
-        let error = if let Some(error) = original_error.as_avm_error() {
-            error
-        } else {
+        let Some(error) = original_error.as_avm_error() else {
             return Err(original_error);
         };
 
