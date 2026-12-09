@@ -1466,12 +1466,11 @@ impl CommandHandler for WebGlRenderBackend {
                     );
                 }
                 DrawType::Bitmap(bitmap) => {
-                    let texture = match &bitmap.handle {
-                        Some(handle) => &as_registry_data(handle).texture,
-                        None => {
-                            log::warn!("Tried to render a handleless bitmap");
-                            continue;
-                        }
+                    let texture = if let Some(handle) = &bitmap.handle {
+                        &as_registry_data(handle).texture
+                    } else {
+                        log::warn!("Tried to render a handleless bitmap");
+                        continue;
                     };
 
                     program.uniform_matrix3fv(

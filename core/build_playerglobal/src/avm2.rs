@@ -332,13 +332,13 @@ fn rust_path_and_trait_name(
 /// This is observable in FP because you can have a playerglobal anonymous
 /// function in the stack trace.
 fn fix_anonymous_methods(abc: &mut AbcFile) {
-    let empty_string_index = match abc.constant_pool.strings.iter().position(Vec::is_empty) {
-        Some(pos) => pos as u32 + 1,
-        None => {
+    let empty_string_index =
+        if let Some(pos) = abc.constant_pool.strings.iter().position(Vec::is_empty) {
+            pos as u32 + 1
+        } else {
             abc.constant_pool.strings.push(Vec::new());
             abc.constant_pool.strings.len() as u32
-        }
-    };
+        };
 
     for method in &mut abc.methods {
         if method.name.0 == 0 {

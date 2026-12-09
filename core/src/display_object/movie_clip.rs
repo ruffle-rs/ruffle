@@ -1542,77 +1542,72 @@ impl<'gc> MovieClip<'gc> {
 
         let movie = self.movie();
         let library = context.library.library_for_movie_mut(movie);
-        match library.instantiate_by_id(id, context.gc_context) {
-            Some(child) => {
-                // Remove previous child from children list,
-                // and add new child onto front of the list.
-                let prev_child = self.replace_at_depth(context, child, depth);
+        if let Some(child) = library.instantiate_by_id(id, context.gc_context) {
+            // Remove previous child from children list,
+            // and add new child onto front of the list.
+            let prev_child = self.replace_at_depth(context, child, depth);
+            {
+                // Set initial properties for child.
+                child.set_instantiated_by_timeline(true);
+                child.set_depth(depth);
+                child.set_parent(context, Some(self.into()));
+                child.set_place_frame(self.current_frame());
+
+                // If this MC hasn't had an `object2` allocated yet, this
+                // child will be constructed by `Sprite.constructChildren`,
+                // not by the timeline
+                let has_object2_allocated = self.object2().is_none();
+                child.set_manual_frame_construct(has_object2_allocated);
+
+                // Apply PlaceObject parameters.
+                child.apply_place_object(context, place_object);
+                if let Some(name) = &place_object.name {
+                    let encoding = swf::SwfStr::encoding_for_version(self.swf_version());
+                    let name = AvmString::new(context.gc(), name.decode(encoding));
+                    child.set_name(context.gc(), name);
+                    child.set_has_explicit_name(true);
+                }
+                if let Some(clip_depth) = place_object.clip_depth {
+                    child.set_clip_depth(clip_depth.into());
+                }
+                // Clip events only apply to movie clips.
+                if let (Some(clip_actions), Some(clip)) =
+                    (&place_object.clip_actions, child.as_movie_clip())
                 {
-                    // Set initial properties for child.
-                    child.set_instantiated_by_timeline(true);
-                    child.set_depth(depth);
-                    child.set_parent(context, Some(self.into()));
-                    child.set_place_frame(self.current_frame());
-
-                    // If this MC hasn't had an `object2` allocated yet, this
-                    // child will be constructed by `Sprite.constructChildren`,
-                    // not by the timeline
-                    let has_object2_allocated = self.object2().is_none();
-                    child.set_manual_frame_construct(has_object2_allocated);
-
-                    // Apply PlaceObject parameters.
-                    child.apply_place_object(context, place_object);
-                    if let Some(name) = &place_object.name {
-                        let encoding = swf::SwfStr::encoding_for_version(self.swf_version());
-                        let name = AvmString::new(context.gc(), name.decode(encoding));
-                        child.set_name(context.gc(), name);
-                        child.set_has_explicit_name(true);
-                    }
-                    if let Some(clip_depth) = place_object.clip_depth {
-                        child.set_clip_depth(clip_depth.into());
-                    }
-                    // Clip events only apply to movie clips.
-                    if let (Some(clip_actions), Some(clip)) =
-                        (&place_object.clip_actions, child.as_movie_clip())
-                    {
-                        // Convert from `swf::ClipAction` to Ruffle's `ClipEventHandler`.
-                        clip.init_clip_event_handlers(
-                            clip_actions.all_event_flags,
-                            clip_actions
-                                .records
-                                .iter()
-                                .cloned()
-                                .map(|a| {
-                                    ClipEventHandler::new(a, movie, clip_actions.all_event_flags)
-                                })
-                                .collect(),
-                        );
-                    }
-                    // TODO: Missing PlaceObject property: amf_data
-
-                    // Run first frame.
-                    child.post_instantiation(context, None, Instantiator::Movie, false);
-                    child.enter_frame(context);
-                    // In AVM1, children are added in `run_frame` so this is necessary.
-                    // In AVM2 we add them in `construct_frame` so calling this causes
-                    // duplicate frames
-                    if let Some(child) = child.as_movie_clip()
-                        && !movie.is_action_script_3()
-                    {
-                        child.run_frame_avm1(context);
-                    }
+                    // Convert from `swf::ClipAction` to Ruffle's `ClipEventHandler`.
+                    clip.init_clip_event_handlers(
+                        clip_actions.all_event_flags,
+                        clip_actions
+                            .records
+                            .iter()
+                            .cloned()
+                            .map(|a| ClipEventHandler::new(a, movie, clip_actions.all_event_flags))
+                            .collect(),
+                    );
                 }
+                // TODO: Missing PlaceObject property: amf_data
 
-                if let Some(prev_child) = prev_child {
-                    dispatch_removed_event(prev_child, context);
+                // Run first frame.
+                child.post_instantiation(context, None, Instantiator::Movie, false);
+                child.enter_frame(context);
+                // In AVM1, children are added in `run_frame` so this is necessary.
+                // In AVM2 we add them in `construct_frame` so calling this causes
+                // duplicate frames
+                if let Some(child) = child.as_movie_clip()
+                    && !movie.is_action_script_3()
+                {
+                    child.run_frame_avm1(context);
                 }
+            }
 
-                Some(child)
+            if let Some(prev_child) = prev_child {
+                dispatch_removed_event(prev_child, context);
             }
-            None => {
-                tracing::error!("Unable to instantiate display node id {}", id,);
-                None
-            }
+
+            Some(child)
+        } else {
+            tracing::error!("Unable to instantiate display node id {}", id,);
+            None
         }
     }
 

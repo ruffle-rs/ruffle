@@ -455,15 +455,12 @@ impl<'a, P: Pattern<'a>> Iterator for SplitIndices<'a, P> {
             return None;
         }
 
-        match self.searcher.next_match() {
-            Some((start, end)) => {
-                let prev = core::mem::replace(&mut self.prev_end, end);
-                Some(prev..start)
-            }
-            None => {
-                self.done = true;
-                Some(self.prev_end..self.string_len)
-            }
+        if let Some((start, end)) = self.searcher.next_match() {
+            let prev = core::mem::replace(&mut self.prev_end, end);
+            Some(prev..start)
+        } else {
+            self.done = true;
+            Some(self.prev_end..self.string_len)
         }
     }
 }

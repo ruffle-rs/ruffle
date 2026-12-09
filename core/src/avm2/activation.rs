@@ -1496,34 +1496,31 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let value = self.pop_stack().null_check(self, None)?;
         let name_value = self.pop_stack();
 
-        let has_prop = match value {
-            Value::Object(obj) => {
-                if let Some(dictionary) = obj.as_dictionary_object()
-                    && let Some(name_object) = name_value.as_object()
-                {
-                    self.push_stack(dictionary.has_property_by_object(name_object));
+        let has_prop = if let Value::Object(obj) = value {
+            if let Some(dictionary) = obj.as_dictionary_object()
+                && let Some(name_object) = name_value.as_object()
+            {
+                self.push_stack(dictionary.has_property_by_object(name_object));
 
-                    return Ok(());
-                }
-
-                let name = name_value.coerce_to_string(self)?;
-                let multiname = Multiname::new(self.avm2().find_public_namespace(), name);
-
-                obj.has_property_via_in(self, &multiname)?
+                return Ok(());
             }
-            _ => {
-                let name = name_value.coerce_to_string(self)?;
-                let multiname = Multiname::new(self.avm2().find_public_namespace(), name);
 
-                if value.has_trait(self, &multiname) {
-                    true
-                } else if let Some(proto) = value.proto(self) {
-                    proto.has_property(&multiname)
-                } else {
-                    // This condition can't be met, since `Value::proto` always
-                    // returns `Some` for primitives)
-                    unreachable!()
-                }
+            let name = name_value.coerce_to_string(self)?;
+            let multiname = Multiname::new(self.avm2().find_public_namespace(), name);
+
+            obj.has_property_via_in(self, &multiname)?
+        } else {
+            let name = name_value.coerce_to_string(self)?;
+            let multiname = Multiname::new(self.avm2().find_public_namespace(), name);
+
+            if value.has_trait(self, &multiname) {
+                true
+            } else if let Some(proto) = value.proto(self) {
+                proto.has_property(&multiname)
+            } else {
+                // This condition can't be met, since `Value::proto` always
+                // returns `Some` for primitives)
+                unreachable!()
             }
         };
 

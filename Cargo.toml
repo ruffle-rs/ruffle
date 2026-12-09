@@ -147,6 +147,7 @@ needless_pass_by_ref_mut = "warn"
 elidable_lifetime_names = "warn"
 manual_is_variant_and = "warn"
 manual_let_else = "warn"
+single_match_else = "warn"
 
 # TODO Enable used_underscore_binding when false positives get fixed.
 

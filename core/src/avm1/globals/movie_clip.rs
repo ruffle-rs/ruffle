@@ -762,19 +762,19 @@ fn attach_movie<'gc>(
     activation: &mut Activation<'_, 'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let (export_name, new_instance_name, depth) = match &args.get(0..3) {
-        Some([export_name, new_instance_name, depth]) => (
-            export_name.coerce_to_string(activation)?,
-            new_instance_name.coerce_to_string(activation)?,
-            depth
-                .coerce_to_i32(activation)?
-                .wrapping_add(AVM_DEPTH_BIAS),
-        ),
-        _ => {
+    let (export_name, new_instance_name, depth) =
+        if let Some([export_name, new_instance_name, depth]) = &args.get(0..3) {
+            (
+                export_name.coerce_to_string(activation)?,
+                new_instance_name.coerce_to_string(activation)?,
+                depth
+                    .coerce_to_i32(activation)?
+                    .wrapping_add(AVM_DEPTH_BIAS),
+            )
+        } else {
             avm_error!(activation, "MovieClip.attachMovie: Too few parameters");
             return Ok(Value::Undefined);
-        }
-    };
+        };
     let init_object = args.get(3);
 
     // TODO: What is the derivation of this max value? It shows up a few times in the AVM...
@@ -808,20 +808,19 @@ fn create_empty_movie_clip<'gc>(
     activation: &mut Activation<'_, 'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let (new_instance_name, depth) = match &args.get(0..2) {
-        Some([new_instance_name, depth]) => (
+    let (new_instance_name, depth) = if let Some([new_instance_name, depth]) = &args.get(0..2) {
+        (
             new_instance_name.coerce_to_string(activation)?,
             depth
                 .coerce_to_i32(activation)?
                 .wrapping_add(AVM_DEPTH_BIAS),
-        ),
-        _ => {
-            avm_error!(
-                activation,
-                "MovieClip.createEmptyMovieClip: Too few parameters"
-            );
-            return Ok(Value::Undefined);
-        }
+        )
+    } else {
+        avm_error!(
+            activation,
+            "MovieClip.createEmptyMovieClip: Too few parameters"
+        );
+        return Ok(Value::Undefined);
     };
 
     // Create empty movie clip.
@@ -897,15 +896,14 @@ fn duplicate_movie_clip<'gc>(
     activation: &mut Activation<'_, 'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let name = match args.get(0) {
-        Some(name) => name.coerce_to_string(activation)?,
-        None => {
-            avm_error!(
-                activation,
-                "MovieClip.duplicateMovieClip: Too few parameters"
-            );
-            return Ok(Value::Undefined);
-        }
+    let name = if let Some(name) = args.get(0) {
+        name.coerce_to_string(activation)?
+    } else {
+        avm_error!(
+            activation,
+            "MovieClip.duplicateMovieClip: Too few parameters"
+        );
+        return Ok(Value::Undefined);
     };
     let depth = match args.get(1) {
         Some(depth) => depth.coerce_to_i32(activation)?,
