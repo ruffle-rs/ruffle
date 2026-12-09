@@ -2,8 +2,6 @@ mod deserialization;
 mod local_connection;
 mod serialization;
 
-const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
-
 /// Convert an AMF0 array length to AVM1's signed 32-bit representation.
 ///
 /// AMF0 lengths are unsigned, but AVM1 stores array lengths as an `i32`. Clamp
