@@ -297,8 +297,7 @@ impl<'gc> NetConnections<'gc> {
     pub fn is_connected(&self, handle: NetConnectionHandle) -> bool {
         self.connections
             .get(handle)
-            .map(|c| c.is_connected())
-            .unwrap_or_default()
+            .is_some_and(|c| c.is_connected())
     }
 
     pub fn get_connected_proxy_type(&self, handle: NetConnectionHandle) -> Option<&'static str> {

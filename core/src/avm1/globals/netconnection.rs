@@ -191,8 +191,7 @@ fn is_connected<'gc>(
     if let Some(net_connection) = NetConnection::cast(this.into()) {
         return Ok(net_connection
             .handle()
-            .map(|handle| activation.context.net_connections.is_connected(handle))
-            .unwrap_or_default()
+            .is_some_and(|handle| activation.context.net_connections.is_connected(handle))
             .into());
     }
     Ok(Value::Undefined)

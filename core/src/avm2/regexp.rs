@@ -120,8 +120,7 @@ impl<'gc> RegExp<'gc> {
         let cached = self
             .cached_text
             .as_ref()
-            .filter(|cached| AvmString::ptr_eq(&cached.text, &text))
-            .is_some();
+            .is_some_and(|cached| AvmString::ptr_eq(&cached.text, &text));
         if !cached {
             self.cached_text = Some(CachedText::new(text));
         }
