@@ -520,9 +520,10 @@ impl RenderBackend for WebCanvasRenderBackend {
         commands: CommandList,
         cache_entries: Vec<BitmapCacheEntry>,
     ) {
-        if !cache_entries.is_empty() {
-            panic!("Bitmap caching is unavailable on the canvas backend");
-        }
+        assert!(
+            cache_entries.is_empty(),
+            "Bitmap caching is unavailable on the canvas backend"
+        );
         self.begin_frame(clear);
         commands.execute(self);
     }

@@ -140,6 +140,7 @@ unused_lifetimes = "warn"
 ## Pedantic
 elidable_lifetime_names = "warn"
 enum_glob_use = "deny"
+manual_assert = "warn"
 manual_is_variant_and = "warn"
 manual_let_else = "warn"
 manual_string_new = "warn"

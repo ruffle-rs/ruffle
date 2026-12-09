@@ -391,9 +391,7 @@ impl NavigatorBackend for TestNavigatorBackend {
                         SocketEvent::Receive { expected } => {
                             match receiver.recv().await {
                                 Ok(val) => {
-                                    if expected != val {
-                                        panic!("Received data did not match expected data\nExpected: {expected:?}\nActual: {val:?}");
-                                    }
+                                    assert_eq!(expected, val, "Received data did not match expected data\nExpected: {expected:?}\nActual: {val:?}");
                                 }
                                 Err(_) => panic!("Expected client to send data, but connection was closed instead"),
                             }

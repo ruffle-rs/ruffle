@@ -366,9 +366,10 @@ impl<'gc> Timers<'gc> {
         // SANITY: Set a minimum interval so we don't spam too much.
         let interval = Duration::from_millis(interval.max(Self::MIN_INTERVAL) as u64);
 
-        if !self.remove_timer(timer) {
-            panic!("Changing delay of non-existent timer");
-        }
+        assert!(
+            self.remove_timer(timer),
+            "Changing delay of non-existent timer"
+        );
 
         timer.0.interval.set(interval);
         timer.0.key.set(TimerKey {

@@ -98,8 +98,9 @@ pub fn find_root_dir() -> PathBuf {
     let path: PathBuf = std::env::var_os("LOCAL_RUFFLE_TESTS_SWFS_DIR")
         .expect("LOCAL_RUFFLE_TESTS_SWFS_DIR not set")
         .into();
-    if !path.is_dir() {
-        panic!("LOCAL_RUFFLE_TESTS_SWFS_DIR is not a directory!");
-    }
+    assert!(
+        path.is_dir(),
+        "LOCAL_RUFFLE_TESTS_SWFS_DIR is not a directory!"
+    );
     path
 }
