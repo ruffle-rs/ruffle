@@ -7,7 +7,7 @@ use crate::avm2::e4x::{
 use crate::avm2::error::make_error_1089;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::script_object::ScriptObjectData;
-use crate::avm2::object::{Object, TObject};
+use crate::avm2::object::{Object, TObject, index_after};
 use crate::avm2::value::Value;
 use crate::avm2::{Error, Multiname, Namespace};
 use crate::string::AvmString;
@@ -21,6 +21,7 @@ use ruffle_macros::istr;
 use ruffle_wstr::WString;
 use std::cell::{Cell, Ref, RefMut};
 use std::fmt::{self, Debug};
+use std::num::NonZeroU32;
 
 use super::{ClassObject, XmlObject};
 
@@ -1007,14 +1008,12 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
-        if (last_index as usize) < self.0.children.borrow().len() {
-            return Ok(last_index + 1);
-        }
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
+        let length = self.0.children.borrow().len();
 
-        Ok(0)
+        Ok(index_after(last_index).filter(|next| next.get() as usize <= length))
     }
 
     fn get_enumerant_value(

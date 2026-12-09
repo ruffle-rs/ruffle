@@ -5,6 +5,7 @@ use crate::avm2::Error;
 use crate::avm2::Multiname;
 use crate::avm2::activation::Activation;
 use crate::avm2::object::TObject;
+use crate::avm2::object::index_after;
 use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::value::Value;
 use crate::string::StringContext;
@@ -12,6 +13,7 @@ use core::fmt;
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
+use std::num::NonZeroU32;
 
 /// An Object which represents a boxed QName.
 #[derive(Collect, Clone, Copy)]
@@ -87,10 +89,10 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
-        Ok(if last_index < 2 { last_index + 1 } else { 0 })
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
+        Ok(index_after(last_index).filter(|next| next.get() <= 2))
     }
 
     fn get_enumerant_value(

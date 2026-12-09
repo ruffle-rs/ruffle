@@ -30,6 +30,7 @@ use crate::tag_utils::SwfMovie;
 use gc_arena::Gc;
 use ruffle_macros::istr;
 use std::cell::Cell;
+use std::num::NonZeroU32;
 use swf::avm2::types::MethodFlags as AbcMethodFlags;
 
 /// Represents a single activation of a given AVM2 function or keyframe.
@@ -2418,11 +2419,11 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let cur_index = self.pop_stack().coerce_to_i32(self)?;
         let value = self.pop_stack();
 
-        if cur_index < 0 {
+        let Ok(cur_index) = u32::try_from(cur_index) else {
             self.push_stack(0);
 
             return Ok(());
-        }
+        };
 
         let object = match value {
             Value::Undefined | Value::Null => None,
@@ -2431,15 +2432,16 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         };
 
         if let Some(object) = object {
-            let next_index = object.get_next_enumerant(cur_index as u32, self)?;
+            let next_index = object.get_next_enumerant(NonZeroU32::new(cur_index), self)?;
 
-            self.push_stack(next_index);
+            self.push_stack(next_index.map_or(0, NonZeroU32::get));
         } else {
             self.push_stack(0);
         }
 
         Ok(())
     }
+
     fn op_has_next_2(
         &mut self,
         object_register: u32,
@@ -2447,13 +2449,13 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     ) -> Result<(), Error<'gc>> {
         let cur_index = self.local_register(index_register).coerce_to_i32(self)?;
 
-        if cur_index < 0 {
+        let Ok(cur_index) = u32::try_from(cur_index) else {
             self.push_stack(false);
 
             return Ok(());
-        }
+        };
 
-        let mut cur_index = cur_index as u32;
+        let mut cur_index = NonZeroU32::new(cur_index);
 
         let object_reg = self.local_register(object_register);
         let mut result_value = object_reg;
@@ -2461,34 +2463,33 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
         match object_reg {
             Value::Undefined | Value::Null => {
-                cur_index = 0;
+                cur_index = None;
             }
             Value::Object(obj) => {
                 object = obj.proto();
                 cur_index = obj.get_next_enumerant(cur_index, self)?;
             }
             value => {
-                let proto = value.proto(self);
-                if let Some(proto) = proto {
+                if let Some(proto) = value.proto(self) {
                     object = proto.proto();
                     cur_index = proto.get_next_enumerant(cur_index, self)?;
                 }
             }
         };
 
-        while let (Some(cur_object), 0) = (object, cur_index) {
+        while let (Some(cur_object), None) = (object, cur_index) {
             cur_index = cur_object.get_next_enumerant(cur_index, self)?;
             result_value = cur_object.into();
 
             object = cur_object.proto();
         }
 
-        if cur_index == 0 {
+        if cur_index.is_none() {
             result_value = Value::Null;
         }
 
-        self.push_stack(cur_index != 0);
-        self.set_local_register(index_register, cur_index);
+        self.push_stack(cur_index.is_some());
+        self.set_local_register(index_register, cur_index.map_or(0, NonZeroU32::get));
         self.set_local_register(object_register, result_value);
 
         Ok(())

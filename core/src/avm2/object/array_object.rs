@@ -15,6 +15,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::{Collect, Gc, GcWeak, Mutation, lock::RefLock};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::{Ref, RefMut};
+use std::num::NonZeroU32;
 
 /// A class instance allocator that allocates array objects.
 pub fn array_allocator<'gc>(
@@ -219,31 +220,30 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        mut last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
+        let last_index = last_index.map_or(0, NonZeroU32::get);
         let array = self.0.array.borrow();
-
         let array_length = array.length() as u32;
 
         // Array enumeration skips over holes.
         if let Some(index) = array.get_next_enumerant(last_index as usize) {
-            return Ok(index as u32);
+            return Ok(u32::try_from(index).ok().and_then(NonZeroU32::new));
         }
-
-        last_index = std::cmp::max(last_index, array_length);
 
         drop(array);
 
         // After enumerating all of the 'normal' array entries,
         // we enumerate all of the local properties stored on the
         // ScriptObject.
-        let index = self.base().get_next_enumerant(last_index - array_length);
-        if index != 0 {
-            return Ok(index + array_length);
-        }
+        let base_last_index = NonZeroU32::new(last_index.max(array_length) - array_length);
+        let index = self.base().get_next_enumerant(base_last_index);
 
-        Ok(0)
+        // TODO: Flash Player also enumerates the dynamic properties of very
+        // long sparse arrays, whose indices would not fit after the elements
+        // with the current approach.
+        Ok(index.and_then(|index| index.checked_add(array_length)))
     }
 
     fn get_enumerant_name(

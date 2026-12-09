@@ -18,6 +18,7 @@ use gc_arena::{Collect, Gc, GcWeak, Mutation, lock::Lock};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
 use ruffle_wstr::WString;
+use std::num::NonZeroU32;
 
 use super::xml_list_object::{E4XOrXml, XmlOrXmlListObject};
 
@@ -669,10 +670,15 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
-        Ok(if last_index == 0 { 1 } else { 0 })
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
+        let next_index = match last_index {
+            None => Some(NonZeroU32::MIN),
+            _ => None,
+        };
+
+        Ok(next_index)
     }
 
     fn get_enumerant_value(
