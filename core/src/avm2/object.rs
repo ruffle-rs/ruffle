@@ -574,6 +574,31 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         Value::from(self.into()).get_public_property(name, activation)
     }
 
+    /// Calls `f` with the name and value of every enumerant, in enumeration
+    /// order.
+    #[no_dynamic]
+    fn for_each_enumerant(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        f: impl FnMut(&mut Activation<'_, 'gc>, Value<'gc>, Value<'gc>) -> Result<(), Error<'gc>>,
+    ) -> Result<(), Error<'gc>> {
+        // `#[no_dynamic]` copies the signature to a forwarding body, where
+        // `mut f` would be unused.
+        let mut f = f;
+        let mut last_index = self.get_next_enumerant(0, activation)?;
+
+        while last_index != 0 {
+            let name = self.get_enumerant_name(last_index, activation)?;
+            let value = self.get_enumerant_value(last_index, activation)?;
+
+            f(activation, name, value)?;
+
+            last_index = self.get_next_enumerant(last_index, activation)?;
+        }
+
+        Ok(())
+    }
+
     /// Determine if a property is currently enumerable.
     ///
     /// Properties that do not exist are also not enumerable.

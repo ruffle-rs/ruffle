@@ -191,25 +191,18 @@ pub fn serialize_value<'gc>(
                 };
                 let mut dictionary_body = Vec::new();
 
-                let mut last_index = dictionary.get_next_enumerant(0, activation).unwrap();
-                while last_index != 0 {
-                    let name = dictionary
-                        .get_enumerant_name(last_index, activation)
-                        .unwrap();
-                    let value = dictionary
-                        .get_enumerant_value(last_index, activation)
-                        .unwrap();
+                dictionary
+                    .for_each_enumerant(activation, |activation, name, value| {
+                        // Serialize both name and value
+                        let name = get_or_create_value(activation, name, object_table, amf_version);
+                        let value =
+                            get_or_create_value(activation, value, object_table, amf_version);
 
-                    // Serialize both name and value
-                    let name = get_or_create_value(activation, name, object_table, amf_version);
-                    let value = get_or_create_value(activation, value, object_table, amf_version);
+                        dictionary_body.push(DictionaryEntry { key: name, value });
 
-                    dictionary_body.push(DictionaryEntry { key: name, value });
-
-                    last_index = dictionary
-                        .get_next_enumerant(last_index, activation)
-                        .unwrap();
-                }
+                        Ok(())
+                    })
+                    .unwrap();
 
                 AmfValue::Dictionary {
                     id,
@@ -334,12 +327,8 @@ pub fn recursive_serialize<'gc>(
         return Ok(());
     }
 
-    let mut last_index = obj.get_next_enumerant(0, activation)?;
-    while last_index != 0 {
-        let name = obj
-            .get_enumerant_name(last_index, activation)?
-            .coerce_to_string(activation)?;
-        let value = obj.get_enumerant_value(last_index, activation)?;
+    obj.for_each_enumerant(activation, |activation, name, value| {
+        let name = name.coerce_to_string(activation)?;
 
         // If the value is a `Function`, skip the entry.
         if value
@@ -352,9 +341,8 @@ pub fn recursive_serialize<'gc>(
             elements.push(elem);
         }
 
-        last_index = obj.get_next_enumerant(last_index, activation)?;
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 fn get_or_create_element<'gc>(
