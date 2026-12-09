@@ -1321,39 +1321,30 @@ impl<'gc> Value<'gc> {
         activation: &mut Activation<'_, 'gc>,
         multiname: &Multiname<'gc>,
     ) -> Result<bool, Error<'gc>> {
-        match self {
-            Value::Object(object) => {
-                match object.vtable().get_trait(multiname) {
-                    None => {
-                        if object.instance_class().is_sealed() {
-                            Ok(false)
-                        } else {
-                            object.delete_property_local(activation, multiname)
-                        }
-                    }
-                    _ => {
-                        // Similar to the get_property special case for XML/XMLList.
-                        if (object.as_xml_object().is_some()
-                            || object.as_xml_list_object().is_some())
-                            && multiname.contains_public_unnamed_namespace()
-                        {
-                            return object.delete_property_local(activation, multiname);
-                        }
-
-                        Ok(false)
-                    }
+        if let Value::Object(object) = self {
+            if object.vtable().get_trait(multiname).is_some() {
+                // Similar to the get_property special case for XML/XMLList.
+                if (object.as_xml_object().is_some() || object.as_xml_list_object().is_some())
+                    && multiname.contains_public_unnamed_namespace()
+                {
+                    return object.delete_property_local(activation, multiname);
                 }
-            }
-            _ => {
-                let instance_class = self.instance_class(activation);
 
-                Err(error::make_reference_error(
-                    activation,
-                    error::ReferenceErrorCode::InvalidDelete,
-                    multiname,
-                    instance_class,
-                ))
+                Ok(false)
+            } else if object.instance_class().is_sealed() {
+                Ok(false)
+            } else {
+                object.delete_property_local(activation, multiname)
             }
+        } else {
+            let instance_class = self.instance_class(activation);
+
+            Err(error::make_reference_error(
+                activation,
+                error::ReferenceErrorCode::InvalidDelete,
+                multiname,
+                instance_class,
+            ))
         }
     }
 

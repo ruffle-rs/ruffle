@@ -459,15 +459,12 @@ impl OpenDialog {
                     .align
                     .map(|a| (a, self.options.player.force_align.unwrap_or_default()));
                 self.align.ui(ui, &mut align, locale);
-                match align {
-                    Some((align, force)) => {
-                        self.options.player.align = Some(align);
-                        self.options.player.force_align = Some(force);
-                    }
-                    None => {
-                        self.options.player.align = None;
-                        self.options.player.force_align = None;
-                    }
+                if let Some((align, force)) = align {
+                    self.options.player.align = Some(align);
+                    self.options.player.force_align = Some(force);
+                } else {
+                    self.options.player.align = None;
+                    self.options.player.force_align = None;
                 }
                 ui.end_row();
 
@@ -478,15 +475,12 @@ impl OpenDialog {
                     .scale
                     .map(|a| (a, self.options.player.force_scale.unwrap_or_default()));
                 self.scale_mode.ui(ui, &mut scale_mode, locale);
-                match scale_mode {
-                    Some((scale, force)) => {
-                        self.options.player.scale = Some(scale);
-                        self.options.player.force_scale = Some(force);
-                    }
-                    None => {
-                        self.options.player.scale = None;
-                        self.options.player.force_scale = None;
-                    }
+                if let Some((scale, force)) = scale_mode {
+                    self.options.player.scale = Some(scale);
+                    self.options.player.force_scale = Some(force);
+                } else {
+                    self.options.player.scale = None;
+                    self.options.player.force_scale = None;
                 }
                 ui.end_row();
 

@@ -623,19 +623,18 @@ impl SuccessResponse for WebResponseWrapper {
 
     #[expect(clippy::await_holding_refcell_ref)]
     fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
-        let body_stream = match &self.body_stream {
-            Some(body_stream) => body_stream.clone(),
-            None => {
-                let Some(body) = self.response.body() else {
-                    return Box::pin(async move { Ok(None) });
-                };
+        let body_stream = if let Some(body_stream) = &self.body_stream {
+            body_stream.clone()
+        } else {
+            let Some(body) = self.response.body() else {
+                return Box::pin(async move { Ok(None) });
+            };
 
-                let body_stream = ReadableStream::from_raw(body.unchecked_into());
+            let body_stream = ReadableStream::from_raw(body.unchecked_into());
 
-                self.body_stream
-                    .insert(Rc::new(RefCell::new(body_stream)))
-                    .clone()
-            }
+            self.body_stream
+                .insert(Rc::new(RefCell::new(body_stream)))
+                .clone()
         };
 
         Box::pin(async move {

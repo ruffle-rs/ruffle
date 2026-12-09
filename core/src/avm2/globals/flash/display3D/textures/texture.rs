@@ -31,34 +31,31 @@ pub fn do_copy<'gc>(
 
     // FIXME - see if we can avoid this intermediate BitmapData, and copy
     // directly from a buffer to the target GPU texture
-    let bitmap_data = match texture.original_format() {
-        Context3DTextureFormat::Bgra => {
-            let width = texture.handle().width();
-            let height = texture.handle().height();
+    let bitmap_data = if let Context3DTextureFormat::Bgra = texture.original_format() {
+        let width = texture.handle().width();
+        let height = texture.handle().height();
 
-            let bytearray = data.as_bytearray().unwrap();
+        let bytearray = data.as_bytearray().unwrap();
 
-            let colors: Vec<_> = bytearray
-                .read_at((4 * width * height) as usize, byte_array_offset as usize)
-                .expect("Failed to read")
-                .as_chunks::<4>()
-                .0
-                .iter()
-                .map(|chunk| {
-                    // The ByteArray is in BGRA format. FIXME - should this be premultiplied?
-                    Color::rgba(chunk[2], chunk[1], chunk[0], chunk[3])
-                })
-                .collect();
+        let colors: Vec<_> = bytearray
+            .read_at((4 * width * height) as usize, byte_array_offset as usize)
+            .expect("Failed to read")
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|chunk| {
+                // The ByteArray is in BGRA format. FIXME - should this be premultiplied?
+                Color::rgba(chunk[2], chunk[1], chunk[0], chunk[3])
+            })
+            .collect();
 
-            BitmapData::new_with_pixels(activation.context.gc_context, width, height, true, colors)
-        }
-        _ => {
-            tracing::warn!(
-                "uploadFromByteArray with unsupported format: {:?}",
-                texture.original_format()
-            );
-            return Ok(());
-        }
+        BitmapData::new_with_pixels(activation.context.gc_context, width, height, true, colors)
+    } else {
+        tracing::warn!(
+            "uploadFromByteArray with unsupported format: {:?}",
+            texture.original_format()
+        );
+        return Ok(());
     };
     texture.context3d().copy_bitmapdata_to_texture(
         &bitmap_data.sync(activation.context.renderer).borrow(),

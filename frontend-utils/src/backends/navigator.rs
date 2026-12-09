@@ -443,14 +443,11 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                     } else {
                         // Receiver is empty and there's no pending data,
                         // we may block here and wait for new data.
-                        match receiver.recv().await {
-                            Ok(val) => {
-                                pending_write.extend(val);
-                            }
-                            Err(_) => {
-                                // Ignore the error here, it will be
-                                // reported again in try_recv.
-                            }
+                        if let Ok(val) = receiver.recv().await {
+                            pending_write.extend(val);
+                        } else {
+                            // Ignore the error here, it will be
+                            // reported again in try_recv.
                         }
                     }
                 }

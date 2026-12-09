@@ -274,17 +274,14 @@ impl<'a> CssStream<'a> {
                     Some(COLON) => {
                         self.pos = value_start;
                         let possible_value = self.consume_until_any(&[NEWLINE, RETURN]);
-                        match self.peek() {
-                            Some(NEWLINE | RETURN) => {
-                                self.pos += 1;
-                                result.insert(name, possible_value);
-                                continue 'main;
-                            }
-                            _ => {
-                                self.pos = value_start;
-                                value = self.consume_until_any(&[SEMI_COLON, CLOSE_BLOCK]);
-                                continue;
-                            }
+                        if let Some(NEWLINE | RETURN) = self.peek() {
+                            self.pos += 1;
+                            result.insert(name, possible_value);
+                            continue 'main;
+                        } else {
+                            self.pos = value_start;
+                            value = self.consume_until_any(&[SEMI_COLON, CLOSE_BLOCK]);
+                            continue;
                         }
                     }
                     Some(SEMI_COLON) => {

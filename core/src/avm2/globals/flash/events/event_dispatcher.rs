@@ -14,14 +14,13 @@ fn dispatch_list<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Object<'gc>,
 ) -> Result<Object<'gc>, Error<'gc>> {
-    match this.get_slot(slots::DISPATCH_LIST) {
-        Value::Object(o) => Ok(o),
-        _ => {
-            let dispatch_list = DispatchObject::empty_list(activation);
-            this.set_slot(slots::DISPATCH_LIST, dispatch_list.into(), activation)?;
+    if let Value::Object(o) = this.get_slot(slots::DISPATCH_LIST) {
+        Ok(o)
+    } else {
+        let dispatch_list = DispatchObject::empty_list(activation);
+        this.set_slot(slots::DISPATCH_LIST, dispatch_list.into(), activation)?;
 
-            Ok(dispatch_list)
-        }
+        Ok(dispatch_list)
     }
 }
 
