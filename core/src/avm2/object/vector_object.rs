@@ -308,14 +308,13 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         if self.0.vector.borrow().length() as u32 >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            Ok((index - 1).into())
         } else {
             Ok(Value::Null)
         }

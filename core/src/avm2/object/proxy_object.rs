@@ -163,21 +163,21 @@ impl<'gc> TObject<'gc> for ProxyObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let self_val = Value::from(self);
 
-        self_val.call_method(proxy_methods::NEXT_NAME, &[index.into()], activation)
+        self_val.call_method(proxy_methods::NEXT_NAME, &[index.get().into()], activation)
     }
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let self_val = Value::from(self);
 
-        self_val.call_method(proxy_methods::NEXT_VALUE, &[index.into()], activation)
+        self_val.call_method(proxy_methods::NEXT_VALUE, &[index.get().into()], activation)
     }
 }

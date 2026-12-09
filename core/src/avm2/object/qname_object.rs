@@ -97,9 +97,11 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
         Ok(match index {
             1 => self.local_name(activation.strings()).into(),
@@ -113,9 +115,11 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
         Ok(match index {
             1 => istr!("uri").into(),

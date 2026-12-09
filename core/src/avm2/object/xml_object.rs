@@ -683,9 +683,11 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         if index == 1 {
             Ok(self.into())
         } else {
@@ -695,9 +697,11 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         if index == 1 {
             Ok(0.into())
         } else {

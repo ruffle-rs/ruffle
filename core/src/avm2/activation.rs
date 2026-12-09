@@ -2499,11 +2499,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let cur_index = self.pop_stack().coerce_to_i32(self)?;
         let value = self.pop_stack();
 
-        if cur_index <= 0 {
+        let index = u32::try_from(cur_index).ok().and_then(NonZeroU32::new);
+        let Some(index) = index else {
             self.push_stack(Value::Null);
 
             return Ok(());
-        }
+        };
 
         let object = match value.null_check(self, None)? {
             Value::Object(obj) => obj,
@@ -2512,7 +2513,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 .expect("Primitives always have a prototype"),
         };
 
-        let name = object.get_enumerant_name(cur_index as u32, self)?;
+        let name = object.get_enumerant_name(index, self)?;
         self.push_stack(name);
 
         Ok(())
@@ -2522,11 +2523,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let cur_index = self.pop_stack().coerce_to_i32(self)?;
         let value = self.pop_stack();
 
-        if cur_index <= 0 {
+        let index = u32::try_from(cur_index).ok().and_then(NonZeroU32::new);
+        let Some(index) = index else {
             self.push_stack(Value::Undefined);
 
             return Ok(());
-        }
+        };
 
         let object = match value.null_check(self, None)? {
             Value::Object(obj) => obj,
@@ -2535,7 +2537,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 .expect("Primitives always have a prototype"),
         };
 
-        let value = object.get_enumerant_value(cur_index as u32, self)?;
+        let value = object.get_enumerant_value(index, self)?;
         self.push_stack(value);
 
         Ok(())

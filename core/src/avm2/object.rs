@@ -540,13 +540,12 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
 
     /// Retrieve a given enumerable name by index.
     ///
-    /// Enumerants are listed by index, starting from zero and iterated via
+    /// Enumerants are listed by index, starting from 1 and iterated via
     /// `get_next_enumerant`. Only enumerants returned by that function are
-    /// valid here. A value of `None` indicates that no enumerant with that
-    /// index exists.
+    /// valid here. `null` indicates that no enumerant with that index exists.
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let base = self.base();
@@ -560,7 +559,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// of enumerants are also valid local names in the public namespace.
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let name = self
@@ -585,8 +584,8 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         let mut last_index = None;
 
         while let Some(index) = self.get_next_enumerant(last_index, activation)? {
-            let name = self.get_enumerant_name(index.get(), activation)?;
-            let value = self.get_enumerant_value(index.get(), activation)?;
+            let name = self.get_enumerant_name(index, activation)?;
+            let value = self.get_enumerant_value(index, activation)?;
 
             f(activation, name, value)?;
 

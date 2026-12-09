@@ -311,8 +311,10 @@ impl<'gc> ScriptObjectWrapper<'gc> {
         u32::try_from(next).ok().and_then(NonZeroU32::new)
     }
 
-    pub fn get_enumerant_name(self, index: u32) -> Option<Value<'gc>> {
-        self.values().key_at(index as usize).map(|key| match key {
+    pub fn get_enumerant_name(self, index: NonZeroU32) -> Option<Value<'gc>> {
+        let index = index.get() as usize;
+
+        self.values().key_at(index).map(|key| match key {
             DynamicKey::String(name) => Value::String(*name),
             DynamicKey::Object(obj) => Value::Object(*obj),
             DynamicKey::Uint(val) => Value::Number(*val as f64),
