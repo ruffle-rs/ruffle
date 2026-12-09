@@ -130,7 +130,7 @@ impl<'gc> StreamManager<'gc> {
     pub fn tick(context: &mut UpdateContext<'gc>, dt: FloatDuration) {
         let streams = context.stream_manager.active_streams.clone();
         for stream in streams {
-            stream.tick(context, dt)
+            stream.tick(context, dt);
         }
     }
 }
@@ -963,7 +963,7 @@ impl<'gc> NetStream<'gc> {
                             Ok(new_handle) => {
                                 match &mut *source.stream_type.borrow_mut() {
                                     Some(NetStreamType::Flv { video_stream, .. }) => {
-                                        *video_stream = Some(new_handle)
+                                        *video_stream = Some(new_handle);
                                     }
                                     _ => unreachable!(),
                                 }
@@ -1032,7 +1032,7 @@ impl<'gc> NetStream<'gc> {
                 }
             }
             (_, _, FlvVideoPacket::CommandFrame(_command)) => {
-                tracing::warn!("Stub: FLV command frame processing")
+                tracing::warn!("Stub: FLV command frame processing");
             }
             (Some(video_handle), _, FlvVideoPacket::AvcSequenceHeader(data)) => {
                 match context
@@ -1077,16 +1077,16 @@ impl<'gc> NetStream<'gc> {
                 }
             }
             (_, _, FlvVideoPacket::AvcEndOfSequence) => {
-                tracing::warn!("Stub: FLV AVC/H.264 End of Sequence processing")
+                tracing::warn!("Stub: FLV AVC/H.264 End of Sequence processing");
             }
             (_, None, _) => {
                 tracing::error!(
                     "FLV video tag has invalid codec id {}",
                     video_data.codec_id as u8
-                )
+                );
             }
             (None, _, _) => {
-                tracing::error!("No video handle")
+                tracing::error!("No video handle");
             }
         }
 
@@ -1130,7 +1130,7 @@ impl<'gc> NetStream<'gc> {
                                 (b"width", FlvValue::Number(val)) => width = Some(val),
                                 (b"height", FlvValue::Number(val)) => height = Some(val),
                                 (b"videocodecid", FlvValue::Number(val)) => {
-                                    video_codec_id = Some(val)
+                                    video_codec_id = Some(val);
                                 }
                                 (b"framerate", FlvValue::Number(val)) => frame_rate = Some(val),
                                 (b"duration", FlvValue::Number(val)) => duration = Some(val),
@@ -1168,12 +1168,12 @@ impl<'gc> NetStream<'gc> {
                 ) {
                     Ok(stream_handle) => match &mut *source.stream_type.borrow_mut() {
                         Some(NetStreamType::Flv { video_stream, .. }) => {
-                            *video_stream = Some(stream_handle)
+                            *video_stream = Some(stream_handle);
                         }
                         _ => unreachable!(),
                     },
                     Err(e) => {
-                        tracing::error!("Got error when registering FLV video stream: {}", e)
+                        tracing::error!("Got error when registering FLV video stream: {}", e);
                     }
                 }
             } else {
@@ -1260,13 +1260,13 @@ impl<'gc> NetStream<'gc> {
                         }
                     }
                     FlvTagData::Video(video_data) if !is_lookahead_tag => {
-                        self.flv_video_tag(context, &slice, video_data, tag_needs_preloading)
+                        self.flv_video_tag(context, &slice, video_data, tag_needs_preloading);
                     }
                     FlvTagData::Script(script_data) if !is_lookahead_tag => {
                         self.flv_script_tag(context, script_data, tag_needs_preloading);
                     }
                     FlvTagData::Invalid(e) => {
-                        tracing::error!("FLV data parsing failed: {}", e)
+                        tracing::error!("FLV data parsing failed: {}", e);
                     }
                     FlvTagData::Video(_) | FlvTagData::Script(_) => {}
                 }

@@ -684,7 +684,7 @@ impl<'gc> DisplayObjectBase<'gc> {
     /// You should almost always use `DisplayObject.set_parent` instead, which
     /// properly handles 'orphan' movie clips
     fn set_parent_ignoring_orphan_list(this: &Write<Self>, parent: Option<DisplayObject<'gc>>) {
-        unlock!(this, Self, parent).set(parent)
+        unlock!(this, Self, parent).set(parent);
     }
 
     fn avm1_removed(&self) -> bool {
@@ -930,7 +930,7 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     pub fn set_has_matrix3d_stub(&self, value: bool) {
-        self.set_flag(DisplayObjectFlags::HAS_MATRIX3D_STUB, value)
+        self.set_flag(DisplayObjectFlags::HAS_MATRIX3D_STUB, value);
     }
 }
 
@@ -1141,7 +1141,7 @@ pub fn render_base<'gc>(
                     true,
                     PixelSnapping::Always, // cacheAsBitmap forces pixel snapping
                     region,
-                )
+                );
             },
             &options,
         );
@@ -1360,7 +1360,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn set_depth(self, depth: Depth) {
-        self.base().set_depth(depth)
+        self.base().set_depth(depth);
     }
 
     /// The untransformed inherent bounding box of this object.
@@ -1488,7 +1488,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn set_place_frame(self, frame: u16) {
-        self.base().set_place_frame(frame)
+        self.base().set_place_frame(frame);
     }
 
     /// Sets the matrix of this object.
@@ -1503,7 +1503,7 @@ pub trait TDisplayObject<'gc>:
     /// It is the callers responsibility to do so.
     #[no_dynamic]
     fn set_color_transform(self, color_transform: ColorTransform) {
-        self.base().set_color_transform(color_transform)
+        self.base().set_color_transform(color_transform);
     }
 
     /// Sets the perspective projection of this object.
@@ -1877,7 +1877,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn set_name(self, mc: &Mutation<'gc>, name: AvmString<'gc>) {
-        DisplayObjectBase::set_name(Gc::write(mc, self.base()), name)
+        DisplayObjectBase::set_name(Gc::write(mc, self.base()), name);
     }
 
     fn filters(self) -> Ref<'gc, [Filter]> {
@@ -2109,7 +2109,7 @@ pub trait TDisplayObject<'gc>:
     #[no_dynamic]
     // Sets whether this object has been removed. Only applies to AVM1
     fn set_avm1_removed(self, value: bool) {
-        self.base().set_avm1_removed(value)
+        self.base().set_avm1_removed(value);
     }
 
     #[no_dynamic]
@@ -2120,7 +2120,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn set_avm1_pending_removal(self, value: bool) {
-        self.base().set_avm1_pending_removal(value)
+        self.base().set_avm1_pending_removal(value);
     }
 
     /// Whether this display object is visible.
@@ -2257,7 +2257,7 @@ pub trait TDisplayObject<'gc>:
     /// When this flag is set, changes from SWF `PlaceObject` tags are ignored.
     #[no_dynamic]
     fn set_transformed_by_script(self, value: bool) {
-        self.base().set_transformed_by_script(value)
+        self.base().set_transformed_by_script(value);
     }
 
     /// Whether this display object prefers to be cached into a bitmap rendering.
@@ -2278,7 +2278,7 @@ pub trait TDisplayObject<'gc>:
     /// Note that the object will still be bitmap cached if a filter is active.
     #[no_dynamic]
     fn set_bitmap_cached_preference(self, value: bool) {
-        self.base().set_bitmap_cached_preference(value)
+        self.base().set_bitmap_cached_preference(value);
     }
 
     /// Whether this display object has a scroll rectangle applied.
@@ -2290,7 +2290,7 @@ pub trait TDisplayObject<'gc>:
     /// Sets whether this display object has a scroll rectangle applied.
     #[no_dynamic]
     fn set_has_scroll_rect(self, value: bool) {
-        self.base().set_has_scroll_rect(value)
+        self.base().set_has_scroll_rect(value);
     }
 
     /// Whether this display object has been created by ActionScript 1/2.
@@ -2317,7 +2317,7 @@ pub trait TDisplayObject<'gc>:
     /// ignored.
     #[no_dynamic]
     fn set_placed_by_avm2_script(self, value: bool) {
-        self.base().set_placed_by_avm2_script(value)
+        self.base().set_placed_by_avm2_script(value);
     }
 
     /// Whether this display object is being removed by `removeChild`,
@@ -2329,7 +2329,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn set_being_removed_by_avm2(self, value: bool) {
-        self.base().set_being_removed_by_avm2(value)
+        self.base().set_being_removed_by_avm2(value);
     }
 
     #[no_dynamic]
@@ -2517,11 +2517,11 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn render(self, context: &mut RenderContext<'_, 'gc>) {
-        self.render_with_options(context, Default::default())
+        self.render_with_options(context, Default::default());
     }
 
     fn render_with_options(self, context: &mut RenderContext<'_, 'gc>, options: RenderOptions) {
-        render_base(self.into(), context, options)
+        render_base(self.into(), context, options);
     }
 
     fn avm1_unload(self, context: &mut UpdateContext<'gc>) {

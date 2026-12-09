@@ -14,8 +14,8 @@ impl<'a> BookmarksWriter<'a> {
     fn with_underlying_table(&mut self, fun: impl FnOnce(&mut Bookmarks, &mut ArrayOfTables)) {
         self.0.edit(|values, toml_document| {
             let table = toml_document.get_or_create_array_of_tables("bookmark");
-            fun(values, table)
-        })
+            fun(values, table);
+        });
     }
 
     fn with_bookmark_table(&mut self, index: usize, fun: impl FnOnce(&mut Bookmarks, &mut Table)) {
@@ -23,8 +23,8 @@ impl<'a> BookmarksWriter<'a> {
             let table = array_of_tables
                 .get_mut(index)
                 .expect("invalid bookmark index");
-            fun(values, table)
-        })
+            fun(values, table);
+        });
     }
 
     pub fn add(&mut self, bookmark: Bookmark) {
@@ -38,7 +38,7 @@ impl<'a> BookmarksWriter<'a> {
             bookmark_table["name"] = value(&bookmark.name);
             table.push(bookmark_table);
             values.push(bookmark);
-        })
+        });
     }
 
     pub fn set_content_descriptor(&mut self, index: usize, content_descriptor: ContentDescriptor) {
@@ -49,21 +49,21 @@ impl<'a> BookmarksWriter<'a> {
                 table["dir"] = value(&*dir.to_string_lossy());
             }
             values[index].content_descriptor = content_descriptor;
-        })
+        });
     }
 
     pub fn set_name(&mut self, index: usize, name: String) {
         self.with_bookmark_table(index, |values, table| {
             table["name"] = value(&name);
             values[index].name = name;
-        })
+        });
     }
 
     pub fn remove(&mut self, index: usize) {
         self.with_underlying_table(|values, table| {
             table.remove(index);
             values.remove(index);
-        })
+        });
     }
 }
 
@@ -85,7 +85,7 @@ mod tests {
                         Url::parse("file:///home/user/example.swf").unwrap(),
                     ),
                     name: "example.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///home/user/example.swf\"\nname = \"example.swf\"\n",
         );
@@ -97,7 +97,7 @@ mod tests {
                         Url::parse("file:///home/user/another_file.swf").unwrap(),
                     ),
                     name: "another_file.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///home/user/example.swf\"\n\n[[bookmark]]\nurl = \"file:///home/user/another_file.swf\"\nname = \"another_file.swf\"\n",
         );
@@ -118,7 +118,7 @@ mod tests {
                     ContentDescriptor::new_remote(
                         Url::parse("https://ruffle.rs/logo-anim.swf").unwrap(),
                     ),
-                )
+                );
             },
             "[[bookmark]]\nurl = \"https://ruffle.rs/logo-anim.swf\"\nname = \"example.swf\"\n",
         );
@@ -155,7 +155,7 @@ mod tests {
                         Url::parse("file:///test.swf").unwrap(),
                     ),
                     name: "test.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///test.swf\"\nname = \"test.swf\"\n",
         );
@@ -168,7 +168,7 @@ mod tests {
                         Url::parse("file:///test.swf").unwrap(),
                     ),
                     name: "test.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///test.swf\"\nname = \"test.swf\"\n",
         );
@@ -186,7 +186,7 @@ mod tests {
                         root_content_path: Some(std::path::PathBuf::from("/home/user")),
                     },
                     name: "example.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///home/user/example.swf\"\ndir = \"/home/user\"\nname = \"example.swf\"\n",
         );
@@ -199,7 +199,7 @@ mod tests {
                         root_content_path: Some(std::path::PathBuf::from("/home/user")),
                     },
                     name: "another_file.swf".to_string(),
-                })
+                });
             },
             "[[bookmark]]\nurl = \"file:///home/user/example.swf\"\ndir = \"/home/user\"\n\n[[bookmark]]\nurl = \"file:///home/user/another_file.swf\"\ndir = \"/home/user\"\nname = \"another_file.swf\"\n",
         );

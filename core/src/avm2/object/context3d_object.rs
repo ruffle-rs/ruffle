@@ -82,7 +82,7 @@ impl<'gc> Context3DObject<'gc> {
                 depth_and_stencil,
                 wants_best_resolution,
                 wants_best_resolution_on_browser_zoom,
-            })
+            });
         });
     }
 
@@ -160,7 +160,7 @@ impl<'gc> Context3DObject<'gc> {
                 data,
                 start_vertex,
                 data32_per_vertex,
-            })
+            });
         });
     }
 
@@ -176,7 +176,7 @@ impl<'gc> Context3DObject<'gc> {
                 buffer: &mut *handle,
                 data,
                 start_offset,
-            })
+            });
         });
     }
 
@@ -191,7 +191,7 @@ impl<'gc> Context3DObject<'gc> {
                 index,
                 buffer: buffer.map(|(b, format)| (b.handle(), format)),
                 buffer_offset,
-            })
+            });
         });
     }
 
@@ -237,7 +237,7 @@ impl<'gc> Context3DObject<'gc> {
                 index_buffer: &*handle,
                 first_index: first_index as usize,
                 num_triangles: num_triangles as isize,
-            })
+            });
         });
     }
 
@@ -252,7 +252,7 @@ impl<'gc> Context3DObject<'gc> {
                 program_type,
                 first_register,
                 matrix_raw_data_column_major,
-            })
+            });
         });
     }
 
@@ -269,7 +269,7 @@ impl<'gc> Context3DObject<'gc> {
             ctx.process_command(Context3DCommand::SetBlendFactors {
                 source_factor,
                 destination_factor,
-            })
+            });
         });
     }
 
@@ -286,7 +286,7 @@ impl<'gc> Context3DObject<'gc> {
                 enable_depth_and_stencil,
                 anti_alias,
                 surface_selector,
-            })
+            });
         });
     }
 
@@ -295,7 +295,7 @@ impl<'gc> Context3DObject<'gc> {
     }
 
     pub fn present(self) {
-        self.with_context_3d(|ctx| ctx.present())
+        self.with_context_3d(|ctx| ctx.present());
     }
 
     // Renders our finalized frame to the screen, as part of the Ruffle rendering process.
@@ -337,7 +337,7 @@ impl<'gc> Context3DObject<'gc> {
                 depth,
                 stencil,
                 mask,
-            })
+            });
         });
     }
 
@@ -370,7 +370,7 @@ impl<'gc> Context3DObject<'gc> {
                 source_height: source.height(),
                 dest,
                 layer,
-            })
+            });
         });
     }
 
@@ -383,7 +383,7 @@ impl<'gc> Context3DObject<'gc> {
                 source_height: dest.height(),
                 dest,
                 layer,
-            })
+            });
         });
     }
 
@@ -393,7 +393,7 @@ impl<'gc> Context3DObject<'gc> {
                 sampler,
                 texture,
                 cube,
-            })
+            });
         });
     }
 
@@ -404,7 +404,7 @@ impl<'gc> Context3DObject<'gc> {
                 green,
                 blue,
                 alpha,
-            })
+            });
         });
     }
 
@@ -413,7 +413,7 @@ impl<'gc> Context3DObject<'gc> {
             ctx.process_command(Context3DCommand::SetDepthTest {
                 depth_mask,
                 pass_compare_mode,
-            })
+            });
         });
     }
 
@@ -453,13 +453,13 @@ impl<'gc> Context3DObject<'gc> {
                 sampler,
                 wrap,
                 filter,
-            })
+            });
         });
     }
 
     pub(crate) fn set_scissor_rectangle(self, rect: Option<Rectangle<Twips>>) {
         self.with_context_3d(|ctx| {
-            ctx.process_command(Context3DCommand::SetScissorRectangle { rect })
+            ctx.process_command(Context3DCommand::SetScissorRectangle { rect });
         });
     }
 
@@ -478,7 +478,7 @@ impl<'gc> Context3DObject<'gc> {
                 on_both_pass,
                 on_depth_fail,
                 on_depth_pass_stencil_fail,
-            })
+            });
         });
     }
 
@@ -493,7 +493,7 @@ impl<'gc> Context3DObject<'gc> {
                 reference_value,
                 read_mask,
                 write_mask,
-            })
+            });
         });
     }
 }

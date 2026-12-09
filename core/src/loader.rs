@@ -499,7 +499,7 @@ impl<'gc> LoadManager<'gc> {
                 && let Some(movie) = target_clip.as_movie_clip()
                 && movie.try_fire_loaderinfo_events(context)
             {
-                context.load_manager.remove_loader(handle)
+                context.load_manager.remove_loader(handle);
             }
         }
     }
@@ -1747,7 +1747,7 @@ impl<'gc> MovieLoader<'gc> {
                 ..
             }) => {
                 *loader_status = LoaderStatus::Parsing;
-                *old = Some(movie)
+                *old = Some(movie);
             }
             _ => unreachable!(),
         };
@@ -1965,7 +1965,7 @@ impl<'gc> MovieLoader<'gc> {
                                     }
                                 }),
                                 data: bitmap_obj,
-                            })
+                            });
                         }),
                         data: bitmap_dobj,
                     });

@@ -59,7 +59,7 @@ impl<T> DocumentHolder<T> {
     /// - Only edit the toml **as little as is required** for the given change
     /// - Ensure that the toml and values are kept in sync, such that reading the toml again provides the same values
     pub fn edit(&mut self, fun: impl FnOnce(&mut T, &mut DocumentMut)) {
-        fun(&mut self.inner, &mut self.toml_document)
+        fun(&mut self.inner, &mut self.toml_document);
     }
 
     /// Takes the saved values from this DocumentHolder, discarding the document.
@@ -153,7 +153,7 @@ impl<'a> ParseContext<'a> {
             expected,
             actual,
             path: self.path(),
-        })
+        });
     }
 
     /// Emits an unsupported value warning.
@@ -161,7 +161,7 @@ impl<'a> ParseContext<'a> {
         self.warnings.push(ParseWarning::UnsupportedValue {
             value,
             path: self.path(),
-        })
+        });
     }
 }
 
@@ -216,7 +216,7 @@ pub trait ReadExt<'a> {
         cx.push_key(key);
         if let Some(str) = self.get_impl(key).and_then(|item| item.as_str_or_warn(cx)) {
             if let Ok(value) = str.parse::<T>() {
-                result = Some(value)
+                result = Some(value);
             } else {
                 cx.unsupported_value(str.to_owned());
             }
@@ -259,7 +259,7 @@ pub trait ReadExt<'a> {
             if let Some(float) = item.as_float() {
                 result = Some(float);
             } else if let Some(integer) = item.as_integer() {
-                result = Some(integer as f64)
+                result = Some(integer as f64);
             } else {
                 cx.unexpected_type("float or integer", item.type_name());
             }

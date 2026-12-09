@@ -54,7 +54,7 @@ impl<'gc> SocketObject<'gc> {
     }
 
     pub fn set_endian(self, endian: Endian) {
-        self.0.endian.set(endian)
+        self.0.endian.set(endian);
     }
 
     pub fn object_encoding(self) -> ObjectEncoding {
@@ -62,7 +62,7 @@ impl<'gc> SocketObject<'gc> {
     }
 
     pub fn set_object_encoding(self, object_encoding: ObjectEncoding) {
-        self.0.object_encoding.set(object_encoding)
+        self.0.object_encoding.set(object_encoding);
     }
 
     pub fn timeout(self) -> u32 {
@@ -105,7 +105,7 @@ impl<'gc> SocketObject<'gc> {
     }
 
     pub fn write_bytes(self, bytes: &[u8]) {
-        self.0.write_buffer.borrow_mut().extend_from_slice(bytes)
+        self.0.write_buffer.borrow_mut().extend_from_slice(bytes);
     }
 
     pub fn read_boolean(self) -> Result<bool, ByteArrayError> {
@@ -113,7 +113,7 @@ impl<'gc> SocketObject<'gc> {
     }
 
     pub fn write_boolean(self, val: bool) {
-        self.write_bytes(&[val as u8; 1])
+        self.write_bytes(&[val as u8; 1]);
     }
 
     /// Same as `read_bytes`, but:

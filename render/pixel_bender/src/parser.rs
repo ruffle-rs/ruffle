@@ -390,7 +390,7 @@ fn read_src_reg(val: u32, size: u8) -> PixelBenderReg {
     let swizzle = val >> 16;
     let mut channels = Vec::new();
     for i in 0..size {
-        channels.push(CHANNELS[((swizzle >> (6 - i * 2)) & 3) as usize])
+        channels.push(CHANNELS[((swizzle >> (6 - i * 2)) & 3) as usize]);
     }
 
     let kind = if val & 0x8000 != 0 {
@@ -526,7 +526,7 @@ fn read_op<R: Read>(
                 reg: dst_reg,
                 name,
                 metadata: Vec::new(),
-            })
+            });
         }
         Opcode::PBJParamTexture => {
             let index = data.read_u8()?;
@@ -579,13 +579,13 @@ fn read_op<R: Read>(
                     let val = read_float(data)?;
                     shader
                         .operations
-                        .push(Operation::LoadFloat { dst: dst_reg, val })
+                        .push(Operation::LoadFloat { dst: dst_reg, val });
                 }
                 PixelBenderRegKind::Int => {
                     let val = data.read_i32::<LittleEndian>()?;
                     shader
                         .operations
-                        .push(Operation::LoadInt { dst: dst_reg, val })
+                        .push(Operation::LoadInt { dst: dst_reg, val });
                 }
             }
         }

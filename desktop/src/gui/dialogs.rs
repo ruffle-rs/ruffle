@@ -163,7 +163,7 @@ impl Dialogs {
             self.preferences.clone(),
             content_descriptor,
             self.picker.clone(),
-        ))
+        ));
     }
 
     pub fn open_volume_controls(&mut self) {
@@ -194,11 +194,11 @@ impl Dialogs {
                 .network_access_dialog_queue
                 .push_back(NetworkAccessDialog::new(config)),
             DialogDescriptor::FilesystemAccess(config) => {
-                self.filesystem_access_dialog_queue.push_back(config)
+                self.filesystem_access_dialog_queue.push_back(config);
             }
             DialogDescriptor::ExportBundle(config) => {
                 self.export_bundle_dialog =
-                    Some(ExportBundleDialog::new(*config, self.file_picker()))
+                    Some(ExportBundleDialog::new(*config, self.file_picker()));
             }
             DialogDescriptor::SelectPath(config) => {
                 self.pick_path_dialog = Some(SelectPathDialog::new(config));

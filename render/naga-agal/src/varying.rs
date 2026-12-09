@@ -72,7 +72,7 @@ impl NagaBuilder<'_> {
                     self.varying_registers.varying_pointers[index] = Some(VaryingRegister {
                         expr_local_variable: expr,
                         output_struct_index: Some(output_struct_index),
-                    })
+                    });
                 }
                 ShaderType::Fragment => {
                     // Function arguments might not be in the same order as the
@@ -99,7 +99,7 @@ impl NagaBuilder<'_> {
                     self.varying_registers.varying_pointers[index] = Some(VaryingRegister {
                         expr_local_variable: expr,
                         output_struct_index: None,
-                    })
+                    });
                 }
             };
         };
