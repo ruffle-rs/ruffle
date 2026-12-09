@@ -229,7 +229,7 @@ impl UiBackend for NullUiBackend {
     fn set_mouse_cursor(&mut self, _cursor: MouseCursor) {}
 
     fn clipboard_content(&mut self) -> String {
-        "".into()
+        String::new()
     }
 
     fn set_clipboard_content(&mut self, _content: String) {}

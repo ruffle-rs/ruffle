@@ -315,7 +315,7 @@ impl Opt {
             if let (Some(key), Some(value)) = (split.next(), split.next()) {
                 (key.to_owned(), value.to_owned())
             } else {
-                (parameter.clone(), "".to_string())
+                (parameter.clone(), String::new())
             }
         })
     }

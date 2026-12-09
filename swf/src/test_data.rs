@@ -2853,6 +2853,7 @@ pub fn avm2_tests() -> Vec<Avm2TestData> {
                 uints: vec![],
                 doubles: vec![],
                 strings: vec![
+                    #[allow(clippy::manual_string_new)]
                     "".to_string().into_bytes(),
                     "void".to_string().into_bytes(),
                     "Avm2Test".to_string().into_bytes(),

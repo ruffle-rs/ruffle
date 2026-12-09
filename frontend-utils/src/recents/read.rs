@@ -85,7 +85,7 @@ mod tests {
                 content_descriptor: ContentDescriptor::new_remote(
                     Url::parse(crate::INVALID_URL).unwrap(),
                 ),
-                name: "".to_string(),
+                name: String::new(),
             }],
             result.values()
         );
@@ -100,7 +100,7 @@ mod tests {
                 content_descriptor: ContentDescriptor::new_remote(
                     Url::parse(crate::INVALID_URL).unwrap(),
                 ),
-                name: "".to_string()
+                name: String::new()
             }],
             result.values()
         );
@@ -208,19 +208,19 @@ mod tests {
                     content_descriptor: ContentDescriptor::new_remote(
                         Url::parse(crate::INVALID_URL).unwrap(),
                     ),
-                    name: "".to_string()
+                    name: String::new()
                 },
                 Recent {
                     content_descriptor: ContentDescriptor::new_remote(
                         Url::parse(crate::INVALID_URL).unwrap(),
                     ),
-                    name: "".to_string()
+                    name: String::new()
                 },
                 Recent {
                     content_descriptor: ContentDescriptor::new_remote(
                         Url::parse(crate::INVALID_URL).unwrap(),
                     ),
-                    name: "".to_string()
+                    name: String::new()
                 },
                 Recent {
                     content_descriptor: ContentDescriptor::new_remote(

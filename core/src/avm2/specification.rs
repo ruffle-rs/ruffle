@@ -20,7 +20,7 @@ fn is_false(b: &bool) -> bool {
 }
 
 fn escape_string(string: AvmString) -> String {
-    let mut output = "".to_string();
+    let mut output = String::new();
     output.push('\"');
 
     for c in string.chars() {

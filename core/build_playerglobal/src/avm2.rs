@@ -183,6 +183,7 @@ fn flash_to_rust_string(path: &str, uppercase: bool, separator: &str) -> String 
     // namespace was empty. Otherwise, we'd need to define vector classes in the
     // folder `avm2/globals/__as3__/vec/`.
     if path == "__AS3__.vec" {
+        #[expect(clippy::manual_string_new)]
         return "".to_string();
     }
 

@@ -133,7 +133,7 @@ impl PixelBenderShaderDisassembly<'_> {
     }
 
     fn fmt_operations(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let mut prefix = "".to_string();
+        let mut prefix = String::new();
         for op in &self.0.operations {
             self.fmt_operation(f, op, &mut prefix)?;
         }

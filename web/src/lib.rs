@@ -818,7 +818,7 @@ impl RuffleHandle {
                                     if let Some(content) = js_event.clipboard_data() {
                                         content.get_data("text/plain").unwrap_or_default()
                                     } else {
-                                        "".into()
+                                        String::new()
                                     };
                                 <dyn Any>::downcast_mut::<WebUiBackend>(core.ui_mut())
                                     .expect("Web UI backend")
