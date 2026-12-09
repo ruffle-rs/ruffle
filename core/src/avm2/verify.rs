@@ -352,10 +352,11 @@ pub fn verify_method<'gc>(
 
             let namespaces = pooled_variable_name.namespace_set();
 
-            if namespaces.is_empty() {
-                // NOTE: avmplus segfaults here
-                panic!("Should have at least one namespace for QName in exception variable name");
-            }
+            // NOTE: avmplus segfaults here
+            assert!(
+                !namespaces.is_empty(),
+                "Should have at least one namespace for QName in exception variable name"
+            );
 
             let name = pooled_variable_name.local_name().expect("Just checked");
 
