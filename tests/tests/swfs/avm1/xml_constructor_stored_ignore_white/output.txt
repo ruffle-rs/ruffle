@@ -1,0 +1,6 @@
+--- XML constructor stored ignoreWhite test ---
+Getter installed: true
+XML.prototype.ignoreWhite getter calls: 0
+Parsed child count: 3
+First child node name: null
+done

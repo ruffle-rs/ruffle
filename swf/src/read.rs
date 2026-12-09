@@ -590,7 +590,7 @@ impl<'a> Reader<'a> {
             TagCode::EnableDebugger => Tag::EnableDebugger(tag_reader.read_str()?),
             TagCode::EnableDebugger2 => {
                 tag_reader.read_u16()?; // Reserved
-                Tag::EnableDebugger(tag_reader.read_str()?)
+                Tag::EnableDebugger2(tag_reader.read_str()?)
             }
 
             TagCode::ScriptLimits => Tag::ScriptLimits {

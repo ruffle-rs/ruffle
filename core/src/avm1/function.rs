@@ -577,6 +577,11 @@ impl<'gc> FunctionObject<'gc> {
         }
     }
 
+    /// Whether this function is implemented by native code rather than AVM1 bytecode.
+    pub fn is_native(self) -> bool {
+        !matches!(self.function, Executable::Action(_))
+    }
+
     /// A native constructor.
     ///
     /// This differs from [`Self::native`] in two important ways:

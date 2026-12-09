@@ -212,9 +212,8 @@ pub fn exec<'gc>(
     if let Some(mut re) = this.as_regexp_mut(activation.gc()) {
         let text = args.get_string(activation, 0);
 
-        let matched = match re.exec(text) {
-            Some(matched) => matched,
-            None => return Ok(Value::Null),
+        let Some(matched) = re.exec(text) else {
+            return Ok(Value::Null);
         };
 
         let storage = matched

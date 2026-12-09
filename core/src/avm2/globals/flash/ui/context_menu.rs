@@ -66,9 +66,7 @@ pub fn make_context_menu_state<'gc>(
             if let Some(Value::Object(item)) = item
                 && item.is_of_type(context_menu_item_class)
             {
-                let caption = if let Value::String(s) = item.get_slot(item_slots::_CAPTION) {
-                    s
-                } else {
+                let Value::String(caption) = item.get_slot(item_slots::_CAPTION) else {
                     continue;
                 };
 

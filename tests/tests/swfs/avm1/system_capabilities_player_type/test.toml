@@ -1,0 +1,21 @@
+num_ticks = 3
+
+[subtests.flash]
+output_path = "output.flash.txt"
+
+[subtests.air]
+output_path = "output.air.txt"
+player_options.runtime = "AIR"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 15
+
+[[compilers]]
+type = "Rascal"
+target = "child.swf"
+scripts = ["child.as"]
+swf_version = 8

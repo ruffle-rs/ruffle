@@ -240,9 +240,7 @@ impl<'gc> XmlObject<'gc> {
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<bool, Error<'gc>> {
         // 1. If Type(V) is not XML, return false.
-        let other = if let Some(xml_obj) = other.as_object().and_then(|obj| obj.as_xml_object()) {
-            xml_obj
-        } else {
+        let Some(other) = other.as_object().and_then(|obj| obj.as_xml_object()) else {
             return Ok(false);
         };
 

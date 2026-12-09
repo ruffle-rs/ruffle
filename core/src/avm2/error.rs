@@ -88,13 +88,10 @@ impl<'gc> Error<'gc> {
         // twice. The first version goes to flashlog; the second version gets
         // displayed. We only stringify once, assuming that most users never
         // enabled logging in FP.
-        let stringified_error = match error.coerce_to_string(activation) {
-            Ok(stringified_error) => stringified_error,
-            Err(_) => {
-                // It's possible that trying to coerce the error to a string
-                // will also throw an error. In that case, print a dummy message
-                return "<failed to display AVM error>".to_string();
-            }
+        let Ok(stringified_error) = error.coerce_to_string(activation) else {
+            // It's possible that trying to coerce the error to a string
+            // will also throw an error. In that case, print a dummy message
+            return "<failed to display AVM error>".to_string();
         };
 
         let mut output = WString::new();

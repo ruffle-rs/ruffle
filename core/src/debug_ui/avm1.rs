@@ -334,7 +334,7 @@ fn value_label(value: &Value) -> &'static str {
 
 const PENCIL_ICON: &str = "✏";
 const CHECKMARK_ICON: &str = "✔";
-const CANCEL_ICON: &str = "🗙";
+const CANCEL_ICON: &str = "✖";
 
 trait UiExt {
     fn edit_button(&mut self) -> egui::Response;

@@ -1174,9 +1174,8 @@ impl<'a> NagaBuilder<'a> {
                 self.emit_dest_store(dest, source)?;
             }
             Opcode::Mul => {
-                let source2 = match source2 {
-                    Source2::SourceField(source2) => source2,
-                    _ => unreachable!(),
+                let Source2::SourceField(source2) = source2 else {
+                    unreachable!()
                 };
                 let source1 = self.emit_source_field_load(source1, true)?;
                 let source2 = self.emit_source_field_load(source2, true)?;
@@ -1189,9 +1188,8 @@ impl<'a> NagaBuilder<'a> {
             }
             // Perform 'M * v', where M is a matrix, and 'v' is a column vector.
             Opcode::M33 | Opcode::M34 | Opcode::M44 => {
-                let source2 = match source2 {
-                    Source2::SourceField(source2) => source2,
-                    _ => unreachable!(),
+                let Source2::SourceField(source2) = source2 else {
+                    unreachable!()
                 };
 
                 let (num_rows, ty, vec_size, out_size) = match opcode {

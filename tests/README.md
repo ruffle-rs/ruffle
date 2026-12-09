@@ -1,4 +1,4 @@
-# SWF Regression Tests
+# SWF Conformance Tests
 
 Inside [tests/swfs](tests/swfs) is a large collection of automated tests that
 are based around running a SWF and seeing what happens.
