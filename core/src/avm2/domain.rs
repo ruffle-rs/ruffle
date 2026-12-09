@@ -393,9 +393,10 @@ impl<'gc> Domain<'gc> {
 
             // TODO: This check should be moved somewhere to bytearray code, and
             // should throw Error #1000 from there instead of panicking.
-            if domain_memory.storage().len() > i32::MAX as usize {
-                panic!("Domain memory bytearray must not be larger than i32::MAX!");
-            }
+            assert!(
+                domain_memory.storage().len() <= i32::MAX as usize,
+                "Domain memory bytearray must not be larger than i32::MAX!"
+            );
 
             domain_memory
         } else {

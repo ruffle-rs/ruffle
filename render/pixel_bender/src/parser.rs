@@ -823,9 +823,10 @@ fn apply_metadata(shader: &mut PixelBenderShader, metadata: &mut Vec<PixelBender
             *meta = metadata;
         }
         Some(param) => {
-            if !metadata.is_empty() {
-                panic!("Tried to apply metadata to texture parameter {param:?}")
-            }
+            assert!(
+                metadata.is_empty(),
+                "Tried to apply metadata to texture parameter {param:?}"
+            );
         }
         None => {
             shader.metadata = metadata;

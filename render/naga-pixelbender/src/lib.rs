@@ -427,15 +427,16 @@ impl ShaderBuilder<'_> {
             block => panic!("Unfinished if statement: {block:?}"),
         };
 
-        if !builder.blocks.is_empty() {
-            panic!("Unbalanced blocks: {:?}", builder.blocks);
-        }
-        if !builder.func.body.is_empty() {
-            panic!(
-                "Incorrectly wrote to function body: {:?}",
-                builder.func.body
-            );
-        }
+        assert!(
+            builder.blocks.is_empty(),
+            "Unbalanced blocks: {:?}",
+            builder.blocks
+        );
+        assert!(
+            builder.func.body.is_empty(),
+            "Incorrectly wrote to function body: {:?}",
+            builder.func.body
+        );
         builder.func.body = block;
 
         builder.module.entry_points.push(EntryPoint {
@@ -1414,9 +1415,10 @@ impl ShaderBuilder<'_> {
                         PixelBenderRegKind::Float => self.zerof32,
                         PixelBenderRegKind::Int => self.zeroi32,
                     };
-                    if src.channels.len() != 1 {
-                        panic!("If condition must be a scalar: {src:?}");
-                    }
+                    assert!(
+                        src.channels.len() == 1,
+                        "If condition must be a scalar: {src:?}"
+                    );
 
                     // FIXME - `load_src_register` always gives us a vec4 - ideally, we would
                     // have a flag to avoid this pointless splat-and-extract.
@@ -1447,9 +1449,10 @@ impl ShaderBuilder<'_> {
                         condition: _,
                     } = self.blocks.last_mut().unwrap()
                     {
-                        if !*in_after_if {
-                            panic!("Multiple' els' opcodes for single 'if' opcode");
-                        }
+                        assert!(
+                            *in_after_if,
+                            "Multiple' els' opcodes for single 'if' opcode"
+                        );
                         *in_after_if = false;
                     } else {
                         unreachable!()
@@ -1493,9 +1496,10 @@ impl ShaderBuilder<'_> {
                         PixelBenderRegKind::Float => self.onef32,
                         PixelBenderRegKind::Int => self.onei32,
                     };
-                    if condition.channels.len() != 1 {
-                        panic!("'Select' condition must be a scalar: {condition:?}");
-                    }
+                    assert!(
+                        condition.channels.len() == 1,
+                        "'Select' condition must be a scalar: {condition:?}"
+                    );
 
                     // FIXME - `load_src_register` always gives us a vec4 - ideally, we would
                     // have a flag to avoid this pointless splat-and-extract.

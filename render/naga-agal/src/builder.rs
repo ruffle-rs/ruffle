@@ -1266,9 +1266,11 @@ impl<'a> NagaBuilder<'a> {
                 let sampler_field = source2.assert_sampler();
 
                 let texture_id = sampler_field.reg_num;
-                if sampler_field.reg_type != RegisterType::Sampler {
-                    panic!("Invalid sample register type {sampler_field:?}");
-                }
+                assert_eq!(
+                    sampler_field.reg_type,
+                    RegisterType::Sampler,
+                    "Invalid sample register type {sampler_field:?}"
+                );
 
                 let coord = self.emit_source_field_load(source1, false)?;
                 let coord = match sampler_field.dimension {
@@ -1501,9 +1503,10 @@ impl<'a> NagaBuilder<'a> {
                     condition: _,
                 } = self.blocks.last_mut().unwrap()
                 {
-                    if !*in_after_if {
-                        panic!("Multiple' els' opcodes for single 'if' opcode");
-                    }
+                    assert!(
+                        *in_after_if,
+                        "Multiple' els' opcodes for single 'if' opcode"
+                    );
                     *in_after_if = false;
                 } else {
                     unreachable!()
@@ -1772,12 +1775,16 @@ impl<'a> NagaBuilder<'a> {
             block => panic!("Unfinished if statement: {block:?}"),
         };
 
-        if !self.blocks.is_empty() {
-            panic!("Unbalanced blocks: {:?}", self.blocks);
-        }
-        if !self.func.body.is_empty() {
-            panic!("Incorrectly wrote to function body: {:?}", self.func.body);
-        }
+        assert!(
+            self.blocks.is_empty(),
+            "Unbalanced blocks: {:?}",
+            self.blocks
+        );
+        assert!(
+            self.func.body.is_empty(),
+            "Incorrectly wrote to function body: {:?}",
+            self.func.body
+        );
         self.func.body = block;
 
         let entry_point = EntryPoint {
