@@ -17,7 +17,7 @@ pub fn call<'gc>(
         .iter()
         .skip(1)
         .map(|arg| ExternalValue::from_avm2(activation, arg.to_owned()))
-        .collect::<Result<Vec<ExternalValue>, Error>>()?;
+        .collect::<Result<Vec<ExternalValue>, Error<'_>>>()?;
 
     let result =
         ExternalInterface::call_method(activation.context, &name.to_utf8_lossy(), &external_args);

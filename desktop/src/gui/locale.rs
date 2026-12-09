@@ -39,7 +39,7 @@ pub fn available_languages() -> Vec<&'static LanguageIdentifier> {
 pub fn text_with_args(
     locale: &LanguageIdentifier,
     id: &'static str,
-    args: &HashMap<Cow<'static, str>, FluentValue>,
+    args: &HashMap<Cow<'static, str>, FluentValue<'_>>,
 ) -> Cow<'static, str> {
     let text = TEXTS
         .try_lookup_with_args(locale, id, args)

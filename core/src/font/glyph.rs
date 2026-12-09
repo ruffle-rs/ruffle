@@ -181,11 +181,11 @@ impl Glyph {
         }
     }
 
-    pub fn renderable(&self, context: &mut RenderContext) -> bool {
+    pub fn renderable(&self, context: &mut RenderContext<'_, '_>) -> bool {
         self.glyph_render_data(context.renderer).is_some()
     }
 
-    pub fn render(&self, context: &mut RenderContext) {
+    pub fn render(&self, context: &mut RenderContext<'_, '_>) {
         use ruffle_render::commands::CommandHandler;
 
         let Some(render_data) = self.glyph_render_data(context.renderer) else {

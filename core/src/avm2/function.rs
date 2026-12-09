@@ -107,7 +107,7 @@ impl<'gc> BoundMethod<'gc> {
 }
 
 #[derive(Clone, Copy)]
-pub enum FunctionArgs<'a, 'gc: 'a> {
+pub enum FunctionArgs<'a, 'gc> {
     AsCellArgs(&'a [Cell<Value<'gc>>]),
     AsArgs(&'a [Value<'gc>]),
 }
@@ -369,7 +369,7 @@ impl fmt::Debug for BoundMethod<'_> {
     }
 }
 
-pub fn display_function(output: &mut WString, method: Method) {
+pub fn display_function(output: &mut WString, method: Method<'_>) {
     let bound_class = method.bound_class();
 
     if let Some(bound_class) = bound_class {

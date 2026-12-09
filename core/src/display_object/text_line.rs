@@ -345,7 +345,7 @@ impl<'gc> TInteractiveObject<'gc> for TextLine<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        _event: ClipEvent,
+        _event: ClipEvent<'_>,
     ) -> ClipEventResult {
         ClipEventResult::NotHandled
     }

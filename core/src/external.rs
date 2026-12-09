@@ -210,7 +210,7 @@ impl Value {
                             let element = array.get(i).unwrap_or(Avm2Value::Null);
                             Value::from_avm2(activation, element)
                         })
-                        .collect::<Result<Vec<Value>, Avm2Error>>()?;
+                        .collect::<Result<Vec<Value>, Avm2Error<'_>>>()?;
                     Value::List(values)
                 } else if obj.as_script_object().is_some() {
                     let mut values = BTreeMap::new();
@@ -292,7 +292,7 @@ impl<'gc> Callback<'gc> {
                         Avm1ActivationIdentifier::root("[ExternalInterface]"),
                         base_clip,
                     );
-                    let args: Vec<Avm1Value> = args
+                    let args: Vec<Avm1Value<'_>> = args
                         .into_iter()
                         .map(|v| v.into_avm1(&mut activation))
                         .collect();
@@ -313,7 +313,7 @@ impl<'gc> Callback<'gc> {
                     .unwrap()
                     .avm2_domain();
                 let mut activation = Avm2Activation::from_domain(context, domain);
-                let args: Vec<Avm2Value> = args
+                let args: Vec<Avm2Value<'_>> = args
                     .into_iter()
                     .map(|v| v.into_avm2(activation.context))
                     .collect();

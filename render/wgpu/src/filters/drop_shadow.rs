@@ -19,7 +19,7 @@ impl DropShadowFilter {
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
         staging_belt: &mut StagingBelt,
-        source: &FilterSource,
+        source: &FilterSource<'_>,
         filter: &DropShadowFilterArgs,
         blur_filter: &BlurFilter,
         glow_filter: &GlowFilter,

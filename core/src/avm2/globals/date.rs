@@ -13,8 +13,7 @@ use ruffle_macros::istr;
 
 pub use crate::avm2::object::date_allocator;
 
-struct DateAdjustment<'builder, 'activation_a: 'builder, 'gc: 'activation_a, T: TimeZone + 'builder>
-{
+struct DateAdjustment<'builder, 'activation_a, 'gc, T: TimeZone> {
     activation: &'builder mut Activation<'activation_a, 'gc>,
     timezone: &'builder T,
     year: Option<Option<f64>>,

@@ -15,7 +15,7 @@ impl DomainListWindow {
     pub fn show(
         &mut self,
         egui_ctx: &egui::Context,
-        context: &mut UpdateContext,
+        context: &mut UpdateContext<'_>,
         messages: &mut Vec<Message>,
     ) -> bool {
         let mut keep_open = true;

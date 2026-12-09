@@ -93,7 +93,7 @@ impl<'gc> Avm1Function<'gc> {
         gc_context: &Mutation<'gc>,
         swf_version: u8,
         actions: SwfSlice,
-        swf_function: swf::avm1::types::DefineFunction2,
+        swf_function: swf::avm1::types::DefineFunction2<'_>,
         scope: Gc<'gc, Scope<'gc>>,
         constant_pool: Gc<'gc, Vec<Value<'gc>>>,
         base_clip: MovieClipReference<'gc>,

@@ -315,7 +315,7 @@ impl GuiController {
         PhysicalPosition::new(x, y)
     }
 
-    pub fn render(&mut self, mut player: Option<MutexGuard<Player>>) {
+    pub fn render(&mut self, mut player: Option<MutexGuard<'_, Player>>) {
         let surface_texture = match self.surface.get_current_texture() {
             wgpu::CurrentSurfaceTexture::Success(surface_texture) => surface_texture,
             wgpu::CurrentSurfaceTexture::Suboptimal(surface_texture) => {
@@ -631,7 +631,7 @@ fn load_system_fonts(
     let is_sc = is_zh && locale.to_string().as_str() == "zh-CN";
     let is_tc = is_zh && !is_sc;
 
-    let mut queries: PrioritizedQueries = Vec::new();
+    let mut queries: PrioritizedQueries<'_> = Vec::new();
 
     // The main font
     queries.push((1, vec![Family::SansSerif]));

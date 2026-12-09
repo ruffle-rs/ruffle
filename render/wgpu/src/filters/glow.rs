@@ -157,7 +157,7 @@ impl GlowFilter {
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
         staging_belt: &mut StagingBelt,
-        source: &FilterSource,
+        source: &FilterSource<'_>,
         filter: &GlowFilterArgs,
         blur_filter: &BlurFilter,
         blur_offset: (f32, f32),

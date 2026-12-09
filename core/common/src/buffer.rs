@@ -231,13 +231,13 @@ impl Read for Slice {
 }
 
 impl LowerHex for Slice {
-    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         LowerHex::fmt(&self.data(), f)
     }
 }
 
 impl UpperHex for Slice {
-    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         UpperHex::fmt(&self.data(), f)
     }
 }
@@ -413,7 +413,7 @@ impl PartialEq for SliceRef<'_> {
 }
 
 impl LowerHex for SliceRef<'_> {
-    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "[")?;
         for (index, byte) in self[..].iter().enumerate() {
             if index > 0 {
@@ -428,7 +428,7 @@ impl LowerHex for SliceRef<'_> {
 }
 
 impl UpperHex for SliceRef<'_> {
-    fn fmt(&self, f: &mut Formatter) -> std::fmt::Result {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "[")?;
         for (index, byte) in self[..].iter().enumerate() {
             if index > 0 {

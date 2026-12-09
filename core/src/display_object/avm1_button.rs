@@ -65,7 +65,7 @@ struct Avm1ButtonDataMut<'gc> {
 
 impl<'gc> Avm1Button<'gc> {
     pub fn from_swf_tag(
-        button: &swf::Button,
+        button: &swf::Button<'_>,
         movie: SwfMovie<'gc>,
         swf_data: &SwfSlice,
         mc: &Mutation<'gc>,
@@ -426,7 +426,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm1Button<'gc> {
     fn filter_clip_event(
         self,
         _context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
+        event: ClipEvent<'_>,
     ) -> ClipEventResult {
         // An invisible button can still run its `rollOut` or `releaseOutside` event.
         // A disabled button doesn't run its events (`KeyPress` being the exception) but
@@ -445,7 +445,11 @@ impl<'gc> TInteractiveObject<'gc> for Avm1Button<'gc> {
         ClipEventResult::Handled
     }
 
-    fn event_dispatch(self, context: &mut UpdateContext<'gc>, event: ClipEvent) -> ClipEventResult {
+    fn event_dispatch(
+        self,
+        context: &mut UpdateContext<'gc>,
+        event: ClipEvent<'_>,
+    ) -> ClipEventResult {
         let self_display_object = self.into();
         let is_enabled = self.enabled(context);
 

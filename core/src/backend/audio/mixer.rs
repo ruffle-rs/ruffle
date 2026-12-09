@@ -510,7 +510,10 @@ impl AudioMixer {
     }
 
     /// Registers an embedded SWF sound with the audio mixer.
-    pub fn register_sound(&mut self, swf_sound: &swf::Sound) -> Result<SoundHandle, RegisterError> {
+    pub fn register_sound(
+        &mut self,
+        swf_sound: &swf::Sound<'_>,
+    ) -> Result<SoundHandle, RegisterError> {
         // Slice off latency seek for MP3 data.
         let (skip_sample_frames, data) = if swf_sound.format.compression == AudioCompression::Mp3 {
             if swf_sound.data.len() < 2 {

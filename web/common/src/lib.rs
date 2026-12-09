@@ -7,7 +7,7 @@ pub struct JsError {
 }
 
 impl std::fmt::Display for JsError {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> Result<(), std::fmt::Error> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
         write!(f, "JS exception: {:?}", self.value)
     }
 }

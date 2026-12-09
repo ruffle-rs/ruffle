@@ -180,7 +180,7 @@ where
     impl Visitor<'_> for HexVisitor {
         type Value = Vec<u8>;
 
-        fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
             write!(f, "A string of hex digits with even length")
         }
 

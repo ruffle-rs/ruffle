@@ -24,7 +24,7 @@ struct ImageTriggerVisitor;
 impl Visitor<'_> for ImageTriggerVisitor {
     type Value = ImageTrigger;
 
-    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str("one of either: a numeric frame/tick number, the string \"last_frame\", or the string \"fs_command\"")
     }
 

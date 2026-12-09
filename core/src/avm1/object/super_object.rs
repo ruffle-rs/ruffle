@@ -30,7 +30,7 @@ pub struct SuperObject<'gc> {
 }
 
 impl fmt::Debug for SuperObject<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("SuperObject")
             .field("this", &self.this)
             .field("depth", &self.depth)

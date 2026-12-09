@@ -125,7 +125,7 @@ impl<'gc> AvmStringInterner<'gc> {
 /// - in the tracing phase of each GC cycle;
 /// - upon insertion when the set is at capacity.
 #[derive(Default)]
-struct WeakSet<'gc, T: 'gc> {
+struct WeakSet<'gc, T> {
     // Note that `GcWeak<T>` does not implement `Hash`, so `HashTable`
     // is used for lookups and insertions with explicit hashing.
     // The `RefCell` is only used to get mutable access in `Collect::trace`
@@ -133,12 +133,12 @@ struct WeakSet<'gc, T: 'gc> {
     hasher: fnv::FnvBuildHasher,
 }
 
-enum Entry<'a, 'gc, T: 'gc> {
+enum Entry<'a, 'gc, T> {
     Occupied(OccupiedEntry<'gc, T>),
     Vacant(VacantEntry<'a, 'gc, T>),
 }
 
-struct OccupiedEntry<'gc, T: 'gc>(Gc<'gc, T>);
+struct OccupiedEntry<'gc, T>(Gc<'gc, T>);
 
 impl<'gc, T: 'gc> OccupiedEntry<'gc, T> {
     fn get(&self) -> Gc<'gc, T> {
@@ -146,7 +146,7 @@ impl<'gc, T: 'gc> OccupiedEntry<'gc, T> {
     }
 }
 
-struct VacantEntry<'a, 'gc, T: 'gc> {
+struct VacantEntry<'a, 'gc, T> {
     set: &'a mut WeakSet<'gc, T>,
     hash: u64,
 }
