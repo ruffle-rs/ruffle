@@ -257,7 +257,7 @@ fn read_swf_metadata(abc_bytes: &[u8], class: &str) -> anyhow::Result<SwfMetadat
 fn parse_metadata_color(str: &str) -> anyhow::Result<Color> {
     let hex = str
         .strip_prefix('#')
-        .ok_or_else(|| anyhow!("Color must start with '#': {}", str))?;
-    let rgb = u32::from_str_radix(hex, 16).map_err(|_| anyhow!("Invalid color value: {}", str))?;
+        .ok_or_else(|| anyhow!("Color must start with '#': {str}"))?;
+    let rgb = u32::from_str_radix(hex, 16).map_err(|_| anyhow!("Invalid color value: {str}"))?;
     Ok(Color::from_rgb(rgb, 255))
 }

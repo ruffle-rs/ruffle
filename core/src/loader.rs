@@ -916,7 +916,7 @@ impl<'gc> MovieLoader<'gc> {
         // `Loader.loadBytes`. This counter is not reset across new root SWF
         // loads. We don't support this- we just use 1 as the number at the end.
         let id = 1;
-        let generated_url = format!("{}/[[DYNAMIC]]/{}", loader_url, id);
+        let generated_url = format!("{loader_url}/[[DYNAMIC]]/{id}");
 
         MovieLoader::movie_loader_data(
             handle,

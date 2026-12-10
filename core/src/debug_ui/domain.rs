@@ -65,7 +65,7 @@ impl DomainListWindow {
                 for (child_index, child_domain) in
                     domain.children(context.gc()).into_iter().enumerate()
                 {
-                    ui.push_id(format!("child_domain_{}_{}", depth, child_index), |ui| {
+                    ui.push_id(format!("child_domain_{depth}_{child_index}"), |ui| {
                         Self::show_domain(ui, context, child_domain, messages, search, depth + 1);
                     });
                 }

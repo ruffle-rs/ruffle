@@ -805,7 +805,7 @@ fn substitute_error_message_args(raw_message: &str, args: &[&dyn Display]) -> Op
             chars.next();
             let n = (next as u8 - b'0') as usize;
             if let Some(arg) = args.get(n - 1) {
-                let _ = write!(result, "{}", arg);
+                let _ = write!(result, "{arg}");
                 continue;
             }
         }

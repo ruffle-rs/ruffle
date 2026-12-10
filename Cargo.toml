@@ -148,6 +148,7 @@ elidable_lifetime_names = "warn"
 manual_is_variant_and = "warn"
 manual_let_else = "warn"
 manual_string_new = "warn"
+uninlined_format_args = "warn"
 
 # TODO Enable used_underscore_binding when false positives get fixed.
 

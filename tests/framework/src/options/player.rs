@@ -56,7 +56,7 @@ impl PlayerOptions {
                     backend::ExternalVideoBackend, decoder::openh264::OpenH264Codec,
                 };
                 let openh264 = OpenH264Codec::load(directory)
-                    .map_err(|e| anyhow::anyhow!("Couldn't load OpenH264: {}", e))?;
+                    .map_err(|e| anyhow::anyhow!("Couldn't load OpenH264: {e}"))?;
 
                 player_builder =
                     player_builder.with_video(ExternalVideoBackend::new_with_openh264(openh264));

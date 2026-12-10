@@ -82,7 +82,7 @@ impl BundleInformation {
 
         document["player"] = player_document.document().as_item().clone();
 
-        write!(writer, "{}", document)?;
+        write!(writer, "{document}")?;
         Ok(())
     }
 }

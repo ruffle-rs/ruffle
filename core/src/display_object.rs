@@ -2481,7 +2481,7 @@ pub trait TDisplayObject<'gc>:
                         &mut activation,
                         Some(self),
                         err,
-                        &format!("Error setting AVM2 child named \"{}\"", name),
+                        &format!("Error setting AVM2 child named \"{name}\""),
                     );
                 }
             }
