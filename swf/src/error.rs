@@ -62,10 +62,10 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             Self::Avm1ParseError(error) => {
-                write!(f, "Error parsing AVM1 bytecode: {}", error)
+                write!(f, "Error parsing AVM1 bytecode: {error}")
             }
             Self::AbcParseError(error) => {
-                write!(f, "Error parsing ABC: {}", error)
+                write!(f, "Error parsing ABC: {error}")
             }
             Self::SwfParseError { tag_code, source } => {
                 write!(

@@ -81,7 +81,7 @@ impl<'gc> Error<'gc> {
         let (error, call_stack) = match &*self.0 {
             ErrorData::AvmValue(value, call_stack) => (*value, call_stack),
             ErrorData::AvmError(error) => ((*error).into(), error.call_stack()),
-            ErrorData::RustError(error) => return format!("RustError({:?})", error),
+            ErrorData::RustError(error) => return format!("RustError({error:?})"),
         };
 
         // NOTE: When FP is writing to flashlog, it calls `stringify_error`
@@ -99,7 +99,7 @@ impl<'gc> Error<'gc> {
         output.push_str(&stringified_error);
         call_stack.display(&mut output);
 
-        format!("{}", output)
+        format!("{output}")
     }
 }
 

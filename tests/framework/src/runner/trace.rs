@@ -82,7 +82,7 @@ fn test(
             let right_pretty = PrettyString(expected_output);
             let comparison = Comparison::new(&left_pretty, &right_pretty);
 
-            anyhow!("{}\n\n{}\n", err, comparison)
+            anyhow!("{err}\n\n{comparison}\n")
         };
 
         if actual_output.lines().count() != expected_output.lines().count() {
@@ -207,9 +207,8 @@ fn assert_text_matches(ruffle: &str, expected: &str, expected_name: &str) -> any
         Err(anyhow!(
             "assertion failed: `(ruffle_actual == {expected_name})`\
                        \n\
-                       \n{}\
+                       \n{comparison}\
                        \n",
-            comparison
         ))
     } else {
         Ok(())

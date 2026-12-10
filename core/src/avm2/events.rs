@@ -410,7 +410,7 @@ fn dispatch_event_to_target<'gc>(
                 activation,
                 None, // TODO we need to set this, but how?
                 err,
-                &format!("Error dispatching event \"{}\"", event_name),
+                &format!("Error dispatching event \"{event_name}\""),
             );
         }
     }

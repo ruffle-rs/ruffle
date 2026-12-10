@@ -65,14 +65,13 @@ pub fn main_execute(options: ExecuteOptions) {
         let Some(definition) = config.get_player(version) else {
             if options.skip_no_player {
                 eprintln!(
-                    "Skipping '{}' because it requires player {}, which was not found",
-                    test.name, version
+                    "Skipping '{}' because it requires player {version}, which was not found",
+                    test.name
                 );
                 continue;
             } else {
                 panic!(
-                    "Could not find a Flash Player debug executable for version {} in .flash_players.toml",
-                    version
+                    "Could not find a Flash Player debug executable for version {version} in .flash_players.toml"
                 )
             }
         };
@@ -94,6 +93,6 @@ pub fn main_execute(options: ExecuteOptions) {
             let output_path = test_dir.join(test.output_path.as_str().trim_start_matches(['/']));
             std::fs::write(output_path, &output).unwrap();
         }
-        println!("Test output:\n{}", output);
+        println!("Test output:\n{output}");
     }
 }
