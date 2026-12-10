@@ -203,6 +203,27 @@ impl OpenH264Codec {
     }
 }
 
+/// Zero-initialized decoding output information, like
+/// `memset(&sDstBufInfo, 0, sizeof(SBufferInfo));` in OpenH264's codec_api.h.
+impl Default for openh264_sys::SBufferInfo {
+    fn default() -> Self {
+        Self {
+            iBufferStatus: 0,
+            uiInBsTimeStamp: 0,
+            uiOutYuvTimeStamp: 0,
+            UsrData: openh264_sys::TagBufferInfo__bindgen_ty_1 {
+                sSystemBuffer: openh264_sys::SSysMEMBuffer {
+                    iWidth: 0,
+                    iHeight: 0,
+                    iFormat: 0,
+                    iStride: [0; 2],
+                },
+            },
+            pDst: [ptr::null_mut(); 3],
+        }
+    }
+}
+
 /// H264 video decoder.
 pub struct H264Decoder {
     /// How many bytes are used to store the length of the NALU (1, 2, 3, or 4).
@@ -229,8 +250,17 @@ impl H264Decoder {
 
             let vtable = decoder_vtable(decoder);
 
-            let mut dec_param: openh264_sys::SDecodingParam = std::mem::zeroed();
-            dec_param.sVideoProperty.eVideoBsType = openh264_sys::VIDEO_BITSTREAM_AVC;
+            let dec_param = openh264_sys::SDecodingParam {
+                pFileNameRestructed: ptr::null_mut(),
+                uiCpuLoad: 0,
+                uiTargetDqLayer: 0,
+                eEcActiveIdc: openh264_sys::ERROR_CON_DISABLE,
+                bParseOnly: false,
+                sVideoProperty: openh264_sys::SVideoProperty {
+                    size: 0,
+                    eVideoBsType: openh264_sys::VIDEO_BITSTREAM_AVC,
+                },
+            };
 
             (vtable.ISVCDecoder_Initialize)(decoder, &dec_param);
 
@@ -333,7 +363,7 @@ impl VideoDecoder for H264Decoder {
 
             //output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = openh264_sys::SBufferInfo::default();
 
             let _ret = (self.vtable().ISVCDecoder_DecodeFrameNoDelay)(
                 self.decoder,
@@ -392,7 +422,7 @@ impl VideoDecoder for H264Decoder {
 
             // output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = openh264_sys::SBufferInfo::default();
 
             let ret = (self.vtable().ISVCDecoder_DecodeFrameNoDelay)(
                 self.decoder,
