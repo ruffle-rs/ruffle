@@ -34,9 +34,7 @@ pub struct BundleInformation {
 }
 
 impl BundleInformation {
-    pub fn parse(
-        input: &str,
-    ) -> Result<ParseDetails<BundleInformation>, BundleInformationParseError> {
+    pub fn parse(input: &str) -> Result<ParseDetails<Self>, BundleInformationParseError> {
         let document = input.parse::<DocumentMut>()?;
 
         let mut cx = ParseContext::default();
@@ -61,7 +59,7 @@ impl BundleInformation {
         Ok(ParseDetails {
             warnings: cx.warnings,
             result: DocumentHolder::new(
-                BundleInformation {
+                Self {
                     name,
                     url,
                     player: player_options.unwrap_or_default(),

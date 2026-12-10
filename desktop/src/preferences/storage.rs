@@ -15,8 +15,8 @@ impl FromStr for StorageBackend {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "disk" => Ok(StorageBackend::Disk),
-            "memory" => Ok(StorageBackend::Memory),
+            "disk" => Ok(Self::Disk),
+            "memory" => Ok(Self::Memory),
             _ => Err(()),
         }
     }
@@ -25,8 +25,8 @@ impl FromStr for StorageBackend {
 impl StorageBackend {
     pub fn as_str(self) -> &'static str {
         match self {
-            StorageBackend::Disk => "disk",
-            StorageBackend::Memory => "memory",
+            Self::Disk => "disk",
+            Self::Memory => "memory",
         }
     }
 
@@ -35,8 +35,8 @@ impl StorageBackend {
         opt: &LaunchOptions,
     ) -> Box<dyn ruffle_core::backend::storage::StorageBackend> {
         match self {
-            StorageBackend::Disk => Box::new(DiskStorageBackend::new(opt.save_directory.clone())),
-            StorageBackend::Memory => Box::new(MemoryStorageBackend::new()),
+            Self::Disk => Box::new(DiskStorageBackend::new(opt.save_directory.clone())),
+            Self::Memory => Box::new(MemoryStorageBackend::new()),
         }
     }
 }

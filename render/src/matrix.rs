@@ -171,7 +171,7 @@ impl Matrix {
             (self.d / det, self.b / -det, self.c / -det, self.a / det)
         };
         // The translation is -(inverse * t), computed from the inverted entries above.
-        Some(Matrix {
+        Some(Self {
             a,
             b,
             c,
@@ -191,7 +191,7 @@ impl std::ops::Mul for Matrix {
             round_to_i32(self.a * rhs_tx + self.c * rhs_ty).wrapping_add(self.tx.get()),
             round_to_i32(self.b * rhs_tx + self.d * rhs_ty).wrapping_add(self.ty.get()),
         );
-        Matrix {
+        Self {
             a: self.a * rhs.a + self.c * rhs.b,
             b: self.b * rhs.a + self.d * rhs.b,
             c: self.a * rhs.c + self.c * rhs.d,
@@ -248,8 +248,8 @@ impl std::ops::Mul<Rectangle<Twips>> for Matrix {
 }
 
 impl Default for Matrix {
-    fn default() -> Matrix {
-        Matrix::IDENTITY
+    fn default() -> Self {
+        Self::IDENTITY
     }
 }
 

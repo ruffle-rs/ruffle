@@ -249,7 +249,7 @@ impl<'gc> E4XNode<'gc> {
         namespace: Option<E4XNamespace<'gc>>,
         name: AvmString<'gc>,
         value: AvmString<'gc>,
-        parent: Option<E4XNode<'gc>>,
+        parent: Option<Self>,
     ) -> Self {
         E4XNode(Gc::new(
             mc,
@@ -404,7 +404,7 @@ impl<'gc> E4XNode<'gc> {
         self,
         gc_context: &Mutation<'gc>,
         name: &Multiname<'gc>,
-    ) -> Option<(usize, E4XNode<'gc>)> {
+    ) -> Option<(usize, Self)> {
         let E4XNodeKind::Element { children, .. } = &mut *self.kind_mut(gc_context) else {
             return None;
         };
@@ -417,7 +417,7 @@ impl<'gc> E4XNode<'gc> {
         self,
         gc_context: &Mutation<'gc>,
         name: &Multiname<'gc>,
-    ) -> Option<(usize, E4XNode<'gc>)> {
+    ) -> Option<(usize, Self)> {
         let E4XNodeKind::Element { attributes, .. } = &mut *self.kind_mut(gc_context) else {
             return None;
         };
@@ -428,9 +428,9 @@ impl<'gc> E4XNode<'gc> {
     fn remove_matching_nodes(
         self,
         gc_context: &Mutation<'gc>,
-        nodes: &mut Vec<E4XNode<'gc>>,
+        nodes: &mut Vec<Self>,
         name: &Multiname<'gc>,
-    ) -> Option<(usize, E4XNode<'gc>)> {
+    ) -> Option<(usize, Self)> {
         let index = nodes
             .iter()
             .position(|x| name.is_any_name() || x.matches_name(name));
@@ -454,7 +454,7 @@ impl<'gc> E4XNode<'gc> {
         val
     }
 
-    pub fn insert_at(self, gc_context: &Mutation<'gc>, index: usize, node: E4XNode<'gc>) {
+    pub fn insert_at(self, gc_context: &Mutation<'gc>, index: usize, node: Self) {
         let E4XNodeKind::Element { children, .. } = &mut *self.kind_mut(gc_context) else {
             return;
         };
@@ -1194,11 +1194,11 @@ impl<'gc> E4XNode<'gc> {
         self.0.local_name.get()
     }
 
-    pub fn set_parent(&self, parent: Option<E4XNode<'gc>>, mc: &Mutation<'gc>) {
+    pub fn set_parent(&self, parent: Option<Self>, mc: &Mutation<'gc>) {
         unlock!(Gc::write(mc, self.0), E4XNodeData, parent).set(parent);
     }
 
-    pub fn parent(self) -> Option<E4XNode<'gc>> {
+    pub fn parent(self) -> Option<Self> {
         self.0.parent.get()
     }
 
@@ -1449,7 +1449,7 @@ impl<'gc> E4XNode<'gc> {
         unlock!(Gc::write(mc, self.0), E4XNodeData, kind).borrow_mut()
     }
 
-    pub fn ptr_eq(first: E4XNode<'gc>, second: E4XNode<'gc>) -> bool {
+    pub fn ptr_eq(first: Self, second: Self) -> bool {
         Gc::ptr_eq(first.0, second.0)
     }
 }
@@ -1826,7 +1826,7 @@ pub struct XmlSettings {
 
 impl XmlSettings {
     pub fn new_default() -> Self {
-        XmlSettings {
+        Self {
             ignore_comments: true,
             ignore_processing_instructions: true,
             ignore_whitespace: true,

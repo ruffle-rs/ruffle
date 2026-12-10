@@ -224,7 +224,7 @@ impl RenderTarget for MovieView {
     type Frame = MovieViewFrame;
 
     fn resize(&mut self, device: &wgpu::Device, width: u32, height: u32) {
-        *self = MovieView::new(
+        *self = Self::new(
             self.renderer.clone(),
             device,
             width,

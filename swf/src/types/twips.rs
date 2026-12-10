@@ -144,7 +144,7 @@ impl Twips {
     /// ```
     #[inline]
     pub fn trunc_to_pixel(self) -> Self {
-        Self::new(self.0 / Twips::TWIPS_PER_PIXEL * Twips::TWIPS_PER_PIXEL)
+        Self::new(self.0 / Self::TWIPS_PER_PIXEL * Self::TWIPS_PER_PIXEL)
     }
 
     /// Rounds this twips to the nearest pixel.
@@ -229,7 +229,7 @@ impl std::ops::Neg for Twips {
     type Output = Self;
     #[inline]
     fn neg(self) -> Self {
-        Twips(-self.0)
+        Self(-self.0)
     }
 }
 

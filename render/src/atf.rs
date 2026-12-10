@@ -189,7 +189,7 @@ impl ATFTexture {
                 }
             }
         }
-        Ok(ATFTexture {
+        Ok(Self {
             width,
             height,
             cubemap,

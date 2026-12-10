@@ -101,7 +101,7 @@ pub struct Multiname<'gc> {
     /// The type parameter required to satisfy this multiname. If None, then
     /// this multiname does not have a type parameter. If Some(None), then
     /// this multiname uses the Any type parameter (`*`).
-    param: Option<Option<Gc<'gc, Multiname<'gc>>>>,
+    param: Option<Option<Gc<'gc, Self>>>,
 
     #[collect(require_static)]
     flags: MultinameFlags,
@@ -448,7 +448,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     /// List the parameters that the selected class must match.
-    pub fn param(&self) -> Option<Option<Gc<'gc, Multiname<'gc>>>> {
+    pub fn param(&self) -> Option<Option<Gc<'gc, Self>>> {
         self.param
     }
 

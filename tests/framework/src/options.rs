@@ -69,8 +69,8 @@ pub enum FrameSelection {
 impl FrameSelection {
     pub fn includes_frame(&self, frame: u32) -> bool {
         match self {
-            FrameSelection::Array(frames) => frames.contains(&frame),
-            &FrameSelection::Range { from, to } => from <= frame && frame <= to,
+            Self::Array(frames) => frames.contains(&frame),
+            &Self::Range { from, to } => from <= frame && frame <= to,
         }
     }
 }
@@ -371,7 +371,7 @@ impl<'de> Deserialize<'de> for Quality {
         let s = String::deserialize(deserializer)?;
         let quality = std::str::FromStr::from_str(&s)
             .map_err(|_| serde::de::Error::custom(format!("Unknown quality: {s}")))?;
-        Ok(Quality(quality))
+        Ok(Self(quality))
     }
 }
 

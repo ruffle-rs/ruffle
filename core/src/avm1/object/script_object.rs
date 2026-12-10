@@ -253,7 +253,7 @@ impl<'gc> Object<'gc> {
         name: AvmString<'gc>,
         value: Value<'gc>,
         activation: &mut Activation<'_, 'gc>,
-        this: Object<'gc>,
+        this: Self,
     ) -> Result<(), Error<'gc>> {
         match self.native_no_super() {
             // TODO: `super` cannot have properties set on it
@@ -358,7 +358,7 @@ impl<'gc> Object<'gc> {
     pub fn construct_on_existing(
         self,
         activation: &mut Activation<'_, 'gc>,
-        this: Object<'gc>,
+        this: Self,
         args: &[Value<'gc>],
     ) -> Result<(), Error<'gc>> {
         // `super` cannot be called as a constructor with `new`.
@@ -502,8 +502,8 @@ impl<'gc> Object<'gc> {
         self,
         gc_context: &Mutation<'gc>,
         name: AvmString<'gc>,
-        getter: Object<'gc>,
-        setter: Option<Object<'gc>>,
+        getter: Self,
+        setter: Option<Self>,
         attributes: Attribute,
     ) {
         //`super` cannot have properties defined on it
@@ -531,8 +531,8 @@ impl<'gc> Object<'gc> {
         self,
         activation: &mut Activation<'_, 'gc>,
         name: AvmString<'gc>,
-        getter: Object<'gc>,
-        setter: Option<Object<'gc>>,
+        getter: Self,
+        setter: Option<Self>,
         attributes: Attribute,
     ) {
         //`super` cannot have properties defined on it
@@ -557,7 +557,7 @@ impl<'gc> Object<'gc> {
         activation: &mut Activation<'_, 'gc>,
         name: AvmString<'gc>,
         value: &mut Value<'gc>,
-        this: Object<'gc>,
+        this: Self,
     ) -> Result<(), Error<'gc>> {
         // TODO(moulins): is this special case necessary?
         if let Some(zuper) = self.as_super_object() {
@@ -613,7 +613,7 @@ impl<'gc> Object<'gc> {
         self,
         activation: &mut Activation<'_, 'gc>,
         name: AvmString<'gc>,
-        callback: Object<'gc>,
+        callback: Self,
         user_data: Value<'gc>,
     ) {
         //`super` cannot have properties defined on it
@@ -884,7 +884,7 @@ impl<'gc> Object<'gc> {
     }
 
     /// Enumerate all interfaces implemented by this object.
-    pub(super) fn interfaces(self) -> Ref<'gc, [Object<'gc>]> {
+    pub(super) fn interfaces(self) -> Ref<'gc, [Self]> {
         Ref::map(self.0.borrow(), |this| match &this.interfaces {
             Some(slice) => slice.as_slice(),
             None => &[],
@@ -893,7 +893,7 @@ impl<'gc> Object<'gc> {
 
     /// Set the interface list for this object. (Only useful for prototypes.)
     /// Calling this a second time will have no effect.
-    pub fn set_interfaces(self, gc_context: &Mutation<'gc>, iface_list: Vec<Object<'gc>>) {
+    pub fn set_interfaces(self, gc_context: &Mutation<'gc>, iface_list: Vec<Self>) {
         if self.as_super_object().is_some() {
             // `super` cannot have interfaces set on it
             return;

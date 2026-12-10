@@ -203,7 +203,7 @@ struct SoundInstance {
 impl SoundInstance {
     /// Creates a new `SoundInstance` from a `Stream`, with a SoundHandle.
     fn new_sound(handle: SoundHandle, stream: Box<dyn Stream>) -> Self {
-        SoundInstance {
+        Self {
             handle: Some(handle),
             stream,
             active: true,
@@ -218,7 +218,7 @@ impl SoundInstance {
     ///
     /// Substream-backed sounds also use this.
     fn new_stream(stream: Box<dyn Stream>) -> Self {
-        SoundInstance {
+        Self {
             handle: None,
             stream,
             active: true,
@@ -778,7 +778,7 @@ impl AsRef<[u8]> for ArcAsRef {
 
 impl Default for ArcAsRef {
     fn default() -> Self {
-        ArcAsRef(Arc::new([]))
+        Self(Arc::new([]))
     }
 }
 

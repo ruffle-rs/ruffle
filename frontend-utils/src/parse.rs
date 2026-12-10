@@ -114,13 +114,13 @@ pub enum ParseWarning {
 impl fmt::Display for ParseWarning {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         match self {
-            ParseWarning::InvalidToml(e) => write!(f, "Invalid TOML: {e}"),
-            ParseWarning::UnexpectedType {
+            Self::InvalidToml(e) => write!(f, "Invalid TOML: {e}"),
+            Self::UnexpectedType {
                 expected,
                 actual,
                 path,
             } => write!(f, "Invalid {path}: expected {expected} but found {actual}"),
-            ParseWarning::UnsupportedValue { value, path } => {
+            Self::UnsupportedValue { value, path } => {
                 write!(f, "Invalid {path}: unsupported value {value:?}")
             }
         }

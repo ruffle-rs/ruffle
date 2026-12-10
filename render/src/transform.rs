@@ -45,6 +45,6 @@ impl TransformStack {
 
 impl Default for TransformStack {
     fn default() -> Self {
-        TransformStack::new()
+        Self::new()
     }
 }

@@ -51,27 +51,27 @@ impl StageQuality {
         // Flash Player always returns quality in uppercase, despite the AVM2 `StageQuality` being
         // lowercase.
         match self {
-            StageQuality::Low => "LOW",
-            StageQuality::Medium => "MEDIUM",
-            StageQuality::High => "HIGH",
-            StageQuality::Best => "BEST",
+            Self::Low => "LOW",
+            Self::Medium => "MEDIUM",
+            Self::High => "HIGH",
+            Self::Best => "BEST",
             // The linear sRGB quality settings are not returned even if they are active.
-            StageQuality::High8x8 | StageQuality::High8x8Linear => "8X8",
-            StageQuality::High16x16 | StageQuality::High16x16Linear => "16X16",
+            Self::High8x8 | Self::High8x8Linear => "8X8",
+            Self::High16x16 | Self::High16x16Linear => "16X16",
         }
     }
 
     /// Returns the preferred anti-aliasing sample count for this quality
     pub fn sample_count(self) -> u32 {
         match self {
-            StageQuality::Low => 1,
-            StageQuality::Medium => 2,
-            StageQuality::High => 4,
-            StageQuality::Best => 4,
-            StageQuality::High8x8 => 8,
-            StageQuality::High8x8Linear => 8,
-            StageQuality::High16x16 => 16,
-            StageQuality::High16x16Linear => 16,
+            Self::Low => 1,
+            Self::Medium => 2,
+            Self::High => 4,
+            Self::Best => 4,
+            Self::High8x8 => 8,
+            Self::High8x8Linear => 8,
+            Self::High16x16 => 16,
+            Self::High16x16Linear => 16,
         }
     }
 }
@@ -80,14 +80,14 @@ impl Display for StageQuality {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         // Match string values returned by AS.
         let s = match *self {
-            StageQuality::Low => "low",
-            StageQuality::Medium => "medium",
-            StageQuality::High => "high",
-            StageQuality::Best => "best",
-            StageQuality::High8x8 => "8x8",
-            StageQuality::High8x8Linear => "8x8linear",
-            StageQuality::High16x16 => "16x16",
-            StageQuality::High16x16Linear => "16x16linear",
+            Self::Low => "low",
+            Self::Medium => "medium",
+            Self::High => "high",
+            Self::Best => "best",
+            Self::High8x8 => "8x8",
+            Self::High8x8Linear => "8x8linear",
+            Self::High16x16 => "16x16",
+            Self::High16x16Linear => "16x16linear",
         };
         f.write_str(s)
     }
@@ -100,14 +100,14 @@ impl FromStr for StageQuality {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let quality = match s {
-            "low" => StageQuality::Low,
-            "medium" => StageQuality::Medium,
-            "high" => StageQuality::High,
-            "best" => StageQuality::Best,
-            "8x8" => StageQuality::High8x8,
-            "8x8linear" => StageQuality::High8x8Linear,
-            "16x16" => StageQuality::High16x16,
-            "16x16linear" => StageQuality::High16x16Linear,
+            "low" => Self::Low,
+            "medium" => Self::Medium,
+            "high" => Self::High,
+            "best" => Self::Best,
+            "8x8" => Self::High8x8,
+            "8x8linear" => Self::High8x8Linear,
+            "16x16" => Self::High16x16,
+            "16x16linear" => Self::High16x16Linear,
             _ => return Err(StageQualityError),
         };
         Ok(quality)
@@ -119,21 +119,21 @@ impl FromWStr for StageQuality {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s.eq_ignore_case(WStr::from_units(b"low")) {
-            Ok(StageQuality::Low)
+            Ok(Self::Low)
         } else if s.eq_ignore_case(WStr::from_units(b"medium")) {
-            Ok(StageQuality::Medium)
+            Ok(Self::Medium)
         } else if s.eq_ignore_case(WStr::from_units(b"high")) {
-            Ok(StageQuality::High)
+            Ok(Self::High)
         } else if s.eq_ignore_case(WStr::from_units(b"best")) {
-            Ok(StageQuality::Best)
+            Ok(Self::Best)
         } else if s.eq_ignore_case(WStr::from_units(b"8x8")) {
-            Ok(StageQuality::High8x8)
+            Ok(Self::High8x8)
         } else if s.eq_ignore_case(WStr::from_units(b"8x8linear")) {
-            Ok(StageQuality::High8x8Linear)
+            Ok(Self::High8x8Linear)
         } else if s.eq_ignore_case(WStr::from_units(b"16x16")) {
-            Ok(StageQuality::High16x16)
+            Ok(Self::High16x16)
         } else if s.eq_ignore_case(WStr::from_units(b"16x16linear")) {
-            Ok(StageQuality::High16x16Linear)
+            Ok(Self::High16x16Linear)
         } else {
             Err(StageQualityError)
         }

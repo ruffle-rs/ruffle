@@ -32,17 +32,17 @@ pub enum TextRenderSettings {
 
 impl TextRenderSettings {
     pub fn is_advanced(&self) -> bool {
-        matches!(self, TextRenderSettings::Advanced { .. })
+        matches!(self, Self::Advanced { .. })
     }
 
     pub fn with_advanced_rendering(self) -> Self {
         match self {
-            TextRenderSettings::Advanced { .. } => self,
-            TextRenderSettings::Normal {
+            Self::Advanced { .. } => self,
+            Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness,
-            } => TextRenderSettings::Advanced {
+            } => Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness,
@@ -52,12 +52,12 @@ impl TextRenderSettings {
 
     pub fn with_normal_rendering(self) -> Self {
         match self {
-            TextRenderSettings::Normal { .. } => self,
-            TextRenderSettings::Advanced {
+            Self::Normal { .. } => self,
+            Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness,
-            } => TextRenderSettings::Normal {
+            } => Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness,
@@ -67,27 +67,27 @@ impl TextRenderSettings {
 
     pub fn sharpness(&self) -> f32 {
         match self {
-            TextRenderSettings::Normal { sharpness, .. } => *sharpness,
-            TextRenderSettings::Advanced { sharpness, .. } => *sharpness,
+            Self::Normal { sharpness, .. } => *sharpness,
+            Self::Advanced { sharpness, .. } => *sharpness,
         }
     }
 
     pub fn with_sharpness(self, sharpness: f32) -> Self {
         match self {
-            TextRenderSettings::Normal {
+            Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness: _,
-            } => TextRenderSettings::Normal {
+            } => Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness,
             },
-            TextRenderSettings::Advanced {
+            Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness: _,
-            } => TextRenderSettings::Advanced {
+            } => Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness,
@@ -97,27 +97,27 @@ impl TextRenderSettings {
 
     pub fn thickness(&self) -> f32 {
         match self {
-            TextRenderSettings::Normal { thickness, .. } => *thickness,
-            TextRenderSettings::Advanced { thickness, .. } => *thickness,
+            Self::Normal { thickness, .. } => *thickness,
+            Self::Advanced { thickness, .. } => *thickness,
         }
     }
 
     pub fn with_thickness(self, thickness: f32) -> Self {
         match self {
-            TextRenderSettings::Normal {
+            Self::Normal {
                 grid_fit,
                 thickness: _,
                 sharpness,
-            } => TextRenderSettings::Normal {
+            } => Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness,
             },
-            TextRenderSettings::Advanced {
+            Self::Advanced {
                 grid_fit,
                 thickness: _,
                 sharpness,
-            } => TextRenderSettings::Advanced {
+            } => Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness,
@@ -127,27 +127,27 @@ impl TextRenderSettings {
 
     pub fn grid_fit(&self) -> swf::TextGridFit {
         match self {
-            TextRenderSettings::Normal { grid_fit, .. } => *grid_fit,
-            TextRenderSettings::Advanced { grid_fit, .. } => *grid_fit,
+            Self::Normal { grid_fit, .. } => *grid_fit,
+            Self::Advanced { grid_fit, .. } => *grid_fit,
         }
     }
 
     pub fn with_grid_fit(self, grid_fit: TextGridFit) -> Self {
         match self {
-            TextRenderSettings::Normal {
+            Self::Normal {
                 grid_fit: _,
                 thickness,
                 sharpness,
-            } => TextRenderSettings::Normal {
+            } => Self::Normal {
                 grid_fit,
                 thickness,
                 sharpness,
             },
-            TextRenderSettings::Advanced {
+            Self::Advanced {
                 grid_fit: _,
                 thickness,
                 sharpness,
-            } => TextRenderSettings::Advanced {
+            } => Self::Advanced {
                 grid_fit,
                 thickness,
                 sharpness,
@@ -159,13 +159,13 @@ impl TextRenderSettings {
 impl From<swf::CsmTextSettings> for TextRenderSettings {
     fn from(settings: swf::CsmTextSettings) -> Self {
         if settings.use_advanced_rendering {
-            TextRenderSettings::Advanced {
+            Self::Advanced {
                 grid_fit: settings.grid_fit,
                 thickness: settings.thickness,
                 sharpness: settings.sharpness,
             }
         } else {
-            TextRenderSettings::default()
+            Self::default()
         }
     }
 }

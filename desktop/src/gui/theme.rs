@@ -189,9 +189,9 @@ pub enum ThemePreference {
 impl ThemePreference {
     pub fn as_str(self) -> Option<&'static str> {
         match self {
-            ThemePreference::System => None,
-            ThemePreference::Light => Some("light"),
-            ThemePreference::Dark => Some("dark"),
+            Self::System => None,
+            Self::Light => Some("light"),
+            Self::Dark => Some("dark"),
         }
     }
 }
@@ -201,8 +201,8 @@ impl FromStr for ThemePreference {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "light" => Ok(ThemePreference::Light),
-            "dark" => Ok(ThemePreference::Dark),
+            "light" => Ok(Self::Light),
+            "dark" => Ok(Self::Dark),
             _ => Err(()),
         }
     }

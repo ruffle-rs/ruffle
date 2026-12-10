@@ -72,14 +72,14 @@ pub enum PoolOrArcTexture {
 impl PoolOrArcTexture {
     pub fn texture(&self) -> &wgpu::Texture {
         match self {
-            PoolOrArcTexture::Pool(texture) => &texture.0,
-            PoolOrArcTexture::Manual(texture) => &texture.0,
+            Self::Pool(texture) => &texture.0,
+            Self::Manual(texture) => &texture.0,
         }
     }
     pub fn view(&self) -> &wgpu::TextureView {
         match self {
-            PoolOrArcTexture::Pool(texture) => &texture.1,
-            PoolOrArcTexture::Manual(texture) => &texture.1,
+            Self::Pool(texture) => &texture.1,
+            Self::Manual(texture) => &texture.1,
         }
     }
 }

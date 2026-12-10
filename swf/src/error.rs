@@ -109,8 +109,8 @@ pub struct Avm1ParseError {
 }
 
 impl From<Avm1ParseError> for Error {
-    fn from(e: Avm1ParseError) -> Error {
-        Error::Avm1ParseError(e)
+    fn from(e: Avm1ParseError) -> Self {
+        Self::Avm1ParseError(e)
     }
 }
 
@@ -170,43 +170,43 @@ pub enum AbcParseError {
 }
 
 impl From<AbcParseError> for Error {
-    fn from(e: AbcParseError) -> Error {
-        Error::AbcParseError(e)
+    fn from(e: AbcParseError) -> Self {
+        Self::AbcParseError(e)
     }
 }
 
 impl fmt::Display for AbcParseError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            AbcParseError::MethodInfoOutOfBounds {
+            Self::MethodInfoOutOfBounds {
                 method_count,
                 method_index: avm2::Index(index, _),
             } => write!(
                 f,
                 "Method body refers to index {index} but there are only {method_count} method infos"
             ),
-            AbcParseError::DuplicateMethodBody {
+            Self::DuplicateMethodBody {
                 method_index: avm2::Index(index, _),
             } => write!(f, "Duplicate method body for method #{index}"),
-            AbcParseError::TooManyOptionalParams {
+            Self::TooManyOptionalParams {
                 num_params,
                 num_optional_params,
             } => write!(
                 f,
                 "Method declares {num_optional_params} optional parameters but only has {num_params} parameters in total"
             ),
-            AbcParseError::InvalidNamespace { kind } => {
+            Self::InvalidNamespace { kind } => {
                 write!(f, "Invalid namespace kind {kind:#x}")
             }
-            AbcParseError::InvalidMultiname { kind } => {
+            Self::InvalidMultiname { kind } => {
                 write!(f, "Invalid multiname kind {kind:#x}")
             }
-            AbcParseError::InvalidDefaultValue { kind } => {
+            Self::InvalidDefaultValue { kind } => {
                 write!(f, "Invalid default value kind {kind:#x}")
             }
-            AbcParseError::InvalidTraitKind { kind } => write!(f, "Invalid trait kind {kind:#x}"),
-            AbcParseError::IllegalOpcode { opcode } => write!(f, "Illegal opcode {opcode:#x}"),
-            AbcParseError::UnexpectedEof(_) => write!(f, "Unexpected end of bytecode"),
+            Self::InvalidTraitKind { kind } => write!(f, "Invalid trait kind {kind:#x}"),
+            Self::IllegalOpcode { opcode } => write!(f, "Illegal opcode {opcode:#x}"),
+            Self::UnexpectedEof(_) => write!(f, "Unexpected end of bytecode"),
         }
     }
 }
@@ -214,7 +214,7 @@ impl fmt::Display for AbcParseError {
 impl error::Error for AbcParseError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
-            AbcParseError::UnexpectedEof(e) => Some(e),
+            Self::UnexpectedEof(e) => Some(e),
             _ => None,
         }
     }
@@ -224,8 +224,8 @@ impl error::Error for AbcParseError {
 pub struct UnexpectedEof(pub(crate) ());
 
 impl From<UnexpectedEof> for Error {
-    fn from(_: UnexpectedEof) -> Error {
-        Error::IoError(io::ErrorKind::UnexpectedEof.into())
+    fn from(_: UnexpectedEof) -> Self {
+        Self::IoError(io::ErrorKind::UnexpectedEof.into())
     }
 }
 

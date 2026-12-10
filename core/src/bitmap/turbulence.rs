@@ -107,7 +107,7 @@ impl Turbulence {
             }
         }
 
-        Turbulence {
+        Self {
             gradient,
             lattice_selector,
         }

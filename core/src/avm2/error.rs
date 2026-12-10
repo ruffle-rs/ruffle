@@ -1533,20 +1533,20 @@ impl std::fmt::Display for Error<'_> {
 // However, this would conflict with the 'str' and 'String'
 // impls, which are still widely used.
 
-impl<'gc, 'a> From<&'a str> for Error<'gc> {
-    fn from(val: &'a str) -> Error<'gc> {
+impl<'a> From<&'a str> for Error<'_> {
+    fn from(val: &'a str) -> Self {
         Error::rust_error(val.into())
     }
 }
 
-impl<'gc> From<String> for Error<'gc> {
-    fn from(val: String) -> Error<'gc> {
+impl From<String> for Error<'_> {
+    fn from(val: String) -> Self {
         Error::rust_error(val.into())
     }
 }
 
-impl<'gc> From<ruffle_render::error::Error> for Error<'gc> {
-    fn from(val: ruffle_render::error::Error) -> Error<'gc> {
+impl From<ruffle_render::error::Error> for Error<'_> {
+    fn from(val: ruffle_render::error::Error) -> Self {
         Error::rust_error(val.into())
     }
 }
