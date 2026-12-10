@@ -24,11 +24,11 @@ enum TestType {
 
 impl TestType {
     fn performs_assembly(self) -> bool {
-        matches!(self, TestType::Assemble | TestType::Roundtrip)
+        matches!(self, Self::Assemble | Self::Roundtrip)
     }
 
     fn performs_disassembly(self) -> bool {
-        matches!(self, TestType::Disassemble | TestType::Roundtrip)
+        matches!(self, Self::Disassemble | Self::Roundtrip)
     }
 }
 

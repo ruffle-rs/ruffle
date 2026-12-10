@@ -160,7 +160,7 @@ pub trait RawTexture: Any + Debug {
 #[cfg(feature = "wgpu")]
 impl RawTexture for wgpu::Texture {
     fn equals(&self, other: &dyn RawTexture) -> bool {
-        if let Some(other_texture) = (other as &dyn Any).downcast_ref::<wgpu::Texture>() {
+        if let Some(other_texture) = (other as &dyn Any).downcast_ref::<Self>() {
             std::ptr::eq(self, other_texture)
         } else {
             false
@@ -183,17 +183,17 @@ impl FromWStr for Context3DTextureFormat {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"bgra" {
-            Ok(Context3DTextureFormat::Bgra)
+            Ok(Self::Bgra)
         } else if s == b"bgraPacked4444" {
-            Ok(Context3DTextureFormat::BgraPacked)
+            Ok(Self::BgraPacked)
         } else if s == b"bgrPacked565" {
-            Ok(Context3DTextureFormat::BgrPacked)
+            Ok(Self::BgrPacked)
         } else if s == b"compressed" {
-            Ok(Context3DTextureFormat::Compressed)
+            Ok(Self::Compressed)
         } else if s == b"compressedAlpha" {
-            Ok(Context3DTextureFormat::CompressedAlpha)
+            Ok(Self::CompressedAlpha)
         } else if s == b"rgbaHalfFloat" {
-            Ok(Context3DTextureFormat::RgbaHalfFloat)
+            Ok(Self::RgbaHalfFloat)
         } else {
             Err(())
         }
@@ -219,25 +219,25 @@ impl FromWStr for Context3DBlendFactor {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"destinationAlpha" {
-            Ok(Context3DBlendFactor::DestinationAlpha)
+            Ok(Self::DestinationAlpha)
         } else if s == b"destinationColor" {
-            Ok(Context3DBlendFactor::DestinationColor)
+            Ok(Self::DestinationColor)
         } else if s == b"one" {
-            Ok(Context3DBlendFactor::One)
+            Ok(Self::One)
         } else if s == b"oneMinusDestinationAlpha" {
-            Ok(Context3DBlendFactor::OneMinusDestinationAlpha)
+            Ok(Self::OneMinusDestinationAlpha)
         } else if s == b"oneMinusDestinationColor" {
-            Ok(Context3DBlendFactor::OneMinusDestinationColor)
+            Ok(Self::OneMinusDestinationColor)
         } else if s == b"oneMinusSourceAlpha" {
-            Ok(Context3DBlendFactor::OneMinusSourceAlpha)
+            Ok(Self::OneMinusSourceAlpha)
         } else if s == b"oneMinusSourceColor" {
-            Ok(Context3DBlendFactor::OneMinusSourceColor)
+            Ok(Self::OneMinusSourceColor)
         } else if s == b"sourceAlpha" {
-            Ok(Context3DBlendFactor::SourceAlpha)
+            Ok(Self::SourceAlpha)
         } else if s == b"sourceColor" {
-            Ok(Context3DBlendFactor::SourceColor)
+            Ok(Self::SourceColor)
         } else if s == b"zero" {
-            Ok(Context3DBlendFactor::Zero)
+            Ok(Self::Zero)
         } else {
             Err(())
         }
@@ -259,9 +259,9 @@ impl FromWStr for ProgramType {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"vertex" {
-            Ok(ProgramType::Vertex)
+            Ok(Self::Vertex)
         } else if s == b"fragment" {
-            Ok(ProgramType::Fragment)
+            Ok(Self::Fragment)
         } else {
             Err(())
         }
@@ -346,15 +346,15 @@ impl FromWStr for Context3DVertexBufferFormat {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"float1" {
-            Ok(Context3DVertexBufferFormat::Float1)
+            Ok(Self::Float1)
         } else if s == b"float2" {
-            Ok(Context3DVertexBufferFormat::Float2)
+            Ok(Self::Float2)
         } else if s == b"float3" {
-            Ok(Context3DVertexBufferFormat::Float3)
+            Ok(Self::Float3)
         } else if s == b"float4" {
-            Ok(Context3DVertexBufferFormat::Float4)
+            Ok(Self::Float4)
         } else if s == b"bytes4" {
-            Ok(Context3DVertexBufferFormat::Bytes4)
+            Ok(Self::Bytes4)
         } else {
             Err(())
         }
@@ -374,13 +374,13 @@ impl FromWStr for Context3DTriangleFace {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"none" {
-            Ok(Context3DTriangleFace::None)
+            Ok(Self::None)
         } else if s == b"back" {
-            Ok(Context3DTriangleFace::Back)
+            Ok(Self::Back)
         } else if s == b"front" {
-            Ok(Context3DTriangleFace::Front)
+            Ok(Self::Front)
         } else if s == b"frontAndBack" {
-            Ok(Context3DTriangleFace::FrontAndBack)
+            Ok(Self::FrontAndBack)
         } else {
             Err(())
         }
@@ -414,21 +414,21 @@ impl FromWStr for Context3DCompareMode {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"never" {
-            Ok(Context3DCompareMode::Never)
+            Ok(Self::Never)
         } else if s == b"less" {
-            Ok(Context3DCompareMode::Less)
+            Ok(Self::Less)
         } else if s == b"equal" {
-            Ok(Context3DCompareMode::Equal)
+            Ok(Self::Equal)
         } else if s == b"lessEqual" {
-            Ok(Context3DCompareMode::LessEqual)
+            Ok(Self::LessEqual)
         } else if s == b"greater" {
-            Ok(Context3DCompareMode::Greater)
+            Ok(Self::Greater)
         } else if s == b"notEqual" {
-            Ok(Context3DCompareMode::NotEqual)
+            Ok(Self::NotEqual)
         } else if s == b"greaterEqual" {
-            Ok(Context3DCompareMode::GreaterEqual)
+            Ok(Self::GreaterEqual)
         } else if s == b"always" {
-            Ok(Context3DCompareMode::Always)
+            Ok(Self::Always)
         } else {
             Err(())
         }
@@ -452,21 +452,21 @@ impl FromWStr for Context3DStencilAction {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"decrementSaturate" {
-            Ok(Context3DStencilAction::DecrementSaturate)
+            Ok(Self::DecrementSaturate)
         } else if s == b"decrementWrap" {
-            Ok(Context3DStencilAction::DecrementWrap)
+            Ok(Self::DecrementWrap)
         } else if s == b"incrementSaturate" {
-            Ok(Context3DStencilAction::IncrementSaturate)
+            Ok(Self::IncrementSaturate)
         } else if s == b"incrementWrap" {
-            Ok(Context3DStencilAction::IncrementWrap)
+            Ok(Self::IncrementWrap)
         } else if s == b"invert" {
-            Ok(Context3DStencilAction::Invert)
+            Ok(Self::Invert)
         } else if s == b"keep" {
-            Ok(Context3DStencilAction::Keep)
+            Ok(Self::Keep)
         } else if s == b"set" {
-            Ok(Context3DStencilAction::Set)
+            Ok(Self::Set)
         } else if s == b"zero" {
-            Ok(Context3DStencilAction::Zero)
+            Ok(Self::Zero)
         } else {
             Err(())
         }
@@ -486,13 +486,13 @@ impl FromWStr for Context3DWrapMode {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"clamp" {
-            Ok(Context3DWrapMode::Clamp)
+            Ok(Self::Clamp)
         } else if s == b"clamp_u_repeat_v" {
-            Ok(Context3DWrapMode::ClampURepeatV)
+            Ok(Self::ClampURepeatV)
         } else if s == b"repeat" {
-            Ok(Context3DWrapMode::Repeat)
+            Ok(Self::Repeat)
         } else if s == b"repeat_u_clamp_v" {
-            Ok(Context3DWrapMode::RepeatUClampV)
+            Ok(Self::RepeatUClampV)
         } else {
             Err(())
         }
@@ -514,17 +514,17 @@ impl FromWStr for Context3DTextureFilter {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"anisotropic16x" {
-            Ok(Context3DTextureFilter::Anisotropic16X)
+            Ok(Self::Anisotropic16X)
         } else if s == b"anisotropic2x" {
-            Ok(Context3DTextureFilter::Anisotropic2X)
+            Ok(Self::Anisotropic2X)
         } else if s == b"anisotropic4x" {
-            Ok(Context3DTextureFilter::Anisotropic4X)
+            Ok(Self::Anisotropic4X)
         } else if s == b"anisotropic8x" {
-            Ok(Context3DTextureFilter::Anisotropic8X)
+            Ok(Self::Anisotropic8X)
         } else if s == b"linear" {
-            Ok(Context3DTextureFilter::Linear)
+            Ok(Self::Linear)
         } else if s == b"nearest" {
-            Ok(Context3DTextureFilter::Nearest)
+            Ok(Self::Nearest)
         } else {
             Err(())
         }

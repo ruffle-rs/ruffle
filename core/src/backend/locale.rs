@@ -29,7 +29,7 @@ impl LocaleBackend for DefaultLocaleBackend {
 
 impl Default for DefaultLocaleBackend {
     fn default() -> Self {
-        DefaultLocaleBackend::new()
+        Self::new()
     }
 }
 

@@ -21,11 +21,11 @@ bitflags! {
 }
 
 impl From<MouseButton> for MouseButtons {
-    fn from(btn: MouseButton) -> MouseButtons {
+    fn from(btn: MouseButton) -> Self {
         match btn {
-            MouseButton::Left => MouseButtons::LEFT,
-            MouseButton::Middle => MouseButtons::MIDDLE,
-            MouseButton::Right => MouseButtons::RIGHT,
+            MouseButton::Left => Self::LEFT,
+            MouseButton::Middle => Self::MIDDLE,
+            MouseButton::Right => Self::RIGHT,
         }
     }
 }

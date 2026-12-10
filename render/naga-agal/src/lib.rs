@@ -83,7 +83,7 @@ pub enum AgalError {
 
 impl From<std::io::Error> for AgalError {
     fn from(_value: std::io::Error) -> Self {
-        AgalError::ReadError
+        Self::ReadError
     }
 }
 
@@ -96,13 +96,13 @@ pub enum Error {
 
 impl From<AgalError> for Error {
     fn from(value: AgalError) -> Self {
-        Error::Agal(value)
+        Self::Agal(value)
     }
 }
 
 impl From<std::io::Error> for Error {
     fn from(value: std::io::Error) -> Self {
-        Error::Agal(AgalError::from(value))
+        Self::Agal(AgalError::from(value))
     }
 }
 
@@ -115,8 +115,8 @@ pub enum ShaderType {
 impl Display for ShaderType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ShaderType::Vertex => f.write_str("vertex"),
-            ShaderType::Fragment => f.write_str("fragment"),
+            Self::Vertex => f.write_str("vertex"),
+            Self::Fragment => f.write_str("fragment"),
         }
     }
 }

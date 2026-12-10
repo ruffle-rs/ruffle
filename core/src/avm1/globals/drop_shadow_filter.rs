@@ -25,7 +25,7 @@ struct DropShadowFilterData {
 }
 
 impl From<&DropShadowFilterData> for swf::DropShadowFilter {
-    fn from(filter: &DropShadowFilterData) -> swf::DropShadowFilter {
+    fn from(filter: &DropShadowFilterData) -> Self {
         let mut flags = DropShadowFilterFlags::empty();
         flags |= DropShadowFilterFlags::from_passes(filter.quality.get() as u8);
         flags.set(DropShadowFilterFlags::KNOCKOUT, filter.knockout.get());
@@ -34,7 +34,7 @@ impl From<&DropShadowFilterData> for swf::DropShadowFilter {
             DropShadowFilterFlags::COMPOSITE_SOURCE,
             !filter.hide_object.get(),
         );
-        swf::DropShadowFilter {
+        Self {
             color: filter.color.get(),
             blur_x: Fixed16::from_f64(filter.blur_x.get()),
             blur_y: Fixed16::from_f64(filter.blur_y.get()),
@@ -47,7 +47,7 @@ impl From<&DropShadowFilterData> for swf::DropShadowFilter {
 }
 
 impl From<swf::DropShadowFilter> for DropShadowFilterData {
-    fn from(filter: swf::DropShadowFilter) -> DropShadowFilterData {
+    fn from(filter: swf::DropShadowFilter) -> Self {
         Self {
             distance: Cell::new(filter.distance.into()),
             angle: Cell::new(filter.angle.into()),

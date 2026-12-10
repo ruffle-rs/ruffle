@@ -17,10 +17,10 @@ pub enum CpuArchitecture {
 impl fmt::Display for CpuArchitecture {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            CpuArchitecture::PowerPc => "PowerPC",
-            CpuArchitecture::X86 => "x86",
-            CpuArchitecture::Sparc => "SPARC",
-            CpuArchitecture::Arm => "ARM",
+            Self::PowerPc => "PowerPC",
+            Self::X86 => "x86",
+            Self::Sparc => "SPARC",
+            Self::Arm => "ARM",
         })
     }
 }
@@ -41,15 +41,15 @@ pub enum OperatingSystem {
 impl fmt::Display for OperatingSystem {
     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
         fmt.write_str(match self {
-            OperatingSystem::WindowsXp => "Windows XP",
-            OperatingSystem::Windows2k => "Windows 2000",
-            OperatingSystem::WindowsNt => "Windows NT",
-            OperatingSystem::Windows98 => "Windows 98/ME",
-            OperatingSystem::Windows95 => "Windows 95",
-            OperatingSystem::WindowsCe => "Windows CE",
-            OperatingSystem::WindowsUnknown => "Windows",
-            OperatingSystem::Linux => "Linux",
-            OperatingSystem::MacOs => "MacOS",
+            Self::WindowsXp => "Windows XP",
+            Self::Windows2k => "Windows 2000",
+            Self::WindowsNt => "Windows NT",
+            Self::Windows98 => "Windows 98/ME",
+            Self::Windows95 => "Windows 95",
+            Self::WindowsCe => "Windows CE",
+            Self::WindowsUnknown => "Windows",
+            Self::Linux => "Linux",
+            Self::MacOs => "MacOS",
         })
     }
 }
@@ -65,10 +65,10 @@ pub enum Manufacturer {
 impl Manufacturer {
     pub fn get_manufacturer_string(&self, version: u8) -> String {
         let os_part = match self {
-            Manufacturer::Windows => "Windows",
-            Manufacturer::Macintosh => "Macintosh",
-            Manufacturer::Linux => "Linux",
-            Manufacturer::Other(name) => name.as_str(),
+            Self::Windows => "Windows",
+            Self::Macintosh => "Macintosh",
+            Self::Linux => "Linux",
+            Self::Other(name) => name.as_str(),
         };
 
         if version <= 8 {
@@ -80,9 +80,9 @@ impl Manufacturer {
 
     pub fn get_platform_name(&self) -> &str {
         match self {
-            Manufacturer::Windows => "WIN",
-            Manufacturer::Macintosh => "MAC",
-            Manufacturer::Linux => "LNX",
+            Self::Windows => "WIN",
+            Self::Macintosh => "MAC",
+            Self::Linux => "LNX",
             _ => "",
         }
     }
@@ -116,33 +116,33 @@ pub enum Language {
 impl Language {
     pub fn get_language_code(&self, player_version: u8) -> &str {
         match self {
-            Language::Czech => "cs",
-            Language::Danish => "da",
-            Language::Dutch => "nl",
-            Language::English => {
+            Self::Czech => "cs",
+            Self::Danish => "da",
+            Self::Dutch => "nl",
+            Self::English => {
                 if player_version < 7 {
                     "en-US"
                 } else {
                     "en"
                 }
             }
-            Language::Finnish => "fi",
-            Language::French => "fr",
-            Language::German => "de",
-            Language::Hungarian => "hu",
-            Language::Italian => "it",
-            Language::Japanese => "ja",
-            Language::Korean => "ko",
-            Language::Norwegian => "no",
-            Language::Unknown => "xu",
-            Language::Polish => "pl",
-            Language::Portuguese => "pt",
-            Language::Russian => "ru",
-            Language::SimplifiedChinese => "zh-CN",
-            Language::Spanish => "es",
-            Language::Swedish => "sv",
-            Language::TraditionalChinese => "zh-TW",
-            Language::Turkish => "tr",
+            Self::Finnish => "fi",
+            Self::French => "fr",
+            Self::German => "de",
+            Self::Hungarian => "hu",
+            Self::Italian => "it",
+            Self::Japanese => "ja",
+            Self::Korean => "ko",
+            Self::Norwegian => "no",
+            Self::Unknown => "xu",
+            Self::Polish => "pl",
+            Self::Portuguese => "pt",
+            Self::Russian => "ru",
+            Self::SimplifiedChinese => "zh-CN",
+            Self::Spanish => "es",
+            Self::Swedish => "sv",
+            Self::TraditionalChinese => "zh-TW",
+            Self::Turkish => "tr",
         }
     }
 }
@@ -150,33 +150,33 @@ impl Language {
 impl From<LanguageIdentifier> for Language {
     fn from(li: LanguageIdentifier) -> Self {
         match li.language.as_str() {
-            "da" => Language::Danish,
-            "nl" => Language::Dutch,
-            "en" => Language::English,
-            "fi" => Language::Finnish,
-            "fr" => Language::French,
-            "de" => Language::German,
-            "hu" => Language::Hungarian,
-            "it" => Language::Italian,
-            "ja" => Language::Japanese,
-            "ko" => Language::Korean,
-            "no" => Language::Norwegian,
-            "und" => Language::Unknown,
-            "pl" => Language::Polish,
-            "pt" => Language::Portuguese,
-            "ru" => Language::Russian,
+            "da" => Self::Danish,
+            "nl" => Self::Dutch,
+            "en" => Self::English,
+            "fi" => Self::Finnish,
+            "fr" => Self::French,
+            "de" => Self::German,
+            "hu" => Self::Hungarian,
+            "it" => Self::Italian,
+            "ja" => Self::Japanese,
+            "ko" => Self::Korean,
+            "no" => Self::Norwegian,
+            "und" => Self::Unknown,
+            "pl" => Self::Polish,
+            "pt" => Self::Portuguese,
+            "ru" => Self::Russian,
             "zh" => {
                 if li == langid!("zh-TW") {
-                    Language::TraditionalChinese
+                    Self::TraditionalChinese
                 } else {
-                    Language::SimplifiedChinese
+                    Self::SimplifiedChinese
                 }
             }
-            "es" => Language::Spanish,
-            "sv" => Language::Swedish,
-            "tr" => Language::Turkish,
+            "es" => Self::Spanish,
+            "sv" => Self::Swedish,
+            "tr" => Self::Turkish,
             // Fallback to English instead of Unknown for better compatibility.
-            _ => Language::English,
+            _ => Self::English,
         }
     }
 }
@@ -191,9 +191,9 @@ pub enum ScreenColor {
 impl fmt::Display for ScreenColor {
     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
         fmt.write_str(match self {
-            ScreenColor::Color => "color",
-            ScreenColor::Gray => "gray",
-            ScreenColor::BlackWhite => "bw",
+            Self::Color => "color",
+            Self::Gray => "gray",
+            Self::BlackWhite => "bw",
         })
     }
 }
@@ -224,10 +224,10 @@ impl PlayerType {
             PlayerRuntime::FlashPlayer => {
                 cfg_select! {
                     target_family = "wasm" => PlayerType::PlugIn,
-                    _ => PlayerType::StandAlone,
+                    _ => Self::StandAlone,
                 }
             }
-            PlayerRuntime::AIR => PlayerType::Desktop,
+            PlayerRuntime::AIR => Self::Desktop,
         }
     }
 }
@@ -289,7 +289,7 @@ pub struct SystemProperties {
 
 impl SystemProperties {
     pub fn new(language: LanguageIdentifier, player_runtime: PlayerRuntime) -> Self {
-        SystemProperties {
+        Self {
             //TODO: default to true on fp>=7, false <= 6
             exact_settings: true,
             //TODO: default to false on fp>=7, true <= 6

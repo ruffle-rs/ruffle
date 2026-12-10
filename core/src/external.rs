@@ -26,97 +26,97 @@ pub enum Value {
     Bool(bool),
     Number(f64),
     String(String),
-    Object(BTreeMap<String, Value>),
-    List(Vec<Value>),
+    Object(BTreeMap<String, Self>),
+    List(Vec<Self>),
 }
 
 impl From<AvmString<'_>> for Value {
     fn from(string: AvmString<'_>) -> Self {
-        Value::String(string.to_string())
+        Self::String(string.to_string())
     }
 }
 
 impl From<String> for Value {
     fn from(string: String) -> Self {
-        Value::String(string)
+        Self::String(string)
     }
 }
 
 impl From<&'static str> for Value {
     fn from(string: &'static str) -> Self {
-        Value::String(string.into())
+        Self::String(string.into())
     }
 }
 
 impl From<bool> for Value {
     fn from(value: bool) -> Self {
-        Value::Bool(value)
+        Self::Bool(value)
     }
 }
 
 impl From<f64> for Value {
     fn from(value: f64) -> Self {
-        Value::Number(value)
+        Self::Number(value)
     }
 }
 
 impl From<f32> for Value {
     fn from(value: f32) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<u8> for Value {
     fn from(value: u8) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<i16> for Value {
     fn from(value: i16) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<u16> for Value {
     fn from(value: u16) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<i32> for Value {
     fn from(value: i32) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<i64> for Value {
     fn from(value: i64) -> Self {
-        Value::Number(value as f64)
+        Self::Number(value as f64)
     }
 }
 
 impl From<u32> for Value {
     fn from(value: u32) -> Self {
-        Value::Number(f64::from(value))
+        Self::Number(f64::from(value))
     }
 }
 
 impl From<usize> for Value {
     fn from(value: usize) -> Self {
-        Value::Number(value as f64)
+        Self::Number(value as f64)
     }
 }
 
-impl From<BTreeMap<String, Value>> for Value {
-    fn from(value: BTreeMap<String, Value>) -> Self {
-        Value::Object(value)
+impl From<BTreeMap<String, Self>> for Value {
+    fn from(value: BTreeMap<String, Self>) -> Self {
+        Self::Object(value)
     }
 }
 
-impl From<Vec<Value>> for Value {
-    fn from(value: Vec<Value>) -> Self {
-        Value::List(value)
+impl From<Vec<Self>> for Value {
+    fn from(value: Vec<Self>) -> Self {
+        Self::List(value)
     }
 }
 
@@ -124,43 +124,43 @@ impl Value {
     pub fn from_avm1<'gc>(
         activation: &mut Avm1Activation<'_, 'gc>,
         value: Avm1Value<'gc>,
-    ) -> Result<Value, Avm1Error<'gc>> {
+    ) -> Result<Self, Avm1Error<'gc>> {
         Ok(match value {
-            Avm1Value::Undefined => Value::Undefined,
-            Avm1Value::Null => Value::Null,
+            Avm1Value::Undefined => Self::Undefined,
+            Avm1Value::Null => Self::Null,
             Avm1Value::Bool(value) => value.into(),
             Avm1Value::Number(value) => value.into(),
-            Avm1Value::String(value) => Value::String(value.to_string()),
-            Avm1Value::MovieClip(_) => Value::Null,
+            Avm1Value::String(value) => Self::String(value.to_string()),
+            Avm1Value::MovieClip(_) => Self::Null,
             Avm1Value::Object(object) if object.is_native_array() => {
                 let length = object.length(activation)?;
                 let values: Result<Vec<_>, Avm1Error<'gc>> = (0..length)
                     .map(|i| {
                         let element = object.get_element(activation, i);
-                        Value::from_avm1(activation, element)
+                        Self::from_avm1(activation, element)
                     })
                     .collect();
-                Value::List(values?)
+                Self::List(values?)
             }
             Avm1Value::Object(object) => {
                 let keys = object.get_keys(activation, false);
                 let mut values = BTreeMap::new();
                 for key in keys {
                     let value = object.get(key, activation)?;
-                    values.insert(key.to_string(), Value::from_avm1(activation, value)?);
+                    values.insert(key.to_string(), Self::from_avm1(activation, value)?);
                 }
-                Value::Object(values)
+                Self::Object(values)
             }
         })
     }
 
     pub fn into_avm1<'gc>(self, activation: &mut Avm1Activation<'_, 'gc>) -> Avm1Value<'gc> {
         match self {
-            Value::Undefined => Avm1Value::Undefined,
-            Value::Null => Avm1Value::Null,
-            Value::Bool(value) => Avm1Value::Bool(value),
-            Value::Number(value) => Avm1Value::Number(value),
-            Value::String(value) => {
+            Self::Undefined => Avm1Value::Undefined,
+            Self::Null => Avm1Value::Null,
+            Self::Bool(value) => Avm1Value::Bool(value),
+            Self::Number(value) => Avm1Value::Number(value),
+            Self::String(value) => {
                 let value = if activation.swf_version() < 9 && value.trim().is_empty() {
                     Cow::Borrowed("null")
                 } else {
@@ -169,7 +169,7 @@ impl Value {
 
                 Avm1Value::String(AvmString::new_utf8(activation.gc(), value))
             }
-            Value::Object(values) => {
+            Self::Object(values) => {
                 let object = Avm1Object::new(
                     &activation.context.strings,
                     Some(activation.prototypes().object),
@@ -180,7 +180,7 @@ impl Value {
                 }
                 object.into()
             }
-            Value::List(values) => Avm1ArrayBuilder::new(activation)
+            Self::List(values) => Avm1ArrayBuilder::new(activation)
                 .with(
                     values
                         .iter()
@@ -193,14 +193,14 @@ impl Value {
     pub fn from_avm2<'gc>(
         activation: &mut Avm2Activation<'_, 'gc>,
         value: Avm2Value<'gc>,
-    ) -> Result<Value, Avm2Error<'gc>> {
+    ) -> Result<Self, Avm2Error<'gc>> {
         Ok(match value {
-            Avm2Value::Undefined => Value::Undefined,
-            Avm2Value::Null => Value::Null,
+            Avm2Value::Undefined => Self::Undefined,
+            Avm2Value::Null => Self::Null,
             Avm2Value::Bool(value) => value.into(),
             Avm2Value::Number(value) => value.into(),
             Avm2Value::Integer(value) => value.into(),
-            Avm2Value::String(value) => Value::String(value.to_string()),
+            Avm2Value::String(value) => Self::String(value.to_string()),
             Avm2Value::Object(obj) => {
                 if let Some(array) = obj.as_array_storage() {
                     let length = array.length();
@@ -208,10 +208,10 @@ impl Value {
                         .map(|i| {
                             // FIXME - is this right?
                             let element = array.get(i).unwrap_or(Avm2Value::Null);
-                            Value::from_avm2(activation, element)
+                            Self::from_avm2(activation, element)
                         })
-                        .collect::<Result<Vec<Value>, Avm2Error>>()?;
-                    Value::List(values)
+                        .collect::<Result<Vec<Self>, Avm2Error>>()?;
+                    Self::List(values)
                 } else if obj.as_script_object().is_some() {
                     let mut values = BTreeMap::new();
 
@@ -222,15 +222,15 @@ impl Value {
                             .coerce_to_string(activation)?;
                         let value = obj.get_enumerant_value(last_index, activation)?;
 
-                        values.insert(name.to_string(), Value::from_avm2(activation, value)?);
+                        values.insert(name.to_string(), Self::from_avm2(activation, value)?);
 
                         last_index = obj.get_next_enumerant(last_index, activation)?;
                     }
 
-                    Value::Object(values)
+                    Self::Object(values)
                 } else {
                     tracing::warn!("from_avm2 needs to be implemented for Avm2Value::Object");
-                    Value::Null
+                    Self::Null
                 }
             }
         })
@@ -238,12 +238,12 @@ impl Value {
 
     pub fn into_avm2<'gc>(self, context: &mut UpdateContext<'gc>) -> Avm2Value<'gc> {
         match self {
-            Value::Undefined => Avm2Value::Undefined,
-            Value::Null => Avm2Value::Null,
-            Value::Bool(value) => Avm2Value::Bool(value),
-            Value::Number(value) => Avm2Value::Number(value),
-            Value::String(value) => Avm2Value::String(AvmString::new_utf8(context.gc(), value)),
-            Value::Object(values) => {
+            Self::Undefined => Avm2Value::Undefined,
+            Self::Null => Avm2Value::Null,
+            Self::Bool(value) => Avm2Value::Bool(value),
+            Self::Number(value) => Avm2Value::Number(value),
+            Self::String(value) => Avm2Value::String(AvmString::new_utf8(context.gc(), value)),
+            Self::Object(values) => {
                 let obj = Avm2ScriptObject::new_object(context);
 
                 for (key, value) in values.into_iter() {
@@ -253,7 +253,7 @@ impl Value {
                 }
                 Avm2Value::Object(obj)
             }
-            Value::List(values) => {
+            Self::List(values) => {
                 let storage = values
                     .iter()
                     .map(|value| value.to_owned().into_avm2(context))

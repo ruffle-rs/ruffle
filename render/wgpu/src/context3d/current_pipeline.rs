@@ -22,14 +22,14 @@ impl IntoWgpu for Context3DCompareMode {
 
     fn into_wgpu(self) -> wgpu::CompareFunction {
         match self {
-            Context3DCompareMode::Always => wgpu::CompareFunction::Always,
-            Context3DCompareMode::Equal => wgpu::CompareFunction::Equal,
-            Context3DCompareMode::Greater => wgpu::CompareFunction::Greater,
-            Context3DCompareMode::GreaterEqual => wgpu::CompareFunction::GreaterEqual,
-            Context3DCompareMode::Less => wgpu::CompareFunction::Less,
-            Context3DCompareMode::LessEqual => wgpu::CompareFunction::LessEqual,
-            Context3DCompareMode::Never => wgpu::CompareFunction::Never,
-            Context3DCompareMode::NotEqual => wgpu::CompareFunction::NotEqual,
+            Self::Always => wgpu::CompareFunction::Always,
+            Self::Equal => wgpu::CompareFunction::Equal,
+            Self::Greater => wgpu::CompareFunction::Greater,
+            Self::GreaterEqual => wgpu::CompareFunction::GreaterEqual,
+            Self::Less => wgpu::CompareFunction::Less,
+            Self::LessEqual => wgpu::CompareFunction::LessEqual,
+            Self::Never => wgpu::CompareFunction::Never,
+            Self::NotEqual => wgpu::CompareFunction::NotEqual,
         }
     }
 }
@@ -39,14 +39,14 @@ impl IntoWgpu for Context3DStencilAction {
 
     fn into_wgpu(self) -> wgpu::StencilOperation {
         match self {
-            Context3DStencilAction::DecrementSaturate => wgpu::StencilOperation::DecrementClamp,
-            Context3DStencilAction::DecrementWrap => wgpu::StencilOperation::DecrementWrap,
-            Context3DStencilAction::IncrementSaturate => wgpu::StencilOperation::IncrementClamp,
-            Context3DStencilAction::IncrementWrap => wgpu::StencilOperation::IncrementWrap,
-            Context3DStencilAction::Invert => wgpu::StencilOperation::Invert,
-            Context3DStencilAction::Keep => wgpu::StencilOperation::Keep,
-            Context3DStencilAction::Set => wgpu::StencilOperation::Replace,
-            Context3DStencilAction::Zero => wgpu::StencilOperation::Zero,
+            Self::DecrementSaturate => wgpu::StencilOperation::DecrementClamp,
+            Self::DecrementWrap => wgpu::StencilOperation::DecrementWrap,
+            Self::IncrementSaturate => wgpu::StencilOperation::IncrementClamp,
+            Self::IncrementWrap => wgpu::StencilOperation::IncrementWrap,
+            Self::Invert => wgpu::StencilOperation::Invert,
+            Self::Keep => wgpu::StencilOperation::Keep,
+            Self::Set => wgpu::StencilOperation::Replace,
+            Self::Zero => wgpu::StencilOperation::Zero,
         }
     }
 }
@@ -153,7 +153,7 @@ impl CurrentPipeline {
             mapped_at_creation: false,
         });
 
-        CurrentPipeline {
+        Self {
             shaders: None,
             bound_textures: std::array::from_fn(|_| None),
             vertex_shader_uniforms,

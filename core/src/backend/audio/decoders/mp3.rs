@@ -48,7 +48,7 @@ impl Mp3Decoder {
         let decoder = symphonia::default::get_codecs().make(&codec_params, &Default::default())?;
         let sample_rate = codec_params.sample_rate.ok_or(Error::InvalidSampleRate)?;
         let channels = codec_params.channels.ok_or(Error::InvalidChannels)?;
-        Ok(Mp3Decoder {
+        Ok(Self {
             reader,
             decoder,
             sample_buf: audio::SampleBuffer::new(0, audio::SignalSpec::new(sample_rate, channels)),
@@ -73,7 +73,7 @@ impl Mp3Decoder {
         let decoder = symphonia::default::get_codecs().make(&codec_params, &Default::default())?;
         let sample_rate = codec_params.sample_rate.ok_or(Error::InvalidSampleRate)?;
         let channels = codec_params.channels.ok_or(Error::InvalidChannels)?;
-        Ok(Mp3Decoder {
+        Ok(Self {
             reader,
             decoder,
             sample_buf: audio::SampleBuffer::new(

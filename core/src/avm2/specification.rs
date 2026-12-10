@@ -227,7 +227,7 @@ struct ClassStubs {
 
 impl ClassStubs {
     pub fn for_class(class_name: &str, stubs: &FnvHashSet<&Stub>) -> Self {
-        let mut result = ClassStubs::default();
+        let mut result = Self::default();
 
         for stub in stubs
             .iter()

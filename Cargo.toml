@@ -159,6 +159,7 @@ branches_sharing_code = "warn"
 needless_pass_by_ref_mut = "warn"
 redundant_clone = "deny"
 set_contains_or_insert = "warn"
+use_self = "warn"
 
 ## Restriction
 dbg_macro = "warn"

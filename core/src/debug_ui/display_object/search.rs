@@ -15,7 +15,7 @@ use swf::{Point, Twips};
 #[derive(Debug)]
 struct DisplayObjectTree {
     handle: DisplayObjectHandle,
-    children: Vec<DisplayObjectTree>,
+    children: Vec<Self>,
     color: [f32; 3],
 }
 
