@@ -1866,8 +1866,7 @@ impl Player {
                             || display_object.as_avm2_button().is_some()
                             || display_object
                                 .as_movie_clip()
-                                .map(|mc| mc.is_button_mode(context))
-                                .unwrap_or_default();
+                                .is_some_and(|mc| mc.is_button_mode(context));
                         if is_button_mode {
                             refresh = true;
                         }

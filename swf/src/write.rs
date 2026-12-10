@@ -1380,9 +1380,7 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_define_font_info(&mut self, font_info: &FontInfo) -> Result<()> {
-        let use_wide_codes = self.version >= 6
-            || font_info.version >= 2
-            || font_info.flags.contains(FontInfoFlag::HAS_WIDE_CODES);
+        let use_wide_codes = font_info.flags.contains(FontInfoFlag::HAS_WIDE_CODES);
 
         let len = font_info.name.len()
             + if use_wide_codes { 2 } else { 1 } * font_info.code_table.len()
@@ -1398,12 +1396,12 @@ impl<W: Write> Writer<W> {
         self.write_u16(font_info.id)?;
 
         // SWF19 has ANSI and Shift-JIS backwards?
-        self.write_u8(font_info.name.len() as u8)?;
+        let name_len = u8::try_from(font_info.name.len())
+            .map_err(|_| Error::invalid_data("Font info name is longer than 255 bytes"))?;
+        self.write_u8(name_len)?;
         self.output.write_all(font_info.name.as_bytes())?;
 
-        let mut flags = font_info.flags;
-        flags.set(FontInfoFlag::HAS_WIDE_CODES, use_wide_codes);
-        self.write_u8(flags.bits())?;
+        self.write_u8(font_info.flags.bits())?;
 
         // TODO(Herschel): Assert language is unknown for v1.
         if font_info.version >= 2 {
@@ -1413,7 +1411,10 @@ impl<W: Write> Writer<W> {
             if use_wide_codes {
                 self.write_u16(code)?;
             } else {
-                self.write_u8(code as u8)?;
+                let code = u8::try_from(code).map_err(|_| {
+                    Error::invalid_data("Font info codes above 255 require wide codes")
+                })?;
+                self.write_u8(code)?;
             }
         }
         Ok(())
@@ -3250,5 +3251,47 @@ mod tests {
         let reread = reader.read_tag().unwrap();
 
         assert_eq!(reread, Tag::DefineFontInfo(Box::new(font_info)));
+    }
+
+    #[test]
+    fn write_define_font_info_name_too_long() {
+        let write = |name: &[u8]| {
+            let font_info = FontInfo {
+                id: 1,
+                version: 1,
+                name: SwfStr::from_bytes(name),
+                flags: FontInfoFlag::empty(),
+                language: Language::Unknown,
+                code_table: vec![],
+            };
+            Writer::new(Vec::new(), 6).write_define_font_info(&font_info)
+        };
+
+        write(&[b'A'; 255]).unwrap();
+        assert!(matches!(write(&[b'A'; 256]), Err(Error::InvalidData(_))));
+    }
+
+    #[test]
+    fn write_define_font_info_code_out_of_range() {
+        for version in 1..=2 {
+            let mut font_info = FontInfo {
+                id: 1,
+                version,
+                name: SwfStr::from_bytes(b"A"),
+                flags: FontInfoFlag::empty(),
+                language: Language::Unknown,
+                code_table: vec![255],
+            };
+            let write =
+                |font_info: &FontInfo| Writer::new(Vec::new(), 6).write_define_font_info(font_info);
+
+            write(&font_info).unwrap();
+
+            font_info.code_table = vec![256];
+            assert!(matches!(write(&font_info), Err(Error::InvalidData(_))));
+
+            font_info.flags = FontInfoFlag::HAS_WIDE_CODES;
+            write(&font_info).unwrap();
+        }
     }
 }

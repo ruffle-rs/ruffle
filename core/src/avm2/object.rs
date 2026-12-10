@@ -378,11 +378,8 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         arguments: FunctionArgs<'_, 'gc>,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        // Note: normally this would just call into ScriptObjectData::call_property_local
-        // but because calling into ScriptObjectData borrows it for entire duration,
-        // we run a risk of a double borrow if the inner call borrows again.
         let self_val: Value<'gc> = Value::from(self.into());
-        let result = self.base().get_property_local(multiname, activation)?;
+        let result = self.get_property_local(multiname, activation)?;
 
         result.call(activation, self_val, arguments)
     }

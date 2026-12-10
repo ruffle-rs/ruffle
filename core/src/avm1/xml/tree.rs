@@ -338,7 +338,7 @@ impl<'gc> XmlNode<'gc> {
 
     /// Checks if `child` is a direct descendant of `self`.
     pub fn has_child(self, child: XmlNode<'gc>) -> bool {
-        child.parent().filter(|p| Gc::ptr_eq(self.0, p.0)).is_some()
+        child.parent().is_some_and(|p| Gc::ptr_eq(self.0, p.0))
     }
 
     /// Retrieve a given child by index.

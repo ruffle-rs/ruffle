@@ -3,6 +3,7 @@ import fs from "fs";
 import postcss from "postcss";
 import autoprefixer from "autoprefixer";
 import cssnanoPlugin from "cssnano";
+import advancedPreset from "cssnano/presets/advanced";
 import postcssNesting from "postcss-nesting";
 
 const originalCss = fs
@@ -12,7 +13,7 @@ const originalCss = fs
 const processor = postcss([
     postcssNesting,
     autoprefixer,
-    cssnanoPlugin({ preset: "advanced" }),
+    cssnanoPlugin({ preset: advancedPreset }),
 ]);
 processor
     .process(originalCss, { from: "src/internal/ui/static-styles.css" })
