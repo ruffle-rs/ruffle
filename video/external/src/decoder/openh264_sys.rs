@@ -1194,7 +1194,6 @@ pub type WelsTraceCallback = ::std::option::Option<
 >;
 pub struct OpenH264 {
     __library: ::libloading::Library,
-    pub kiKeyNumMultiple: Result<*mut [::std::os::raw::c_char; 6usize], ::libloading::Error>,
     pub WelsCreateSVCEncoder: Result<
         unsafe extern "C" fn(ppEncoder: *mut *mut ISVCEncoder) -> ::std::os::raw::c_int,
         ::libloading::Error,
@@ -1229,9 +1228,6 @@ impl OpenH264 {
         L: Into<::libloading::Library>,
     {
         let __library = library.into();
-        let kiKeyNumMultiple = __library
-            .get::<*mut [::std::os::raw::c_char; 6usize]>(b"kiKeyNumMultiple\0")
-            .map(|sym| *sym);
         let WelsCreateSVCEncoder = __library.get(b"WelsCreateSVCEncoder\0").map(|sym| *sym);
         let WelsDestroySVCEncoder = __library.get(b"WelsDestroySVCEncoder\0").map(|sym| *sym);
         let WelsGetDecoderCapability = __library.get(b"WelsGetDecoderCapability\0").map(|sym| *sym);
@@ -1241,7 +1237,6 @@ impl OpenH264 {
         let WelsGetCodecVersionEx = __library.get(b"WelsGetCodecVersionEx\0").map(|sym| *sym);
         Ok(OpenH264 {
             __library,
-            kiKeyNumMultiple,
             WelsCreateSVCEncoder,
             WelsDestroySVCEncoder,
             WelsGetDecoderCapability,
@@ -1250,12 +1245,6 @@ impl OpenH264 {
             WelsGetCodecVersion,
             WelsGetCodecVersionEx,
         })
-    }
-    pub unsafe fn kiKeyNumMultiple(&self) -> *mut [::std::os::raw::c_char; 6usize] {
-        *self
-            .kiKeyNumMultiple
-            .as_ref()
-            .expect("Expected variable, got error.")
     }
     #[doc = " @brief   Create encoder\n  @param   ppEncoder encoder\n  @return  0 - success; otherwise - failed;"]
     pub unsafe fn WelsCreateSVCEncoder(
