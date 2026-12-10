@@ -242,35 +242,58 @@ struct OpenH264Data {
 }
 
 impl H264Decoder {
-    pub fn new(h264: &OpenH264Codec) -> Self {
-        let openh264 = h264.openh264.clone();
+    pub fn new(h264: &OpenH264Codec) -> Result<Self, Error> {
         let mut decoder: *mut ISVCDecoder = ptr::null_mut();
-        unsafe {
-            openh264.WelsCreateDecoder(&mut decoder);
+        // SAFETY: `WelsCreateDecoder` writes the new decoder through its
+        // `ppDecoder` argument (codec_api.h), and `&mut decoder` points to a
+        // live local `*mut ISVCDecoder`.
+        let ret = unsafe { h264.openh264.WelsCreateDecoder(&mut decoder) };
 
-            let vtable = decoder_vtable(decoder);
-
-            let dec_param = openh264_sys::SDecodingParam {
-                pFileNameRestructed: ptr::null_mut(),
-                uiCpuLoad: 0,
-                uiTargetDqLayer: 0,
-                eEcActiveIdc: openh264_sys::ERROR_CON_DISABLE,
-                bParseOnly: false,
-                sVideoProperty: openh264_sys::SVideoProperty {
-                    size: 0,
-                    eVideoBsType: openh264_sys::VIDEO_BITSTREAM_AVC,
-                },
-            };
-
-            (vtable.ISVCDecoder_Initialize)(decoder, &dec_param);
-
-            Self {
-                length_size: 0,
-                openh264,
-                decoder,
-                scratch: Vec::new(),
-            }
+        if ret != 0 {
+            return Err(Error::DecoderError(
+                format!("Creating the decoder failed with status code: {ret}").into(),
+            ));
         }
+
+        // SAFETY: `WelsCreateDecoder` returned 0, which codec_api.h documents
+        // as success, so `decoder` points to the created decoder object, and
+        // `h264` keeps the library loaded for as long as this function runs.
+        let vtable = unsafe { decoder_vtable(decoder) };
+
+        let dec_param = openh264_sys::SDecodingParam {
+            pFileNameRestructed: ptr::null_mut(),
+            uiCpuLoad: 0,
+            uiTargetDqLayer: 0,
+            eEcActiveIdc: openh264_sys::ERROR_CON_DISABLE,
+            bParseOnly: false,
+            sVideoProperty: openh264_sys::SVideoProperty {
+                size: 0,
+                eVideoBsType: openh264_sys::VIDEO_BITSTREAM_AVC,
+            },
+        };
+
+        // SAFETY: `Initialize` takes the decoder created by
+        // `WelsCreateDecoder` and a pointer to an `SDecodingParam`
+        // (codec_api.h); `dec_param` is fully initialized above.
+        let ret = unsafe { (vtable.ISVCDecoder_Initialize)(decoder, &dec_param) };
+
+        if ret != 0 {
+            // SAFETY: `decoder` was created by `WelsCreateDecoder` and isn't
+            // used after this call. No `H264Decoder` owns it yet, so `Drop`
+            // won't destroy it again.
+            unsafe { h264.openh264.WelsDestroyDecoder(decoder) };
+
+            return Err(Error::DecoderError(
+                format!("Initializing the decoder failed with status code: {ret}").into(),
+            ));
+        }
+
+        Ok(Self {
+            length_size: 0,
+            openh264: h264.openh264.clone(),
+            decoder,
+            scratch: Vec::new(),
+        })
     }
 
     /// Returns the vtable of `self.decoder`.
