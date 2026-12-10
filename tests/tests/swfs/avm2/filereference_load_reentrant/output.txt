@@ -1,0 +1,5 @@
+first COMPLETE: Hello, World!
+second load() returned
+second OPEN
+second OPEN
+second COMPLETE: Hello, World!
