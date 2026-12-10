@@ -8,7 +8,7 @@ A Rust library for reading and writing the Adobe Flash SWF file format.
 ```toml
 # Cargo.toml
 [dependencies]
-swf = "0.4"
+swf = "0.5"
 ```
 
 ## Reading
