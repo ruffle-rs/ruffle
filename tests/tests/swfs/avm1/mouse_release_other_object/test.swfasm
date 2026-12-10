@@ -1,0 +1,70 @@
+// Pressing the mouse over one object and releasing it over another one at
+// the same depth in a different parent, for buttons, movie clips placed by
+// the timeline and movie clips created by ActionScript. In each pair, both
+// objects come from the same movie, and the buttons and the movie clips
+// placed by the timeline are instances of the same character. Each pair is
+// also clicked normally.
+Swf(
+    version: 8,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // A 100x40 pixel red rectangle.
+        Raw(code: 2, data: InlineBytes([
+            "01 00",                               // ID
+            "60 00 3e 80 00 19 00",                // bounds
+            "01 00 cc 33 33",                      // fill styles: solid red
+            "00",                                  // line styles: none
+            "10",                                  // fill and line style bit counts
+            "13 d0 fa 1c ac 83 a2 0c 39 67 00 00", // the rectangle
+        ])),
+        DefineButton(
+            id: 2,
+            records: [(states: [Up, Over, Down, HitTest], character: 1, depth: 1)],
+            actions: InlineBytes(["00"]),
+        ),
+
+        // A button at depth 1.
+        DefineSprite(
+            id: 3,
+            tags: [PlaceObject2(depth: 1, character: 2, name: "b"), ShowFrame, End],
+        ),
+
+        // A movie clip at depth 1.
+        DefineSprite(id: 4, tags: [PlaceObject2(depth: 1, character: 1), ShowFrame, End]),
+        DefineSprite(
+            id: 5,
+            tags: [PlaceObject2(depth: 1, character: 4, name: "b"), ShowFrame, End],
+        ),
+
+        PlaceObject2(depth: 1, character: 3, name: "buttons1"),
+        PlaceObject2(
+            depth: 2,
+            character: 3,
+            name: "buttons2",
+            matrix: (translate_x: 200, translate_y: 0),
+        ),
+        PlaceObject2(
+            depth: 3,
+            character: 5,
+            name: "clips1",
+            matrix: (translate_x: 0, translate_y: 100),
+        ),
+        PlaceObject2(
+            depth: 4,
+            character: 5,
+            name: "clips2",
+            matrix: (translate_x: 200, translate_y: 100),
+        ),
+        PlaceObject2(
+            depth: 5,
+            character: 2,
+            name: "done",
+            matrix: (translate_x: 400, translate_y: 300),
+        ),
+        DoAction(Rascal(file: "frame1.as")),
+        ShowFrame,
+        End,
+    ],
+)
