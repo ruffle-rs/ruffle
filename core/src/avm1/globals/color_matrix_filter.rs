@@ -11,15 +11,15 @@ struct ColorMatrixFilterData {
 }
 
 impl From<&ColorMatrixFilterData> for swf::ColorMatrixFilter {
-    fn from(filter: &ColorMatrixFilterData) -> swf::ColorMatrixFilter {
-        swf::ColorMatrixFilter {
+    fn from(filter: &ColorMatrixFilterData) -> Self {
+        Self {
             matrix: filter.matrix.get(),
         }
     }
 }
 
 impl From<swf::ColorMatrixFilter> for ColorMatrixFilterData {
-    fn from(filter: swf::ColorMatrixFilter) -> ColorMatrixFilterData {
+    fn from(filter: swf::ColorMatrixFilter) -> Self {
         Self {
             matrix: Cell::new(filter.matrix),
         }

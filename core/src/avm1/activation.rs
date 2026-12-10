@@ -53,7 +53,7 @@ enum FrameControl<'gc> {
 
 #[derive(Clone)]
 pub struct ActivationIdentifier<'a> {
-    parent: Option<&'a ActivationIdentifier<'a>>,
+    parent: Option<&'a Self>,
     reason: ExecutionReason,
     name: &'a str,
     depth: u16,

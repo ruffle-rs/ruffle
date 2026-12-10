@@ -32,16 +32,16 @@ pub enum FrameSelection {
 impl FrameSelection {
     pub fn is_single_frame(self) -> bool {
         match self {
-            FrameSelection::All => false,
-            FrameSelection::Count(n) => n.get() == 1,
+            Self::All => false,
+            Self::Count(n) => n.get() == 1,
         }
     }
 
     pub fn total_frames(self, player: &Arc<Mutex<Player>>, skipframes: u32) -> u32 {
         match self {
             // TODO Getting frame count from the header won't always work.
-            FrameSelection::All => player.header_frames() as u32,
-            FrameSelection::Count(n) => n.get() + skipframes,
+            Self::All => player.header_frames() as u32,
+            Self::Count(n) => n.get() + skipframes,
         }
     }
 }
@@ -52,11 +52,11 @@ impl FromStr for FrameSelection {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let s_lower = s.to_ascii_lowercase();
         if s_lower == "all" {
-            Ok(FrameSelection::All)
+            Ok(Self::All)
         } else if let Ok(n) = s.parse::<u32>() {
             let non_zero = NonZeroU32::new(n)
                 .ok_or_else(|| "Frame count must be greater than 0".to_string())?;
-            Ok(FrameSelection::Count(non_zero))
+            Ok(Self::Count(non_zero))
         } else {
             Err(format!("Invalid value for --frames: {s}"))
         }

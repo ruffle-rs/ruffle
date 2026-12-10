@@ -136,28 +136,28 @@ impl<'gc> PropertyClass<'gc> {
 
 impl Property {
     pub fn new_method(disp_id: usize) -> Self {
-        Property::Method { disp_id }
+        Self::Method { disp_id }
     }
 
     pub fn new_getter(disp_id: usize) -> Self {
-        Property::Virtual {
+        Self::Virtual {
             get: Some(disp_id),
             set: None,
         }
     }
 
     pub fn new_setter(disp_id: usize) -> Self {
-        Property::Virtual {
+        Self::Virtual {
             get: None,
             set: Some(disp_id),
         }
     }
 
     pub fn new_slot(slot_id: usize) -> Self {
-        Property::Slot { slot_id }
+        Self::Slot { slot_id }
     }
 
     pub fn new_const_slot(slot_id: usize) -> Self {
-        Property::ConstSlot { slot_id }
+        Self::ConstSlot { slot_id }
     }
 }

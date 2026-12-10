@@ -70,7 +70,7 @@ enum ExportStatus {
 
 impl ExportStatus {
     fn ui_enabled(self) -> bool {
-        !matches!(self, ExportStatus::Exporting)
+        !matches!(self, Self::Exporting)
     }
 }
 

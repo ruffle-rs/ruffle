@@ -176,8 +176,8 @@ pub enum MaybeOwnedBuffer {
 impl MaybeOwnedBuffer {
     pub fn inner(&self) -> (&wgpu::Buffer, &BufferDimensions) {
         match &self {
-            MaybeOwnedBuffer::Borrowed(entry, dimensions) => ((*entry).deref(), dimensions),
-            MaybeOwnedBuffer::Owned(buffer, dimensions) => (buffer, dimensions),
+            Self::Borrowed(entry, dimensions) => ((*entry).deref(), dimensions),
+            Self::Owned(buffer, dimensions) => (buffer, dimensions),
         }
     }
 }
@@ -275,8 +275,7 @@ impl RenderTarget for TextureTarget {
     type Frame = TextureTargetFrame;
 
     fn resize(&mut self, device: &wgpu::Device, width: u32, height: u32) {
-        *self =
-            TextureTarget::new(device, (width, height)).expect("Unable to resize texture target");
+        *self = Self::new(device, (width, height)).expect("Unable to resize texture target");
     }
 
     fn format(&self) -> wgpu::TextureFormat {

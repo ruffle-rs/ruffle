@@ -109,18 +109,9 @@ pub enum PixelBenderRegChannel {
 }
 
 impl PixelBenderRegChannel {
-    pub const RG: [PixelBenderRegChannel; 2] = [PixelBenderRegChannel::R, PixelBenderRegChannel::G];
-    pub const RGB: [PixelBenderRegChannel; 3] = [
-        PixelBenderRegChannel::R,
-        PixelBenderRegChannel::G,
-        PixelBenderRegChannel::B,
-    ];
-    pub const RGBA: [PixelBenderRegChannel; 4] = [
-        PixelBenderRegChannel::R,
-        PixelBenderRegChannel::G,
-        PixelBenderRegChannel::B,
-        PixelBenderRegChannel::A,
-    ];
+    pub const RG: [Self; 2] = [Self::R, Self::G];
+    pub const RGB: [Self; 3] = [Self::R, Self::G, Self::B];
+    pub const RGBA: [Self; 4] = [Self::R, Self::G, Self::B, Self::A];
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -166,22 +157,22 @@ impl Display for PixelBenderTypeOpcode {
             f,
             "{}",
             match self {
-                PixelBenderTypeOpcode::TFloat => "float",
-                PixelBenderTypeOpcode::TFloat2 => "float2",
-                PixelBenderTypeOpcode::TFloat3 => "float3",
-                PixelBenderTypeOpcode::TFloat4 => "float4",
-                PixelBenderTypeOpcode::TFloat2x2 => "matrix2x2",
-                PixelBenderTypeOpcode::TFloat3x3 => "matrix3x3",
-                PixelBenderTypeOpcode::TFloat4x4 => "matrix4x4",
-                PixelBenderTypeOpcode::TInt => "int",
-                PixelBenderTypeOpcode::TInt2 => "int2",
-                PixelBenderTypeOpcode::TInt3 => "int3",
-                PixelBenderTypeOpcode::TInt4 => "int4",
-                PixelBenderTypeOpcode::TString => "string",
-                PixelBenderTypeOpcode::TBool => "bool",
-                PixelBenderTypeOpcode::TBool2 => "bool2",
-                PixelBenderTypeOpcode::TBool3 => "bool3",
-                PixelBenderTypeOpcode::TBool4 => "bool4",
+                Self::TFloat => "float",
+                Self::TFloat2 => "float2",
+                Self::TFloat3 => "float3",
+                Self::TFloat4 => "float4",
+                Self::TFloat2x2 => "matrix2x2",
+                Self::TFloat3x3 => "matrix3x3",
+                Self::TFloat4x4 => "matrix4x4",
+                Self::TInt => "int",
+                Self::TInt2 => "int2",
+                Self::TInt3 => "int3",
+                Self::TInt4 => "int4",
+                Self::TString => "string",
+                Self::TBool => "bool",
+                Self::TBool2 => "bool2",
+                Self::TBool3 => "bool3",
+                Self::TBool4 => "bool4",
             }
         )
     }

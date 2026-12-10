@@ -36,8 +36,8 @@ pub enum ResponderHandle {
 impl Debug for ResponderHandle {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
-            ResponderHandle::Avm2(_) => write!(f, "ResponderHandle::Avm2"),
-            ResponderHandle::Avm1(_) => write!(f, "ResponderHandle::Avm1"),
+            Self::Avm2(_) => write!(f, "ResponderHandle::Avm2"),
+            Self::Avm1(_) => write!(f, "ResponderHandle::Avm1"),
         }
     }
 }
@@ -50,7 +50,7 @@ impl ResponderHandle {
         message: AmfValue,
     ) {
         match self {
-            ResponderHandle::Avm2(handle) => {
+            Self::Avm2(handle) => {
                 let object = context.dynamic_root.fetch(handle);
                 let mut activation = Avm2Activation::from_nothing(context);
 
@@ -63,7 +63,7 @@ impl ResponderHandle {
                     );
                 }
             }
-            ResponderHandle::Avm1(handle) => {
+            Self::Avm1(handle) => {
                 let object = context.dynamic_root.fetch(handle);
                 if let Err(e) =
                     Avm1NetConnectionObject::send_callback(context, *object, callback, &message)

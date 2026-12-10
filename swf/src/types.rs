@@ -403,20 +403,20 @@ impl BlendMode {
 impl Display for BlendMode {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         let s = match *self {
-            BlendMode::Normal => "normal",
-            BlendMode::Layer => "layer",
-            BlendMode::Multiply => "multiply",
-            BlendMode::Screen => "screen",
-            BlendMode::Lighten => "lighten",
-            BlendMode::Darken => "darken",
-            BlendMode::Difference => "difference",
-            BlendMode::Add => "add",
-            BlendMode::Subtract => "subtract",
-            BlendMode::Invert => "invert",
-            BlendMode::Alpha => "alpha",
-            BlendMode::Erase => "erase",
-            BlendMode::Overlay => "overlay",
-            BlendMode::HardLight => "hardlight",
+            Self::Normal => "normal",
+            Self::Layer => "layer",
+            Self::Multiply => "multiply",
+            Self::Screen => "screen",
+            Self::Lighten => "lighten",
+            Self::Darken => "darken",
+            Self::Difference => "difference",
+            Self::Add => "add",
+            Self::Subtract => "subtract",
+            Self::Invert => "invert",
+            Self::Alpha => "alpha",
+            Self::Erase => "erase",
+            Self::Overlay => "overlay",
+            Self::HardLight => "hardlight",
         };
         f.write_str(s)
     }
@@ -427,20 +427,20 @@ impl FromStr for BlendMode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mode = match s {
-            "normal" => BlendMode::Normal,
-            "layer" => BlendMode::Layer,
-            "multiply" => BlendMode::Multiply,
-            "screen" => BlendMode::Screen,
-            "lighten" => BlendMode::Lighten,
-            "darken" => BlendMode::Darken,
-            "difference" => BlendMode::Difference,
-            "add" => BlendMode::Add,
-            "subtract" => BlendMode::Subtract,
-            "invert" => BlendMode::Invert,
-            "alpha" => BlendMode::Alpha,
-            "erase" => BlendMode::Erase,
-            "overlay" => BlendMode::Overlay,
-            "hardlight" => BlendMode::HardLight,
+            "normal" => Self::Normal,
+            "layer" => Self::Layer,
+            "multiply" => Self::Multiply,
+            "screen" => Self::Screen,
+            "lighten" => Self::Lighten,
+            "darken" => Self::Darken,
+            "difference" => Self::Difference,
+            "add" => Self::Add,
+            "subtract" => Self::Subtract,
+            "invert" => Self::Invert,
+            "alpha" => Self::Alpha,
+            "erase" => Self::Erase,
+            "overlay" => Self::Overlay,
+            "hardlight" => Self::HardLight,
             _ => return Err(()),
         };
         Ok(mode)
@@ -833,7 +833,7 @@ pub struct LineStyle {
 
 impl LineStyle {
     #[inline]
-    pub fn new() -> LineStyle {
+    pub fn new() -> Self {
         Default::default()
     }
 
@@ -1001,7 +1001,7 @@ bitflags! {
 impl Default for LineStyleFlag {
     #[inline]
     fn default() -> Self {
-        LineStyleFlag::empty()
+        Self::empty()
     }
 }
 
@@ -1149,7 +1149,7 @@ impl ButtonActionCondition {
 
     /// Checks if the given test condition matches any of the conditions defined in self
     #[inline]
-    pub fn matches(self, test_condition: ButtonActionCondition) -> bool {
+    pub fn matches(self, test_condition: Self) -> bool {
         let self_key_press = (self & Self::KEY_PRESS).bits();
         let test_key_press = (test_condition & Self::KEY_PRESS).bits();
         let self_without_key = self & !Self::KEY_PRESS;

@@ -290,6 +290,6 @@ impl UiBackend for NullUiBackend {
 
 impl Default for NullUiBackend {
     fn default() -> Self {
-        NullUiBackend::new()
+        Self::new()
     }
 }

@@ -195,10 +195,7 @@ impl<'gc> Value<'gc> {
     ///   `undefined`. This is not a special-cased behavior: All values are
     ///   callable in `AVM1`. Values that are not callable objects instead
     ///   return `undefined` rather than yielding a runtime error.
-    fn to_primitive_num(
-        self,
-        activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    fn to_primitive_num(self, activation: &mut Activation<'_, 'gc>) -> Result<Self, Error<'gc>> {
         Ok(match self {
             Value::Object(object) if object.as_display_object().is_none() => {
                 object.call_method(istr!("valueOf"), &[], activation, ExecutionReason::Special)?
@@ -218,10 +215,7 @@ impl<'gc> Value<'gc> {
     /// * `valueOf`/`toString` are called even if they aren't functions, resulting in `undefined`.
     /// * Date objects will not fall back to `valueOf` if `toString` does not return a primitive.
     /// * Date objects coerce to Number in SWFv5.
-    pub fn to_primitive(
-        self,
-        activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    pub fn to_primitive(self, activation: &mut Activation<'_, 'gc>) -> Result<Self, Error<'gc>> {
         let result = match self {
             Value::Object(object) => {
                 let is_date = matches!(object.native(), NativeObject::Date(_));
@@ -500,9 +494,9 @@ impl<'gc> Value<'gc> {
     /// ECMA-262 2nd edition s. 11.8.5 Abstract relational comparison algorithm
     pub fn abstract_lt(
         &self,
-        other: Value<'gc>,
+        other: Self,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         // If either parameter's `valueOf` results in a non-movieclip object, immediately return false.
         // This is the common case for objects because `Object.prototype.valueOf` returns the same object.
         // For example, `{} < {}` is false.
@@ -532,7 +526,7 @@ impl<'gc> Value<'gc> {
     /// ECMA-262 2nd edition s. 11.9.3 Abstract equality comparison algorithm
     pub fn abstract_eq(
         self,
-        other: Value<'gc>,
+        other: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<bool, Error<'gc>> {
         let (a, b) = if activation.swf_version() > 5 {
@@ -587,7 +581,7 @@ impl<'gc> Value<'gc> {
     /// ActionScript 2's `self instanceof Class`.
     pub fn instance_of(
         self,
-        class: Value<'gc>,
+        class: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<bool, Error<'gc>> {
         if !self.is_primitive() {

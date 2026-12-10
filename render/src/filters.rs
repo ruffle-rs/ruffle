@@ -60,28 +60,28 @@ impl Clone for Box<dyn ShaderObject> {
 impl Filter {
     pub fn name(&self) -> &'static str {
         match self {
-            Filter::BevelFilter(_) => "Bevel",
-            Filter::BlurFilter(_) => "Blur",
-            Filter::ColorMatrixFilter(_) => "Color Matrix",
-            Filter::ConvolutionFilter(_) => "Convolution",
-            Filter::DisplacementMapFilter(_) => "Displacement Map",
-            Filter::DropShadowFilter(_) => "Drop Shadow",
-            Filter::GlowFilter(_) => "Glow",
-            Filter::GradientBevelFilter(_) => "Gradient Bevel",
-            Filter::GradientGlowFilter(_) => "Gradient Glow",
-            Filter::ShaderFilter(_) => "Shader",
+            Self::BevelFilter(_) => "Bevel",
+            Self::BlurFilter(_) => "Blur",
+            Self::ColorMatrixFilter(_) => "Color Matrix",
+            Self::ConvolutionFilter(_) => "Convolution",
+            Self::DisplacementMapFilter(_) => "Displacement Map",
+            Self::DropShadowFilter(_) => "Drop Shadow",
+            Self::GlowFilter(_) => "Glow",
+            Self::GradientBevelFilter(_) => "Gradient Bevel",
+            Self::GradientGlowFilter(_) => "Gradient Glow",
+            Self::ShaderFilter(_) => "Shader",
         }
     }
 
     pub fn scale(&mut self, x: f32, y: f32) {
         match self {
-            Filter::BevelFilter(filter) => filter.scale(x, y),
-            Filter::BlurFilter(filter) => filter.scale(x, y),
-            Filter::DropShadowFilter(filter) => filter.scale(x, y),
-            Filter::GlowFilter(filter) => filter.scale(x, y),
-            Filter::GradientBevelFilter(filter) => filter.scale(x, y),
-            Filter::GradientGlowFilter(filter) => filter.scale(x, y),
-            Filter::DisplacementMapFilter(filter) => filter.scale(x, y),
+            Self::BevelFilter(filter) => filter.scale(x, y),
+            Self::BlurFilter(filter) => filter.scale(x, y),
+            Self::DropShadowFilter(filter) => filter.scale(x, y),
+            Self::GlowFilter(filter) => filter.scale(x, y),
+            Self::GradientBevelFilter(filter) => filter.scale(x, y),
+            Self::GradientGlowFilter(filter) => filter.scale(x, y),
+            Self::DisplacementMapFilter(filter) => filter.scale(x, y),
             _ => {}
         }
     }
@@ -94,11 +94,11 @@ impl Filter {
         }
 
         match self {
-            Filter::BlurFilter(filter) => filter.calculate_dest_rect(source_rect),
-            Filter::GlowFilter(filter) => filter.calculate_dest_rect(source_rect),
-            Filter::DropShadowFilter(filter) => filter.calculate_dest_rect(source_rect),
-            Filter::BevelFilter(filter) => filter.calculate_dest_rect(source_rect),
-            Filter::DisplacementMapFilter(filter) => filter.calculate_dest_rect(source_rect),
+            Self::BlurFilter(filter) => filter.calculate_dest_rect(source_rect),
+            Self::GlowFilter(filter) => filter.calculate_dest_rect(source_rect),
+            Self::DropShadowFilter(filter) => filter.calculate_dest_rect(source_rect),
+            Self::BevelFilter(filter) => filter.calculate_dest_rect(source_rect),
+            Self::DisplacementMapFilter(filter) => filter.calculate_dest_rect(source_rect),
             _ => source_rect,
         }
     }
@@ -108,8 +108,8 @@ impl Filter {
     pub fn impotent(&self) -> bool {
         // TODO: There's more cases here, find them!
         match self {
-            Filter::BlurFilter(filter) => filter.impotent(),
-            Filter::ColorMatrixFilter(filter) => filter.impotent(),
+            Self::BlurFilter(filter) => filter.impotent(),
+            Self::ColorMatrixFilter(filter) => filter.impotent(),
             _ => false,
         }
     }
@@ -119,22 +119,22 @@ impl From<&swf::Filter> for Filter {
     fn from(value: &swf::Filter) -> Self {
         match value {
             swf::Filter::DropShadowFilter(filter) => {
-                Filter::DropShadowFilter(filter.as_ref().to_owned())
+                Self::DropShadowFilter(filter.as_ref().to_owned())
             }
-            swf::Filter::BlurFilter(filter) => Filter::BlurFilter(filter.as_ref().to_owned()),
-            swf::Filter::GlowFilter(filter) => Filter::GlowFilter(filter.as_ref().to_owned()),
-            swf::Filter::BevelFilter(filter) => Filter::BevelFilter(filter.as_ref().to_owned()),
+            swf::Filter::BlurFilter(filter) => Self::BlurFilter(filter.as_ref().to_owned()),
+            swf::Filter::GlowFilter(filter) => Self::GlowFilter(filter.as_ref().to_owned()),
+            swf::Filter::BevelFilter(filter) => Self::BevelFilter(filter.as_ref().to_owned()),
             swf::Filter::GradientGlowFilter(filter) => {
-                Filter::GradientGlowFilter(filter.as_ref().to_owned())
+                Self::GradientGlowFilter(filter.as_ref().to_owned())
             }
             swf::Filter::ConvolutionFilter(filter) => {
-                Filter::ConvolutionFilter(filter.as_ref().to_owned())
+                Self::ConvolutionFilter(filter.as_ref().to_owned())
             }
             swf::Filter::ColorMatrixFilter(filter) => {
-                Filter::ColorMatrixFilter(filter.as_ref().to_owned())
+                Self::ColorMatrixFilter(filter.as_ref().to_owned())
             }
             swf::Filter::GradientBevelFilter(filter) => {
-                Filter::GradientBevelFilter(filter.as_ref().to_owned())
+                Self::GradientBevelFilter(filter.as_ref().to_owned())
             }
         }
     }
@@ -144,7 +144,7 @@ impl Default for Filter {
     fn default() -> Self {
         // A default colormatrix is a filter that essentially does nothing,
         // making it a useful default in situations that we need a dummy filter
-        Filter::ColorMatrixFilter(swf::ColorMatrixFilter::default())
+        Self::ColorMatrixFilter(swf::ColorMatrixFilter::default())
     }
 }
 
