@@ -25,11 +25,11 @@ enum ConstantValue {
 }
 impl ConstantValue {
     pub fn is_truthy(self) -> bool {
-        matches!(self, ConstantValue::True)
+        matches!(self, Self::True)
     }
 
     pub fn is_falsey(self) -> bool {
-        matches!(self, ConstantValue::False | ConstantValue::Null)
+        matches!(self, Self::False | Self::Null)
     }
 }
 
@@ -119,11 +119,7 @@ impl<'gc> OptValue<'gc> {
         }
     }
 
-    pub fn merged_with(
-        self,
-        activation: &mut Activation<'_, 'gc>,
-        other: OptValue<'gc>,
-    ) -> OptValue<'gc> {
+    pub fn merged_with(self, activation: &mut Activation<'_, 'gc>, other: Self) -> Self {
         let mut created_value = OptValue::any();
 
         if self.class == other.class {

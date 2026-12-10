@@ -109,7 +109,7 @@ impl CompressedBitmap {
         // No need to append JPEG tables here.
         let (width, height) =
             ruffle_render::utils::decode_define_bits_jpeg_dimensions(data.as_ref())?;
-        Ok(CompressedBitmap::Jpeg {
+        Ok(Self::Jpeg {
             data,
             alpha,
             jpeg_tables,
@@ -120,11 +120,11 @@ impl CompressedBitmap {
 
     pub fn size(&self) -> BitmapSize {
         match self {
-            CompressedBitmap::Jpeg { width, height, .. } => BitmapSize {
+            Self::Jpeg { width, height, .. } => BitmapSize {
                 width: *width,
                 height: *height,
             },
-            CompressedBitmap::Lossless(define_bits_lossless) => BitmapSize {
+            Self::Lossless(define_bits_lossless) => BitmapSize {
                 width: define_bits_lossless.width.into(),
                 height: define_bits_lossless.height.into(),
             },
@@ -133,7 +133,7 @@ impl CompressedBitmap {
 
     pub fn decode(&self) -> Result<RenderBitmap<'static>, RenderError> {
         match self {
-            CompressedBitmap::Jpeg {
+            Self::Jpeg {
                 data,
                 alpha,
                 jpeg_tables,
@@ -144,7 +144,7 @@ impl CompressedBitmap {
                 let jpeg_tables = jpeg_tables.as_ref().map(|t| t.as_ref());
                 ruffle_render::utils::decode_define_bits_jpeg(data.as_ref(), alpha, jpeg_tables)
             }
-            CompressedBitmap::Lossless(define_bits_lossless) => {
+            Self::Lossless(define_bits_lossless) => {
                 ruffle_render::utils::decode_define_bits_lossless(define_bits_lossless)
             }
         }

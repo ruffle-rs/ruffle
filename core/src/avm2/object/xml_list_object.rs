@@ -76,7 +76,7 @@ impl<'gc> XmlListObject<'gc> {
         children: Vec<E4XOrXml<'gc>>,
         target_object: Option<XmlOrXmlListObject<'gc>>,
         target_property: Option<Multiname<'gc>>,
-    ) -> XmlListObject<'gc> {
+    ) -> Self {
         let base = ScriptObjectData::new(activation.context.avm2.classes().xml_list);
         XmlListObject(Gc::new(
             activation.gc(),
@@ -135,7 +135,7 @@ impl<'gc> XmlListObject<'gc> {
         self.0.target_property.borrow().clone()
     }
 
-    pub fn deep_copy(self, activation: &mut Activation<'_, 'gc>) -> XmlListObject<'gc> {
+    pub fn deep_copy(self, activation: &mut Activation<'_, 'gc>) -> Self {
         self.reevaluate_target_object(activation);
 
         let children = self
@@ -421,7 +421,7 @@ impl<'gc> XmlOrXmlListObject<'gc> {
     pub fn resolve_value(
         &self,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Option<XmlOrXmlListObject<'gc>>, Error<'gc>> {
+    ) -> Result<Option<Self>, Error<'gc>> {
         match self {
             // NOTE: XmlObjects just resolve to themselves.
             XmlOrXmlListObject::Xml(x) => Ok(Some(XmlOrXmlListObject::Xml(*x))),
@@ -440,7 +440,7 @@ impl<'gc> XmlOrXmlListObject<'gc> {
         &self,
         name: &Multiname<'gc>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Option<XmlOrXmlListObject<'gc>>, Error<'gc>> {
+    ) -> Result<Option<Self>, Error<'gc>> {
         let value = self.as_object().get_property_local(name, activation)?;
 
         if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
@@ -463,13 +463,13 @@ impl<'gc> XmlOrXmlListObject<'gc> {
 }
 
 impl<'gc> From<XmlListObject<'gc>> for XmlOrXmlListObject<'gc> {
-    fn from(value: XmlListObject<'gc>) -> XmlOrXmlListObject<'gc> {
+    fn from(value: XmlListObject<'gc>) -> Self {
         XmlOrXmlListObject::XmlList(value)
     }
 }
 
 impl<'gc> From<XmlObject<'gc>> for XmlOrXmlListObject<'gc> {
-    fn from(value: XmlObject<'gc>) -> XmlOrXmlListObject<'gc> {
+    fn from(value: XmlObject<'gc>) -> Self {
         XmlOrXmlListObject::Xml(value)
     }
 }
@@ -483,7 +483,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         multiname: &Multiname<'gc>,
-    ) -> Option<XmlListObject<'gc>> {
+    ) -> Option<Self> {
         let multiname = handle_input_multiname(multiname.clone(), activation);
         let mut descendants = Vec::new();
 

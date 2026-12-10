@@ -38,7 +38,7 @@ impl Header {
             let type_flags = TypeFlags::from_bits_retain(reader.read_u8()?);
             let data_offset = reader.read_u32()?;
 
-            Ok(Header {
+            Ok(Self {
                 version,
                 type_flags,
                 data_offset,

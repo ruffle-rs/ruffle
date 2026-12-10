@@ -64,7 +64,7 @@ impl From<IoError> for Error {
 }
 
 impl PartialEq for Error {
-    fn eq(&self, other: &Error) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::EndOfData, Self::EndOfData) => true,
             (Self::PointerTooBig, Self::PointerTooBig) => true,

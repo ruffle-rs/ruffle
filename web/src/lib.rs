@@ -908,7 +908,7 @@ impl RuffleHandle {
     }
 
     fn set_up_focus_management(
-        ruffle: RuffleHandle,
+        ruffle: Self,
         focus_target: HtmlElement,
     ) -> Result<(), RuffleInstanceError> {
         ruffle.with_instance_mut(|instance| {

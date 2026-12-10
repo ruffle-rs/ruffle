@@ -317,7 +317,7 @@ impl<'gc> MovieClip<'gc> {
     pub fn new_import_assets(
         context: &mut UpdateContext<'gc>,
         movie: SwfMovie<'gc>,
-        parent: MovieClip<'gc>,
+        parent: Self,
     ) -> Self {
         let loader_info = None;
         let shared = MovieClipShared::for_full_movie(movie, loader_info, Some(parent));
@@ -409,11 +409,11 @@ impl<'gc> MovieClip<'gc> {
         self.0.set_initialized(true);
     }
 
-    pub fn next_avm1_clip(self) -> Option<MovieClip<'gc>> {
+    pub fn next_avm1_clip(self) -> Option<Self> {
         self.0.next_avm1_clip.get()
     }
 
-    pub fn set_next_avm1_clip(&self, mc: &Mutation<'gc>, node: Option<MovieClip<'gc>>) {
+    pub fn set_next_avm1_clip(&self, mc: &Mutation<'gc>, node: Option<Self>) {
         unlock!(Gc::write(mc, self.0), MovieClipData, next_avm1_clip).set(node);
     }
 
@@ -4626,7 +4626,7 @@ pub struct Scene {
 
 impl Default for Scene {
     fn default() -> Self {
-        Scene {
+        Self {
             name: WString::default(),
             start: 1,
             length: u16::MAX,
@@ -4888,7 +4888,7 @@ impl<'a> GotoPlaceObject<'a> {
         self.place_object.depth.into()
     }
 
-    fn merge(&mut self, next: &mut GotoPlaceObject<'a>) {
+    fn merge(&mut self, next: &mut Self) {
         use swf::PlaceObjectAction;
         let cur_place = &mut self.place_object;
         let next_place = &mut next.place_object;
@@ -4951,15 +4951,15 @@ pub enum QueuedTagList {
 impl QueuedTagList {
     fn queue_add(&mut self, add_tag: QueuedTag) {
         let new = match self {
-            QueuedTagList::None => QueuedTagList::Add(add_tag),
-            QueuedTagList::Add(existing) => {
+            Self::None => Self::Add(add_tag),
+            Self::Add(existing) => {
                 // Flash player traces "Warning: Failed to place object at depth 1.",
                 // so let's log a warning too.
                 tracing::warn!("Ignoring queued tag {add_tag:?} at same depth as {existing:?}");
-                QueuedTagList::Add(*existing)
+                Self::Add(*existing)
             }
-            QueuedTagList::Remove(r) => QueuedTagList::RemoveThenAdd(*r, add_tag),
-            QueuedTagList::RemoveThenAdd(r, _) => QueuedTagList::RemoveThenAdd(*r, add_tag),
+            Self::Remove(r) => Self::RemoveThenAdd(*r, add_tag),
+            Self::RemoveThenAdd(r, _) => Self::RemoveThenAdd(*r, add_tag),
         };
 
         *self = new;
@@ -4967,10 +4967,10 @@ impl QueuedTagList {
 
     fn queue_remove(&mut self, remove_tag: QueuedTag) {
         let new = match self {
-            QueuedTagList::None => QueuedTagList::Remove(remove_tag),
-            QueuedTagList::Add(_) => QueuedTagList::None,
-            QueuedTagList::Remove(_) => QueuedTagList::Remove(remove_tag),
-            QueuedTagList::RemoveThenAdd(r, _) => QueuedTagList::Remove(*r),
+            Self::None => Self::Remove(remove_tag),
+            Self::Add(_) => Self::None,
+            Self::Remove(_) => Self::Remove(remove_tag),
+            Self::RemoveThenAdd(r, _) => Self::Remove(*r),
         };
 
         *self = new;
@@ -4978,10 +4978,10 @@ impl QueuedTagList {
 
     fn unqueue_add(&mut self) -> Option<QueuedTag> {
         let (new_queue, return_val) = match self {
-            QueuedTagList::None => (QueuedTagList::None, None),
-            QueuedTagList::Add(a) => (QueuedTagList::None, Some(*a)),
-            QueuedTagList::Remove(r) => (QueuedTagList::Remove(*r), None),
-            QueuedTagList::RemoveThenAdd(r, a) => (QueuedTagList::Remove(*r), Some(*a)),
+            Self::None => (Self::None, None),
+            Self::Add(a) => (Self::None, Some(*a)),
+            Self::Remove(r) => (Self::Remove(*r), None),
+            Self::RemoveThenAdd(r, a) => (Self::Remove(*r), Some(*a)),
         };
 
         *self = new_queue;
@@ -4991,10 +4991,10 @@ impl QueuedTagList {
 
     fn unqueue_remove(&mut self) -> Option<QueuedTag> {
         let (new_queue, return_val) = match self {
-            QueuedTagList::None => (QueuedTagList::None, None),
-            QueuedTagList::Add(a) => (QueuedTagList::Add(*a), None),
-            QueuedTagList::Remove(r) => (QueuedTagList::None, Some(*r)),
-            QueuedTagList::RemoveThenAdd(r, a) => (QueuedTagList::Add(*a), Some(*r)),
+            Self::None => (Self::None, None),
+            Self::Add(a) => (Self::Add(*a), None),
+            Self::Remove(r) => (Self::None, Some(*r)),
+            Self::RemoveThenAdd(r, a) => (Self::Add(*a), Some(*r)),
         };
 
         *self = new_queue;

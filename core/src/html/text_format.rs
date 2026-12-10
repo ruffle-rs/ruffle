@@ -269,8 +269,8 @@ impl TextFormat {
 
     /// Given two text formats, construct a new `TextFormat` where only
     /// matching properties between the two formats are defined.
-    pub fn merge_matching_properties(self, rhs: TextFormat) -> Self {
-        TextFormat {
+    pub fn merge_matching_properties(self, rhs: Self) -> Self {
+        Self {
             font: if self.font == rhs.font {
                 self.font
             } else {
@@ -369,7 +369,7 @@ impl TextFormat {
     /// defined in either `TextFormat` are defined.
     ///
     /// Properties defined in both will resolve to the one defined in `self`.
-    pub fn mix_with(self, rhs: TextFormat) -> Self {
+    pub fn mix_with(self, rhs: Self) -> Self {
         Self {
             font: self.font.filter(|f| !f.is_empty()).or(rhs.font),
             size: self.size.or(rhs.size),

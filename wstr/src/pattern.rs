@@ -74,7 +74,7 @@ pub trait Searcher<'a> {
 }
 
 impl<'a> Pattern<'a> for u8 {
-    type Searcher = Either<PredSearcher<'a, u8, u8>, PredSearcher<'a, u16, u16>>;
+    type Searcher = Either<PredSearcher<'a, Self, Self>, PredSearcher<'a, u16, u16>>;
 
     fn into_searcher(self, haystack: &'a WStr) -> Self::Searcher {
         match haystack.units() {
@@ -85,10 +85,10 @@ impl<'a> Pattern<'a> for u8 {
 }
 
 impl<'a> Pattern<'a> for u16 {
-    type Searcher = Either<PredSearcher<'a, u8, u8>, PredSearcher<'a, u16, u16>>;
+    type Searcher = Either<PredSearcher<'a, u8, u8>, PredSearcher<'a, Self, Self>>;
 
     fn into_searcher(self, haystack: &'a WStr) -> Self::Searcher {
-        let is_latin1 = self <= u8::MAX as u16;
+        let is_latin1 = self <= u8::MAX as Self;
         match haystack.units() {
             Units::Bytes(h) => Either::Left(PredSearcher::new(is_latin1, h, self as u8)),
             Units::Wide(h) => Either::Right(PredSearcher::new(true, h, self)),
@@ -194,43 +194,43 @@ pub enum Either<T, U> {
 impl<'a, T: Searcher<'a>, U: Searcher<'a>> Searcher<'a> for Either<T, U> {
     fn next(&mut self) -> SearchStep {
         match self {
-            Either::Left(s) => s.next(),
-            Either::Right(s) => s.next(),
+            Self::Left(s) => s.next(),
+            Self::Right(s) => s.next(),
         }
     }
 
     fn next_back(&mut self) -> SearchStep {
         match self {
-            Either::Left(s) => s.next_back(),
-            Either::Right(s) => s.next_back(),
+            Self::Left(s) => s.next_back(),
+            Self::Right(s) => s.next_back(),
         }
     }
 
     fn next_match(&mut self) -> Option<(usize, usize)> {
         match self {
-            Either::Left(s) => s.next_match(),
-            Either::Right(s) => s.next_match(),
+            Self::Left(s) => s.next_match(),
+            Self::Right(s) => s.next_match(),
         }
     }
 
     fn next_match_back(&mut self) -> Option<(usize, usize)> {
         match self {
-            Either::Left(s) => s.next_match_back(),
-            Either::Right(s) => s.next_match_back(),
+            Self::Left(s) => s.next_match_back(),
+            Self::Right(s) => s.next_match_back(),
         }
     }
 
     fn next_reject(&mut self) -> Option<(usize, usize)> {
         match self {
-            Either::Left(s) => s.next_reject(),
-            Either::Right(s) => s.next_reject(),
+            Self::Left(s) => s.next_reject(),
+            Self::Right(s) => s.next_reject(),
         }
     }
 
     fn next_reject_back(&mut self) -> Option<(usize, usize)> {
         match self {
-            Either::Left(s) => s.next_reject_back(),
-            Either::Right(s) => s.next_reject_back(),
+            Self::Left(s) => s.next_reject_back(),
+            Self::Right(s) => s.next_reject_back(),
         }
     }
 }

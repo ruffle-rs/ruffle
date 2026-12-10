@@ -86,7 +86,7 @@ impl WStr {
             Units::Wide(us) => (Units::Wide(us as *const _), us.len()),
         };
 
-        if len > WStr::MAX_LEN {
+        if len > Self::MAX_LEN {
             super::panic_on_invalid_length(len);
         }
 
@@ -103,7 +103,7 @@ impl WStr {
             Units::Wide(us) => (Units::Wide(us as *mut _), us.len()),
         };
 
-        if len > WStr::MAX_LEN {
+        if len > Self::MAX_LEN {
             super::panic_on_invalid_length(len);
         }
 
@@ -113,14 +113,14 @@ impl WStr {
 
     /// Creates an empty string.
     #[inline]
-    pub fn empty<'a>() -> &'a WStr {
-        WStr::from_units(Units::<&'a [u8], _>::Bytes(&[]))
+    pub fn empty<'a>() -> &'a Self {
+        Self::from_units(Units::<&'a [u8], _>::Bytes(&[]))
     }
 
     /// Creates an empty mutable string.
     #[inline]
-    pub fn empty_mut<'a>() -> &'a mut WStr {
-        WStr::from_units_mut(Units::<&'a mut [u8], _>::Bytes(&mut []))
+    pub fn empty_mut<'a>() -> &'a mut Self {
+        Self::from_units_mut(Units::<&'a mut [u8], _>::Bytes(&mut []))
     }
 
     /// Provides access to the underlying buffer.
@@ -282,14 +282,14 @@ impl WStr {
     ///
     /// This is the value such that `self == other.slice(offset..offset + self.len())`.
     #[inline]
-    pub fn offset_in(&self, other: &WStr) -> Option<usize> {
+    pub fn offset_in(&self, other: &Self) -> Option<usize> {
         super::ops::str_offset_in(self, other)
     }
 
     #[inline]
     /// Compares two strings for equality, ignoring case as done by the Flash Player.
     /// Note that the case mapping is different than Rust's case mapping.
-    pub fn eq_ignore_case(&self, other: &WStr) -> bool {
+    pub fn eq_ignore_case(&self, other: &Self) -> bool {
         super::ops::str_eq_ignore_case(self, other)
     }
 
@@ -302,16 +302,16 @@ impl WStr {
         case_sensitive: bool,
     ) -> bool {
         if case_sensitive {
-            self == WStr::from_units(other.into())
+            self == Self::from_units(other.into())
         } else {
-            self.eq_ignore_case(WStr::from_units(other.into()))
+            self.eq_ignore_case(Self::from_units(other.into()))
         }
     }
 
     #[inline]
     /// Compares two strings, ignoring case as done by the Flash Player.
     /// Note that the case mapping is different than Rust's case mapping.
-    pub fn cmp_ignore_case(&self, other: &WStr) -> core::cmp::Ordering {
+    pub fn cmp_ignore_case(&self, other: &Self) -> core::cmp::Ordering {
         super::ops::str_cmp_ignore_case(self, other)
     }
 
@@ -363,7 +363,7 @@ impl WStr {
 
     /// Analogue of [`str::replace`].
     #[inline]
-    pub fn replace<'a, P: Pattern<'a>>(&'a self, pattern: P, with: &WStr) -> WString {
+    pub fn replace<'a, P: Pattern<'a>>(&'a self, pattern: P, with: &Self) -> WString {
         super::ops::str_replace(self, pattern, with)
     }
 
@@ -402,61 +402,61 @@ impl WStr {
 
     /// Analogue of [`str::split_at`].
     #[inline]
-    pub fn split_at(&self, index: usize) -> (&WStr, &WStr) {
+    pub fn split_at(&self, index: usize) -> (&Self, &Self) {
         (&self[..index], &self[index..])
     }
 
     /// Analogue of [`str::split_at_checked`].
     #[inline]
-    pub fn split_at_checked(&self, index: usize) -> Option<(&WStr, &WStr)> {
+    pub fn split_at_checked(&self, index: usize) -> Option<(&Self, &Self)> {
         (index <= self.len()).then(|| self.split_at(index))
     }
 
     /// Analogue of [`str::split_once`].
     #[inline]
-    pub fn split_once<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<(&'a WStr, &'a WStr)> {
+    pub fn split_once<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<(&'a Self, &'a Self)> {
         super::ops::str_split_once(self, pattern)
     }
 
     /// Analogue of [`str::rsplit_once`].
     #[inline]
-    pub fn rsplit_once<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<(&'a WStr, &'a WStr)> {
+    pub fn rsplit_once<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<(&'a Self, &'a Self)> {
         super::ops::str_rsplit_once(self, pattern)
     }
 
     /// Analogue of [`str::trim_matches`].
     #[inline]
-    pub fn trim_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a WStr {
+    pub fn trim_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a Self {
         super::ops::str_trim_matches(self, pattern)
     }
 
     /// Analogue of [`str::trim_start_matches`].
     #[inline]
-    pub fn trim_start_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a WStr {
+    pub fn trim_start_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a Self {
         super::ops::str_trim_start_matches(self, pattern)
     }
 
     /// Analogue of [`str::trim_end_matches`].
     #[inline]
-    pub fn trim_end_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a WStr {
+    pub fn trim_end_matches<'a, P: Pattern<'a>>(&'a self, pattern: P) -> &'a Self {
         super::ops::str_trim_end_matches(self, pattern)
     }
 
     /// Analogue of [`str::trim`], but uses Flash's definition of whitespace.
     #[inline]
-    pub fn trim(&self) -> &WStr {
+    pub fn trim(&self) -> &Self {
         self.trim_matches(super::utils::swf_is_whitespace)
     }
 
     /// Analogue of [`str::trim_start`], but uses Flash's definition of whitespace.
     #[inline]
-    pub fn trim_start(&self) -> &WStr {
+    pub fn trim_start(&self) -> &Self {
         self.trim_start_matches(super::utils::swf_is_whitespace)
     }
 
     /// Analogue of [`str::trim_end`], but uses Flash's definition of whitespace.
     #[inline]
-    pub fn trim_end(&self) -> &WStr {
+    pub fn trim_end(&self) -> &Self {
         self.trim_end_matches(super::utils::swf_is_whitespace)
     }
 
@@ -474,13 +474,13 @@ impl WStr {
 
     /// Analogue of [`str::strip_prefix`].
     #[inline]
-    pub fn strip_prefix<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<&'a WStr> {
+    pub fn strip_prefix<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<&'a Self> {
         super::ops::strip_prefix(self, pattern)
     }
 
     /// Like [`Self::strip_prefix`], but matches the prefix case-insensitively
     #[inline]
-    pub fn strip_prefix_ignore_case(&self, prefix: &WStr) -> Option<&WStr> {
+    pub fn strip_prefix_ignore_case(&self, prefix: &Self) -> Option<&Self> {
         let (head, rest) = self.split_at_checked(prefix.len())?;
 
         head.eq_ignore_case(prefix).then_some(rest)
@@ -488,7 +488,7 @@ impl WStr {
 
     /// Analogue of [`str::strip_suffix`].
     #[inline]
-    pub fn strip_suffix<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<&'a WStr> {
+    pub fn strip_suffix<'a, P: Pattern<'a>>(&'a self, pattern: P) -> Option<&'a Self> {
         super::ops::strip_suffix(self, pattern)
     }
 
@@ -514,7 +514,7 @@ impl Default for &mut WStr {
 }
 
 impl<R: RangeBounds<usize>> Index<R> for WStr {
-    type Output = WStr;
+    type Output = Self;
 
     #[inline]
     fn index(&self, idx: R) -> &Self::Output {
@@ -529,16 +529,16 @@ impl<R: RangeBounds<usize>> IndexMut<R> for WStr {
     }
 }
 
-impl AsRef<WStr> for WStr {
+impl AsRef<Self> for WStr {
     #[inline]
-    fn as_ref(&self) -> &WStr {
+    fn as_ref(&self) -> &Self {
         self
     }
 }
 
 impl core::cmp::PartialEq for WStr {
     #[inline]
-    fn eq(&self, other: &WStr) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         super::ops::str_eq(self, other)
     }
 }

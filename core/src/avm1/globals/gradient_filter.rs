@@ -30,12 +30,12 @@ struct GradientFilterData {
 }
 
 impl From<&GradientFilterData> for swf::GradientFilter {
-    fn from(filter: &GradientFilterData) -> swf::GradientFilter {
+    fn from(filter: &GradientFilterData) -> Self {
         let mut flags = GradientFilterFlags::COMPOSITE_SOURCE;
         flags |= GradientFilterFlags::from_passes(filter.quality.get() as u8);
         flags |= filter.type_.get().as_gradient_flags();
         flags.set(GradientFilterFlags::KNOCKOUT, filter.knockout.get());
-        swf::GradientFilter {
+        Self {
             colors: filter
                 .colors
                 .borrow()
@@ -53,7 +53,7 @@ impl From<&GradientFilterData> for swf::GradientFilter {
 }
 
 impl From<swf::GradientFilter> for GradientFilterData {
-    fn from(filter: swf::GradientFilter) -> GradientFilterData {
+    fn from(filter: swf::GradientFilter) -> Self {
         let mut colors = [GradientRecord::default(); MAX_COLORS];
         let num_colors = filter.colors.len().min(MAX_COLORS);
         for (i, slot) in colors[..num_colors].iter_mut().enumerate() {

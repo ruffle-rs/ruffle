@@ -25,9 +25,9 @@ impl FromWStr for FillRule {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"evenOdd" {
-            Ok(FillRule::EvenOdd)
+            Ok(Self::EvenOdd)
         } else if s == b"nonZero" {
-            Ok(FillRule::NonZero)
+            Ok(Self::NonZero)
         } else {
             Err(())
         }
@@ -36,10 +36,10 @@ impl FromWStr for FillRule {
 
 #[cfg(feature = "tessellator")]
 impl From<FillRule> for lyon::path::FillRule {
-    fn from(rule: FillRule) -> lyon::path::FillRule {
+    fn from(rule: FillRule) -> Self {
         match rule {
-            FillRule::EvenOdd => lyon::path::FillRule::EvenOdd,
-            FillRule::NonZero => lyon::path::FillRule::NonZero,
+            FillRule::EvenOdd => Self::EvenOdd,
+            FillRule::NonZero => Self::NonZero,
         }
     }
 }
@@ -170,10 +170,10 @@ pub enum DrawCommand {
 impl DrawCommand {
     pub fn end_point(&self) -> swf::Point<Twips> {
         match self {
-            DrawCommand::MoveTo(point)
-            | DrawCommand::LineTo(point)
-            | DrawCommand::QuadraticCurveTo { anchor: point, .. }
-            | DrawCommand::CubicCurveTo { anchor: point, .. } => *point,
+            Self::MoveTo(point)
+            | Self::LineTo(point)
+            | Self::QuadraticCurveTo { anchor: point, .. }
+            | Self::CubicCurveTo { anchor: point, .. } => *point,
         }
     }
 }

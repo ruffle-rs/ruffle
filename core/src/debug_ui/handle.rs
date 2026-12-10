@@ -45,9 +45,9 @@ impl Debug for DisplayObjectHandle {
     }
 }
 
-impl PartialEq<DisplayObjectHandle> for DisplayObjectHandle {
+impl PartialEq<Self> for DisplayObjectHandle {
     #[inline(always)]
-    fn eq(&self, other: &DisplayObjectHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -88,9 +88,9 @@ impl Debug for AVM1ObjectHandle {
     }
 }
 
-impl PartialEq<AVM1ObjectHandle> for AVM1ObjectHandle {
+impl PartialEq<Self> for AVM1ObjectHandle {
     #[inline(always)]
-    fn eq(&self, other: &AVM1ObjectHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -131,9 +131,9 @@ impl Debug for AVM2ObjectHandle {
     }
 }
 
-impl PartialEq<AVM2ObjectHandle> for AVM2ObjectHandle {
+impl PartialEq<Self> for AVM2ObjectHandle {
     #[inline(always)]
-    fn eq(&self, other: &AVM2ObjectHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -176,9 +176,9 @@ impl Debug for DomainHandle {
     }
 }
 
-impl PartialEq<DomainHandle> for DomainHandle {
+impl PartialEq<Self> for DomainHandle {
     #[inline(always)]
-    fn eq(&self, other: &DomainHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -221,9 +221,9 @@ impl Debug for ClassHandle {
     }
 }
 
-impl PartialEq<ClassHandle> for ClassHandle {
+impl PartialEq<Self> for ClassHandle {
     #[inline(always)]
-    fn eq(&self, other: &ClassHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -265,9 +265,9 @@ impl Debug for FontHandle {
     }
 }
 
-impl PartialEq<FontHandle> for FontHandle {
+impl PartialEq<Self> for FontHandle {
     #[inline(always)]
-    fn eq(&self, other: &FontHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }
@@ -309,9 +309,9 @@ impl Debug for MovieHandle {
     }
 }
 
-impl PartialEq<MovieHandle> for MovieHandle {
+impl PartialEq<Self> for MovieHandle {
     #[inline(always)]
-    fn eq(&self, other: &MovieHandle) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         std::ptr::eq(self.ptr, other.ptr)
     }
 }

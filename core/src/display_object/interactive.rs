@@ -784,7 +784,7 @@ impl Debug for Avm2MousePick<'_> {
 impl<'gc> Avm2MousePick<'gc> {
     /// Modifies this result to account for the parent's `mouseEnabled` and `mouseChildren` properties
     #[must_use]
-    pub fn combine_with_parent(&self, parent: DisplayObjectContainer<'gc>) -> Avm2MousePick<'gc> {
+    pub fn combine_with_parent(&self, parent: DisplayObjectContainer<'gc>) -> Self {
         let parent_int = DisplayObject::from(parent).as_interactive().unwrap();
 
         match self {
@@ -838,10 +838,7 @@ impl<'gc> InteractiveObject<'gc> {
         std::ptr::eq(a.as_displayobject().as_ptr(), b.as_displayobject().as_ptr())
     }
 
-    pub fn option_ptr_eq(
-        a: Option<InteractiveObject<'gc>>,
-        b: Option<InteractiveObject<'gc>>,
-    ) -> bool {
+    pub fn option_ptr_eq(a: Option<Self>, b: Option<Self>) -> bool {
         a.map(|o| o.as_displayobject().as_ptr()) == b.map(|o| o.as_displayobject().as_ptr())
     }
 }

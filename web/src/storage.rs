@@ -9,7 +9,7 @@ pub struct LocalStorageBackend {
 
 impl LocalStorageBackend {
     pub(crate) fn new(storage: Storage) -> Self {
-        LocalStorageBackend { storage }
+        Self { storage }
     }
 }
 

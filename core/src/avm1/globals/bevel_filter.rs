@@ -22,17 +22,17 @@ pub enum BevelFilterType {
 impl BevelFilterType {
     pub fn as_bevel_flags(self) -> BevelFilterFlags {
         match self {
-            BevelFilterType::Inner => BevelFilterFlags::INNER_SHADOW,
-            BevelFilterType::Outer => BevelFilterFlags::empty(),
-            BevelFilterType::Full => BevelFilterFlags::ON_TOP,
+            Self::Inner => BevelFilterFlags::INNER_SHADOW,
+            Self::Outer => BevelFilterFlags::empty(),
+            Self::Full => BevelFilterFlags::ON_TOP,
         }
     }
 
     pub fn as_gradient_flags(self) -> GradientFilterFlags {
         match self {
-            BevelFilterType::Inner => GradientFilterFlags::INNER_SHADOW,
-            BevelFilterType::Outer => GradientFilterFlags::empty(),
-            BevelFilterType::Full => GradientFilterFlags::ON_TOP,
+            Self::Inner => GradientFilterFlags::INNER_SHADOW,
+            Self::Outer => GradientFilterFlags::empty(),
+            Self::Full => GradientFilterFlags::ON_TOP,
         }
     }
 }
@@ -40,11 +40,11 @@ impl BevelFilterType {
 impl From<BevelFilterFlags> for BevelFilterType {
     fn from(value: BevelFilterFlags) -> Self {
         if value.contains(BevelFilterFlags::ON_TOP) {
-            BevelFilterType::Full
+            Self::Full
         } else if value.contains(BevelFilterFlags::INNER_SHADOW) {
-            BevelFilterType::Inner
+            Self::Inner
         } else {
-            BevelFilterType::Outer
+            Self::Outer
         }
     }
 }
@@ -52,11 +52,11 @@ impl From<BevelFilterFlags> for BevelFilterType {
 impl From<GradientFilterFlags> for BevelFilterType {
     fn from(value: GradientFilterFlags) -> Self {
         if value.contains(GradientFilterFlags::ON_TOP) {
-            BevelFilterType::Full
+            Self::Full
         } else if value.contains(GradientFilterFlags::INNER_SHADOW) {
-            BevelFilterType::Inner
+            Self::Inner
         } else {
-            BevelFilterType::Outer
+            Self::Outer
         }
     }
 }
@@ -79,12 +79,12 @@ struct BevelFilterData {
 }
 
 impl From<&BevelFilterData> for swf::BevelFilter {
-    fn from(filter: &BevelFilterData) -> swf::BevelFilter {
+    fn from(filter: &BevelFilterData) -> Self {
         let mut flags = BevelFilterFlags::COMPOSITE_SOURCE;
         flags |= BevelFilterFlags::from_passes(filter.quality.get() as u8);
         flags |= filter.type_.get().as_bevel_flags();
         flags.set(BevelFilterFlags::KNOCKOUT, filter.knockout.get());
-        swf::BevelFilter {
+        Self {
             shadow_color: filter.shadow.get(),
             highlight_color: filter.highlight.get(),
             blur_x: Fixed16::from_f64(filter.blur_x.get()),
@@ -98,7 +98,7 @@ impl From<&BevelFilterData> for swf::BevelFilter {
 }
 
 impl From<swf::BevelFilter> for BevelFilterData {
-    fn from(filter: swf::BevelFilter) -> BevelFilterData {
+    fn from(filter: swf::BevelFilter) -> Self {
         Self {
             distance: Cell::new(filter.distance.into()),
             angle: Cell::new(filter.angle.into()),

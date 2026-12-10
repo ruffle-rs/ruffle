@@ -24,9 +24,9 @@ pub enum Compression {
 impl From<swf::Compression> for Compression {
     fn from(sc: swf::Compression) -> Self {
         match sc {
-            swf::Compression::None => Compression::None,
-            swf::Compression::Zlib => Compression::Zlib,
-            swf::Compression::Lzma => Compression::Lzma,
+            swf::Compression::None => Self::None,
+            swf::Compression::Zlib => Self::Zlib,
+            swf::Compression::Lzma => Self::Lzma,
         }
     }
 }
@@ -130,13 +130,13 @@ pub struct FileResults {
 
 impl Default for FileResults {
     fn default() -> Self {
-        FileResults::new("")
+        Self::new("")
     }
 }
 
 impl FileResults {
     pub fn new(name: &str) -> Self {
-        FileResults {
+        Self {
             name: name.to_string(),
             hash: vec![],
             progress: Step::Start,

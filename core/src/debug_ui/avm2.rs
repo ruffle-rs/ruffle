@@ -393,13 +393,13 @@ enum ValueWidget {
 impl ValueWidget {
     fn new<'gc>(context: &mut UpdateContext<'gc>, value: Value<'gc>) -> Self {
         match value.normalize() {
-            Value::Undefined => ValueWidget::Other(Cow::Borrowed("Undefined")),
-            Value::Null => ValueWidget::Other(Cow::Borrowed("Null")),
-            Value::Bool(value) => ValueWidget::Other(Cow::Owned(value.to_string())),
-            Value::Number(value) => ValueWidget::Other(Cow::Owned(value.to_string())),
-            Value::Integer(value) => ValueWidget::Other(Cow::Owned(value.to_string())),
-            Value::String(value) => ValueWidget::String(value.to_string()),
-            Value::Object(value) => ValueWidget::Object(
+            Value::Undefined => Self::Other(Cow::Borrowed("Undefined")),
+            Value::Null => Self::Other(Cow::Borrowed("Null")),
+            Value::Bool(value) => Self::Other(Cow::Owned(value.to_string())),
+            Value::Number(value) => Self::Other(Cow::Owned(value.to_string())),
+            Value::Integer(value) => Self::Other(Cow::Owned(value.to_string())),
+            Value::String(value) => Self::String(value.to_string()),
+            Value::Object(value) => Self::Object(
                 AVM2ObjectHandle::new(context, value),
                 object_name(context.gc(), value),
             ),
@@ -408,16 +408,16 @@ impl ValueWidget {
 
     fn show(&self, ui: &mut Ui, messages: &mut Vec<Message>) {
         match self {
-            ValueWidget::String(value) => {
+            Self::String(value) => {
                 // Readonly
                 TextEdit::singleline(&mut value.as_str()).show(ui);
             }
-            ValueWidget::Object(value, name) => {
+            Self::Object(value, name) => {
                 if ui.button(name).clicked() {
                     messages.push(Message::TrackAVM2Object(value.clone()));
                 }
             }
-            ValueWidget::Other(value) => {
+            Self::Other(value) => {
                 ui.label(value.as_ref());
             }
         }

@@ -332,9 +332,9 @@ pub enum GameModePreference {
 impl GameModePreference {
     pub fn as_str(self) -> Option<&'static str> {
         match self {
-            GameModePreference::Default => None,
-            GameModePreference::On => Some("on"),
-            GameModePreference::Off => Some("off"),
+            Self::Default => None,
+            Self::On => Some("on"),
+            Self::Off => Some("off"),
         }
     }
 }
@@ -344,8 +344,8 @@ impl FromStr for GameModePreference {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "on" => Ok(GameModePreference::On),
-            "off" => Ok(GameModePreference::Off),
+            "on" => Ok(Self::On),
+            "off" => Ok(Self::Off),
             _ => Err(()),
         }
     }
@@ -362,9 +362,9 @@ pub enum OpenUrlMode {
 impl OpenUrlMode {
     pub fn as_str(self) -> Option<&'static str> {
         match self {
-            OpenUrlMode::Confirm => None,
-            OpenUrlMode::Allow => Some("allow"),
-            OpenUrlMode::Deny => Some("deny"),
+            Self::Confirm => None,
+            Self::Allow => Some("allow"),
+            Self::Deny => Some("deny"),
         }
     }
 }
@@ -374,8 +374,8 @@ impl FromStr for OpenUrlMode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "allow" => Ok(OpenUrlMode::Allow),
-            "deny" => Ok(OpenUrlMode::Deny),
+            "allow" => Ok(Self::Allow),
+            "deny" => Ok(Self::Deny),
             _ => Err(()),
         }
     }

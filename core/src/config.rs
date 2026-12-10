@@ -30,9 +30,9 @@ pub enum Letterbox {
 impl fmt::Display for Letterbox {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            Letterbox::Off => "off",
-            Letterbox::Fullscreen => "fullscreen",
-            Letterbox::On => "on",
+            Self::Off => "off",
+            Self::Fullscreen => "fullscreen",
+            Self::On => "on",
         })
     }
 }
@@ -44,9 +44,9 @@ impl FromStr for Letterbox {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let letterbox = match s {
-            "off" => Letterbox::Off,
-            "fullscreen" => Letterbox::Fullscreen,
-            "on" => Letterbox::On,
+            "off" => Self::Off,
+            "fullscreen" => Self::Fullscreen,
+            "on" => Self::On,
             _ => return Err(ParseEnumError),
         };
         Ok(letterbox)

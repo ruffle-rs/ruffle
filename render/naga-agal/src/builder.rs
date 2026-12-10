@@ -125,7 +125,7 @@ enum BlockStackEntry {
 
 impl VertexAttributeFormat {
     fn to_naga_type(self, module: &mut Module) -> Handle<Type> {
-        if let VertexAttributeFormat::Float1 = self {
+        if let Self::Float1 = self {
             return module.types.insert(
                 Type {
                     name: None,
@@ -135,13 +135,13 @@ impl VertexAttributeFormat {
             );
         }
         let (size, scalar) = match self {
-            VertexAttributeFormat::Float1 => unreachable!(),
-            VertexAttributeFormat::Float2 => (VectorSize::Bi, Scalar::F32),
-            VertexAttributeFormat::Float3 => (VectorSize::Tri, Scalar::F32),
-            VertexAttributeFormat::Float4 => (VectorSize::Quad, Scalar::F32),
+            Self::Float1 => unreachable!(),
+            Self::Float2 => (VectorSize::Bi, Scalar::F32),
+            Self::Float3 => (VectorSize::Tri, Scalar::F32),
+            Self::Float4 => (VectorSize::Quad, Scalar::F32),
             // The conversion is done by wgpu, since we specify
             // `wgpu::VertexFormat::Unorm8x4` in `CurrentPipeline::rebuild_pipeline`
-            VertexAttributeFormat::Bytes4 => (VectorSize::Quad, Scalar::F32),
+            Self::Bytes4 => (VectorSize::Quad, Scalar::F32),
         };
 
         module.types.insert(
@@ -161,13 +161,11 @@ impl VertexAttributeFormat {
         Ok(match self {
             // This does 'vec4f(my_vec1, 0.0, 0.0, 1.0)', 'vec4f(my_vec2, 0.0, 1.0)',
             // or 'vec4f(my_vec3, 1.0)'
-            VertexAttributeFormat::Float1
-            | VertexAttributeFormat::Float2
-            | VertexAttributeFormat::Float3 => {
+            Self::Float1 | Self::Float2 | Self::Float3 => {
                 let num_components = match self {
-                    VertexAttributeFormat::Float1 => 1,
-                    VertexAttributeFormat::Float2 => 2,
-                    VertexAttributeFormat::Float3 => 3,
+                    Self::Float1 => 1,
+                    Self::Float2 => 2,
+                    Self::Float3 => 3,
                     _ => unreachable!(),
                 };
 
@@ -230,10 +228,10 @@ impl VertexAttributeFormat {
                     components,
                 })
             }
-            VertexAttributeFormat::Float4 => base_expr,
+            Self::Float4 => base_expr,
             // The conversion is done by wgpu, since we specify
             // `wgpu::VertexFormat::Unorm8x4` in `CurrentPipeline::rebuild_pipeline`
-            VertexAttributeFormat::Bytes4 => base_expr,
+            Self::Bytes4 => base_expr,
         })
     }
 }

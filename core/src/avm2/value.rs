@@ -691,7 +691,7 @@ impl<'gc> Value<'gc> {
         &self,
         hint: Option<Hint>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let hint = hint.unwrap_or_else(|| match self {
             Value::Object(o) => o.default_hint(),
             _ => Hint::Number,
@@ -934,7 +934,7 @@ impl<'gc> Value<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         name: Option<&Multiname<'gc>>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         if matches!(self, Value::Null | Value::Undefined) {
             return Err(error::make_null_or_undefined_error(activation, *self, name));
         }
@@ -961,7 +961,7 @@ impl<'gc> Value<'gc> {
         &self,
         multiname: &Multiname<'gc>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let vtable = self.vtable(activation);
 
         match vtable.get_trait(multiname) {
@@ -1036,7 +1036,7 @@ impl<'gc> Value<'gc> {
         &self,
         name: impl Into<AvmString<'gc>>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         self.get_property(
             &Multiname::new(activation.avm2().find_public_namespace(), name),
             activation,
@@ -1053,7 +1053,7 @@ impl<'gc> Value<'gc> {
     pub fn set_property(
         &self,
         multiname: &Multiname<'gc>,
-        value: Value<'gc>,
+        value: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<(), Error<'gc>> {
         let vtable = self.vtable(activation);
@@ -1119,7 +1119,7 @@ impl<'gc> Value<'gc> {
     pub fn set_public_property(
         &self,
         name: AvmString<'gc>,
-        value: Value<'gc>,
+        value: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<(), Error<'gc>> {
         let name = Multiname::new(activation.avm2().namespaces.public_vm_internal(), name);
@@ -1134,7 +1134,7 @@ impl<'gc> Value<'gc> {
     pub fn init_property(
         &self,
         multiname: &Multiname<'gc>,
-        value: Value<'gc>,
+        value: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<(), Error<'gc>> {
         let vtable = self.vtable(activation);
@@ -1197,7 +1197,7 @@ impl<'gc> Value<'gc> {
         multiname: &Multiname<'gc>,
         arguments: FunctionArgs<'_, 'gc>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let vtable = self.vtable(activation);
 
         match vtable.get_trait(multiname) {
@@ -1257,7 +1257,7 @@ impl<'gc> Value<'gc> {
         name: AvmString<'gc>,
         arguments: FunctionArgs<'_, 'gc>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         self.call_property(
             &Multiname::new(activation.avm2().find_public_namespace(), name),
             arguments,
@@ -1273,9 +1273,9 @@ impl<'gc> Value<'gc> {
     pub fn call_method(
         &self,
         id: usize,
-        arguments: &[Value<'gc>],
+        arguments: &[Self],
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         self.call_method_with_args(id, FunctionArgs::from_slice(arguments), activation)
     }
 
@@ -1284,7 +1284,7 @@ impl<'gc> Value<'gc> {
         id: usize,
         arguments: FunctionArgs<'_, 'gc>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let vtable = self.vtable(activation);
 
         let full_method = vtable.get_full_method(id).expect("Method should exist");
@@ -1362,7 +1362,7 @@ impl<'gc> Value<'gc> {
         activation: &mut Activation<'_, 'gc>,
         multiname: &Multiname<'gc>,
         arguments: FunctionArgs<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let vtable = self.vtable(activation);
 
         match vtable.get_trait(multiname) {
@@ -1493,9 +1493,9 @@ impl<'gc> Value<'gc> {
     pub fn call(
         &self,
         activation: &mut Activation<'_, 'gc>,
-        receiver: Value<'gc>,
+        receiver: Self,
         args: FunctionArgs<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         match self {
             Value::Object(o) if let Some(class_object) = o.as_class_object() => {
                 class_object.call(activation, args)
@@ -1511,7 +1511,7 @@ impl<'gc> Value<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         args: FunctionArgs<'_, 'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         match self {
             Value::Object(o) if let Some(class_object) = o.as_class_object() => {
                 class_object.construct_with_args(activation, args)
@@ -1535,7 +1535,7 @@ impl<'gc> Value<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         class: Class<'gc>,
-    ) -> Result<Value<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         if class.is_builtin_int() {
             return Ok(self.coerce_to_i32(activation)?.into());
         }
@@ -1744,7 +1744,7 @@ impl<'gc> Value<'gc> {
     }
 
     /// Implements the strict-equality `===` check for AVM2.
-    pub fn strict_eq(&self, other: &Value<'gc>) -> bool {
+    pub fn strict_eq(&self, other: &Self) -> bool {
         match (self, other) {
             (Value::Undefined, Value::Undefined) => true,
             (Value::Null, Value::Null) => true,
@@ -1777,7 +1777,7 @@ impl<'gc> Value<'gc> {
     /// and this function always returns a boolean.
     pub fn abstract_eq(
         &self,
-        other: &Value<'gc>,
+        other: &Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<bool, Error<'gc>> {
         // ECMA-357 extends the abstract equality algorithm with steps
@@ -1882,7 +1882,7 @@ impl<'gc> Value<'gc> {
     /// fall back to a non-inlined slow-path if necessary.
     pub fn abstract_lt(
         &self,
-        other: &Value<'gc>,
+        other: &Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Option<bool>, Error<'gc>> {
         // Full abstract-lt implementation. This is the slow-path.

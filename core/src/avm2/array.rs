@@ -534,12 +534,7 @@ impl<'gc> ArrayStorage<'gc> {
         }
     }
 
-    pub fn splice(
-        &mut self,
-        start: usize,
-        delete_count: usize,
-        items: &[Value<'gc>],
-    ) -> ArrayStorage<'gc> {
+    pub fn splice(&mut self, start: usize, delete_count: usize, items: &[Value<'gc>]) -> Self {
         let delete_count = delete_count.min(self.length() - start);
         let end = start + delete_count;
         match self {

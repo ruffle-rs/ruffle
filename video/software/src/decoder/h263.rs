@@ -24,7 +24,7 @@ pub enum H263Error {
 
 impl From<H263Error> for Error {
     fn from(error: H263Error) -> Self {
-        Error::DecoderError(Box::new(error))
+        Self::DecoderError(Box::new(error))
     }
 }
 

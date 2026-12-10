@@ -45,6 +45,6 @@ impl FrameDependency {
     /// A keyframe is a frame that can be independently seeked to without
     /// decoding any prior or future frames.
     pub fn is_keyframe(self) -> bool {
-        matches!(self, FrameDependency::None)
+        matches!(self, Self::None)
     }
 }

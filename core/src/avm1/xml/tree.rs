@@ -140,32 +140,32 @@ impl<'gc> XmlNode<'gc> {
     }
 
     /// Get the parent, if this node has one.
-    pub fn parent(self) -> Option<XmlNode<'gc>> {
+    pub fn parent(self) -> Option<Self> {
         self.0.parent.get()
     }
 
     /// Set the parent of this node.
-    fn set_parent(self, mc: &Mutation<'gc>, parent: Option<XmlNode<'gc>>) {
+    fn set_parent(self, mc: &Mutation<'gc>, parent: Option<Self>) {
         unlock!(Gc::write(mc, self.0), XmlNodeData, parent).set(parent);
     }
 
     /// Get the previous sibling, if this node has one.
-    pub fn prev_sibling(self) -> Option<XmlNode<'gc>> {
+    pub fn prev_sibling(self) -> Option<Self> {
         self.0.prev_sibling.get()
     }
 
     /// Set this node's previous sibling.
-    fn set_prev_sibling(self, mc: &Mutation<'gc>, new_prev: Option<XmlNode<'gc>>) {
+    fn set_prev_sibling(self, mc: &Mutation<'gc>, new_prev: Option<Self>) {
         unlock!(Gc::write(mc, self.0), XmlNodeData, prev_sibling).set(new_prev);
     }
 
     /// Get the next sibling, if this node has one.
-    pub fn next_sibling(self) -> Option<XmlNode<'gc>> {
+    pub fn next_sibling(self) -> Option<Self> {
         self.0.next_sibling.get()
     }
 
     /// Set this node's next sibling.
-    fn set_next_sibling(self, mc: &Mutation<'gc>, new_next: Option<XmlNode<'gc>>) {
+    fn set_next_sibling(self, mc: &Mutation<'gc>, new_next: Option<Self>) {
         unlock!(Gc::write(mc, self.0), XmlNodeData, next_sibling).set(new_next);
     }
 
@@ -199,12 +199,7 @@ impl<'gc> XmlNode<'gc> {
     ///
     /// This is the opposite of `disown_siblings` - the former removes a
     /// sibling from its current list, and this adds the sibling to a new one.
-    fn adopt_siblings(
-        self,
-        mc: &Mutation<'gc>,
-        new_prev: Option<XmlNode<'gc>>,
-        new_next: Option<XmlNode<'gc>>,
-    ) {
+    fn adopt_siblings(self, mc: &Mutation<'gc>, new_prev: Option<Self>, new_next: Option<Self>) {
         if let Some(prev) = new_prev {
             prev.set_next_sibling(mc, Some(self));
         }
@@ -220,7 +215,7 @@ impl<'gc> XmlNode<'gc> {
     /// Remove node from this node's child list.
     ///
     /// This function yields Err if this node cannot accept child nodes.
-    fn orphan_child(self, mc: &Mutation<'gc>, child: XmlNode<'gc>) {
+    fn orphan_child(self, mc: &Mutation<'gc>, child: Self) {
         if let Some(position) = self.child_position(child) {
             self.children_mut(mc).remove(position);
         }
@@ -236,7 +231,7 @@ impl<'gc> XmlNode<'gc> {
     /// The `position` parameter is the position of the new child in
     /// this node's children list. This is used to find and link the child's
     /// siblings to each other.
-    pub fn insert_child(self, mc: &Mutation<'gc>, position: usize, child: XmlNode<'gc>) {
+    pub fn insert_child(self, mc: &Mutation<'gc>, position: usize, child: Self) {
         let is_cyclic = self
             .ancestors()
             .any(|ancestor| Gc::ptr_eq(ancestor.0, child.0));
@@ -265,7 +260,7 @@ impl<'gc> XmlNode<'gc> {
     }
 
     /// Append a child element into the end of the child list of an element node.
-    pub fn append_child(self, mc: &Mutation<'gc>, child: XmlNode<'gc>) {
+    pub fn append_child(self, mc: &Mutation<'gc>, child: Self) {
         self.insert_child(mc, self.children_len(), child);
     }
 
@@ -331,18 +326,18 @@ impl<'gc> XmlNode<'gc> {
     ///
     /// This function yields None if the node cannot accept children or if the
     /// child node is not a child of this node.
-    pub fn child_position(self, child: XmlNode<'gc>) -> Option<usize> {
+    pub fn child_position(self, child: Self) -> Option<usize> {
         self.children()
             .position(|other| Gc::ptr_eq(child.0, other.0))
     }
 
     /// Checks if `child` is a direct descendant of `self`.
-    pub fn has_child(self, child: XmlNode<'gc>) -> bool {
+    pub fn has_child(self, child: Self) -> bool {
         child.parent().is_some_and(|p| Gc::ptr_eq(self.0, p.0))
     }
 
     /// Retrieve a given child by index.
-    pub fn get_child_by_index(self, index: usize) -> Option<XmlNode<'gc>> {
+    pub fn get_child_by_index(self, index: usize) -> Option<Self> {
         self.0.children.borrow().get(index).copied()
     }
 
@@ -352,7 +347,7 @@ impl<'gc> XmlNode<'gc> {
     }
 
     /// Returns a mutable reference to child nodes.
-    pub fn children_mut(&self, mc: &Mutation<'gc>) -> RefMut<'_, Vec<XmlNode<'gc>>> {
+    pub fn children_mut(&self, mc: &Mutation<'gc>) -> RefMut<'_, Vec<Self>> {
         unlock!(Gc::write(mc, self.0), XmlNodeData, children).borrow_mut()
     }
 

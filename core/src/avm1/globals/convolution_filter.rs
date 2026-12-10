@@ -42,14 +42,14 @@ impl ConvolutionFilterData {
 }
 
 impl From<&ConvolutionFilterData> for swf::ConvolutionFilter {
-    fn from(filter: &ConvolutionFilterData) -> swf::ConvolutionFilter {
+    fn from(filter: &ConvolutionFilterData) -> Self {
         let mut flags = ConvolutionFilterFlags::empty();
         flags.set(
             ConvolutionFilterFlags::PRESERVE_ALPHA,
             filter.preserve_alpha.get(),
         );
         flags.set(ConvolutionFilterFlags::CLAMP, filter.clamp.get());
-        swf::ConvolutionFilter {
+        Self {
             num_matrix_rows: filter.matrix_y.get(),
             num_matrix_cols: filter.matrix_x.get(),
             matrix: filter.matrix.borrow().clone(),
@@ -62,7 +62,7 @@ impl From<&ConvolutionFilterData> for swf::ConvolutionFilter {
 }
 
 impl From<swf::ConvolutionFilter> for ConvolutionFilterData {
-    fn from(filter: swf::ConvolutionFilter) -> ConvolutionFilterData {
+    fn from(filter: swf::ConvolutionFilter) -> Self {
         let preserve_alpha = filter.is_preserve_alpha();
         let clamp = filter.is_clamped();
         Self {

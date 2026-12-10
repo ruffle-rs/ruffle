@@ -31,7 +31,7 @@ impl UrlExt for Url {
                 target_os = "redox",
                 target_os = "wasi",
                 target_os = "hermit"
-            ) => Url::from_file_path(path).ok(),
+            ) => Self::from_file_path(path).ok(),
             _ => {
                 let _ = path;
                 None
@@ -57,7 +57,7 @@ impl UrlExt for Url {
                 target_os = "hermit"
             ) => {
                 #[expect(clippy::disallowed_methods)]
-                Url::to_file_path(self).ok()
+                Self::to_file_path(self).ok()
             }
             _ => None,
         }

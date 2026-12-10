@@ -25,6 +25,6 @@ impl LogBackend for NullLogBackend {
 
 impl Default for NullLogBackend {
     fn default() -> Self {
-        NullLogBackend::new()
+        Self::new()
     }
 }
