@@ -460,7 +460,7 @@ dependencies = [
  "quote",
  "rascal",
  "regex",
- "swf 0.4.0",
+ "swf 0.5.0",
  "walkdir",
 ]
 
@@ -4796,7 +4796,7 @@ dependencies = [
  "regress",
  "ruffle_macros",
  "ruffle_wstr",
- "swf 0.4.0",
+ "swf 0.5.0",
  "thiserror 2.0.21",
  "tracing",
  "url",
@@ -4858,7 +4858,7 @@ dependencies = [
  "serde_json",
  "slotmap",
  "smallvec",
- "swf 0.4.0",
+ "swf 0.5.0",
  "symphonia",
  "thiserror 2.0.21",
  "tracing",
@@ -5016,7 +5016,7 @@ dependencies = [
  "ruffle_wstr",
  "serde",
  "smallvec",
- "swf 0.4.0",
+ "swf 0.5.0",
  "thiserror 2.0.21",
  "tracing",
  "wasm-bindgen",
@@ -5032,7 +5032,7 @@ dependencies = [
  "log",
  "ruffle_render",
  "ruffle_web_common",
- "swf 0.4.0",
+ "swf 0.5.0",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -5046,7 +5046,7 @@ dependencies = [
  "log",
  "ruffle_render",
  "ruffle_web_common",
- "swf 0.4.0",
+ "swf 0.5.0",
  "thiserror 2.0.21",
  "wasm-bindgen",
  "web-sys",
@@ -5070,7 +5070,7 @@ dependencies = [
  "profiling",
  "ruffle_render",
  "smallvec",
- "swf 0.4.0",
+ "swf 0.5.0",
  "tracing",
  "web-sys",
  "wgpu",
@@ -5091,7 +5091,7 @@ dependencies = [
  "ruffle_core",
  "serde",
  "sha2",
- "swf 0.4.0",
+ "swf 0.5.0",
  "walkdir",
 ]
 
@@ -5142,7 +5142,7 @@ version = "0.8.0"
 dependencies = [
  "ruffle_render",
  "slotmap",
- "swf 0.4.0",
+ "swf 0.5.0",
  "thiserror 2.0.21",
 ]
 
@@ -5160,7 +5160,7 @@ dependencies = [
  "ruffle_video_software",
  "sha2",
  "slotmap",
- "swf 0.4.0",
+ "swf 0.5.0",
  "tempfile",
  "thiserror 2.0.21",
  "tracing",
@@ -5184,7 +5184,7 @@ dependencies = [
  "ruffle_render",
  "ruffle_video",
  "slotmap",
- "swf 0.4.0",
+ "swf 0.5.0",
  "thiserror 2.0.21",
 ]
 
@@ -5818,9 +5818,11 @@ dependencies = [
 [[package]]
 name = "swf"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0f7bad150e1155d312085627285ff1586e03efe746ac1aaae05a6b969f8abb50"
 dependencies = [
  "bitflags 2.13.2",
- "bitter",
+ "bitstream-io",
  "encoding_rs",
  "enum-map 2.7.3",
  "flate2",
@@ -5833,12 +5835,10 @@ dependencies = [
 
 [[package]]
 name = "swf"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f7bad150e1155d312085627285ff1586e03efe746ac1aaae05a6b969f8abb50"
+version = "0.5.0"
 dependencies = [
  "bitflags 2.13.2",
- "bitstream-io",
+ "bitter",
  "encoding_rs",
  "enum-map 2.7.3",
  "flate2",
@@ -5859,7 +5859,7 @@ dependencies = [
  "rascal",
  "ron",
  "serde",
- "swf 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "swf 0.4.0",
  "tempfile",
 ]
 
