@@ -83,7 +83,7 @@ mod tests {
         assert!(matches!(
             Bundle::from_path("/this/path/likely/doesnt/exist"),
             Err(BundleError::BundleDoesntExist)
-        ))
+        ));
     }
 
     #[test]
@@ -94,7 +94,7 @@ mod tests {
         assert!(matches!(
             result,
             Err(BundleError::InvalidSource(BundleSourceError::UnknownSource))
-        ))
+        ));
     }
 
     #[test]
@@ -106,7 +106,7 @@ mod tests {
         assert!(matches!(
             result,
             Err(BundleError::InvalidSource(BundleSourceError::UnknownSource))
-        ))
+        ));
     }
 
     #[test]
@@ -118,7 +118,7 @@ mod tests {
         );
         let result = Bundle::from_path(tmp_dir.path());
         drop(tmp_dir);
-        assert!(matches!(result, Err(BundleError::MissingBundleInformation)))
+        assert!(matches!(result, Err(BundleError::MissingBundleInformation)));
     }
 
     #[test]
@@ -132,7 +132,7 @@ mod tests {
             Err(BundleError::InvalidBundleInformation(
                 BundleInformationParseError::InvalidToml(_)
             ))
-        ))
+        ));
     }
 
     #[test]

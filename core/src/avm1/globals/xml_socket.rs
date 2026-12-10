@@ -111,7 +111,7 @@ pub fn close<'gc>(
     if let Some(xml_socket) = XmlSocket::cast(this.into())
         && let Some(handle) = xml_socket.handle()
     {
-        activation.context.sockets.close(handle)
+        activation.context.sockets.close(handle);
     }
 
     Ok(Value::Undefined)

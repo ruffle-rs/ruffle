@@ -222,7 +222,7 @@ impl<'gc> Stage<'gc> {
     }
 
     pub fn set_letterbox(self, letterbox: Letterbox) {
-        self.0.letterbox.set(letterbox)
+        self.0.letterbox.set(letterbox);
     }
 
     /// Get the size of the SWF file.

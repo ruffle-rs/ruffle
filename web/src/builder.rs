@@ -281,7 +281,7 @@ impl RuffleInstanceBuilder {
             host,
             port,
             proxy_url,
-        })
+        });
     }
 
     #[wasm_bindgen(js_name = "setCredentialAllowList")]
@@ -305,7 +305,7 @@ impl RuffleInstanceBuilder {
 
     #[wasm_bindgen(js_name = "addFont")]
     pub fn add_font(&mut self, font_name: String, data: Vec<u8>) {
-        self.custom_fonts.push((font_name, data))
+        self.custom_fonts.push((font_name, data));
     }
 
     #[wasm_bindgen(js_name = "setDefaultFont")]
@@ -434,7 +434,7 @@ impl RuffleInstanceBuilder {
                                         #[expect(clippy::unnecessary_to_owned)]
                                         data: FontFileData::new(data.to_vec()),
                                         index: 0,
-                                    })
+                                    });
                                 } else {
                                     tracing::warn!(
                                         "Font {name} from font swf {font_name} contains no data"
@@ -602,7 +602,7 @@ impl RuffleInstanceBuilder {
                             return Ok((Box::new(renderer), canvas));
                         }
                         Err(error) => {
-                            tracing::error!("Error creating WebGL renderer: {}", error)
+                            tracing::error!("Error creating WebGL renderer: {}", error);
                         }
                     }
                 }

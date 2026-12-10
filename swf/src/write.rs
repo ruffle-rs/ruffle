@@ -566,7 +566,7 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::DefineMorphShape(ref define_morph_shape) => {
-                self.write_define_morph_shape(define_morph_shape)?
+                self.write_define_morph_shape(define_morph_shape)?;
             }
 
             Tag::DefineScalingGrid {
@@ -794,7 +794,7 @@ impl<W: Write> Writer<W> {
             }
 
             Tag::DefineSceneAndFrameLabelData(ref data) => {
-                self.write_define_scene_and_frame_label_data(data)?
+                self.write_define_scene_and_frame_label_data(data)?;
             }
             Tag::ProductInfo(ref product_info) => self.write_product_info(product_info)?,
             Tag::DebugId(ref debug_id) => self.write_debug_id(debug_id)?,
@@ -1514,11 +1514,11 @@ impl<W: Write> Writer<W> {
             }
 
             if let Some(height) = edit_text.height() {
-                writer.write_u16(height.get() as u16)?
+                writer.write_u16(height.get() as u16)?;
             }
 
             if let Some(color) = edit_text.color() {
-                writer.write_rgba(color)?
+                writer.write_rgba(color)?;
             }
 
             if let Some(len) = edit_text.max_length() {

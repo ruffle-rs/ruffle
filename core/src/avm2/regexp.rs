@@ -203,7 +203,7 @@ impl<'gc> RegExp<'gc> {
                             continue;
                         }
                         if let Some(Some(r)) = m.captures.get(grp_index - 1) {
-                            ret.push_str(&text[r.start..r.end])
+                            ret.push_str(&text[r.start..r.end]);
                         }
                         // two digit codes with a leading zero have the second digit appended after
                         // the replacement text

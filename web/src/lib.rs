@@ -109,7 +109,7 @@ impl<E> Drop for JsCallback<E> {
                 self.closure.as_ref().unchecked_ref(),
                 self.is_capture,
             )
-            .warn_on_error()
+            .warn_on_error();
     }
 }
 
@@ -403,7 +403,7 @@ impl RuffleHandle {
                     )
                 });
                 if !is_paste {
-                    core.run_context_menu_callback(index)
+                    core.run_context_menu_callback(index);
                 }
                 is_paste
             })
@@ -1349,7 +1349,7 @@ fn parse_movie_parameters(input: &JsValue) -> Vec<(String, String)> {
             if let Ok(value) = js_sys::Reflect::get(input, &key)
                 && let (Some(key), Some(value)) = (key.as_string(), value.as_string())
             {
-                params.push((key, value))
+                params.push((key, value));
             }
         }
     }

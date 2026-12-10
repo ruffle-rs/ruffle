@@ -511,9 +511,9 @@ pub fn set_rotation<'gc>(
         // Normalize into the range of [-180, 180].
         new_rotation %= 360.0;
         if new_rotation < -180.0 {
-            new_rotation += 360.0
+            new_rotation += 360.0;
         } else if new_rotation > 180.0 {
-            new_rotation -= 360.0
+            new_rotation -= 360.0;
         }
 
         dobj.set_rotation(Degrees::from(new_rotation));

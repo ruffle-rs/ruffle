@@ -318,7 +318,7 @@ mod tests {
         assert_variant("top", StageAlign::TOP);
         assert_variant("top_left", StageAlign::TOP | StageAlign::LEFT);
         assert_variant("top_right", StageAlign::TOP | StageAlign::RIGHT);
-        assert_variant("center", StageAlign::empty())
+        assert_variant("center", StageAlign::empty());
     }
 
     #[test]

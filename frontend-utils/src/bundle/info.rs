@@ -115,7 +115,7 @@ mod test {
         assert_eq!(
             read(""),
             Err(BundleInformationParseError::InvalidBundleSection)
-        )
+        );
     }
 
     #[test]
@@ -123,7 +123,7 @@ mod test {
         assert_eq!(
             read("[bundle]"),
             Err(BundleInformationParseError::InvalidName)
-        )
+        );
     }
 
     #[test]
@@ -136,7 +136,7 @@ mod test {
                 "#
             ),
             Err(BundleInformationParseError::InvalidName)
-        )
+        );
     }
 
     #[test]
@@ -149,7 +149,7 @@ mod test {
                 "#
             ),
             Err(BundleInformationParseError::InvalidUrl)
-        )
+        );
     }
 
     #[test]
@@ -163,7 +163,7 @@ mod test {
                 "#
             ),
             Err(BundleInformationParseError::InvalidUrl)
-        )
+        );
     }
 
     #[test]
@@ -177,7 +177,7 @@ mod test {
                 "#
             ),
             Err(BundleInformationParseError::InvalidUrl)
-        )
+        );
     }
 
     #[test]
@@ -198,7 +198,7 @@ mod test {
                 },
                 vec![]
             ))
-        )
+        );
     }
 
     #[test]
@@ -237,6 +237,6 @@ mod test {
                 },
                 vec![]
             ))
-        )
+        );
     }
 }

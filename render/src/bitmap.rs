@@ -274,7 +274,7 @@ impl<'a> Bitmap<'a> {
                     .iter()
                     .zip(a)
                     .flat_map(|(rgba, a)| [rgba[0].min(*a), rgba[1].min(*a), rgba[2].min(*a), *a])
-                    .collect()
+                    .collect();
             }
         }
 

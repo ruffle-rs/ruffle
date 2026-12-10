@@ -695,7 +695,7 @@ pub fn set_type<'gc>(
     if value.eq_ignore_case(WStr::from_units(b"input")) {
         this.set_editable(true);
     } else if value.eq_ignore_case(WStr::from_units(b"dynamic")) {
-        this.set_editable(false)
+        this.set_editable(false);
     } else {
         tracing::warn!("Invalid TextField.type: {}", value);
     }

@@ -177,7 +177,7 @@ impl GlobalPreferences {
     }
 
     pub fn bookmarks(&self, fun: impl FnOnce(&Bookmarks)) {
-        fun(&self.bookmarks.lock().expect("Bookmarks is not reentrant"))
+        fun(&self.bookmarks.lock().expect("Bookmarks is not reentrant"));
     }
 
     pub fn have_bookmarks(&self) -> bool {

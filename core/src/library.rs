@@ -520,7 +520,7 @@ impl<'gc> Library<'gc> {
         if new_request {
             // First time asking for this font, see if our backend can provide anything relevant
             ui.load_device_font(query, &mut |definition| {
-                self.register_device_font(gc_context, renderer, definition)
+                self.register_device_font(gc_context, renderer, definition);
             });
 
             // Check again. A backend may or may not have provided some new fonts,
@@ -568,7 +568,7 @@ impl<'gc> Library<'gc> {
     ) -> Vec<Font<'gc>> {
         // First, ask the backend to sort the fonts for us.
         let fonts = ui.sort_device_fonts(query, &mut |definition| {
-            self.register_device_font(gc_context, renderer, definition)
+            self.register_device_font(gc_context, renderer, definition);
         });
 
         let fonts: Vec<Font<'gc>> = fonts

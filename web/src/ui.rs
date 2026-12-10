@@ -299,7 +299,7 @@ impl UiBackend for WebUiBackend {
 
     fn display_root_movie_download_failed_message(&self, invalid_swf: bool, fetch_error: String) {
         self.js_player
-            .display_root_movie_download_failed_message(invalid_swf, fetch_error)
+            .display_root_movie_download_failed_message(invalid_swf, fetch_error);
     }
 
     fn message(&self, message: &str) {
@@ -307,11 +307,11 @@ impl UiBackend for WebUiBackend {
     }
 
     fn open_virtual_keyboard(&self) {
-        self.js_player.open_virtual_keyboard()
+        self.js_player.open_virtual_keyboard();
     }
 
     fn close_virtual_keyboard(&self) {
-        self.js_player.close_virtual_keyboard()
+        self.js_player.close_virtual_keyboard();
     }
 
     fn language(&self) -> LanguageIdentifier {
@@ -363,7 +363,7 @@ impl UiBackend for WebUiBackend {
                 tracing::error!(
                     "Failed to set up canvas font renderer for font \"{}\": {e:?}",
                     query.name
-                )
+                );
             }
         }
     }

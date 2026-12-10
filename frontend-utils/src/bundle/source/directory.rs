@@ -50,7 +50,7 @@ mod tests {
             Err(e) if e.kind() == ErrorKind::NotFound
         );
         drop(tmp_dir);
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -59,7 +59,7 @@ mod tests {
         // [NA] Exact error depends on OS... just check it's an error, period.
         let success = tmp_dir.path().read_file("!?\\//").is_err();
         drop(tmp_dir);
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -77,7 +77,7 @@ mod tests {
             });
         drop(tmp_dir);
 
-        assert_eq!(result.as_deref(), Ok("Fancy!"))
+        assert_eq!(result.as_deref(), Ok("Fancy!"));
     }
 
     #[test]
@@ -94,7 +94,7 @@ mod tests {
         drop(tmp_file);
         drop(tmp_dir);
 
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -105,7 +105,7 @@ mod tests {
             Err(e) if e.kind() == ErrorKind::NotFound
         );
         drop(tmp_dir);
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -115,7 +115,7 @@ mod tests {
         // [NA] Exact error depends on OS... just check it's an error, period.
         let success = tmp_dir.path().read_content("!?\\//").is_err();
         drop(tmp_dir);
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -134,7 +134,7 @@ mod tests {
             });
         drop(tmp_dir);
 
-        assert_eq!(result.as_deref(), Ok("Fancy!"))
+        assert_eq!(result.as_deref(), Ok("Fancy!"));
     }
 
     #[test]
@@ -153,7 +153,7 @@ mod tests {
             });
         drop(tmp_dir);
 
-        assert_eq!(result.as_deref(), Ok("Fancy!"))
+        assert_eq!(result.as_deref(), Ok("Fancy!"));
     }
 
     #[test]
@@ -168,7 +168,7 @@ mod tests {
         );
         drop(tmp_dir);
 
-        assert!(success)
+        assert!(success);
     }
 
     #[test]
@@ -185,7 +185,7 @@ mod tests {
         drop(tmp_file);
         drop(tmp_dir);
 
-        assert!(success)
+        assert!(success);
     }
 
     #[cfg(unix)]
@@ -270,7 +270,7 @@ mod tests {
                 ("bundle_link_absolute", Ok("Fancy!".to_string())),
                 ("bundle_link_relative", Ok("Fancy!".to_string())),
             ]
-        )
+        );
     }
 
     #[test]
@@ -415,6 +415,6 @@ mod tests {
                 ("outside_linked_bundle_absolute", Err(ErrorKind::NotFound)),
                 ("outside_linked_bundle_relative", Err(ErrorKind::NotFound)),
             ]
-        )
+        );
     }
 }

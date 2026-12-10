@@ -317,7 +317,7 @@ impl<'gc> Video<'gc> {
         };
 
         for fr in sweep_from..=frame_id {
-            self.seek_internal(context, fr)
+            self.seek_internal(context, fr);
         }
     }
 

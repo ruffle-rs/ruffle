@@ -93,7 +93,7 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
 
     fn set_object2(self, context: &mut UpdateContext<'gc>, to: Avm2StageObject<'gc>) {
         let mc = context.gc();
-        unlock!(Gc::write(mc, self.0), LoaderDisplayData, avm2_object).set(Some(to))
+        unlock!(Gc::write(mc, self.0), LoaderDisplayData, avm2_object).set(Some(to));
     }
 
     fn enter_frame(self, context: &mut UpdateContext<'gc>) {
@@ -130,7 +130,7 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
 
     fn on_parent_removed(self, context: &mut UpdateContext<'gc>) {
         if self.movie().is_action_script_3() {
-            context.orphan_manager.add_orphan_obj(self.into())
+            context.orphan_manager.add_orphan_obj(self.into());
         }
     }
 }

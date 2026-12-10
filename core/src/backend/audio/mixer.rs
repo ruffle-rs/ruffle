@@ -712,7 +712,7 @@ impl AudioMixer {
     }
 
     pub fn set_volume(&mut self, volume: f32) {
-        *self.volume.write().expect("Cannot be called reentrant") = volume
+        *self.volume.write().expect("Cannot be called reentrant") = volume;
     }
 }
 
@@ -761,7 +761,7 @@ impl AudioMixerProxy {
             self.num_output_channels,
             output_buffer,
             &mut output_memory,
-        )
+        );
     }
 }
 

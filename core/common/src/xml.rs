@@ -106,7 +106,7 @@ fn custom_unescape(input: &[u8], avm: Avm) -> Result<String, Utf8Error> {
             Err(XmlEscapeError::InvalidCharRef(ParseCharRefError::IllegalCharacter(0)))
                 if avm == Avm::Avm2 =>
             {
-                result.push('\0')
+                result.push('\0');
             }
             // Unknown or malformed entities are preserved as-is.
             // The AVM2 regex can match strings like "&&amp;" which contain

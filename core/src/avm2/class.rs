@@ -980,7 +980,7 @@ impl<'gc> Class<'gc> {
                 return true;
             }
 
-            my_class = class.super_class()
+            my_class = class.super_class();
         }
 
         // A `Class` stores all of the interfaces it implements, including

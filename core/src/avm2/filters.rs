@@ -925,7 +925,7 @@ fn get_gradient_colors<'gc>(
             colors.push(GradientRecord {
                 ratio: ratio.clamp(0, 255) as u8,
                 color: Color::from_rgb(color, (alpha * 255.0) as u8),
-            })
+            });
         }
     }
     Ok(colors)

@@ -498,7 +498,7 @@ impl CurrentPipeline {
                     format,
                     offset: offset_bytes,
                     shader_location: i as u32,
-                })
+                });
             }
         }
 

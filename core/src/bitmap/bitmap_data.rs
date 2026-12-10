@@ -530,7 +530,7 @@ mod wrapper {
                         .resolve_sync_handle(
                             sync_handle,
                             Box::new(|buffer, buffer_width| {
-                                copy_pixels_to_bitmapdata(&mut write, buffer, buffer_width, bounds)
+                                copy_pixels_to_bitmapdata(&mut write, buffer, buffer_width, bounds);
                             }),
                         )
                         .expect("Failed to sync BitmapData");
@@ -649,7 +649,7 @@ mod wrapper {
             self.0
                 .borrow_mut(mc)
                 .display_objects
-                .retain(|c| !std::ptr::eq(c.as_ptr(), callback.as_ptr()))
+                .retain(|c| !std::ptr::eq(c.as_ptr(), callback.as_ptr()));
         }
 
         pub fn add_display_object(&self, mc: &Mutation<'gc>, callback: DisplayObjectWeak<'gc>) {
@@ -926,7 +926,7 @@ impl<'gc> BitmapRawData<'gc> {
                 ) {
                     tracing::error!("Failed to update dirty bitmap {:?}: {:?}", handle, e);
                 }
-                self.dirty_state = DirtyState::Clean
+                self.dirty_state = DirtyState::Clean;
             }
             DirtyState::Clean | DirtyState::GpuModified(_, _) => {}
         }

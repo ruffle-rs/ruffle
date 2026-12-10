@@ -182,7 +182,7 @@ impl<'gc> Multiname<'gc> {
                     return Err(make_error_1080(activation));
                 }
 
-                result.push(namespace)
+                result.push(namespace);
             }
 
             Ok(NamespaceSet::multiple(result, activation.gc()))
