@@ -4,8 +4,7 @@ import {
     isFallbackElement,
     isYoutubeFlashSource,
     workaroundYoutubeMixedContent,
-    clearDocumentNamedAccessor,
-    defineDocumentNamedAccessor,
+    updateDocumentNamedAccessors,
 } from "./inner.js";
 import { registerElement } from "../register-element.js";
 import { isSwf } from "../../swf-utils.js";
@@ -19,13 +18,13 @@ import { isSwf } from "../../swf-utils.js";
  * @internal
  */
 export class RuffleEmbedElement extends RufflePlayerElement {
-    private _name: string = "";
     /**
      * @ignore
      * @internal
      */
     override connectedCallback(): void {
         super.connectedCallback();
+        updateDocumentNamedAccessors(this);
         const src = this.attributes.getNamedItem("src");
         if (src) {
             // Get the configuration options that have been overwritten for this movie.
@@ -34,10 +33,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
             const options = getPolyfillOptions(src.value, getOptionString);
 
             // Kick off the SWF download.
-            this.load(options, true).then(() => {
-                const name = this.attributes.getNamedItem("name")?.value;
-                defineDocumentNamedAccessor(this, name);
-            });
+            this.load(options, true);
         }
     }
 
@@ -46,8 +42,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      * @internal
      */
     override disconnectedCallback(): void {
-        const name = this.attributes.getNamedItem("name")?.value;
-        clearDocumentNamedAccessor(this, name);
+        updateDocumentNamedAccessors(this);
         super.disconnectedCallback();
     }
 
@@ -106,7 +101,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
     ): void {
         super.attributeChangedCallback(name, oldValue, newValue);
         if (name === "name" && oldValue !== newValue) {
-            this.name = newValue ?? "";
+            updateDocumentNamedAccessors(this);
             return;
         }
         if (this.isConnected && name === "src") {
@@ -236,7 +231,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      * @internal
      */
     get name(): string {
-        return this._name ?? "";
+        return this.getAttribute("name") ?? "";
     }
 
     /**
@@ -246,12 +241,6 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      * @internal
      */
     set name(name: string) {
-        const oldName = this._name;
-        this._name = name;
-        if (oldName !== name) {
-            clearDocumentNamedAccessor(this, oldName);
-            defineDocumentNamedAccessor(this, name);
-        }
         this.setAttribute("name", name);
     }
 }

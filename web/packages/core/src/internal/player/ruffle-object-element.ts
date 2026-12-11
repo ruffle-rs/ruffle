@@ -4,8 +4,7 @@ import {
     isFallbackElement,
     isYoutubeFlashSource,
     workaroundYoutubeMixedContent,
-    clearDocumentNamedAccessor,
-    defineDocumentNamedAccessor,
+    updateDocumentNamedAccessors,
 } from "./inner.js";
 import { FLASH_ACTIVEX_CLASSID } from "../../flash-identifiers.js";
 import { registerElement } from "../register-element.js";
@@ -67,7 +66,6 @@ function paramsOf(elem: Element): Record<string, string> {
  */
 export class RuffleObjectElement extends RufflePlayerElement {
     private params: Record<string, string> = {};
-    private _name: string = "";
 
     /**
      * @ignore
@@ -75,6 +73,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
      */
     override connectedCallback(): void {
         super.connectedCallback();
+        updateDocumentNamedAccessors(this);
 
         this.params = paramsOf(this);
 
@@ -95,10 +94,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
             const options = getPolyfillOptions(url, getOptionString);
 
             // Kick off the SWF download.
-            this.load(options, true).then(() => {
-                const name = this.attributes.getNamedItem("name")?.value;
-                defineDocumentNamedAccessor(this, name);
-            });
+            this.load(options, true);
         }
     }
 
@@ -107,8 +103,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
      * @internal
      */
     override disconnectedCallback(): void {
-        const name = this.attributes.getNamedItem("name")?.value;
-        clearDocumentNamedAccessor(this, name);
+        updateDocumentNamedAccessors(this);
         super.disconnectedCallback();
     }
 
@@ -357,7 +352,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
      * @internal
      */
     static override get observedAttributes(): string[] {
-        return [...RufflePlayerElement.observedAttributes, "name"];
+        return [...RufflePlayerElement.observedAttributes, "name", "id"];
     }
 
     /**
@@ -370,8 +365,8 @@ export class RuffleObjectElement extends RufflePlayerElement {
         newValue: string | undefined,
     ): void {
         super.attributeChangedCallback(name, oldValue, newValue);
-        if (name === "name" && oldValue !== newValue) {
-            this.name = newValue ?? "";
+        if ((name === "name" || name === "id") && oldValue !== newValue) {
+            updateDocumentNamedAccessors(this);
             return;
         }
     }
@@ -383,7 +378,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
      * @internal
      */
     get name(): string {
-        return this._name ?? "";
+        return this.getAttribute("name") ?? "";
     }
 
     /**
@@ -393,12 +388,6 @@ export class RuffleObjectElement extends RufflePlayerElement {
      * @internal
      */
     set name(name: string) {
-        const oldName = this._name;
-        this._name = name;
-        if (oldName !== name) {
-            clearDocumentNamedAccessor(this, oldName);
-            defineDocumentNamedAccessor(this, name);
-        }
         this.setAttribute("name", name);
     }
 }
