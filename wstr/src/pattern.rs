@@ -241,7 +241,7 @@ pub struct EmptySearcher {
 
 impl EmptySearcher {
     // The empty needle matches on every char boundary.
-    fn new(len: usize) -> Self {
+    const fn new(len: usize) -> Self {
         Self {
             range: 0..(len + 1),
         }
@@ -306,7 +306,7 @@ impl<T: Into<u16>, F: FnMut(u16) -> bool> Predicate<T> for FnPred<F> {
 
 impl<'a, T: Copy, P: Predicate<T>> PredSearcher<'a, T, P> {
     #[inline]
-    fn new(can_match: bool, haystack: &'a [T], predicate: P) -> Self {
+    const fn new(can_match: bool, haystack: &'a [T], predicate: P) -> Self {
         Self {
             haystack,
             predicate,

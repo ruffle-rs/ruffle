@@ -16,7 +16,7 @@ pub fn create_class<'gc>(
     class
 }
 
-fn constructor<'gc>(
+const fn constructor<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],

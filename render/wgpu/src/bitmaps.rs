@@ -151,7 +151,7 @@ impl BitmapSamplers {
         }
     }
 
-    pub fn get_sampler(&self, is_repeating: bool, is_smoothed: bool) -> &wgpu::Sampler {
+    pub const fn get_sampler(&self, is_repeating: bool, is_smoothed: bool) -> &wgpu::Sampler {
         match (is_repeating, is_smoothed) {
             (true, true) => &self.repeat_linear,
             (true, false) => &self.repeat_nearest,

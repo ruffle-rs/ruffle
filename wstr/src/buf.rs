@@ -277,7 +277,7 @@ impl WString {
     /// # Safety
     /// The arguments must come from a previous call to `Self::into_parts`.
     #[inline]
-    pub unsafe fn from_parts(data: NonNull<()>, meta: WStrMetadata, capacity: u32) -> Self {
+    pub const unsafe fn from_parts(data: NonNull<()>, meta: WStrMetadata, capacity: u32) -> Self {
         Self {
             data,
             meta,
@@ -349,7 +349,7 @@ impl WString {
 
     /// Truncates this `WString`, removing all contents.
     #[inline]
-    pub fn clear(&mut self) {
+    pub const fn clear(&mut self) {
         self.meta = ptr::WStrMetadata::new32(0, self.meta.is_wide());
     }
 

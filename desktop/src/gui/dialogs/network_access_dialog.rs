@@ -42,7 +42,7 @@ impl Drop for NetworkAccessDialog {
 }
 
 impl NetworkAccessDialog {
-    pub fn new(config: NetworkAccessDialogConfiguration) -> Self {
+    pub const fn new(config: NetworkAccessDialogConfiguration) -> Self {
         Self { config }
     }
 

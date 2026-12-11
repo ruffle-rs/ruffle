@@ -14,12 +14,12 @@ pub struct ConvolutionFilter {
 
 impl ConvolutionFilter {
     #[inline]
-    pub fn is_clamped(&self) -> bool {
+    pub const fn is_clamped(&self) -> bool {
         self.flags.contains(ConvolutionFilterFlags::CLAMP)
     }
 
     #[inline]
-    pub fn is_preserve_alpha(&self) -> bool {
+    pub const fn is_preserve_alpha(&self) -> bool {
         self.flags.contains(ConvolutionFilterFlags::PRESERVE_ALPHA)
     }
 }

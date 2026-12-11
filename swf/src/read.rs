@@ -387,7 +387,7 @@ impl<'a> Reader<'a> {
     ///
     /// Reading from this reference is not recommended.
     #[inline]
-    pub fn get_mut(&mut self) -> &mut &'a [u8] {
+    pub const fn get_mut(&mut self) -> &mut &'a [u8] {
         &mut self.input
     }
 

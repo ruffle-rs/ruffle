@@ -745,7 +745,7 @@ pub fn get_color_bounds_rect<'gc>(
     Ok(rect)
 }
 
-pub fn lock<'gc>(
+pub const fn lock<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -764,7 +764,7 @@ pub fn lock<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn unlock<'gc>(
+pub const fn unlock<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,

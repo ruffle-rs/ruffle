@@ -48,7 +48,7 @@ pub struct G711ALawDecoder<R: Read> {
 }
 
 impl<R: Read> G711ALawDecoder<R> {
-    pub fn new(reader: R) -> Self {
+    pub const fn new(reader: R) -> Self {
         Self { reader }
     }
 
@@ -100,7 +100,7 @@ pub struct G711MuLawDecoder<R: Read> {
 }
 
 impl<R: Read> G711MuLawDecoder<R> {
-    pub fn new(reader: R) -> Self {
+    pub const fn new(reader: R) -> Self {
         Self { reader }
     }
 

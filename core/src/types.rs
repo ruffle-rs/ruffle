@@ -4,7 +4,7 @@ pub struct Percent(f64);
 
 impl Percent {
     /// Return as percentage in [0.0, 100.0].
-    pub fn percent(self) -> f64 {
+    pub const fn percent(self) -> f64 {
         self.0
     }
 
@@ -39,12 +39,12 @@ pub struct Degrees(f64);
 
 impl Degrees {
     /// Convert a radian value into degrees.
-    pub fn from_radians(rads: f64) -> Self {
+    pub const fn from_radians(rads: f64) -> Self {
         Self(rads.to_degrees())
     }
 
     /// Convert a degree value into radians.
-    pub fn into_radians(self) -> f64 {
+    pub const fn into_radians(self) -> f64 {
         self.0.to_radians()
     }
 }

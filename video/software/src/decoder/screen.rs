@@ -50,11 +50,11 @@ struct ByteReader<'a> {
 }
 
 impl<'a> ByteReader<'a> {
-    fn new(data: &'a [u8]) -> Self {
+    const fn new(data: &'a [u8]) -> Self {
         Self { data, pos: 0 }
     }
 
-    fn read_byte(&mut self) -> Result<u8, ScreenError> {
+    const fn read_byte(&mut self) -> Result<u8, ScreenError> {
         if self.pos >= self.data.len() {
             return Err(ScreenError::UnexpectedEOF);
         }
@@ -80,7 +80,7 @@ impl<'a> ByteReader<'a> {
 }
 
 impl ScreenVideoDecoder {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             w: 0,
             h: 0,

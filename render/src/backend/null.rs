@@ -35,7 +35,7 @@ pub struct NullRenderer {
 }
 
 impl NullRenderer {
-    pub fn new(dimensions: ViewportDimensions) -> Self {
+    pub const fn new(dimensions: ViewportDimensions) -> Self {
         Self { dimensions }
     }
 }

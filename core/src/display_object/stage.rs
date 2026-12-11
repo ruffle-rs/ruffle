@@ -1020,7 +1020,7 @@ impl FromWStr for StageScaleMode {
 }
 
 impl StageScaleMode {
-    pub fn to_avm_string(self) -> &'static str {
+    pub const fn to_avm_string(self) -> &'static str {
         match self {
             Self::ExactFit => "exactFit",
             Self::NoBorder => "noBorder",

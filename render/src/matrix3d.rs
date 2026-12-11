@@ -18,7 +18,7 @@ impl Matrix3D {
         ],
     };
 
-    pub fn scale(x: f32, y: f32, z: f32) -> Self {
+    pub const fn scale(x: f32, y: f32, z: f32) -> Self {
         Self {
             raw_data: [
                 x, 0.0, 0.0, 0.0, //
@@ -29,7 +29,7 @@ impl Matrix3D {
         }
     }
 
-    pub fn translate(x: f32, y: f32, z: f32) -> Self {
+    pub const fn translate(x: f32, y: f32, z: f32) -> Self {
         Self {
             raw_data: [
                 1.0, 0.0, 0.0, 0.0, //
@@ -78,7 +78,7 @@ impl Matrix3D {
         }
     }
 
-    pub fn transpose_in_place(&mut self) {
+    pub const fn transpose_in_place(&mut self) {
         self.raw_data.swap(1, 4);
         self.raw_data.swap(2, 8);
         self.raw_data.swap(3, 12);
@@ -200,10 +200,10 @@ impl Matrix3D {
         Self { raw_data: result }
     }
 
-    pub fn tz(&self) -> f32 {
+    pub const fn tz(&self) -> f32 {
         self.raw_data[14]
     }
-    pub fn set_tz(&mut self, tz: f32) {
+    pub const fn set_tz(&mut self, tz: f32) {
         self.raw_data[14] = tz;
     }
 }

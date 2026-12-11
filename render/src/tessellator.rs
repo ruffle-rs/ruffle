@@ -295,7 +295,7 @@ pub enum DrawType {
 }
 
 impl DrawType {
-    pub fn name(&self) -> &'static str {
+    pub const fn name(&self) -> &'static str {
         match self {
             Self::Color => "Color",
             Self::Gradient { .. } => "Gradient",

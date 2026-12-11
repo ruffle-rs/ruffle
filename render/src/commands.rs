@@ -55,7 +55,7 @@ impl CommandList {
     }
 
     #[inline]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.commands.is_empty()
     }
 
@@ -89,7 +89,7 @@ impl CommandList {
         }
     }
 
-    pub fn drawing_mask(&self) -> bool {
+    pub const fn drawing_mask(&self) -> bool {
         self.maskers_in_progress > 0
     }
 }

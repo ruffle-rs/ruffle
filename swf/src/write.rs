@@ -240,7 +240,7 @@ impl<W: Write> SwfWriteExt for Writer<W> {
 }
 
 impl<W: Write> Writer<W> {
-    pub(crate) fn new(output: W, version: u8) -> Self {
+    pub(crate) const fn new(output: W, version: u8) -> Self {
         Self { output, version }
     }
 
@@ -1613,11 +1613,11 @@ impl<W: Write> Writer<W> {
     }
 }
 
-pub(crate) fn count_ubits(n: u32) -> u32 {
+pub(crate) const fn count_ubits(n: u32) -> u32 {
     32 - n.leading_zeros()
 }
 
-pub(crate) fn count_sbits(n: i32) -> u32 {
+pub(crate) const fn count_sbits(n: i32) -> u32 {
     if n == 0 {
         0
     } else if n == -1 {
@@ -1629,11 +1629,11 @@ pub(crate) fn count_sbits(n: i32) -> u32 {
     }
 }
 
-pub(crate) fn count_sbits_twips(n: Twips) -> u32 {
+pub(crate) const fn count_sbits_twips(n: Twips) -> u32 {
     count_sbits(n.get())
 }
 
-pub(crate) fn count_fbits(n: Fixed16) -> u32 {
+pub(crate) const fn count_fbits(n: Fixed16) -> u32 {
     count_sbits(n.get())
 }
 

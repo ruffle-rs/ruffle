@@ -12,7 +12,7 @@ pub struct TextSpanIter<'a> {
 }
 
 impl<'a> TextSpanIter<'a> {
-    pub fn for_format_spans(base: &'a FormatSpans) -> Self {
+    pub const fn for_format_spans(base: &'a FormatSpans) -> Self {
         Self {
             start_pos: 0,
             base,

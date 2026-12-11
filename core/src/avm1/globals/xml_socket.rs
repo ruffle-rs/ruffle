@@ -188,7 +188,7 @@ pub fn send<'gc>(
     Ok(Value::Undefined)
 }
 
-fn on_connect<'gc>(
+const fn on_connect<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],
@@ -197,7 +197,7 @@ fn on_connect<'gc>(
     Ok(Value::Undefined)
 }
 
-fn on_close<'gc>(
+const fn on_close<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],
@@ -220,7 +220,7 @@ fn on_data<'gc>(
     Ok(Value::Undefined)
 }
 
-fn on_xml<'gc>(
+const fn on_xml<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],

@@ -11,7 +11,7 @@ use crate::string::WStr;
 pub struct ArrayIndex(u32);
 
 impl ArrayIndex {
-    pub fn from_i32(value: i32) -> Option<Self> {
+    pub const fn from_i32(value: i32) -> Option<Self> {
         // All positive values work (as the largest possible `i32` value is less
         // than `u32::MAX`).
 
@@ -22,7 +22,7 @@ impl ArrayIndex {
         }
     }
 
-    pub fn from_u32(value: u32) -> Option<Self> {
+    pub const fn from_u32(value: u32) -> Option<Self> {
         // All values work except u32::MAX
 
         if value == u32::MAX {
@@ -50,7 +50,7 @@ impl ArrayIndex {
         parse_u32_index(name, u32::MAX - 1).map(Self)
     }
 
-    pub fn as_usize(self) -> usize {
+    pub const fn as_usize(self) -> usize {
         self.0 as usize
     }
 }

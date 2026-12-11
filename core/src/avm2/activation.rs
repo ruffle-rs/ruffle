@@ -108,12 +108,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
-    pub fn gc(&self) -> &'gc gc_arena::Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc gc_arena::Mutation<'gc> {
         self.context.gc()
     }
 
     #[inline(always)]
-    pub fn strings(&mut self) -> &mut StringContext<'gc> {
+    pub const fn strings(&mut self) -> &mut StringContext<'gc> {
         &mut self.context.strings
     }
 
@@ -125,7 +125,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     ///
     /// It is a logic error to attempt to run AVM2 code in a nothing
     /// `Activation`.
-    pub fn from_nothing(context: &'a mut UpdateContext<'gc>) -> Self {
+    pub const fn from_nothing(context: &'a mut UpdateContext<'gc>) -> Self {
         Self {
             outer: ScopeChain::new(context.avm2.stage_domain),
             caller_domain: None,
@@ -148,7 +148,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// The 'Domain' should come from the `SwfMovie` associated with whatever
     /// action you're performing. When running frame scripts, this is the
     /// `SwfMovie` associated with the `MovieClip` being processed.
-    pub fn from_domain(context: &'a mut UpdateContext<'gc>, domain: Domain<'gc>) -> Self {
+    pub const fn from_domain(context: &'a mut UpdateContext<'gc>, domain: Domain<'gc>) -> Self {
         Self {
             outer: ScopeChain::new(context.avm2.stage_domain),
             caller_domain: Some(domain),
@@ -447,7 +447,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     /// Retrieve a local register.
-    pub fn local_register(&mut self, id: u32) -> Value<'gc> {
+    pub const fn local_register(&mut self, id: u32) -> Value<'gc> {
         // Verification guarantees that this points to a local register
         self.stack.value_at(id as usize)
     }
@@ -461,22 +461,22 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// Returns whether this Activation is running in "interpreter mode" as
     /// opposed to "JIT mode". Note that these modes do not actually correspond
     /// to whether the method is being interpreted or JITted.
-    pub fn is_interpreter(&self) -> bool {
+    pub const fn is_interpreter(&self) -> bool {
         self.is_interpreter
     }
 
     /// Get the current default XML namespace URI for this activation, if any.
-    pub fn default_xml_namespace(&self) -> Option<AvmString<'gc>> {
+    pub const fn default_xml_namespace(&self) -> Option<AvmString<'gc>> {
         self.default_xml_namespace
     }
 
     /// Retrieve the outer scope of this activation
-    pub fn outer(&self) -> ScopeChain<'gc> {
+    pub const fn outer(&self) -> ScopeChain<'gc> {
         self.outer
     }
 
     /// Sets the outer scope of this activation
-    pub fn set_outer(&mut self, new_outer: ScopeChain<'gc>) {
+    pub const fn set_outer(&mut self, new_outer: ScopeChain<'gc>) {
         self.outer = new_outer;
     }
 
@@ -488,13 +488,13 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Returns the domain of the original AS3 caller. This will be `None`
     /// if this activation was constructed with `from_nothing`
-    pub fn caller_domain(&self) -> Option<Domain<'gc>> {
+    pub const fn caller_domain(&self) -> Option<Domain<'gc>> {
         self.caller_domain
     }
 
     /// Returns the movie of the original AS3 caller. This will be `None`
     /// if this activation was constructed with `from_nothing`
-    pub fn caller_movie(&self) -> Option<SwfMovie<'gc>> {
+    pub const fn caller_movie(&self) -> Option<SwfMovie<'gc>> {
         self.caller_movie
     }
 
@@ -520,7 +520,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             .values()
     }
 
-    pub fn avm2(&mut self) -> &mut Avm2<'gc> {
+    pub const fn avm2(&mut self) -> &mut Avm2<'gc> {
         self.context.avm2
     }
 
@@ -603,7 +603,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     ///
     /// If the currently-executing method is not part of a class, then this
     /// returns `None`.
-    pub fn bound_superclass_object(&self) -> Option<ClassObject<'gc>> {
+    pub const fn bound_superclass_object(&self) -> Option<ClassObject<'gc>> {
         self.bound_superclass_object
     }
 
@@ -2738,7 +2738,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(())
     }
 
-    pub fn domain(&self) -> Domain<'gc> {
+    pub const fn domain(&self) -> Domain<'gc> {
         self.outer.domain()
     }
 
@@ -2976,7 +2976,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(())
     }
 
-    fn op_debug(
+    const fn op_debug(
         &mut self,
         _is_local_register: bool,
         _register_name: AvmAtom<'gc>,
@@ -2991,7 +2991,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(())
     }
 
-    fn op_debug_file(&mut self, _file_name: AvmAtom<'gc>) -> Result<(), Error<'gc>> {
+    const fn op_debug_file(&mut self, _file_name: AvmAtom<'gc>) -> Result<(), Error<'gc>> {
         // TODO: Use file name information in stack traces
 
         // NOTE: This op will be removed by the optimizer. See comment in `op_debug`.
@@ -2999,7 +2999,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(())
     }
 
-    fn op_debug_line(&mut self, _line_num: u32) -> Result<(), Error<'gc>> {
+    const fn op_debug_line(&mut self, _line_num: u32) -> Result<(), Error<'gc>> {
         // TODO: Use line number information in stack traces
 
         // NOTE: This op will be removed by the optimizer. See comment in `op_debug`.
@@ -3007,17 +3007,17 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(())
     }
 
-    fn op_bkpt(&mut self) -> Result<(), Error<'gc>> {
+    const fn op_bkpt(&mut self) -> Result<(), Error<'gc>> {
         // while a debugger is not attached, this is a no-op
         Ok(())
     }
 
-    fn op_bkpt_line(&mut self, _line_num: u32) -> Result<(), Error<'gc>> {
+    const fn op_bkpt_line(&mut self, _line_num: u32) -> Result<(), Error<'gc>> {
         // while a debugger is not attached, this is a no-op
         Ok(())
     }
 
-    fn op_timestamp(&mut self) -> Result<(), Error<'gc>> {
+    const fn op_timestamp(&mut self) -> Result<(), Error<'gc>> {
         // while a debugger is not attached, this is a no-op
         Ok(())
     }

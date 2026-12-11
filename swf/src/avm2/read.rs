@@ -21,7 +21,7 @@ impl<'a> ReadSwfExt<'a> for Reader<'a> {
 }
 
 impl<'a> Reader<'a> {
-    pub fn new(input: &'a [u8]) -> Self {
+    pub const fn new(input: &'a [u8]) -> Self {
         Self { input }
     }
 

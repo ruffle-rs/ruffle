@@ -15,7 +15,7 @@ pub struct CallStack<'gc> {
 }
 
 impl<'gc> CallStack<'gc> {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self { stack: Vec::new() }
     }
 
@@ -56,7 +56,7 @@ impl<'gc> CallStack<'gc> {
         }
     }
 
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.stack.is_empty()
     }
 }

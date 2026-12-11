@@ -24,11 +24,11 @@ enum ConstantValue {
     Receiver,
 }
 impl ConstantValue {
-    pub fn is_truthy(self) -> bool {
+    pub const fn is_truthy(self) -> bool {
         matches!(self, ConstantValue::True)
     }
 
-    pub fn is_falsey(self) -> bool {
+    pub const fn is_falsey(self) -> bool {
         matches!(self, ConstantValue::False | ConstantValue::Null)
     }
 }
@@ -62,7 +62,7 @@ struct OptValue<'gc> {
     pub constant_value: Option<ConstantValue>,
 }
 impl<'gc> OptValue<'gc> {
-    pub fn any() -> Self {
+    pub const fn any() -> Self {
         Self {
             class: None,
             contains_valid_integer: false,
@@ -72,7 +72,7 @@ impl<'gc> OptValue<'gc> {
         }
     }
 
-    pub fn null() -> Self {
+    pub const fn null() -> Self {
         Self {
             class: None,
             not_null: false,
@@ -81,7 +81,7 @@ impl<'gc> OptValue<'gc> {
         }
     }
 
-    pub fn of_type(class: Class<'gc>) -> Self {
+    pub const fn of_type(class: Class<'gc>) -> Self {
         Self {
             class: Some(class),
             ..Self::any()
@@ -98,7 +98,7 @@ impl<'gc> OptValue<'gc> {
             .map(|c| (c.vtable(), c))
     }
 
-    pub fn is_null(self) -> bool {
+    pub const fn is_null(self) -> bool {
         matches!(self.constant_value, Some(ConstantValue::Null))
     }
 
@@ -309,7 +309,7 @@ impl<'gc> Locals<'gc> {
         self.0[index]
     }
 
-    fn len(&self) -> usize {
+    const fn len(&self) -> usize {
         self.0.len()
     }
 }
@@ -318,7 +318,7 @@ impl<'gc> Locals<'gc> {
 struct Stack<'gc>(Vec<OptValue<'gc>>, usize);
 
 impl<'gc> Stack<'gc> {
-    fn new(max_height: usize) -> Self {
+    const fn new(max_height: usize) -> Self {
         Self(Vec::new(), max_height)
     }
 
@@ -415,11 +415,11 @@ impl<'gc> Stack<'gc> {
         self.0[index]
     }
 
-    fn len(&self) -> usize {
+    const fn len(&self) -> usize {
         self.0.len()
     }
 
-    fn max_height(&self) -> usize {
+    const fn max_height(&self) -> usize {
         self.1
     }
 }
@@ -428,7 +428,7 @@ impl<'gc> Stack<'gc> {
 struct ScopeStack<'gc>(Vec<(OptValue<'gc>, bool)>, usize);
 
 impl<'gc> ScopeStack<'gc> {
-    fn new(max_height: usize) -> Self {
+    const fn new(max_height: usize) -> Self {
         Self(Vec::new(), max_height)
     }
 
@@ -478,15 +478,15 @@ impl<'gc> ScopeStack<'gc> {
         self.0[index] = (value, is_with);
     }
 
-    fn len(&self) -> usize {
+    const fn len(&self) -> usize {
         self.0.len()
     }
 
-    fn is_empty(&self) -> bool {
+    const fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
-    fn max_height(&self) -> usize {
+    const fn max_height(&self) -> usize {
         self.1
     }
 }

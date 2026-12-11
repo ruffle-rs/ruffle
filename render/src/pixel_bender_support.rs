@@ -43,7 +43,7 @@ pub enum FloatPixelData {
 }
 
 impl FloatPixelData {
-    pub fn channel_count(&self) -> u32 {
+    pub const fn channel_count(&self) -> u32 {
         match self {
             Self::R(_) => 1,
             Self::Rg(_) => 2,

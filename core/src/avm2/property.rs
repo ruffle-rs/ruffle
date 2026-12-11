@@ -53,7 +53,7 @@ pub enum PropertyClass<'gc> {
 }
 
 impl<'gc> PropertyClass<'gc> {
-    pub fn name(name: Option<Gc<'gc, Multiname<'gc>>>, domain: Domain<'gc>) -> Self {
+    pub const fn name(name: Option<Gc<'gc, Multiname<'gc>>>, domain: Domain<'gc>) -> Self {
         if let Some(name) = name {
             PropertyClass::Name(name, domain)
         } else {
@@ -135,29 +135,29 @@ impl<'gc> PropertyClass<'gc> {
 }
 
 impl Property {
-    pub fn new_method(disp_id: usize) -> Self {
+    pub const fn new_method(disp_id: usize) -> Self {
         Property::Method { disp_id }
     }
 
-    pub fn new_getter(disp_id: usize) -> Self {
+    pub const fn new_getter(disp_id: usize) -> Self {
         Property::Virtual {
             get: Some(disp_id),
             set: None,
         }
     }
 
-    pub fn new_setter(disp_id: usize) -> Self {
+    pub const fn new_setter(disp_id: usize) -> Self {
         Property::Virtual {
             get: None,
             set: Some(disp_id),
         }
     }
 
-    pub fn new_slot(slot_id: usize) -> Self {
+    pub const fn new_slot(slot_id: usize) -> Self {
         Property::Slot { slot_id }
     }
 
-    pub fn new_const_slot(slot_id: usize) -> Self {
+    pub const fn new_const_slot(slot_id: usize) -> Self {
         Property::ConstSlot { slot_id }
     }
 }

@@ -39,7 +39,7 @@ pub struct BoundMethod<'gc> {
 }
 
 impl<'gc> BoundMethod<'gc> {
-    pub fn from_method(
+    pub const fn from_method(
         method: Method<'gc>,
         scope: ScopeChain<'gc>,
         receiver: Option<Value<'gc>>,
@@ -82,7 +82,7 @@ impl<'gc> BoundMethod<'gc> {
         )
     }
 
-    pub fn as_method(&self) -> Method<'gc> {
+    pub const fn as_method(&self) -> Method<'gc> {
         self.method
     }
 
@@ -112,15 +112,15 @@ pub enum FunctionArgs<'a, 'gc: 'a> {
 }
 
 impl<'a, 'gc> FunctionArgs<'a, 'gc> {
-    pub fn empty() -> Self {
+    pub const fn empty() -> Self {
         FunctionArgs::AsArgs(&[])
     }
 
-    pub fn from_slice(args: &'a [Value<'gc>]) -> Self {
+    pub const fn from_slice(args: &'a [Value<'gc>]) -> Self {
         FunctionArgs::AsArgs(args)
     }
 
-    pub fn from_cell_slice(args: &'a [Cell<Value<'gc>>]) -> Self {
+    pub const fn from_cell_slice(args: &'a [Cell<Value<'gc>>]) -> Self {
         FunctionArgs::AsCellArgs(args)
     }
 
@@ -142,14 +142,14 @@ impl<'a, 'gc> FunctionArgs<'a, 'gc> {
         }
     }
 
-    pub fn get_at(self, index: usize) -> Value<'gc> {
+    pub const fn get_at(self, index: usize) -> Value<'gc> {
         match self {
             FunctionArgs::AsCellArgs(arguments) => arguments[index].get(),
             FunctionArgs::AsArgs(arguments) => arguments[index],
         }
     }
 
-    pub fn iter(self) -> FunctionArgsIter<'a, 'gc> {
+    pub const fn iter(self) -> FunctionArgsIter<'a, 'gc> {
         FunctionArgsIter {
             args: self,
             next: 0,
@@ -157,14 +157,14 @@ impl<'a, 'gc> FunctionArgs<'a, 'gc> {
         }
     }
 
-    pub fn len(self) -> usize {
+    pub const fn len(self) -> usize {
         match self {
             FunctionArgs::AsCellArgs(arguments) => arguments.len(),
             FunctionArgs::AsArgs(arguments) => arguments.len(),
         }
     }
 
-    pub fn is_empty(self) -> bool {
+    pub const fn is_empty(self) -> bool {
         self.len() == 0
     }
 }

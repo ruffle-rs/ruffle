@@ -34,7 +34,7 @@ pub enum DeviceFontRenderer {
 }
 
 impl DeviceFontRenderer {
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             DeviceFontRenderer::Embedded => "embedded",
             DeviceFontRenderer::Freetype => "freetype",
@@ -212,7 +212,7 @@ impl DesktopUiBackend {
         self.file_picker.show_dialog(dialog, f)
     }
 
-    pub fn cursor(&self) -> egui::CursorIcon {
+    pub const fn cursor(&self) -> egui::CursorIcon {
         if self.cursor_visible {
             match self.preferred_cursor {
                 MouseCursor::Arrow => egui::CursorIcon::Default,

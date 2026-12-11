@@ -143,7 +143,7 @@ impl Twips {
     /// assert_eq!(Twips::new(-47).trunc_to_pixel(), Twips::new(-40));
     /// ```
     #[inline]
-    pub fn trunc_to_pixel(self) -> Self {
+    pub const fn trunc_to_pixel(self) -> Self {
         Self::new(self.0 / Twips::TWIPS_PER_PIXEL * Twips::TWIPS_PER_PIXEL)
     }
 

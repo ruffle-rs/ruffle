@@ -78,7 +78,7 @@ impl Manufacturer {
         }
     }
 
-    pub fn get_platform_name(&self) -> &str {
+    pub const fn get_platform_name(&self) -> &str {
         match self {
             Manufacturer::Windows => "WIN",
             Manufacturer::Macintosh => "MAC",
@@ -114,7 +114,7 @@ pub enum Language {
 }
 
 impl Language {
-    pub fn get_language_code(&self, player_version: u8) -> &str {
+    pub const fn get_language_code(&self, player_version: u8) -> &str {
         match self {
             Language::Czech => "cs",
             Language::Danish => "da",
@@ -218,7 +218,7 @@ pub enum PlayerType {
 }
 
 impl PlayerType {
-    fn new(player_runtime: PlayerRuntime) -> Self {
+    const fn new(player_runtime: PlayerRuntime) -> Self {
         // TODO: Find out when Flash Player reports "External".
         match player_runtime {
             PlayerRuntime::FlashPlayer => {
@@ -318,15 +318,15 @@ impl SystemProperties {
         )
     }
 
-    pub fn has_capability(&self, cap: SystemCapabilities) -> bool {
+    pub const fn has_capability(&self, cap: SystemCapabilities) -> bool {
         self.capabilities.contains(cap)
     }
 
-    fn encode_capability(&self, cap: SystemCapabilities) -> &str {
+    const fn encode_capability(&self, cap: SystemCapabilities) -> &str {
         if self.has_capability(cap) { "t" } else { "f" }
     }
 
-    fn encode_not_capability(&self, cap: SystemCapabilities) -> &str {
+    const fn encode_not_capability(&self, cap: SystemCapabilities) -> &str {
         if self.has_capability(cap) { "f" } else { "t" }
     }
 

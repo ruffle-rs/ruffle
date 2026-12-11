@@ -9,7 +9,7 @@ use url::Url;
 pub struct PlayerOptionsWriter<'a>(&'a mut DocumentHolder<PlayerOptions>);
 
 impl<'a> PlayerOptionsWriter<'a> {
-    pub fn new(preferences: &'a mut DocumentHolder<PlayerOptions>) -> Self {
+    pub const fn new(preferences: &'a mut DocumentHolder<PlayerOptions>) -> Self {
         Self(preferences)
     }
 

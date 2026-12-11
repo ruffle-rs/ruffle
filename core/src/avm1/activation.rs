@@ -37,7 +37,7 @@ pub enum ReturnType<'gc> {
 }
 
 impl<'gc> ReturnType<'gc> {
-    pub fn value(self) -> Value<'gc> {
+    pub const fn value(self) -> Value<'gc> {
         match self {
             ReturnType::Implicit => Value::Undefined,
             ReturnType::Explicit(value) => value,
@@ -74,7 +74,7 @@ impl fmt::Display for ActivationIdentifier<'_> {
 }
 
 impl<'a> ActivationIdentifier<'a> {
-    pub fn root(name: &'a str) -> Self {
+    pub const fn root(name: &'a str) -> Self {
         Self {
             parent: None,
             reason: ExecutionReason::Special,
@@ -85,7 +85,7 @@ impl<'a> ActivationIdentifier<'a> {
         }
     }
 
-    pub fn child(&'a self, name: &'a str) -> Self {
+    pub const fn child(&'a self, name: &'a str) -> Self {
         Self {
             parent: Some(self),
             reason: self.reason,
@@ -163,7 +163,7 @@ impl<'a> ActivationIdentifier<'a> {
         }
     }
 
-    pub fn depth(&self) -> u16 {
+    pub const fn depth(&self) -> u16 {
         self.depth
     }
 }
@@ -226,21 +226,21 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
-    pub fn gc(&self) -> &'gc Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc Mutation<'gc> {
         self.context.gc()
     }
 
     #[inline(always)]
-    pub fn strings(&mut self) -> &mut StringContext<'gc> {
+    pub const fn strings(&mut self) -> &mut StringContext<'gc> {
         &mut self.context.strings
     }
 
-    pub fn prototypes(&self) -> &crate::avm1::globals::SystemPrototypes<'gc> {
+    pub const fn prototypes(&self) -> &crate::avm1::globals::SystemPrototypes<'gc> {
         self.context.avm1.prototypes(self.swf_version())
     }
 
     /// Obtain a reference to the global scope.
-    pub fn global_scope(&self) -> Gc<'gc, Scope<'gc>> {
+    pub const fn global_scope(&self) -> Gc<'gc, Scope<'gc>> {
         self.context.avm1.global_scope(self.swf_version())
     }
     /// Obtain a reference to `_global`.
@@ -340,6 +340,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         }
     }
 
+    #[allow(clippy::missing_const_for_fn)] // False positive if tracy_avm is disabled.
     /// Create a new activation to run a block of code with a given scope.
     pub fn with_new_scope<'b>(
         &'b mut self,
@@ -1117,7 +1118,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(FrameControl::Continue)
     }
 
-    fn action_end(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
+    const fn action_end(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         Ok(FrameControl::Return(ReturnType::Implicit))
     }
 
@@ -3028,7 +3029,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     /// Returns whether property keys should be case sensitive based on the current SWF version.
-    pub fn is_case_sensitive(&self) -> bool {
+    pub const fn is_case_sensitive(&self) -> bool {
         crate::avm1::runtime::Avm1::is_case_sensitive(self.swf_version())
     }
 
@@ -3059,17 +3060,17 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     /// Returns the SWF version of the action or function being executed.
-    pub fn swf_version(&self) -> u8 {
+    pub const fn swf_version(&self) -> u8 {
         self.swf_version
     }
 
     /// Returns AVM local variable scope for reference.
-    pub fn scope(&self) -> Gc<'gc, Scope<'gc>> {
+    pub const fn scope(&self) -> Gc<'gc, Scope<'gc>> {
         self.scope
     }
 
     /// Completely replace the current scope with a new one.
-    pub fn set_scope(&mut self, scope: Gc<'gc, Scope<'gc>>) {
+    pub const fn set_scope(&mut self, scope: Gc<'gc, Scope<'gc>>) {
         self.scope = scope;
     }
 
@@ -3103,14 +3104,14 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Gets the base clip of this stack frame.
     /// This is the movie clip that contains the executing bytecode.
-    pub fn base_clip(&self) -> DisplayObject<'gc> {
+    pub const fn base_clip(&self) -> DisplayObject<'gc> {
         self.base_clip
     }
 
     /// Gets the current target clip of this stack frame.
     /// This is the movie clip to which `GotoFrame` and other actions apply.
     /// Changed via `ActionSetTarget`/`ActionSetTarget2`.
-    pub fn target_clip(&self) -> Option<DisplayObject<'gc>> {
+    pub const fn target_clip(&self) -> Option<DisplayObject<'gc>> {
         self.target_clip
     }
 
@@ -3148,15 +3149,15 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     /// Returns value of `this` as a reference.
-    pub fn this_cell(&self) -> Value<'gc> {
+    pub const fn this_cell(&self) -> Value<'gc> {
         self.this
     }
 
-    pub fn constant_pool(&self) -> Gc<'gc, Vec<Value<'gc>>> {
+    pub const fn constant_pool(&self) -> Gc<'gc, Vec<Value<'gc>>> {
         self.constant_pool
     }
 
-    pub fn set_constant_pool(&mut self, constant_pool: Gc<'gc, Vec<Value<'gc>>>) {
+    pub const fn set_constant_pool(&mut self, constant_pool: Gc<'gc, Vec<Value<'gc>>>) {
         self.constant_pool = constant_pool;
     }
 

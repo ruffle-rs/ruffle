@@ -219,7 +219,7 @@ impl<'gc> ArrayStorage<'gc> {
     }
 
     /// Get the length of the array.
-    pub fn length(&self) -> usize {
+    pub const fn length(&self) -> usize {
         match &self {
             ArrayStorage::Dense { storage, .. } => storage.len(),
             ArrayStorage::Sparse { length, .. } => *length,
@@ -307,7 +307,7 @@ impl<'gc> ArrayStorage<'gc> {
     }
 
     /// Determine if the array should be converted to a sparse representation based on its size and the number of occupied slots.
-    fn should_convert_to_sparse(size: usize, occupied_count: usize) -> bool {
+    const fn should_convert_to_sparse(size: usize, occupied_count: usize) -> bool {
         (occupied_count < (size / 4) && size > MIN_SPARSE_LENGTH) || size > MAX_DENSE_LENGTH
     }
 

@@ -77,12 +77,12 @@ impl FontDescriptor {
     }
 
     /// Get the boldness of the described font.
-    pub fn bold(&self) -> bool {
+    pub const fn bold(&self) -> bool {
         self.is_bold
     }
 
     /// Get the italic-ness of the described font.
-    pub fn italic(&self) -> bool {
+    pub const fn italic(&self) -> bool {
         self.is_italic
     }
 }

@@ -29,7 +29,7 @@ impl<'gc> Scope<'gc> {
     ///
     /// It is the caller's responsibility to ensure that the `values` passed
     /// to this method is not Value::Null or Value::Undefined.
-    pub fn new(values: Value<'gc>) -> Self {
+    pub const fn new(values: Value<'gc>) -> Self {
         Self {
             values,
             with: false,
@@ -40,15 +40,15 @@ impl<'gc> Scope<'gc> {
     ///
     /// It is the caller's responsibility to ensure that the `values` passed
     /// to this method is not Value::Null or Value::Undefined.
-    pub fn new_with(values: Value<'gc>) -> Self {
+    pub const fn new_with(values: Value<'gc>) -> Self {
         Self { values, with: true }
     }
 
-    pub fn with(&self) -> bool {
+    pub const fn with(&self) -> bool {
         self.with
     }
 
-    pub fn values(&self) -> Value<'gc> {
+    pub const fn values(&self) -> Value<'gc> {
         self.values
     }
 }
@@ -83,7 +83,7 @@ impl fmt::Debug for ScopeChain<'_> {
 
 impl<'gc> ScopeChain<'gc> {
     /// Creates a brand new ScopeChain with a domain. The domain should be the current domain in use.
-    pub fn new(domain: Domain<'gc>) -> Self {
+    pub const fn new(domain: Domain<'gc>) -> Self {
         Self {
             scopes: None,
             domain,
@@ -134,7 +134,7 @@ impl<'gc> ScopeChain<'gc> {
     }
 
     /// Returns the domain associated with this ScopeChain.
-    pub fn domain(&self) -> Domain<'gc> {
+    pub const fn domain(&self) -> Domain<'gc> {
         self.domain
     }
 

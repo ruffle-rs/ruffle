@@ -23,7 +23,7 @@ pub mod turbulence;
 ///  - Pixel counts (of any width/height) exceeding 0x20000000 pixels
 ///
 /// All of these are currently enforced.
-pub fn is_size_valid(swf_version: u8, width: u32, height: u32) -> bool {
+pub const fn is_size_valid(swf_version: u8, width: u32, height: u32) -> bool {
     // From :
     //
     // In addition, width and height of 0 are invalid in all versions.

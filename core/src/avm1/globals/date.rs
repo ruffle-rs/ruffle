@@ -54,7 +54,7 @@ impl Date {
         )
     }
 
-    pub fn from_utc(date_time: chrono::DateTime<chrono::Utc>) -> Self {
+    pub const fn from_utc(date_time: chrono::DateTime<chrono::Utc>) -> Self {
         Self(date_time.timestamp_millis() as f64)
     }
 
@@ -68,7 +68,7 @@ impl Date {
         self.0
     }
 
-    fn is_valid(self) -> bool {
+    const fn is_valid(self) -> bool {
         self.0.is_finite()
     }
 

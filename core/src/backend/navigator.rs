@@ -67,7 +67,7 @@ pub enum FetchReason {
 
 impl NavigationMethod {
     /// Convert an SWF method enum into a NavigationMethod.
-    pub fn from_send_vars_method(s: SendVarsMethod) -> Option<Self> {
+    pub const fn from_send_vars_method(s: SendVarsMethod) -> Option<Self> {
         match s {
             SendVarsMethod::None => None,
             SendVarsMethod::Get => Some(Self::Get),
@@ -182,12 +182,12 @@ impl Request {
     }
 
     /// Retrieve the navigation method for this request.
-    pub fn method(&self) -> NavigationMethod {
+    pub const fn method(&self) -> NavigationMethod {
         self.method
     }
 
     /// Retrieve the body of this request, if it exists.
-    pub fn body(&self) -> &Option<(Vec<u8>, String)> {
+    pub const fn body(&self) -> &Option<(Vec<u8>, String)> {
         &self.body
     }
 
@@ -195,7 +195,7 @@ impl Request {
         self.body = Some(body);
     }
 
-    pub fn headers(&self) -> &IndexMap<String, String> {
+    pub const fn headers(&self) -> &IndexMap<String, String> {
         &self.headers
     }
 

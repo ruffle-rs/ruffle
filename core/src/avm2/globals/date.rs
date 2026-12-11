@@ -27,7 +27,7 @@ struct DateAdjustment<'builder, 'activation_a: 'builder, 'gc: 'activation_a, T: 
 }
 
 impl<'builder, 'activation_a, 'gc, T: TimeZone> DateAdjustment<'builder, 'activation_a, 'gc, T> {
-    fn new(
+    const fn new(
         activation: &'builder mut Activation<'activation_a, 'gc>,
         timezone: &'builder T,
     ) -> Self {

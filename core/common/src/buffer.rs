@@ -192,20 +192,20 @@ impl Slice {
     }
 
     /// Checks if this slice is empty
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.end == self.start
     }
 
     /// Get the length of the Slice.
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.end - self.start
     }
 
-    pub fn start(&self) -> usize {
+    pub const fn start(&self) -> usize {
         self.start
     }
 
-    pub fn end(&self) -> usize {
+    pub const fn end(&self) -> usize {
         self.end
     }
 
@@ -217,7 +217,7 @@ impl Slice {
         }
     }
 
-    pub fn buffer(&self) -> &Buffer {
+    pub const fn buffer(&self) -> &Buffer {
         &self.buf
     }
 }
@@ -319,7 +319,7 @@ impl Substream {
         }
     }
 
-    pub fn buffer(&self) -> &Buffer {
+    pub const fn buffer(&self) -> &Buffer {
         &self.buf
     }
 

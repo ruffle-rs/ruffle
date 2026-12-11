@@ -54,7 +54,7 @@ impl Bundle {
         })
     }
 
-    pub fn source(&self) -> &BundleSource {
+    pub const fn source(&self) -> &BundleSource {
         &self.source
     }
 
@@ -62,7 +62,7 @@ impl Bundle {
         &self.warnings
     }
 
-    pub fn information(&self) -> &BundleInformation {
+    pub const fn information(&self) -> &BundleInformation {
         &self.information
     }
 }

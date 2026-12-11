@@ -14,7 +14,7 @@ macro_rules! create_debug_label {
     )
 }
 
-pub fn remove_srgb(format: wgpu::TextureFormat) -> wgpu::TextureFormat {
+pub const fn remove_srgb(format: wgpu::TextureFormat) -> wgpu::TextureFormat {
     match format {
         wgpu::TextureFormat::Rgba8UnormSrgb => wgpu::TextureFormat::Rgba8Unorm,
         wgpu::TextureFormat::Bgra8UnormSrgb => wgpu::TextureFormat::Bgra8Unorm,
@@ -110,7 +110,7 @@ impl BufferDimensions {
         }
     }
 
-    pub fn size(&self) -> u64 {
+    pub const fn size(&self) -> u64 {
         self.padded_bytes_per_row as u64 * self.height as u64
     }
 }

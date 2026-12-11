@@ -486,7 +486,7 @@ pub enum TextControlCode {
 
 impl TextControlCode {
     /// Indicates whether this is an event that edits the text content
-    pub fn is_edit_input(self) -> bool {
+    pub const fn is_edit_input(self) -> bool {
         matches!(
             self,
             Self::Paste
@@ -799,7 +799,7 @@ impl ButtonKeyCode {
         num_traits::FromPrimitive::from_u8(n)
     }
 
-    pub fn from_key_code(key_code: KeyCode) -> Option<Self> {
+    pub const fn from_key_code(key_code: KeyCode) -> Option<Self> {
         Some(match key_code {
             KeyCode::LEFT => ButtonKeyCode::Left,
             KeyCode::RIGHT => ButtonKeyCode::Right,
@@ -1067,7 +1067,7 @@ pub enum LogicalKey {
 }
 
 impl LogicalKey {
-    pub fn character(self) -> Option<char> {
+    pub const fn character(self) -> Option<char> {
         match self {
             LogicalKey::Unknown => None,
             LogicalKey::Character(ch) => Some(ch),

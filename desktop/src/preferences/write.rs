@@ -15,11 +15,11 @@ pub struct PreferencesWriter<'a>(
 );
 
 impl<'a> PreferencesWriter<'a> {
-    pub(super) fn new(preferences: &'a mut DocumentHolder<SavedGlobalPreferences>) -> Self {
+    pub(super) const fn new(preferences: &'a mut DocumentHolder<SavedGlobalPreferences>) -> Self {
         Self(preferences, None)
     }
 
-    pub(super) fn set_watchers(&mut self, watchers: &'a GlobalPreferencesWatchers) {
+    pub(super) const fn set_watchers(&mut self, watchers: &'a GlobalPreferencesWatchers) {
         self.1 = Some(watchers);
     }
 

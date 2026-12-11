@@ -258,11 +258,11 @@ impl<'gc> HasStringContext<'gc> for UpdateContext<'gc> {
 
 /// Convenience methods for controlling audio.
 impl<'gc> UpdateContext<'gc> {
-    pub fn global_sound_transform(&self) -> &SoundTransform {
+    pub const fn global_sound_transform(&self) -> &SoundTransform {
         self.audio_manager.global_sound_transform()
     }
 
-    pub fn set_global_sound_transform(&mut self, sound_transform: SoundTransform) {
+    pub const fn set_global_sound_transform(&mut self, sound_transform: SoundTransform) {
         self.audio_manager
             .set_global_sound_transform(sound_transform);
     }
@@ -355,7 +355,7 @@ impl<'gc> UpdateContext<'gc> {
             .start_stream(self.audio, movie_clip, frame, data, stream_info)
     }
 
-    pub fn set_sound_transforms_dirty(&mut self) {
+    pub const fn set_sound_transforms_dirty(&mut self) {
         self.audio_manager.set_sound_transforms_dirty()
     }
 
@@ -473,7 +473,7 @@ impl<'gc> UpdateContext<'gc> {
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
-    pub fn gc(&self) -> &'gc Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc Mutation<'gc> {
         self.gc_context
     }
 
@@ -616,7 +616,7 @@ impl<'gc> RenderContext<'_, 'gc> {
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
-    pub fn gc(&self) -> &'gc Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc Mutation<'gc> {
         self.gc_context
     }
 
@@ -699,7 +699,7 @@ pub enum ActionType<'gc> {
 }
 
 impl ActionType<'_> {
-    fn priority(&self) -> ActionPriority {
+    const fn priority(&self) -> ActionPriority {
         match self {
             ActionType::Initialize { .. } => ActionPriority::Initialize,
             ActionType::Construct { .. } => ActionPriority::Construct,

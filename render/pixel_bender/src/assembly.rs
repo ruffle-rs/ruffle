@@ -22,7 +22,7 @@ struct PbasmParser;
 pub struct PbasmErrorLocation(usize, usize);
 
 impl PbasmErrorLocation {
-    fn from(line_col: (usize, usize)) -> Self {
+    const fn from(line_col: (usize, usize)) -> Self {
         Self(line_col.0, line_col.1)
     }
 }
@@ -100,7 +100,7 @@ enum RegisterSize {
 }
 
 impl RegisterSize {
-    fn valid(self) -> bool {
+    const fn valid(self) -> bool {
         match self {
             RegisterSize::Standard(s) => 1 <= s && s <= 4,
             RegisterSize::Matrix(s) => 2 <= s && s <= 4,
@@ -108,7 +108,7 @@ impl RegisterSize {
         }
     }
 
-    fn is_matrix(self) -> bool {
+    const fn is_matrix(self) -> bool {
         matches!(self, RegisterSize::Matrix(_))
     }
 }

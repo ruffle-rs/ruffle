@@ -716,7 +716,7 @@ bitflags! {
 
 /// Identity closure shim which exists purely to decorate closure types with
 /// the HRTB necessary to accept an activation.
-fn constrain<'a, 'gc, 'ctxt, F>(f: F) -> F
+const fn constrain<'a, 'gc, 'ctxt, F>(f: F) -> F
 where
     F: FnMut(&mut Activation<'a, 'gc>, Value<'gc>, Value<'gc>) -> Result<Ordering, Error<'gc>>,
 {

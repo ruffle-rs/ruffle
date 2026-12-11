@@ -63,15 +63,15 @@ impl FontRendererGlyphSource {
         self.kerning_cache.borrow().len()
     }
 
-    pub fn sweep_count(&self) -> usize {
+    pub const fn sweep_count(&self) -> usize {
         self.sweep_count.get()
     }
 
-    pub fn swept_glyphs_count(&self) -> usize {
+    pub const fn swept_glyphs_count(&self) -> usize {
         self.swept_glyphs_count.get()
     }
 
-    pub fn swept_kerning_count(&self) -> usize {
+    pub const fn swept_kerning_count(&self) -> usize {
         self.swept_kerning_count.get()
     }
 

@@ -350,7 +350,7 @@ pub enum Op<'gc> {
 }
 
 impl Op<'_> {
-    pub fn can_throw_error(&self) -> bool {
+    pub const fn can_throw_error(&self) -> bool {
         !matches!(
             self,
             Op::AsType { .. }
@@ -391,7 +391,7 @@ impl Op<'_> {
         )
     }
 
-    pub fn is_nop(&self) -> bool {
+    pub const fn is_nop(&self) -> bool {
         matches!(
             self,
             Op::Nop | Op::CoerceA | Op::Debug { .. } | Op::DebugFile { .. } | Op::DebugLine { .. }
@@ -401,7 +401,7 @@ impl Op<'_> {
     /// Whether all this op does is push a single value to the stack, possibly
     /// reading from stack or locals, but never, e.g., throwing an error or
     /// calling a method.
-    pub fn is_pure_push(&self) -> bool {
+    pub const fn is_pure_push(&self) -> bool {
         matches!(
             self,
             Op::PushTrue

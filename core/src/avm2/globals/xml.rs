@@ -97,7 +97,7 @@ pub fn init<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn get_ignore_comments<'gc>(
+pub const fn get_ignore_comments<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -115,7 +115,7 @@ pub fn set_ignore_comments<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn get_ignore_processing_instructions<'gc>(
+pub const fn get_ignore_processing_instructions<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -141,7 +141,7 @@ pub fn set_ignore_processing_instructions<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn get_ignore_whitespace<'gc>(
+pub const fn get_ignore_whitespace<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -161,7 +161,7 @@ pub fn set_ignore_whitespace<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn get_pretty_printing<'gc>(
+pub const fn get_pretty_printing<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -179,7 +179,7 @@ pub fn set_pretty_printing<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn get_pretty_indent<'gc>(
+pub const fn get_pretty_indent<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -953,7 +953,7 @@ pub fn text<'gc>(
     Ok(list.into())
 }
 
-pub fn length<'gc>(
+pub const fn length<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,

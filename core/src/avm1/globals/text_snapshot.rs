@@ -29,7 +29,7 @@ impl<'gc> TextSnapshotObject<'gc> {
         Self(TextSnapshot::new(context, target))
     }
 
-    pub fn text_snapshot(self) -> TextSnapshot<'gc> {
+    pub const fn text_snapshot(self) -> TextSnapshot<'gc> {
         self.0
     }
 }

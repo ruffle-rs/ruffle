@@ -1617,7 +1617,7 @@ impl<'gc> MovieClip<'gc> {
     }
 
     #[cfg(not(feature = "timeline_debug"))]
-    fn assert_expected_tag_start(self) {}
+    const fn assert_expected_tag_start(self) {}
 
     #[cfg(feature = "timeline_debug")]
     fn assert_expected_tag_start(self) {
@@ -1635,7 +1635,7 @@ impl<'gc> MovieClip<'gc> {
     }
 
     #[cfg(not(feature = "timeline_debug"))]
-    fn assert_expected_tag_end(self, _hit_target_frame: bool) {}
+    const fn assert_expected_tag_end(self, _hit_target_frame: bool) {}
 
     #[cfg(feature = "timeline_debug")]
     fn assert_expected_tag_end(self, hit_target_frame: bool) {
@@ -3357,11 +3357,11 @@ impl<'gc> MovieClipData<'gc> {
         self.flags.set(flags);
     }
 
-    fn contains_flag(&self, flag: MovieClipFlags) -> bool {
+    const fn contains_flag(&self, flag: MovieClipFlags) -> bool {
         self.flags.get().contains(flag)
     }
 
-    fn current_frame(&self) -> FrameNumber {
+    const fn current_frame(&self) -> FrameNumber {
         self.current_frame.get()
     }
 
@@ -3383,7 +3383,7 @@ impl<'gc> MovieClipData<'gc> {
         (self.shared.get().preload_progress.cur_preload_frame.get()) as i32 - 1
     }
 
-    fn playing(&self) -> bool {
+    const fn playing(&self) -> bool {
         self.contains_flag(MovieClipFlags::PLAYING)
     }
 
@@ -3391,7 +3391,7 @@ impl<'gc> MovieClipData<'gc> {
         self.set_flag(MovieClipFlags::PLAYING, value);
     }
 
-    fn programmatically_played(&self) -> bool {
+    const fn programmatically_played(&self) -> bool {
         self.contains_flag(MovieClipFlags::PROGRAMMATICALLY_PLAYED)
     }
 
@@ -3399,7 +3399,7 @@ impl<'gc> MovieClipData<'gc> {
         self.set_flag(MovieClipFlags::PROGRAMMATICALLY_PLAYED, true);
     }
 
-    fn loop_queued(&self) -> bool {
+    const fn loop_queued(&self) -> bool {
         self.contains_flag(MovieClipFlags::LOOP_QUEUED)
     }
 
@@ -3411,7 +3411,7 @@ impl<'gc> MovieClipData<'gc> {
         self.set_flag(MovieClipFlags::LOOP_QUEUED, false);
     }
 
-    fn avm2_constructor_failed(&self) -> bool {
+    const fn avm2_constructor_failed(&self) -> bool {
         self.contains_flag(MovieClipFlags::AVM2_CONSTRUCTOR_FAILED)
     }
 
@@ -3466,7 +3466,7 @@ impl<'gc> MovieClipData<'gc> {
         Ok(())
     }
 
-    fn initialized(&self) -> bool {
+    const fn initialized(&self) -> bool {
         self.contains_flag(MovieClipFlags::INITIALIZED)
     }
 
@@ -4786,7 +4786,7 @@ impl<'gc> MovieClipShared<'gc> {
         }
     }
 
-    fn movie(&self) -> SwfMovie<'gc> {
+    const fn movie(&self) -> SwfMovie<'gc> {
         self.movie
     }
 
@@ -4965,7 +4965,7 @@ impl QueuedTagList {
         *self = new;
     }
 
-    fn queue_remove(&mut self, remove_tag: QueuedTag) {
+    const fn queue_remove(&mut self, remove_tag: QueuedTag) {
         let new = match self {
             QueuedTagList::None => QueuedTagList::Remove(remove_tag),
             QueuedTagList::Add(_) => QueuedTagList::None,
@@ -4976,7 +4976,7 @@ impl QueuedTagList {
         *self = new;
     }
 
-    fn unqueue_add(&mut self) -> Option<QueuedTag> {
+    const fn unqueue_add(&mut self) -> Option<QueuedTag> {
         let (new_queue, return_val) = match self {
             QueuedTagList::None => (QueuedTagList::None, None),
             QueuedTagList::Add(a) => (QueuedTagList::None, Some(*a)),
@@ -4989,7 +4989,7 @@ impl QueuedTagList {
         return_val
     }
 
-    fn unqueue_remove(&mut self) -> Option<QueuedTag> {
+    const fn unqueue_remove(&mut self) -> Option<QueuedTag> {
         let (new_queue, return_val) = match self {
             QueuedTagList::None => (QueuedTagList::None, None),
             QueuedTagList::Add(a) => (QueuedTagList::Add(*a), None),

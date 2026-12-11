@@ -33,7 +33,7 @@ impl<'gc> ContextMenuState<'gc> {
         self.callbacks.push(callback);
     }
 
-    pub fn info(&self) -> &Vec<ContextMenuItem> {
+    pub const fn info(&self) -> &Vec<ContextMenuItem> {
         &self.info
     }
 
@@ -41,11 +41,11 @@ impl<'gc> ContextMenuState<'gc> {
         &self.callbacks[index]
     }
 
-    pub fn get_display_object(&self) -> Option<DisplayObject<'gc>> {
+    pub const fn get_display_object(&self) -> Option<DisplayObject<'gc>> {
         self.object
     }
 
-    pub fn set_display_object(&mut self, object: Option<DisplayObject<'gc>>) {
+    pub const fn set_display_object(&mut self, object: Option<DisplayObject<'gc>>) {
         self.object = object;
     }
 

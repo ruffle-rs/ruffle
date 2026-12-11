@@ -155,7 +155,7 @@ impl RuffleGui {
         }
     }
 
-    pub fn is_context_menu_visible(&self) -> bool {
+    pub const fn is_context_menu_visible(&self) -> bool {
         self.context_menu.is_some()
     }
 

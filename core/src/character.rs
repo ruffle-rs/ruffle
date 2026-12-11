@@ -54,7 +54,7 @@ impl<'gc> BitmapCharacter<'gc> {
         }
     }
 
-    pub fn compressed(&self) -> &CompressedBitmap {
+    pub const fn compressed(&self) -> &CompressedBitmap {
         &self.compressed
     }
 

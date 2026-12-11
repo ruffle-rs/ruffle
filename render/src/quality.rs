@@ -47,7 +47,7 @@ pub enum StageQuality {
 impl StageQuality {
     /// Returns the string representing the quality setting as returned by AVM1 `_quality` and
     /// AVM2 `Stage.quality`.
-    pub fn into_avm_str(self) -> &'static str {
+    pub const fn into_avm_str(self) -> &'static str {
         // Flash Player always returns quality in uppercase, despite the AVM2 `StageQuality` being
         // lowercase.
         match self {
@@ -62,7 +62,7 @@ impl StageQuality {
     }
 
     /// Returns the preferred anti-aliasing sample count for this quality
-    pub fn sample_count(self) -> u32 {
+    pub const fn sample_count(self) -> u32 {
         match self {
             StageQuality::Low => 1,
             StageQuality::Medium => 2,

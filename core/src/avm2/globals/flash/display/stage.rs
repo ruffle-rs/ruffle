@@ -336,7 +336,7 @@ pub fn get_stage_width<'gc>(
 }
 
 /// Implement `stageWidth`'s setter
-pub fn set_stage_width<'gc>(
+pub const fn set_stage_width<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
@@ -361,7 +361,7 @@ pub fn get_stage_height<'gc>(
 }
 
 /// Implement `stageHeight`'s setter
-pub fn set_stage_height<'gc>(
+pub const fn set_stage_height<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,

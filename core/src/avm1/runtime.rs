@@ -334,7 +334,7 @@ impl<'gc> Avm1<'gc> {
 
     /// Returns true if the `Mouse` object has a listener registered.
     /// Used to prevent mouse wheel scrolling on web.
-    pub fn has_mouse_listener(&self) -> bool {
+    pub const fn has_mouse_listener(&self) -> bool {
         self.has_mouse_listener
     }
 
@@ -351,7 +351,7 @@ impl<'gc> Avm1<'gc> {
         }
     }
 
-    pub fn stack_len(&self) -> usize {
+    pub const fn stack_len(&self) -> usize {
         self.stack.len()
     }
 
@@ -381,12 +381,12 @@ impl<'gc> Avm1<'gc> {
     }
 
     #[inline(always)]
-    pub fn is_case_sensitive(swf_version: u8) -> bool {
+    pub const fn is_case_sensitive(swf_version: u8) -> bool {
         swf_version >= 7
     }
 
     /// Obtain a reference to the global scope.
-    pub fn global_scope(&self, swf_version: u8) -> Gc<'gc, Scope<'gc>> {
+    pub const fn global_scope(&self, swf_version: u8) -> Gc<'gc, Scope<'gc>> {
         if Self::is_case_sensitive(swf_version) {
             self.env_case_sensitive.global_scope
         } else {
@@ -395,7 +395,7 @@ impl<'gc> Avm1<'gc> {
     }
 
     /// Obtain system built-in prototypes for this instance.
-    pub fn prototypes(&self, swf_version: u8) -> &avm1::globals::SystemPrototypes<'gc> {
+    pub const fn prototypes(&self, swf_version: u8) -> &avm1::globals::SystemPrototypes<'gc> {
         if Self::is_case_sensitive(swf_version) {
             &self.env_case_sensitive.prototypes
         } else {
@@ -405,31 +405,31 @@ impl<'gc> Avm1<'gc> {
 
     /// Obtains the constant pool to use for new activations from code sources that
     /// don't close over the constant pool they were defined with.
-    pub fn constant_pool(&self) -> Gc<'gc, Vec<Value<'gc>>> {
+    pub const fn constant_pool(&self) -> Gc<'gc, Vec<Value<'gc>>> {
         self.constant_pool
     }
 
     /// Sets the constant pool to use for new activations from code sources that
     /// don't close over the constant pool they were defined with.
-    pub fn set_constant_pool(&mut self, constant_pool: Gc<'gc, Vec<Value<'gc>>>) {
+    pub const fn set_constant_pool(&mut self, constant_pool: Gc<'gc, Vec<Value<'gc>>>) {
         self.constant_pool = constant_pool;
     }
 
     /// DisplayObject property map.
-    pub fn display_properties(&self) -> &stage_object::DisplayPropertyMap<'gc> {
+    pub const fn display_properties(&self) -> &stage_object::DisplayPropertyMap<'gc> {
         &self.display_properties
     }
 
-    pub fn max_recursion_depth(&self) -> u16 {
+    pub const fn max_recursion_depth(&self) -> u16 {
         self.max_recursion_depth
     }
 
-    pub fn set_max_recursion_depth(&mut self, max_recursion_depth: u16) {
+    pub const fn set_max_recursion_depth(&mut self, max_recursion_depth: u16) {
         self.max_recursion_depth = max_recursion_depth
     }
 
     /// The Flash Player version we're emulating.
-    pub fn player_version(&self) -> u8 {
+    pub const fn player_version(&self) -> u8 {
         self.player_version
     }
 
@@ -616,12 +616,12 @@ impl<'gc> Avm1<'gc> {
     }
 
     /// Returns use_new_invalid_bounds_value.
-    pub fn get_use_new_invalid_bounds_value(&self) -> bool {
+    pub const fn get_use_new_invalid_bounds_value(&self) -> bool {
         self.use_new_invalid_bounds_value
     }
 
     /// Sets use_new_invalid_bounds_value to true.
-    pub fn activate_use_new_invalid_bounds_value(&mut self) {
+    pub const fn activate_use_new_invalid_bounds_value(&mut self) {
         self.use_new_invalid_bounds_value = true;
     }
 

@@ -45,7 +45,7 @@ impl ShaderPairAgal {
         })
     }
 
-    pub fn fragment_sampler_configs(&self) -> &[Option<SamplerConfig>; 8] {
+    pub const fn fragment_sampler_configs(&self) -> &[Option<SamplerConfig>; 8] {
         &self.fragment_sampler_configs
     }
 

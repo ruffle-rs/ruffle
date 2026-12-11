@@ -55,7 +55,7 @@ bitflags! {
 }
 
 impl<'gc> RegExp<'gc> {
-    pub fn new(source: AvmString<'gc>) -> Self {
+    pub const fn new(source: AvmString<'gc>) -> Self {
         Self {
             source,
             flags: RegExpFlags::empty(),
@@ -65,7 +65,7 @@ impl<'gc> RegExp<'gc> {
         }
     }
 
-    pub fn source(&self) -> AvmString<'gc> {
+    pub const fn source(&self) -> AvmString<'gc> {
         self.source
     }
 
@@ -74,7 +74,7 @@ impl<'gc> RegExp<'gc> {
         self.source = source;
     }
 
-    pub fn flags(&self) -> RegExpFlags {
+    pub const fn flags(&self) -> RegExpFlags {
         self.flags
     }
 
@@ -83,11 +83,11 @@ impl<'gc> RegExp<'gc> {
         self.flags = flags;
     }
 
-    pub fn last_index(&self) -> usize {
+    pub const fn last_index(&self) -> usize {
         self.last_index
     }
 
-    pub fn set_last_index(&mut self, i: usize) {
+    pub const fn set_last_index(&mut self, i: usize) {
         self.last_index = i;
     }
 
@@ -463,7 +463,7 @@ impl<'gc> CachedText<'gc> {
             })
     }
 
-    fn reset(&mut self) {
+    const fn reset(&mut self) {
         self.cur_utf8_index = self.utf8_prefix_len;
         self.cur_utf16_index = self.utf8_prefix_len;
     }

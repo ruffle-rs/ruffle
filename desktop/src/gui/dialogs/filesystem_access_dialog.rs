@@ -21,7 +21,7 @@ pub struct FilesystemAccessDialogConfiguration {
 }
 
 impl FilesystemAccessDialogConfiguration {
-    pub fn new(
+    pub const fn new(
         notifier: Sender<FilesystemAccessDialogResult>,
         allow_list: PathAllowList,
         path: PathBuf,

@@ -101,14 +101,14 @@ pub struct StackFrame<'a, 'gc> {
 }
 
 impl<'a, 'gc> StackFrame<'a, 'gc> {
-    pub fn empty() -> StackFrame<'a, 'gc> {
+    pub const fn empty() -> StackFrame<'a, 'gc> {
         Self {
             data: &[],
             stack_pointer: Cell::new(0),
         }
     }
 
-    fn for_data(data: &'a [Cell<Value<'gc>>]) -> StackFrame<'a, 'gc> {
+    const fn for_data(data: &'a [Cell<Value<'gc>>]) -> StackFrame<'a, 'gc> {
         Self {
             data,
             stack_pointer: Cell::new(0),
@@ -132,17 +132,17 @@ impl<'a, 'gc> StackFrame<'a, 'gc> {
 
     /// Peek the n-th value from the end of the operand stack.
     #[inline(always)]
-    pub fn peek(&self, index: usize) -> Value<'gc> {
+    pub const fn peek(&self, index: usize) -> Value<'gc> {
         self.data[self.stack_pointer.get() - index - 1].get()
     }
 
     #[inline(always)]
-    pub fn stack_top(&self) -> &'a Cell<Value<'gc>> {
+    pub const fn stack_top(&self) -> &'a Cell<Value<'gc>> {
         &self.data[self.stack_pointer.get() - 1]
     }
 
     #[inline(always)]
-    pub fn value_at(&self, index: usize) -> Value<'gc> {
+    pub const fn value_at(&self, index: usize) -> Value<'gc> {
         self.data[index].get()
     }
 
@@ -167,7 +167,7 @@ impl<'a, 'gc> StackFrame<'a, 'gc> {
     }
 
     /// Get the number of entries currently on the stack.
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.stack_pointer.get()
     }
 

@@ -32,7 +32,7 @@ impl<'gc> NamespaceSet<'gc> {
     pub fn multiple(set: Vec<Namespace<'gc>>, mc: &Mutation<'gc>) -> Self {
         Self::Multiple(Gc::new(mc, set))
     }
-    pub fn single(ns: Namespace<'gc>) -> Self {
+    pub const fn single(ns: Namespace<'gc>) -> Self {
         Self::Single(ns)
     }
     pub fn len(&self) -> usize {
@@ -109,22 +109,22 @@ pub struct Multiname<'gc> {
 
 impl<'gc> Multiname<'gc> {
     #[inline(always)]
-    pub fn has_lazy_ns(&self) -> bool {
+    pub const fn has_lazy_ns(&self) -> bool {
         self.flags.contains(MultinameFlags::HAS_LAZY_NS)
     }
 
     #[inline(always)]
-    pub fn has_lazy_name(&self) -> bool {
+    pub const fn has_lazy_name(&self) -> bool {
         self.flags.contains(MultinameFlags::HAS_LAZY_NAME)
     }
 
     #[inline(always)]
-    pub fn has_lazy_component(&self) -> bool {
+    pub const fn has_lazy_component(&self) -> bool {
         self.has_lazy_ns() || self.has_lazy_name()
     }
 
     #[inline(always)]
-    pub fn is_attribute(&self) -> bool {
+    pub const fn is_attribute(&self) -> bool {
         self.flags.contains(MultinameFlags::ATTRIBUTE)
     }
 
@@ -133,7 +133,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     #[inline(always)]
-    pub fn is_qname(&self) -> bool {
+    pub const fn is_qname(&self) -> bool {
         self.flags.contains(MultinameFlags::IS_QNAME)
     }
 
@@ -142,7 +142,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     #[inline(always)]
-    pub fn has_multiple_ns(&self) -> bool {
+    pub const fn has_multiple_ns(&self) -> bool {
         self.flags.contains(MultinameFlags::HAS_MULTIPLE_NS)
     }
 
@@ -347,7 +347,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     /// Indicates the any attribute type (any attribute in any namespace).
-    pub fn any_attribute() -> Self {
+    pub const fn any_attribute() -> Self {
         Self {
             ns: NamespaceSet::single(Namespace::any()),
             name: None,
@@ -366,7 +366,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     /// Creates a new Multiname with the `MultinameFlags::ATTRIBUTE` flag.
-    pub fn attribute(ns: Namespace<'gc>, name: AvmString<'gc>) -> Self {
+    pub const fn attribute(ns: Namespace<'gc>, name: AvmString<'gc>) -> Self {
         Self {
             ns: NamespaceSet::single(ns),
             name: Some(name),
@@ -382,7 +382,7 @@ impl<'gc> Multiname<'gc> {
         }
     }
 
-    pub fn local_name(&self) -> Option<AvmString<'gc>> {
+    pub const fn local_name(&self) -> Option<AvmString<'gc>> {
         self.name
     }
 
@@ -417,12 +417,12 @@ impl<'gc> Multiname<'gc> {
     }
 
     /// Indicates if this multiname matches any type.
-    pub fn is_any_name(&self) -> bool {
+    pub const fn is_any_name(&self) -> bool {
         self.name.is_none()
     }
 
     /// Indicates if this multiname matches any namespace.
-    pub fn is_any_namespace(&self) -> bool {
+    pub const fn is_any_namespace(&self) -> bool {
         match self.ns {
             NamespaceSet::Single(ns) => ns.is_any(),
 
@@ -448,7 +448,7 @@ impl<'gc> Multiname<'gc> {
     }
 
     /// List the parameters that the selected class must match.
-    pub fn param(&self) -> Option<Option<Gc<'gc, Multiname<'gc>>>> {
+    pub const fn param(&self) -> Option<Option<Gc<'gc, Multiname<'gc>>>> {
         self.param
     }
 
@@ -522,15 +522,15 @@ impl<'gc> Multiname<'gc> {
         }
     }
 
-    pub fn set_ns(&mut self, ns: NamespaceSet<'gc>) {
+    pub const fn set_ns(&mut self, ns: NamespaceSet<'gc>) {
         self.ns = ns;
     }
 
-    pub fn set_single_namespace(&mut self, namespace: Namespace<'gc>) {
+    pub const fn set_single_namespace(&mut self, namespace: Namespace<'gc>) {
         self.ns = NamespaceSet::Single(namespace);
     }
 
-    pub fn set_local_name(&mut self, name: AvmString<'gc>) {
+    pub const fn set_local_name(&mut self, name: AvmString<'gc>) {
         self.name = Some(name);
     }
 }

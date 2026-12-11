@@ -155,7 +155,7 @@ pub enum PixelBenderParamQualifier {
 }
 
 impl PixelBenderParamQualifier {
-    pub fn from_u8(v: u8) -> Self {
+    pub const fn from_u8(v: u8) -> Self {
         if v == 2 { Self::Output } else { Self::Input }
     }
 }
@@ -429,7 +429,7 @@ fn read_dst_reg(val: u16, mask: u8) -> PixelBenderReg {
     read_reg(val, channels)
 }
 
-fn read_reg(val: u16, channels: Vec<PixelBenderRegChannel>) -> PixelBenderReg {
+const fn read_reg(val: u16, channels: Vec<PixelBenderRegChannel>) -> PixelBenderReg {
     let kind = if val & 0x8000 != 0 {
         PixelBenderRegKind::Int
     } else {

@@ -12,17 +12,17 @@ pub struct GlowFilter {
 
 impl GlowFilter {
     #[inline]
-    pub fn is_inner(&self) -> bool {
+    pub const fn is_inner(&self) -> bool {
         self.flags.contains(GlowFilterFlags::INNER_GLOW)
     }
 
     #[inline]
-    pub fn is_knockout(&self) -> bool {
+    pub const fn is_knockout(&self) -> bool {
         self.flags.contains(GlowFilterFlags::KNOCKOUT)
     }
 
     #[inline]
-    pub fn composite_source(&self) -> bool {
+    pub const fn composite_source(&self) -> bool {
         self.flags.contains(GlowFilterFlags::COMPOSITE_SOURCE)
     }
 

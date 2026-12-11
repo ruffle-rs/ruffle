@@ -139,7 +139,7 @@ impl Dialogs {
             OpenDialog::new(opt, content_descriptor, self.picker.clone(), event_loop);
     }
 
-    pub fn open_file_advanced(&mut self) {
+    pub const fn open_file_advanced(&mut self) {
         self.is_open_dialog_visible = true;
     }
 
@@ -166,11 +166,11 @@ impl Dialogs {
         ))
     }
 
-    pub fn open_volume_controls(&mut self) {
+    pub const fn open_volume_controls(&mut self) {
         self.is_volume_visible = true;
     }
 
-    pub fn open_about_screen(&mut self) {
+    pub const fn open_about_screen(&mut self) {
         self.is_about_visible = true;
     }
 
@@ -178,7 +178,7 @@ impl Dialogs {
         self.open_dialog.content_descriptor()
     }
 
-    pub fn saved_launch_options(&self) -> &LaunchOptions {
+    pub const fn saved_launch_options(&self) -> &LaunchOptions {
         self.open_dialog.options()
     }
 

@@ -168,11 +168,11 @@ impl<'gc> MovieLibrary<'gc> {
         self.fonts.register_with_descriptor(font, &descriptor);
     }
 
-    pub fn characters(&self) -> &HashMap<CharacterId, Character<'gc>> {
+    pub const fn characters(&self) -> &HashMap<CharacterId, Character<'gc>> {
         &self.characters
     }
 
-    pub fn export_characters(&self) -> &PropertyMap<'gc, CharacterId> {
+    pub const fn export_characters(&self) -> &PropertyMap<'gc, CharacterId> {
         &self.export_characters
     }
 
@@ -328,7 +328,7 @@ impl<'gc> MovieLibrary<'gc> {
         self.jpeg_tables.clone()
     }
 
-    pub fn set_avm2_domain(&mut self, avm2_domain: Avm2Domain<'gc>) {
+    pub const fn set_avm2_domain(&mut self, avm2_domain: Avm2Domain<'gc>) {
         self.avm2_domain = Some(avm2_domain);
     }
 
@@ -338,11 +338,11 @@ impl<'gc> MovieLibrary<'gc> {
     /// movie provides AVM2 code. For example, a movie may have been loaded by
     /// AVM2 code into a particular domain, even though it turned out to be
     /// an AVM1 movie, and thus this domain is unused.
-    pub fn avm2_domain(&self) -> Avm2Domain<'gc> {
+    pub const fn avm2_domain(&self) -> Avm2Domain<'gc> {
         self.avm2_domain.unwrap()
     }
 
-    pub fn try_avm2_domain(&self) -> Option<Avm2Domain<'gc>> {
+    pub const fn try_avm2_domain(&self) -> Option<Avm2Domain<'gc>> {
         self.avm2_domain
     }
 }
@@ -716,12 +716,12 @@ impl<'gc> Library<'gc> {
     }
 
     /// Get the AVM2 class registry.
-    pub fn avm2_class_registry(&self) -> &Avm2ClassRegistry<'gc> {
+    pub const fn avm2_class_registry(&self) -> &Avm2ClassRegistry<'gc> {
         &self.avm2_class_registry
     }
 
     /// Mutate the AVM2 class registry.
-    pub fn avm2_class_registry_mut(&mut self) -> &mut Avm2ClassRegistry<'gc> {
+    pub const fn avm2_class_registry_mut(&mut self) -> &mut Avm2ClassRegistry<'gc> {
         &mut self.avm2_class_registry
     }
 

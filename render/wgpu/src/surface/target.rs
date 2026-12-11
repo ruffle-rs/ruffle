@@ -129,7 +129,7 @@ impl FrameBuffer {
         self.texture
     }
 
-    pub fn size(&self) -> wgpu::Extent3d {
+    pub const fn size(&self) -> wgpu::Extent3d {
         self.size
     }
 }
@@ -308,11 +308,11 @@ impl CommandTarget {
         }
     }
 
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.size.width
     }
 
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.size.height
     }
 
@@ -359,7 +359,7 @@ impl CommandTarget {
         })
     }
 
-    pub fn sample_count(&self) -> u32 {
+    pub const fn sample_count(&self) -> u32 {
         self.sample_count
     }
 

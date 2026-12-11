@@ -33,7 +33,7 @@ pub struct BitmapInfo {
 }
 
 impl BitmapInfo {
-    pub fn full_region(&self) -> PixelRegion {
+    pub const fn full_region(&self) -> PixelRegion {
         PixelRegion::for_whole_size(self.width, self.height)
     }
 }
@@ -128,7 +128,7 @@ pub struct Bitmap<'a> {
 impl<'a> Bitmap<'a> {
     // Produces an zero-sized image with the given format.
     #[inline]
-    pub fn empty(format: BitmapFormat) -> Self {
+    pub const fn empty(format: BitmapFormat) -> Self {
         Self {
             width: 0,
             height: 0,
@@ -284,12 +284,12 @@ impl<'a> Bitmap<'a> {
     }
 
     #[inline]
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.width
     }
 
     #[inline]
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.height
     }
 
@@ -308,7 +308,7 @@ impl<'a> Bitmap<'a> {
     }
 
     #[inline]
-    pub fn format(&self) -> BitmapFormat {
+    pub const fn format(&self) -> BitmapFormat {
         self.format
     }
 
@@ -400,7 +400,7 @@ pub enum BitmapFormat {
 
 impl BitmapFormat {
     #[inline]
-    pub fn length_for_size(self, width: usize, height: usize) -> usize {
+    pub const fn length_for_size(self, width: usize, height: usize) -> usize {
         match self {
             BitmapFormat::Rgb => width * height * 3,
             BitmapFormat::Rgba => width * height * 4,
@@ -411,7 +411,7 @@ impl BitmapFormat {
         }
     }
 
-    pub fn supports_transparency(self) -> bool {
+    pub const fn supports_transparency(self) -> bool {
         match self {
             BitmapFormat::Rgb => false,
             BitmapFormat::Rgba => true,
@@ -420,7 +420,7 @@ impl BitmapFormat {
         }
     }
 
-    pub fn bytes_per_pixel(self) -> Option<NonZeroUsize> {
+    pub const fn bytes_per_pixel(self) -> Option<NonZeroUsize> {
         match self {
             #[allow(clippy::unwrap_used)]
             BitmapFormat::Rgb => Some(NonZero::new(3).unwrap()),
@@ -457,7 +457,7 @@ fn intersection_same_coordinate_system(
 }
 
 #[inline]
-fn translate_region(
+const fn translate_region(
     (r_x_min, r_y_min, r_x_max, r_y_max): (i32, i32, i32, i32),
     (trans_x, trans_y): (i32, i32),
 ) -> (i32, i32, i32, i32) {
@@ -507,7 +507,7 @@ impl PixelRegion {
         }
     }
 
-    pub fn for_region(x: u32, y: u32, width: u32, height: u32) -> Self {
+    pub const fn for_region(x: u32, y: u32, width: u32, height: u32) -> Self {
         Self {
             x_min: x,
             y_min: y,
@@ -538,7 +538,7 @@ impl PixelRegion {
         }
     }
 
-    pub fn for_whole_size(width: u32, height: u32) -> Self {
+    pub const fn for_whole_size(width: u32, height: u32) -> Self {
         Self {
             x_min: 0,
             y_min: 0,
@@ -547,7 +547,7 @@ impl PixelRegion {
         }
     }
 
-    pub fn for_pixel(x: u32, y: u32) -> Self {
+    pub const fn for_pixel(x: u32, y: u32) -> Self {
         Self {
             x_min: x,
             y_min: y,
@@ -577,7 +577,7 @@ impl PixelRegion {
         self.y_max = self.y_max.max(y + 1);
     }
 
-    pub fn intersects(&self, other: PixelRegion) -> bool {
+    pub const fn intersects(&self, other: PixelRegion) -> bool {
         // An empty region contains no pixels, and so never intersects anything,
         // even another region it's positioned inside of.
         if self.is_empty() || other.is_empty() {
@@ -590,15 +590,15 @@ impl PixelRegion {
             && self.y_max > other.y_min
     }
 
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.x_min >= self.x_max || self.y_min >= self.y_max
     }
 
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.x_max - self.x_min
     }
 
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.y_max - self.y_min
     }
 

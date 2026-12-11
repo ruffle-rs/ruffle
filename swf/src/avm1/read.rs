@@ -48,7 +48,7 @@ impl<'a> Reader<'a> {
     }
 
     #[inline]
-    pub fn get_mut(&mut self) -> &mut &'a [u8] {
+    pub const fn get_mut(&mut self) -> &mut &'a [u8] {
         &mut self.input
     }
 

@@ -45,11 +45,11 @@ impl<T> Position<T>
 where
     T: Copy,
 {
-    pub fn x(&self) -> T {
+    pub const fn x(&self) -> T {
         self.x
     }
 
-    pub fn y(&self) -> T {
+    pub const fn y(&self) -> T {
         self.y
     }
 }
@@ -134,11 +134,11 @@ impl<T> Size<T>
 where
     T: Copy,
 {
-    pub fn width(&self) -> T {
+    pub const fn width(&self) -> T {
         self.width
     }
 
-    pub fn height(&self) -> T {
+    pub const fn height(&self) -> T {
         self.height
     }
 }
@@ -281,19 +281,19 @@ impl<T> BoxBounds<T>
 where
     T: Copy,
 {
-    pub fn offset_x(&self) -> T {
+    pub const fn offset_x(&self) -> T {
         self.offset_x
     }
 
-    pub fn offset_y(&self) -> T {
+    pub const fn offset_y(&self) -> T {
         self.offset_y
     }
 
-    pub fn extent_x(&self) -> T {
+    pub const fn extent_x(&self) -> T {
         self.extent_x
     }
 
-    pub fn extent_y(&self) -> T {
+    pub const fn extent_y(&self) -> T {
         self.extent_y
     }
 

@@ -23,7 +23,7 @@ pub struct SelectPathDialogConfiguration {
 }
 
 impl SelectPathDialogConfiguration {
-    pub fn new(
+    pub const fn new(
         notifier: Sender<SelectPathDialogResult>,
         directory: PathBuf,
         title: LocalizableText,

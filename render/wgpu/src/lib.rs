@@ -86,7 +86,7 @@ struct PosUvVertex {
 }
 
 impl PosUvVertex {
-    pub fn new(x: f32, y: f32, u: f32, v: f32, t: f32) -> Self {
+    pub const fn new(x: f32, y: f32, u: f32, v: f32, t: f32) -> Self {
         let position = [x, y];
         let uv = [u, v, t];
         Self { position, uv }

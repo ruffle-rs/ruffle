@@ -89,7 +89,7 @@ fn reorder_bidi(locale: &LanguageIdentifier, text: Cow<'static, str>) -> Cow<'st
 ///
 /// It's used as a very simple alternative to glyph mirroring, which we do not
 /// support yet and allows basic characters to be rendered properly in RTL.
-fn mirror_char(c: char) -> char {
+const fn mirror_char(c: char) -> char {
     match c {
         '(' => ')',
         ')' => '(',

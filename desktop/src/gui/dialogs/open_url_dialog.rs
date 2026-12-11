@@ -8,7 +8,7 @@ pub struct OpenUrlDialog {
 }
 
 impl OpenUrlDialog {
-    pub fn new(url: Url) -> Self {
+    pub const fn new(url: Url) -> Self {
         Self { url }
     }
 

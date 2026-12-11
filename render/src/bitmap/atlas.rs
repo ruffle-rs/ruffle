@@ -133,7 +133,7 @@ pub struct BitmapAtlasRegion {
 }
 
 impl BitmapAtlasRegion {
-    pub fn atlas(&self) -> &BitmapAtlas {
+    pub const fn atlas(&self) -> &BitmapAtlas {
         &self.atlas
     }
 

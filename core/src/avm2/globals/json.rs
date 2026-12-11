@@ -101,7 +101,7 @@ struct AvmSerializer<'gc> {
 }
 
 impl<'gc> AvmSerializer<'gc> {
-    fn new(replacer: Option<Replacer<'gc>>) -> Self {
+    const fn new(replacer: Option<Replacer<'gc>>) -> Self {
         Self {
             obj_stack: Vec::new(),
             replacer,

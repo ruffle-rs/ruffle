@@ -16,7 +16,7 @@ pub struct ContextMenu {
 }
 
 impl ContextMenu {
-    pub fn new(items: Vec<ContextMenuItem>, close_event: PlayerEvent) -> Self {
+    pub const fn new(items: Vec<ContextMenuItem>, close_event: PlayerEvent) -> Self {
         Self {
             items,
             position: None,
@@ -95,7 +95,7 @@ impl ContextMenu {
 }
 
 // Shamelessly stolen from egui menu::set_menu_style, a private internal function
-fn set_menu_style(style: &mut Style) {
+const fn set_menu_style(style: &mut Style) {
     style.spacing.button_padding = vec2(2.0, 0.0);
     style.visuals.widgets.active.bg_stroke = Stroke::NONE;
     style.visuals.widgets.hovered.bg_stroke = Stroke::NONE;

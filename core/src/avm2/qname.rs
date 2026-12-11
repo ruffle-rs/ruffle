@@ -152,11 +152,11 @@ impl<'gc> QName<'gc> {
         }
     }
 
-    pub fn local_name(&self) -> AvmString<'gc> {
+    pub const fn local_name(&self) -> AvmString<'gc> {
         self.name
     }
 
-    pub fn namespace(self) -> Namespace<'gc> {
+    pub const fn namespace(self) -> Namespace<'gc> {
         self.ns
     }
 

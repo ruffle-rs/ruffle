@@ -32,7 +32,7 @@ impl DisplayObjectHandle {
         *dynamic_root_set.fetch(&self.root)
     }
 
-    pub fn as_ptr(&self) -> *const DisplayObjectPtr {
+    pub const fn as_ptr(&self) -> *const DisplayObjectPtr {
         self.ptr
     }
 }

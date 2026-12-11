@@ -163,7 +163,7 @@ pub struct Special {
 }
 
 impl Special {
-    pub fn parse(val: u8) -> Result<Special, AgalError> {
+    pub const fn parse(val: u8) -> Result<Special, AgalError> {
         Ok(Special {
             ignore_sampler: (val & 0x4) != 0,
         })

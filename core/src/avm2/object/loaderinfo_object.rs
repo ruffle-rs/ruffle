@@ -41,7 +41,7 @@ pub enum LoaderStream<'gc> {
 }
 
 impl<'gc> LoaderStream<'gc> {
-    pub fn movie(&self) -> SwfMovie<'gc> {
+    pub const fn movie(&self) -> SwfMovie<'gc> {
         match self {
             LoaderStream::NotYetLoaded(movie, _, _) => *movie,
             LoaderStream::Swf(movie, _) => *movie,

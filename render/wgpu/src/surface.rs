@@ -343,15 +343,15 @@ impl Surface {
         target
     }
 
-    pub fn quality(&self) -> StageQuality {
+    pub const fn quality(&self) -> StageQuality {
         self.quality
     }
 
-    pub fn sample_count(&self) -> u32 {
+    pub const fn sample_count(&self) -> u32 {
         self.sample_count
     }
 
-    pub fn size(&self) -> wgpu::Extent3d {
+    pub const fn size(&self) -> wgpu::Extent3d {
         self.size
     }
 }

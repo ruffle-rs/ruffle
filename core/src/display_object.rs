@@ -117,7 +117,7 @@ pub struct BitmapCache {
 impl BitmapCache {
     /// Forcefully make this BitmapCache invalid and require regeneration.
     /// This should be used for changes that aren't automatically detected, such as children.
-    pub fn make_dirty(&mut self) {
+    pub const fn make_dirty(&mut self) {
         // Setting the old transform to something invalid is a cheap way of making it invalid,
         // without reserving an extra field for.
         self.matrix_a = f32::NAN;
@@ -368,7 +368,7 @@ impl Default for DisplayObjectBase<'_> {
 }
 
 impl<'gc> DisplayObjectBase<'gc> {
-    fn contains_flag(&self, flag: DisplayObjectFlags) -> bool {
+    const fn contains_flag(&self, flag: DisplayObjectFlags) -> bool {
         self.flags.get().contains(flag)
     }
 
@@ -384,7 +384,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.flags.set(flags_to_keep | DisplayObjectFlags::VISIBLE);
     }
 
-    fn depth(&self) -> Depth {
+    const fn depth(&self) -> Depth {
         self.depth.get()
     }
 
@@ -392,7 +392,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.depth.set(depth);
     }
 
-    fn place_frame(&self) -> u16 {
+    const fn place_frame(&self) -> u16 {
         self.place_frame.get()
     }
 
@@ -400,7 +400,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.place_frame.set(frame);
     }
 
-    fn transform(&self, apply_matrix: bool) -> Transform {
+    const fn transform(&self, apply_matrix: bool) -> Transform {
         Transform {
             matrix: if apply_matrix {
                 self.matrix.get()
@@ -413,7 +413,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         }
     }
 
-    pub fn matrix(&self) -> Matrix {
+    pub const fn matrix(&self) -> Matrix {
         self.matrix.get()
     }
 
@@ -422,7 +422,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_scale_rotation_cached(false);
     }
 
-    pub fn color_transform(&self) -> ColorTransform {
+    pub const fn color_transform(&self) -> ColorTransform {
         self.color_transform.get()
     }
 
@@ -430,7 +430,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.color_transform.set(color_transform);
     }
 
-    pub fn perspective_projection(&self) -> Option<PerspectiveProjection> {
+    pub const fn perspective_projection(&self) -> Option<PerspectiveProjection> {
         self.perspective_projection.get()
     }
 
@@ -442,7 +442,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         perspective_projection != old
     }
 
-    fn x(&self) -> Twips {
+    const fn x(&self) -> Twips {
         self.matrix.get().tx
     }
 
@@ -455,7 +455,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         changed
     }
 
-    fn y(&self) -> Twips {
+    const fn y(&self) -> Twips {
         self.matrix.get().ty
     }
 
@@ -468,7 +468,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         changed
     }
 
-    fn z(&self) -> f64 {
+    const fn z(&self) -> f64 {
         self.tz.get()
     }
 
@@ -664,7 +664,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         changed
     }
 
-    fn clip_depth(&self) -> Depth {
+    const fn clip_depth(&self) -> Depth {
         self.clip_depth.get()
     }
 
@@ -682,15 +682,15 @@ impl<'gc> DisplayObjectBase<'gc> {
         unlock!(this, Self, parent).set(parent)
     }
 
-    fn avm1_removed(&self) -> bool {
+    const fn avm1_removed(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::AVM1_REMOVED)
     }
 
-    fn avm1_pending_removal(&self) -> bool {
+    const fn avm1_pending_removal(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::AVM1_PENDING_REMOVAL)
     }
 
-    pub fn should_skip_next_enter_frame(&self) -> bool {
+    pub const fn should_skip_next_enter_frame(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::SKIP_NEXT_ENTER_FRAME)
     }
 
@@ -706,7 +706,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::AVM1_PENDING_REMOVAL, value);
     }
 
-    fn scale_rotation_cached(&self) -> bool {
+    const fn scale_rotation_cached(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::SCALE_ROTATION_CACHED)
     }
 
@@ -719,7 +719,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.flags.set(flags);
     }
 
-    pub fn sound_transform(&self) -> SoundTransform {
+    pub const fn sound_transform(&self) -> SoundTransform {
         self.sound_transform.get()
     }
 
@@ -727,7 +727,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.sound_transform.set(sound_transform);
     }
 
-    fn visible(&self) -> bool {
+    const fn visible(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::VISIBLE)
     }
 
@@ -737,7 +737,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         changed
     }
 
-    fn blend_mode(&self) -> ExtendedBlendMode {
+    const fn blend_mode(&self) -> ExtendedBlendMode {
         self.blend_mode.get()
     }
 
@@ -755,7 +755,7 @@ impl<'gc> DisplayObjectBase<'gc> {
 
     /// The opaque background color of this display object.
     /// The bounding box of the display object will be filled with this color.
-    fn opaque_background(&self) -> Option<Color> {
+    const fn opaque_background(&self) -> Option<Color> {
         self.opaque_background.get()
     }
 
@@ -773,7 +773,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         changed
     }
 
-    fn is_root(&self) -> bool {
+    const fn is_root(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::IS_ROOT)
     }
 
@@ -781,7 +781,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::IS_ROOT, value);
     }
 
-    fn lock_root(&self) -> bool {
+    const fn lock_root(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::LOCK_ROOT)
     }
 
@@ -789,7 +789,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::LOCK_ROOT, value);
     }
 
-    fn transformed_by_script(&self) -> bool {
+    const fn transformed_by_script(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::TRANSFORMED_BY_SCRIPT)
     }
 
@@ -797,7 +797,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::TRANSFORMED_BY_SCRIPT, value);
     }
 
-    fn placed_by_avm1_script(&self) -> bool {
+    const fn placed_by_avm1_script(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::PLACED_BY_AVM1_SCRIPT)
     }
 
@@ -805,7 +805,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::PLACED_BY_AVM1_SCRIPT, value);
     }
 
-    fn placed_by_avm2_script(&self) -> bool {
+    const fn placed_by_avm2_script(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::PLACED_BY_AVM2_SCRIPT)
     }
 
@@ -813,7 +813,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::PLACED_BY_AVM2_SCRIPT, value);
     }
 
-    fn being_removed_by_avm2(&self) -> bool {
+    const fn being_removed_by_avm2(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::BEING_REMOVED_BY_AVM2)
     }
 
@@ -821,7 +821,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::BEING_REMOVED_BY_AVM2, value);
     }
 
-    fn manual_frame_construct(&self) -> bool {
+    const fn manual_frame_construct(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::MANUAL_FRAME_CONSTRUCT)
     }
 
@@ -829,7 +829,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::MANUAL_FRAME_CONSTRUCT, value);
     }
 
-    fn is_bitmap_cached_preference(&self) -> bool {
+    const fn is_bitmap_cached_preference(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::CACHE_AS_BITMAP)
     }
 
@@ -872,7 +872,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         }
     }
 
-    fn instantiated_by_timeline(&self) -> bool {
+    const fn instantiated_by_timeline(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::INSTANTIATED_BY_TIMELINE)
     }
 
@@ -880,7 +880,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::INSTANTIATED_BY_TIMELINE, value);
     }
 
-    fn has_scroll_rect(&self) -> bool {
+    const fn has_scroll_rect(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::HAS_SCROLL_RECT)
     }
 
@@ -888,7 +888,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_flag(DisplayObjectFlags::HAS_SCROLL_RECT, value);
     }
 
-    fn has_explicit_name(&self) -> bool {
+    const fn has_explicit_name(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::HAS_EXPLICIT_NAME)
     }
 
@@ -920,7 +920,7 @@ impl<'gc> DisplayObjectBase<'gc> {
         unlock!(this, Self, meta_data).set(Some(value));
     }
 
-    pub fn has_matrix3d_stub(&self) -> bool {
+    pub const fn has_matrix3d_stub(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::HAS_MATRIX3D_STUB)
     }
 
@@ -950,7 +950,7 @@ pub enum BoundsMode {
 }
 
 impl BoundsMode {
-    pub fn includes_strokes(self) -> bool {
+    pub const fn includes_strokes(self) -> bool {
         // All bounds modes except `ScriptWithoutStrokes` include strokes.
         !matches!(self, BoundsMode::ScriptWithoutStrokes)
     }
@@ -2955,7 +2955,7 @@ impl<'gc> DisplayObject<'gc> {
         pub fn as_bitmap for Bitmap;
     }
 
-    pub fn as_interactive(self) -> Option<InteractiveObject<'gc>> {
+    pub const fn as_interactive(self) -> Option<InteractiveObject<'gc>> {
         match self {
             Self::Avm1Button(dobj) => Some(InteractiveObject::Avm1Button(dobj)),
             Self::Avm2Button(dobj) => Some(InteractiveObject::Avm2Button(dobj)),
@@ -3191,7 +3191,7 @@ impl SoundTransform {
     /// Returns the pan of this transform.
     /// -100 is full left and 100 is full right.
     /// This matches the behavior of AVM1 `Sound.getPan()`
-    pub fn pan(&self) -> i32 {
+    pub const fn pan(&self) -> i32 {
         // It's not clear why Flash has the weird `abs` behavior, but this
         // matches the values that Flash returns (see `sound` conformance test).
         if self.left_to_left != Self::MAX_VOLUME {
@@ -3205,7 +3205,7 @@ impl SoundTransform {
     /// -100 is full left and 100 is full right.
     /// This matches the behavior of AVM1 `Sound.setPan()`.
     #[must_use]
-    pub fn with_pan(mut self, pan: i32) -> SoundTransform {
+    pub const fn with_pan(mut self, pan: i32) -> SoundTransform {
         if pan >= 0 {
             self.left_to_left = Self::MAX_VOLUME - pan;
             self.right_to_right = Self::MAX_VOLUME;

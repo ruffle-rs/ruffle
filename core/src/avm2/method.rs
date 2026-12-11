@@ -532,7 +532,7 @@ pub struct MethodAssociation<'gc> {
 }
 
 impl<'gc> MethodAssociation<'gc> {
-    pub fn freestanding() -> Self {
+    pub const fn freestanding() -> Self {
         Self {
             bound_class: None,
             // TODO seems like this should be `Object`?
@@ -541,7 +541,7 @@ impl<'gc> MethodAssociation<'gc> {
         }
     }
 
-    pub fn classbound(
+    pub const fn classbound(
         bound_class: Class<'gc>,
         default_superclass_object: Option<ClassObject<'gc>>,
         is_interpreted: bool,
@@ -553,15 +553,15 @@ impl<'gc> MethodAssociation<'gc> {
         }
     }
 
-    pub fn bound_class(self) -> Option<Class<'gc>> {
+    pub const fn bound_class(self) -> Option<Class<'gc>> {
         self.bound_class
     }
 
-    pub fn default_superclass_object(self) -> Option<ClassObject<'gc>> {
+    pub const fn default_superclass_object(self) -> Option<ClassObject<'gc>> {
         self.default_superclass_object
     }
 
-    pub fn is_interpreted(self) -> bool {
+    pub const fn is_interpreted(self) -> bool {
         self.is_interpreted
     }
 }

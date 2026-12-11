@@ -41,7 +41,7 @@ pub struct Scope<'gc> {
 
 impl<'gc> Scope<'gc> {
     /// Construct a global scope (one without a parent).
-    pub fn from_global_object(globals: Object<'gc>) -> Self {
+    pub const fn from_global_object(globals: Object<'gc>) -> Self {
         Scope {
             parent: None,
             class: ScopeClass::Global,
@@ -80,7 +80,7 @@ impl<'gc> Scope<'gc> {
     ///
     /// A with block adds an object to the top of the scope chain, so unqualified
     /// references will try to resolve on that object first.
-    pub fn new_with_scope(parent_scope: Gc<'gc, Self>, with_object: Object<'gc>) -> Self {
+    pub const fn new_with_scope(parent_scope: Gc<'gc, Self>, with_object: Object<'gc>) -> Self {
         Scope {
             parent: Some(parent_scope),
             class: ScopeClass::With,
@@ -89,7 +89,7 @@ impl<'gc> Scope<'gc> {
     }
 
     /// Construct an arbitrary scope.
-    pub fn new(parent: Gc<'gc, Self>, class: ScopeClass, with_object: Object<'gc>) -> Self {
+    pub const fn new(parent: Gc<'gc, Self>, class: ScopeClass, with_object: Object<'gc>) -> Self {
         Scope {
             parent: Some(parent),
             class,
@@ -98,17 +98,17 @@ impl<'gc> Scope<'gc> {
     }
 
     /// Returns a reference to the current local scope object.
-    pub fn locals(&self) -> &Object<'gc> {
+    pub const fn locals(&self) -> &Object<'gc> {
         &self.values
     }
 
     /// Returns a reference to the current local scope object.
-    pub fn locals_cell(&self) -> Object<'gc> {
+    pub const fn locals_cell(&self) -> Object<'gc> {
         self.values
     }
 
     /// Returns a reference to the parent scope object.
-    pub fn parent(&self) -> Option<Gc<'gc, Scope<'gc>>> {
+    pub const fn parent(&self) -> Option<Gc<'gc, Scope<'gc>>> {
         self.parent
     }
 
@@ -118,7 +118,7 @@ impl<'gc> Scope<'gc> {
     }
 
     /// Returns the class.
-    pub fn class(&self) -> ScopeClass {
+    pub const fn class(&self) -> ScopeClass {
         self.class
     }
 

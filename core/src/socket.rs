@@ -37,7 +37,7 @@ struct Socket<'gc> {
 }
 
 impl<'gc> Socket<'gc> {
-    fn new(target: SocketKind<'gc>, sender: Sender<Vec<u8>>) -> Self {
+    const fn new(target: SocketKind<'gc>, sender: Sender<Vec<u8>>) -> Self {
         Self {
             target,
             sender: RefCell::new(sender),

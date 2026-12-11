@@ -20,7 +20,7 @@ pub enum BevelFilterType {
 }
 
 impl BevelFilterType {
-    pub fn as_bevel_flags(self) -> BevelFilterFlags {
+    pub const fn as_bevel_flags(self) -> BevelFilterFlags {
         match self {
             BevelFilterType::Inner => BevelFilterFlags::INNER_SHADOW,
             BevelFilterType::Outer => BevelFilterFlags::empty(),
@@ -28,7 +28,7 @@ impl BevelFilterType {
         }
     }
 
-    pub fn as_gradient_flags(self) -> GradientFilterFlags {
+    pub const fn as_gradient_flags(self) -> GradientFilterFlags {
         match self {
             BevelFilterType::Inner => GradientFilterFlags::INNER_SHADOW,
             BevelFilterType::Outer => GradientFilterFlags::empty(),

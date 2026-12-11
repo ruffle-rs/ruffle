@@ -8,7 +8,7 @@ pub struct MessageDialogConfiguration {
 }
 
 impl MessageDialogConfiguration {
-    pub fn new(title: LocalizableText, body: LocalizableText) -> Self {
+    pub const fn new(title: LocalizableText, body: LocalizableText) -> Self {
         Self { title, body }
     }
 }
@@ -18,7 +18,7 @@ pub struct MessageDialog {
 }
 
 impl MessageDialog {
-    pub fn new(config: MessageDialogConfiguration) -> Self {
+    pub const fn new(config: MessageDialogConfiguration) -> Self {
         Self { config }
     }
 

@@ -567,7 +567,7 @@ pub enum MovieLoaderVMData<'gc> {
 }
 
 impl MovieLoaderVMData<'_> {
-    fn load_bytes_info(&self) -> Option<LoadBytesInfo> {
+    const fn load_bytes_info(&self) -> Option<LoadBytesInfo> {
         match self {
             MovieLoaderVMData::Avm2 {
                 load_bytes_info, ..
@@ -611,7 +611,7 @@ pub struct MovieLoader<'gc> {
 }
 
 impl<'gc> MovieLoader<'gc> {
-    fn replace_root_movie(&mut self, new_root: DisplayObject<'gc>) {
+    const fn replace_root_movie(&mut self, new_root: DisplayObject<'gc>) {
         self.target_clip = new_root;
         if let MovieLoaderVMData::Avm1 { base_clip, .. } = &mut self.vm_data {
             *base_clip = new_root;

@@ -22,18 +22,18 @@ pub struct LehmerRng {
 }
 
 impl LehmerRng {
-    pub fn with_seed(seed: u32) -> Self {
+    pub const fn with_seed(seed: u32) -> Self {
         Self { x: seed }
     }
 
     /// Generate the next value in the sequence via the following formula
     /// X_(k+1) = a * X_k mod m
-    pub fn random(&mut self) -> u32 {
+    pub const fn random(&mut self) -> u32 {
         self.x = ((self.x as u64).overflowing_mul(16_807).0 % 2_147_483_647) as u32;
         self.x
     }
 
-    pub fn random_range(&mut self, rng: Range<u8>) -> u8 {
+    pub const fn random_range(&mut self, rng: Range<u8>) -> u8 {
         rng.start + (self.random() % ((rng.end - rng.start) as u32 + 1)) as u8
     }
 }
@@ -64,38 +64,38 @@ pub enum BitmapDataDrawError {
 
 impl Color {
     #[must_use]
-    pub fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
+    pub const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
     }
 
     #[must_use]
-    pub fn bgra_u32(bgra: u32) -> Self {
+    pub const fn bgra_u32(bgra: u32) -> Self {
         let [b, g, r, a] = bgra.to_le_bytes();
         Self { r, g, b, a }
     }
 
-    pub fn to_bgra_u32(&self) -> u32 {
+    pub const fn to_bgra_u32(&self) -> u32 {
         u32::from_le_bytes([self.b, self.g, self.r, self.a])
     }
 
-    pub fn blue(&self) -> u8 {
+    pub const fn blue(&self) -> u8 {
         self.b
     }
 
-    pub fn green(&self) -> u8 {
+    pub const fn green(&self) -> u8 {
         self.g
     }
 
-    pub fn red(&self) -> u8 {
+    pub const fn red(&self) -> u8 {
         self.r
     }
 
-    pub fn alpha(&self) -> u8 {
+    pub const fn alpha(&self) -> u8 {
         self.a
     }
 
     #[must_use]
-    pub fn to_premultiplied_alpha(self, transparency: bool) -> Self {
+    pub const fn to_premultiplied_alpha(self, transparency: bool) -> Self {
         // This has some accuracy issues with some alpha values
 
         let old_alpha = if transparency { self.alpha() } else { 255 };
@@ -152,7 +152,7 @@ impl Color {
     }
 
     #[must_use]
-    pub fn with_alpha(&self, alpha: u8) -> Self {
+    pub const fn with_alpha(&self, alpha: u8) -> Self {
         Self::rgba(self.red(), self.green(), self.blue(), alpha)
     }
 
@@ -161,7 +161,7 @@ impl Color {
     /// * `self` - Must be in premultiplied form.
     /// * `source` - Must be in premultiplied form.
     #[must_use]
-    pub fn blend_over(&self, source: &Self) -> Self {
+    pub const fn blend_over(&self, source: &Self) -> Self {
         // The following formula was verified against Flash Player output across
         // the full 0..255 alpha range.
         let inv_sa = 256 - source.alpha() as u16;
@@ -464,7 +464,7 @@ mod wrapper {
     pub struct BitmapRawDataWrapper<'gc>(GcRefLock<'gc, BitmapRawData<'gc>>);
 
     impl<'gc> BitmapRawDataWrapper<'gc> {
-        pub fn new(data: GcRefLock<'gc, BitmapRawData<'gc>>) -> Self {
+        pub const fn new(data: GcRefLock<'gc, BitmapRawData<'gc>>) -> Self {
             BitmapRawDataWrapper(data)
         }
 
@@ -770,7 +770,7 @@ impl<'gc> BitmapRawData<'gc> {
         }
     }
 
-    pub fn disposed(&self) -> bool {
+    pub const fn disposed(&self) -> bool {
         self.disposed
     }
 
@@ -811,11 +811,11 @@ impl<'gc> BitmapRawData<'gc> {
             .expect("Failed to register bitmap")
     }
 
-    pub fn transparency(&self) -> bool {
+    pub const fn transparency(&self) -> bool {
         self.transparency
     }
 
-    pub fn dirty_state(&self) -> &DirtyState {
+    pub const fn dirty_state(&self) -> &DirtyState {
         &self.dirty_state
     }
 
@@ -862,18 +862,18 @@ impl<'gc> BitmapRawData<'gc> {
         Color::slice_as_rgba(&self.pixels)
     }
 
-    pub fn width(&self) -> u32 {
+    pub const fn width(&self) -> u32 {
         self.width
     }
-    pub fn height(&self) -> u32 {
+    pub const fn height(&self) -> u32 {
         self.height
     }
 
-    pub fn full_region(&self) -> PixelRegion {
+    pub const fn full_region(&self) -> PixelRegion {
         PixelRegion::for_whole_size(self.width(), self.height())
     }
 
-    pub fn is_point_in_bounds(&self, x: i32, y: i32) -> bool {
+    pub const fn is_point_in_bounds(&self, x: i32, y: i32) -> bool {
         x >= 0 && x < self.width() as i32 && y >= 0 && y < self.height() as i32
     }
 
@@ -900,7 +900,7 @@ impl<'gc> BitmapRawData<'gc> {
         self.pixels[(x + y * self.width()) as usize]
     }
 
-    pub fn raw_pixels_mut(&mut self) -> &mut Vec<Color> {
+    pub const fn raw_pixels_mut(&mut self) -> &mut Vec<Color> {
         &mut self.pixels
     }
 
@@ -940,11 +940,11 @@ impl<'gc> BitmapRawData<'gc> {
         }
     }
 
-    pub fn object2(&self) -> Option<BitmapDataObject<'gc>> {
+    pub const fn object2(&self) -> Option<BitmapDataObject<'gc>> {
         self.avm2_object
     }
 
-    pub fn init_object2(&mut self, object: BitmapDataObject<'gc>) {
+    pub const fn init_object2(&mut self, object: BitmapDataObject<'gc>) {
         self.avm2_object = Some(object);
     }
 }
@@ -1030,7 +1030,7 @@ impl ThresholdOperation {
         }
     }
 
-    pub fn matches(&self, value: u32, masked_threshold: u32) -> bool {
+    pub const fn matches(&self, value: u32, masked_threshold: u32) -> bool {
         match self {
             ThresholdOperation::Equals => value == masked_threshold,
             ThresholdOperation::NotEquals => value != masked_threshold,

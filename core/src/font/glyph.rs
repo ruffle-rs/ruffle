@@ -44,11 +44,11 @@ pub enum GlyphRenderData {
 }
 
 impl GlyphRenderData {
-    pub fn from_shape(shape_handle: ShapeHandle) -> Self {
+    pub const fn from_shape(shape_handle: ShapeHandle) -> Self {
         Self::Shape(shape_handle)
     }
 
-    pub fn from_atlas(atlas_glyph: FontAtlasGlyph) -> Self {
+    pub const fn from_atlas(atlas_glyph: FontAtlasGlyph) -> Self {
         Self::AtlasGlyph(atlas_glyph)
     }
 }
@@ -112,7 +112,7 @@ pub struct Glyph {
 
 impl Glyph {
     /// Returns an empty glyph with zero advance.
-    pub fn empty(character: char) -> Self {
+    pub const fn empty(character: char) -> Self {
         Self {
             shape: GlyphShape::None,
             advance: Twips::ZERO,
@@ -120,7 +120,7 @@ impl Glyph {
         }
     }
 
-    pub fn whitespace(character: char, advance: Twips) -> Self {
+    pub const fn whitespace(character: char, advance: Twips) -> Self {
         Self {
             shape: GlyphShape::None,
             advance,
@@ -144,7 +144,7 @@ impl Glyph {
         }
     }
 
-    pub fn from_atlas(character: char, atlas_glyph: FontAtlasGlyph, advance: Twips) -> Self {
+    pub const fn from_atlas(character: char, atlas_glyph: FontAtlasGlyph, advance: Twips) -> Self {
         Self {
             shape: GlyphShape::AtlasGlyph(atlas_glyph),
             advance,
@@ -160,19 +160,19 @@ impl Glyph {
         self.shape.hit_test(point, local_matrix)
     }
 
-    pub fn advance(&self) -> Twips {
+    pub const fn advance(&self) -> Twips {
         self.advance
     }
 
-    pub fn character(&self) -> char {
+    pub const fn character(&self) -> char {
         self.character
     }
 
-    pub fn as_ref(&self) -> GlyphRef<'_> {
+    pub const fn as_ref(&self) -> GlyphRef<'_> {
         GlyphRef::Direct(self)
     }
 
-    pub fn rendered_at_baseline(&self) -> bool {
+    pub const fn rendered_at_baseline(&self) -> bool {
         match self.shape {
             GlyphShape::Swf(_) => true,
             GlyphShape::Drawing(_) => true,

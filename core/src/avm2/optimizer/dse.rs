@@ -85,7 +85,7 @@ impl Locals {
         &mut self.0[index]
     }
 
-    fn len(&self) -> usize {
+    const fn len(&self) -> usize {
         self.0.len()
     }
 }

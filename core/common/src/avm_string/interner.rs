@@ -141,7 +141,7 @@ enum Entry<'a, 'gc, T: 'gc> {
 struct OccupiedEntry<'gc, T: 'gc>(Gc<'gc, T>);
 
 impl<'gc, T: 'gc> OccupiedEntry<'gc, T> {
-    fn get(&self) -> Gc<'gc, T> {
+    const fn get(&self) -> Gc<'gc, T> {
         self.0
     }
 }

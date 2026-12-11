@@ -14,17 +14,17 @@ pub struct GradientFilter {
 
 impl GradientFilter {
     #[inline]
-    pub fn is_inner(&self) -> bool {
+    pub const fn is_inner(&self) -> bool {
         self.flags.contains(GradientFilterFlags::INNER_SHADOW)
     }
 
     #[inline]
-    pub fn is_knockout(&self) -> bool {
+    pub const fn is_knockout(&self) -> bool {
         self.flags.contains(GradientFilterFlags::KNOCKOUT)
     }
 
     #[inline]
-    pub fn is_on_top(&self) -> bool {
+    pub const fn is_on_top(&self) -> bool {
         self.flags.contains(GradientFilterFlags::ON_TOP)
     }
 

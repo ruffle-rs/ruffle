@@ -242,7 +242,7 @@ impl<'gc> SystemClasses<'gc> {
     /// the empty object also handed to this function. It is the caller's
     /// responsibility to instantiate each class and replace the empty object
     /// with that.
-    fn new(object: ClassObject<'gc>, class: ClassObject<'gc>) -> Self {
+    const fn new(object: ClassObject<'gc>, class: ClassObject<'gc>) -> Self {
         SystemClasses {
             object,
             class,
@@ -368,7 +368,12 @@ impl<'gc> SystemClasses<'gc> {
 }
 
 impl<'gc> SystemClassDefs<'gc> {
-    fn new(object: Class<'gc>, class: Class<'gc>, null: Class<'gc>, void: Class<'gc>) -> Self {
+    const fn new(
+        object: Class<'gc>,
+        class: Class<'gc>,
+        null: Class<'gc>,
+        void: Class<'gc>,
+    ) -> Self {
         SystemClassDefs {
             object,
             class,

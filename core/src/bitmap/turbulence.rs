@@ -19,7 +19,7 @@ const RAND_M: i64 = 2147483647; // 2**31 - 1
 const RAND_A: i64 = 16807; // 7**5; primitive root of m
 const RAND_Q: i64 = 127773; // m / a
 const RAND_R: i64 = 2836; // m % a
-fn setup_seed(mut seed: i64) -> i64 {
+const fn setup_seed(mut seed: i64) -> i64 {
     if seed <= 0 {
         seed = -(seed % (RAND_M - 1)) + 1
     };
@@ -29,7 +29,7 @@ fn setup_seed(mut seed: i64) -> i64 {
     seed
 }
 
-fn random(seed: i64) -> i64 {
+const fn random(seed: i64) -> i64 {
     let mut result = RAND_A * (seed % RAND_Q) - RAND_R * (seed / RAND_Q);
     if result <= 0 {
         result += RAND_M

@@ -191,7 +191,7 @@ impl GuiController {
         self.theme_controller.set_theme(theme);
     }
 
-    pub fn descriptors(&self) -> &Arc<Descriptors> {
+    pub const fn descriptors(&self) -> &Arc<Descriptors> {
         &self.descriptors
     }
 
@@ -199,7 +199,7 @@ impl GuiController {
         self.gui.dialogs.file_picker()
     }
 
-    pub fn window(&self) -> &Arc<Window> {
+    pub const fn window(&self) -> &Arc<Window> {
         &self.window
     }
 
@@ -520,7 +520,7 @@ impl GuiController {
         self.gui.show_context_menu(menu, close_event);
     }
 
-    pub fn is_context_menu_visible(&self) -> bool {
+    pub const fn is_context_menu_visible(&self) -> bool {
         self.gui.is_context_menu_visible()
     }
 
@@ -528,7 +528,7 @@ impl GuiController {
         Instant::now().duration_since(self.last_update) >= self.repaint_after
     }
 
-    pub fn show_open_dialog(&mut self) {
+    pub const fn show_open_dialog(&mut self) {
         self.gui.dialogs.open_file_advanced()
     }
 

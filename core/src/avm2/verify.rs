@@ -50,7 +50,7 @@ enum ByteInfo<'gc> {
 }
 
 impl<'gc> ByteInfo<'gc> {
-    fn get_op(self) -> Option<Op<'gc>> {
+    const fn get_op(self) -> Option<Op<'gc>> {
         match self {
             ByteInfo::OpStart(op) | ByteInfo::OpStartNonJumpable(op) => Some(op),
             _ => None,
@@ -546,7 +546,7 @@ fn create_activation_class<'gc>(
 }
 
 // Taken from avmplus's opcodes.tbl
-fn op_can_throw_error(op: &AbcOp) -> bool {
+const fn op_can_throw_error(op: &AbcOp) -> bool {
     !matches!(
         op,
         AbcOp::Bkpt

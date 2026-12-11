@@ -32,7 +32,7 @@ impl<'gc> StyleSheetObject<'gc> {
         self.0.set_style(selector, format);
     }
 
-    pub fn style_sheet(self) -> StyleSheet<'gc> {
+    pub const fn style_sheet(self) -> StyleSheet<'gc> {
         self.0
     }
 }

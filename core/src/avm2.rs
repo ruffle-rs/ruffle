@@ -249,25 +249,25 @@ impl<'gc> Avm2<'gc> {
         globals::load_playerglobal(context, globals);
     }
 
-    pub fn playerglobals_domain(&self) -> Domain<'gc> {
+    pub const fn playerglobals_domain(&self) -> Domain<'gc> {
         self.playerglobals_domain
     }
 
     /// Return the current set of system classes.
     ///
     /// This function panics if the interpreter has not yet been initialized.
-    pub fn classes(&self) -> &SystemClasses<'gc> {
+    pub const fn classes(&self) -> &SystemClasses<'gc> {
         self.system_classes.as_ref().unwrap()
     }
 
     /// Return the current set of system class definitions.
     ///
     /// This function panics if the interpreter has not yet been initialized.
-    pub fn class_defs(&self) -> &SystemClassDefs<'gc> {
+    pub const fn class_defs(&self) -> &SystemClassDefs<'gc> {
         self.system_class_defs.as_ref().unwrap()
     }
 
-    pub fn toplevel_global_object(&self) -> Option<Object<'gc>> {
+    pub const fn toplevel_global_object(&self) -> Option<Object<'gc>> {
         self.toplevel_global_object
     }
 
@@ -276,7 +276,7 @@ impl<'gc> Avm2<'gc> {
     /// owned by a background worker thread this is that worker.
     ///
     /// Panics if called before AVM2 initialization is complete.
-    pub fn current_worker(&self) -> WorkerObject<'gc> {
+    pub const fn current_worker(&self) -> WorkerObject<'gc> {
         self.current_worker
             .expect("current worker should be initialized before any AVM2 code runs")
     }
@@ -634,7 +634,7 @@ impl<'gc> Avm2<'gc> {
         init_native_system_classes(&mut activation);
     }
 
-    pub fn stage_domain(&self) -> Domain<'gc> {
+    pub const fn stage_domain(&self) -> Domain<'gc> {
         self.stage_domain
     }
 
@@ -648,7 +648,7 @@ impl<'gc> Avm2<'gc> {
         self.call_stack.borrow_mut(mc).pop();
     }
 
-    pub fn call_stack(&self) -> GcRefLock<'gc, CallStack<'gc>> {
+    pub const fn call_stack(&self) -> GcRefLock<'gc, CallStack<'gc>> {
         self.call_stack
     }
 
@@ -671,11 +671,11 @@ impl<'gc> Avm2<'gc> {
         self.namespaces.public_for(self.root_api_version)
     }
 
-    pub fn optimizer_settings(&self) -> OptimizerSettings {
+    pub const fn optimizer_settings(&self) -> OptimizerSettings {
         self.optimizer_settings
     }
 
-    pub fn set_optimizer_settings(&mut self, settings: OptimizerSettings) {
+    pub const fn set_optimizer_settings(&mut self, settings: OptimizerSettings) {
         self.optimizer_settings = settings;
     }
 
@@ -712,7 +712,7 @@ pub struct OptimizerSettings {
 }
 
 impl OptimizerSettings {
-    pub fn enable_all() -> Self {
+    pub const fn enable_all() -> Self {
         OptimizerSettings {
             early_binding_enabled: true,
             dse_enabled: true,

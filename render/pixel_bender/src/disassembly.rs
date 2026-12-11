@@ -238,14 +238,14 @@ impl PixelBenderShaderDisassembly<'_> {
         prefix.truncate(prefix.len().saturating_sub(2));
     }
 
-    fn qualifier_to_str(&self, qualifier: PixelBenderParamQualifier) -> &'static str {
+    const fn qualifier_to_str(&self, qualifier: PixelBenderParamQualifier) -> &'static str {
         match qualifier {
             PixelBenderParamQualifier::Input => "in",
             PixelBenderParamQualifier::Output => "out",
         }
     }
 
-    fn type_to_str(&self, type_opcode: PixelBenderTypeOpcode) -> &'static str {
+    const fn type_to_str(&self, type_opcode: PixelBenderTypeOpcode) -> &'static str {
         match type_opcode {
             PixelBenderTypeOpcode::TFloat => "float",
             PixelBenderTypeOpcode::TFloat2 => "float2",
@@ -266,7 +266,7 @@ impl PixelBenderShaderDisassembly<'_> {
         }
     }
 
-    fn channel_to_str(&self, ch: PixelBenderRegChannel) -> &'static str {
+    const fn channel_to_str(&self, ch: PixelBenderRegChannel) -> &'static str {
         match ch {
             PixelBenderRegChannel::R => "r",
             PixelBenderRegChannel::G => "g",
@@ -278,7 +278,7 @@ impl PixelBenderShaderDisassembly<'_> {
         }
     }
 
-    fn opcode_to_str(&self, opcode: Opcode) -> &'static str {
+    const fn opcode_to_str(&self, opcode: Opcode) -> &'static str {
         match opcode {
             Opcode::Nop => "nop",
             Opcode::Add => "add",

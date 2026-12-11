@@ -72,7 +72,7 @@ pub fn winit_input_to_ruffle_key_descriptor(event: &KeyEvent) -> KeyDescriptor {
     }
 }
 
-fn map_physical_key(event: &KeyEvent) -> PhysicalKey {
+const fn map_physical_key(event: &KeyEvent) -> PhysicalKey {
     match event.physical_key {
         WinitPhysicalKey::Code(key_code) => match key_code {
             WinitKeyCode::Backquote => PhysicalKey::Backquote,
@@ -324,7 +324,7 @@ fn alpha_to_logical(ch: &str) -> LogicalKey {
     }
 }
 
-fn map_key_location(event: &KeyEvent) -> KeyLocation {
+const fn map_key_location(event: &KeyEvent) -> KeyLocation {
     match event.location {
         WinitKeyLocation::Standard => KeyLocation::Standard,
         WinitKeyLocation::Left => KeyLocation::Left,
@@ -333,7 +333,7 @@ fn map_key_location(event: &KeyEvent) -> KeyLocation {
     }
 }
 
-pub fn gilrs_button_to_gamepad_button(button: Button) -> Option<GamepadButton> {
+pub const fn gilrs_button_to_gamepad_button(button: Button) -> Option<GamepadButton> {
     match button {
         Button::South => Some(GamepadButton::South),
         Button::East => Some(GamepadButton::East),

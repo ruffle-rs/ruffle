@@ -90,7 +90,7 @@ impl Globals {
         }
     }
 
-    pub fn bind_group(&self) -> &wgpu::BindGroup {
+    pub const fn bind_group(&self) -> &wgpu::BindGroup {
         &self.bind_group
     }
 }

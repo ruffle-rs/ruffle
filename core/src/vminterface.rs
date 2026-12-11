@@ -48,7 +48,7 @@ impl Instantiator {
     ///
     /// If that is the case, then any constructor calls necessary to finish the
     /// object must happen on-stack.
-    pub fn is_avm(self) -> bool {
+    pub const fn is_avm(self) -> bool {
         matches!(self, Self::Avm1 | Self::Avm2)
     }
 }
@@ -78,7 +78,7 @@ pub enum AvmObject<'gc> {
 impl<'gc> AvmObject<'gc> {
     /// Attempt to access the AVM1 claim to this object, returning `None` if
     /// the object cannot be accessed by the VM.
-    pub fn as_avm1_object(&self) -> Option<Avm1Object<'gc>> {
+    pub const fn as_avm1_object(&self) -> Option<Avm1Object<'gc>> {
         match self {
             Self::Avm1(o) => Some(*o),
             Self::Avm2(_) => None,
@@ -87,7 +87,7 @@ impl<'gc> AvmObject<'gc> {
 
     /// Attempt to access the AVM2 claim to this object, returning `None` if
     /// the object cannot be accessed by the VM.
-    pub fn as_avm2_object(&self) -> Option<Avm2StageObject<'gc>> {
+    pub const fn as_avm2_object(&self) -> Option<Avm2StageObject<'gc>> {
         match self {
             Self::Avm1(_) => None,
             Self::Avm2(o) => Some(*o),

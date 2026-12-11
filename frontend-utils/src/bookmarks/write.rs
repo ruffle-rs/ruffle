@@ -7,7 +7,7 @@ use toml_edit::{ArrayOfTables, Table, value};
 pub struct BookmarksWriter<'a>(&'a mut DocumentHolder<Bookmarks>);
 
 impl<'a> BookmarksWriter<'a> {
-    pub fn new(bookmarks: &'a mut DocumentHolder<Bookmarks>) -> Self {
+    pub const fn new(bookmarks: &'a mut DocumentHolder<Bookmarks>) -> Self {
         Self(bookmarks)
     }
 

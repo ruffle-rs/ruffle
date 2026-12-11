@@ -15,11 +15,11 @@ pub struct AvmRng {
 }
 
 impl AvmRng {
-    fn init_with_seed(&mut self, seed: u32) {
+    const fn init_with_seed(&mut self, seed: u32) {
         self.u_value = seed;
     }
 
-    fn random_fast_next(&mut self) -> i32 {
+    const fn random_fast_next(&mut self) -> i32 {
         if (self.u_value & 1) != 0 {
             self.u_value = (self.u_value >> 1) ^ U_XOR_MASK;
         } else {
@@ -28,7 +28,7 @@ impl AvmRng {
         self.u_value as i32
     }
 
-    fn random_pure_hasher(&self, mut i_seed: i32) -> i32 {
+    const fn random_pure_hasher(&self, mut i_seed: i32) -> i32 {
         i_seed = ((i_seed << 13) ^ i_seed).wrapping_sub(i_seed >> 21);
 
         let mut i_result = i_seed.wrapping_mul(i_seed);

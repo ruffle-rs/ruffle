@@ -32,7 +32,7 @@ impl Debug for RenderedPreview {
 }
 
 impl RenderedPreview {
-    pub fn texture(&self) -> &egui::TextureHandle {
+    pub const fn texture(&self) -> &egui::TextureHandle {
         &self.texture
     }
 

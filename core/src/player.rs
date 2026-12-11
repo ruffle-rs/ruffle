@@ -150,7 +150,7 @@ pub struct MouseData<'gc> {
 }
 
 impl<'gc> MouseData<'gc> {
-    pub fn pressed(&self, button: MouseButton) -> Option<InteractiveObject<'gc>> {
+    pub const fn pressed(&self, button: MouseButton) -> Option<InteractiveObject<'gc>> {
         match button {
             MouseButton::Unknown => None,
             MouseButton::Left => self.pressed,
@@ -159,7 +159,11 @@ impl<'gc> MouseData<'gc> {
         }
     }
 
-    pub fn set_pressed(&mut self, button: MouseButton, value: Option<InteractiveObject<'gc>>) {
+    pub const fn set_pressed(
+        &mut self,
+        button: MouseButton,
+        value: Option<InteractiveObject<'gc>>,
+    ) {
         match button {
             MouseButton::Unknown => {}
             MouseButton::Left => self.pressed = value,
@@ -249,7 +253,7 @@ impl<'gc> GcRootData<'gc> {
     /// Splits out parameters for creating an `UpdateContext`
     /// (because we can borrow fields of `self` independently)
     #[expect(clippy::type_complexity)]
-    fn update_context_params(
+    const fn update_context_params(
         &mut self,
     ) -> (
         Stage<'gc>,
@@ -635,7 +639,7 @@ impl Player {
         self.audio.tick();
     }
 
-    pub fn time_til_next_timer(&self) -> Option<f64> {
+    pub const fn time_til_next_timer(&self) -> Option<f64> {
         self.time_til_next_timer
     }
 
@@ -659,22 +663,22 @@ impl Player {
         time_til_next.max(FloatDuration::ZERO).to_std()
     }
 
-    pub fn is_playing(&self) -> bool {
+    pub const fn is_playing(&self) -> bool {
         match self.run_state {
             RunState::Playing | RunState::Stepping => true,
             RunState::Suspended => false,
         }
     }
 
-    pub fn mouse_in_stage(&self) -> bool {
+    pub const fn mouse_in_stage(&self) -> bool {
         self.mouse_in_stage
     }
 
-    pub fn set_mouse_in_stage(&mut self, is_in: bool) {
+    pub const fn set_mouse_in_stage(&mut self, is_in: bool) {
         self.mouse_in_stage = is_in;
     }
 
-    pub fn mouse_cursor(&self) -> MouseCursor {
+    pub const fn mouse_cursor(&self) -> MouseCursor {
         self.mouse_cursor
     }
 
@@ -970,7 +974,7 @@ impl Player {
         self.set_run_state(RunState::Stepping);
     }
 
-    pub fn needs_render(&self) -> bool {
+    pub const fn needs_render(&self) -> bool {
         self.needs_render
     }
 
@@ -2127,7 +2131,7 @@ impl Player {
 
     /// The current frame of the main timeline, if available.
     /// The first frame is frame 1.
-    pub fn current_frame(&self) -> Option<u16> {
+    pub const fn current_frame(&self) -> Option<u16> {
         self.current_frame
     }
 
@@ -2148,7 +2152,7 @@ impl Player {
     }
 
     // The frame rate of the current movie in FPS.
-    pub fn frame_rate(&self) -> f64 {
+    pub const fn frame_rate(&self) -> f64 {
         self.frame_rate
     }
 
@@ -2518,7 +2522,7 @@ impl Player {
         self.spoofed_url.as_deref()
     }
 
-    pub fn compatibility_rules(&self) -> &CompatibilityRules {
+    pub const fn compatibility_rules(&self) -> &CompatibilityRules {
         &self.compatibility_rules
     }
 
@@ -2526,11 +2530,11 @@ impl Player {
         &*self.log
     }
 
-    pub fn max_execution_duration(&self) -> Duration {
+    pub const fn max_execution_duration(&self) -> Duration {
         self.max_execution_duration
     }
 
-    pub fn set_max_execution_duration(&mut self, max_execution_duration: Duration) {
+    pub const fn set_max_execution_duration(&mut self, max_execution_duration: Duration) {
         self.max_execution_duration = max_execution_duration
     }
 
@@ -2808,7 +2812,7 @@ impl PlayerBuilder {
 
     /// Sets the stage scale mode and optionally prevents movies from changing it.
     #[inline]
-    pub fn with_align(mut self, align: StageAlign, force: bool) -> Self {
+    pub const fn with_align(mut self, align: StageAlign, force: bool) -> Self {
         self.align = align;
         self.forced_align = force;
         self
@@ -2816,28 +2820,28 @@ impl PlayerBuilder {
 
     /// Sets whether the movie will start playing immediately upon load.
     #[inline]
-    pub fn with_autoplay(mut self, autoplay: bool) -> Self {
+    pub const fn with_autoplay(mut self, autoplay: bool) -> Self {
         self.autoplay = autoplay;
         self
     }
 
     /// Sets the letterbox setting for the player.
     #[inline]
-    pub fn with_letterbox(mut self, letterbox: Letterbox) -> Self {
+    pub const fn with_letterbox(mut self, letterbox: Letterbox) -> Self {
         self.letterbox = letterbox;
         self
     }
 
     /// Sets the maximum execution time of ActionScript code.
     #[inline]
-    pub fn with_max_execution_duration(mut self, duration: Duration) -> Self {
+    pub const fn with_max_execution_duration(mut self, duration: Duration) -> Self {
         self.max_execution_duration = duration;
         self
     }
 
     /// Sets the dimensions of the stage.
     #[inline]
-    pub fn with_viewport_dimensions(
+    pub const fn with_viewport_dimensions(
         mut self,
         width: u32,
         height: u32,
@@ -2851,26 +2855,26 @@ impl PlayerBuilder {
 
     /// Sets the stage scale mode and optionally prevents movies from changing it.
     #[inline]
-    pub fn with_scale_mode(mut self, scale: StageScaleMode, force: bool) -> Self {
+    pub const fn with_scale_mode(mut self, scale: StageScaleMode, force: bool) -> Self {
         self.scale_mode = scale;
         self.forced_scale_mode = force;
         self
     }
 
     /// Sets whether the stage is fullscreen.
-    pub fn with_fullscreen(mut self, fullscreen: bool) -> Self {
+    pub const fn with_fullscreen(mut self, fullscreen: bool) -> Self {
         self.fullscreen = fullscreen;
         self
     }
 
     /// Sets the default stage quality
-    pub fn with_quality(mut self, quality: StageQuality) -> Self {
+    pub const fn with_quality(mut self, quality: StageQuality) -> Self {
         self.quality = quality;
         self
     }
 
     /// Configures how the root movie should be loaded.
-    pub fn with_load_behavior(mut self, load_behavior: LoadBehavior) -> Self {
+    pub const fn with_load_behavior(mut self, load_behavior: LoadBehavior) -> Self {
         self.load_behavior = load_behavior;
         self
     }
@@ -2881,7 +2885,7 @@ impl PlayerBuilder {
         self
     }
 
-    pub fn with_allow_networking(mut self, allow_networking: NetworkingAccessMode) -> Self {
+    pub const fn with_allow_networking(mut self, allow_networking: NetworkingAccessMode) -> Self {
         self.allow_networking = allow_networking;
         self
     }
@@ -2893,25 +2897,25 @@ impl PlayerBuilder {
     }
 
     /// Configures the target player version.
-    pub fn with_player_version(mut self, version: Option<u8>) -> Self {
+    pub const fn with_player_version(mut self, version: Option<u8>) -> Self {
         self.player_version = version;
         self
     }
 
     /// Configures the player runtime (default is `PlayerRuntime::FlashPlayer`)
-    pub fn with_player_runtime(mut self, runtime: PlayerRuntime) -> Self {
+    pub const fn with_player_runtime(mut self, runtime: PlayerRuntime) -> Self {
         self.player_runtime = runtime;
         self
     }
 
     /// Configures the player mode (default is `PlayerMode::Release`)
-    pub fn with_player_mode(mut self, mode: PlayerMode) -> Self {
+    pub const fn with_player_mode(mut self, mode: PlayerMode) -> Self {
         self.player_mode = mode;
         self
     }
 
     /// Configures how the frontend ticks the player (default is `TickMode::Scheduling`)
-    pub fn with_tick_mode(mut self, mode: TickMode) -> Self {
+    pub const fn with_tick_mode(mut self, mode: TickMode) -> Self {
         self.tick_mode = mode;
         self
     }
@@ -2923,7 +2927,7 @@ impl PlayerBuilder {
     }
 
     /// Sets and locks the player's frame rate. If None is provided, this has no effect.
-    pub fn with_frame_rate(mut self, frame_rate: Option<f64>) -> Self {
+    pub const fn with_frame_rate(mut self, frame_rate: Option<f64>) -> Self {
         self.frame_rate = frame_rate;
         self
     }
@@ -2953,18 +2957,18 @@ impl PlayerBuilder {
         self
     }
 
-    pub fn with_avm2_early_binding_enabled(mut self, value: bool) -> Self {
+    pub const fn with_avm2_early_binding_enabled(mut self, value: bool) -> Self {
         self.avm2_early_binding_enabled = value;
         self
     }
 
-    pub fn with_avm2_dse_enabled(mut self, value: bool) -> Self {
+    pub const fn with_avm2_dse_enabled(mut self, value: bool) -> Self {
         self.avm2_dse_enabled = value;
         self
     }
 
     #[cfg(feature = "default_font")]
-    pub fn with_default_font(mut self, value: bool) -> Self {
+    pub const fn with_default_font(mut self, value: bool) -> Self {
         self.default_font = value;
         self
     }

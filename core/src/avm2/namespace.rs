@@ -215,7 +215,7 @@ impl<'gc> Namespace<'gc> {
         Ok(Self(Some(Gc::new(mc, ns))))
     }
 
-    pub fn any() -> Self {
+    pub const fn any() -> Self {
         Self(None)
     }
 
@@ -255,7 +255,7 @@ impl<'gc> Namespace<'gc> {
         matches!(self.0.as_deref(), Some(NamespaceData::Public(name, _)) if name.as_wstr().is_empty())
     }
 
-    pub fn is_any(self) -> bool {
+    pub const fn is_any(self) -> bool {
         self.0.is_none()
     }
 
