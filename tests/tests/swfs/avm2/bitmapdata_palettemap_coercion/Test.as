@@ -15,6 +15,11 @@ package {
     // 5. Entries with a valueOf() that traces, to see which entries are
     //    converted and in which order, also with an empty source rectangle
     //    and when one of them throws.
+    // 6. Entries with a valueOf() that changes a later entry of its array,
+    //    shortens it, adds an entry past its end, or adds an entry to the
+    //    array of a later channel.
+    // 7. Holes with Array.prototype[1] set: in a dynamic subclass of Array,
+    //    and an entry removed by a valueOf() that shortens the array.
     public class Test extends Sprite {
         // The bitmap of the last mapTransparent() call, set before paletteMap
         // runs, so that it can be read after paletteMap throws.
@@ -26,6 +31,8 @@ package {
             testMissingArrays();
             testAlpha();
             testValueOf();
+            testChangingArray();
+            testSubclassHole();
         }
 
         private function testValues():void {
@@ -103,6 +110,64 @@ package {
             trace("  color: " + hex(lastBitmap.getPixel32(0, 0), 8));
         }
 
+        private function testChangingArray():void {
+            var red:Array = [null, 0x110000];
+            red[0] = {valueOf: function():* {
+                red[1] = 0x220000;
+
+                return 0;
+            }};
+
+            trace("red entry 0 changes entry 1, pixel 0x010000: " + mapOpaque(0x010000, red, [], []));
+
+            var shortened:Array = [null, 0x110000];
+            shortened[0] = {valueOf: function():* {
+                shortened.length = 1;
+
+                return 0;
+            }};
+
+            trace("red entry 0 shortens the array, pixel 0x010000: " + mapOpaque(0x010000, shortened, [], []));
+
+            var grown:Array = [null];
+            grown[0] = {valueOf: function():* {
+                grown[1] = 0x220000;
+
+                return 0;
+            }};
+
+            trace("red entry 0 adds entry 1, pixel 0x010000: " + mapOpaque(0x010000, grown, [], []));
+
+            var green:Array = [];
+            var redPushingGreen:Array = [{valueOf: function():* {
+                green.push(0x002200);
+
+                return 0;
+            }}];
+
+            trace("red entry 0 adds green entry 0, pixel 0x000000: " + mapOpaque(0x000000, redPushingGreen, green, []));
+        }
+
+        private function testSubclassHole():void {
+            Array.prototype[1] = 0x770000;
+
+            var dynamicArray:DynamicArray = new DynamicArray();
+            dynamicArray.push(0x110000, 0x220000, 0x330000);
+            delete dynamicArray[1];
+            trace("dynamic subclass with a hole at 1, pixel 0x010000: " + mapOpaque(0x010000, dynamicArray, [], []));
+
+            var shortened:Array = [null, 0x110000];
+            shortened[0] = {valueOf: function():* {
+                shortened.length = 1;
+
+                return 0;
+            }};
+
+            trace("red entry 0 shortens the array, pixel 0x010000: " + mapOpaque(0x010000, shortened, [], []));
+
+            delete Array.prototype[1];
+        }
+
         // Maps a pixel of the given color in an opaque bitmap, with the
         // identity mapping for alpha.
         private function mapOpaque(color:uint, red:Array, green:Array, blue:Array):String {
@@ -146,4 +211,7 @@ package {
             return "0x" + s;
         }
     }
+}
+
+dynamic class DynamicArray extends Array {
 }
