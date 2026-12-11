@@ -22,12 +22,10 @@ pub(crate) struct Amf0ReferenceCache<'gc> {
     date_times: Vec<Option<f64>>,
     local_connection_xml_references: HashMap<u16, LocalConnectionXmlReference<'gc>>,
     wire_reference_count: usize,
-    current_argument_index: usize,
 }
 
 #[derive(Clone, Copy)]
 struct LocalConnectionXmlReference<'gc> {
-    argument_index: usize,
     value: Value<'gc>,
     containing_value: Option<Value<'gc>>,
 }
@@ -73,16 +71,11 @@ impl<'gc> Amf0ReferenceCache<'gc> {
             self.local_connection_xml_references.insert(
                 index,
                 LocalConnectionXmlReference {
-                    argument_index: self.current_argument_index,
                     value,
                     containing_value,
                 },
             );
         }
-    }
-
-    pub(crate) fn set_current_argument_index(&mut self, index: usize) {
-        self.current_argument_index = index;
     }
 
     fn get(&self, reference: Reference) -> Option<Value<'gc>> {
@@ -284,22 +277,15 @@ pub(super) fn deserialize_value_inner<'gc>(
                 deserialization_context,
                 DeserializationContext::LocalConnection
             ) {
-                if let Some(xml_reference) =
-                    reference_cache.local_connection_xml_reference(*reference)
+                // XML does not occupy a receive-cache slot, so nested references
+                // to XML slots fall through to the shifted ordinary lookup below.
+                if matches!(frame.location, DeserializationLocation::TopLevel)
+                    && let Some(xml_reference) =
+                        reference_cache.local_connection_xml_reference(*reference)
                 {
-                    if xml_reference.argument_index == reference_cache.current_argument_index {
-                        return Value::Undefined;
-                    }
-
-                    return match frame.location {
-                        DeserializationLocation::TopLevel => xml_reference
-                            .containing_value
-                            .unwrap_or(xml_reference.value),
-                        DeserializationLocation::ArrayElement
-                        | DeserializationLocation::ObjectProperty => {
-                            frame.containing_value.unwrap_or(Value::Undefined)
-                        }
-                    };
+                    return xml_reference
+                        .containing_value
+                        .unwrap_or(xml_reference.value);
                 }
 
                 // Flash creates a distinct Date instance for each reference.

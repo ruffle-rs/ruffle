@@ -114,8 +114,7 @@ impl<'gc> LocalConnection<'gc> {
         let mut args = Vec::with_capacity(amf_arguments.len());
         let mut deferred_dates = Vec::new();
         let mut reference_cache = Amf0ReferenceCache::default();
-        for (argument_index, arg) in amf_arguments.iter().enumerate().rev() {
-            reference_cache.set_current_argument_index(argument_index);
+        for arg in amf_arguments.iter().rev() {
             args.push(deserialize_local_connection_value(
                 &mut activation,
                 arg,
