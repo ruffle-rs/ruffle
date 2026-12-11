@@ -50,3 +50,9 @@ red entry 1 throws:
   valueOf red[1] throws
   caught: thrown by red[1]
   color: 0x00000000
+red entry 0 changes entry 1, pixel 0x010000: 0x220000
+red entry 0 shortens the array, pixel 0x010000: 0x000000
+red entry 0 adds entry 1, pixel 0x010000: 0x000000
+red entry 0 adds green entry 0, pixel 0x000000: 0x002200
+dynamic subclass with a hole at 1, pixel 0x010000: 0x770000
+red entry 0 shortens the array, pixel 0x010000: 0x770000
