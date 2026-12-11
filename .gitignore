@@ -19,3 +19,7 @@ RECOVER_*.fla
 
 # A developers local Flash Player harness config
 .flash_players.toml
+
+# Optional contributor-local agent instructions and configuration
+/.agents/
+/AGENTS.md
