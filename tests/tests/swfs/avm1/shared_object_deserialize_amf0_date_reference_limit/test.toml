@@ -1,0 +1,18 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+# This produces AMF0DateReferenceLimit.sol, it is not tested itself
+[[compilers]]
+type = "Rascal"
+target = "generate.swf"
+scripts = ["generate.as"]
+swf_version = 8
+
+[shared_objects."localhost//AMF0DateReferenceLimit"]
+load = "AMF0DateReferenceLimit"
+expected = "AMF0DateReferenceLimit"

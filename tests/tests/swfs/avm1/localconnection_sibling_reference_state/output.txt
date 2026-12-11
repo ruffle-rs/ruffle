@@ -1,0 +1,6 @@
+Connected: true
+First type: object
+Second type: object
+Exactly one sibling reference is undefined: false
+First and second are equivalent: false
+Surviving Date: 1672531200000
