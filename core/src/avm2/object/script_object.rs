@@ -110,7 +110,7 @@ impl<'gc> ScriptObject<'gc> {
     /// to do something low-level, weird or lazily initialize the object.
     /// You shouldn't let scripts observe this weirdness.
     ///
-    /// The proper way to create a normal empty ScriptObject (AS "Object") is to call
+    /// The proper way to create a normal empty `ScriptObject` (AS "Object") is to call
     /// `ScriptObject::new_object(activation.context)`.
     ///
     /// Calling `custom_object(mc, object_class, object_class.prototype()` is
@@ -173,7 +173,7 @@ impl<'gc> ScriptObjectData<'gc> {
 pub struct ScriptObjectWrapper<'gc>(pub Gc<'gc, ScriptObjectData<'gc>>);
 
 impl<'gc> ScriptObjectWrapper<'gc> {
-    /// Retrieve the values stored directly on this ScriptObjectData.
+    /// Retrieve the values stored directly on this `ScriptObjectData`.
     pub fn values(&self) -> Ref<'_, DynamicMap<DynamicKey<'gc>, Value<'gc>>> {
         self.0.values.borrow()
     }

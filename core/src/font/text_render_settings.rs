@@ -20,7 +20,7 @@ pub enum TextRenderSettings {
 
     /// This text should render with the advanced rendering engine.
     /// Set via "Anti-alias for readability" in the Flash IDE.
-    /// The parameters are set via the CSMTextSettings SWF tag.
+    /// The parameters are set via the `CSMTextSettings` SWF tag.
     /// Ruffle does not support this currently, but this also affects
     /// hit-testing behavior.
     Advanced {

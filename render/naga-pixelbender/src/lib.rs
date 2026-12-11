@@ -69,7 +69,7 @@ pub struct ShaderBuilder<'a> {
     // update the components specified in the destination write mask
     float_registers: Vec<Option<Handle<Expression>>>,
 
-    /// Like float_registers but with vec4i
+    /// Like `float_registers` but with vec4i
     int_registers: Vec<Option<Handle<Expression>>>,
 
     // A stack of if/else blocks, using to push statements
@@ -77,10 +77,10 @@ pub struct ShaderBuilder<'a> {
     blocks: Vec<BlockStackEntry>,
 }
 
-/// Handles 'if' and 'else' blocks in PixelBender bytecode.
-/// When we encounter an 'OpIf' opcode, we push an `IfElse` entry onto the block stack.
+/// Handles 'if' and 'else' blocks in `PixelBender` bytecode.
+/// When we encounter an '`OpIf`' opcode, we push an `IfElse` entry onto the block stack.
 /// Any subsequent opcodes will be added to the `after_if` block.
-/// When we encounter an 'OpElse' opcode, we switch to adding opcodes to the `after_else` block
+/// When we encounter an '`OpElse`' opcode, we switch to adding opcodes to the `after_else` block
 /// by setting `in_after_if` to false.
 /// When we encounter an `OpEndIf` opcode, we pop our `IfElse` entry from the stack, and emit
 /// a `Statement::If` with the `after_if` and `after_else` blocks.
@@ -1654,14 +1654,14 @@ impl ShaderBuilder<'_> {
     /// on them. This removes the need to check for scalar vs vector everywhere.
     ///
     /// However, some operations
-    /// will give a different result if we pad out to a vec4 (e.g. Sqrt, Equal, DotProduct).
+    /// will give a different result if we pad out to a vec4 (e.g. Sqrt, Equal, `DotProduct`).
     /// For these operations, we work with the original un-padded register load (possibly a scalar).
     /// To simplify the rest of the code, we then pad the *result* to a vec4, which allows the dest
     /// writing code to operate on a vector component-wise, and not worry about scalar vs vector.
     /// (the dest mask ensures that the padding is not written).
     ///
     /// This function pads out a result to a vec4 if it was a scalar. We leave other vector
-    /// types (e.g. vec3) unmodified, since they can still be used with AccessIndex
+    /// types (e.g. vec3) unmodified, since they can still be used with `AccessIndex`
     fn pad_result(&mut self, result: Handle<Expression>, is_scalar: bool) -> Handle<Expression> {
         if is_scalar {
             self.evaluate_expr(Expression::Splat {

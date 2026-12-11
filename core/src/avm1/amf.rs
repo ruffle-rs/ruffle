@@ -31,7 +31,7 @@ impl<'gc> Amf0ReferenceCache<'gc> {
     }
 }
 
-/// AMF0 serializes an object as a TypedObject if its constructor has a class
+/// AMF0 serializes an object as a `TypedObject` if its constructor has a class
 /// name registered through `Object.registerClass`; otherwise it serializes it as
 /// an anonymous object. The registered name is written as the AMF0 class name.
 /// Flash determines this name by resolving the object's constructor, avoiding
@@ -133,7 +133,7 @@ fn serialize_with_context<'gc>(
     }
 }
 
-/// Serialize an Object in NetConnection or LocalConnection.
+/// Serialize an Object in `NetConnection` or `LocalConnection`.
 fn serialize_object_properties<'gc>(
     activation: &mut Activation<'_, 'gc>,
     object: Object<'gc>,
@@ -152,7 +152,7 @@ fn serialize_object_properties<'gc>(
     w.commit_lso("root").into_iter().collect()
 }
 
-/// Parse a numeric array key the way Flash's NetConnection AMF serializer does.
+/// Parse a numeric array key the way Flash's `NetConnection` AMF serializer does.
 /// Leading zeroes are accepted, but leading plus signs, whitespace, and negative
 /// values remain associative property names.
 fn net_connection_array_index(name: &str) -> Option<u32> {
@@ -220,7 +220,7 @@ fn serialize_array<'gc>(
     }
 }
 
-/// Determine whether a LocalConnection array needs ECMA encoding to preserve
+/// Determine whether a `LocalConnection` array needs ECMA encoding to preserve
 /// entries that would otherwise be indistinguishable from holes in a strict array.
 fn array_requires_ecma_encoding<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -272,11 +272,11 @@ fn serialize_array_element<'gc>(
 /// The context determines both array representation and XML reference handling.
 #[derive(Clone, Copy)]
 pub(crate) enum SerializationContext {
-    /// SharedObject LSO serialization.
+    /// `SharedObject` LSO serialization.
     SharedObject,
-    /// LocalConnection message serialization.
+    /// `LocalConnection` message serialization.
     LocalConnection,
-    /// NetConnection remoting serialization.
+    /// `NetConnection` remoting serialization.
     NetConnection,
 }
 
@@ -362,7 +362,7 @@ fn serialize_array_element_to_writer<'gc>(
     }
 }
 
-/// Helper to serialize a specific value into the ObjWriter cache architecture.
+/// Helper to serialize a specific value into the `ObjWriter` cache architecture.
 fn serialize_value_to_writer<'gc>(
     activation: &mut Activation<'_, 'gc>,
     name: &str,
@@ -513,7 +513,7 @@ pub(crate) fn recursive_serialize<'gc>(
     }
 }
 
-/// Deserialize an AmfValue to a Value, using AMF remoting reference-table semantics.
+/// Deserialize an `AmfValue` to a Value, using AMF remoting reference-table semantics.
 pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
@@ -530,7 +530,7 @@ pub fn deserialize_value<'gc>(
 }
 
 /// Deserialize an LSO value, where XML values do not occupy reference-table slots.
-/// Used by SharedObject deserialization.
+/// Used by `SharedObject` deserialization.
 pub(crate) fn deserialize_lso_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
@@ -546,7 +546,7 @@ pub(crate) fn deserialize_lso_value<'gc>(
     )
 }
 
-/// Deserialize a LocalConnection LSO value, applying LocalConnection-specific class behavior.
+/// Deserialize a `LocalConnection` LSO value, applying LocalConnection-specific class behavior.
 fn deserialize_local_connection_lso_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
@@ -751,7 +751,7 @@ fn count_amf0_references(value: &AmfValue) -> usize {
     }
 }
 
-/// Create a LocalConnection reference table containing the top-level argument
+/// Create a `LocalConnection` reference table containing the top-level argument
 /// and placeholders for objects in earlier properties. Those earlier objects
 /// keep their wire indices, but Flash does not preserve their identity when a
 /// later property refers to them.
@@ -767,7 +767,7 @@ fn local_connection_reference_cache(
     reference_cache
 }
 
-/// Deserialize a LocalConnection argument. Reference indices are still counted
+/// Deserialize a `LocalConnection` argument. Reference indices are still counted
 /// across the argument, but values from earlier sibling properties are not
 /// carried into a later property's cache.
 pub(crate) fn deserialize_local_connection_value<'gc>(

@@ -15,7 +15,7 @@ pub enum TagData<'a> {
 
     /// The tag data was recognized but could not be parsed due to an error.
     ///
-    /// The error contained will never be EndOfData; this should only be used
+    /// The error contained will never be `EndOfData`; this should only be used
     /// to flag unparsable data within an otherwise complete tag.
     Invalid(Error),
 }
@@ -40,7 +40,7 @@ impl<'a> Tag<'a> {
     /// Errors can be reported in one of two ways. If the header cannot be read
     /// then this function returns the error normally. However, if the header
     /// can be read, but the data inside the tag is corrupt, then a
-    /// TagData::Invalid will be returned with the inner error. EndOfData will
+    /// `TagData::Invalid` will be returned with the inner error. `EndOfData` will
     /// always be reported as a normal error and not as an invalid tag.
     ///
     /// In the event of an invalid header or end-of-data error, the reader

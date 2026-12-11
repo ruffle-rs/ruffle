@@ -249,7 +249,7 @@ impl FontType {
 #[derive(Debug, Clone, Copy)]
 pub struct FontMetrics {
     /// The scaling applied to the font height to render at the proper size.
-    /// This depends on the DefineFont tag version.
+    /// This depends on the `DefineFont` tag version.
     pub scale: f32,
 
     /// The distance from the top of each glyph to the baseline of the font, in

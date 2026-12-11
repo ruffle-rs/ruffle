@@ -13,7 +13,7 @@ use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::{Ref, RefCell, RefMut};
 
-/// A class instance allocator that allocates ByteArray objects.
+/// A class instance allocator that allocates `ByteArray` objects.
 pub fn byte_array_allocator<'gc>(
     class: ClassObject<'gc>,
     activation: &mut Activation<'_, 'gc>,

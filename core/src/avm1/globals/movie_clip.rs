@@ -1,4 +1,4 @@
-//! MovieClip prototype
+//! `MovieClip` prototype
 
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
@@ -942,7 +942,7 @@ fn duplicate_movie_clip<'gc>(
 /// Clone the given display object with `CloneSprite` semantics.
 ///
 /// It can be inferred from the docs that `duplicateMovieClip()` works only
-/// with MovieClips, but that's not the case.  It works with all display
+/// with `MovieClips`, but that's not the case.  It works with all display
 /// objects (including buttons and text).
 pub fn clone_sprite<'gc>(
     sprite: DisplayObject<'gc>,

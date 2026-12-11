@@ -25,8 +25,8 @@ use swf::{BlendMode, ColorTransform, Fixed8, Rectangle, Twips};
 
 mod copy_on_cpu;
 
-/// AVM1 and AVM2 have a shared set of operations they can perform on BitmapDatas.
-/// Instead of directly manipulating the BitmapData in each place, they should call
+/// AVM1 and AVM2 have a shared set of operations they can perform on `BitmapDatas`.
+/// Instead of directly manipulating the `BitmapData` in each place, they should call
 /// a shared method here which will do it.
 ///
 /// This will allow us to be able to optimise the implementations and share the
@@ -746,7 +746,7 @@ pub fn palette_map<'gc>(
     write.set_cpu_dirty(mc, dest_region);
 }
 
-/// Compare two BitmapData objects.
+/// Compare two `BitmapData` objects.
 /// Returns `None` if the bitmaps are equivalent.
 pub fn compare<'gc>(
     mc: &Mutation<'gc>,
@@ -1744,7 +1744,7 @@ pub fn pixel_dissolve<'gc>(
     ///
     /// # Arguments
     ///
-    /// * `raw_permutation_index` - Must obey '0 <= permutation_raw_index < permutation_length`.
+    /// * `raw_permutation_index` - Must obey `0 <= raw_permutation_index < permutation_length`.
     /// * `feistel_block_size` - See `get_feistel_block_size()`.
     fn pixel_dissolve_raw_to_feistel_index(
         raw_permutation_index: u32,

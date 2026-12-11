@@ -12,8 +12,8 @@ use std::ops::RangeFrom;
 /// It is expected that the AS signature is correct and you only operate on values defined from it.
 /// These values will be `expect()`ed to exist, and any method here will panic if they're missing.
 ///
-/// The rules for ActionScript type coercion may be surprising. Here is a table mapping
-/// ParametersExt functions to the corresponding ActionScript types:
+/// The rules for `ActionScript` type coercion may be surprising. Here is a table mapping
+/// `ParametersExt` functions to the corresponding `ActionScript` types:
 ///
 /// `ParametersExt::get_value`: All parameter types work
 /// `ParametersExt::get_f64`: `Number`, `int`, or `uint` type
@@ -44,7 +44,7 @@ pub trait ParametersExt<'gc> {
     /// Gets the value at the given index as an Object. It is expected that the
     /// value is either Object or Null.
     ///
-    /// If the value is null, a TypeError 2007 is raised.
+    /// If the value is null, a `TypeError` 2007 is raised.
     fn get_object(
         &self,
         activation: &mut Activation<'_, 'gc>,
@@ -67,10 +67,10 @@ pub trait ParametersExt<'gc> {
         }
     }
 
-    /// Gets the value at the given index as a FunctionObject. It is expected
-    /// that the value is either FunctionObject or Null.
+    /// Gets the value at the given index as a `FunctionObject`. It is expected
+    /// that the value is either `FunctionObject` or Null.
     ///
-    /// If the value is null, a TypeError 2007 is raised.
+    /// If the value is null, a `TypeError` 2007 is raised.
     fn get_function(
         &self,
         activation: &mut Activation<'_, 'gc>,
@@ -81,8 +81,8 @@ pub trait ParametersExt<'gc> {
             .ok_or_else(|| make_error_2007(activation, name))
     }
 
-    /// Gets the value at the given index as an FunctionObject. It is expected
-    /// that the value is either FunctionObject or Null.
+    /// Gets the value at the given index as an `FunctionObject`. It is expected
+    /// that the value is either `FunctionObject` or Null.
     ///
     /// If the value is null, None is returned.
     fn try_get_function(&self, index: usize) -> Option<FunctionObject<'gc>> {
@@ -140,7 +140,7 @@ pub trait ParametersExt<'gc> {
         self.try_get_string(index).unwrap_or_else(|| istr!("null"))
     }
 
-    /// Like `try_get_string`, but throws TypeError 2007 for null values instead
+    /// Like `try_get_string`, but throws `TypeError` 2007 for null values instead
     /// of returning `None`.
     fn get_string_non_null(
         &self,

@@ -18,7 +18,7 @@ macro_rules! define_fixed {
         from_int($($from_type:path),*),
         into_float($($into_type:path),*)
     ) => {
-        /// A signed fixed-point value with $frac_bits bits.
+        /// A signed fixed-point value with $`frac_bits` bits.
         #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
         pub struct $type_name($underlying_type);
 
@@ -123,7 +123,7 @@ macro_rules! define_fixed {
             }
 
             /// Wrapping (modular) negation. Computes -self, wrapping around at the boundary of the type.
-            /// -Self::MIN is the only case where wrapping occurs.
+            /// -`Self::MIN` is the only case where wrapping occurs.
             #[inline]
             #[must_use]
             pub const fn wrapping_neg(self) -> Self {

@@ -5,6 +5,7 @@
 #[allow(nonstandard_style)]
 #[allow(dead_code)]
 #[allow(unsafe_op_in_unsafe_fn)]
+#[allow(clippy::doc_markdown)]
 mod openh264_sys;
 
 #[cfg(feature = "openh264")]

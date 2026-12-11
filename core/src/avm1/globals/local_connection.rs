@@ -1,4 +1,4 @@
-//! LocalConnection class
+//! `LocalConnection` class
 
 use crate::avm1::activation::Activation;
 use crate::avm1::amf::{deserialize_local_connection_value, serialize_local_connection};

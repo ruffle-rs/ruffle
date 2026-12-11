@@ -775,14 +775,14 @@ where
     Ok(!options.contains(SortOptions::UNIQUE_SORT) || unique_sort_satisfied)
 }
 
-/// A port of the avmplus QuickSort implementation.
+/// A port of the avmplus `QuickSort` implementation.
 ///
 /// This differs from Rust's `slice::sort` in the following way:
 /// - the comparison function is faillible and can return an error, short-circuiting the sort;
 /// - the comparison function isn't required to define a valid total order: in such cases, the sort
 ///   will permute the slice arbitrarily, but won't return an error.
 ///
-/// Original code: https://github.com/adobe/avmplus/blob/master/core/ArrayClass.cpp#L637
+/// Original code: <https://github.com/adobe/avmplus/blob/master/core/ArrayClass.cpp#L637>
 ///
 /// NOTE: this is `pub(super)` so it can be called by `vector::sort`.
 pub(super) fn qsort<T, E>(
@@ -1165,7 +1165,7 @@ fn extract_field_names<'gc>(
     }
 }
 
-/// Given a value, extract its array values and coerce them to SortOptions.
+/// Given a value, extract its array values and coerce them to `SortOptions`.
 ///
 /// If the value is not an array, it will be returned as if it was present in a
 /// one-element array containing itself. This is intended for use with parsing

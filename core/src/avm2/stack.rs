@@ -10,7 +10,7 @@ use std::cell::Cell;
 const PREALLOCATED_STACK_SIZE: usize = 200000;
 
 /// The global, preallocated value stack. This has little use directly due to
-/// the way AVM2 works; to do anything with it, an StackFrame must be
+/// the way AVM2 works; to do anything with it, an `StackFrame` must be
 /// obtained first through the `get_stack_slice` method.
 ///
 /// We use this instead of a `Vec<Value>` to allow for obtaining "mutable" (via
@@ -171,7 +171,7 @@ impl<'a, 'gc> StackFrame<'a, 'gc> {
         self.stack_pointer.get()
     }
 
-    /// Move out of this StackFrame, leaving it empty and creating a new StackFrame
+    /// Move out of this `StackFrame`, leaving it empty and creating a new `StackFrame`
     /// that points to the same data as this one.
     pub fn take(&mut self) -> Self {
         let new_frame = Self {

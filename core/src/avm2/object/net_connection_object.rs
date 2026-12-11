@@ -1,4 +1,4 @@
-//! Object representation for NetConnection
+//! Object representation for `NetConnection`
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;

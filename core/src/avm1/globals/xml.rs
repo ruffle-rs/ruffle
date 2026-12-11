@@ -117,7 +117,7 @@ impl<'gc> Xml<'gc> {
         self.0.xml_decl.get()
     }
 
-    /// Retrieve the first DocType node in the document.
+    /// Retrieve the first `DocType` node in the document.
     fn doctype(self) -> Option<AvmString<'gc>> {
         self.0.doctype.get()
     }

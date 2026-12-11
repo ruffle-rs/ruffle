@@ -1,4 +1,4 @@
-//! NetStream implementation
+//! `NetStream` implementation
 
 use crate::avm1::{
     Activation as Avm1Activation, ActivationIdentifier as Avm1ActivationIdentifier,
@@ -73,7 +73,7 @@ impl From<SubstreamError> for NetstreamError {
 pub struct StreamManager<'gc> {
     /// List of streams that need tick processing.
     ///
-    /// This is not the total list of all created NetStreams; only the ones
+    /// This is not the total list of all created `NetStreams`; only the ones
     /// that have been configured to play media.
     ///
     /// A stream becomes active if it is either playing streaming media or is
@@ -272,7 +272,7 @@ pub struct NetStreamData<'gc> {
     /// The URL of the requested FLV if one exists.
     url: RefCell<Option<String>>,
 
-    /// The MovieClip this `NetStream` is attached to.
+    /// The `MovieClip` this `NetStream` is attached to.
     attached_to: Lock<Option<MovieClip<'gc>>>,
 
     /// True if the stream should play when ticked.
@@ -585,7 +585,7 @@ impl<'gc> NetStream<'gc> {
         }
     }
 
-    /// Start playing media from this NetStream.
+    /// Start playing media from this `NetStream`.
     ///
     /// If `name` is specified, this will also trigger streaming download of
     /// the given resource. Otherwise, the stream will play whatever data is

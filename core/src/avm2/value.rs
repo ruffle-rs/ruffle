@@ -686,7 +686,7 @@ impl<'gc> Value<'gc> {
     /// a `TypeError` will be raised.
     ///
     /// Primitive conversions occur according to ECMA-262 3rd Edition's
-    /// ToPrimitive algorithm which appears to match AVM2.
+    /// `ToPrimitive` algorithm which appears to match AVM2.
     pub fn coerce_to_primitive(
         &self,
         hint: Option<Hint>,
@@ -741,11 +741,11 @@ impl<'gc> Value<'gc> {
     /// Coerce the value to a floating-point number.
     ///
     /// This function returns the resulting floating-point directly; or a
-    /// TypeError if the value is an `Object` that cannot be converted to a
+    /// `TypeError` if the value is an `Object` that cannot be converted to a
     /// primitive value.
     ///
     /// Numerical conversions occur according to ECMA-262 3rd Edition's
-    /// ToNumber algorithm which appears to match AVM2.
+    /// `ToNumber` algorithm which appears to match AVM2.
     ///
     /// This function can be very hot in physics code, so we inline a fast-path
     /// for `Value::Number` and `Value::Integer`, and fall back to a non-inlined
@@ -788,11 +788,11 @@ impl<'gc> Value<'gc> {
 
     /// Coerce the value to a 32-bit unsigned integer.
     ///
-    /// This function returns the resulting u32 directly; or a TypeError if the
+    /// This function returns the resulting u32 directly; or a `TypeError` if the
     /// value is an `Object` that cannot be converted to a primitive value.
     ///
     /// Numerical conversions occur according to ECMA-262 3rd Edition's
-    /// ToUint32 algorithm which appears to match AVM2.
+    /// `ToUint32` algorithm which appears to match AVM2.
     ///
     /// This function can be very hot, so we inline a fast-path for
     /// `Value::Integer` and fall back to a non-inlined slow path handling the
@@ -827,11 +827,11 @@ impl<'gc> Value<'gc> {
 
     /// Coerce the value to a 32-bit signed integer.
     ///
-    /// This function returns the resulting i32 directly; or a TypeError if the
+    /// This function returns the resulting i32 directly; or a `TypeError` if the
     /// value is an `Object` that cannot be converted to a primitive value.
     ///
     /// Numerical conversions occur according to ECMA-262 3rd Edition's
-    /// ToInt32 algorithm which appears to match AVM2.
+    /// `ToInt32` algorithm which appears to match AVM2.
     ///
     /// This function can be very hot, so we inline a fast-path for
     /// `Value::Integer` and fall back to a non-inlined slow path handling the
@@ -866,11 +866,11 @@ impl<'gc> Value<'gc> {
 
     /// Coerce the value to a String.
     ///
-    /// This function returns the resulting String directly; or a TypeError if
+    /// This function returns the resulting String directly; or a `TypeError` if
     /// the value is an `Object` that cannot be converted to a primitive value.
     ///
     /// String conversions generally occur according to ECMA-262 3rd Edition's
-    /// ToString algorithm. The conversion of numbers to strings appears to be
+    /// `ToString` algorithm. The conversion of numbers to strings appears to be
     /// somewhat underspecified; there are several formatting modes which
     /// change at specific digit count cutoffs, but the spec allows
     /// implementations to limit how much precision is displayed on coerced
@@ -1031,7 +1031,7 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    /// Same as get_property, but constructs a public Multiname for you.
+    /// Same as `get_property`, but constructs a public Multiname for you.
     pub fn get_public_property(
         &self,
         name: impl Into<AvmString<'gc>>,
@@ -1115,7 +1115,7 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    /// Same as set_property, but constructs a public Multiname for you.
+    /// Same as `set_property`, but constructs a public Multiname for you.
     pub fn set_public_property(
         &self,
         name: AvmString<'gc>,
@@ -1251,7 +1251,7 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    /// Same as call_property, but constructs a public Multiname for you.
+    /// Same as `call_property`, but constructs a public Multiname for you.
     pub fn call_public_property(
         &self,
         name: AvmString<'gc>,
@@ -1486,7 +1486,7 @@ impl<'gc> Value<'gc> {
 
     /// Unwrap the value's object, if present, and report an error
     /// if the value is not a callable object (class or function). Otherwise,
-    /// call the ClassObject or FunctionObject.
+    /// call the `ClassObject` or `FunctionObject`.
     ///
     /// The `name` parameter allows inclusion of the name used to look up the
     /// callable in the resulting error, if provided.

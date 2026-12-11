@@ -37,7 +37,7 @@ pub enum OpenH264Error {
     VersionMismatchError(OpenH264Version, OpenH264Version),
 }
 
-/// OpenH264 codec representation.
+/// `OpenH264` codec representation.
 pub struct OpenH264Codec {
     openh264: Rc<OpenH264>,
 }
@@ -45,7 +45,7 @@ pub struct OpenH264Codec {
 impl OpenH264Codec {
     const VERSION: OpenH264Version = OpenH264Version(2, 7, 0);
 
-    /// Returns the OpenH264 library data for the current platform.
+    /// Returns the `OpenH264` library data for the current platform.
     fn get_data() -> Result<OpenH264Data, Box<dyn std::error::Error>> {
         const OS: &str = std::env::consts::OS;
         const ARCH: &str = std::env::consts::ARCH;
@@ -104,7 +104,7 @@ impl OpenH264Codec {
         })
     }
 
-    /// Downloads the OpenH264 library if it doesn't exist yet, and verifies its SHA256 hash.
+    /// Downloads the `OpenH264` library if it doesn't exist yet, and verifies its SHA256 hash.
     fn fetch_and_verify(
         openh264_data: &OpenH264Data,
         directory: &Path,
@@ -158,7 +158,7 @@ impl OpenH264Codec {
         Ok(filepath)
     }
 
-    /// Loads an existing OpenH264 library from the given path.
+    /// Loads an existing `OpenH264` library from the given path.
     fn load_existing<P>(filename: P) -> Result<Self, OpenH264Error>
     where
         P: AsRef<::std::ffi::OsStr>,
@@ -177,7 +177,7 @@ impl OpenH264Codec {
         })
     }
 
-    /// Loads the OpenH264 library - first trying one installed on the system (on supported platforms),
+    /// Loads the `OpenH264` library - first trying one installed on the system (on supported platforms),
     /// then falling back to a local file in `directory`, downloading it into there if necessary.
     pub fn load(directory: &Path) -> Result<Self, Box<dyn std::error::Error>> {
         let openh264_data = Self::get_data()?;

@@ -1,4 +1,4 @@
-//! RegExp Structure
+//! `RegExp` Structure
 
 use std::borrow::Cow;
 use std::num::NonZero;
@@ -152,7 +152,7 @@ impl<'gc> RegExp<'gc> {
         }
     }
 
-    /// Helper for replace_string. Evaluates the special $-sequences
+    /// Helper for `replace_string`. Evaluates the special $-sequences
     /// in `replacement`.
     fn effective_replacement<'a>(
         replacement: &'a AvmString<'gc>,

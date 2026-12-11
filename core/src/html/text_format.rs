@@ -1337,8 +1337,8 @@ impl FormatSpans {
 
     /// Retrieve the range of spans that encompass the text range [from, to).
     ///
-    /// The range returned by this function is the clopen set [span_from,
-    /// span_to) ready to be sliced as `&spans[span_from..span_to]`.
+    /// The range returned by this function is the clopen set [`span_from`,
+    /// `span_to`) ready to be sliced as `&spans[span_from..span_to]`.
     ///
     /// The boundaries yielded by this function may extend beyond the text
     /// range, but will always at least encompass all of the text. To get an

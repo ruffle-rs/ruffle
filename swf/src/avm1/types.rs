@@ -225,7 +225,7 @@ impl GetUrl2 {
         self.0.contains(GetUrlFlags::LOAD_TARGET)
     }
 
-    /// Whether this action will load variables into an ActionScript object.
+    /// Whether this action will load variables into an `ActionScript` object.
     #[inline]
     pub fn is_load_vars(&self) -> bool {
         self.0.contains(GetUrlFlags::LOAD_VARIABLES)

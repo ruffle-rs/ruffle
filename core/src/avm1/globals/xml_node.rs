@@ -1,4 +1,4 @@
-//! XMLNode class
+//! `XMLNode` class
 
 use ruffle_macros::istr;
 
@@ -42,7 +42,7 @@ pub fn create_class<'gc>(
     class
 }
 
-/// XMLNode constructor
+/// `XMLNode` constructor
 fn constructor<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Object<'gc>,

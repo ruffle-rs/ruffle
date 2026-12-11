@@ -47,7 +47,7 @@ macro_rules! method {
     };
 }
 
-/// Defined on each new TextFormat by the constructor, see
+/// Defined on each new `TextFormat` by the constructor, see
 /// `define_instance_properties`.
 const INSTANCE_DECLS: StaticDeclarations = declare_static_properties! {
     "getTextExtent" => method(method!(get_text_extent));
@@ -657,17 +657,17 @@ fn constructor<'gc>(
     Ok(this.into())
 }
 
-/// Defines `getTextExtent` on `object`, a newly created TextFormat.
+/// Defines `getTextExtent` on `object`, a newly created `TextFormat`.
 ///
-/// Flash Player doesn't define it on the prototype, but on every TextFormat,
+/// Flash Player doesn't define it on the prototype, but on every `TextFormat`,
 /// as an ordinary property, with a new function object each time.
 pub fn define_instance_properties<'gc>(activation: &mut Activation<'_, 'gc>, object: Object<'gc>) {
     let mut context = DeclContext::from_activation(activation);
     context.define_properties_on(object, INSTANCE_DECLS(&context));
 }
 
-/// Defines the properties of TextFormat on `proto`, the prototype of a newly
-/// created TextFormat.
+/// Defines the properties of `TextFormat` on `proto`, the prototype of a newly
+/// created `TextFormat`.
 ///
 /// See [`property_decl::define_lazy_proto_properties`].
 pub fn define_lazy_proto_properties<'gc>(activation: &mut Activation<'_, 'gc>, proto: Object<'gc>) {

@@ -58,7 +58,7 @@ impl<'gc> EventObject<'gc> {
     /// Create a bare Event instance while skipping the usual `construct()` pipeline.
     /// It's just slightly faster and doesn't require an Activation.
     /// This is equivalent to
-    /// classes.event.construct(activation, &[event_type, false, false])
+    /// classes.event.construct(activation, &[`event_type`, false, false])
     pub fn bare_default_event(
         context: &mut UpdateContext<'gc>,
         event_type: &str,
@@ -68,7 +68,7 @@ impl<'gc> EventObject<'gc> {
 
     /// Create a bare Event instance while skipping the usual `construct()` pipeline.
     /// It's just slightly faster and doesn't require an Activation.
-    /// Note that if you need an Event subclass, you need to construct it via .construct().
+    /// Note that if you need an Event subclass, you need to construct it via .`construct()`.
     pub fn bare_event(
         context: &mut UpdateContext<'gc>,
         event_type: &str,
