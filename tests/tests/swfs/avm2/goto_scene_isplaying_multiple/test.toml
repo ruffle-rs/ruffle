@@ -1,0 +1,7 @@
+num_ticks = 112
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf"
+source = "test.swfasm"

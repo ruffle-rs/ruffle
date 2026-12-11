@@ -1,0 +1,6 @@
+tick 1: frame 1, isPlaying: false
+gotoAndPlay("missing") threw 2109
+after gotoAndPlay("missing"): frame 1, isPlaying: false
+tick 2: frame 1, isPlaying: false
+tick 3: frame 1, isPlaying: false
+Done

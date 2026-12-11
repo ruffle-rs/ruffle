@@ -1,0 +1,79 @@
+Test frame2
+gotoAndStop_P: currentFrame = 2, isPlaying = true -> currentFrame = 5, isPlaying = false
+gotoAndStop_S: currentFrame = 2, isPlaying = false -> currentFrame = 5, isPlaying = false
+gotoAndPlay_P: currentFrame = 2, isPlaying = true -> currentFrame = 5, isPlaying = true
+gotoAndPlay_S: currentFrame = 2, isPlaying = false -> currentFrame = 5, isPlaying = true
+nextFrame_P: currentFrame = 2, isPlaying = true -> currentFrame = 3, isPlaying = false
+nextFrame_S: currentFrame = 2, isPlaying = false -> currentFrame = 3, isPlaying = false
+prevFrame_P: currentFrame = 2, isPlaying = true -> currentFrame = 1, isPlaying = false
+prevFrame_S: currentFrame = 2, isPlaying = false -> currentFrame = 1, isPlaying = false
+play_P: currentFrame = 2, isPlaying = true -> currentFrame = 2, isPlaying = true
+play_S: currentFrame = 2, isPlaying = false -> currentFrame = 2, isPlaying = true
+stop_P: currentFrame = 2, isPlaying = true -> currentFrame = 2, isPlaying = false
+stop_S: currentFrame = 2, isPlaying = false -> currentFrame = 2, isPlaying = false
+-- exitFrame
+  gotoAndStop_P: currentFrame = 5, isPlaying = false
+  gotoAndStop_S: currentFrame = 5, isPlaying = false
+  gotoAndPlay_P: currentFrame = 5, isPlaying = true
+  gotoAndPlay_S: currentFrame = 5, isPlaying = true
+  nextFrame_P: currentFrame = 3, isPlaying = false
+  nextFrame_S: currentFrame = 3, isPlaying = false
+  prevFrame_P: currentFrame = 1, isPlaying = false
+  prevFrame_S: currentFrame = 1, isPlaying = false
+  play_P: currentFrame = 2, isPlaying = true
+  play_S: currentFrame = 2, isPlaying = true
+  stop_P: currentFrame = 2, isPlaying = false
+  stop_S: currentFrame = 2, isPlaying = false
+-- enterFrame 3
+  gotoAndStop_P: currentFrame = 5, isPlaying = false
+  gotoAndStop_S: currentFrame = 5, isPlaying = false
+  gotoAndPlay_P: currentFrame = 1, isPlaying = true
+  gotoAndPlay_S: currentFrame = 1, isPlaying = true
+  nextFrame_P: currentFrame = 3, isPlaying = false
+  nextFrame_S: currentFrame = 3, isPlaying = false
+  prevFrame_P: currentFrame = 1, isPlaying = false
+  prevFrame_S: currentFrame = 1, isPlaying = false
+  play_P: currentFrame = 3, isPlaying = true
+  play_S: currentFrame = 3, isPlaying = true
+  stop_P: currentFrame = 2, isPlaying = false
+  stop_S: currentFrame = 2, isPlaying = false
+-- exitFrame
+  gotoAndStop_P: currentFrame = 5, isPlaying = false
+  gotoAndStop_S: currentFrame = 5, isPlaying = false
+  gotoAndPlay_P: currentFrame = 1, isPlaying = true
+  gotoAndPlay_S: currentFrame = 1, isPlaying = true
+  nextFrame_P: currentFrame = 3, isPlaying = false
+  nextFrame_S: currentFrame = 3, isPlaying = false
+  prevFrame_P: currentFrame = 1, isPlaying = false
+  prevFrame_S: currentFrame = 1, isPlaying = false
+  play_P: currentFrame = 3, isPlaying = true
+  play_S: currentFrame = 3, isPlaying = true
+  stop_P: currentFrame = 2, isPlaying = false
+  stop_S: currentFrame = 2, isPlaying = false
+-- enterFrame 4
+  gotoAndStop_P: currentFrame = 5, isPlaying = false
+  gotoAndStop_S: currentFrame = 5, isPlaying = false
+  gotoAndPlay_P: currentFrame = 2, isPlaying = true
+  gotoAndPlay_S: currentFrame = 2, isPlaying = true
+  nextFrame_P: currentFrame = 3, isPlaying = false
+  nextFrame_S: currentFrame = 3, isPlaying = false
+  prevFrame_P: currentFrame = 1, isPlaying = false
+  prevFrame_S: currentFrame = 1, isPlaying = false
+  play_P: currentFrame = 4, isPlaying = true
+  play_S: currentFrame = 4, isPlaying = true
+  stop_P: currentFrame = 2, isPlaying = false
+  stop_S: currentFrame = 2, isPlaying = false
+-- exitFrame
+  gotoAndStop_P: currentFrame = 5, isPlaying = false
+  gotoAndStop_S: currentFrame = 5, isPlaying = false
+  gotoAndPlay_P: currentFrame = 2, isPlaying = true
+  gotoAndPlay_S: currentFrame = 2, isPlaying = true
+  nextFrame_P: currentFrame = 3, isPlaying = false
+  nextFrame_S: currentFrame = 3, isPlaying = false
+  prevFrame_P: currentFrame = 1, isPlaying = false
+  prevFrame_S: currentFrame = 1, isPlaying = false
+  play_P: currentFrame = 4, isPlaying = true
+  play_S: currentFrame = 4, isPlaying = true
+  stop_P: currentFrame = 2, isPlaying = false
+  stop_S: currentFrame = 2, isPlaying = false
+Done
