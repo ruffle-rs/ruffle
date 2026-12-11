@@ -56,6 +56,30 @@ const F4V_AUDIO_LOOKAHEAD_MS: f64 = 150.0;
 /// MPEG-2 Audio).
 const F4V_OBJECT_TYPE_MPEG4_AUDIO: u8 = 0x40;
 
+/// The video codec of an F4V track's sample entry, if Ruffle can play it.
+fn f4v_video_codec(stsd: &re_mp4::StsdBoxContent) -> Option<VideoCodec> {
+    match stsd {
+        re_mp4::StsdBoxContent::Avc1(_) => Some(VideoCodec::H264),
+        _ => None,
+    }
+}
+
+/// The audio compression of an F4V track's sample entry, if Ruffle can play it.
+fn f4v_audio_compression(stsd: &re_mp4::StsdBoxContent) -> Option<AudioCompression> {
+    match stsd {
+        re_mp4::StsdBoxContent::Mp4a(mp4a)
+            if mp4a
+                .esds
+                .as_ref()
+                .map(|esds| esds.es_desc.dec_config.object_type_indication)
+                == Some(F4V_OBJECT_TYPE_MPEG4_AUDIO) =>
+        {
+            Some(AudioCompression::Aac)
+        }
+        _ => None,
+    }
+}
+
 #[derive(Debug, Error)]
 enum NetstreamError {
     #[error("Decoding failed because {0}")]
@@ -222,8 +246,14 @@ pub enum NetStreamType {
         /// ID of the video track being played (first one with a recognized codec, if any).
         video_track_id: Option<re_mp4::TrackId>,
 
+        /// Codec of the video track being played.
+        video_codec: Option<VideoCodec>,
+
         /// ID of the audio track being played (first one with a recognized codec, if any).
         audio_track_id: Option<re_mp4::TrackId>,
+
+        /// Compression of the audio track being played.
+        audio_compression: Option<AudioCompression>,
 
         /// The currently playing video track's stream instance.
         video_stream: Option<VideoStreamHandle>,
@@ -1041,7 +1071,9 @@ impl<'gc> NetStream<'gc> {
                 source.stream_type.replace(Some(NetStreamType::F4v {
                     context: None,
                     video_track_id: None,
+                    video_codec: None,
                     audio_track_id: None,
+                    audio_compression: None,
                     video_stream: None,
                     next_frame: 0,
                     next_audio_sample: 0,
@@ -1361,7 +1393,9 @@ impl<'gc> NetStream<'gc> {
         let Some(NetStreamType::F4v {
             context: media_context,
             video_track_id,
+            video_codec,
             audio_track_id,
+            audio_compression,
             ..
         }) = &mut *source.stream_type.borrow_mut()
         else {
@@ -1393,42 +1427,27 @@ impl<'gc> NetStream<'gc> {
 
             match re_mp4::Mp4::read_bytes(&buffer[..complete_boxes_len]) {
                 Ok(mp4) => {
+                    // Pick the tracks by their sample entry, which says what
+                    // the samples actually hold.
                     for (i, trak) in mp4.tracks().iter() {
-                        match trak.kind {
-                            Some(re_mp4::TrackKind::Video) if video_track_id.is_none() => {
-                                // Only pick video tracks with a codec Ruffle can decode (H.264/avc1).
-                                let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
-                                if matches!(stsd, re_mp4::StsdBoxContent::Avc1(_)) {
-                                    *video_track_id = Some(*i);
-                                } else {
-                                    tracing::warn!(
-                                        "F4V video track uses unsupported codec {:?}; only H.264 (avc1) is supported",
-                                        trak.codec_string(&mp4)
-                                    );
-                                }
+                        let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
+
+                        if let Some(codec) = f4v_video_codec(stsd) {
+                            if video_track_id.is_none() {
+                                *video_track_id = Some(*i);
+                                *video_codec = Some(codec);
                             }
-                            Some(re_mp4::TrackKind::Audio) if audio_track_id.is_none() => {
-                                // Only pick audio tracks with a codec Ruffle can decode (AAC),
-                                // and with the `esds` box the decoder is configured from.
-                                let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
-                                let object_type = match stsd {
-                                    re_mp4::StsdBoxContent::Mp4a(mp4a) => mp4a
-                                        .esds
-                                        .as_ref()
-                                        .map(|esds| esds.es_desc.dec_config.object_type_indication),
-                                    _ => None,
-                                };
-                                if object_type == Some(F4V_OBJECT_TYPE_MPEG4_AUDIO) {
-                                    *audio_track_id = Some(*i);
-                                } else {
-                                    tracing::warn!(
-                                        "F4V audio track uses an unsupported codec (codec string {:?}, MPEG-4 object type {:#04X?}); only AAC is supported",
-                                        trak.codec_string(&mp4),
-                                        object_type
-                                    );
-                                }
+                        } else if let Some(compression) = f4v_audio_compression(stsd) {
+                            if audio_track_id.is_none() {
+                                *audio_track_id = Some(*i);
+                                *audio_compression = Some(compression);
                             }
-                            _ => {}
+                        } else if !matches!(trak.kind, Some(re_mp4::TrackKind::Subtitle)) {
+                            tracing::warn!(
+                                "Ignoring F4V track {} with an unsupported sample entry: {:?}",
+                                i,
+                                trak.codec_string(&mp4)
+                            );
                         }
                     }
 
@@ -1461,19 +1480,27 @@ impl<'gc> NetStream<'gc> {
         let buffer = slice.data();
         // Copy out what we need without holding the borrow alive; the updated
         // `video_stream` and `next_frame` are written back at the end.
-        let (mp4, video_track_id, mut video_stream, mut next_frame) =
+        let (mp4, video_track_id, video_codec, mut video_stream, mut next_frame) =
             match &*source.stream_type.borrow() {
                 Some(NetStreamType::F4v {
                     context: Some(mp4),
                     video_track_id,
+                    video_codec,
                     video_stream,
                     next_frame,
                     ..
-                }) => (mp4.clone(), *video_track_id, *video_stream, *next_frame),
+                }) => (
+                    mp4.clone(),
+                    *video_track_id,
+                    *video_codec,
+                    *video_stream,
+                    *next_frame,
+                ),
                 _ => unreachable!(),
             };
 
-        let Some(vti) = video_track_id else {
+        // Both are set together when the track is selected.
+        let (Some(vti), Some(codec)) = (video_track_id, video_codec) else {
             return F4vTrackStatus::Exhausted;
         };
         // `vti` was taken from this same immutable `Rc<Mp4>` context's
@@ -1485,20 +1512,25 @@ impl<'gc> NetStream<'gc> {
             match context.video.register_video_stream(
                 1,
                 (trk.width, trk.height),
-                VideoCodec::H264,
+                codec,
                 VideoDeblocking::UseVideoPacketValue,
             ) {
                 Ok(new_handle) => {
                     video_stream = Some(new_handle);
-                    // The track was only selected as `video_track_id`
-                    // after confirming its sample description is `Avc1`,
-                    // for which `raw_codec_config` always returns `Some`.
-                    let ccfg = trk.raw_codec_config(&mp4).unwrap();
-                    if let Err(e) = context
-                        .video
-                        .configure_video_stream_decoder(new_handle, &ccfg)
-                    {
-                        tracing::error!("Failed to configure H.264 decoder: {}", e);
+                    // Only H.264 is configured out-of-band, from the `avcC` box of
+                    // its `Avc1` sample entry. VP6 carries all the decoder needs in
+                    // the frames themselves, just as it does in FLVs.
+                    if codec == VideoCodec::H264 {
+                        // The track was only selected as `video_track_id` after
+                        // confirming its sample description is `Avc1`, for which
+                        // `raw_codec_config` always returns `Some`.
+                        let ccfg = trk.raw_codec_config(&mp4).unwrap();
+                        if let Err(e) = context
+                            .video
+                            .configure_video_stream_decoder(new_handle, &ccfg)
+                        {
+                            tracing::error!("Failed to configure H.264 decoder: {}", e);
+                        }
                     }
                 }
                 Err(e) => {
@@ -1553,7 +1585,7 @@ impl<'gc> NetStream<'gc> {
                 next_frame += 1;
 
                 let encoded_frame = EncodedFrame {
-                    codec: VideoCodec::H264,
+                    codec,
                     data: buffer[offs..offs + siz].as_ref(),
                     frame_id: sample_id,
                 };
@@ -1604,24 +1636,32 @@ impl<'gc> NetStream<'gc> {
     fn f4v_advance_audio(self, slice: &Slice, max_time: f64) -> F4vTrackStatus {
         let source = self.source();
         // As in `f4v_advance_video`, the sample indices are written back at the end.
-        let (mp4, audio_track_id, mut next_audio_sample, mut next_fed_audio_sample) =
-            match &*source.stream_type.borrow() {
-                Some(NetStreamType::F4v {
-                    context: Some(mp4),
-                    audio_track_id,
-                    next_audio_sample,
-                    next_fed_audio_sample,
-                    ..
-                }) => (
-                    mp4.clone(),
-                    *audio_track_id,
-                    *next_audio_sample,
-                    *next_fed_audio_sample,
-                ),
-                _ => unreachable!(),
-            };
+        let (
+            mp4,
+            audio_track_id,
+            audio_compression,
+            mut next_audio_sample,
+            mut next_fed_audio_sample,
+        ) = match &*source.stream_type.borrow() {
+            Some(NetStreamType::F4v {
+                context: Some(mp4),
+                audio_track_id,
+                audio_compression,
+                next_audio_sample,
+                next_fed_audio_sample,
+                ..
+            }) => (
+                mp4.clone(),
+                *audio_track_id,
+                *audio_compression,
+                *next_audio_sample,
+                *next_fed_audio_sample,
+            ),
+            _ => unreachable!(),
+        };
 
-        let Some(ati) = audio_track_id else {
+        // Both are set together when the track is selected.
+        let (Some(ati), Some(compression)) = (audio_track_id, audio_compression) else {
             return F4vTrackStatus::Exhausted;
         };
         // As with the video track, `ati` indexes this same immutable context,
@@ -1636,41 +1676,50 @@ impl<'gc> NetStream<'gc> {
             && (next_fed_audio_sample as usize) < audio_trk.samples.len()
         {
             let stsd = &audio_trk.trak(&mp4).mdia.minf.stbl.stsd.contents;
-            if let re_mp4::StsdBoxContent::Mp4a(mp4a) = stsd
-                && let Some(esds) = &mp4a.esds
-            {
-                let ds = &esds.es_desc.dec_config.dec_specific;
-                // Reconstruct the two-byte AudioSpecificConfig from the
-                // `esds` box and hand it to the decoder out-of-band via
-                // `SoundStreamInfo::extra_data`. The substream itself then
-                // carries nothing but raw AAC access units.
-                let asc: [u8; 2] = [
-                    (ds.profile << 3) | (ds.freq_index >> 1),
-                    ((ds.freq_index & 1) << 7) | (ds.chan_conf << 3),
-                ];
-                let swf_format = SoundFormat {
-                    compression: AudioCompression::Aac,
-                    sample_rate: mp4a.samplerate.value(),
-                    is_stereo: mp4a.channelcount == 2,
-                    is_16_bit: true,
-                };
-                let sound_stream_info = SoundStreamInfo {
-                    wrapping: SoundStreamWrapping::Unwrapped,
-                    stream_format: swf_format,
-                    num_samples_per_block: 0,
-                    latency_seek: 0,
-                    extra_data: Some(asc.into()),
-                };
-                // Draw the AAC samples straight out of the MP4 buffer; no
-                // separate buffer and no FLV-style packet-type framing.
-                let substream = Substream::new(slice.buffer().clone());
-                *source.audio_stream.borrow_mut() = Some((substream, sound_stream_info));
+            let (swf_format, extra_data) = match (compression, stsd) {
+                (AudioCompression::Aac, re_mp4::StsdBoxContent::Mp4a(mp4a)) => {
+                    // The track is only selected as the audio one once its
+                    // `esds` box has been found.
+                    let esds = mp4a.esds.as_ref().unwrap();
+                    let ds = &esds.es_desc.dec_config.dec_specific;
+                    // Reconstruct the two-byte AudioSpecificConfig from the
+                    // `esds` box and hand it to the decoder out-of-band via
+                    // `SoundStreamInfo::extra_data`. The substream itself then
+                    // carries nothing but raw AAC access units.
+                    let asc: [u8; 2] = [
+                        (ds.profile << 3) | (ds.freq_index >> 1),
+                        ((ds.freq_index & 1) << 7) | (ds.chan_conf << 3),
+                    ];
+                    (
+                        SoundFormat {
+                            compression: AudioCompression::Aac,
+                            sample_rate: mp4a.samplerate.value(),
+                            is_stereo: mp4a.channelcount == 2,
+                            is_16_bit: true,
+                        },
+                        Some(asc.into()),
+                    )
+                }
+                // `f4v_audio_compression` yields nothing else.
+                _ => unreachable!(),
+            };
 
-                // The lookahead fed into the previous substream (if any) may not
-                // have been played, so start over from the stream time, just like
-                // FLVs re-read their lookahead tags.
-                next_fed_audio_sample = next_audio_sample;
-            }
+            let sound_stream_info = SoundStreamInfo {
+                wrapping: SoundStreamWrapping::Unwrapped,
+                stream_format: swf_format,
+                num_samples_per_block: 0,
+                latency_seek: 0,
+                extra_data,
+            };
+            // Draw the samples straight out of the MP4 buffer; no separate
+            // buffer and no FLV-style packet framing.
+            let substream = Substream::new(slice.buffer().clone());
+            *source.audio_stream.borrow_mut() = Some((substream, sound_stream_info));
+
+            // The lookahead fed into the previous substream (if any) may not
+            // have been played, so start over from the stream time, just like
+            // FLVs re-read their lookahead tags.
+            next_fed_audio_sample = next_audio_sample;
         }
 
         {
