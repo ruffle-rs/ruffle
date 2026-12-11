@@ -1,0 +1,15 @@
+Connected: true
+--- XML references in object properties ---
+First type: object
+Second type: object
+First value: [object Object]
+Second value: [object Object]
+Same identity: true
+--- XML references in array elements ---
+First type: object
+Second type: undefined
+First value: <root marker="shared" />
+Second value: undefined
+Same identity: false
+First is containing object: true
+Second is containing object: true
