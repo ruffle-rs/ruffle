@@ -1,6 +1,12 @@
 use crate::error::Error;
 use crate::reader::FlvReader;
-use std::io::Seek;
+
+/// The size of the smallest possible variable: an empty name (which still has a
+/// 16-bit length), and a value consisting of only its type.
+///
+/// Terminators are commonly elided at the end of script data blocks, so having
+/// less data left than this also ends any objects and arrays being parsed.
+const MIN_VARIABLE_SIZE: usize = 3;
 
 fn parse_string_u32<'a>(reader: &mut FlvReader<'a>) -> Result<&'a [u8], Error> {
     let length = reader.read_u32()?;
@@ -10,6 +16,30 @@ fn parse_string_u32<'a>(reader: &mut FlvReader<'a>) -> Result<&'a [u8], Error> {
 fn parse_string_u16<'a>(reader: &mut FlvReader<'a>) -> Result<&'a [u8], Error> {
     let length = reader.read_u16()?;
     reader.read(length as usize)
+}
+
+/// Parse variables until a terminator, or the end of the script data block.
+///
+/// `length_hint` is only used for preallocation.
+fn parse_variables<'a>(
+    reader: &mut FlvReader<'a>,
+    length_hint: u32,
+) -> Result<Vec<Variable<'a>>, Error> {
+    // The hint can be wildly incorrect, so limit it to what could fit.
+    let max_length = reader.remaining() / MIN_VARIABLE_SIZE;
+    let mut variables = Vec::with_capacity((length_hint as usize).min(max_length));
+
+    while reader.remaining() >= MIN_VARIABLE_SIZE {
+        let terminator = reader.peek_u24()?;
+        if terminator == 9 {
+            reader.read_u24()?;
+            break;
+        }
+
+        variables.push(Variable::parse(reader)?);
+    }
+
+    Ok(variables)
 }
 
 #[repr(u8)]
@@ -42,7 +72,7 @@ impl<'a> Value<'a> {
     /// Strings are yielded as byte arrays, as there is no guidance in the FLV
     /// specification as to how they are to be decoded.
     ///
-    /// data_size is the size of the entire script data structure.
+    /// The reader must be limited to the script data block containing the value.
     pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let value_type = reader.read_u8()?;
 
@@ -50,39 +80,19 @@ impl<'a> Value<'a> {
             0 => Ok(Self::Number(reader.read_f64()?)),
             1 => Ok(Self::Boolean(reader.read_u8()? != 0)),
             2 => Ok(Self::String(parse_string_u16(reader)?)),
-            3 => {
-                let mut variables = vec![];
-                loop {
-                    let terminator = reader.peek_u24()?;
-                    if terminator == 9 {
-                        reader.read_u24()?;
-                        return Ok(Self::Object(variables));
-                    }
-
-                    variables.push(Variable::parse(reader)?);
-                }
-            }
+            3 => Ok(Self::Object(parse_variables(reader, 0)?)),
             4 => Ok(Self::MovieClip(parse_string_u16(reader)?)),
             5 => Ok(Self::Null),
             6 => Ok(Self::Undefined),
             7 => Ok(Self::Reference(reader.read_u16()?)),
             8 => {
                 let length_hint = reader.read_u32()?;
-                let mut variables = Vec::with_capacity(length_hint as usize);
-
-                loop {
-                    let terminator = reader.peek_u24()?;
-                    if terminator == 9 {
-                        reader.read_u24()?;
-                        return Ok(Self::EcmaArray(variables));
-                    }
-
-                    variables.push(Variable::parse(reader)?);
-                }
+                Ok(Self::EcmaArray(parse_variables(reader, length_hint)?))
             }
             10 => {
                 let length = reader.read_u32()?;
-                let mut values = Vec::with_capacity(length as usize);
+                // Every value takes up at least one byte.
+                let mut values = Vec::with_capacity((length as usize).min(reader.remaining()));
 
                 for _ in 0..length {
                     values.push(Value::parse(reader)?);
@@ -128,31 +138,15 @@ impl<'a> ScriptData<'a> {
     ///
     /// No data size parameter is accepted; we parse until we reach an object
     /// terminator, reach invalid data, or we run out of bytes in the reader.
-    pub fn parse(reader: &mut FlvReader<'a>, data_size: u32) -> Result<Self, Error> {
-        let start = reader.stream_position().expect("valid position");
+    pub fn parse(reader: &mut FlvReader<'a>) -> Result<Self, Error> {
         let _trash = reader.read_u8()?;
-        let mut vars = vec![];
-
-        loop {
-            let cur_length = reader.stream_position().expect("valid position") - start;
-            if cur_length >= data_size as u64 {
-                // Terminators are commonly elided from script data blocks.
-                return Ok(Self(vars));
-            }
-
-            let is_return = reader.peek_u24()?;
-            if is_return == 9 {
-                reader.read_u24()?;
-                return Ok(Self(vars));
-            }
-
-            vars.push(Variable::parse(reader)?);
-        }
+        Ok(Self(parse_variables(reader, 0)?))
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use crate::error::Error;
     use crate::reader::FlvReader;
     use crate::script::{ScriptData, Value, Variable, parse_string_u16, parse_string_u32};
 
@@ -354,6 +348,30 @@ mod tests {
     }
 
     #[test]
+    fn read_value_ecmaarray_hugelen() {
+        let data = [
+            0x08, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x03, 0x01, 0x02, 0x03, 0x06, 0x00, 0x00, 0x09,
+        ];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(
+            Value::parse(&mut reader),
+            Ok(Value::EcmaArray(vec![Variable {
+                name: &[0x01, 0x02, 0x03],
+                data: Value::Undefined
+            }]))
+        );
+    }
+
+    #[test]
+    fn read_value_strictarray_hugelen() {
+        let data = [0x0A, 0xFF, 0xFF, 0xFF, 0xFF, 0x06, 0x05];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(Value::parse(&mut reader), Err(Error::EndOfData));
+    }
+
+    #[test]
     fn read_value_strictarray() {
         let data = [0x0A, 0x00, 0x00, 0x00, 0x02, 0x06, 0x05];
         let mut reader = FlvReader::from_source(&data);
@@ -373,7 +391,7 @@ mod tests {
         let mut reader = FlvReader::from_source(&data);
 
         assert_eq!(
-            ScriptData::parse(&mut reader, 16),
+            ScriptData::parse(&mut reader),
             Ok(ScriptData(vec![
                 Variable {
                     name: &[0x01, 0x02, 0x03],
