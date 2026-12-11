@@ -679,6 +679,9 @@ impl<'gc> NetStream<'gc> {
                 && let Some(ati) = audio_track_id
                 && let Some(trk) = mp4.tracks().get(&ati)
             {
+                // If the seek target is past the end of the audio track - it can
+                // be shorter than the video one - then all of it has been played.
+                seek_audio_sample = trk.samples.len() as u32;
                 for (idx, sample) in trk.samples.iter().enumerate() {
                     let sample_time_ms =
                         sample.decode_timestamp as f64 * 1000.0 / sample.timescale as f64;
