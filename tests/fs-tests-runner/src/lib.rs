@@ -61,7 +61,7 @@ pub struct TestLoaderParams<'a> {
     pub test_name: &'a str,
 }
 
-pub type TestLoader<T> = Box<dyn Fn(TestLoaderParams, &mut dyn FnMut(T))>;
+pub type TestLoader<T> = Box<dyn Fn(TestLoaderParams<'_>, &mut dyn FnMut(T))>;
 pub type TestSorter<T> = Box<dyn FnMut(&T, &T) -> Ordering>;
 
 pub struct FsTestsRunner<T> {

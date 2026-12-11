@@ -792,7 +792,7 @@ impl<'gc> MovieLoader<'gc> {
         let movie = SwfMovieData::from_data(&body, url, loader_url, None)?;
         player.mutate_with_update_context(|uc| {
             // Make a copy of the properties on the root, so we can put them back after replacing it
-            let mut root_properties: IndexMap<AvmString, Value> = IndexMap::new();
+            let mut root_properties: IndexMap<AvmString<'_>, Value<'_>> = IndexMap::new();
             if let Some(root) = uc.stage.root_clip()
                 && let Some(root_object) = root.object1()
             {
@@ -1418,7 +1418,7 @@ pub fn load_sound_avm1_blocking<'gc>(
 }
 
 fn load_sound_avm1_data(
-    uc: &mut UpdateContext,
+    uc: &mut UpdateContext<'_>,
     sound_object: ObjectHandle,
     response: Result<(Vec<u8>, String, u16, bool), ErrorResponse>,
     load_id: u32,

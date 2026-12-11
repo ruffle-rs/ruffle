@@ -14,7 +14,7 @@ pub struct Reader<'a> {
 }
 
 impl fmt::Debug for Reader<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("Reader { .. }")
     }
 }
@@ -495,7 +495,7 @@ impl<'a> PushValues<'a> {
 }
 
 impl fmt::Debug for PushValues<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("PushValues { .. }")
     }
 }

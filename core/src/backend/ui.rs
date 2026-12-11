@@ -150,12 +150,12 @@ pub trait UiBackend: Any {
     /// You may call `register` any amount of times with any amount of found device fonts.
     /// If you do not call `register` with any fonts that match the request,
     /// then the font will simply be marked as not found - this may or may not fall back to another font.
-    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition));
+    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition<'_>));
 
     fn sort_device_fonts(
         &self,
         query: &FontQuery,
-        register: &mut dyn FnMut(FontDefinition),
+        register: &mut dyn FnMut(FontDefinition<'_>),
     ) -> Vec<FontQuery>;
 
     /// Displays a single-file selection dialog, returning None if the dialog cannot be displayed
@@ -245,12 +245,12 @@ impl UiBackend for NullUiBackend {
 
     fn display_unsupported_video(&self, _url: Url) {}
 
-    fn load_device_font(&self, _query: &FontQuery, _register: &mut dyn FnMut(FontDefinition)) {}
+    fn load_device_font(&self, _query: &FontQuery, _register: &mut dyn FnMut(FontDefinition<'_>)) {}
 
     fn sort_device_fonts(
         &self,
         _query: &FontQuery,
-        _register: &mut dyn FnMut(FontDefinition),
+        _register: &mut dyn FnMut(FontDefinition<'_>),
     ) -> Vec<FontQuery> {
         Vec::new()
     }

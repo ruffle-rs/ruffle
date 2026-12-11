@@ -91,7 +91,7 @@ impl ScreenVideoDecoder {
         }
     }
 
-    fn decode_v1(&mut self, src: &mut ByteReader) -> Result<bool, Error> {
+    fn decode_v1(&mut self, src: &mut ByteReader<'_>) -> Result<bool, Error> {
         let stride = self.w * 3;
         let data = self.last_frame.as_mut_slice();
 

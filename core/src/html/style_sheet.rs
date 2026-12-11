@@ -12,7 +12,7 @@ use super::TextFormat;
 pub struct StyleSheet<'gc>(Gc<'gc, StyleSheetData>);
 
 impl fmt::Debug for StyleSheet<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("StyleSheet")
             .field("ptr", &Gc::as_ptr(self.0))
             .finish()

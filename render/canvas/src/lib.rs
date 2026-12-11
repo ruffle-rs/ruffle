@@ -161,7 +161,7 @@ fn as_bitmap_data(handle: &BitmapHandle) -> &BitmapData {
 
 impl BitmapData {
     /// Puts the image data into a newly created <canvas>, and caches it.
-    fn with_bitmap(bitmap: Bitmap) -> Result<Self, JsValue> {
+    fn with_bitmap(bitmap: Bitmap<'_>) -> Result<Self, JsValue> {
         let bitmap = bitmap.to_rgba();
         let image_data =
             ImageData::new_with_u8_clamped_array(Clamped(bitmap.data()), bitmap.width())
@@ -497,7 +497,7 @@ impl RenderBackend for WebCanvasRenderBackend {
 
     fn register_shape(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
     ) -> ShapeHandle {
         let data = swf_shape_to_canvas_commands(&shape, bitmap_source, self);
@@ -570,7 +570,7 @@ impl RenderBackend for WebCanvasRenderBackend {
     fn run_pixelbender_shader(
         &mut self,
         _handle: ruffle_render::pixel_bender::PixelBenderShaderHandle,
-        _arguments: &[ruffle_render::pixel_bender_support::PixelBenderShaderArgument],
+        _arguments: &[ruffle_render::pixel_bender_support::PixelBenderShaderArgument<'_>],
         _target: &PixelBenderTarget,
     ) -> Result<PixelBenderOutput, Error> {
         Err(Error::Unimplemented("run_pixelbender_shader".into()))
@@ -579,7 +579,7 @@ impl RenderBackend for WebCanvasRenderBackend {
     fn resolve_sync_handle(
         &mut self,
         _handle: Box<dyn SyncHandle>,
-        _with_rgba: RgbaBufRead,
+        _with_rgba: RgbaBufRead<'_>,
     ) -> Result<(), Error> {
         Err(Error::Unimplemented("Sync handle resolution".into()))
     }
@@ -947,7 +947,7 @@ fn draw_commands_to_path2d(commands: &[DrawCommand], is_closed: bool) -> Path2d 
 }
 
 fn swf_shape_to_canvas_commands(
-    shape: &DistilledShape,
+    shape: &DistilledShape<'_>,
     bitmap_source: &dyn BitmapSource,
     backend: &mut WebCanvasRenderBackend,
 ) -> Vec<CanvasDrawCommand> {

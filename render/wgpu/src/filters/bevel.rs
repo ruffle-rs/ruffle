@@ -158,7 +158,7 @@ impl BevelFilter {
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
         staging_belt: &mut StagingBelt,
-        source: &FilterSource,
+        source: &FilterSource<'_>,
         filter: &BevelFilterArgs,
         blur_filter: &BlurFilter,
     ) -> CommandTarget {

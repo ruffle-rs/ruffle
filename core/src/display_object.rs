@@ -2551,7 +2551,11 @@ pub trait TDisplayObject<'gc>:
     }
 
     #[no_dynamic]
-    fn apply_place_object(self, context: &mut UpdateContext<'gc>, place_object: &swf::PlaceObject) {
+    fn apply_place_object(
+        self,
+        context: &mut UpdateContext<'gc>,
+        place_object: &swf::PlaceObject<'_>,
+    ) {
         // PlaceObject tags only apply if this object has not been dynamically moved by AS code.
         if !self.transformed_by_script() {
             if let Some(matrix) = place_object.matrix {

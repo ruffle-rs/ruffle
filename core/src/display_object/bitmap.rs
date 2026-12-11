@@ -182,7 +182,7 @@ impl<'gc> Bitmap<'gc> {
     pub fn new(
         mc: &Mutation<'gc>,
         id: CharacterId,
-        bitmap: ruffle_render::bitmap::Bitmap,
+        bitmap: ruffle_render::bitmap::Bitmap<'_>,
         movie: SwfMovie<'gc>,
     ) -> Self {
         let width = bitmap.width();

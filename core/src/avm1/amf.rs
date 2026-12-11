@@ -291,7 +291,7 @@ struct ArraySerializationInfo {
 /// Keep this shared by both AMF-value and LSO-writer serialization so nested
 /// and top-level arrays apply exactly the same classification and length rules.
 fn array_serialization_info(
-    keys: &[AvmString],
+    keys: &[AvmString<'_>],
     mut length: usize,
     serialization_context: SerializationContext,
     force_ecma_array: bool,
@@ -756,9 +756,9 @@ fn count_amf0_references(value: &AmfValue) -> usize {
 /// keep their wire indices, but Flash does not preserve their identity when a
 /// later property refers to them.
 fn local_connection_reference_cache(
-    root: Value,
+    root: Value<'_>,
     references_before_property: usize,
-) -> Amf0ReferenceCache {
+) -> Amf0ReferenceCache<'_> {
     let mut reference_cache = Amf0ReferenceCache::default();
     reference_cache.insert(root);
     for _ in 1..references_before_property.min(MAX_AMF0_REFERENCES) {
@@ -898,7 +898,7 @@ mod tests {
 
     #[test]
     fn reference_cache_stops_at_the_amf0_reference_limit() {
-        with_avm(8, |_activation, _this| -> Result<(), Error> {
+        with_avm(8, |_activation, _this| -> Result<(), Error<'_>> {
             let mut reference_cache = Amf0ReferenceCache::default();
 
             // AMF0 references use a 16-bit index, so indices 0 through 65535
@@ -918,7 +918,7 @@ mod tests {
 
     #[test]
     fn array_serialization_info_applies_transport_specific_rules() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let dense_keys = vec![AvmString::new_utf8(activation.gc(), "0")];
             let dense = array_serialization_info(
                 &dense_keys,
@@ -992,7 +992,7 @@ mod tests {
 
     #[test]
     fn local_connection_deserializes_dense_ecma_array_values() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let value = AmfValue::ECMAArray {
                 id: ObjectId::INVALID,
                 data: ECMAArrayObjectValue {

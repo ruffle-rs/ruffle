@@ -39,11 +39,11 @@ impl ThreadLocalScanLogger {
 }
 
 impl Log for ThreadLocalScanLogger {
-    fn enabled(&self, metadata: &Metadata) -> bool {
+    fn enabled(&self, metadata: &Metadata<'_>) -> bool {
         metadata.level() == Level::Error
     }
 
-    fn log(&self, record: &Record) {
+    fn log(&self, record: &Record<'_>) {
         if self.enabled(record.metadata()) {
             LOCAL_LOGGER.with(|log_buffer| {
                 log_buffer.borrow_mut().push(format!("{}", record.args()));

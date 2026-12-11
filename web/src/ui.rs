@@ -329,7 +329,7 @@ impl UiBackend for WebUiBackend {
         self.js_player.display_unsupported_video(url.as_str());
     }
 
-    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition)) {
+    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition<'_>)) {
         if !self.use_canvas_font_renderer {
             // In case we don't use the canvas font renderer,
             // because fonts must be loaded instantly (no async),
@@ -371,7 +371,7 @@ impl UiBackend for WebUiBackend {
     fn sort_device_fonts(
         &self,
         _query: &FontQuery,
-        _register: &mut dyn FnMut(FontDefinition),
+        _register: &mut dyn FnMut(FontDefinition<'_>),
     ) -> Vec<FontQuery> {
         Vec::new()
     }

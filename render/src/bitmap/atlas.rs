@@ -257,7 +257,7 @@ mod test {
         }
         fn register_shape(
             &mut self,
-            _shape: DistilledShape,
+            _shape: DistilledShape<'_>,
             _bitmap_source: &dyn BitmapSource,
         ) -> ShapeHandle {
             unimplemented!()
@@ -328,7 +328,7 @@ mod test {
         fn run_pixelbender_shader(
             &mut self,
             _shader: PixelBenderShaderHandle,
-            _arguments: &[PixelBenderShaderArgument],
+            _arguments: &[PixelBenderShaderArgument<'_>],
             _target: &PixelBenderTarget,
         ) -> Result<PixelBenderOutput, Error> {
             unimplemented!()
@@ -336,7 +336,7 @@ mod test {
         fn resolve_sync_handle(
             &mut self,
             _handle: Box<dyn SyncHandle>,
-            _with_rgba: RgbaBufRead,
+            _with_rgba: RgbaBufRead<'_>,
         ) -> Result<(), Error> {
             unimplemented!()
         }

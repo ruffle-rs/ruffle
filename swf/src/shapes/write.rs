@@ -594,7 +594,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    pub(crate) fn write_define_font_2(&mut self, font: &Font) -> Result<()> {
+    pub(crate) fn write_define_font_2(&mut self, font: &Font<'_>) -> Result<()> {
         let mut buf = Vec::new();
         {
             let num_glyphs = font.glyphs.len();
@@ -730,7 +730,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    pub(crate) fn write_define_font_4(&mut self, font: &Font4) -> Result<()> {
+    pub(crate) fn write_define_font_4(&mut self, font: &Font4<'_>) -> Result<()> {
         let mut tag_len = 4 + font.name.len();
         if let Some(data) = font.data {
             tag_len += data.len()

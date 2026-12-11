@@ -69,7 +69,7 @@ impl Drawing {
             is_empty: true,
         };
 
-        let shape: DistilledShape = shape.into();
+        let shape: DistilledShape<'_> = shape.into();
         for path in shape.paths {
             match path {
                 DrawPath::Stroke {
@@ -317,7 +317,7 @@ impl Drawing {
         Some(handle.clone())
     }
 
-    pub fn render(&self, context: &mut RenderContext) {
+    pub fn render(&self, context: &mut RenderContext<'_, '_>) {
         if let Some(handle) = self.register_or_replace(context.renderer) {
             context
                 .commands

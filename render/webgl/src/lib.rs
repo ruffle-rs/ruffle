@@ -565,7 +565,7 @@ impl WebGlRenderBackend {
 
     fn register_shape_internal(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         scale: f32,
     ) -> Result<Vec<Draw>, Error> {
@@ -1038,7 +1038,7 @@ impl RenderBackend for WebGlRenderBackend {
 
     fn register_shape(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
     ) -> ShapeHandle {
         self.register_shape_with_scale(shape, bitmap_source, 1.0)
@@ -1046,7 +1046,7 @@ impl RenderBackend for WebGlRenderBackend {
 
     fn register_shape_with_scale(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         scale: f32,
     ) -> ShapeHandle {
@@ -1215,7 +1215,7 @@ impl RenderBackend for WebGlRenderBackend {
     fn resolve_sync_handle(
         &mut self,
         _handle: Box<dyn SyncHandle>,
-        _with_rgba: RgbaBufRead,
+        _with_rgba: RgbaBufRead<'_>,
     ) -> Result<(), ruffle_render::error::Error> {
         Err(ruffle_render::error::Error::Unimplemented(
             "Sync handle resolution".into(),
@@ -1225,7 +1225,7 @@ impl RenderBackend for WebGlRenderBackend {
     fn run_pixelbender_shader(
         &mut self,
         _handle: ruffle_render::pixel_bender::PixelBenderShaderHandle,
-        _arguments: &[ruffle_render::pixel_bender_support::PixelBenderShaderArgument],
+        _arguments: &[ruffle_render::pixel_bender_support::PixelBenderShaderArgument<'_>],
         _target: &PixelBenderTarget,
     ) -> Result<PixelBenderOutput, BitmapError> {
         Err(BitmapError::Unimplemented("run_pixelbender_shader".into()))

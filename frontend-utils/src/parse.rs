@@ -210,7 +210,11 @@ pub trait ReadExt<'a> {
         result
     }
 
-    fn parse_from_str<T: FromStr>(&'a self, cx: &mut ParseContext, key: &'static str) -> Option<T> {
+    fn parse_from_str<T: FromStr>(
+        &'a self,
+        cx: &mut ParseContext<'_>,
+        key: &'static str,
+    ) -> Option<T> {
         let mut result = None;
 
         cx.push_key(key);
@@ -226,7 +230,7 @@ pub trait ReadExt<'a> {
         result
     }
 
-    fn get_bool(&'a self, cx: &mut ParseContext, key: &'static str) -> Option<bool> {
+    fn get_bool(&'a self, cx: &mut ParseContext<'_>, key: &'static str) -> Option<bool> {
         cx.push_key(key);
         let result = self.get_impl(key).and_then(|x| x.as_bool_or_warn(cx));
         cx.pop_key();
@@ -234,7 +238,7 @@ pub trait ReadExt<'a> {
         result
     }
 
-    fn get_float(&'a self, cx: &mut ParseContext, key: &'static str) -> Option<f64> {
+    fn get_float(&'a self, cx: &mut ParseContext<'_>, key: &'static str) -> Option<f64> {
         cx.push_key(key);
         let result = self.get_impl(key).and_then(|x| x.as_float_or_warn(cx));
         cx.pop_key();
@@ -242,7 +246,7 @@ pub trait ReadExt<'a> {
         result
     }
 
-    fn get_integer(&'a self, cx: &mut ParseContext, key: &'static str) -> Option<i64> {
+    fn get_integer(&'a self, cx: &mut ParseContext<'_>, key: &'static str) -> Option<i64> {
         cx.push_key(key);
         let result = self.get_impl(key).and_then(|x| x.as_integer_or_warn(cx));
         cx.pop_key();
@@ -251,7 +255,7 @@ pub trait ReadExt<'a> {
     }
 
     /// Similar to [`ReadExt::get_float`], but also returns integers as floats.
-    fn get_float_like(&'a self, cx: &mut ParseContext, key: &'static str) -> Option<f64> {
+    fn get_float_like(&'a self, cx: &mut ParseContext<'_>, key: &'static str) -> Option<f64> {
         let mut result = None;
         cx.push_key(key);
 
@@ -272,10 +276,10 @@ pub trait ReadExt<'a> {
 
 /// Extension trait to provide casting methods with warning capabilities.
 pub trait ItemExt<'a> {
-    fn as_str_or_warn(&'a self, cx: &mut ParseContext) -> Option<&'a str>;
-    fn as_bool_or_warn(&self, cx: &mut ParseContext) -> Option<bool>;
-    fn as_float_or_warn(&self, cx: &mut ParseContext) -> Option<f64>;
-    fn as_integer_or_warn(&self, cx: &mut ParseContext) -> Option<i64>;
+    fn as_str_or_warn(&'a self, cx: &mut ParseContext<'_>) -> Option<&'a str>;
+    fn as_bool_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<bool>;
+    fn as_float_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<f64>;
+    fn as_integer_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<i64>;
 }
 
 // Implementations for toml_edit types.
@@ -305,7 +309,7 @@ impl<'a> ReadExt<'a> for dyn TableLike + 'a {
 }
 
 impl<'a> ItemExt<'a> for Item {
-    fn as_bool_or_warn(&self, cx: &mut ParseContext) -> Option<bool> {
+    fn as_bool_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<bool> {
         if let Some(value) = self.as_bool() {
             return Some(value);
         } else {
@@ -315,7 +319,7 @@ impl<'a> ItemExt<'a> for Item {
         None
     }
 
-    fn as_float_or_warn(&self, cx: &mut ParseContext) -> Option<f64> {
+    fn as_float_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<f64> {
         if let Some(value) = self.as_float() {
             return Some(value);
         } else {
@@ -325,7 +329,7 @@ impl<'a> ItemExt<'a> for Item {
         None
     }
 
-    fn as_str_or_warn(&'a self, cx: &mut ParseContext) -> Option<&'a str> {
+    fn as_str_or_warn(&'a self, cx: &mut ParseContext<'_>) -> Option<&'a str> {
         if let Some(value) = self.as_str() {
             return Some(value);
         } else {
@@ -335,7 +339,7 @@ impl<'a> ItemExt<'a> for Item {
         None
     }
 
-    fn as_integer_or_warn(&self, cx: &mut ParseContext) -> Option<i64> {
+    fn as_integer_or_warn(&self, cx: &mut ParseContext<'_>) -> Option<i64> {
         if let Some(value) = self.as_integer() {
             return Some(value);
         } else {

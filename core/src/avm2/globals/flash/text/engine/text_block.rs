@@ -566,7 +566,7 @@ enum HandleContentError {
 }
 
 fn get_spans_from_content(
-    content: ContentElementObject,
+    content: ContentElementObject<'_>,
 ) -> Result<FormatSpans, HandleContentError> {
     let mut all_text = WString::new();
     let mut all_spans = Vec::new();
@@ -579,7 +579,7 @@ fn get_spans_from_content(
 }
 
 fn handle_content_element(
-    content: ContentElementObject,
+    content: ContentElementObject<'_>,
     all_text: &mut WString,
     all_spans: &mut Vec<TextSpan>,
 ) -> Result<(), HandleContentError> {

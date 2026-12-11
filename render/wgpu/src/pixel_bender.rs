@@ -354,13 +354,13 @@ pub(super) fn run_pixelbender_shader_impl(
     descriptors: &Descriptors,
     shader: PixelBenderShaderHandle,
     mode: ShaderMode,
-    arguments: &[PixelBenderShaderArgument],
+    arguments: &[PixelBenderShaderArgument<'_>],
     target: &wgpu::Texture,
     render_command_encoder: &mut CommandEncoder,
-    color_attachment: Option<wgpu::RenderPassColorAttachment>,
+    color_attachment: Option<wgpu::RenderPassColorAttachment<'_>>,
     sample_count: u32,
     // FIXME - do we cover the whole source or the whole dest?
-    source: &FilterSource,
+    source: &FilterSource<'_>,
 ) -> Result<(), BitmapError> {
     let compiled_shader = &as_cache_holder(&shader);
     let mut staging_belt = compiled_shader.staging_belt.borrow_mut();

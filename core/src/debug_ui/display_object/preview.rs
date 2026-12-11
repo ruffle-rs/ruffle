@@ -44,7 +44,7 @@ impl RenderedPreview {
     /// regardless of `scale`, as a safety net against accidentally
     /// allocating an enormous texture.
     pub fn size_and_scale_for(
-        object: DisplayObject,
+        object: DisplayObject<'_>,
         scale: f32,
         max_dimension: u32,
     ) -> Option<(u32, u32, f64)> {
@@ -132,7 +132,7 @@ impl RenderedPreview {
 
     /// Encodes this preview as a PNG and queues it to be saved via a native
     /// file dialog.
-    pub fn save_as_png(&self, object: DisplayObject, messages: &mut Vec<Message>) {
+    pub fn save_as_png(&self, object: DisplayObject<'_>, messages: &mut Vec<Message>) {
         let mut straight_rgba = self.rgba_premultiplied.clone();
         ruffle_render::utils::unmultiply_alpha_rgba(&mut straight_rgba);
 

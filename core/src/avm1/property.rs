@@ -153,7 +153,7 @@ impl<'gc> Property<'gc> {
 }
 
 impl fmt::Debug for Property<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Property")
             .field("data", &self.data)
             .field("getter", &self.getter)

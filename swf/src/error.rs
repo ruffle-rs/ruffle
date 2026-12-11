@@ -59,7 +59,7 @@ impl Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Avm1ParseError(error) => {
                 write!(f, "Error parsing AVM1 bytecode: {}", error)
@@ -122,7 +122,7 @@ impl Avm1ParseError {
 }
 
 impl fmt::Display for Avm1ParseError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.opcode {
             op @ 0x80.. => write!(f, "unterminated action {}", OpCode::format(op)),
             _ => write!(f, "incomplete action header"),
@@ -176,7 +176,7 @@ impl From<AbcParseError> for Error {
 }
 
 impl fmt::Display for AbcParseError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             AbcParseError::MethodInfoOutOfBounds {
                 method_count,
@@ -236,7 +236,7 @@ impl From<UnexpectedEof> for AbcParseError {
 }
 
 impl fmt::Display for UnexpectedEof {
-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
         fmt.write_str("unexpected end of SWF or tag")
     }
 }

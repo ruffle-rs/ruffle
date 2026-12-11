@@ -6,7 +6,7 @@ use crate::{PosColorVertex, PosUvVertex, PosVertex};
 use enum_map::{EnumMap, enum_map};
 use wgpu::{BlendState, PrimitiveTopology, vertex_attr_array};
 
-pub const VERTEX_BUFFERS_DESCRIPTION_POS: [Option<wgpu::VertexBufferLayout>; 1] =
+pub const VERTEX_BUFFERS_DESCRIPTION_POS: [Option<wgpu::VertexBufferLayout<'_>>; 1] =
     [Some(wgpu::VertexBufferLayout {
         array_stride: std::mem::size_of::<PosVertex>() as u64,
         step_mode: wgpu::VertexStepMode::Vertex,
@@ -15,7 +15,7 @@ pub const VERTEX_BUFFERS_DESCRIPTION_POS: [Option<wgpu::VertexBufferLayout>; 1] 
         ],
     })];
 
-pub const VERTEX_BUFFERS_DESCRIPTION_POS_UV: [Option<wgpu::VertexBufferLayout>; 1] =
+pub const VERTEX_BUFFERS_DESCRIPTION_POS_UV: [Option<wgpu::VertexBufferLayout<'_>>; 1] =
     [Some(wgpu::VertexBufferLayout {
         array_stride: std::mem::size_of::<PosUvVertex>() as u64,
         step_mode: wgpu::VertexStepMode::Vertex,
@@ -25,7 +25,7 @@ pub const VERTEX_BUFFERS_DESCRIPTION_POS_UV: [Option<wgpu::VertexBufferLayout>; 
         ],
     })];
 
-pub const VERTEX_BUFFERS_DESCRIPTION_COLOR: [Option<wgpu::VertexBufferLayout>; 1] =
+pub const VERTEX_BUFFERS_DESCRIPTION_COLOR: [Option<wgpu::VertexBufferLayout<'_>>; 1] =
     [Some(wgpu::VertexBufferLayout {
         array_stride: std::mem::size_of::<PosColorVertex>() as u64,
         step_mode: wgpu::VertexStepMode::Vertex,

@@ -144,7 +144,7 @@ impl UiBackend for TestUiBackend {
 
     fn display_unsupported_video(&self, _url: Url) {}
 
-    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition)) {
+    fn load_device_font(&self, query: &FontQuery, register: &mut dyn FnMut(FontDefinition<'_>)) {
         let Some(font) = self.fonts.get(query) else {
             return;
         };
@@ -182,7 +182,7 @@ impl UiBackend for TestUiBackend {
     fn sort_device_fonts(
         &self,
         query: &FontQuery,
-        register: &mut dyn FnMut(FontDefinition),
+        register: &mut dyn FnMut(FontDefinition<'_>),
     ) -> Vec<FontQuery> {
         let Some(sort) = self.font_sorts.get(query) else {
             return Vec::new();

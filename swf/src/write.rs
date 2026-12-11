@@ -402,7 +402,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_tag(&mut self, tag: &Tag) -> Result<()> {
+    fn write_tag(&mut self, tag: &Tag<'_>) -> Result<()> {
         match *tag {
             Tag::ShowFrame => self.write_tag_header(TagCode::ShowFrame, 0)?,
 
@@ -807,7 +807,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_button(&mut self, button: &Button) -> Result<()> {
+    fn write_define_button(&mut self, button: &Button<'_>) -> Result<()> {
         let mut buf = Vec::new();
         {
             let mut writer = Writer::new(&mut buf, self.version);
@@ -824,7 +824,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_button_2(&mut self, button: &Button) -> Result<()> {
+    fn write_define_button_2(&mut self, button: &Button<'_>) -> Result<()> {
         let mut buf = Vec::new();
         {
             let mut writer = Writer::new(&mut buf, self.version);
@@ -873,7 +873,7 @@ impl<W: Write> Writer<W> {
 
     fn write_define_scene_and_frame_label_data(
         &mut self,
-        data: &DefineSceneAndFrameLabelData,
+        data: &DefineSceneAndFrameLabelData<'_>,
     ) -> Result<()> {
         let mut buf = Vec::with_capacity((data.scenes.len() + data.frame_labels.len()) * 4);
         {
@@ -894,7 +894,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_sound(&mut self, sound: &Sound) -> Result<()> {
+    fn write_define_sound(&mut self, sound: &Sound<'_>) -> Result<()> {
         self.write_tag_header(TagCode::DefineSound, 7 + sound.data.len())?;
         self.write_u16(sound.id)?;
         self.write_sound_format(&sound.format)?;
@@ -903,7 +903,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_sprite(&mut self, sprite: &Sprite) -> Result<()> {
+    fn write_define_sprite(&mut self, sprite: &Sprite<'_>) -> Result<()> {
         let mut buf = Vec::new();
         {
             let mut writer = Writer::new(&mut buf, self.version);
@@ -916,7 +916,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_export_assets(&mut self, exports: &[ExportedAsset]) -> Result<()> {
+    fn write_export_assets(&mut self, exports: &[ExportedAsset<'_>]) -> Result<()> {
         let num_exports = u16::try_from(exports.len())
             .map_err(|_| Error::invalid_data("More than 65535 exported assets"))?;
         let len = exports.iter().map(|e| e.name.len() + 1).sum::<usize>() + exports.len() * 2 + 2;
@@ -961,7 +961,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_place_object(&mut self, place_object: &PlaceObject) -> Result<()> {
+    fn write_place_object(&mut self, place_object: &PlaceObject<'_>) -> Result<()> {
         // TODO: Assert that the extraneous fields are the defaults.
         let mut buf = Vec::new();
         {
@@ -990,7 +990,7 @@ impl<W: Write> Writer<W> {
 
     fn write_place_object_2_or_3(
         &mut self,
-        place_object: &PlaceObject,
+        place_object: &PlaceObject<'_>,
         place_object_version: u8,
     ) -> Result<()> {
         let mut buf = Vec::new();
@@ -1244,7 +1244,7 @@ impl<W: Write> Writer<W> {
         }
     }
 
-    fn write_clip_actions(&mut self, clip_actions: &ClipActions) -> Result<()> {
+    fn write_clip_actions(&mut self, clip_actions: &ClipActions<'_>) -> Result<()> {
         self.write_u16(0)?; // Reserved
         self.write_clip_event_flags(clip_actions.all_event_flags)?;
         for action in &clip_actions.records {
@@ -1379,7 +1379,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_font_info(&mut self, font_info: &FontInfo) -> Result<()> {
+    fn write_define_font_info(&mut self, font_info: &FontInfo<'_>) -> Result<()> {
         let use_wide_codes = font_info.flags.contains(FontInfoFlag::HAS_WIDE_CODES);
 
         let len = font_info.name.len()
@@ -1420,7 +1420,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_binary_data(&mut self, binary_data: &DefineBinaryData) -> Result<()> {
+    fn write_define_binary_data(&mut self, binary_data: &DefineBinaryData<'_>) -> Result<()> {
         self.write_tag_header(TagCode::DefineBinaryData, binary_data.data.len() + 6)?;
         self.write_u16(binary_data.id)?;
         self.write_u32(0)?; // Reserved
@@ -1496,7 +1496,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_define_edit_text(&mut self, edit_text: &EditText) -> Result<()> {
+    fn write_define_edit_text(&mut self, edit_text: &EditText<'_>) -> Result<()> {
         let mut buf = Vec::new();
         {
             let mut writer = Writer::new(&mut buf, self.version);
@@ -1573,7 +1573,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_name_character(&mut self, name_character: &NameCharacter) -> Result<()> {
+    fn write_name_character(&mut self, name_character: &NameCharacter<'_>) -> Result<()> {
         self.write_tag_header(TagCode::NameCharacter, 3 + name_character.name.len())?;
         self.write_character_id(name_character.id)?;
         self.write_string(name_character.name)?;
@@ -1602,7 +1602,7 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_tag_list(&mut self, tags: &[Tag]) -> Result<()> {
+    fn write_tag_list(&mut self, tags: &[Tag<'_>]) -> Result<()> {
         // TODO: Better error handling. Can skip errored tags, unless EOF.
         for tag in tags {
             self.write_tag(tag)?;
@@ -2605,7 +2605,7 @@ mod tests {
     }
 
     /// Writes a button, and checks that reading it back gives the same one.
-    fn assert_button_2_reads_back(button: Button) {
+    fn assert_button_2_reads_back(button: Button<'_>) {
         use crate::read::Reader;
 
         let mut buf = Vec::new();
@@ -2617,7 +2617,7 @@ mod tests {
         assert_eq!(tag, Tag::DefineButton2(Box::new(button)));
     }
 
-    fn assert_button_2_is_invalid(button: Button) {
+    fn assert_button_2_is_invalid(button: Button<'_>) {
         let mut writer = Writer::new(Vec::new(), 15);
         let result = writer.write_define_button_2(&button);
         assert!(matches!(result, Err(Error::InvalidData(_))));
@@ -3051,7 +3051,7 @@ mod tests {
     }
 
     /// Writes a font, and checks what reading it back gives.
-    fn assert_font_reads_back(font: &Font, expected: &Font) {
+    fn assert_font_reads_back(font: &Font<'_>, expected: &Font<'_>) {
         use crate::read::Reader;
 
         let mut buf = Vec::new();
@@ -3063,7 +3063,7 @@ mod tests {
         assert_eq!(reread, Tag::DefineFont2(Box::new(expected.clone())));
     }
 
-    fn assert_font_is_invalid(font: &Font) {
+    fn assert_font_is_invalid(font: &Font<'_>) {
         let mut writer = Writer::new(Vec::new(), 10);
         let result = writer.write_define_font_2(font);
         assert!(matches!(result, Err(Error::InvalidData(_))));
@@ -3282,8 +3282,9 @@ mod tests {
                 language: Language::Unknown,
                 code_table: vec![255],
             };
-            let write =
-                |font_info: &FontInfo| Writer::new(Vec::new(), 6).write_define_font_info(font_info);
+            let write = |font_info: &FontInfo<'_>| {
+                Writer::new(Vec::new(), 6).write_define_font_info(font_info)
+            };
 
             write(&font_info).unwrap();
 

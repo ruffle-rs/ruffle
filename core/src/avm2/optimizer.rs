@@ -66,7 +66,7 @@ pub fn optimize<'gc>(
     Ok(())
 }
 
-fn determine_sets_local_0(ops: &[Cell<Op>]) -> bool {
+fn determine_sets_local_0(ops: &[Cell<Op<'_>>]) -> bool {
     for op in ops {
         match op.get() {
             Op::SetLocal { index }

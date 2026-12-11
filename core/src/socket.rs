@@ -175,7 +175,7 @@ impl<'gc> Sockets<'gc> {
         }
     }
 
-    fn close_internal(socket: Socket) {
+    fn close_internal(socket: Socket<'_>) {
         let Socket {
             sender,
             target,

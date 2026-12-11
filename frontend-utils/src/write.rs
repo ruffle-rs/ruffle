@@ -34,7 +34,7 @@ macro_rules! define_serialization_test_helpers {
             );
         }
 
-        fn test(original: &str, fun: impl FnOnce(&mut $writer), expected: &str) {
+        fn test(original: &str, fun: impl FnOnce(&mut $writer<'_>), expected: &str) {
             let mut preferences = $read_method(original).result;
             let mut writer = $writer::new(&mut preferences);
             fun(&mut writer);

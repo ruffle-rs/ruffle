@@ -1825,7 +1825,7 @@ impl DisplayObjectWindow {
     }
 }
 
-fn matches_search(object: DisplayObject, search: &WStr) -> bool {
+fn matches_search(object: DisplayObject<'_>, search: &WStr) -> bool {
     if search.is_empty() {
         return true;
     }
@@ -1893,7 +1893,7 @@ fn summary_color_transform_entry(name: &str, mult: Fixed8, add: i16) -> Option<S
     }
 }
 
-fn has_type_specific_tab(object: DisplayObject) -> bool {
+fn has_type_specific_tab(object: DisplayObject<'_>) -> bool {
     matches!(
         object,
         DisplayObject::MovieClip(_)
@@ -1904,7 +1904,7 @@ fn has_type_specific_tab(object: DisplayObject) -> bool {
     )
 }
 
-fn summary_name(object: DisplayObject) -> Cow<'static, str> {
+fn summary_name(object: DisplayObject<'_>) -> Cow<'static, str> {
     let do_type = display_object_type(object);
     let name = object.name();
 
@@ -1915,7 +1915,7 @@ fn summary_name(object: DisplayObject) -> Cow<'static, str> {
     }
 }
 
-fn display_object_type(object: DisplayObject) -> &'static str {
+fn display_object_type(object: DisplayObject<'_>) -> &'static str {
     match object {
         DisplayObject::Stage(_) => "Stage",
         DisplayObject::Bitmap(_) => "Bitmap",
