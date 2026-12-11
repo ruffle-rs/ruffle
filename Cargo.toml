@@ -161,6 +161,7 @@ redundant_clone = "deny"
 set_contains_or_insert = "warn"
 
 ## Restriction
+allow_attributes = "warn"
 dbg_macro = "warn"
 
 # LONG-TERM: These lints are unhelpful.

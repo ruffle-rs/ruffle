@@ -266,7 +266,6 @@ pub struct FontMetrics {
 
     /// The distance between the bottom of any one glyph and the top of
     /// another, in EM-square coordinates.
-    #[allow(dead_code)] // Web build falsely claims it's unused
     pub leading: i16,
 }
 
@@ -294,7 +293,6 @@ impl FontMetrics {
     }
 
     /// Return the leading for this font at a given height.
-    #[allow(dead_code)] // TODO Do we need this method at all?
     #[must_use]
     pub fn leading(&self, height: Twips) -> Twips {
         let scale = height.get() as f32 / self.scale;

@@ -137,7 +137,10 @@ pub struct BoxedF64<'gc> {
 
 impl<'gc> BoxedF64<'gc> {
     #[inline]
-    pub fn new(#[allow(unused)] mc: &Mutation<'gc>, value: f64) -> Self {
+    pub fn new(
+        #[cfg_attr(target_pointer_width = "64", expect(unused))] mc: &Mutation<'gc>,
+        value: f64,
+    ) -> Self {
         Self {
             #[cfg(target_pointer_width = "64")]
             value,

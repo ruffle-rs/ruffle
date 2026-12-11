@@ -78,8 +78,9 @@ pub use crate::avm2::activation::Activation;
 pub use crate::avm2::array::ArrayStorage;
 pub use crate::avm2::call_stack::CallStack;
 pub use crate::avm2::class::Class;
-#[allow(unused)] // For debug_ui
-pub use crate::avm2::domain::{Domain, DomainPtr};
+pub use crate::avm2::domain::Domain;
+#[cfg(feature = "egui")] // For debug_ui
+pub use crate::avm2::domain::DomainPtr;
 pub use crate::avm2::error::Error;
 pub use crate::avm2::flv::FlvValueAvm2Ext;
 pub use crate::avm2::function::FunctionArgs;

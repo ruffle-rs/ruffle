@@ -130,10 +130,9 @@ mod int_parse {
 }
 
 macro_rules! impl_int_parse {
-    ($($ty:ty)*) => { $(
+    ($signed:expr; $($ty:ty)*) => { $(
         impl int_parse::IntParse for $ty {
-            #[allow(unused_comparisons)]
-            const SIGNED: bool = <$ty>::MIN < 0;
+            const SIGNED: bool = $signed;
             const WRAPPING: bool = false;
 
             #[inline]
@@ -159,13 +158,13 @@ macro_rules! impl_int_parse {
     )* }
 }
 
-impl_int_parse! { u8 u16 u32 i32 usize }
+impl_int_parse! { false; u8 u16 u32 usize }
+impl_int_parse! { true; i32 }
 
 macro_rules! impl_wrapping_int_parse {
-    ($($ty:ty)*) => { $(
+    ($signed:expr; $($ty:ty)*) => { $(
         impl int_parse::IntParse for Wrapping<$ty> {
-            #[allow(unused_comparisons)]
-            const SIGNED: bool = <$ty>::MIN < 0;
+            const SIGNED: bool = $signed;
             const WRAPPING: bool = true;
 
             #[inline]
@@ -191,7 +190,8 @@ macro_rules! impl_wrapping_int_parse {
     )* }
 }
 
-impl_wrapping_int_parse! { u8 u16 u32 i32 usize }
+impl_wrapping_int_parse! { false; u8 u16 u32 usize }
+impl_wrapping_int_parse! { true; i32 }
 
 macro_rules! impl_from_str_int {
     ($($ty:ty)*) => { $(

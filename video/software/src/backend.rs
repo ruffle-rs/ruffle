@@ -29,7 +29,6 @@ impl SoftwareVideoBackend {
 }
 
 impl VideoBackend for SoftwareVideoBackend {
-    #[allow(unreachable_code, unused_variables)]
     fn register_video_stream(
         &mut self,
         _num_frames: u32,

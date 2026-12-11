@@ -762,6 +762,7 @@ impl<'a> Reader<'a> {
 }
 
 #[cfg(test)]
+#[expect(clippy::allow_attributes)]
 #[allow(clippy::unusual_byte_groupings)]
 pub mod tests {
     use super::*;

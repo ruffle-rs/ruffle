@@ -13,9 +13,11 @@ use crate::avm2::value::Value;
 use crate::avm2::{Avm2, Multiname, QName};
 use crate::context::UpdateContext;
 use crate::string::AvmString;
+#[cfg(feature = "egui")]
+use gc_arena::GcWeak;
 use gc_arena::barrier::unlock;
 use gc_arena::lock::{Lock, OnceLock, RefLock};
-use gc_arena::{Collect, Gc, GcWeak, Mutation};
+use gc_arena::{Collect, Gc, Mutation};
 use ruffle_wstr::WStr;
 
 /// Represents a set of scripts and movies that share traits across different
@@ -25,8 +27,8 @@ use ruffle_wstr::WStr;
 pub struct Domain<'gc>(Gc<'gc, DomainData<'gc>>);
 
 /// Weak version of the Domain struct, used to mark children of a Domain when
-/// the egui feature is enabled
-#[allow(dead_code)]
+/// the egui feature is enabled.
+#[cfg(feature = "egui")]
 #[derive(Copy, Clone, Collect)]
 #[collect(no_drop)]
 pub struct DomainWeak<'gc>(GcWeak<'gc, DomainData<'gc>>);
