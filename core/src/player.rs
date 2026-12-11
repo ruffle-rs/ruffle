@@ -582,6 +582,11 @@ impl Player {
             self.run_frame();
             let elapsed = timer.elapsed().as_millis() as f64;
 
+            // Flash Player has a render phase after every frame, whether or
+            // not the frame ends up on screen. `Event.RENDER` belongs to the
+            // frame, so that it does not depend on the frontend rendering it.
+            self.broadcast_render_if_invalidated();
+
             self.add_frame_timing(elapsed);
 
             self.frame_accumulator -= frame_duration;
@@ -2048,6 +2053,19 @@ impl Player {
         self.render_impl::<true>();
     }
 
+    /// Dispatches `Event.RENDER` if `Stage.invalidate()` was called since the
+    /// last time it was dispatched.
+    fn broadcast_render_if_invalidated(&mut self) {
+        let invalidated = self.enter_arena(|_, gc_root, _| gc_root.stage.invalidated());
+
+        if invalidated {
+            self.update(|context| {
+                let stage = context.stage;
+                stage.broadcast_render(context);
+            });
+        }
+    }
+
     /// Does everything `render` does, except drawing the frame itself.
     ///
     /// `Event.RENDER` is dispatched, the display list is updated (e.g. pending
@@ -2059,13 +2077,14 @@ impl Player {
 
     #[instrument(name = "render", level = "debug", skip_all)]
     fn render_impl<const DRAW_FRAME: bool>(&mut self) {
-        let invalidated = self.enter_arena(|_, gc_root, _| gc_root.stage.invalidated());
-
-        if invalidated {
-            self.update(|context| {
-                let stage = context.stage;
-                stage.broadcast_render(context);
-            });
+        // Frames dispatch `Event.RENDER` themselves. A stage that was invalidated
+        // outside of a frame, e.g. in a mouse or timer event, waits for the next
+        // frame like it does in Flash Player, unless the event handler asked
+        // for a render with `updateAfterEvent()`.
+        let update_after_event =
+            self.enter_arena(|_, gc_root, _| gc_root.stage.take_update_after_event());
+        if update_after_event {
+            self.broadcast_render_if_invalidated();
         }
 
         let mut background_color = Color::WHITE;
