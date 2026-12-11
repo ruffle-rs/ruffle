@@ -48,6 +48,14 @@ use url::Url;
 /// lookahead in FLVs (about 116 ms of AAC at 44.1 kHz), plus some margin.
 const F4V_AUDIO_LOOKAHEAD_MS: f64 = 150.0;
 
+/// The MPEG-4 Audio object type indication, as found in the `esds` box of an
+/// `mp4a` sample entry.
+///
+/// An `mp4a` entry does not imply AAC on its own: MP3, for one, is carried in
+/// the same entry, told apart only by this value (0x6B there, or 0x69 for
+/// MPEG-2 Audio).
+const F4V_OBJECT_TYPE_MPEG4_AUDIO: u8 = 0x40;
+
 #[derive(Debug, Error)]
 enum NetstreamError {
     #[error("Decoding failed because {0}")]
@@ -1400,7 +1408,25 @@ impl<'gc> NetStream<'gc> {
                                 }
                             }
                             Some(re_mp4::TrackKind::Audio) if audio_track_id.is_none() => {
-                                *audio_track_id = Some(*i);
+                                // Only pick audio tracks with a codec Ruffle can decode (AAC),
+                                // and with the `esds` box the decoder is configured from.
+                                let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
+                                let object_type = match stsd {
+                                    re_mp4::StsdBoxContent::Mp4a(mp4a) => mp4a
+                                        .esds
+                                        .as_ref()
+                                        .map(|esds| esds.es_desc.dec_config.object_type_indication),
+                                    _ => None,
+                                };
+                                if object_type == Some(F4V_OBJECT_TYPE_MPEG4_AUDIO) {
+                                    *audio_track_id = Some(*i);
+                                } else {
+                                    tracing::warn!(
+                                        "F4V audio track uses an unsupported codec (codec string {:?}, MPEG-4 object type {:#04X?}); only AAC is supported",
+                                        trak.codec_string(&mp4),
+                                        object_type
+                                    );
+                                }
                             }
                             _ => {}
                         }
