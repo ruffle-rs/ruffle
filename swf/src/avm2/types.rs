@@ -14,11 +14,29 @@ pub struct AbcFile {
     pub method_bodies: Vec<MethodBody>,
 }
 
+impl AbcFile {
+    /// Whether ABC files of this version carry the `float` constant pool (47.16 and later).
+    ///
+    /// From this version on avmplus (`PoolObject::hasFloatSupport`) reads two pools after the
+    /// doubles, `float` and `float4`. The AIR SDK's compiler, the only one known to write these
+    /// files (`-compiler.float`, on by default in AIR SDK 51.3), writes just the `float` pool,
+    /// followed directly by the strings, so that is the layout read and written here.
+    pub fn version_has_floats(major_version: u16, minor_version: u16) -> bool {
+        (major_version, minor_version) >= (47, 16)
+    }
+
+    pub fn has_floats(&self) -> bool {
+        Self::version_has_floats(self.major_version, self.minor_version)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct ConstantPool {
     pub ints: Vec<i32>,
     pub uints: Vec<u32>,
     pub doubles: Vec<f64>,
+    /// Only present in ABC 47.16 and later, see [`AbcFile::version_has_floats`].
+    pub floats: Vec<f32>,
     pub strings: Vec<Vec<u8>>,
     pub namespaces: Vec<Namespace>,
     pub namespace_sets: Vec<NamespaceSet>,

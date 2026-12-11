@@ -1,0 +1,13 @@
+num_ticks = 1
+
+# With warnings on, Flash Player also logs "Warning: Failed to parse corrupt data."
+log_warnings = false
+
+[subtests.flash]
+output_path = "output.flash.txt"
+
+[subtests.air]
+output_path = "output.air.txt"
+
+[subtests.air.player_options]
+runtime = "AIR"
