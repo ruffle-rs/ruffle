@@ -25,7 +25,7 @@ pub struct Watcher<'gc> {
 }
 
 impl<'gc> Watcher<'gc> {
-    fn new(callback: Object<'gc>, user_data: Value<'gc>) -> Self {
+    const fn new(callback: Object<'gc>, user_data: Value<'gc>) -> Self {
         Self {
             callback,
             user_data,

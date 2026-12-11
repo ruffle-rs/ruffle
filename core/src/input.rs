@@ -244,11 +244,11 @@ impl InputManager {
         }
     }
 
-    fn map_to_key_char(&self, descriptor: KeyDescriptor) -> Option<char> {
+    const fn map_to_key_char(&self, descriptor: KeyDescriptor) -> Option<char> {
         descriptor.logical_key.character()
     }
 
-    fn map_to_key_location(&self, descriptor: KeyDescriptor) -> KeyLocation {
+    const fn map_to_key_location(&self, descriptor: KeyDescriptor) -> KeyLocation {
         match descriptor.logical_key {
             // NumLock in FP reports Standard location, not Numpad
             LogicalKey::Named(NamedKey::NumLock) => KeyLocation::Standard,
@@ -308,11 +308,11 @@ impl InputManager {
         self.keys_toggled.contains(&key)
     }
 
-    pub fn last_key_code(&self) -> KeyCode {
+    pub const fn last_key_code(&self) -> KeyCode {
         self.last_key
     }
 
-    pub fn last_key_char(&self) -> Option<char> {
+    pub const fn last_key_char(&self) -> Option<char> {
         self.last_char
     }
 
@@ -342,7 +342,7 @@ impl InputManager {
     }
 }
 
-fn map_to_key_code_physical(key: PhysicalKey) -> Option<KeyCode> {
+const fn map_to_key_code_physical(key: PhysicalKey) -> Option<KeyCode> {
     Some(match key {
         PhysicalKey::Unknown => KeyCode::UNKNOWN,
         PhysicalKey::Backquote => KeyCode::BACKQUOTE,
@@ -560,7 +560,7 @@ fn map_to_key_code_logical(key: LogicalKey, location: KeyLocation) -> Option<Key
     })
 }
 
-fn map_character_to_key_code(char: char) -> Option<KeyCode> {
+const fn map_character_to_key_code(char: char) -> Option<KeyCode> {
     if char.is_ascii_alphabetic() {
         // ASCII alphabetic characters are all mapped to
         // their respective KeyCodes, which happen to have

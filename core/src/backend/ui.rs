@@ -214,7 +214,7 @@ pub enum MouseCursor {
 pub struct NullUiBackend {}
 
 impl NullUiBackend {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {}
     }
 }

@@ -65,7 +65,7 @@ impl<'gc> VectorStorage<'gc> {
     ///
     /// The values are assumed to already have been coerced to the value type
     /// given.
-    pub fn from_values(
+    pub const fn from_values(
         storage: Vec<Value<'gc>>,
         is_fixed: bool,
         value_type: Option<Class<'gc>>,
@@ -77,15 +77,15 @@ impl<'gc> VectorStorage<'gc> {
         }
     }
 
-    pub fn is_fixed(&self) -> bool {
+    pub const fn is_fixed(&self) -> bool {
         self.is_fixed
     }
 
-    pub fn set_is_fixed(&mut self, is_fixed: bool) {
+    pub const fn set_is_fixed(&mut self, is_fixed: bool) {
         self.is_fixed = is_fixed;
     }
 
-    pub fn length(&self) -> usize {
+    pub const fn length(&self) -> usize {
         self.storage.len()
     }
 
@@ -118,7 +118,7 @@ impl<'gc> VectorStorage<'gc> {
     }
 
     /// Get the value type stored in this vector (same as the class <T> type).
-    pub fn value_type(&self) -> Option<Class<'gc>> {
+    pub const fn value_type(&self) -> Option<Class<'gc>> {
         self.value_type
     }
 
@@ -129,7 +129,7 @@ impl<'gc> VectorStorage<'gc> {
     }
 
     /// Check if a vector index is in bounds.
-    pub fn is_in_range(&self, pos: usize) -> bool {
+    pub const fn is_in_range(&self, pos: usize) -> bool {
         pos < self.storage.len()
     }
 
@@ -369,7 +369,7 @@ impl<'gc> VectorStorage<'gc> {
         Ok(self.storage.splice(range, replace_with).collect())
     }
 
-    pub fn storage(&self) -> &Vec<Value<'gc>> {
+    pub const fn storage(&self) -> &Vec<Value<'gc>> {
         &self.storage
     }
 }

@@ -166,7 +166,7 @@ impl DisplayObjectWindow {
         self.hovered_debug_rect.clone()
     }
 
-    pub fn hovered_bounds(&self) -> Option<Rectangle<Twips>> {
+    pub const fn hovered_bounds(&self) -> Option<Rectangle<Twips>> {
         self.hovered_bounds
     }
 
@@ -1893,7 +1893,7 @@ fn summary_color_transform_entry(name: &str, mult: Fixed8, add: i16) -> Option<S
     }
 }
 
-fn has_type_specific_tab(object: DisplayObject) -> bool {
+const fn has_type_specific_tab(object: DisplayObject) -> bool {
     matches!(
         object,
         DisplayObject::MovieClip(_)
@@ -1915,7 +1915,7 @@ fn summary_name(object: DisplayObject) -> Cow<'static, str> {
     }
 }
 
-fn display_object_type(object: DisplayObject) -> &'static str {
+const fn display_object_type(object: DisplayObject) -> &'static str {
     match object {
         DisplayObject::Stage(_) => "Stage",
         DisplayObject::Bitmap(_) => "Bitmap",
@@ -1932,7 +1932,7 @@ fn display_object_type(object: DisplayObject) -> &'static str {
     }
 }
 
-fn blend_mode_name(mode: ExtendedBlendMode) -> &'static str {
+const fn blend_mode_name(mode: ExtendedBlendMode) -> &'static str {
     match mode {
         ExtendedBlendMode::Normal => "Normal",
         ExtendedBlendMode::Layer => "Layer",
@@ -1952,7 +1952,7 @@ fn blend_mode_name(mode: ExtendedBlendMode) -> &'static str {
     }
 }
 
-fn optional_boolean_switch_value(value: Option<bool>) -> &'static str {
+const fn optional_boolean_switch_value(value: Option<bool>) -> &'static str {
     match value {
         Some(true) => "Enabled",
         Some(false) => "Disabled",

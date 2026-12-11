@@ -17,12 +17,12 @@ pub struct DropShadowFilter {
 
 impl DropShadowFilter {
     #[inline]
-    pub fn is_inner(&self) -> bool {
+    pub const fn is_inner(&self) -> bool {
         self.flags.contains(DropShadowFilterFlags::INNER_SHADOW)
     }
 
     #[inline]
-    pub fn is_knockout(&self) -> bool {
+    pub const fn is_knockout(&self) -> bool {
         self.flags.contains(DropShadowFilterFlags::KNOCKOUT)
     }
 
@@ -32,7 +32,7 @@ impl DropShadowFilter {
     }
 
     #[inline]
-    pub fn hide_object(&self) -> bool {
+    pub const fn hide_object(&self) -> bool {
         !self.flags.contains(DropShadowFilterFlags::COMPOSITE_SOURCE)
     }
 

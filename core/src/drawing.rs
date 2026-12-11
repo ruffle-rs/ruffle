@@ -325,7 +325,7 @@ impl Drawing {
         }
     }
 
-    pub fn self_bounds(&self, include_strokes: bool) -> Rectangle<Twips> {
+    pub const fn self_bounds(&self, include_strokes: bool) -> Rectangle<Twips> {
         if include_strokes {
             self.shape_bounds
         } else {

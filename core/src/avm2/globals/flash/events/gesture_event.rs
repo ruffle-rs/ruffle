@@ -25,7 +25,7 @@ pub fn get_stage_y<'gc>(
     mouse_event::local_to_stage_y(activation, this, slots::_LOCAL_X, slots::_LOCAL_Y)
 }
 
-pub fn update_after_event<'gc>(
+pub const fn update_after_event<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,

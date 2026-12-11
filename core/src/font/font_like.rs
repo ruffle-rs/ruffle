@@ -40,7 +40,7 @@ impl EvalParameters {
     }
 
     /// Get the height that the font would be evaluated at.
-    pub fn height(&self) -> Twips {
+    pub const fn height(&self) -> Twips {
         self.height
     }
 }
@@ -51,7 +51,7 @@ pub struct GlyphResolution<'a, 'gc> {
 }
 
 impl<'a, 'gc> GlyphResolution<'a, 'gc> {
-    pub fn new(glyph: GlyphRef<'a>, font: Font<'gc>) -> Self {
+    pub const fn new(glyph: GlyphRef<'a>, font: Font<'gc>) -> Self {
         Self { glyph, font }
     }
 }

@@ -136,7 +136,7 @@ pub const fn from_raw_parts(data: *const (), metadata: WStrMetadata) -> *const W
 
 /// Creates a mutable `WStr` pointer from its raw parts.
 #[inline(always)]
-pub fn from_raw_parts_mut(data: *mut (), metadata: WStrMetadata) -> *mut WStr {
+pub const fn from_raw_parts_mut(data: *mut (), metadata: WStrMetadata) -> *mut WStr {
     slice_from_raw_parts_mut(data, metadata.0 as usize) as *mut WStr
 }
 
@@ -261,7 +261,7 @@ pub const unsafe fn slice(ptr: *const WStr, range: Range<usize>) -> *const WStr 
 ///  - `range.start` must be less than or equals to `range.end`;
 ///  - `range.end` must be less than or equals to `metadata(ptr).len()`.
 #[inline(always)]
-pub unsafe fn slice_mut(ptr: *mut WStr, range: Range<usize>) -> *mut WStr {
+pub const unsafe fn slice_mut(ptr: *mut WStr, range: Range<usize>) -> *mut WStr {
     // SAFETY: delegated to the caller.
     unsafe { slice(ptr, range) as *mut WStr }
 }

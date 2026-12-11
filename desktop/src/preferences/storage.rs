@@ -23,7 +23,7 @@ impl FromStr for StorageBackend {
 }
 
 impl StorageBackend {
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             StorageBackend::Disk => "disk",
             StorageBackend::Memory => "memory",

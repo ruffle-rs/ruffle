@@ -11,7 +11,7 @@ pub enum GraphicsBackend {
 }
 
 impl GraphicsBackend {
-    pub fn as_str(&self) -> &'static str {
+    pub const fn as_str(&self) -> &'static str {
         match self {
             GraphicsBackend::Default => "default",
             GraphicsBackend::Vulkan => "vulkan",
@@ -57,7 +57,7 @@ pub enum PowerPreference {
 }
 
 impl PowerPreference {
-    pub fn as_str(&self) -> &'static str {
+    pub const fn as_str(&self) -> &'static str {
         match self {
             PowerPreference::High => "high",
             PowerPreference::Low => "low",

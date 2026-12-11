@@ -29,7 +29,7 @@ pub enum JpegTagFormat {
 }
 
 /// Determines the format of the image data in `data` from a DefineBitsJPEG2/3 tag.
-pub fn determine_jpeg_tag_format(data: &[u8]) -> JpegTagFormat {
+pub const fn determine_jpeg_tag_format(data: &[u8]) -> JpegTagFormat {
     match data {
         [0xff, 0xd8, ..] => JpegTagFormat::Jpeg,
         [0xff, 0xd9, 0xff, 0xd8, ..] => JpegTagFormat::Jpeg, // erroneous header in SWF
@@ -168,7 +168,7 @@ fn remove_invalid_jpeg_data(data: &[u8]) -> Cow<'_, [u8]> {
 
 /// Some SWFs report unreasonable bitmap dimensions (#1191).
 /// Fail before decoding such bitmaps to avoid panics.
-fn validate_size(width: u32, height: u32) -> Result<(), Error> {
+const fn validate_size(width: u32, height: u32) -> Result<(), Error> {
     const INVALID_SIZE: usize = 0x8000000; // 128MB
 
     let size = (width as usize).saturating_mul(height as usize);

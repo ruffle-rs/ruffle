@@ -260,7 +260,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
     ///
     /// This function primarily exists to ensure all bulleted lists are
     /// left-aligned, as no other alignment is respected otherwise.
-    fn effective_alignment(&self) -> swf::TextAlign {
+    const fn effective_alignment(&self) -> swf::TextAlign {
         if self.current_line_span.bullet {
             swf::TextAlign::Left
         } else {
@@ -789,7 +789,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         }
     }
 
-    fn is_start_of_line(&self) -> bool {
+    const fn is_start_of_line(&self) -> bool {
         self.boxes.is_empty()
     }
 }
@@ -843,16 +843,16 @@ pub struct Layout<'gc> {
 
 impl<'gc> Layout<'gc> {
     /// Bounds of this layout, i.e. a union of bounds of all layout boxes.
-    pub fn bounds(&self) -> BoxBounds<Twips> {
+    pub const fn bounds(&self) -> BoxBounds<Twips> {
         self.bounds
     }
 
     /// Text size of this layout.
-    pub fn text_size(&self) -> Size<Twips> {
+    pub const fn text_size(&self) -> Size<Twips> {
         self.text_size
     }
 
-    pub fn lines(&self) -> &Vec<LayoutLine<'gc>> {
+    pub const fn lines(&self) -> &Vec<LayoutLine<'gc>> {
         &self.lines
     }
 
@@ -958,47 +958,47 @@ pub struct LayoutLine<'gc> {
 }
 
 impl<'gc> LayoutLine<'gc> {
-    pub fn index(&self) -> usize {
+    pub const fn index(&self) -> usize {
         self.index
     }
 
-    pub fn bounds(&self) -> BoxBounds<Twips> {
+    pub const fn bounds(&self) -> BoxBounds<Twips> {
         self.bounds
     }
 
-    pub fn start(&self) -> usize {
+    pub const fn start(&self) -> usize {
         self.start
     }
 
-    pub fn end(&self) -> usize {
+    pub const fn end(&self) -> usize {
         self.end
     }
 
-    pub fn ascent(&self) -> Twips {
+    pub const fn ascent(&self) -> Twips {
         self.ascent
     }
 
-    pub fn descent(&self) -> Twips {
+    pub const fn descent(&self) -> Twips {
         self.descent
     }
 
-    pub fn leading(&self) -> Twips {
+    pub const fn leading(&self) -> Twips {
         self.leading
     }
 
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.end() - self.start()
     }
 
-    pub fn text_range(&self) -> Range<usize> {
+    pub const fn text_range(&self) -> Range<usize> {
         self.start..self.end
     }
 
-    pub fn offset_y(&self) -> Twips {
+    pub const fn offset_y(&self) -> Twips {
         self.bounds().offset_y()
     }
 
-    pub fn extent_y(&self) -> Twips {
+    pub const fn extent_y(&self) -> Twips {
         self.bounds().extent_y()
     }
 
@@ -1237,11 +1237,11 @@ impl<'gc> LayoutBox<'gc> {
         }
     }
 
-    pub fn bounds(&self) -> BoxBounds<Twips> {
+    pub const fn bounds(&self) -> BoxBounds<Twips> {
         self.bounds
     }
 
-    pub fn content(&self) -> &LayoutContent<'gc> {
+    pub const fn content(&self) -> &LayoutContent<'gc> {
         &self.content
     }
 
@@ -1290,7 +1290,7 @@ impl<'gc> LayoutBox<'gc> {
     }
 
     /// Returns a reference to the drawing this box contains, if it has one.
-    pub fn as_renderable_drawing(&self) -> Option<&Drawing> {
+    pub const fn as_renderable_drawing(&self) -> Option<&Drawing> {
         match &self.content {
             LayoutContent::Text { .. } => None,
             LayoutContent::Bullet { .. } => None,
@@ -1298,19 +1298,19 @@ impl<'gc> LayoutBox<'gc> {
         }
     }
 
-    pub fn is_text_box(&self) -> bool {
+    pub const fn is_text_box(&self) -> bool {
         matches!(&self.content, LayoutContent::Text { .. })
     }
 
-    pub fn is_bullet(&self) -> bool {
+    pub const fn is_bullet(&self) -> bool {
         matches!(&self.content, LayoutContent::Bullet { .. })
     }
 
-    pub fn is_last_in_line(&self) -> bool {
+    pub const fn is_last_in_line(&self) -> bool {
         self.last_in_line
     }
 
-    pub fn start(&self) -> usize {
+    pub const fn start(&self) -> usize {
         match &self.content {
             LayoutContent::Text { start, .. } => *start,
             LayoutContent::Bullet { position, .. } => *position,
@@ -1318,7 +1318,7 @@ impl<'gc> LayoutBox<'gc> {
         }
     }
 
-    pub fn end(&self) -> usize {
+    pub const fn end(&self) -> usize {
         match &self.content {
             LayoutContent::Text { end, .. } => *end,
             LayoutContent::Bullet { position, .. } => *position,
@@ -1326,7 +1326,7 @@ impl<'gc> LayoutBox<'gc> {
         }
     }
 
-    pub fn text_range(&self) -> Range<usize> {
+    pub const fn text_range(&self) -> Range<usize> {
         self.start()..self.end()
     }
 

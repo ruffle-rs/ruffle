@@ -320,7 +320,7 @@ fn show_value_type_combo_box<'gc>(
     new
 }
 
-fn value_label(value: &Value) -> &'static str {
+const fn value_label(value: &Value) -> &'static str {
     match value {
         Value::Undefined => "Undefined",
         Value::Null => "Null",

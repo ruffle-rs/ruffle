@@ -84,7 +84,7 @@ impl TessellationCache {
     }
 
     /// Returns the number of cached entries currently stored in the cache.
-    pub(crate) fn len(&self) -> usize {
+    pub(crate) const fn len(&self) -> usize {
         self.len
     }
 

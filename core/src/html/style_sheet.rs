@@ -96,7 +96,7 @@ const TAB: u16 = '\t' as u16;
 const ANY_VALID_WHITESPACE: [u16; 4] = [SPACE, NEWLINE, RETURN, TAB];
 
 impl<'a> CssStream<'a> {
-    pub fn new(input: &'a WStr) -> Self {
+    pub const fn new(input: &'a WStr) -> Self {
         Self { pos: 0, input }
     }
 
@@ -123,7 +123,7 @@ impl<'a> CssStream<'a> {
         false
     }
 
-    fn peek(&self) -> Option<u16> {
+    const fn peek(&self) -> Option<u16> {
         self.input.get(self.pos)
     }
 

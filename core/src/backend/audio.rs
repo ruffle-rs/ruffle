@@ -690,11 +690,14 @@ impl<'gc> AudioManager<'gc> {
         }
     }
 
-    pub fn global_sound_transform(&self) -> &display_object::SoundTransform {
+    pub const fn global_sound_transform(&self) -> &display_object::SoundTransform {
         &self.global_sound_transform
     }
 
-    pub fn set_global_sound_transform(&mut self, sound_transform: display_object::SoundTransform) {
+    pub const fn set_global_sound_transform(
+        &mut self,
+        sound_transform: display_object::SoundTransform,
+    ) {
         self.global_sound_transform = sound_transform;
         self.transforms_dirty = true;
     }
@@ -756,18 +759,18 @@ impl<'gc> AudioManager<'gc> {
     /// Returns the number of seconds that a timeline audio stream should buffer before playing.
     ///
     /// Currently unused by Ruffle.
-    pub fn stream_buffer_time(&self) -> i32 {
+    pub const fn stream_buffer_time(&self) -> i32 {
         self.stream_buffer_time
     }
 
     /// Sets the number of seconds that a timeline audio stream should buffer before playing.
     ///
     /// Currently unused by Ruffle.
-    pub fn set_stream_buffer_time(&mut self, stream_buffer_time: i32) {
+    pub const fn set_stream_buffer_time(&mut self, stream_buffer_time: i32) {
         self.stream_buffer_time = stream_buffer_time;
     }
 
-    pub fn set_sound_transforms_dirty(&mut self) {
+    pub const fn set_sound_transforms_dirty(&mut self) {
         self.transforms_dirty = true;
     }
 

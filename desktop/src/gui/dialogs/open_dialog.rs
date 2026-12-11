@@ -295,7 +295,7 @@ impl OpenDialog {
         self.path.result()
     }
 
-    pub fn options(&self) -> &LaunchOptions {
+    pub const fn options(&self) -> &LaunchOptions {
         &self.options
     }
 
@@ -589,7 +589,7 @@ struct UrlField {
 }
 
 impl UrlField {
-    pub fn new(hint: &'static str) -> Self {
+    pub const fn new(hint: &'static str) -> Self {
         Self { hint }
     }
 }
@@ -623,7 +623,7 @@ struct CookieField {
 }
 
 impl CookieField {
-    pub fn new(hint: &'static str) -> Self {
+    pub const fn new(hint: &'static str) -> Self {
         Self { hint }
     }
 }
@@ -658,7 +658,7 @@ struct DurationField {
 }
 
 impl DurationField {
-    pub fn new(range: RangeInclusive<f64>, default_seconds: f64) -> Self {
+    pub const fn new(range: RangeInclusive<f64>, default_seconds: f64) -> Self {
         Self {
             range,
             default_seconds,
@@ -695,7 +695,7 @@ struct NumberField<T: emath::Numeric> {
 }
 
 impl<T: emath::Numeric> NumberField<T> {
-    pub fn new(range: RangeInclusive<T>, default: T) -> Self {
+    pub const fn new(range: RangeInclusive<T>, default: T) -> Self {
         Self { range, default }
     }
 }
@@ -822,7 +822,7 @@ struct FieldWithCheckbox<T: InnerField> {
 }
 
 impl<T: InnerField> FieldWithCheckbox<T> {
-    pub fn new(field: T, checkbox_label: LocalizableText, checkbox_default: bool) -> Self {
+    pub const fn new(field: T, checkbox_label: LocalizableText, checkbox_default: bool) -> Self {
         Self {
             field,
             checkbox_label,
@@ -922,7 +922,7 @@ impl<Inner: InnerField> OptionalField<Inner> {
         self
     }
 
-    pub fn is_valid(&self) -> bool {
+    pub const fn is_valid(&self) -> bool {
         !self.error
     }
 }

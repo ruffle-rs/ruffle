@@ -26,7 +26,7 @@ impl BufferBuilder {
         }
     }
 
-    pub fn set_buffer_limit(&mut self, limit: u64) {
+    pub const fn set_buffer_limit(&mut self, limit: u64) {
         self.limit = limit;
     }
 
@@ -85,7 +85,7 @@ impl BufferBuilder {
         }
     }
 
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.inner.len()
     }
 }

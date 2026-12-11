@@ -70,7 +70,7 @@ pub struct ByteArrayStorage {
 
 impl ByteArrayStorage {
     /// Create a new ByteArrayStorage
-    pub fn new(context: &mut UpdateContext<'_>) -> ByteArrayStorage {
+    pub const fn new(context: &mut UpdateContext<'_>) -> ByteArrayStorage {
         ByteArrayStorage {
             bytes: Vec::new(),
             position: Cell::new(0),
@@ -80,7 +80,7 @@ impl ByteArrayStorage {
     }
 
     /// Create a new ByteArrayStorage using an already existing vector
-    pub fn from_vec(context: &mut UpdateContext<'_>, bytes: Vec<u8>) -> ByteArrayStorage {
+    pub const fn from_vec(context: &mut UpdateContext<'_>, bytes: Vec<u8>) -> ByteArrayStorage {
         ByteArrayStorage {
             bytes,
             position: Cell::new(0),
@@ -332,12 +332,12 @@ impl ByteArrayStorage {
     }
 
     #[inline]
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.bytes.len()
     }
 
     #[inline]
-    pub fn position(&self) -> usize {
+    pub const fn position(&self) -> usize {
         self.position.get()
     }
 
@@ -347,27 +347,27 @@ impl ByteArrayStorage {
     }
 
     #[inline]
-    pub fn endian(&self) -> Endian {
+    pub const fn endian(&self) -> Endian {
         self.endian
     }
 
     #[inline]
-    pub fn set_endian(&mut self, new_endian: Endian) {
+    pub const fn set_endian(&mut self, new_endian: Endian) {
         self.endian = new_endian;
     }
 
     #[inline]
-    pub fn object_encoding(&self) -> ObjectEncoding {
+    pub const fn object_encoding(&self) -> ObjectEncoding {
         self.object_encoding
     }
 
     #[inline]
-    pub fn set_object_encoding(&mut self, new_object_encoding: ObjectEncoding) {
+    pub const fn set_object_encoding(&mut self, new_object_encoding: ObjectEncoding) {
         self.object_encoding = new_object_encoding;
     }
 
     #[inline]
-    pub fn bytes_available(&self) -> usize {
+    pub const fn bytes_available(&self) -> usize {
         self.len().saturating_sub(self.position.get())
     }
 }

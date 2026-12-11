@@ -46,7 +46,7 @@ impl<'gc> AvmStringRepr<'gc> {
         }
     }
 
-    pub fn from_raw_static(s: &'static WStr, interned: bool) -> Self {
+    pub const fn from_raw_static(s: &'static WStr, interned: bool) -> Self {
         // SAFETY: 'wstr' is a static WStr and doesn't require an owner to stay valid
         unsafe { Self::new_dependent_raw(None, s, interned) }
     }
@@ -60,7 +60,7 @@ impl<'gc> AvmStringRepr<'gc> {
         unsafe { Self::new_dependent_raw(owner, wstr, interned) }
     }
 
-    unsafe fn new_dependent_raw(
+    const unsafe fn new_dependent_raw(
         owner: Option<Gc<'gc, Self>>,
         wstr: &'gc WStr,
         interned: bool,
@@ -152,22 +152,22 @@ impl<'gc> AvmStringRepr<'gc> {
     }
 
     #[inline]
-    pub fn is_dependent(&self) -> bool {
+    pub const fn is_dependent(&self) -> bool {
         self.owner.is_some()
     }
 
     #[inline]
-    pub fn owner(&self) -> Option<Gc<'gc, Self>> {
+    pub const fn owner(&self) -> Option<Gc<'gc, Self>> {
         self.owner
     }
 
     #[inline]
-    pub fn as_wstr(&self) -> &WStr {
+    pub const fn as_wstr(&self) -> &WStr {
         // SAFETY: we own a `WString`.
         unsafe { &*wptr::from_raw_parts(self.ptr.as_ptr(), self.meta) }
     }
 
-    pub fn is_interned(&self) -> bool {
+    pub const fn is_interned(&self) -> bool {
         self.capacity.get().is_wide()
     }
 

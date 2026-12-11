@@ -18,7 +18,7 @@ use super::FilterSource;
 pub struct ShaderFilter;
 
 impl ShaderFilter {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self
     }
 

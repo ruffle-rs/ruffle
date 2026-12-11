@@ -540,7 +540,7 @@ impl<'a> WStrToUtf8<'a> {
     }
 
     #[inline]
-    pub fn prefix(&self) -> &str {
+    pub const fn prefix(&self) -> &str {
         self.head
     }
 }

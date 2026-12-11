@@ -61,7 +61,7 @@ impl BlendType {
         }
     }
 
-    pub fn default_color(&self) -> wgpu::Color {
+    pub const fn default_color(&self) -> wgpu::Color {
         wgpu::Color::TRANSPARENT
     }
 }
@@ -75,7 +75,7 @@ pub enum TrivialBlend {
 }
 
 impl TrivialBlend {
-    pub fn blend_state(self) -> wgpu::BlendState {
+    pub const fn blend_state(self) -> wgpu::BlendState {
         // out = <src_factor> * src <operation> <dst_factor> * dst
         match self {
             TrivialBlend::Normal => wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING,

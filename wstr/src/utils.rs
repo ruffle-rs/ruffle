@@ -116,13 +116,13 @@ pub fn swf_is_ascii_hexdigit(c: u16) -> bool {
 }
 
 #[inline(always)]
-pub fn swf_is_cjk_like(c: char) -> bool {
+pub const fn swf_is_cjk_like(c: char) -> bool {
     // NOTE: not guaranteed to be equivalent to FP's set.
     matches!(c, '\u{2300}'..)
 }
 
 #[rustfmt::skip]
-pub fn swf_is_opening(c: char) -> bool {
+pub const fn swf_is_opening(c: char) -> bool {
     // NOTE: not guaranteed to be equivalent to FP's set.
     matches!(c,
         '(' | '[' | '{'
@@ -137,7 +137,7 @@ pub fn swf_is_opening(c: char) -> bool {
 }
 
 #[rustfmt::skip]
-pub fn swf_is_closing(c: char) -> bool {
+pub const fn swf_is_closing(c: char) -> bool {
     // NOTE: not guaranteed to be equivalent to FP's set.
     matches!(c,
         ')' | ']' | '}'
@@ -170,7 +170,7 @@ pub struct DecodeAvmUtf8<'a> {
 }
 
 impl<'a> DecodeAvmUtf8<'a> {
-    pub fn new(src: &'a [u8]) -> Self {
+    pub const fn new(src: &'a [u8]) -> Self {
         Self { src, index: 0 }
     }
 }

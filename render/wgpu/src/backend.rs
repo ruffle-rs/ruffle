@@ -382,11 +382,11 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
         }
     }
 
-    pub fn descriptors(&self) -> &Arc<Descriptors> {
+    pub const fn descriptors(&self) -> &Arc<Descriptors> {
         &self.descriptors
     }
 
-    pub fn target(&self) -> &T {
+    pub const fn target(&self) -> &T {
         &self.target
     }
 
@@ -1257,7 +1257,7 @@ pub enum RenderTargetMode {
 }
 
 impl RenderTargetMode {
-    pub fn color(&self) -> Option<wgpu::Color> {
+    pub const fn color(&self) -> Option<wgpu::Color> {
         match self {
             RenderTargetMode::FreshWithColor(color) => Some(*color),
             RenderTargetMode::FreshWithTexture(_) => None,

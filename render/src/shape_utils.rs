@@ -45,7 +45,7 @@ impl From<FillRule> for lyon::path::FillRule {
 }
 
 impl FillRule {
-    pub fn from_flags(flags: swf::ShapeFlag) -> Self {
+    pub const fn from_flags(flags: swf::ShapeFlag) -> Self {
         if flags.contains(swf::ShapeFlag::NON_ZERO_WINDING_RULE) {
             Self::NonZero
         } else {
@@ -53,7 +53,7 @@ impl FillRule {
         }
     }
 
-    pub fn hit_test(self, winding_number: i32) -> bool {
+    pub const fn hit_test(self, winding_number: i32) -> bool {
         match self {
             Self::EvenOdd => winding_number & 0b1 != 0,
             Self::NonZero => winding_number != 0,
@@ -168,7 +168,7 @@ pub enum DrawCommand {
 }
 
 impl DrawCommand {
-    pub fn end_point(&self) -> swf::Point<Twips> {
+    pub const fn end_point(&self) -> swf::Point<Twips> {
         match self {
             DrawCommand::MoveTo(point)
             | DrawCommand::LineTo(point)
@@ -232,7 +232,7 @@ impl PathSegment {
         self.points.push(point);
     }
 
-    fn is_empty(&self) -> bool {
+    const fn is_empty(&self) -> bool {
         self.points.len() <= 1
     }
 
@@ -294,7 +294,7 @@ struct PendingPath {
 }
 
 impl PendingPath {
-    fn new() -> Self {
+    const fn new() -> Self {
         Self { segments: vec![] }
     }
 
@@ -1258,7 +1258,7 @@ pub struct LineScales<'a> {
 impl<'a> LineScales<'a> {
     /// Create a new line scaler for the given matrix.
     #[inline]
-    pub fn new(matrix: &'a Matrix) -> Self {
+    pub const fn new(matrix: &'a Matrix) -> Self {
         Self {
             matrix,
             scales: None,

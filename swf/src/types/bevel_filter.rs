@@ -15,17 +15,17 @@ pub struct BevelFilter {
 
 impl BevelFilter {
     #[inline]
-    pub fn is_inner(&self) -> bool {
+    pub const fn is_inner(&self) -> bool {
         self.flags.contains(BevelFilterFlags::INNER_SHADOW)
     }
 
     #[inline]
-    pub fn is_knockout(&self) -> bool {
+    pub const fn is_knockout(&self) -> bool {
         self.flags.contains(BevelFilterFlags::KNOCKOUT)
     }
 
     #[inline]
-    pub fn is_on_top(&self) -> bool {
+    pub const fn is_on_top(&self) -> bool {
         self.flags.contains(BevelFilterFlags::ON_TOP)
     }
 

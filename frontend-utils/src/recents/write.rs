@@ -6,7 +6,7 @@ use toml_edit::{ArrayOfTables, Table, value};
 pub struct RecentsWriter<'a>(&'a mut DocumentHolder<Recents>);
 
 impl<'a> RecentsWriter<'a> {
-    pub fn new(recents: &'a mut DocumentHolder<Recents>) -> Self {
+    pub const fn new(recents: &'a mut DocumentHolder<Recents>) -> Self {
         Self(recents)
     }
 

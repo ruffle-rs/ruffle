@@ -100,7 +100,7 @@ impl<'a, 'gc> DeclContext<'a, 'gc> {
         }
     }
 
-    pub fn gc(&self) -> &'gc Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc Mutation<'gc> {
         self.strings.gc()
     }
 

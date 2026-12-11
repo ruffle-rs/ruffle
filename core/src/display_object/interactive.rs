@@ -164,7 +164,7 @@ impl Default for InteractiveObjectBase<'_> {
 }
 
 impl InteractiveObjectBase<'_> {
-    fn contains_flag(&self, flag: InteractiveObjectFlags) -> bool {
+    const fn contains_flag(&self, flag: InteractiveObjectFlags) -> bool {
         self.flags.get().contains(flag)
     }
 

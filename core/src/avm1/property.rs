@@ -82,19 +82,19 @@ impl<'gc> Property<'gc> {
     }
 
     /// A number uniquely identifying the property.
-    pub fn id(&self) -> u32 {
+    pub const fn id(&self) -> u32 {
         self.id
     }
 
-    pub fn data(&self) -> Value<'gc> {
+    pub const fn data(&self) -> Value<'gc> {
         self.data
     }
 
-    pub fn getter(&self) -> Option<Object<'gc>> {
+    pub const fn getter(&self) -> Option<Object<'gc>> {
         self.getter
     }
 
-    pub fn setter(&self) -> Option<Object<'gc>> {
+    pub const fn setter(&self) -> Option<Object<'gc>> {
         self.setter
     }
 
@@ -110,34 +110,34 @@ impl<'gc> Property<'gc> {
     }
 
     /// Make this property virtual by attaching a getter/setter to it.
-    pub fn set_virtual(&mut self, getter: Object<'gc>, setter: Option<Object<'gc>>) {
+    pub const fn set_virtual(&mut self, getter: Object<'gc>, setter: Option<Object<'gc>>) {
         self.getter = Some(getter);
         self.setter = setter;
     }
 
     /// List this property's attributes.
-    pub fn attributes(&self) -> Attribute {
+    pub const fn attributes(&self) -> Attribute {
         self.attributes
     }
 
     /// Re-define this property's attributes.
-    pub fn set_attributes(&mut self, attributes: Attribute) {
+    pub const fn set_attributes(&mut self, attributes: Attribute) {
         self.attributes = attributes;
     }
 
-    pub fn is_enumerable(&self) -> bool {
+    pub const fn is_enumerable(&self) -> bool {
         !self.attributes.contains(Attribute::DONT_ENUM)
     }
 
-    pub fn can_delete(&self) -> bool {
+    pub const fn can_delete(&self) -> bool {
         !self.attributes.contains(Attribute::DONT_DELETE)
     }
 
-    pub fn is_overwritable(&self) -> bool {
+    pub const fn is_overwritable(&self) -> bool {
         !self.attributes.contains(Attribute::READ_ONLY)
     }
 
-    pub fn is_virtual(&self) -> bool {
+    pub const fn is_virtual(&self) -> bool {
         self.getter.is_some()
     }
 

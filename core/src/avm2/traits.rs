@@ -204,11 +204,11 @@ impl<'gc> Trait<'gc> {
         })
     }
 
-    pub fn name(&self) -> QName<'gc> {
+    pub const fn name(&self) -> QName<'gc> {
         self.name
     }
 
-    pub fn kind(&self) -> &TraitKind<'gc> {
+    pub const fn kind(&self) -> &TraitKind<'gc> {
         &self.kind
     }
 
@@ -216,16 +216,16 @@ impl<'gc> Trait<'gc> {
         self.metadata.clone()
     }
 
-    pub fn is_final(&self) -> bool {
+    pub const fn is_final(&self) -> bool {
         self.attributes.contains(TraitAttributes::FINAL)
     }
 
-    pub fn is_override(&self) -> bool {
+    pub const fn is_override(&self) -> bool {
         self.attributes.contains(TraitAttributes::OVERRIDE)
     }
 
     /// Get the method contained within this trait, if it has one.
-    pub fn as_method(&self) -> Option<Method<'gc>> {
+    pub const fn as_method(&self) -> Option<Method<'gc>> {
         match &self.kind {
             TraitKind::Method { method, .. } => Some(*method),
             TraitKind::Getter { method, .. } => Some(*method),

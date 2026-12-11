@@ -17,7 +17,7 @@ pub struct StringContext<'gc> {
 }
 
 impl<'gc> StringContext<'gc> {
-    pub fn from_parts(
+    pub const fn from_parts(
         gc_context: &'gc Mutation<'gc>,
         interner: &'gc mut AvmStringInterner<'gc>,
     ) -> Self {
@@ -28,12 +28,12 @@ impl<'gc> StringContext<'gc> {
     }
 
     #[inline(always)]
-    pub fn gc(&self) -> &'gc Mutation<'gc> {
+    pub const fn gc(&self) -> &'gc Mutation<'gc> {
         self.gc_context
     }
 
     #[inline(always)]
-    pub fn common(&self) -> &CommonStrings<'gc> {
+    pub const fn common(&self) -> &CommonStrings<'gc> {
         &self.interner.common
     }
 

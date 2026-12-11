@@ -65,7 +65,7 @@ impl ShapePipeline {
         &self.pipelines[mask_mode]
     }
 
-    pub fn stencilless_pipeline(&self) -> &wgpu::RenderPipeline {
+    pub const fn stencilless_pipeline(&self) -> &wgpu::RenderPipeline {
         &self.stencilless
     }
 

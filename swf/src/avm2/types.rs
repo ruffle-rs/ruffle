@@ -39,11 +39,11 @@ impl<T> Clone for Index<T> {
 }
 
 impl<T> Index<T> {
-    pub fn new(i: u32) -> Index<T> {
+    pub const fn new(i: u32) -> Index<T> {
         Index(i, PhantomData)
     }
 
-    pub fn as_u30(&self) -> u32 {
+    pub const fn as_u30(&self) -> u32 {
         self.0
     }
 }

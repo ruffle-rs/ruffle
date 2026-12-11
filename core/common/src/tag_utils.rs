@@ -310,12 +310,12 @@ impl SwfMovieData {
         }
     }
 
-    pub fn header(&self) -> &HeaderExt {
+    pub const fn header(&self) -> &HeaderExt {
         &self.header
     }
 
     /// Get the version of the SWF.
-    pub fn version(&self) -> u8 {
+    pub const fn version(&self) -> u8 {
         self.header.version()
     }
 
@@ -327,7 +327,7 @@ impl SwfMovieData {
     /// For SWF version 6 and higher, this is always UTF-8.
     /// For SWF version 5 and lower, this is locale-dependent,
     /// and we default to WINDOWS-1252.
-    pub fn encoding(&self) -> &'static swf::Encoding {
+    pub const fn encoding(&self) -> &'static swf::Encoding {
         self.encoding
     }
 
@@ -350,11 +350,11 @@ impl SwfMovieData {
         self.url = url;
     }
 
-    pub fn set_force_avm1(&mut self) {
+    pub const fn set_force_avm1(&mut self) {
         self.force_avm1 = true;
     }
 
-    pub fn is_from_bytes(&self) -> bool {
+    pub const fn is_from_bytes(&self) -> bool {
         self.is_from_bytes
     }
 
@@ -371,16 +371,16 @@ impl SwfMovieData {
         self.parameters.extend(params);
     }
 
-    pub fn compressed_len(&self) -> usize {
+    pub const fn compressed_len(&self) -> usize {
         self.compressed_len
     }
 
-    pub fn uncompressed_len(&self) -> i32 {
+    pub const fn uncompressed_len(&self) -> i32 {
         self.header.uncompressed_len()
     }
 
     /// Whether the SWF's FileAttributes tag declares the SWF to be AVM2.
-    pub fn is_declared_action_script_3(&self) -> bool {
+    pub const fn is_declared_action_script_3(&self) -> bool {
         self.header.is_action_script_3()
     }
 
@@ -389,27 +389,27 @@ impl SwfMovieData {
     /// This usually is the same as `is_declared_action_script_3`, but will
     /// return false if this is an AVM2 movie loaded by AVM1 (which we mark by
     /// setting `force_avm1` to true).
-    pub fn is_action_script_3(&self) -> bool {
+    pub const fn is_action_script_3(&self) -> bool {
         self.header.is_action_script_3() && !self.force_avm1
     }
 
-    pub fn stage_size(&self) -> &Rectangle<Twips> {
+    pub const fn stage_size(&self) -> &Rectangle<Twips> {
         self.header.stage_size()
     }
 
-    pub fn num_frames(&self) -> u16 {
+    pub const fn num_frames(&self) -> u16 {
         self.header.num_frames()
     }
 
-    pub fn frame_rate(&self) -> Fixed8 {
+    pub const fn frame_rate(&self) -> Fixed8 {
         self.header.frame_rate()
     }
 
-    pub fn is_movie(&self) -> bool {
+    pub const fn is_movie(&self) -> bool {
         self.is_movie
     }
 
-    pub fn sandbox_type(&self) -> SandboxType {
+    pub const fn sandbox_type(&self) -> SandboxType {
         self.sandbox_type
     }
 }
@@ -541,7 +541,7 @@ impl SwfSlice {
     }
 
     /// Checks if this slice is empty
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.end == self.start
     }
 
@@ -554,7 +554,7 @@ impl SwfSlice {
     }
 
     /// Get the length of the SwfSlice.
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.end - self.start
     }
 }

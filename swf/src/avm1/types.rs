@@ -221,13 +221,13 @@ impl GetUrl2 {
 
     /// Whether this action will load a movie or image into a display object.
     #[inline]
-    pub fn is_target_sprite(&self) -> bool {
+    pub const fn is_target_sprite(&self) -> bool {
         self.0.contains(GetUrlFlags::LOAD_TARGET)
     }
 
     /// Whether this action will load variables into an ActionScript object.
     #[inline]
-    pub fn is_load_vars(&self) -> bool {
+    pub const fn is_load_vars(&self) -> bool {
         self.0.contains(GetUrlFlags::LOAD_VARIABLES)
     }
 }

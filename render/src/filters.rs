@@ -58,7 +58,7 @@ impl Clone for Box<dyn ShaderObject> {
 }
 
 impl Filter {
-    pub fn name(&self) -> &'static str {
+    pub const fn name(&self) -> &'static str {
         match self {
             Filter::BevelFilter(_) => "Bevel",
             Filter::BlurFilter(_) => "Blur",
@@ -159,7 +159,7 @@ pub enum DisplacementMapFilterComponent {
 
 impl DisplacementMapFilterComponent {
     /// The channel that a component value selects, if any.
-    pub fn from_value(value: u32) -> Option<Self> {
+    pub const fn from_value(value: u32) -> Option<Self> {
         match value {
             1 => Some(Self::Red),
             2 => Some(Self::Green),
@@ -199,7 +199,7 @@ impl DisplacementMapFilter {
         self.viewscale_y *= y;
     }
 
-    pub fn calculate_dest_rect(&self, source_rect: Rectangle<Twips>) -> Rectangle<Twips> {
+    pub const fn calculate_dest_rect(&self, source_rect: Rectangle<Twips>) -> Rectangle<Twips> {
         source_rect
         // [NA] TODO: This *appears* to be correct, but I'm not entirely sure why Flash does this.
         // This is commented out for now because Flash actually might need us to resize the texture *after* we make it,

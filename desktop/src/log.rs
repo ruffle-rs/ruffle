@@ -31,7 +31,7 @@ impl FilenamePattern {
         }
     }
 
-    pub fn as_str(self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             FilenamePattern::SingleFile => "single_file",
             FilenamePattern::WithTimestamp => "with_timestamp",

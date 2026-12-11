@@ -41,11 +41,11 @@ pub enum Highlight {
 }
 
 impl Highlight {
-    pub fn is_active(self) -> bool {
+    pub const fn is_active(self) -> bool {
         matches!(self, Highlight::ActiveVisible | Highlight::ActiveHidden)
     }
 
-    pub fn is_visible(self) -> bool {
+    pub const fn is_visible(self) -> bool {
         matches!(self, Highlight::ActiveVisible)
     }
 }
@@ -417,7 +417,7 @@ pub struct TabOrder<'gc> {
 }
 
 impl<'gc> TabOrder<'gc> {
-    fn empty() -> Self {
+    const fn empty() -> Self {
         Self {
             objects: Vec::new(),
             is_custom: false,
@@ -431,7 +431,7 @@ impl<'gc> TabOrder<'gc> {
         tab_order
     }
 
-    pub fn is_custom(&self) -> bool {
+    pub const fn is_custom(&self) -> bool {
         self.is_custom
     }
 
@@ -563,7 +563,7 @@ pub enum NavigationDirection {
 }
 
 impl NavigationDirection {
-    pub fn from_key_code(key_code: KeyCode) -> Option<Self> {
+    pub const fn from_key_code(key_code: KeyCode) -> Option<Self> {
         Some(match key_code {
             KeyCode::UP => Self::Up,
             KeyCode::RIGHT => Self::Right,
@@ -573,7 +573,7 @@ impl NavigationDirection {
         })
     }
 
-    fn key(self) -> KeyCode {
+    const fn key(self) -> KeyCode {
         match self {
             Self::Up => KeyCode::UP,
             Self::Right => KeyCode::RIGHT,

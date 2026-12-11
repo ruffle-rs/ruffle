@@ -20,7 +20,7 @@ struct CircBuf {
 
 impl CircBuf {
     /// Creates an empty circular buffer.
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             samples: [[0.0; 2]; 2048],
             pos: 0,
@@ -28,7 +28,7 @@ impl CircBuf {
     }
 
     /// Writes a value into the buffer, pushing the write position forward.
-    pub fn push(&mut self, sample: [f32; 2]) {
+    pub const fn push(&mut self, sample: [f32; 2]) {
         self.samples[self.pos] = sample;
         self.pos = (self.pos + 1) % 2048;
     }
@@ -99,7 +99,7 @@ struct DecoderStream<D> {
 
 impl<D> DecoderStream<D> {
     /// Creates a `DecoderStream` using the given decoder as a source.
-    fn new(decoder: D) -> Self {
+    const fn new(decoder: D) -> Self {
         Self {
             decoder,
             position: 0,
@@ -934,7 +934,7 @@ where
     S: Stream,
     E: dasp::signal::Signal<Frame = [f32; 2]> + Send + Sync,
 {
-    fn new(stream: S, envelope: E) -> Self {
+    const fn new(stream: S, envelope: E) -> Self {
         Self { stream, envelope }
     }
 }

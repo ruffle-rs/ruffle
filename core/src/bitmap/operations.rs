@@ -1746,7 +1746,7 @@ pub fn pixel_dissolve<'gc>(
     ///
     /// * `raw_permutation_index` - Must obey '0 <= permutation_raw_index < permutation_length`.
     /// * `feistel_block_size` - See `get_feistel_block_size()`.
-    fn pixel_dissolve_raw_to_feistel_index(
+    const fn pixel_dissolve_raw_to_feistel_index(
         raw_permutation_index: u32,
         feistel_block_size: u32,
     ) -> u32 {
@@ -1770,7 +1770,7 @@ pub fn pixel_dissolve<'gc>(
         //   also take `feistel_block_size` as an argument.
         // This specific function was gotten by trial-and-error on what might make the output look
         // random.
-        fn f(num: u32) -> u32 {
+        const fn f(num: u32) -> u32 {
             num * num + 1
         }
         let result_before_xor = (f(halfpiece2)) % (1 << feistel_halfpiece_size);

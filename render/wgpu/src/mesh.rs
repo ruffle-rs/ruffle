@@ -158,7 +158,7 @@ fn lerp(a: f32, b: f32, t: f32) -> f32 {
 }
 
 impl PendingDrawType {
-    pub fn color() -> Self {
+    pub const fn color() -> Self {
         PendingDrawType::Color
     }
 

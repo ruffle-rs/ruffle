@@ -41,7 +41,7 @@ struct TimerKey {
 impl TimerKey {
     /// The range of keys of timers that should have fired before the given
     /// time.
-    fn due_before(time: TimerTimestamp) -> RangeTo<Self> {
+    const fn due_before(time: TimerTimestamp) -> RangeTo<Self> {
         ..Self {
             tick_time: time,
             sequence: 0,

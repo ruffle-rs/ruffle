@@ -345,28 +345,28 @@ pub struct NetConnection<'gc> {
 }
 
 impl NetConnection<'_> {
-    pub fn is_connected(&self) -> bool {
+    pub const fn is_connected(&self) -> bool {
         match self.protocol {
             NetConnectionProtocol::Local => true,
             NetConnectionProtocol::FlashRemoting(_) => false,
         }
     }
 
-    pub fn connected_proxy_type(&self) -> Option<&'static str> {
+    pub const fn connected_proxy_type(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => Some("none"),
             NetConnectionProtocol::FlashRemoting(_) => None,
         }
     }
 
-    pub fn far_id(&self) -> Option<&'static str> {
+    pub const fn far_id(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => Some(""),
             NetConnectionProtocol::FlashRemoting(_) => None,
         }
     }
 
-    pub fn far_nonce(&self) -> Option<&'static str> {
+    pub const fn far_nonce(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => {
                 Some("0000000000000000000000000000000000000000000000000000000000000000")
@@ -375,14 +375,14 @@ impl NetConnection<'_> {
         }
     }
 
-    pub fn near_id(&self) -> Option<&'static str> {
+    pub const fn near_id(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => Some(""),
             NetConnectionProtocol::FlashRemoting(_) => None,
         }
     }
 
-    pub fn near_nonce(&self) -> Option<&'static str> {
+    pub const fn near_nonce(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => {
                 Some("0000000000000000000000000000000000000000000000000000000000000000")
@@ -391,7 +391,7 @@ impl NetConnection<'_> {
         }
     }
 
-    pub fn protocol(&self) -> Option<&'static str> {
+    pub const fn protocol(&self) -> Option<&'static str> {
         match self.protocol {
             NetConnectionProtocol::Local => Some("rtmp"),
             NetConnectionProtocol::FlashRemoting(_) => None,
@@ -405,7 +405,7 @@ impl NetConnection<'_> {
         }
     }
 
-    pub fn using_tls(&self) -> Option<bool> {
+    pub const fn using_tls(&self) -> Option<bool> {
         match &self.protocol {
             NetConnectionProtocol::Local => Some(false),
             NetConnectionProtocol::FlashRemoting(_) => None,
@@ -485,7 +485,7 @@ impl FlashRemoting {
         ));
     }
 
-    pub fn has_pending_packet(&self) -> bool {
+    pub const fn has_pending_packet(&self) -> bool {
         !self.outgoing_queue.is_empty()
     }
 

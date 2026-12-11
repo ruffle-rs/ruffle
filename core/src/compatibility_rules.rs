@@ -92,7 +92,7 @@ impl Default for CompatibilityRules {
 }
 
 impl CompatibilityRules {
-    pub fn empty() -> Self {
+    pub const fn empty() -> Self {
         Self { rule_sets: vec![] }
     }
 

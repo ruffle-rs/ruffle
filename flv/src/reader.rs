@@ -9,7 +9,7 @@ pub struct FlvReader<'a> {
 }
 
 impl<'a> FlvReader<'a> {
-    pub fn from_source(source: &'a [u8]) -> Self {
+    pub const fn from_source(source: &'a [u8]) -> Self {
         FlvReader {
             source,
             position: 0,
@@ -20,12 +20,12 @@ impl<'a> FlvReader<'a> {
     ///
     /// The seek position must point to identical data between breaking down an
     /// FLV reader and building it back up.
-    pub fn from_parts(source: &'a [u8], position: usize) -> Self {
+    pub const fn from_parts(source: &'a [u8], position: usize) -> Self {
         FlvReader { source, position }
     }
 
     /// Break down an FLV reader into its source buffer and seek position.
-    pub fn into_parts(self) -> (&'a [u8], usize) {
+    pub const fn into_parts(self) -> (&'a [u8], usize) {
         (self.source, self.position)
     }
 

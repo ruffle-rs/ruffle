@@ -13,7 +13,7 @@ pub struct PcmDecoder<R: Read> {
 }
 
 impl<R: Read> PcmDecoder<R> {
-    pub fn new(inner: R, is_stereo: bool, sample_rate: u16, is_16_bit: bool) -> Self {
+    pub const fn new(inner: R, is_stereo: bool, sample_rate: u16, is_16_bit: bool) -> Self {
         Self {
             inner,
             is_stereo,

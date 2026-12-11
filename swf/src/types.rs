@@ -145,75 +145,75 @@ impl HeaderExt {
     ///
     /// `None` will be returned if the SetBackgroundColor tag was not found.
     #[inline]
-    pub fn background_color(&self) -> Option<Color> {
+    pub const fn background_color(&self) -> Option<Color> {
         self.background_color
     }
 
     /// The compression format used by the SWF.
     #[inline]
-    pub fn compression(&self) -> Compression {
+    pub const fn compression(&self) -> Compression {
         self.header.compression
     }
 
     /// The frame rate of the SWF, in frames per second.
     #[inline]
-    pub fn frame_rate(&self) -> Fixed8 {
+    pub const fn frame_rate(&self) -> Fixed8 {
         self.header.frame_rate
     }
 
     /// Whether this SWF contains XMP metadata in a Metadata tag.
     #[inline]
-    pub fn has_metadata(&self) -> bool {
+    pub const fn has_metadata(&self) -> bool {
         self.file_attributes.contains(FileAttributes::HAS_METADATA)
     }
 
     /// Returns the basic SWF header.
     #[inline]
-    pub fn swf_header(&self) -> &Header {
+    pub const fn swf_header(&self) -> &Header {
         &self.header
     }
 
     /// Whether this SWF uses ActionScript 3.0 (AVM2).
     #[inline]
-    pub fn is_action_script_3(&self) -> bool {
+    pub const fn is_action_script_3(&self) -> bool {
         self.file_attributes
             .contains(FileAttributes::IS_ACTION_SCRIPT_3)
     }
 
     /// The number of frames on the root timeline.
     #[inline]
-    pub fn num_frames(&self) -> u16 {
+    pub const fn num_frames(&self) -> u16 {
         self.header.num_frames
     }
 
     /// The stage dimensions of this SWF.
     #[inline]
-    pub fn stage_size(&self) -> &Rectangle<Twips> {
+    pub const fn stage_size(&self) -> &Rectangle<Twips> {
         &self.header.stage_size
     }
 
     /// The SWF version.
     #[inline]
-    pub fn version(&self) -> u8 {
+    pub const fn version(&self) -> u8 {
         self.header.version
     }
 
     /// The length of the SWF after decompression.
     #[inline]
-    pub fn uncompressed_len(&self) -> i32 {
+    pub const fn uncompressed_len(&self) -> i32 {
         self.uncompressed_len
     }
 
     /// Whether this SWF requests hardware acceleration to blit to the screen.
     #[inline]
-    pub fn use_direct_blit(&self) -> bool {
+    pub const fn use_direct_blit(&self) -> bool {
         self.file_attributes
             .contains(FileAttributes::USE_DIRECT_BLIT)
     }
 
     /// Whether this SWF requests hardware acceleration for compositing.
     #[inline]
-    pub fn use_gpu(&self) -> bool {
+    pub const fn use_gpu(&self) -> bool {
         self.file_attributes.contains(FileAttributes::USE_GPU)
     }
 
@@ -222,7 +222,7 @@ impl HeaderExt {
     /// SWFs in the network sandbox can only access network resources,  not local resources.
     /// SWFs in the local sandbox can only access local resources, not network resources.
     #[inline]
-    pub fn use_network_sandbox(&self) -> bool {
+    pub const fn use_network_sandbox(&self) -> bool {
         self.file_attributes
             .contains(FileAttributes::USE_NETWORK_SANDBOX)
     }
@@ -838,7 +838,7 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn allow_close(&self) -> bool {
+    pub const fn allow_close(&self) -> bool {
         !self.flags.contains(LineStyleFlag::NO_CLOSE)
     }
 
@@ -849,7 +849,7 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn allow_scale_x(&self) -> bool {
+    pub const fn allow_scale_x(&self) -> bool {
         !self.flags.contains(LineStyleFlag::NO_H_SCALE)
     }
 
@@ -860,7 +860,7 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn allow_scale_y(&self) -> bool {
+    pub const fn allow_scale_y(&self) -> bool {
         !self.flags.contains(LineStyleFlag::NO_V_SCALE)
     }
 
@@ -871,7 +871,7 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn is_pixel_hinted(&self) -> bool {
+    pub const fn is_pixel_hinted(&self) -> bool {
         self.flags.contains(LineStyleFlag::PIXEL_HINTING)
     }
 
@@ -932,7 +932,7 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn fill_style(&self) -> &FillStyle {
+    pub const fn fill_style(&self) -> &FillStyle {
         &self.fill_style
     }
 
@@ -952,12 +952,12 @@ impl LineStyle {
     }
 
     #[inline]
-    pub fn width(&self) -> Twips {
+    pub const fn width(&self) -> Twips {
         self.width
     }
 
     #[inline]
-    pub fn with_width(mut self, val: Twips) -> Self {
+    pub const fn with_width(mut self, val: Twips) -> Self {
         self.width = val;
         self
     }
@@ -1143,7 +1143,7 @@ bitflags! {
 
 impl ButtonActionCondition {
     #[inline]
-    pub fn from_key_code(key_code: u8) -> Self {
+    pub const fn from_key_code(key_code: u8) -> Self {
         Self::from_bits_retain((key_code as u16) << 9)
     }
 
@@ -1323,23 +1323,23 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn bounds(&self) -> &Rectangle<Twips> {
+    pub const fn bounds(&self) -> &Rectangle<Twips> {
         &self.bounds
     }
 
     #[inline]
-    pub fn with_bounds(mut self, bounds: Rectangle<Twips>) -> Self {
+    pub const fn with_bounds(mut self, bounds: Rectangle<Twips>) -> Self {
         self.bounds = bounds;
         self
     }
 
     #[inline]
-    pub fn id(&self) -> CharacterId {
+    pub const fn id(&self) -> CharacterId {
         self.id
     }
 
     #[inline]
-    pub fn with_id(mut self, id: CharacterId) -> Self {
+    pub const fn with_id(mut self, id: CharacterId) -> Self {
         self.id = id;
         self
     }
@@ -1445,12 +1445,12 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn variable_name(&self) -> &'a SwfStr {
+    pub const fn variable_name(&self) -> &'a SwfStr {
         self.variable_name
     }
 
     #[inline]
-    pub fn with_variable_name(mut self, variable_name: &'a SwfStr) -> Self {
+    pub const fn with_variable_name(mut self, variable_name: &'a SwfStr) -> Self {
         self.variable_name = variable_name;
         self
     }
@@ -1474,12 +1474,12 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn flags(&self) -> EditTextFlag {
+    pub const fn flags(&self) -> EditTextFlag {
         self.flags
     }
 
     #[inline]
-    pub fn is_auto_size(&self) -> bool {
+    pub const fn is_auto_size(&self) -> bool {
         self.flags.contains(EditTextFlag::AUTO_SIZE)
     }
 
@@ -1490,7 +1490,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn use_outlines(&self) -> bool {
+    pub const fn use_outlines(&self) -> bool {
         self.flags.contains(EditTextFlag::USE_OUTLINES)
     }
 
@@ -1501,7 +1501,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn has_border(&self) -> bool {
+    pub const fn has_border(&self) -> bool {
         self.flags.contains(EditTextFlag::BORDER)
     }
 
@@ -1512,7 +1512,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_html(&self) -> bool {
+    pub const fn is_html(&self) -> bool {
         self.flags.contains(EditTextFlag::HTML)
     }
 
@@ -1523,7 +1523,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_multiline(&self) -> bool {
+    pub const fn is_multiline(&self) -> bool {
         self.flags.contains(EditTextFlag::MULTILINE)
     }
 
@@ -1534,7 +1534,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_password(&self) -> bool {
+    pub const fn is_password(&self) -> bool {
         self.flags.contains(EditTextFlag::PASSWORD)
     }
 
@@ -1545,7 +1545,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_read_only(&self) -> bool {
+    pub const fn is_read_only(&self) -> bool {
         self.flags.contains(EditTextFlag::READ_ONLY)
     }
 
@@ -1556,7 +1556,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_selectable(&self) -> bool {
+    pub const fn is_selectable(&self) -> bool {
         !self.flags.contains(EditTextFlag::NO_SELECT)
     }
 
@@ -1567,7 +1567,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn was_static(&self) -> bool {
+    pub const fn was_static(&self) -> bool {
         self.flags.contains(EditTextFlag::WAS_STATIC)
     }
 
@@ -1578,7 +1578,7 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
-    pub fn is_word_wrap(&self) -> bool {
+    pub const fn is_word_wrap(&self) -> bool {
         self.flags.contains(EditTextFlag::WORD_WRAP)
     }
 

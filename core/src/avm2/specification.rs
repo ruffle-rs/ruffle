@@ -15,7 +15,7 @@ use std::path::Path;
 
 // This function is used in macros and they require such signature with &bool.
 #[allow(clippy::trivially_copy_pass_by_ref)]
-fn is_false(b: &bool) -> bool {
+const fn is_false(b: &bool) -> bool {
     !(*b)
 }
 

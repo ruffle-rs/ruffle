@@ -499,7 +499,7 @@ fn duration<'gc>(
     Ok(Value::Undefined)
 }
 
-fn set_duration<'gc>(
+const fn set_duration<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],
@@ -916,7 +916,7 @@ fn stop<'gc>(
     Ok(Value::Undefined)
 }
 
-fn set_position<'gc>(
+const fn set_position<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],

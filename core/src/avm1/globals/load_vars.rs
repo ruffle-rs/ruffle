@@ -130,7 +130,7 @@ fn on_data<'gc>(
     Ok(Value::Undefined)
 }
 
-fn on_load<'gc>(
+const fn on_load<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],

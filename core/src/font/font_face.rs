@@ -130,7 +130,7 @@ impl FontFace {
         })
     }
 
-    pub fn font_index(&self) -> u32 {
+    pub const fn font_index(&self) -> u32 {
         self.font_index
     }
 
@@ -138,7 +138,7 @@ impl FontFace {
         &self.data
     }
 
-    pub fn metrics(&self) -> FontMetrics {
+    pub const fn metrics(&self) -> FontMetrics {
         FontMetrics {
             scale: self.scale,
             ascent: self.ascender,
@@ -179,7 +179,7 @@ impl FontFace {
         None
     }
 
-    pub fn has_kerning_info(&self) -> bool {
+    pub const fn has_kerning_info(&self) -> bool {
         self.might_have_kerning
     }
 

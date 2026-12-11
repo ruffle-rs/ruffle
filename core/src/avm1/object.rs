@@ -136,19 +136,21 @@ pub struct BoxedF64<'gc> {
 }
 
 impl<'gc> BoxedF64<'gc> {
+    #[expect(clippy::missing_const_for_fn)]
     #[inline]
     pub fn new(#[allow(unused)] mc: &Mutation<'gc>, value: f64) -> Self {
         Self {
             #[cfg(target_pointer_width = "64")]
             value,
             #[cfg(not(target_pointer_width = "64"))]
+            #[expect(clippy::missing_const_for_fn)]
             value: Gc::new(mc, value),
             _marker: PhantomData,
         }
     }
 
     #[inline]
-    pub fn value(self) -> f64 {
+    pub const fn value(self) -> f64 {
         #[cfg(target_pointer_width = "64")]
         return self.value;
         #[cfg(not(target_pointer_width = "64"))]
@@ -157,7 +159,7 @@ impl<'gc> BoxedF64<'gc> {
 }
 
 impl<'gc> NativeObject<'gc> {
-    pub fn as_display_object(self) -> Option<DisplayObject<'gc>> {
+    pub const fn as_display_object(self) -> Option<DisplayObject<'gc>> {
         match self {
             Self::MovieClip(dobj) => Some(DisplayObject::MovieClip(dobj)),
             Self::Button(dobj) => Some(DisplayObject::Avm1Button(dobj)),

@@ -11,7 +11,7 @@ pub trait LocaleBackend {
 pub struct DefaultLocaleBackend {}
 
 impl DefaultLocaleBackend {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {}
     }
 }
@@ -39,7 +39,7 @@ pub struct DeterministicLocaleBackend {
 }
 
 impl DeterministicLocaleBackend {
-    pub fn new(date_time: DateTime<FixedOffset>) -> Self {
+    pub const fn new(date_time: DateTime<FixedOffset>) -> Self {
         Self { date_time }
     }
 }

@@ -130,19 +130,19 @@ impl<'gc> Avm1Function<'gc> {
         }
     }
 
-    pub fn swf_version(&self) -> u8 {
+    pub const fn swf_version(&self) -> u8 {
         self.swf_version
     }
 
-    pub fn name(&self) -> Option<AvmString<'gc>> {
+    pub const fn name(&self) -> Option<AvmString<'gc>> {
         self.name
     }
 
-    pub fn scope(&self) -> Gc<'gc, Scope<'gc>> {
+    pub const fn scope(&self) -> Gc<'gc, Scope<'gc>> {
         self.scope
     }
 
-    pub fn register_count(&self) -> u8 {
+    pub const fn register_count(&self) -> u8 {
         self.register_count
     }
 
@@ -578,7 +578,7 @@ impl<'gc> FunctionObject<'gc> {
     }
 
     /// Whether this function is implemented by native code rather than AVM1 bytecode.
-    pub fn is_native(self) -> bool {
+    pub const fn is_native(self) -> bool {
         !matches!(self.function, Executable::Action(_))
     }
 

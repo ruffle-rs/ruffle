@@ -218,7 +218,7 @@ impl EditTextData<'_> {
         }
     }
 
-    fn font_type(&self) -> FontType {
+    const fn font_type(&self) -> FontType {
         if !self.flags.get().contains(EditTextFlag::USE_OUTLINES) {
             FontType::Device
         } else if self.is_fte.get() {
@@ -3246,7 +3246,7 @@ struct ClickEventData {
 impl ClickEventData {
     /// Selection mode that results from this click index.
     #[inline]
-    fn selection_mode(self) -> TextSelectionMode {
+    const fn selection_mode(self) -> TextSelectionMode {
         TextSelectionMode::from_click_index(self.click_index)
     }
 }
@@ -3270,7 +3270,7 @@ enum TextSelectionMode {
 }
 
 impl TextSelectionMode {
-    fn from_click_index(click_index: usize) -> Self {
+    const fn from_click_index(click_index: usize) -> Self {
         match click_index {
             0 => Self::Character,
             1 => Self::Word,
@@ -3333,7 +3333,7 @@ impl TextSelection {
     /// The "from" part of the range is where the user started the selection.
     /// It may be greater than "to", for example if the user dragged a selection box from right to
     /// left.
-    pub fn from(&self) -> usize {
+    pub const fn from(&self) -> usize {
         self.from
     }
 
@@ -3342,7 +3342,7 @@ impl TextSelection {
     /// caret and any text or changes to the range will be done by this position.
     /// It may be less than "from", for example if the user dragged a selection box from right to
     /// left.
-    pub fn to(&self) -> usize {
+    pub const fn to(&self) -> usize {
         self.to
     }
 
@@ -3358,7 +3358,7 @@ impl TextSelection {
 
     /// Clamps this selection to the maximum length provided.
     /// Neither from nor to will be greater than this length.
-    pub fn clamp(&mut self, length: usize) {
+    pub const fn clamp(&mut self, length: usize) {
         if self.from > length {
             self.from = length;
         }
@@ -3376,7 +3376,7 @@ impl TextSelection {
     /// as opposed to multiple characters.
     /// If this is true, text is inserted at the position.
     /// If this is false, text is replaced at the positions.
-    pub fn is_caret(&self) -> bool {
+    pub const fn is_caret(&self) -> bool {
         self.to == self.from
     }
 
@@ -3571,7 +3571,7 @@ impl EditTextRestrict {
     }
 
     #[inline]
-    fn interval_contains(&self, character: char, interval: (char, char)) -> bool {
+    const fn interval_contains(&self, character: char, interval: (char, char)) -> bool {
         character >= interval.0 && character <= interval.1
     }
 
@@ -3604,7 +3604,7 @@ struct EditTextPixelSnapping {
 }
 
 impl EditTextPixelSnapping {
-    pub fn new(quality: StageQuality) -> Self {
+    pub const fn new(quality: StageQuality) -> Self {
         Self { quality }
     }
 

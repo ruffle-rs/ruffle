@@ -153,7 +153,7 @@ impl From<u32> for Value<'_> {
     }
 }
 
-fn fits_in_value_integer_i32(value: i32) -> bool {
+const fn fits_in_value_integer_i32(value: i32) -> bool {
     value < (1 << 28) && value >= -(1 << 28)
 }
 
@@ -536,7 +536,7 @@ pub fn abc_default_value<'gc>(
 
 /// Given an `f64`, return an `i32` value that losslessly represents it, or
 /// `None` if there is no such `i32` value.
-fn try_promote_f64(value: f64) -> Option<i32> {
+const fn try_promote_f64(value: f64) -> Option<i32> {
     let i = value as i32;
     if value.to_bits() == (i as f64).to_bits() {
         Some(i)
@@ -596,7 +596,7 @@ impl<'gc> Value<'gc> {
     /// If this `Value` is a `Value::Number` that can be losslessly represented
     /// as a `Value::Integer`, return that `Value::Integer`. Otherwise return
     /// the original value.
-    pub fn try_promote_number(self) -> Self {
+    pub const fn try_promote_number(self) -> Self {
         match self {
             Value::Number(n) if let Some(i) = try_promote_f64(n) => Value::Integer(i),
             _ => self,
@@ -607,7 +607,7 @@ impl<'gc> Value<'gc> {
     ///
     /// This function performs no numerical coercion, nor are any methods called.
     /// If the value is not numeric, None is returned.
-    pub fn try_as_f64(&self) -> Option<f64> {
+    pub const fn try_as_f64(&self) -> Option<f64> {
         Some(match self {
             Value::Number(num) => *num,
             Value::Integer(num) => *num as f64,
@@ -619,7 +619,7 @@ impl<'gc> Value<'gc> {
     ///
     /// This function performs no numerical coercion, nor are any methods called.
     /// If the value is not numeric, this function will panic.
-    pub fn as_f64(&self) -> f64 {
+    pub const fn as_f64(&self) -> f64 {
         self.try_as_f64().expect("Expected Number or Integer")
     }
 
@@ -656,7 +656,7 @@ impl<'gc> Value<'gc> {
     /// Note: Boxed primitive values are not considered primitive - it is
     /// expected that their `toString`/`valueOf` handlers have already had a
     /// chance to unbox the primitive contained within.
-    pub fn is_primitive(&self) -> bool {
+    pub const fn is_primitive(&self) -> bool {
         !matches!(self, Value::Object(_))
     }
 
@@ -943,7 +943,7 @@ impl<'gc> Value<'gc> {
     }
 
     #[inline(always)]
-    pub fn as_object(&self) -> Option<Object<'gc>> {
+    pub const fn as_object(&self) -> Option<Object<'gc>> {
         match self {
             Value::Object(o) => Some(*o),
             _ => None,
@@ -1577,7 +1577,7 @@ impl<'gc> Value<'gc> {
     }
 
     /// Determine if this value is any kind of number.
-    pub fn is_number(&self) -> bool {
+    pub const fn is_number(&self) -> bool {
         matches!(self, Value::Number(_) | Value::Integer(_))
     }
 

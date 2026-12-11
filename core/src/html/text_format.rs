@@ -165,7 +165,7 @@ impl Default for TextFormat {
 }
 
 impl TextFormat {
-    pub fn empty() -> Self {
+    pub const fn empty() -> Self {
         Self {
             font: None,
             size: None,
@@ -1225,7 +1225,7 @@ impl FormatSpans {
         result
     }
 
-    pub fn default_format(&self) -> &TextFormat {
+    pub const fn default_format(&self) -> &TextFormat {
         &self.default_format
     }
 
@@ -1616,7 +1616,7 @@ impl FormatSpans {
     ///    character covered by the span, plus one)
     /// 3. The string contents of the text span
     /// 4. The formatting applied to the text span.
-    pub fn iter_spans(&self) -> TextSpanIter<'_> {
+    pub const fn iter_spans(&self) -> TextSpanIter<'_> {
         TextSpanIter::for_format_spans(self)
     }
 

@@ -377,7 +377,7 @@ pub fn clear_interval<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn update_after_event<'gc>(
+pub const fn update_after_event<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Object<'gc>,
     _args: &[Value<'gc>],

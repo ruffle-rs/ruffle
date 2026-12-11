@@ -125,7 +125,7 @@ impl WStr {
 
     /// Provides access to the underlying buffer.
     #[inline]
-    pub fn units(&self) -> Units<&[u8], &[u16]> {
+    pub const fn units(&self) -> Units<&[u8], &[u16]> {
         // SAFETY: `self` is a valid `WStr` borrowed immutably, so we can deref. the buffers.
         unsafe {
             match ptr::units(self) {
@@ -149,33 +149,33 @@ impl WStr {
 
     /// Returns `true` if `self` is a wide string.
     #[inline]
-    pub fn is_wide(&self) -> bool {
+    pub const fn is_wide(&self) -> bool {
         // SAFETY: `self` is a valid `WStr`.
         unsafe { ptr::WStrMetadata::of(self).is_wide() }
     }
 
     /// Returns the number of code units.
     #[inline]
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         // SAFETY: `self` is a valid `WStr`.
         unsafe { ptr::WStrMetadata::of(self).len() }
     }
 
     /// Returns `true` if `self` contains no code units.
     #[inline]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.len() == 0
     }
 
     /// Returns the `i`th code unit of `self`; panics if the index is out of range.
     #[inline]
-    pub fn at(&self, i: usize) -> u16 {
+    pub const fn at(&self, i: usize) -> u16 {
         self.get(i).expect("string index out of bounds")
     }
 
     /// Returns the `i`th code unit of `self`, or `None` if the index is out of range.
     #[inline]
-    pub fn get(&self, i: usize) -> Option<u16> {
+    pub const fn get(&self, i: usize) -> Option<u16> {
         if i < self.len() {
             // SAFETY: `self` is valid for reads and `i` is a valid index.
             Some(unsafe { ptr::read_at(self, i) })
@@ -189,7 +189,7 @@ impl WStr {
     /// # Safety
     /// `i` must be less than `self.len()`.
     #[inline]
-    pub unsafe fn get_unchecked(&self, i: usize) -> u16 {
+    pub const unsafe fn get_unchecked(&self, i: usize) -> u16 {
         // SAFETY: `self` is valid for reads and `i` is guaranteed in-bounds.
         unsafe { ptr::read_at(self, i) }
     }

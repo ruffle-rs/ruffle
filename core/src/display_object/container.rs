@@ -906,19 +906,19 @@ impl<'gc> ChildContainer<'gc> {
         self.render_list.len()
     }
 
-    pub fn mouse_children(&self) -> bool {
+    pub const fn mouse_children(&self) -> bool {
         self.mouse_children
     }
 
-    pub fn set_mouse_children(&mut self, mouse_children: bool) {
+    pub const fn set_mouse_children(&mut self, mouse_children: bool) {
         self.mouse_children = mouse_children;
     }
 
-    pub fn is_action_script_3(&self) -> bool {
+    pub const fn is_action_script_3(&self) -> bool {
         self.is_action_script_3
     }
 
-    pub fn set_is_action_script_3(&mut self, is_action_script_3: bool) {
+    pub const fn set_is_action_script_3(&mut self, is_action_script_3: bool) {
         self.is_action_script_3 = is_action_script_3;
     }
 
@@ -1052,7 +1052,7 @@ impl<'gc> ChildContainer<'gc> {
     }
 
     /// Set the pending_removals flag
-    pub fn set_pending_removals(&mut self, pending: bool) {
+    pub const fn set_pending_removals(&mut self, pending: bool) {
         self.has_pending_removals = pending;
     }
 

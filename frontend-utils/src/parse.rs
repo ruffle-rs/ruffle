@@ -46,7 +46,7 @@ impl<T: fmt::Debug> fmt::Debug for DocumentHolder<T> {
 }
 
 impl<T> DocumentHolder<T> {
-    pub fn new(values: T, document: DocumentMut) -> Self {
+    pub const fn new(values: T, document: DocumentMut) -> Self {
         Self {
             inner: values,
             toml_document: document,
@@ -72,7 +72,7 @@ impl<T> DocumentHolder<T> {
         self.toml_document.to_string()
     }
 
-    pub fn document(&self) -> &DocumentMut {
+    pub const fn document(&self) -> &DocumentMut {
         &self.toml_document
     }
 }

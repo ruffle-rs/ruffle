@@ -76,7 +76,7 @@ pub struct Event<'gc> {
 
 impl<'gc> Event<'gc> {
     /// Construct a new event of a given type.
-    pub fn new(event_type: AvmString<'gc>) -> Self {
+    pub const fn new(event_type: AvmString<'gc>) -> Self {
         Event {
             bubbles: false,
             cancelable: false,
@@ -89,35 +89,35 @@ impl<'gc> Event<'gc> {
         }
     }
 
-    pub fn event_type(&self) -> AvmString<'gc> {
+    pub const fn event_type(&self) -> AvmString<'gc> {
         self.event_type
     }
 
-    pub fn set_event_type(&mut self, event_type: AvmString<'gc>) {
+    pub const fn set_event_type(&mut self, event_type: AvmString<'gc>) {
         self.event_type = event_type;
     }
 
-    pub fn is_bubbling(&self) -> bool {
+    pub const fn is_bubbling(&self) -> bool {
         self.bubbles
     }
 
-    pub fn set_bubbles(&mut self, bubbling: bool) {
+    pub const fn set_bubbles(&mut self, bubbling: bool) {
         self.bubbles = bubbling;
     }
 
-    pub fn is_cancelable(&self) -> bool {
+    pub const fn is_cancelable(&self) -> bool {
         self.cancelable
     }
 
-    pub fn set_cancelable(&mut self, cancelable: bool) {
+    pub const fn set_cancelable(&mut self, cancelable: bool) {
         self.cancelable = cancelable;
     }
 
-    pub fn is_cancelled(&self) -> bool {
+    pub const fn is_cancelled(&self) -> bool {
         self.cancelled
     }
 
-    pub fn cancel(&mut self) {
+    pub const fn cancel(&mut self) {
         if self.cancelable {
             self.cancelled = true;
         }
@@ -137,31 +137,31 @@ impl<'gc> Event<'gc> {
         self.propagation == PropagationMode::StopImmediate
     }
 
-    pub fn stop_immediate_propagation(&mut self) {
+    pub const fn stop_immediate_propagation(&mut self) {
         self.propagation = PropagationMode::StopImmediate;
     }
 
-    pub fn phase(&self) -> EventPhase {
+    pub const fn phase(&self) -> EventPhase {
         self.event_phase
     }
 
-    pub fn set_phase(&mut self, phase: EventPhase) {
+    pub const fn set_phase(&mut self, phase: EventPhase) {
         self.event_phase = phase;
     }
 
-    pub fn target(&self) -> Option<Object<'gc>> {
+    pub const fn target(&self) -> Option<Object<'gc>> {
         self.target
     }
 
-    pub fn set_target(&mut self, target: Object<'gc>) {
+    pub const fn set_target(&mut self, target: Object<'gc>) {
         self.target = Some(target)
     }
 
-    pub fn current_target(&self) -> Option<Object<'gc>> {
+    pub const fn current_target(&self) -> Option<Object<'gc>> {
         self.current_target
     }
 
-    pub fn set_current_target(&mut self, current_target: Object<'gc>) {
+    pub const fn set_current_target(&mut self, current_target: Object<'gc>) {
         self.current_target = Some(current_target)
     }
 }
@@ -309,7 +309,7 @@ struct EventHandler<'gc> {
 }
 
 impl<'gc> EventHandler<'gc> {
-    fn new(handler: FunctionObject<'gc>, use_capture: bool) -> Self {
+    const fn new(handler: FunctionObject<'gc>, use_capture: bool) -> Self {
         Self {
             handler,
             use_capture,

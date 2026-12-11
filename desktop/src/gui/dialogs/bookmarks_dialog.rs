@@ -110,7 +110,7 @@ pub struct BookmarksDialog {
 }
 
 impl BookmarksDialog {
-    pub fn new(
+    pub const fn new(
         preferences: GlobalPreferences,
         picker: FilePicker,
         event_loop: EventLoopProxy<RuffleEvent>,

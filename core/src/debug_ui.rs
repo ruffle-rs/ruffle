@@ -186,7 +186,7 @@ impl DebugUi {
             || self.display_object_search.is_some()
     }
 
-    pub fn should_suspend_player(&self) -> bool {
+    pub const fn should_suspend_player(&self) -> bool {
         self.display_object_search.is_some()
     }
 

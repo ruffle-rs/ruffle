@@ -18,7 +18,7 @@ pub struct ContentDescriptor {
 }
 
 impl ContentDescriptor {
-    pub fn new_remote(url: Url) -> Self {
+    pub const fn new_remote(url: Url) -> Self {
         Self {
             url,
             #[cfg(feature = "fs")]

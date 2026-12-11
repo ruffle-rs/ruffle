@@ -48,11 +48,11 @@ impl<'gc> SuperObject<'gc> {
         }
     }
 
-    pub fn this(&self) -> Object<'gc> {
+    pub const fn this(&self) -> Object<'gc> {
         self.this
     }
 
-    pub fn depth(&self) -> u8 {
+    pub const fn depth(&self) -> u8 {
         self.depth
     }
 

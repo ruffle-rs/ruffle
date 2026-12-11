@@ -8,7 +8,7 @@ pub trait LogBackend {
 pub struct NullLogBackend {}
 
 impl NullLogBackend {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {}
     }
 }

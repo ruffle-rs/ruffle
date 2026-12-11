@@ -55,7 +55,7 @@ pub enum DrawCommand {
 }
 
 impl DrawCommand {
-    pub fn name(&self) -> &'static str {
+    pub const fn name(&self) -> &'static str {
         match self {
             DrawCommand::RenderTexture { .. } => "render texture",
             DrawCommand::DrawColor { .. } => "draw color",
@@ -154,7 +154,7 @@ pub struct CommandRenderer<'encoder> {
 }
 
 impl<'encoder> CommandRenderer<'encoder> {
-    pub fn new(
+    pub const fn new(
         pipelines: &'encoder Pipelines,
         chunk_buffers: &'encoder ChunkBuffers,
         mask_state: &'encoder mut MaskState,
@@ -359,7 +359,7 @@ impl<'encoder> CommandRenderer<'encoder> {
         self.draw(render_pass, draw_offsets);
     }
 
-    pub fn set_mask_state(&mut self, mask_state: MaskState) {
+    pub const fn set_mask_state(&mut self, mask_state: MaskState) {
         *self.mask_state = mask_state;
     }
 }

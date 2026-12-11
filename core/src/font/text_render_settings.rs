@@ -31,11 +31,11 @@ pub enum TextRenderSettings {
 }
 
 impl TextRenderSettings {
-    pub fn is_advanced(&self) -> bool {
+    pub const fn is_advanced(&self) -> bool {
         matches!(self, TextRenderSettings::Advanced { .. })
     }
 
-    pub fn with_advanced_rendering(self) -> Self {
+    pub const fn with_advanced_rendering(self) -> Self {
         match self {
             TextRenderSettings::Advanced { .. } => self,
             TextRenderSettings::Normal {
@@ -50,7 +50,7 @@ impl TextRenderSettings {
         }
     }
 
-    pub fn with_normal_rendering(self) -> Self {
+    pub const fn with_normal_rendering(self) -> Self {
         match self {
             TextRenderSettings::Normal { .. } => self,
             TextRenderSettings::Advanced {
@@ -65,14 +65,14 @@ impl TextRenderSettings {
         }
     }
 
-    pub fn sharpness(&self) -> f32 {
+    pub const fn sharpness(&self) -> f32 {
         match self {
             TextRenderSettings::Normal { sharpness, .. } => *sharpness,
             TextRenderSettings::Advanced { sharpness, .. } => *sharpness,
         }
     }
 
-    pub fn with_sharpness(self, sharpness: f32) -> Self {
+    pub const fn with_sharpness(self, sharpness: f32) -> Self {
         match self {
             TextRenderSettings::Normal {
                 grid_fit,
@@ -95,14 +95,14 @@ impl TextRenderSettings {
         }
     }
 
-    pub fn thickness(&self) -> f32 {
+    pub const fn thickness(&self) -> f32 {
         match self {
             TextRenderSettings::Normal { thickness, .. } => *thickness,
             TextRenderSettings::Advanced { thickness, .. } => *thickness,
         }
     }
 
-    pub fn with_thickness(self, thickness: f32) -> Self {
+    pub const fn with_thickness(self, thickness: f32) -> Self {
         match self {
             TextRenderSettings::Normal {
                 grid_fit,
@@ -125,14 +125,14 @@ impl TextRenderSettings {
         }
     }
 
-    pub fn grid_fit(&self) -> swf::TextGridFit {
+    pub const fn grid_fit(&self) -> swf::TextGridFit {
         match self {
             TextRenderSettings::Normal { grid_fit, .. } => *grid_fit,
             TextRenderSettings::Advanced { grid_fit, .. } => *grid_fit,
         }
     }
 
-    pub fn with_grid_fit(self, grid_fit: TextGridFit) -> Self {
+    pub const fn with_grid_fit(self, grid_fit: TextGridFit) -> Self {
         match self {
             TextRenderSettings::Normal {
                 grid_fit: _,

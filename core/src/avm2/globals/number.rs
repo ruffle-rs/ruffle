@@ -189,7 +189,7 @@ pub fn to_string<'gc>(
 }
 
 /// Implements `Number.prototype.valueOf`
-pub fn value_of<'gc>(
+pub const fn value_of<'gc>(
     _activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,

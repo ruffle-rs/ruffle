@@ -33,7 +33,7 @@ impl MenuBar {
     const SHORTCUT_STEP: KeyboardShortcut = KeyboardShortcut::new(Modifiers::COMMAND, Key::Space);
     const SHORTCUT_QUIT: KeyboardShortcut = KeyboardShortcut::new(Modifiers::COMMAND, Key::Q);
 
-    pub fn new(
+    pub const fn new(
         event_loop: EventLoopProxy<RuffleEvent>,
         default_launch_options: LaunchOptions,
         preferences: GlobalPreferences,

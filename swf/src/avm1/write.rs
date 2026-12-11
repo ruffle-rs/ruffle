@@ -16,7 +16,7 @@ impl<W: Write> SwfWriteExt for Writer<W> {
 }
 
 impl<W: Write> Writer<W> {
-    pub fn new(output: W) -> Self {
+    pub const fn new(output: W) -> Self {
         Self { output }
     }
 

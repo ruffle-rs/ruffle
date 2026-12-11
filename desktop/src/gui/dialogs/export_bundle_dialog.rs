@@ -20,7 +20,7 @@ pub struct ExportBundleDialogConfiguration {
 }
 
 impl ExportBundleDialogConfiguration {
-    pub fn new(content_descriptor: ContentDescriptor, player_options: PlayerOptions) -> Self {
+    pub const fn new(content_descriptor: ContentDescriptor, player_options: PlayerOptions) -> Self {
         Self {
             content_descriptor,
             player_options,
@@ -69,7 +69,7 @@ enum ExportStatus {
 }
 
 impl ExportStatus {
-    fn ui_enabled(self) -> bool {
+    const fn ui_enabled(self) -> bool {
         !matches!(self, ExportStatus::Exporting)
     }
 }

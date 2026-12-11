@@ -1238,8 +1238,8 @@ impl TriangleCulling {
     }
 
     #[inline]
-    fn cull(self, points: [Point<Twips>; 3]) -> bool {
-        fn triangle_orientation([a, b, c]: [Point<Twips>; 3]) -> i64 {
+    const fn cull(self, points: [Point<Twips>; 3]) -> bool {
+        const fn triangle_orientation([a, b, c]: [Point<Twips>; 3]) -> i64 {
             let ax = a.x.get() as i64;
             let ay = a.y.get() as i64;
             let bx = b.x.get() as i64;

@@ -186,7 +186,7 @@ impl CurrentPipeline {
         }
     }
 
-    pub fn stencil_ref_value(&self) -> u32 {
+    pub const fn stencil_ref_value(&self) -> u32 {
         self.stencil_ref_value
     }
 

@@ -88,7 +88,7 @@ impl Default for StreamManager<'_> {
 }
 
 impl<'gc> StreamManager<'gc> {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         StreamManager {
             active_streams: Vec::new(),
         }

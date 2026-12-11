@@ -1278,7 +1278,7 @@ pub struct ClearColor {
     mask: u32,
 }
 
-fn convert_texture_format(input: Context3DTextureFormat) -> wgpu::TextureFormat {
+const fn convert_texture_format(input: Context3DTextureFormat) -> wgpu::TextureFormat {
     match input {
         // Some of these formats are unsupported by wgpu to various degrees:
         // * Bgra doesn't exist in webgl
@@ -1308,7 +1308,7 @@ fn convert_texture_format(input: Context3DTextureFormat) -> wgpu::TextureFormat 
 }
 
 // Rounds up 'len' to the nearest multiple of COPY_BUFFER_ALIGNMENT
-fn align_copy_buffer_size(len: usize) -> usize {
+const fn align_copy_buffer_size(len: usize) -> usize {
     let align = COPY_BUFFER_ALIGNMENT as usize;
     (len + align - 1) & !(align - 1)
 }

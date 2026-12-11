@@ -16,7 +16,7 @@ pub struct EncodedFrame<'a> {
 
 impl<'a> EncodedFrame<'a> {
     /// Borrow this frame's data.
-    pub fn data(&'a self) -> &'a [u8] {
+    pub const fn data(&'a self) -> &'a [u8] {
         self.data
     }
 }
@@ -44,7 +44,7 @@ impl FrameDependency {
     ///
     /// A keyframe is a frame that can be independently seeked to without
     /// decoding any prior or future frames.
-    pub fn is_keyframe(self) -> bool {
+    pub const fn is_keyframe(self) -> bool {
         matches!(self, FrameDependency::None)
     }
 }

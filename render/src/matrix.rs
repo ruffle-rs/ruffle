@@ -83,7 +83,7 @@ impl Matrix {
         }
     }
 
-    pub fn translate(x: Twips, y: Twips) -> Self {
+    pub const fn translate(x: Twips, y: Twips) -> Self {
         Self {
             a: 1.0,
             c: 0.0,
@@ -94,7 +94,12 @@ impl Matrix {
         }
     }
 
-    pub fn create_box(scale_x: f32, scale_y: f32, translate_x: Twips, translate_y: Twips) -> Self {
+    pub const fn create_box(
+        scale_x: f32,
+        scale_y: f32,
+        translate_x: Twips,
+        translate_y: Twips,
+    ) -> Self {
         Self {
             a: scale_x,
             c: 0.0,
