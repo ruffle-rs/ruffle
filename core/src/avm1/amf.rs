@@ -4,12 +4,12 @@ mod serialization;
 
 /// Convert an AMF0 array length to AVM1's signed 32-bit representation.
 ///
-/// AMF0 lengths are unsigned, but AVM1 stores array lengths as an `i32`. Clamp
-/// oversized values to `i32::MAX` rather than wrapping them to a negative
-/// length.
-pub(super) fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
-    // TODO: Determine how Flash handles ECMAArray lengths above `i32::MAX`.
-    length.try_into().unwrap_or(i32::MAX)
+/// Both ECMAArray and StrictArray encode their lengths as unsigned 32-bit
+/// values. Flash's signed interpretation is verified for ECMAArray; applying
+/// the same bit-preserving conversion to StrictArray follows their shared
+/// wire representation.
+pub(super) fn amf0_array_length(length: impl TryInto<u32>) -> i32 {
+    length.try_into().unwrap_or(u32::MAX) as i32
 }
 
 pub(crate) use deserialization::{Amf0ReferenceCache, DeserializationContext, deserialize_value};
