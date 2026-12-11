@@ -43,7 +43,6 @@ ruffle_render_canvas = { path = "../render/canvas", optional = true }
 ruffle_web_common = { path = "common" }
 ruffle_render = { path = "../render" }
 ruffle_render_webgl = { path = "../render/webgl", optional = true }
-ruffle_render_wgpu = { path = "../render/wgpu", optional = true }
 ruffle_video_external = { path = "../video/external", features = ["webcodecs"] }
 url = { workspace = true }
 wasm-bindgen = { workspace = true }
@@ -79,6 +78,7 @@ features = [
 ]
 
 [target.'cfg(target_family = "wasm")'.dependencies]
+ruffle_render_wgpu = { path = "../render/wgpu", optional = true }
 getrandom = { version = "0.4", features = ["wasm_js"] }
 
 # Not used directly, declared only to enable its `wasm_js` feature on WASM.
