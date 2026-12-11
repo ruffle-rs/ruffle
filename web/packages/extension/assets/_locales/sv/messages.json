@@ -47,6 +47,9 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Kör i huvudtråden"
     },
+    "settings_bfcache_behavior": {
+        "message": "Beteende för cachelagring vid bakåt- och framåtnavigering"
+    },
     "settings_preferred_renderer": {
         "message": "Föredragen renderare"
     },
