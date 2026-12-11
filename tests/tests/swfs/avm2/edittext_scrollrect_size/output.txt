@@ -1,0 +1,141 @@
+// same frame, before a render
+auto is the text size: true
+fixed: 200 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=100)
+  getRect(parent): (x=0, y=0, w=200, h=100)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+rot: 223.2 x 186.6
+  getBounds(self): (x=0, y=0, w=200, h=100)
+scaled: 400 x 50
+  scaleX/Y: 2 0.5
+  getBounds(parent): (x=0, y=0, w=400, h=50)
+  getRect(parent): (x=0, y=0, w=400, h=50)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+big: 200 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=100)
+  getRect(parent): (x=0, y=0, w=200, h=100)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+zero: 200 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=100)
+  getRect(parent): (x=0, y=0, w=200, h=100)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+skew: 230 x 200
+  scaleX/Y: 1.118033988749895 1.0440306543165088
+  getBounds(parent): (x=0, y=0, w=230, h=200)
+  getRect(parent): (x=0, y=0, w=230, h=200)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+spr: 200 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=100)
+  getRect(parent): (x=0, y=0, w=200, h=100)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+shp: 200 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=100)
+  getRect(parent): (x=0, y=0, w=200, h=100)
+  getBounds(self): (x=0, y=0, w=200, h=100)
+// frame 1, after a render
+auto: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+fixed: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+rot: 53.3 x 42.3
+  getBounds(self): (x=0, y=0, w=50, h=20)
+scaled: 100 x 10
+  scaleX/Y: 2 0.5
+  getBounds(parent): (x=-10, y=-2.5, w=100, h=10)
+  getRect(parent): (x=-10, y=-2.5, w=100, h=10)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+big: 300 x 150
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=300, h=150)
+  getRect(parent): (x=0, y=0, w=300, h=150)
+  getBounds(self): (x=0, y=0, w=300, h=150)
+zero: 0 x 0
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=0, h=0)
+  getRect(parent): (x=0, y=0, w=0, h=0)
+  getBounds(self): (x=0, y=0, w=0, h=0)
+skew: 56 x 45
+  scaleX/Y: 1.118033988749895 1.0440306543165088
+  getBounds(parent): (x=0, y=0, w=56, h=45)
+  getRect(parent): (x=0, y=0, w=56, h=45)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+spr: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+shp: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+// setters while scrollRect is set
+setW after width = 100: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+setH after height = 40: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+spr after width = 100: 100 x 20
+  scaleX/Y: 2 1
+  getBounds(parent): (x=-10, y=-5, w=100, h=20)
+  getRect(parent): (x=-10, y=-5, w=100, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+// text change while scrollRect is set
+auto after text change: 50 x 20
+// autoSize, width/height read, wordWrap, scrollRect removed
+lazy read width: 50 x 20
+lazy read height: 50 x 20
+// scrollRect changed to 80x30
+fixed: 50 x 20
+// frame 2
+setW: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+setH: 50 x 20
+  scaleX/Y: 1 1
+  getBounds(parent): (x=-5, y=-5, w=50, h=20)
+  getRect(parent): (x=-5, y=-5, w=50, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+spr: 100 x 20
+  scaleX/Y: 2 1
+  getBounds(parent): (x=-10, y=-5, w=100, h=20)
+  getRect(parent): (x=-10, y=-5, w=100, h=20)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+auto: 50 x 20
+fixed: 80 x 30
+lazy 0: 0 0 100 x 4
+lazy 1: 0 0 100 x 4
+lazy 2: 0 0 100 x 4
+// scrollRect removed
+fixed: 80 x 30
+// frame 3
+fixed: 200 x 100
+// frame 4, setW/setH scrollRect removed
+setW: 100 x 100
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=100, h=100)
+  getRect(parent): (x=0, y=0, w=100, h=100)
+  getBounds(self): (x=0, y=0, w=100, h=100)
+setH: 200 x 40
+  scaleX/Y: 1 1
+  getBounds(parent): (x=0, y=0, w=200, h=40)
+  getRect(parent): (x=0, y=0, w=200, h=40)
+  getBounds(self): (x=0, y=0, w=200, h=40)
