@@ -599,7 +599,7 @@ fn variable<'gc>(
     _activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     // Unset `variable` returns null, not undefined
-    Ok(this.variable().map(Value::from).unwrap_or(Value::Null))
+    Ok(this.variable().map_or(Value::Null, Value::from))
 }
 
 fn set_variable<'gc>(

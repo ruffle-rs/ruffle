@@ -613,8 +613,7 @@ pub fn namespace_declarations<'gc>(
     // Note: in_scope_namespaces implements the whole loop
     let ancestor_namespaces = node
         .parent()
-        .map(|parent| parent.in_scope_namespaces())
-        .unwrap_or_default();
+        .map_or_default(|parent| parent.in_scope_namespaces());
 
     // 6. Let declaredNS = { }
     let mut declared_namespaces: Vec<Value<'gc>> = Vec::new();
@@ -700,8 +699,7 @@ pub fn child_index<'gc>(
 
     Ok(node
         .child_index()
-        .map(|x| Value::Number(x as f64))
-        .unwrap_or(Value::Number(-1.0)))
+        .map_or(Value::Number(-1.0), |x| Value::Number(x as f64)))
 }
 
 // ECMA-357 13.4.4.8 XML.prototype.children ( )

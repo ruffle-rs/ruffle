@@ -235,6 +235,6 @@ impl<'gc> LocalConnections<'gc> {
     }
 
     pub fn get_superdomain(domain: &str) -> &str {
-        domain.rsplit_once('.').map(|(_, b)| b).unwrap_or(domain)
+        domain.rsplit_once('.').map_or(domain, |(_, b)| b)
     }
 }

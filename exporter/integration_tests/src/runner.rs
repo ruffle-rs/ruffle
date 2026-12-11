@@ -54,16 +54,14 @@ impl TestOptions {
     fn input_directory(&self, test_dir: &VfsPath) -> Result<VfsPath> {
         self.input_dir
             .as_ref()
-            .map(|d| test_dir.join(d))
-            .unwrap_or_else(|| test_dir.join("input"))
+            .map_or(test_dir.join("input"), |d| test_dir.join(d))
             .context("Failed to get input directory")
     }
 
     fn output_directory(&self, test_dir: &VfsPath) -> Result<VfsPath> {
         self.output_dir
             .as_ref()
-            .map(|d| test_dir.join(d))
-            .unwrap_or_else(|| test_dir.join("output"))
+            .map_or(test_dir.join("output"), |d| test_dir.join(d))
             .context("Failed to get output directory")
     }
 

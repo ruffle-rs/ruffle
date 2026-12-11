@@ -336,7 +336,7 @@ pub fn create_timer<'gc>(
                     .get(1)
                     .unwrap_or(&Value::Undefined)
                     .coerce_to_string(activation)?,
-                params: args.get(3..).map(|s| s.to_vec()).unwrap_or_default(),
+                params: args.get(3..).map_or_default(|s| s.to_vec()),
             },
             args.get(2),
         ),

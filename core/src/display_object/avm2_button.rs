@@ -337,7 +337,7 @@ impl<'gc> Avm2Button<'gc> {
         state: swf::ButtonState,
         child: Option<DisplayObject<'gc>>,
     ) {
-        let child_was_on_stage = child.map(|c| c.is_on_stage(context)).unwrap_or(false);
+        let child_was_on_stage = child.is_some_and(|c| c.is_on_stage(context));
         let old_state_child = self.get_state_child(state);
         let is_cur_state = swf::ButtonState::from(self.0.state.get()) == state;
 
@@ -818,9 +818,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm2Button<'gc> {
 
     fn highlight_bounds(self) -> Rectangle<Twips> {
         let hit_area = self.0.hit_area.get();
-        let hit_bounds = hit_area
-            .map(|hit| hit.bounds(BoundsMode::Engine))
-            .unwrap_or(Rectangle::INVALID);
+        let hit_bounds = hit_area.map_or(Rectangle::INVALID, |hit| hit.bounds(BoundsMode::Engine));
         self.local_to_global_matrix() * hit_bounds
     }
 }

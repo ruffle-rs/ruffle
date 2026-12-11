@@ -805,11 +805,9 @@ impl EventSoundStream {
         let start_sample_frame = (f64::from(settings.in_sample.unwrap_or(0)) / sample_divisor)
             as u32
             + skip_sample_frames;
-        let end_sample_frame = settings
-            .out_sample
-            .map(|n| (f64::from(n) / sample_divisor) as u32)
-            .unwrap_or(num_sample_frames)
-            + skip_sample_frames;
+        let end_sample_frame = settings.out_sample.map_or(num_sample_frames, |n| {
+            (f64::from(n) / sample_divisor) as u32
+        }) + skip_sample_frames;
 
         let mut stream = Self {
             decoder,

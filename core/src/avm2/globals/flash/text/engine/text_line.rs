@@ -132,7 +132,7 @@ pub fn get_text_block<'gc>(
 
     let block = this.text_block_from_script();
 
-    Ok(block.map(Value::from).unwrap_or(Value::Null))
+    Ok(block.map_or(Value::Null, Value::from))
 }
 
 pub fn get_specified_width<'gc>(
@@ -199,8 +199,7 @@ pub fn get_previous_line<'gc>(
     Ok(this
         .previous_line()
         .and_then(|line| line.object2())
-        .map(Value::from)
-        .unwrap_or(Value::Null))
+        .map_or(Value::Null, Value::from))
 }
 
 pub fn get_next_line<'gc>(
@@ -219,8 +218,7 @@ pub fn get_next_line<'gc>(
     Ok(this
         .next_line()
         .and_then(|line| line.object2())
-        .map(Value::from)
-        .unwrap_or(Value::Null))
+        .map_or(Value::Null, Value::from))
 }
 
 pub fn get_text_height<'gc>(

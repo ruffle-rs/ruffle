@@ -1684,8 +1684,7 @@ pub fn get_first_char_in_paragraph<'gc>(
 
     Ok(this
         .paragraph_start_index_at(char_index as usize)
-        .map(|i| i as i32)
-        .unwrap_or(-1)
+        .map_or(-1, |i| i as i32)
         .into())
 }
 
@@ -1710,8 +1709,7 @@ pub fn get_paragraph_length<'gc>(
 
     Ok(this
         .paragraph_length_at(char_index as usize)
-        .map(|i| i as i32)
-        .unwrap_or(-1)
+        .map_or(-1, |i| i as i32)
         .into())
 }
 

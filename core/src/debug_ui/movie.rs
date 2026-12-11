@@ -175,8 +175,7 @@ impl MovieWindow {
         let (characters, export_characters) = context
             .library
             .library_for_movie(movie)
-            .map(|l| (l.characters().clone(), l.export_characters().clone()))
-            .unwrap_or_default();
+            .map_or_default(|l| (l.characters().clone(), l.export_characters().clone()));
 
         TextEdit::singleline(&mut self.character_search)
             .hint_text("Search for name or ID")
@@ -196,8 +195,7 @@ impl MovieWindow {
                     let name = export_characters
                         .iter()
                         .find_map(|(k, v)| if *v == id { Some(k) } else { None })
-                        .map(|s| s.to_string())
-                        .unwrap_or_default();
+                        .map_or_default(|s| s.to_string());
 
                     let search = self.character_search.to_ascii_lowercase();
                     if !id.to_string().to_ascii_lowercase().contains(&search)

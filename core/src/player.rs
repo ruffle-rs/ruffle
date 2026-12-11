@@ -1180,8 +1180,7 @@ impl Player {
                     .context
                     .focus_tracker
                     .get()
-                    .map(|o| o.as_displayobject())
-                    .unwrap_or_else(|| activation.context.stage.into());
+                    .map_or(activation.context.stage.into(), |o| o.as_displayobject());
 
                 if target_object.movie().is_action_script_3() {
                     let target = target_object

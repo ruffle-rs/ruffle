@@ -47,7 +47,7 @@ impl LocalFileToExport {
         let relative_path = if let Some(base) = base {
             path.strip_prefix(base).ok().unwrap_or(path)
         } else {
-            path.file_name().map(Path::new).unwrap_or(path)
+            path.file_name().map_or(path, Path::new)
         };
 
         relative_path.to_string_lossy().to_string()
@@ -148,8 +148,7 @@ impl ExportBundleDialog {
 
         file_name
             .rsplit_once('.')
-            .map(|(name, _)| name)
-            .unwrap_or(file_name)
+            .map_or(file_name, |(name, _)| name)
             .to_owned()
     }
 

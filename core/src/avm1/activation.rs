@@ -672,9 +672,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             .map(|_| {
                 let arg = self.context.avm1.pop();
                 // Unwrap MovieClipReferences, if possible.
-                arg.as_object_resolving_clip(self)
-                    .map(Value::from)
-                    .unwrap_or(arg)
+                arg.as_object_resolving_clip(self).map_or(arg, Value::from)
             })
             .collect()
     }
@@ -2404,8 +2402,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         } else {
             self.target_clip()
                 .and_then(|dobj| dobj.as_movie_clip())
-                .map(|mc| mc.frames_loaded() >= min(frame_num, mc.header_frames()) as i32)
-                .unwrap_or(true)
+                .is_none_or(|mc| mc.frames_loaded() >= min(frame_num, mc.header_frames()) as i32)
         };
 
         if !loaded {
@@ -2447,10 +2444,9 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             // `ifFrameLoaded(_framesloaded + 1)` always evaluates to true (off-by-one).
             self.target_clip()
                 .and_then(|dobj| dobj.as_movie_clip())
-                .map(|mc| {
+                .is_none_or(|mc| {
                     mc.frames_loaded() + 1 >= min(frame_num as u16, mc.header_frames()) as i32
                 })
-                .unwrap_or(true)
         };
 
         if !loaded {

@@ -317,10 +317,7 @@ impl InputManager {
     }
 
     pub fn last_click_index(&self) -> usize {
-        self.last_click
-            .as_ref()
-            .map(|lc| lc.index)
-            .unwrap_or_default()
+        self.last_click.as_ref().map_or_default(|lc| lc.index)
     }
 
     pub fn is_mouse_down(&self, button: MouseButton) -> bool {

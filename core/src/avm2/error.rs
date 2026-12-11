@@ -395,7 +395,7 @@ pub fn make_error_1019<'gc>(
     activation: &mut Activation<'_, 'gc>,
     index: Option<usize>,
 ) -> Error<'gc> {
-    let index = index.map(|i| i.to_string()).unwrap_or_default();
+    let index = index.map_or_default(|i| i.to_string());
 
     make_error!(verify_error(activation, error_message!(1019, index), 1019))
 }
@@ -419,15 +419,13 @@ pub fn make_error_1026<'gc>(
     slot_count: Option<usize>,
     class: Option<Class<'gc>>,
 ) -> Error<'gc> {
-    let slot_count = slot_count.map(|v| v.to_string()).unwrap_or_default();
-    let class_name = class
-        .map(|class| {
-            class
-                .name()
-                .to_qualified_name_err_message(activation.gc())
-                .to_string()
-        })
-        .unwrap_or_default();
+    let slot_count = slot_count.map_or_default(|v| v.to_string());
+    let class_name = class.map_or_default(|class| {
+        class
+            .name()
+            .to_qualified_name_err_message(activation.gc())
+            .to_string()
+    });
 
     make_error!(verify_error(
         activation,

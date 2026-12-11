@@ -1026,16 +1026,13 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         let children_len = children.len() as u32;
 
         if children_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| {
-                    children
-                        .get_mut(index as usize)
-                        .unwrap()
-                        .get_or_create_xml(activation)
-                        .into()
-                })
-                .unwrap_or(Value::Undefined))
+            Ok(index.checked_sub(1).map_or(Value::Undefined, |index| {
+                children
+                    .get_mut(index as usize)
+                    .unwrap()
+                    .get_or_create_xml(activation)
+                    .into()
+            }))
         } else {
             Ok(Value::Undefined)
         }
@@ -1050,8 +1047,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         if children_len >= index {
             Ok(index
                 .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+                .map_or(Value::Null, |index| index.into()))
         } else {
             Ok(self
                 .base()

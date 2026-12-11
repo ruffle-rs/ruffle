@@ -1790,8 +1790,9 @@ fn handle_bitmap_fill<'gc>(
     let matrix = obj
         .get_slot(graphics_bitmap_fill_slots::MATRIX)
         .as_object()
-        .map(|matrix| Matrix::from(object_to_matrix(matrix)))
-        .unwrap_or(Matrix::IDENTITY);
+        .map_or(Matrix::IDENTITY, |matrix| {
+            Matrix::from(object_to_matrix(matrix))
+        });
 
     let is_repeating = obj
         .get_slot(graphics_bitmap_fill_slots::REPEAT)

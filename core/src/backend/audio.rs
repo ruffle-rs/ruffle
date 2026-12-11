@@ -671,8 +671,9 @@ impl<'gc> AudioManager<'gc> {
         // Calculate the syncing threshold based on the audio backend's frequency in updating sound position.
         let sync_threshold = audio
             .position_resolution()
-            .map(|duration| duration.as_secs_f64())
-            .unwrap_or(Self::STREAM_DEFAULT_SYNC_THRESHOLD);
+            .map_or(Self::STREAM_DEFAULT_SYNC_THRESHOLD, |duration| {
+                duration.as_secs_f64()
+            });
 
         if skew.abs() >= Self::STREAM_RESTART_THRESHOLD {
             // Way out of sync, let's stop the entire stream.

@@ -290,10 +290,10 @@ impl UiBackend for WebUiBackend {
     fn set_fullscreen(&mut self, is_full: bool) -> Result<(), FullscreenError> {
         match self.js_player.set_fullscreen(is_full) {
             Ok(_) => Ok(()),
-            Err(jsval) => Err(jsval
-                .as_string()
-                .map(Cow::Owned)
-                .unwrap_or_else(|| Cow::Borrowed("Failed to change full screen state"))),
+            Err(jsval) => Err(jsval.as_string().map_or(
+                Cow::Borrowed("Failed to change full screen state"),
+                Cow::Owned,
+            )),
         }
     }
 
