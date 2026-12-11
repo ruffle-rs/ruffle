@@ -1629,7 +1629,12 @@ impl<'gc> NetStream<'gc> {
         let audio_trk = mp4.tracks().get(&ati).unwrap();
 
         // Initialize audio stream on first use, or after the previous one ended.
-        if source.audio_stream.borrow().is_none() {
+        // Once the whole track has been fed, there is nothing left to play, so
+        // don't keep making empty substreams - and starting empty sounds from
+        // them - on every tick for the rest of the stream.
+        if source.audio_stream.borrow().is_none()
+            && (next_fed_audio_sample as usize) < audio_trk.samples.len()
+        {
             let stsd = &audio_trk.trak(&mp4).mdia.minf.stbl.stsd.contents;
             if let re_mp4::StsdBoxContent::Mp4a(mp4a) = stsd
                 && let Some(esds) = &mp4a.esds
@@ -1663,34 +1668,32 @@ impl<'gc> NetStream<'gc> {
 
                 // The lookahead fed into the previous substream (if any) may not
                 // have been played, so start over from the stream time, just like
-                // FLVs re-read their lookahead tags. Unless the whole track has
-                // been fed, as then the previous sound has simply played to the end.
-                if (next_fed_audio_sample as usize) < audio_trk.samples.len() {
-                    next_fed_audio_sample = next_audio_sample;
-                }
+                // FLVs re-read their lookahead tags.
+                next_fed_audio_sample = next_audio_sample;
             }
         }
 
-        let mut audio_stream = source.audio_stream.borrow_mut();
-        let Some((substream, _)) = &mut *audio_stream else {
-            return F4vTrackStatus::Ready;
-        };
-
-        // Feed audio samples up to the lookahead limit.
-        while let Some(smpl) = audio_trk.samples.get(next_fed_audio_sample as usize) {
-            let sample_time_ms = smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
-            if sample_time_ms > max_time + F4V_AUDIO_LOOKAHEAD_MS {
-                break;
+        {
+            let mut audio_stream = source.audio_stream.borrow_mut();
+            if let Some((substream, _)) = &mut *audio_stream {
+                // Feed audio samples up to the lookahead limit.
+                while let Some(smpl) = audio_trk.samples.get(next_fed_audio_sample as usize) {
+                    let sample_time_ms =
+                        smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
+                    if sample_time_ms > max_time + F4V_AUDIO_LOOKAHEAD_MS {
+                        break;
+                    }
+                    let offs = smpl.offset as usize;
+                    let siz = smpl.size as usize;
+                    // Wait for the sample to be downloaded instead of skipping it.
+                    let Some(audio_slice) = slice.get(offs..offs + siz) else {
+                        break;
+                    };
+                    next_fed_audio_sample += 1;
+                    // Append the raw AAC access unit directly from the MP4 buffer.
+                    let _ = substream.append(audio_slice);
+                }
             }
-            let offs = smpl.offset as usize;
-            let siz = smpl.size as usize;
-            // Wait for the sample to be downloaded instead of skipping it.
-            let Some(audio_slice) = slice.get(offs..offs + siz) else {
-                break;
-            };
-            next_fed_audio_sample += 1;
-            // Append the raw AAC access unit directly from the MP4 buffer.
-            let _ = substream.append(audio_slice);
         }
 
         // Advance over the fed samples that the stream time has reached.
