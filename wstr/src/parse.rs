@@ -132,6 +132,7 @@ mod int_parse {
 macro_rules! impl_int_parse {
     ($($ty:ty)*) => { $(
         impl int_parse::IntParse for $ty {
+            #[expect(allow_attributes)]
             #[allow(unused_comparisons)]
             const SIGNED: bool = <$ty>::MIN < 0;
             const WRAPPING: bool = false;
@@ -164,6 +165,7 @@ impl_int_parse! { u8 u16 u32 i32 usize }
 macro_rules! impl_wrapping_int_parse {
     ($($ty:ty)*) => { $(
         impl int_parse::IntParse for Wrapping<$ty> {
+            #[expect(allow_attributes)]
             #[allow(unused_comparisons)]
             const SIGNED: bool = <$ty>::MIN < 0;
             const WRAPPING: bool = true;

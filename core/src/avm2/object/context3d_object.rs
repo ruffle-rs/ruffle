@@ -374,7 +374,7 @@ impl<'gc> Context3DObject<'gc> {
         });
     }
 
-    #[cfg_attr(not(feature = "jpegxr"), allow(unused))]
+    #[cfg_attr(not(feature = "jpegxr"), expect(unused))]
     pub(crate) fn copy_pixels_to_texture(self, source: Vec<u8>, dest: Rc<dyn Texture>, layer: u32) {
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::CopyBitmapToTexture {

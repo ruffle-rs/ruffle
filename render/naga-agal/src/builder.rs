@@ -467,7 +467,7 @@ impl<'a> NagaBuilder<'a> {
     }
 
     // We're passing the reference along anyway.
-    #[allow(clippy::trivially_copy_pass_by_ref)]
+    #[expect(clippy::trivially_copy_pass_by_ref)]
     pub fn build_module(
         parsed: &ParsedBytecode,
         vertex_attributes: &[Option<VertexAttributeFormat>; MAX_VERTEX_ATTRIBUTES],

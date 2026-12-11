@@ -6,7 +6,6 @@ macro_rules! define_common_strings_impl {
         $ascii:ident,
         $($field:ident: $str:literal,)*
     ) => {
-        #[allow(non_snake_case)]
         #[derive(Collect)]
         #[collect(no_drop)]
         pub struct CommonStrings<'gc> {
