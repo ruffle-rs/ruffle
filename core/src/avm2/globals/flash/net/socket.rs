@@ -33,9 +33,8 @@ pub fn connect<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    let socket = match this.as_socket() {
-        Some(socket) => socket,
-        None => return Ok(Value::Undefined),
+    let Some(socket) = this.as_socket() else {
+        return Ok(Value::Undefined);
     };
 
     let host = args.get_string(activation, 0);
@@ -166,16 +165,14 @@ pub fn get_connected<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    let socket = match this.as_socket() {
-        Some(socket) => socket,
-        None => return Ok(Value::Undefined),
+    let Some(socket) = this.as_socket() else {
+        return Ok(Value::Undefined);
     };
 
     let UpdateContext { sockets, .. } = activation.context;
 
-    let handle = match socket.handle() {
-        Some(handle) => handle,
-        None => return Ok(Value::Bool(false)),
+    let Some(handle) = socket.handle() else {
+        return Ok(Value::Bool(false));
     };
 
     Ok(Value::Bool(sockets.is_connected(handle)))

@@ -19,7 +19,7 @@ pub fn bitmap_filter_allocator<'gc>(
         scriptobject_allocator(class, activation)
     } else {
         let class_name = instance_class.name().local_name();
-        Err(make_error_2012(activation, format!("{}$", class_name)))
+        Err(make_error_2012(activation, format!("{class_name}$")))
     }
 }
 

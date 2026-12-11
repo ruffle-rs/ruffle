@@ -1,63 +1,56 @@
+Object.className = "Object";
+Function.className = "Function";
+
+function traceConstructor(o, name) {
+    trace(name + '.hasOwnProperty("constructor"): ' + o.hasOwnProperty("constructor"));
+    if (o.constructor !== undefined)
+        trace(name + '.constructor: ' + o.constructor.className);
+    trace(name + '.hasOwnProperty("__constructor__"): ' + o.hasOwnProperty("__constructor__"));
+    if (o.__constructor__ !== undefined)
+        trace(name + '.__constructor__: ' + o.__constructor__.className);
+}
+
 trace("//function SuperClass() {}");
 function SuperClass() {
 }
+SuperClass.className = "SuperClass";
+traceConstructor(SuperClass, "SuperClass");
+traceConstructor(SuperClass.prototype, "SuperClass.prototype");
 
 trace("//sub_prototype = new SuperClass();")
 var sub_prototype = new SuperClass();
 
-trace("//sub_prototype.constructor === SuperClass");
-trace(sub_prototype.constructor === SuperClass);
-
-trace("//sub_prototype.constructor === Object");
-trace(sub_prototype.constructor === Object);
-
-trace("//sub_prototype.hasOwnProperty('constructor')");
-trace(sub_prototype.hasOwnProperty("constructor"));
+traceConstructor(sub_prototype, "sub_prototype");
 
 trace("//function SubClass() {}");
 function SubClass() {
 }
+SubClass.className = "SubClass";
+traceConstructor(SubClass, "SubClass");
 
-trace("//SubClass.prototype.constructor === SubClass");
-trace(SubClass.prototype.constructor === SubClass);
-
-trace("//SubClass.prototype.constructor === SuperClass");
-trace(SubClass.prototype.constructor === SuperClass);
-
-trace("//SubClass.prototype.constructor === Object");
-trace(SubClass.prototype.constructor === Object);
-
-trace("//SubClass.prototype.hasOwnProperty('constructor')");
-trace(SubClass.prototype.hasOwnProperty("constructor"));
-
-trace("//SubClass.prototype = sub_prototype");
+trace("//SubClass.prototype = sub_prototype;");
 SubClass.prototype = sub_prototype;
-
-trace("//SubClass.prototype.constructor === SubClass");
-trace(SubClass.prototype.constructor === SubClass);
-
-trace("//SubClass.prototype.constructor === SuperClass");
-trace(SubClass.prototype.constructor === SuperClass);
-
-trace("//SubClass.prototype.constructor === Object");
-trace(SubClass.prototype.constructor === Object);
-
-trace("//SubClass.prototype.hasOwnProperty('constructor')");
-trace(SubClass.prototype.hasOwnProperty("constructor"));
+traceConstructor(SubClass, "SubClass");
 
 trace("//sc_instance = new SubClass();");
 var sc_instance = new SubClass();
+traceConstructor(sc_instance, "sc_instance");
 
-trace("//sc_instance.constructor === SubClass");
-trace(sc_instance.constructor === SubClass);
+// This is subtly different than the above.
+trace("//SubClass extends SuperClass;")
+@PCode {
+    Push "SubClass"
+    GetVariable
+    Push "SuperClass"
+    GetVariable
+    Extends
+}
 
-trace("//sc_instance.constructor === SuperClass");
-trace(sc_instance.constructor === SuperClass);
+traceConstructor(SubClass.prototype, "SubClass.prototype");
 
-trace("//sc_instance.constructor === Object");
-trace(sc_instance.constructor === Object);
+trace("//sc_instance = new SubClass();");
+var sc_instance = new SubClass();
+traceConstructor(sc_instance, "sc_instance");
 
-trace("//sc_instance.hasOwnProperty('constructor')");
-trace(sc_instance.hasOwnProperty("constructor"));
 
 fscommand("quit");

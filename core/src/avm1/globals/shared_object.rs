@@ -8,7 +8,7 @@ use crate::display_object::TDisplayObject;
 use crate::shared_object::local_shared_object_key;
 use crate::string::AvmString;
 use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
-use flash_lso::types::Lso;
+use flash_lso::types::{Lso, Value as AmfValue};
 use gc_arena::{Collect, Gc};
 use ruffle_macros::istr;
 
@@ -79,11 +79,34 @@ fn get_disk_usage<'gc>(
 fn deserialize_lso<'gc>(
     activation: &mut Activation<'_, 'gc>,
     lso: &Lso,
-) -> Result<Object<'gc>, Error<'gc>> {
+) -> Result<Option<Object<'gc>>, Error<'gc>> {
     let obj = Object::new(
         &activation.context.strings,
         Some(activation.prototypes().object),
     );
+
+    // Only resolve Date when the saved data actually contains an AMF0 Date.
+    // Looking it up can invoke a script-visible getter.
+    let date_constructor = if lso
+        .body
+        .iter()
+        .any(|child| amf0_value_contains_date(child.value()))
+    {
+        let global = activation.global_object();
+        let date_binding = global.get(istr!("Date"), activation)?;
+        match date_binding {
+            Value::Object(constructor) => match constructor.as_function() {
+                Some(function) if function.is_native() => Some(constructor),
+                // Flash declines to load an LSO containing Dates when Date is
+                // replaced by a script-defined constructor.
+                Some(_) => return Ok(None),
+                None => None,
+            },
+            _ => None,
+        }
+    } else {
+        None
+    };
 
     let mut reference_cache = Amf0ReferenceCache::default();
 
@@ -95,12 +118,33 @@ fn deserialize_lso<'gc>(
         obj.define_value(
             activation.gc(),
             AvmString::new_utf8(activation.gc(), &child.name),
-            deserialize_lso_value(activation, child.value(), &mut reference_cache),
+            deserialize_lso_value(
+                activation,
+                child.value(),
+                &mut reference_cache,
+                date_constructor,
+            ),
             Attribute::empty(),
         );
     }
 
-    Ok(obj)
+    Ok(Some(obj))
+}
+
+fn amf0_value_contains_date(value: &AmfValue) -> bool {
+    match value {
+        AmfValue::Date { .. } => true,
+        AmfValue::ECMAArray { data, .. } => data
+            .elements
+            .iter()
+            .any(|entry| amf0_value_contains_date(entry.value())),
+        AmfValue::StrictArray { values, .. } => values.iter().any(amf0_value_contains_date),
+        AmfValue::Object { data, .. } => data
+            .elements
+            .iter()
+            .any(|entry| amf0_value_contains_date(entry.value())),
+        _ => false,
+    }
 }
 
 fn new_lso<'gc>(activation: &mut Activation<'_, 'gc>, name: &str, data: Object<'gc>) -> Lso {
@@ -165,24 +209,25 @@ fn get_local<'gc>(
         shared_object.borrow_mut().set_name(full_name.clone());
     }
 
-    let mut data = Value::Undefined;
-
     // Load the data object from storage if it existed prior
-    if let Some(saved) = activation.context.storage.get(&full_name) {
-        let mut reader = flash_lso::read::Reader::default();
-        if let Ok(lso) = reader.parse(&saved) {
-            data = deserialize_lso(activation, &lso)?.into();
-        }
-    }
+    let saved = activation.context.storage.get(&full_name);
+    let lso = saved.and_then(|saved| flash_lso::read::Reader::default().parse(&saved).ok());
 
-    if data == Value::Undefined {
+    let data = match lso {
+        Some(lso) => {
+            let Some(data) = deserialize_lso(activation, &lso)? else {
+                // A rejected LSO must not produce or cache a SharedObject.
+                return Ok(Value::Undefined);
+            };
+            Value::from(data)
+        }
         // No data; create a fresh data object.
-        data = Object::new(
+        None => Object::new(
             &activation.context.strings,
             Some(activation.prototypes().object),
         )
-        .into();
-    }
+        .into(),
+    };
 
     this.define_value(activation.gc(), istr!("data"), data, Attribute::DONT_DELETE);
 

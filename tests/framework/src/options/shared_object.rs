@@ -46,10 +46,7 @@ fn check_ruffle_output(
         let mut file = ruffle_path.create_file()?;
         file.write_all(actual_bytes)?;
 
-        anyhow::bail!(
-            "Created '{}.ruffle.sol'. Please verify it and rerun the test.",
-            expected
-        );
+        anyhow::bail!("Created '{expected}.ruffle.sol'. Please verify it and rerun the test.");
     }
 
     let mut ruffle_bytes = Vec::new();
@@ -57,8 +54,7 @@ fn check_ruffle_output(
 
     if let Err(mismatch) = diff_binary(actual_bytes, &ruffle_bytes, label) {
         anyhow::bail!(
-            "{mismatch}\nThe tracked Ruffle output has changed. Please inspect and update '{}.ruffle.sol' if this change is expected.",
-            expected
+            "{mismatch}\nThe tracked Ruffle output has changed. Please inspect and update '{expected}.ruffle.sol' if this change is expected."
         );
     }
 
@@ -83,23 +79,18 @@ pub fn check_shared_objects(
 
         let stored_lsos = test_storage.get_stored_data();
 
-        let actual_bytes = match stored_lsos.get(name) {
-            Some(bytes) => bytes,
-            None => {
-                let available_keys: Vec<_> = stored_lsos.keys().cloned().collect();
-                anyhow::bail!(
-                    "SharedObject '{name}' was expected by the test config but wasn't created by the SWF.\nAvailable SharedObjects in storage: {available_keys:?}"
-                );
-            }
+        let Some(actual_bytes) = stored_lsos.get(name) else {
+            let available_keys: Vec<_> = stored_lsos.keys().cloned().collect();
+            anyhow::bail!(
+                "SharedObject '{name}' was expected by the test config but wasn't created by the SWF.\nAvailable SharedObjects in storage: {available_keys:?}"
+            );
         };
 
         if so_config.nondeterministic {
             let flash_path = root_path.join(format!("{expected}.sol"))?;
             if flash_path.exists()? {
                 anyhow::bail!(
-                    "SharedObject '{name}' is marked as non-deterministic, so the Flash fixture '{}.sol' must not exist. Keep only '{}.ruffle.sol'.",
-                    expected,
-                    expected
+                    "SharedObject '{name}' is marked as non-deterministic, so the Flash fixture '{expected}.sol' must not exist. Keep only '{expected}.ruffle.sol'."
                 );
             }
 
@@ -115,8 +106,7 @@ pub fn check_shared_objects(
         let expected_path = root_path.join(format!("{expected}.sol"))?;
         if !expected_path.exists()? {
             anyhow::bail!(
-                "Expected SharedObject file missing: '{}'. Please ensure it exists.",
-                expected
+                "Expected SharedObject file missing: '{expected}'. Please ensure it exists."
             );
         }
 

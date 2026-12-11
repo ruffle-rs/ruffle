@@ -786,6 +786,20 @@ impl<'gc> Object<'gc> {
     }
 
     /// Checks if the object has a given named property on itself that is
+    /// virtual, ignoring SWF-version visibility flags.
+    pub(crate) fn has_own_virtual_ignoring_swf_version(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        name: AvmString<'gc>,
+    ) -> bool {
+        self.0
+            .borrow()
+            .properties
+            .get(name, activation.is_case_sensitive())
+            .is_some_and(|property| property.is_virtual())
+    }
+
+    /// Checks if the object has a given named property on itself that is
     /// virtual.
     pub(crate) fn has_own_virtual(
         self,

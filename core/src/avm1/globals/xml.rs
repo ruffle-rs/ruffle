@@ -4,7 +4,9 @@ use std::cell::Cell;
 
 use crate::avm_warn;
 use crate::avm1::function::ExecutionReason;
-use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
+use crate::avm1::property_decl::{
+    self, DeclContext, PropertyOrder, StaticDeclarations, SystemClass,
+};
 use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode};
 use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
 use crate::backend::navigator::Request;
@@ -288,13 +290,21 @@ const PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "onData" => method(@As2 on_data);
     "getBytesLoaded" => method(@As2 get_bytes_loaded);
     "getBytesTotal" => method(@As2 get_bytes_total);
+    // TODO Looks like idMap is not a built-in property.
+    "idMap" => property(id_map);
+};
+
+/// Defined lazily by the constructor, see
+/// [`property_decl::define_lazy_proto_properties`].
+///
+/// TODO: In Flash Player, `contentType` and `ignoreWhite` are properties
+/// too, and `loaded` is also defined this way.
+const LAZY_PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "contentType" => value("application/x-www-form-urlencoded"; READ_ONLY);
     "docTypeDecl" => property(doc_type_decl; READ_ONLY);
     "ignoreWhite" => value(false);
     "status" => property(status);
     "xmlDecl" => property(xml_decl);
-    // TODO Looks like idMap is not a built-in property.
-    "idMap" => property(id_map);
 };
 
 pub fn create_class<'gc>(
@@ -311,6 +321,20 @@ pub fn create_class<'gc>(
     class
 }
 
+/// Instantiate an AMF0 XML value without invoking the script-visible constructor.
+pub(crate) fn from_amf0<'gc>(activation: &mut Activation<'_, 'gc>, content: &str) -> Value<'gc> {
+    // Flash uses the current XML prototype, but bypasses a monkey-patched
+    // constructor (and any accessor installed on the constructor's prototype).
+    let resolved_prototype = activation.resolve_prototype([istr!("XML")]);
+    let object = Object::new(activation.strings(), resolved_prototype);
+    let content = Value::String(AvmString::new_utf8(activation.gc(), content));
+
+    // The constructor reads ignoreWhite from stored properties, so it does
+    // not invoke virtual accessors installed on XML.prototype. AMF0 treats
+    // constructor errors as an undefined value.
+    self::constructor(activation, object, &[content]).unwrap_or(Value::Undefined)
+}
+
 /// XML (document) constructor
 fn constructor<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -322,14 +346,19 @@ fn constructor<'gc>(
     if let [text, ..] = args {
         let text = text.coerce_to_string(activation)?;
 
+        // Flash reads the stored value, without invoking virtual accessors
+        // installed on the XML prototype.
         let ignore_whitespace = this
-            .get(istr!("ignoreWhite"), activation)?
+            .get_stored(istr!("ignoreWhite"), activation)?
             .as_bool(activation.swf_version());
 
         if let Err(e) = xml.parse(activation, &text, ignore_whitespace) {
             avm_warn!(activation, "XML parsing error: {}", e);
         }
     }
+
+    // Install lazy prototype properties only after reading ignoreWhite.
+    property_decl::define_lazy_proto_properties_of(activation, this, LAZY_PROTO_DECLS);
 
     Ok(this.into())
 }
@@ -418,9 +447,8 @@ fn send_and_load<'gc>(
         return Ok(Value::Undefined);
     }
 
-    let target = match args.get(1) {
-        Some(&Value::Object(o)) => o,
-        _ => return Ok(Value::Undefined),
+    let Some(target) = args.get(1).and_then(|v| v.as_object_ignoring_clip()) else {
+        return Ok(Value::Undefined);
     };
 
     if let NativeObject::Xml(xml) = this.native() {

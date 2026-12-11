@@ -1,0 +1,71 @@
+num_ticks = 215
+
+[player_options]
+with_renderer = { optional = false, quality = "high" }
+
+[subtests.flash.image_comparisons."flash.unfocused"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_1"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_2"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_3"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_4"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_5"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_6"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.flash.image_comparisons."flash.focused_7"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.unfocused"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_1"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_2"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_3"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_4"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_5"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_6"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.image_comparisons."air.focused_7"]
+tolerance = 4
+trigger = "fs_command"
+
+[subtests.air.player_options]
+runtime = "AIR"

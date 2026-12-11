@@ -74,6 +74,30 @@ package {
                 socket.connect("localhost", 8000);
             });
 
+            check("NetConnection.connect(null)", function() {
+                var connection = new NetConnection();
+                connection.connect(null);
+            });
+
+            check("NetConnection.connect(url)", function() {
+                var connection = new NetConnection();
+                connection.connect("https://example.com/");
+            });
+
+            check("NetStream.play(null)", function() {
+                var connection = new NetConnection();
+                connection.connect(null);
+                var stream = new NetStream(connection);
+                stream.play(null);
+            });
+
+            check("NetStream.play(url)", function() {
+                var connection = new NetConnection();
+                connection.connect(null);
+                var stream = new NetStream(connection);
+                stream.play("http://example7.com/video.flv");
+            });
+
             check("SharedObject.getLocal", function() {
                 SharedObject.getLocal("Test");
             });

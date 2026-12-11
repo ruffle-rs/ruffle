@@ -18,9 +18,11 @@
 
 # Ruffle
 
-Ruffle is an Adobe Flash Player emulator written in the Rust programming language. Ruffle targets both the desktop and the web using WebAssembly.
+Ruffle is an Adobe Flash Player emulator written in the Rust programming language.
+Ruffle targets both the desktop and the web using WebAssembly.
 
 ## Table of Contents
+
 * [Project status](#project-status)
 * [Using Ruffle](#using-ruffle)
 * [Building from source](#building-from-source)
@@ -38,10 +40,10 @@ Ruffle is an Adobe Flash Player emulator written in the Rust programming languag
 * [License](#license)
 * [Contributing](#contributing)
 
-
 ## Project status
 
-Ruffle supports ActionScript 1, 2 and 3 pretty well, but it's still not finished by any means. Please report any issues in the [Issue Tracker](https://github.com/ruffle-rs/ruffle/issues).
+Ruffle supports ActionScript 1, 2 and 3 pretty well, but it's still not finished by any means.
+Please report any issues in the [Issue Tracker](https://github.com/ruffle-rs/ruffle/issues).
 
 ## Using Ruffle
 
@@ -88,9 +90,12 @@ To build in debug mode, simply omit `--release` from the command.
 
 Desktop has a few optional features which you can specify via `--features`, comma separated:
 
-* `tracy`: Enables profiling to [Tracy](https://github.com/wolfpld/tracy). You may need to expand the log filter to see everything, e.g. `RUST_LOG="warn,ruffle=debug"`
-* `tracy_images`: Enables Tracy frame captures. Implies `tracy`.
-* `tracy_avm`: Enables profiling AVM execution with Tracy. Implies `tracy`.
+* `tracy`: Enables profiling to [Tracy](https://github.com/wolfpld/tracy).
+  You may need to expand the log filter to see everything, e.g. `RUST_LOG="warn,ruffle=debug"`
+* `tracy_images`: Enables Tracy frame captures.
+  Implies `tracy`.
+* `tracy_avm`: Enables profiling AVM execution with Tracy.
+  Implies `tracy`.
 * `render_debug_labels`: Enables debug labels during rendering, useful for debugging graphics with [renderdoc](https://renderdoc.org/) or similar.
 
 #### macOS
@@ -99,7 +104,7 @@ Ruffle desktop can be built from our [Homebrew Tap](https://github.com/ruffle-rs
 
 `brew install --HEAD ruffle-rs/ruffle/ruffle`
 
-_Note: because it is HEAD-only, you'll need to run `brew upgrade --fetch-HEAD ruffle` each time you want to update._
+*Note: because it is HEAD-only, you'll need to run `brew upgrade --fetch-HEAD ruffle` each time you want to update.*
 
 ### Web or Extension
 
@@ -115,8 +120,9 @@ Follow the [instructions](https://github.com/ruffle-rs/ruffle-android/blob/main/
 ### Scanner
 
 If you have a collection of "real world" SWFs to test against, the scanner may be used to benchmark
-ruffle's parsing capabilities. Provided with a folder and an output filename, it will attempt to read
-all of the Flash files and report on the success of such a task.
+ruffle's parsing capabilities.
+Provided with a folder and an output filename, it will attempt to read all of the Flash files and
+report on the success of such a task.
 
 `cargo run --release --package=ruffle_scanner -- scan folder/with/swfs/ results.csv`
 
@@ -143,7 +149,9 @@ This currently requires hardware acceleration, but can be run headless (with no 
 
 ## Sponsors
 
-You can support the development of Ruffle via [GitHub Sponsors](https://github.com/sponsors/ruffle-rs). Your sponsorship will help to ensure the accessibility of Flash content for the future. Thank you!
+You can support the development of Ruffle via [GitHub Sponsors](https://github.com/sponsors/ruffle-rs).
+Your sponsorship will help to ensure the accessibility of Flash content for the future.
+Thank you!
 
 Sincere thanks to the diamond level sponsors of Ruffle:
 
@@ -175,11 +183,13 @@ Ruffle is licensed under either of
 
 at your option.
 
-Ruffle depends on third-party libraries under compatible licenses. See [LICENSE.md](LICENSE.md) for full information.
+Ruffle depends on third-party libraries under compatible licenses.
+See [LICENSE.md](LICENSE.md) for full information.
 
 ### Contributing
 
-Ruffle welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started.
+Ruffle welcomes contribution from everyone.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you shall be dual licensed as above, without any

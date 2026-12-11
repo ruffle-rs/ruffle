@@ -1335,9 +1335,7 @@ pub fn threshold<'gc>(
         let mask = args.get_u32(6);
         let copy_source = args.get_bool(7);
 
-        let operation = if let Some(operation) = ThresholdOperation::from_wstr(&operation) {
-            operation
-        } else {
+        let Some(operation) = ThresholdOperation::from_wstr(&operation) else {
             // It's wrong but this is what Flash says.
             return Err(make_error_2005(activation, 0, "Operation"));
         };
@@ -1382,9 +1380,7 @@ pub fn compare<'gc>(
     const DIFFERENT_WIDTHS: i32 = -3;
     const DIFFERENT_HEIGHTS: i32 = -4;
 
-    let this_bitmap_data = if let Some(this_bitmap_data) = this.as_bitmap_data() {
-        this_bitmap_data
-    } else {
+    let Some(this_bitmap_data) = this.as_bitmap_data() else {
         return Ok(NOT_BITMAP.into());
     };
     this_bitmap_data.check_valid(activation)?;
@@ -1394,12 +1390,10 @@ pub fn compare<'gc>(
         return Ok(NOT_BITMAP.into());
     }
 
-    let other_bitmap_data = if let Some(other_bitmap_data) = args
+    let Some(other_bitmap_data) = args
         .get_object(activation, 0, "otherBitmapData")?
         .as_bitmap_data()
-    {
-        other_bitmap_data
-    } else {
+    else {
         // The documentation for AVM1 says that -1 should be returned here,
         // but -2 is actually returned.
         // TODO: For AVM2, this branch should never get reached, since

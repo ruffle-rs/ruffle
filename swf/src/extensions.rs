@@ -83,8 +83,9 @@ pub trait ReadSwfExt<'a> {
 
     fn read_slice_to_end(&mut self) -> &'a [u8] {
         let slice = self.as_mut_slice();
-        let res = &slice[..];
-        *slice = &[];
+        let res = *slice;
+        // Preserve the slice address, to not confuse parsing code.
+        *slice = &res[res.len()..];
         res
     }
 

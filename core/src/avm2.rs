@@ -574,9 +574,8 @@ impl<'gc> Avm2<'gc> {
         movie: SwfMovie<'gc>,
     ) {
         let mut reader = Reader::new(data);
-        let abc = match reader.read() {
-            Ok(abc) => abc,
-            Err(_) => panic!("Builtin ABC should be valid"),
+        let Ok(abc) = reader.read() else {
+            panic!("Builtin ABC should be valid");
         };
 
         let mut activation = Activation::from_domain(context, domain);

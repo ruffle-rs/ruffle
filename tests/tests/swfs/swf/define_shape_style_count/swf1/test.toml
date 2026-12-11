@@ -1,0 +1,21 @@
+num_ticks = 1
+
+[player_options]
+with_renderer = { optional = true }
+
+[subtests.fp32]
+image_comparisons."output.fp32" = {}
+
+[subtests.fp32.player_options]
+version = 32
+
+[subtests.fp2]
+image_comparisons."output.fp2" = {}
+
+[subtests.fp2.player_options]
+version = 2
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

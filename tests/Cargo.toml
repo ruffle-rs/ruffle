@@ -5,6 +5,7 @@ edition.workspace = true
 homepage.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 version.workspace = true
 
 [lints]
@@ -46,4 +47,4 @@ tracing-subscriber = { workspace = true }
 [[test]]
 name = "tests"
 harness = false
-path = "tests/regression_tests.rs"
+path = "tests/conformance_tests.rs"

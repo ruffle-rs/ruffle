@@ -1,8 +1,9 @@
 use crate::avm2::amf::serialize_value;
-use crate::avm2::error::make_error_2126;
+use crate::avm2::error::{make_error_2126, make_error_2146};
 use crate::avm2::function::FunctionArgs;
 pub use crate::avm2::object::net_connection_allocator;
 use crate::avm2::parameters::ParametersExt;
+use crate::config::NetworkingAccessMode;
 use crate::net_connection::NetConnections;
 use crate::string::AvmString;
 use crate::{
@@ -30,6 +31,10 @@ pub fn connect<'gc>(
     let url = args.try_get_string(0);
 
     if let Some(url) = url {
+        if activation.context.allow_networking == NetworkingAccessMode::None {
+            return Err(make_error_2146(activation, "NetConnection.connect"));
+        }
+
         let url_lower = url.to_ascii_lowercase();
 
         if url_lower.starts_with(WStr::from_units(b"http://"))

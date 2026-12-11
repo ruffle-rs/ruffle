@@ -312,11 +312,11 @@ impl<'gc> Object<'gc> {
 
         // 'special' method calls appear to skip the `__resolve` fallback logic
         let call_resolve_fn = !matches!(reason, ExecutionReason::Special);
-        let (method, depth) =
-            match search_prototype(Value::Object(self), name, activation, self, call_resolve_fn)? {
-                Some((Value::Object(method), depth)) => (method, depth),
-                _ => return Ok(Value::Undefined),
-            };
+        let Some((Value::Object(method), depth)) =
+            search_prototype(Value::Object(self), name, activation, self, call_resolve_fn)?
+        else {
+            return Ok(Value::Undefined);
+        };
 
         // If the method was found on the object itself, change `depth` as-if
         // the method was found on the object's prototype.

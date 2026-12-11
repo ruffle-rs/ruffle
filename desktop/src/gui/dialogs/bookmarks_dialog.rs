@@ -171,7 +171,6 @@ impl BookmarksDialog {
         let mut action = None;
 
         TableBuilder::new(ui)
-            .striped(true)
             .resizable(true)
             .column(Column::auto())
             .column(Column::remainder())

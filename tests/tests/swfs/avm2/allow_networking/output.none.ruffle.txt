@@ -112,6 +112,28 @@ SecurityError: Error #2146: Security sandbox violation: file:/// cannot call Soc
 	at Test/check()
 	at Test()
 END
+TEST: NetConnection.connect(null)
+no error
+END
+TEST: NetConnection.connect(url)
+[class SecurityError]
+SecurityError: Error #2146: Security sandbox violation: file:///test.swf cannot call NetConnection.connect because the HTML/container parameter allowNetworking has the value none.
+	at flash.net::NetConnection/connect()
+	at Function/<anonymous>()
+	at Test/check()
+	at Test()
+END
+TEST: NetStream.play(null)
+no error
+END
+TEST: NetStream.play(url)
+[class SecurityError]
+SecurityError: Error #2146: Security sandbox violation: file:///test.swf cannot call NetStream.play because the HTML/container parameter allowNetworking has the value none.
+	at flash.net::NetStream/play()
+	at Function/<anonymous>()
+	at Test/check()
+	at Test()
+END
 TEST: SharedObject.getLocal
 [class SecurityError]
 SecurityError: Error #2146: Security sandbox violation: file:///test.swf cannot call SharedObject.getLocal because the HTML/container parameter allowNetworking has the value none.

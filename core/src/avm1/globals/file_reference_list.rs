@@ -63,9 +63,8 @@ fn browse<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let file_filters = match parse_file_filters(activation, args.first().copied())? {
-        Some(filters) => filters,
-        None => return Ok(false.into()),
+    let Some(file_filters) = parse_file_filters(activation, args.first().copied())? else {
+        return Ok(false.into());
     };
 
     let dialog = activation

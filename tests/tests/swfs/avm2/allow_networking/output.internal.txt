@@ -58,6 +58,18 @@ Navigator::connect_socket
     Host: localhost; Port: 8000
 no error
 END
+TEST: NetConnection.connect(null)
+no error
+END
+TEST: NetConnection.connect(url)
+no error
+END
+TEST: NetStream.play(null)
+no error
+END
+TEST: NetStream.play(url)
+no error
+END
 TEST: SharedObject.getLocal
 no error
 END
@@ -78,4 +90,7 @@ Navigator::fetch:
   Method: GET
 Navigator::fetch:
   URL: http://example6.com
+  Method: GET
+Navigator::fetch:
+  URL: http://example7.com/video.flv
   Method: GET

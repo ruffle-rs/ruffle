@@ -43,6 +43,8 @@ jobs:
       - name: Configure AFL++ for CI
         if: matrix.fuzzer == 'afl'
         run: |
+          # Build the AFL LLVM runtime for the installed nightly Rust toolchain.
+          cargo afl config --update --build --force
           echo core | sudo tee /proc/sys/kernel/core_pattern
 
       - name: Run fuzzer

@@ -672,7 +672,9 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             .map(|_| {
                 let arg = self.context.avm1.pop();
                 // Unwrap MovieClipReferences, if possible.
-                arg.as_object(self).map(Value::from).unwrap_or(arg)
+                arg.as_object_resolving_clip(self)
+                    .map(Value::from)
+                    .unwrap_or(arg)
             })
             .collect()
     }
@@ -923,13 +925,24 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_constant_pool(
         &mut self,
-        action: ConstantPool,
+        action: ConstantPoolStrings,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let encoding = self.encoding();
+        let mut didnt_warn = true;
         let constants = action
-            .strings
-            .iter()
-            .map(|s| self.strings().intern_wstr(s.decode(encoding)).into())
+            .map(|s| match s {
+                Ok(s) => self.strings().intern_wstr(s.decode(encoding)).into(),
+                // Newest Flash Player exits on truncated constant pools. However, older versions
+                // (FP9 and FP10) accept them, and will replace missing entries by `Value::Number(0)`.
+                // We follow the older, more lenient behavior.
+                // TODO: Return an error depending on the player version?
+                Err(e) => {
+                    if std::mem::take(&mut didnt_warn) {
+                        avm_warn!(self, "Couldn't parse string: {e}");
+                    }
+                    Value::Number(0.0)
+                }
+            })
             .collect();
 
         self.context
@@ -963,11 +976,20 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             action,
             self.scope(),
             constant_pool,
-            // `base_clip` should always be a living `MovieClip` so this can't fail during "normal" execution
-            // However, the playerglobal doesn't have any movie clips, so we want to fall back to "something" for that
+            // `base_clip` is usually a living `MovieClip`, so this can't fail most of the time.
             MovieClipReference::try_from_stage_object(self, bc).unwrap_or_else(|| {
+                // TODO: Can the base clip ever be something else besides the root
+                // when `scope.class()` is `Global`? If not, then we can just fall
+                // back to `base_clip.path()` for both of these cases.
                 if self.scope.class() == ScopeClass::Global {
+                    // The playerglobal doesn't have any movie clips,
+                    // so we need to fall back to "something" for this.
                     MovieClipReference::from_path(self.gc(), WStr::from_units(b"_root"))
+                } else if self.base_clip.as_avm1_button().is_some() {
+                    // It's possible to get here from a button being inside
+                    // another button, in which case functions run relative
+                    // to the parent button.
+                    MovieClipReference::from_path(self.gc(), &self.base_clip.path())
                 } else {
                     panic!("No base clip for function")
                 }
@@ -975,12 +997,25 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         );
         let name = func.name();
         let prototype = Object::new(&self.context.strings, Some(self.prototypes().object));
-        let fn_proto = self.resolve_prototype([istr!(self, "Function")]);
+        let fn_class = self.resolve_class([istr!(self, "Function")]);
+        let fn_proto = fn_class.and_then(|c| c.prototype(self));
         let func_obj = FunctionObject::bytecode(Gc::new(self.gc(), func)).build(
             &self.context.strings,
             fn_proto,
             Some(prototype),
         );
+
+        // TODO: what if the Function class doesn't exist or isn't an object?
+        // TODO: what about property ordering? should we use FunctionObject::build_class_object?
+        if let Some(fn_class) = fn_class {
+            func_obj.define_value(
+                self.gc(),
+                istr!(self, "constructor"),
+                fn_class.into(),
+                Attribute::DONT_ENUM,
+            );
+        }
+
         if let Some(name) = name {
             self.define_local(name, func_obj.into())?;
         } else {
@@ -1027,7 +1062,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let name = name_val.coerce_to_string(self)?;
         let object = self.context.avm1.pop();
 
-        let success = if let Some(object) = object.as_object(self) {
+        let success = if let Some(object) = object.as_object_resolving_clip(self) {
             object.delete(self, name)
         } else {
             avm_warn!(self, "Cannot delete property {} from {:?}", name, object);
@@ -1047,7 +1082,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             let var_name = AvmString::new(self.gc(), var_name);
 
             let var: Value<'gc> = self.get_variable(path)?.into();
-            if let Some(obj) = var.as_object(self) {
+            if let Some(obj) = var.as_object_resolving_clip(self) {
                 obj.delete(self, var_name)
             } else {
                 if !matches!(var, Value::Null | Value::Undefined) {
@@ -1102,7 +1137,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let value: Value<'gc> = self.get_variable(name)?.into();
         self.context.avm1.push(Value::Undefined); // Sentinel that indicates end of enumeration
 
-        if let Some(object) = value.as_object(self) {
+        if let Some(object) = value.as_object_resolving_clip(self) {
             for k in object.get_keys(self, false).into_iter().rev() {
                 self.stack_push(k.into());
             }
@@ -1118,7 +1153,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
         self.context.avm1.push(Value::Undefined); // Sentinel that indicates end of enumeration
 
-        if let Some(object) = value.as_object(self) {
+        if let Some(object) = value.as_object_resolving_clip(self) {
             for k in object.get_keys(self, false).into_iter().rev() {
                 self.stack_push(k.into());
             }
@@ -1158,13 +1193,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let super_prototype = superclass.get(istr!(self, "prototype"), self)?;
 
         let sub_prototype = Object::new(self.strings(), Some(super_prototype));
-
-        sub_prototype.define_value(
-            self.gc(),
-            istr!(self, "constructor"),
-            superclass.into(),
-            Attribute::DONT_ENUM,
-        );
 
         sub_prototype.define_value(
             self.gc(),
@@ -1343,8 +1371,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let mut clip_target: Option<DisplayObject<'gc>> = if level_target > -1 {
             self.get_level(level_target)
         } else if action.is_load_vars() || action.is_target_sprite() {
-            if let Some(target) = target_val.as_object(self) {
+            if let Some(target) = target_val.as_object_resolving_clip(self) {
                 target.as_display_object()
+            } else if target.is_empty() && self.target_clip().is_none() {
+                // An empty path refers to the current target. Without one
+                // (e.g. after a failed `tellTarget`), it targets nothing.
+                None
             } else {
                 let start = self.target_clip_or_root();
                 self.resolve_target_display_object(start, target_val, true)?
@@ -1582,7 +1614,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // Old Flash Players used to coerce primitives as well. However, this was changed and
         // now the following is logged:
         // Parameters of primitive types are no longer coerced into the required type - Object.
-        let constructor = self.context.avm1.pop().as_object(self);
+        let constructor = self.context.avm1.pop().as_object_resolving_clip(self);
         if constructor.is_none() {
             avm_warn!(self, "ImplementsOp: primitive not coerced into object");
         }
@@ -1608,7 +1640,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 // Old Flash Players used to coerce primitives as well. However, this was changed and
                 // now the following is logged:
                 // Parameters of primitive types are no longer coerced into the required type - Object.
-                if let Some(obj) = self.context.avm1.pop().as_object(self) {
+                if let Some(obj) = self.context.avm1.pop().as_object_resolving_clip(self) {
                     if let Some(Value::Object(prototype)) = obj.prototype(self) {
                         interfaces.push(prototype);
                     }
@@ -1620,7 +1652,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             if let Some(prototype) = constructor
                 .filter(|_| self.swf_version() >= 7)
                 .and_then(|o| o.prototype(self))
-                .and_then(|p| p.as_object(self))
+                .and_then(|p| p.as_object_resolving_clip(self))
             {
                 prototype.set_interfaces(self.gc(), interfaces);
             }
@@ -2610,7 +2642,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         allow_empty: bool,
     ) -> Result<Option<DisplayObject<'gc>>, Error<'gc>> {
         // If the value you got was a display object, we can just toss it straight back.
-        if let Value::Object(o) = target
+        if let Some(o) = target.as_object_ignoring_clip()
             && let Some(o) = o.as_display_object()
         {
             return Ok(Some(o));
@@ -2752,7 +2784,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             first_element = false;
 
             // Resolve the value to an object while traversing the path.
-            object = if let Some(o) = val.as_object(self) {
+            object = if let Some(o) = val.as_object_resolving_clip(self) {
                 o
             } else {
                 return Ok(None);

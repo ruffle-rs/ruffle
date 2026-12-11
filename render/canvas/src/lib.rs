@@ -1313,15 +1313,12 @@ fn create_bitmap_pattern(
             "repeat"
         };
 
-        let pattern = match backend
+        let Ok(Some(pattern)) = backend
             .context
             .create_pattern_with_html_canvas_element(&bitmap.canvas, repeat)
-        {
-            Ok(Some(pattern)) => pattern,
-            _ => {
-                log::warn!("Unable to create bitmap pattern for bitmap ID {id}");
-                return None;
-            }
+        else {
+            log::warn!("Unable to create bitmap pattern for bitmap ID {id}");
+            return None;
         };
         pattern.set_transform(matrix.to_dom_matrix().unchecked_ref());
         Some(CanvasBitmap {

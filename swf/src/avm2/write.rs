@@ -365,8 +365,11 @@ impl<W: Write> Writer<W> {
     fn write_metadata(&mut self, metadata: &Metadata) -> Result<()> {
         self.write_index(metadata.name)?;
         self.write_u30(metadata.items.len() as u32)?;
+        // All the keys come first, followed by all the values.
         for item in &metadata.items {
             self.write_index(item.key)?;
+        }
+        for item in &metadata.items {
             self.write_index(item.value)?;
         }
         Ok(())
@@ -617,12 +620,13 @@ impl<W: Write> Writer<W> {
                 is_local_register,
                 register_name,
                 register,
+                extra,
             } => {
                 self.write_opcode(OpCode::Debug)?;
                 self.write_u8(is_local_register as u8)?;
                 self.write_index(register_name)?;
                 self.write_u8(register)?;
-                self.write_u30(0)?; // Unused
+                self.write_u30(extra)?;
             }
             Op::DebugFile { file_name } => {
                 self.write_opcode(OpCode::DebugFile)?;
@@ -984,6 +988,52 @@ pub mod tests {
     }
 
     #[test]
+    fn write_metadata_with_multiple_items() {
+        let metadata = Metadata {
+            name: Index::new(1),
+            items: vec![
+                MetadataItem {
+                    key: Index::new(2),
+                    value: Index::new(4),
+                },
+                MetadataItem {
+                    key: Index::new(3),
+                    value: Index::new(5),
+                },
+            ],
+        };
+
+        let mut out = vec![];
+        Writer::new(&mut out).write_metadata(&metadata).unwrap();
+        assert_eq!(out, [1, 2, 2, 3, 4, 5]);
+
+        let abc_file = AbcFile {
+            major_version: 46,
+            minor_version: 16,
+            constant_pool: ConstantPool {
+                ints: vec![],
+                uints: vec![],
+                doubles: vec![],
+                strings: vec![vec![b's']; 5],
+                namespaces: vec![],
+                namespace_sets: vec![],
+                multinames: vec![],
+            },
+            methods: vec![],
+            metadata: vec![metadata],
+            instances: vec![],
+            classes: vec![],
+            scripts: vec![],
+            method_bodies: vec![],
+        };
+
+        let mut out = vec![];
+        Writer::new(&mut out).write(abc_file.clone()).unwrap();
+        let read = crate::avm2::read::Reader::new(&out).read().unwrap();
+        assert_eq!(read, abc_file);
+    }
+
+    #[test]
     fn write_op() {
         let write = |op| {
             let mut out = vec![];
@@ -1132,9 +1182,20 @@ pub mod tests {
             write(Op::Debug {
                 is_local_register: true,
                 register_name: Index::new(2),
-                register: 3
+                register: 3,
+                extra: 0,
             }),
             b"\xEF\x01\x02\x03\x00"
+        );
+
+        assert_eq!(
+            write(Op::Debug {
+                is_local_register: true,
+                register_name: Index::new(2),
+                register: 3,
+                extra: 300,
+            }),
+            b"\xEF\x01\x02\x03\xAC\x02"
         );
 
         assert_eq!(

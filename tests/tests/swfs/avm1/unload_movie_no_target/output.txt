@@ -1,0 +1,4 @@
+_level1: unload_movie.swf, inner movieclip
+_level2: load_movie.swf
+_level3: load_variables.swf, loaded undefined, control yes
+_level4: undefined_target.swf

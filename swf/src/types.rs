@@ -568,6 +568,7 @@ pub enum Tag<'a> {
         action_data: &'a [u8],
     },
     EnableDebugger(&'a SwfStr),
+    EnableDebugger2(&'a SwfStr),
     EnableTelemetry {
         password_hash: &'a [u8],
     },
@@ -1666,6 +1667,10 @@ pub struct FontAlignZone {
     pub width: i16,
     pub bottom: i16,
     pub height: i16,
+    /// Whether the zone is used for alignment along the X axis.
+    pub has_x: bool,
+    /// Whether the zone is used for alignment along the Y axis.
+    pub has_y: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, FromPrimitive, PartialEq)]

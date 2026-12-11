@@ -609,12 +609,16 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         width: 0,
                         bottom: 0,
                         height: 17102,
+                        has_x: true,
+                        has_y: true,
                     },
                     FontAlignZone {
                         left: 15333,
                         width: 0,
                         bottom: 0,
                         height: 17102,
+                        has_x: true,
+                        has_y: true,
                     },
                 ],
             },
@@ -650,6 +654,18 @@ pub fn tag_tests() -> Vec<TagTestData> {
             6,
             Tag::DefineFontInfo(Box::new(FontInfo {
                 id: 1,
+                version: 1,
+                name: SwfStr::from_str_with_encoding("Verdana", WINDOWS_1252).unwrap(),
+                flags: FontInfoFlag::IS_ANSI,
+                language: Language::Unknown,
+                code_table: vec![45, 95],
+            })),
+            read_tag_bytes_from_file("tests/swfs/DefineFont-MX.swf", TagCode::DefineFontInfo),
+        ),
+        (
+            6,
+            Tag::DefineFontInfo(Box::new(FontInfo {
+                id: 1,
                 version: 2,
                 name: "Verdana".into(),
                 flags: FontInfoFlag::HAS_WIDE_CODES
@@ -660,6 +676,18 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 code_table: vec![45, 95],
             })),
             read_tag_bytes_from_file("tests/swfs/DefineText2-MX.swf", TagCode::DefineFontInfo2),
+        ),
+        (
+            6,
+            Tag::DefineFontInfo(Box::new(FontInfo {
+                id: 1,
+                version: 2,
+                name: "A".into(),
+                flags: FontInfoFlag::IS_ANSI,
+                language: Language::Latin,
+                code_table: vec![45, 95],
+            })),
+            vec![0x88, 0x0F, 1, 0, 1, b'A', 0b0001_0000, 1, 45, 95],
         ),
         (
             9,
@@ -1731,8 +1759,23 @@ pub fn tag_tests() -> Vec<TagTestData> {
             read_tag_bytes_from_file("tests/swfs/DoInitAction-CS6.swf", TagCode::DoInitAction),
         ),
         (
+            5,
+            Tag::EnableDebugger("pw".into()),
+            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+        ),
+        (
             6,
-            Tag::EnableDebugger("$1$ve$EG3LE6bumvJ2pR8F5qXny/".into()),
+            Tag::EnableDebugger("pw".into()),
+            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+        ),
+        (
+            5,
+            Tag::EnableDebugger2("pw".into()),
+            vec![0b00_000101, 0b00010000, 0, 0, b'p', b'w', 0],
+        ),
+        (
+            6,
+            Tag::EnableDebugger2("$1$ve$EG3LE6bumvJ2pR8F5qXny/".into()),
             read_tag_bytes_from_file(
                 "tests/swfs/EnableDebugger2-CS6.swf",
                 TagCode::EnableDebugger2,
@@ -1755,6 +1798,13 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 "tests/swfs/EnableTelemetry-password.swf",
                 TagCode::EnableTelemetry,
             ),
+        ),
+        (
+            10,
+            Tag::EnableTelemetry {
+                password_hash: &[1, 2, 3],
+            },
+            vec![0x45, 0x17, 0, 0, 1, 2, 3],
         ),
         (
             6,
@@ -2803,6 +2853,7 @@ pub fn avm2_tests() -> Vec<Avm2TestData> {
                 uints: vec![],
                 doubles: vec![],
                 strings: vec![
+                    #[allow(clippy::manual_string_new)]
                     "".to_string().into_bytes(),
                     "void".to_string().into_bytes(),
                     "Avm2Test".to_string().into_bytes(),

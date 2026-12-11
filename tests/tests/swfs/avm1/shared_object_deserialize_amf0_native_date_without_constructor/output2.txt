@@ -1,0 +1,4 @@
+--- Reload SharedObject ---
+Saved: true
+Payload: ordinary fields survive
+Date property present: true

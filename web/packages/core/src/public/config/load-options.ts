@@ -402,6 +402,26 @@ export enum GamepadButton {
 }
 
 /**
+ * The behavior when the bfcache takes effect
+ */
+export enum BfcacheBehavior {
+    /**
+     * Restore the content from the bfcache and inform the user that it was restored.
+     */
+    RestoreAndInform = "restore-and-inform",
+
+    /**
+     * Restore the content from the bfcache without a message.
+     */
+    Restore = "restore",
+
+    /**
+     * Reload the content so it starts fresh if the bfcache takes effect.
+     */
+    Reload = "reload",
+}
+
+/**
  * Any options used for loading a movie.
  */
 export interface BaseLoadOptions {
@@ -489,6 +509,13 @@ export interface BaseLoadOptions {
      * @default true
      */
     favorFlash?: boolean;
+
+    /**
+     * Behavior when the bfcache takes effect.
+     *
+     * @default BfcacheBehavior.RestoreAndInform
+     */
+    bfcacheBehavior?: BfcacheBehavior;
 
     /**
      * This is no longer used and does not affect anything.

@@ -6,6 +6,7 @@ edition.workspace = true
 homepage.workspace = true
 license.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 version.workspace = true
 publish = false # This crate is useless alone, people should use the npm package
 
@@ -54,7 +55,7 @@ thiserror = { workspace = true }
 base64 = "0.23.1"
 async-channel = { workspace = true }
 futures-util = { version = "0.3.30", features = ["sink"] }
-gloo-net =  { version = "0.7.0", default-features = false, features = ["websocket"] }
+gloo-net =  { version = "0.8.0", default-features = false, features = ["websocket"] }
 rfd = { workspace = true, features = ["file-handle-inner"] }
 wasm-streams = "0.7.0"
 futures = { workspace = true }

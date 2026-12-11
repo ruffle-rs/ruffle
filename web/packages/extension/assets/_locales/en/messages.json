@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Run in the main thread"
     },
+    "settings_bfcache_behavior": {
+        "message": "Back/forward cache behavior"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Show a message when restored"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Continue where you left off"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Reload content"
+    },
     "settings_preferred_renderer": {
         "message": "Preferred renderer"
     },

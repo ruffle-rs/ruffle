@@ -1,5 +1,7 @@
 //! Management of async loaders
 
+use crate::avm1::globals::file_reference::FileReferenceObject as Avm1FileReferenceObject;
+use crate::avm1::globals::object::broadcast_internal;
 use crate::avm1::{Activation, ActivationIdentifier};
 use crate::avm1::{Attribute, Avm1};
 use crate::avm1::{ExecutionReason, NativeObject};
@@ -37,7 +39,7 @@ use crate::streams::{NetStream, NetStreamHandle};
 use crate::string::{AvmString, StringContext};
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::vminterface::Instantiator;
-use chardetng::EncodingDetector;
+use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
 use encoding_rs::{UTF_8, WINDOWS_1252};
 use gc_arena::Collect;
 use indexmap::IndexMap;
@@ -914,7 +916,7 @@ impl<'gc> MovieLoader<'gc> {
         // `Loader.loadBytes`. This counter is not reset across new root SWF
         // loads. We don't support this- we just use 1 as the number at the end.
         let id = 1;
-        let generated_url = format!("{}/[[DYNAMIC]]/{}", loader_url, id);
+        let generated_url = format!("{loader_url}/[[DYNAMIC]]/{id}");
 
         MovieLoader::movie_loader_data(
             handle,
@@ -1017,9 +1019,9 @@ pub fn load_form_into_object<'gc>(
                 let encoding = if let Some(encoding) = response_encoding {
                     encoding
                 } else {
-                    let mut encoding_detector = EncodingDetector::new();
+                    let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
                     encoding_detector.feed(&body, true);
-                    encoding_detector.guess(None, true)
+                    encoding_detector.guess(None, Utf8Detection::Allow)
                 };
 
                 // Convert the text into UTF-8
@@ -1906,6 +1908,13 @@ impl<'gc> MovieLoader<'gc> {
                 let bitmap_dobj = bitmap_avm2.as_display_object().unwrap();
 
                 if let MovieLoaderVMData::Avm2 { loader_info, .. } = vm_data {
+                    // A loaded image is its own AVM2 root, even when detached.
+                    bitmap_dobj.set_is_root(true);
+                    bitmap_dobj
+                        .as_bitmap()
+                        .expect("Bitmap constructor must create a Bitmap")
+                        .set_loader_info(activation.gc(), loader_info);
+
                     let fake_movie = SwfMovie::new(
                         activation.gc(),
                         SwfMovieData::fake_with_compressed_len(
@@ -2455,9 +2464,8 @@ pub fn select_file_dialog_avm1<'gc>(
     run_file_dialog(uc, dialog, move |uc, dialog_result| {
         let target_object = handle.fetch(uc);
 
-        let file_ref = match target_object.native() {
-            NativeObject::FileReference(fr) => fr,
-            _ => panic!("NativeObject must be FileReference"),
+        let NativeObject::FileReference(file_ref) = target_object.native() else {
+            panic!("NativeObject must be FileReference")
         };
 
         let mut activation = Activation::from_stub(uc, ActivationIdentifier::root("[File Dialog]"));
@@ -2626,169 +2634,148 @@ pub fn download_file_dialog<'gc>(
         // Dialog is done, allow opening new dialogs
         player.lock().unwrap().ui_mut().close_file_dialog();
 
-        // Download the data
-        let req = Request::get(url.clone());
+        // onSelect and onCancel are called as soon as the dialog is closed,
+        // before the download starts.
+        let post_data =
+            with_file_reference(&player, &target_object, |activation, object, file_ref| {
+                match &dialog_result {
+                    Ok(FileDialogResult::Selection(selection)) => {
+                        file_ref.init_from_file_selection(activation, selection.as_ref());
+                        broadcast_avm1_file_event(object, istr!("onSelect"), activation)?;
+                    }
+                    Ok(FileDialogResult::Canceled) => {
+                        broadcast_avm1_file_event(object, istr!("onCancel"), activation)?;
+                    }
+                    Err(err) => tracing::warn!("Download dialog had an error {:?}", err),
+                }
+
+                Ok(file_ref.post_data().map(|post_data| post_data.to_string()))
+            })?;
+
+        let Ok(FileDialogResult::Selection(mut selection)) = dialog_result else {
+            return Ok(());
+        };
+
+        // Like Flash Player, send `postData` as the body of a POST request.
+        let request = match post_data {
+            Some(post_data) => Request::post(
+                url.clone(),
+                Some((
+                    // TODO: Find out whether Flash Player on Windows encodes postData
+                    // with the system codepage when System.useCodepage is set.
+                    post_data.into_bytes(),
+                    "application/x-www-form-urlencoded".to_string(),
+                )),
+            ),
+            None => Request::get(url.clone()),
+        };
+
         // Doing this in two steps to prevent holding the player lock during fetch
-        let future = player.lock().unwrap().fetch(req, FetchReason::Other);
-        let download_res = wait_for_full_response(future).await;
+        let future = player.lock().unwrap().fetch(request, FetchReason::Other);
+        let mut response = match future.await {
+            Ok(response) => response,
+            Err(response) => {
+                return with_file_reference(&player, &target_object, |activation, object, _| {
+                    report_download_error(activation, object, &url, response.error)
+                });
+            }
+        };
 
-        // Fire the load handler.
-        player.lock().unwrap().update(|uc| -> Result<(), Error> {
-            let target_object = target_object.fetch(uc);
+        let total_bytes = response.expected_length().ok().flatten();
+        with_file_reference(&player, &target_object, |activation, object, _| {
+            broadcast_avm1_file_event(object, istr!("onOpen"), activation)?;
 
-            let file_ref = match target_object.native() {
-                NativeObject::FileReference(fr) => fr,
-                _ => panic!("NativeObject must be FileReference"),
+            Ok(())
+        })?;
+
+        // Like Flash Player, report the progress for every chunk of the
+        // response as it arrives.
+        let mut body = Vec::new();
+        loop {
+            let chunk = match response.next_chunk().await {
+                Ok(chunk) => chunk,
+                // Like Flash Player, treat a response that breaks off before
+                // any data like an empty one.
+                Err(err) if body.is_empty() => {
+                    tracing::warn!("Download of {url} failed: {err:?}");
+                    break;
+                }
+                // Like Flash Player, complete the download with what arrived
+                // before the response broke off.
+                Err(err) => {
+                    tracing::warn!("Download of {url} broke off: {err:?}");
+
+                    None
+                }
             };
 
-            let mut activation =
-                Activation::from_stub(uc, ActivationIdentifier::root("[File Dialog]"));
-            use crate::avm1::globals::object::broadcast_internal;
+            match chunk {
+                Some(chunk) if chunk.is_empty() => {}
+                Some(chunk) => {
+                    body.extend_from_slice(&chunk);
+                    let loaded = body.len() as u64;
+                    // Flash Player reports an unknown length as -1.
+                    let total = total_bytes.map_or(-1.0, |total| total as f64);
 
-            match dialog_result {
-                Ok(FileDialogResult::Selection(mut selection)) => {
-                    // onSelect and onOpen should be called before the download begins
-                    // We simulate this by using the initial dialog result
-                    file_ref.init_from_file_selection(&mut activation, &*selection);
+                    with_file_reference(&player, &target_object, |activation, object, _| {
+                        let args = [object.into(), Value::from_u64_lossy(loaded), total.into()];
+                        broadcast_internal(object, &args, istr!("onProgress"), activation)?;
 
-                    broadcast_internal(
-                        target_object,
-                        &[target_object.into()],
-                        istr!("onSelect"),
-                        &mut activation,
-                    )?;
-
-                    match download_res {
-                        Ok((body, _, _, _)) => {
-                            broadcast_internal(
-                                target_object,
-                                &[target_object.into()],
-                                istr!("onOpen"),
-                                &mut activation,
-                            )?;
-
-                            // onProgress and onComplete expect to receive the current state
-                            // of the file, as we simulate an instant 100% download from the
-                            // perspective of AS, we want to refresh the file_ref internal data
-                            // before invoking the callbacks
-
-                            selection.write_and_refresh(&body);
-                            file_ref.init_from_file_selection(&mut activation, &*selection);
-
-                            let total_bytes = body.len();
-
-                            broadcast_internal(
-                                target_object,
-                                &[
-                                    target_object.into(),
-                                    Value::from_usize_lossy(total_bytes),
-                                    Value::from_usize_lossy(total_bytes),
-                                ],
-                                istr!("onProgress"),
-                                &mut activation,
-                            )?;
-
-                            broadcast_internal(
-                                target_object,
-                                &[target_object.into()],
-                                istr!("onComplete"),
-                                &mut activation,
-                            )?;
-                        }
-                        Err(err) => {
-                            match err.error {
-                                Error::InvalidDomain(_) => {
-                                    activation
-                                        .context
-                                        .avm_trace(&format!("Error opening URL '{url}'"));
-
-                                    broadcast_internal(
-                                        target_object,
-                                        &[target_object.into()],
-                                        istr!("onIOError"),
-                                        &mut activation,
-                                    )?;
-                                }
-                                Error::HttpNotOk(_, _, _, body_len) => {
-                                    // If the error happens before the connection is
-                                    // established, then don't invoke onOpen
-                                    broadcast_internal(
-                                        target_object,
-                                        &[target_object.into()],
-                                        istr!("onOpen"),
-                                        &mut activation,
-                                    )?;
-
-                                    activation
-                                        .context
-                                        .avm_trace(&format!("Error opening URL '{url}'"));
-
-                                    broadcast_internal(
-                                        target_object,
-                                        &[target_object.into()],
-                                        istr!("onIOError"),
-                                        &mut activation,
-                                    )?;
-
-                                    // Flash still executes the onProgress callback, even after an error
-                                    // However it should only be called if the error occurred after the connection was established
-                                    broadcast_internal(
-                                        target_object,
-                                        &[
-                                            target_object.into(),
-                                            Value::from_u64_lossy(body_len),
-                                            Value::from_u64_lossy(body_len),
-                                        ],
-                                        istr!("onProgress"),
-                                        &mut activation,
-                                    )?;
-                                }
-                                Error::FetchError(_) => {
-                                    // If the error happens before the connection is
-                                    // established, then don't invoke onOpen
-                                    broadcast_internal(
-                                        target_object,
-                                        &[target_object.into()],
-                                        istr!("onOpen"),
-                                        &mut activation,
-                                    )?;
-
-                                    activation
-                                        .context
-                                        .avm_trace(&format!("Error opening URL '{url}'"));
-
-                                    broadcast_internal(
-                                        target_object,
-                                        &[target_object.into()],
-                                        istr!("onIOError"),
-                                        &mut activation,
-                                    )?;
-                                }
-                                _ => {
-                                    tracing::warn!(
-                                        "Unhandled non-fetch error on download: {:?}",
-                                        err.error
-                                    );
-                                }
-                            }
-                        }
-                    }
+                        Ok(())
+                    })?;
                 }
-                Ok(FileDialogResult::Canceled) => {
-                    broadcast_internal(
-                        target_object,
-                        &[target_object.into()],
-                        istr!("onCancel"),
-                        &mut activation,
-                    )?;
+                // Flash Player treats an empty response as an error.
+                None if body.is_empty() => {
+                    tracing::warn!("Download of {url} returned no data");
+                    break;
                 }
-                Err(err) => {
-                    tracing::warn!("Download dialog had an error {:?}", err);
+                None => {
+                    // onComplete expects to receive the current state of the
+                    // file, so write it before invoking the callback.
+                    selection.write_and_refresh(&body);
+
+                    return with_file_reference(
+                        &player,
+                        &target_object,
+                        |activation, object, file_ref| {
+                            file_ref.init_from_file_selection(activation, selection.as_ref());
+                            broadcast_avm1_file_event(object, istr!("onComplete"), activation)?;
+
+                            Ok(())
+                        },
+                    );
                 }
             }
+        }
+
+        with_file_reference(&player, &target_object, |activation, object, _| {
+            broadcast_avm1_file_event(object, istr!("onIOError"), activation)?;
 
             Ok(())
         })
+    })
+}
+
+/// Runs `f` with the AVM1 `FileReference` object `target` of a file
+/// operation, in a new update of the player.
+fn with_file_reference<R>(
+    player: &Mutex<Player>,
+    target: &ObjectHandle,
+    f: impl for<'gc> FnOnce(
+        &mut Activation<'_, 'gc>,
+        Object<'gc>,
+        Avm1FileReferenceObject<'gc>,
+    ) -> Result<R, Error>,
+) -> Result<R, Error> {
+    player.lock().unwrap().update(|uc| {
+        let object = target.fetch(uc);
+        let NativeObject::FileReference(file_ref) = object.native() else {
+            panic!("NativeObject must be FileReference");
+        };
+
+        let mut activation = Activation::from_stub(uc, ActivationIdentifier::root("[File Dialog]"));
+
+        f(&mut activation, object, file_ref)
     })
 }
 
@@ -2798,6 +2785,90 @@ fn escape_form_data_name(name: &str) -> String {
     name.replace('"', "%22")
         .replace('\r', "%0D")
         .replace('\n', "%0A")
+}
+
+/// Calls the listeners of an AVM1 `FileReference` for a download that failed,
+/// either without a response or with an HTTP error status.
+fn report_download_error<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    target_object: Object<'gc>,
+    url: &str,
+    error: Error,
+) -> Result<(), Error> {
+    match error {
+        Error::InvalidDomain(_) => {
+            activation
+                .context
+                .avm_trace(&format!("Error opening URL '{url}'"));
+
+            broadcast_internal(
+                target_object,
+                &[target_object.into()],
+                istr!("onIOError"),
+                activation,
+            )?;
+        }
+        Error::HttpNotOk(_, _, _, body_len) => {
+            // If the error happens before the connection is
+            // established, then don't invoke onOpen
+            broadcast_internal(
+                target_object,
+                &[target_object.into()],
+                istr!("onOpen"),
+                activation,
+            )?;
+
+            activation
+                .context
+                .avm_trace(&format!("Error opening URL '{url}'"));
+
+            broadcast_internal(
+                target_object,
+                &[target_object.into()],
+                istr!("onIOError"),
+                activation,
+            )?;
+
+            // Flash still executes the onProgress callback, even after an error
+            // However it should only be called if the error occurred after the connection was established
+            broadcast_internal(
+                target_object,
+                &[
+                    target_object.into(),
+                    Value::from_u64_lossy(body_len),
+                    Value::from_u64_lossy(body_len),
+                ],
+                istr!("onProgress"),
+                activation,
+            )?;
+        }
+        Error::FetchError(_) => {
+            // If the error happens before the connection is
+            // established, then don't invoke onOpen
+            broadcast_internal(
+                target_object,
+                &[target_object.into()],
+                istr!("onOpen"),
+                activation,
+            )?;
+
+            activation
+                .context
+                .avm_trace(&format!("Error opening URL '{url}'"));
+
+            broadcast_internal(
+                target_object,
+                &[target_object.into()],
+                istr!("onIOError"),
+                activation,
+            )?;
+        }
+        _ => {
+            tracing::warn!("Unhandled non-fetch error on download: {:?}", error);
+        }
+    }
+
+    Ok(())
 }
 
 /// Uploads the given `data` to the provided `url`.

@@ -731,7 +731,7 @@ impl<'gc> ChildContainer<'gc> {
                                     &mut activation,
                                     Some(child),
                                     err,
-                                    &format!("Error setting AVM2 child named \"{}\" to null", name),
+                                    &format!("Error setting AVM2 child named \"{name}\" to null"),
                                 );
                             }
                         }

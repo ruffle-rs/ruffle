@@ -56,6 +56,14 @@
                 <label for="background_execution_mode">Background execution</label>
             </div>
             <div class="option select">
+                <select id="bfcache_behavior">
+                    <option value="restore-and-inform" id="bfcache_behavior_restore_and_inform">Show a message when restored</option>
+                    <option value="restore" id="bfcache_behavior_restore">Continue where you left off</option>
+                    <option value="reload" id="bfcache_behavior_reload">Reload content</option>
+                </select>
+                <label for="bfcache_behavior">Back/forward cache behavior</label>
+            </div>
+            <div class="option select">
                 <select id="preferred_renderer">
                     <option value="" id="preferred_renderer_auto">Automatic</option>
                     <option value="webgpu">WebGPU</option>

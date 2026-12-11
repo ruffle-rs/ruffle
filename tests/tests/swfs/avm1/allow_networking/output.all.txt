@@ -1,0 +1,136 @@
+TEST: getURL
+Navigator::navigate_to_url:
+  URL: https://example.com/
+  Target: _blank
+return: undefined
+END
+TEST: fscommand
+return: undefined
+END
+TEST: MovieClip.getURL
+Navigator::navigate_to_url:
+  URL: https://example.com/
+  Target: _blank
+return: undefined
+END
+TEST: LoadVars.send
+Navigator::navigate_to_url:
+  URL: https://example.com/
+  Target: _blank
+  Method: POST
+return: true
+END
+TEST: LoadVars.load
+return: true
+END
+TEST: LoadVars.sendAndLoad
+return: true
+END
+TEST: XML.load
+return: true
+END
+TEST: MovieClipLoader.loadClip
+return: true
+END
+TEST: Sound.loadSound
+return: undefined
+END
+TEST: XMLSocket.connect
+Navigator::connect_socket
+    Host: localhost; Port: 8000
+return: true
+END
+TEST: NetConnection.connect(null)
+return: true
+END
+TEST: NetConnection.connect(url)
+return: true
+END
+TEST: SharedObject.getLocal
+return: [object Object]
+END
+TEST: loadMovie
+return: undefined
+END
+TEST: loadMovieNum
+return: undefined
+END
+TEST: MovieClip.loadMovie
+return: undefined
+END
+TEST: loadVariables
+return: undefined
+END
+TEST: loadVariablesNum
+return: undefined
+END
+TEST: MovieClip.loadVariables
+return: undefined
+END
+TEST: LocalConnection.connect
+return: true
+END
+TEST: LocalConnection.send
+return: true
+END
+TEST: NetStream.play
+return: undefined
+END
+TEST: System.security.loadPolicyFile
+return: true
+END
+TEST: SharedObject.getRemote
+return: [object Object]
+END
+TEST: XML.send
+return: true
+END
+TEST: XML.sendAndLoad
+return: true
+END
+TEST: TextField.htmlText img
+return: undefined
+END
+Navigator::fetch:
+  URL: http://example1.com
+  Method: GET
+Navigator::fetch:
+  URL: http://example2.com
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: probe=test
+Navigator::fetch:
+  URL: http://example3.com
+  Method: GET
+Navigator::fetch:
+  URL: http://example4.com
+  Method: GET
+Navigator::fetch:
+  URL: http://example5.com
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/global-movie.swf
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/level-movie.swf
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/method-movie.swf
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/global-vars.txt
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/level-vars.txt
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/method-vars.txt
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/video.flv
+  Method: GET
+Navigator::fetch:
+  URL: http://example.com/xml-load
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <probe />

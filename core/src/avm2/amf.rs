@@ -277,7 +277,7 @@ fn class_to_alias<'gc>(activation: &mut Activation<'_, 'gc>, class: Class<'gc>) 
     if let Some(alias) = activation.avm2().get_alias_by_class(class) {
         alias.to_string()
     } else {
-        "".to_string()
+        String::new()
     }
 }
 

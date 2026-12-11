@@ -1,7 +1,7 @@
 use crate::avm1::amf::{Amf0ReferenceCache, deserialize_value, serialize_net_connection};
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{
-    Activation, ActivationIdentifier, Error, ExecutionReason, NativeObject, Object, Value,
+    Activation, ActivationIdentifier, Avm1, Error, ExecutionReason, NativeObject, Object, Value,
 };
 use crate::avm1_stub;
 use crate::context::UpdateContext;
@@ -116,13 +116,32 @@ impl<'gc> NetConnection<'gc> {
             ResponderCallback::Status => istr!("onStatus"),
         };
         let mut reference_cache = Amf0ReferenceCache::default();
-        let value = deserialize_value(&mut activation, message, &mut reference_cache);
-        responder.call_method(
+        let mut deferred_dates = Vec::new();
+        let value = deserialize_value(
+            &mut activation,
+            message,
+            &mut reference_cache,
+            &mut deferred_dates,
+        );
+        let callback_result = responder.call_method(
             method_name,
             &[value],
             &mut activation,
             ExecutionReason::Special,
-        )?;
+        );
+        if let Err(error) = callback_result {
+            Avm1::handle_error(&mut activation, error);
+            return Ok(());
+        }
+
+        // Flash initializes script-defined Date objects after the responder
+        // callback returns successfully.
+        for date in deferred_dates.into_iter().rev() {
+            if let Err(error) = date.initialize(&mut activation) {
+                Avm1::handle_deferred_date_constructor_error(&mut activation, error);
+                break;
+            }
+        }
         Ok(())
     }
 }
@@ -172,8 +191,7 @@ fn is_connected<'gc>(
     if let Some(net_connection) = NetConnection::cast(this.into()) {
         return Ok(net_connection
             .handle()
-            .map(|handle| activation.context.net_connections.is_connected(handle))
-            .unwrap_or_default()
+            .is_some_and(|handle| activation.context.net_connections.is_connected(handle))
             .into());
     }
     Ok(Value::Undefined)

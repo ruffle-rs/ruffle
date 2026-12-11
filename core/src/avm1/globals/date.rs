@@ -1,9 +1,10 @@
 use crate::avm1::clamp::Clamp;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
-use crate::avm1::{Activation, Error, NativeObject, Object, Value};
+use crate::avm1::{Activation, Avm1, Error, NativeObject, Object, Value};
 use crate::backend::locale::LocaleBackend;
 use crate::string::AvmString;
 use gc_arena::Gc;
+use ruffle_macros::istr;
 use std::cell::Cell;
 
 #[inline]
@@ -336,6 +337,120 @@ const OBJECT_DECLS: StaticDeclarations = declare_static_properties! {
     use fn method;
     "UTC" => method(UTC; DONT_ENUM | DONT_DELETE | READ_ONLY);
 };
+
+/// Construct a native AMF0 Date using the resolved script-visible constructor.
+fn construct_amf0_date<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    constructor: Object<'gc>,
+    time: f64,
+) -> Value<'gc> {
+    let Ok(Value::Object(object)) = constructor.construct(activation, &[]) else {
+        return Value::Undefined;
+    };
+
+    // AMF0 supplies the timestamp separately from the zero-argument
+    // construction that Flash performs.
+    if let NativeObject::Date(date) = object.native() {
+        date.set(Date(time));
+    }
+
+    object.into()
+}
+
+/// Instantiate an AMF0 Date using a previously resolved native Date constructor.
+///
+/// SharedObject resolves the global Date binding once before deserializing its
+/// contents. Script-defined constructors cause the SharedObject load to fail
+/// before deserialization; missing and non-callable bindings produce undefined.
+pub(crate) fn from_amf0_with_native_constructor<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    constructor: Option<Object<'gc>>,
+    time: f64,
+) -> Value<'gc> {
+    let Some(constructor) = constructor else {
+        return Value::Undefined;
+    };
+
+    construct_amf0_date(activation, constructor, time)
+}
+
+/// A script-defined Date construction deferred until after the receiving callback.
+pub(crate) struct DeferredDateConstruction<'gc> {
+    constructor: Object<'gc>,
+    object: Object<'gc>,
+}
+
+impl<'gc> DeferredDateConstruction<'gc> {
+    pub(crate) fn initialize(self, activation: &mut Activation<'_, 'gc>) -> Result<(), Error<'gc>> {
+        // Flash exposes the newly allocated object to the receiving callback,
+        // then invokes the script-defined Date constructor.
+        self.constructor
+            .construct_on_existing(activation, self.object, &[])?;
+        Ok(())
+    }
+}
+
+/// Create a Date value from AMF0, deferring a script-defined constructor until after the callback.
+pub(crate) fn from_deferred_amf0<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    time: f64,
+    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
+) -> Value<'gc> {
+    // Resolve the script-visible Date binding while deserializing the response,
+    // so getters run before the receiving callback.
+    let global = activation.global_object();
+    let date_name = istr!("Date");
+
+    // Snapshot whether Date is an own data property before invoking a getter.
+    // A virtual getter can delete itself and install a data property; in that
+    // case AMF0 must use the value returned by the getter, not the replacement.
+    let date_was_own_data_property = global.has_own_property(activation, date_name)
+        && !global.has_own_virtual_ignoring_swf_version(activation, date_name);
+
+    let date_binding = match global.get(date_name, activation) {
+        Ok(date_binding) => date_binding,
+        Err(error) => {
+            Avm1::handle_error(activation, error);
+            return Value::Undefined;
+        }
+    };
+
+    let date_binding = if date_was_own_data_property {
+        // A SWF can hide an own data property from ordinary lookup. Read its
+        // stored value while ignoring SWF-version visibility flags.
+        global
+            .get_data(date_name, activation)
+            .unwrap_or(date_binding)
+    } else {
+        // Preserve the value returned by virtual getters and inherited bindings.
+        date_binding
+    };
+    let Value::Object(constructor) = date_binding else {
+        return Value::Undefined;
+    };
+    let Some(function) = constructor.as_function() else {
+        return Value::Undefined;
+    };
+
+    // Native Date construction initializes the timestamp immediately. Only
+    // script-defined replacements need to be deferred until after the callback.
+    if function.is_native() {
+        return construct_amf0_date(activation, constructor, time);
+    }
+
+    // Resolve the stored prototype without invoking a virtual prototype
+    // getter, and defer the script constructor until after the receiving callback returns.
+    let object = Object::new(
+        &activation.context.strings,
+        constructor.prototype(activation),
+    );
+    deferred_dates.push(DeferredDateConstruction {
+        constructor,
+        object,
+    });
+
+    object.into()
+}
 
 pub fn create_class<'gc>(
     context: &mut DeclContext<'_, 'gc>,

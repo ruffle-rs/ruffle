@@ -13,6 +13,7 @@ use ruffle_core::socket::{ConnectionState, SocketAction, SocketHandle};
 use ruffle_core::swf::Encoding;
 use ruffle_socket_format::SocketEvent;
 use std::borrow::Cow;
+use std::num::NonZeroUsize;
 use std::time::Duration;
 use url::{ParseError, Url};
 use vfs::VfsPath;
@@ -20,7 +21,19 @@ use vfs::VfsPath;
 struct TestResponse {
     url: String,
     body: Vec<u8>,
-    chunk_gotten: bool,
+    /// The size of the chunks `next_chunk` returns, or `None` to return the
+    /// whole body at once.
+    chunk_size: Option<NonZeroUsize>,
+    /// How many bytes of the body `next_chunk` returned so far, or `None` if
+    /// it wasn't called yet.
+    position: Option<usize>,
+    /// Whether the length of the body is known before reading it, like with
+    /// a `Content-Length` header.
+    has_length: bool,
+    /// After how many bytes of the body `next_chunk` returns an error, like
+    /// when the connection breaks off. With `None` or a value larger than the
+    /// body, the whole body is returned without an error.
+    error_after: Option<usize>,
     status: u16,
     redirected: bool,
 }
@@ -51,17 +64,41 @@ impl SuccessResponse for TestResponse {
     }
 
     fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
-        if !self.chunk_gotten {
-            self.chunk_gotten = true;
-            let body = self.body.clone();
-            Box::pin(async move { Ok(Some(body)) })
-        } else {
-            Box::pin(async move { Ok(None) })
+        let start = self.position.unwrap_or(0);
+
+        if self
+            .error_after
+            .is_some_and(|error_after| start >= error_after)
+        {
+            let error = Error::FetchError(format!("Connection to {} broke off", self.url));
+
+            return Box::pin(async move { Err(error) });
         }
+
+        let body_len = match self.error_after {
+            Some(error_after) => error_after.min(self.body.len()),
+            None => self.body.len(),
+        };
+
+        // The first call always returns a chunk, even for an empty body.
+        let chunk = if self.position.is_none() || start < body_len {
+            let end = match self.chunk_size {
+                Some(chunk_size) => (start + chunk_size.get()).min(body_len),
+                None => body_len,
+            };
+
+            self.position = Some(end);
+
+            Some(self.body[start..end].to_vec())
+        } else {
+            None
+        };
+
+        Box::pin(async move { Ok(chunk) })
     }
 
     fn expected_length(&self) -> Result<Option<u64>, Error> {
-        Ok(Some(self.body.len() as u64))
+        Ok(self.has_length.then_some(self.body.len() as u64))
     }
 }
 
@@ -73,6 +110,9 @@ impl SuccessResponse for TestResponse {
 /// * "?debug-success" -> Simulates a successful fetch, with body "Hello, World!"
 /// * "?debug-error-statuscode" -> Simulates a failed fetch due to a unsuccessful status
 /// * "?debug-error-dns" -> Simulates a failed fetch due to a dns resolution error
+/// * "?debug-chunk-size=<bytes>" -> Makes the response arrive in chunks of that size
+/// * "?debug-no-content-length" -> Leaves the length of the response unknown until it's read
+/// * "?debug-chunk-error-after=<bytes>" -> Makes reading the response fail after that many bytes
 ///
 /// These are formatted as query params, rather than domains/whole URLs, so that real/real-invalid
 /// URLs can be used in Flash Player when writing tests
@@ -162,7 +202,10 @@ impl NavigatorBackend for TestNavigatorBackend {
                 let response: Box<dyn SuccessResponse> = Box::new(TestResponse {
                     url: request.url().to_string(),
                     body,
-                    chunk_gotten: false,
+                    chunk_size: None,
+                    position: None,
+                    has_length: true,
+                    error_after: None,
                     status: 200,
                     redirected: false,
                 });
@@ -201,6 +244,26 @@ impl NavigatorBackend for TestNavigatorBackend {
         };
 
         let base_path = self.relative_base_path.clone();
+
+        // `?debug-chunk-size=<bytes>` makes the response arrive in chunks of
+        // that size, like over a network.
+        let chunk_size = url
+            .query_pairs()
+            .find(|(key, _)| key == "debug-chunk-size")
+            .and_then(|(_, size)| size.parse().ok());
+
+        // `?debug-no-content-length` leaves the length of the response
+        // unknown until it's read, like without a `Content-Length` header.
+        let has_length = !url
+            .query_pairs()
+            .any(|(key, _)| key == "debug-no-content-length");
+
+        // `?debug-chunk-error-after=<bytes>` makes reading the response fail
+        // after that many bytes, like when the connection breaks off.
+        let error_after = url
+            .query_pairs()
+            .find(|(key, _)| key == "debug-chunk-error-after")
+            .and_then(|(_, bytes)| bytes.parse().ok());
 
         Box::pin(async move {
             let path = if url.scheme() == "file" {
@@ -256,7 +319,10 @@ impl NavigatorBackend for TestNavigatorBackend {
             let response: Box<dyn SuccessResponse> = Box::new(TestResponse {
                 url: url.to_string(),
                 body,
-                chunk_gotten: false,
+                chunk_size,
+                position: None,
+                has_length,
+                error_after,
                 status: 0,
                 redirected: false,
             });

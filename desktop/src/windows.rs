@@ -1,9 +1,9 @@
+use std::io;
+use std::os::windows::io::AsRawHandle;
 use std::ptr::NonNull;
 
 use windows_sys::Win32::Storage::FileSystem::{FILE_TYPE_DISK, FILE_TYPE_PIPE, GetFileType};
-use windows_sys::Win32::System::Console::{
-    ATTACH_PARENT_PROCESS, AttachConsole, FreeConsole, GetStdHandle, STD_OUTPUT_HANDLE,
-};
+use windows_sys::Win32::System::Console::{ATTACH_PARENT_PROCESS, AttachConsole, FreeConsole};
 
 /// RAII guard for the attached parent console.
 /// Frees the console on drop if it was successfully attached.
@@ -21,13 +21,12 @@ impl Console {
     // See: https://github.com/ruffle-rs/ruffle/issues/9145
     pub(super) fn attach() -> Self {
         // Check if stdout is already redirected to a file or pipe
-        // SAFETY: STD_OUTPUT_HANDLE is a valid standard device constant.
-        let stdout_handle = NonNull::new(unsafe { GetStdHandle(STD_OUTPUT_HANDLE) });
+        let stdout_handle = NonNull::new(io::stdout().as_raw_handle());
 
-        let should_attach = stdout_handle.is_none_or(|mut handle| {
-            // SAFETY: GetFileType accepts any handle value including INVALID_HANDLE_VALUE,
-            // returning FILE_TYPE_UNKNOWN in that case.
-            let file_type = unsafe { GetFileType(handle.as_mut()) };
+        let should_attach = stdout_handle.is_none_or(|handle| {
+            // SAFETY: GetFileType accepts any handle value, returning
+            // FILE_TYPE_UNKNOWN for an invalid one.
+            let file_type = unsafe { GetFileType(handle.as_ptr()) };
 
             // If output is redirected to a file or pipe, don't attach to console
             // as that would bypass the redirection

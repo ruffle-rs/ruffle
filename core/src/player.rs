@@ -330,7 +330,6 @@ pub struct Player {
 
     /// The runtime we're emulating (Flash Player or Adobe AIR).
     /// In Adobe AIR mode, additional classes are available
-    #[expect(unused)]
     player_runtime: PlayerRuntime,
 
     /// Whether we're emulating the release or the debug build.
@@ -1867,8 +1866,7 @@ impl Player {
                             || display_object.as_avm2_button().is_some()
                             || display_object
                                 .as_movie_clip()
-                                .map(|mc| mc.is_button_mode(context))
-                                .unwrap_or_default();
+                                .is_some_and(|mc| mc.is_button_mode(context));
                         if is_button_mode {
                             refresh = true;
                         }
@@ -2087,6 +2085,7 @@ impl Player {
                 is_offscreen: false,
                 use_bitmap_cache: true,
                 stage,
+                player_runtime: this.player_runtime,
             };
 
             stage.render_viewport(&mut render_context);
@@ -3114,7 +3113,7 @@ impl PlayerBuilder {
                 // TODO: AVM1 and AVM2 use separate RNGs (though algorithm is same), so this is technically incorrect.
                 // See: https://github.com/ruffle-rs/ruffle/issues/20244
                 rng: AvmRng::default(),
-                system: SystemProperties::new(language),
+                system: SystemProperties::new(language, self.player_runtime),
                 page_url: self.page_url.clone(),
                 transform_stack: TransformStack::new(),
                 instance_counter: 0,

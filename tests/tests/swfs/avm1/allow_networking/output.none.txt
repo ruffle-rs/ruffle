@@ -1,0 +1,81 @@
+TEST: getURL
+return: undefined
+END
+TEST: fscommand
+return: undefined
+END
+TEST: MovieClip.getURL
+return: undefined
+END
+TEST: LoadVars.send
+return: true
+END
+TEST: LoadVars.load
+return: true
+END
+TEST: LoadVars.sendAndLoad
+return: true
+END
+TEST: XML.load
+return: true
+END
+TEST: MovieClipLoader.loadClip
+return: true
+END
+TEST: Sound.loadSound
+return: undefined
+END
+TEST: XMLSocket.connect
+return: false
+END
+TEST: NetConnection.connect(null)
+return: true
+END
+TEST: NetConnection.connect(url)
+return: false
+END
+TEST: SharedObject.getLocal
+return: null
+END
+TEST: loadMovie
+return: undefined
+END
+TEST: loadMovieNum
+return: undefined
+END
+TEST: MovieClip.loadMovie
+return: undefined
+END
+TEST: loadVariables
+return: undefined
+END
+TEST: loadVariablesNum
+return: undefined
+END
+TEST: MovieClip.loadVariables
+return: undefined
+END
+TEST: LocalConnection.connect
+return: false
+END
+TEST: LocalConnection.send
+return: false
+END
+TEST: NetStream.play
+return: undefined
+END
+TEST: System.security.loadPolicyFile
+return: true
+END
+TEST: SharedObject.getRemote
+return: null
+END
+TEST: XML.send
+return: true
+END
+TEST: XML.sendAndLoad
+return: true
+END
+TEST: TextField.htmlText img
+return: undefined
+END

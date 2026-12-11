@@ -1146,6 +1146,7 @@ pub fn render_base<'gc>(
                 is_offscreen: true,
                 use_bitmap_cache: true,
                 stage: context.stage,
+                player_runtime: context.player_runtime,
             };
             this.render_self(&mut offscreen_context);
             offscreen_context.cache_draws.push(BitmapCacheEntry {
@@ -2523,7 +2524,7 @@ pub trait TDisplayObject<'gc>:
                         &mut activation,
                         Some(self),
                         err,
-                        &format!("Error setting AVM2 child named \"{}\"", name),
+                        &format!("Error setting AVM2 child named \"{name}\""),
                     );
                 }
             }
@@ -3235,7 +3236,7 @@ impl SoundTransform {
     /// This matches the behavior of AVM1 `Sound.getPan()`
     pub fn pan(&self) -> i32 {
         // It's not clear why Flash has the weird `abs` behavior, but this
-        // matches the values that Flash returns (see `sound` regression test).
+        // matches the values that Flash returns (see `sound` conformance test).
         if self.left_to_left != Self::MAX_VOLUME {
             Self::MAX_VOLUME - self.left_to_left.abs()
         } else {

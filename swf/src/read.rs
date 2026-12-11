@@ -5,9 +5,12 @@ use crate::{
     tag_code::TagCode,
     types::*,
 };
-use bitstream_io::BitRead;
+use bitter::{BigEndianReader, BitReader as _};
 use simple_asn1::ASN1Block;
+
 use std::io::{self, Read};
+use std::mem::DropGuard;
+use std::ops::DerefMut;
 
 /// Maximum buffer capacity for reading the SWF.
 ///
@@ -262,73 +265,78 @@ fn make_lzma_reader<'a, R: Read + 'a>(
     ))
 }
 
-pub(crate) struct BitReader<'a, 'b> {
-    bits: bitstream_io::BitReader<&'b mut &'a [u8], bitstream_io::BigEndian>,
+pub(crate) struct BitReader<'a> {
+    bits: BigEndianReader<'a>,
 }
 
-impl<'a, 'b> BitReader<'a, 'b> {
+impl<'a> BitReader<'a> {
     #[inline]
-    pub(crate) fn new(data: &'b mut &'a [u8]) -> Self {
+    pub(crate) fn new(data: &'a [u8]) -> Self {
         Self {
-            bits: bitstream_io::BitReader::new(data),
+            bits: BigEndianReader::new(data),
         }
+    }
+
+    #[inline(always)]
+    fn eof() -> io::Error {
+        io::Error::from(io::ErrorKind::UnexpectedEof)
     }
 
     #[inline]
     pub(crate) fn read_bit(&mut self) -> io::Result<bool> {
-        self.bits.read_bit()
+        self.bits.read_bit().ok_or_else(Self::eof)
     }
 
     /// A variant of `read_ubits` for when the number of bits to read is
     /// a *c*ompile-*t*ime constant. This should be more efficient.
     #[inline]
     pub(crate) fn read_ubits_ct<const NUM_BITS: u32>(&mut self) -> io::Result<u32> {
-        if NUM_BITS > 0 {
-            self.bits.read::<NUM_BITS, u32>()
-        } else {
-            Ok(0)
-        }
+        const { assert!(NUM_BITS <= u32::BITS) };
+        let v = self.bits.read_bits(NUM_BITS).ok_or_else(Self::eof)?;
+        Ok(v as u32)
     }
 
     /// If `num_bits` is a compile-time constant, consider `read_ubits_ct` instead.
     #[inline]
     pub(crate) fn read_ubits(&mut self, num_bits: u32) -> io::Result<u32> {
-        if num_bits > 0 {
-            self.bits.read_var(num_bits)
-        } else {
-            Ok(0)
-        }
+        debug_assert!(num_bits <= u32::BITS);
+        let v = self.bits.read_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(v as u32)
     }
 
     #[inline]
     pub(crate) fn read_sbits(&mut self, num_bits: u32) -> io::Result<i32> {
-        if num_bits > 0 {
-            self.bits.read_signed_var(num_bits)
-        } else {
-            Ok(0)
-        }
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(v as i32)
     }
 
     #[inline]
     pub(crate) fn read_sbits_fixed8(&mut self, num_bits: u32) -> io::Result<Fixed8> {
-        self.read_sbits(num_bits)
-            .map(|n| Fixed8::from_bits(n as i16))
+        debug_assert!(num_bits <= i16::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Fixed8::from_bits(v as i16))
     }
 
     #[inline]
     pub(crate) fn read_sbits_twips(&mut self, num_bits: u32) -> io::Result<Twips> {
-        self.read_sbits(num_bits).map(Twips::new)
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Twips::new(v as i32))
     }
 
     #[inline]
     pub(crate) fn read_fbits(&mut self, num_bits: u32) -> io::Result<Fixed16> {
-        self.read_sbits(num_bits).map(Fixed16::from_bits)
+        debug_assert!(num_bits <= i32::BITS);
+        let v = self.bits.read_signed_bits(num_bits).ok_or_else(Self::eof)?;
+        Ok(Fixed16::from_bits(v as i32))
     }
 
     #[inline]
-    pub(crate) fn reader(&mut self) -> &mut &'a [u8] {
-        self.bits.byte_align();
-        self.bits.reader().unwrap()
+    pub(crate) fn bytes_mut(&mut self) -> impl DerefMut<Target = &'a [u8]> {
+        let remainder = self.bits.remainder().data();
+        // Copy back the new (byte-aligned) reader position when dropped.
+        DropGuard::new(remainder, |rem| self.bits = BigEndianReader::new(rem))
     }
 }
 
@@ -383,8 +391,11 @@ impl<'a> Reader<'a> {
         &mut self.input
     }
 
-    pub(crate) fn bits<'b>(&'b mut self) -> BitReader<'a, 'b> {
-        BitReader::new(&mut self.input)
+    pub(crate) fn bits(&mut self) -> impl DerefMut<Target = BitReader<'a>> + '_ {
+        DropGuard::new(BitReader::new(self.input), |bits| {
+            // Copy back the new (byte-aligned) reader position when dropped.
+            self.input = bits.bits.remainder().data();
+        })
     }
 
     #[inline]
@@ -497,11 +508,7 @@ impl<'a> Reader<'a> {
             }
             TagCode::EnableTelemetry => {
                 tag_reader.read_u16()?; // Reserved
-                let password_hash = if tag_reader.as_slice().is_empty() {
-                    &[]
-                } else {
-                    tag_reader.read_slice(32)?
-                };
+                let password_hash = tag_reader.read_slice_to_end();
                 Tag::EnableTelemetry { password_hash }
             }
             TagCode::ImportAssets => {
@@ -583,7 +590,7 @@ impl<'a> Reader<'a> {
             TagCode::EnableDebugger => Tag::EnableDebugger(tag_reader.read_str()?),
             TagCode::EnableDebugger2 => {
                 tag_reader.read_u16()?; // Reserved
-                Tag::EnableDebugger(tag_reader.read_str()?)
+                Tag::EnableDebugger2(tag_reader.read_str()?)
             }
 
             TagCode::ScriptLimits => Tag::ScriptLimits {
@@ -951,7 +958,7 @@ impl<'a> Reader<'a> {
 
     pub fn read_frame_label(&mut self) -> Result<FrameLabel<'a>> {
         let label = self.read_str()?;
-        let is_anchor = self.version >= 6 && self.read_u8().unwrap_or_default() != 0;
+        let is_anchor = self.read_u8().unwrap_or_default() != 0;
         Ok(FrameLabel { label, is_anchor })
     }
 
@@ -999,14 +1006,20 @@ impl<'a> Reader<'a> {
 
     fn read_font_align_zone(&mut self) -> Result<FontAlignZone> {
         self.read_u8()?; // Always 2.
-        let zone = FontAlignZone {
-            left: self.read_i16()?,
-            width: self.read_i16()?,
-            bottom: self.read_i16()?,
-            height: self.read_i16()?,
-        };
-        self.read_u8()?; // Always 0b000000_11 (2 dimensions).
-        Ok(zone)
+        let left = self.read_i16()?;
+        let width = self.read_i16()?;
+        let bottom = self.read_i16()?;
+        let height = self.read_i16()?;
+        // Usually both, but not always.
+        let mask = self.read_u8()?;
+        Ok(FontAlignZone {
+            left,
+            width,
+            bottom,
+            height,
+            has_x: mask & 0b01 != 0,
+            has_y: mask & 0b10 != 0,
+        })
     }
 
     pub fn read_define_font_info(&mut self, version: u8) -> Result<FontInfo<'a>> {
@@ -1571,6 +1584,10 @@ impl<'a> Reader<'a> {
         let matrix = self.read_matrix()?;
         let num_glyph_bits = self.read_u8()?;
         let num_advance_bits = self.read_u8()?;
+
+        if num_glyph_bits as u32 > u32::BITS || num_advance_bits as u32 > i32::BITS {
+            return Err(Error::invalid_data("invalid glyph/advance bit width"));
+        }
 
         let mut records = vec![];
         while let Some(record) = self.read_text_record(num_glyph_bits, num_advance_bits, version)? {

@@ -1,0 +1,6 @@
+flavor = "gfm"
+include = ["docs/**/*.md", "README.md", "CONTRIBUTING.md", "SECURITY.md"]
+extend-exclude = ["tests/tests/swfs/"]
+
+[format]
+wrap = "semantic"

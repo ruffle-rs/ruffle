@@ -55,21 +55,27 @@ impl WString {
     /// The length and the capacity cannot be greater than `WStr::MAX_LEN`.
     #[inline]
     pub unsafe fn from_buf_unchecked(buf: Units<Vec<u8>, Vec<u16>>) -> Self {
-        let mut buf = ManuallyDrop::new(buf);
-        let (cap, len, ptr, is_wide) = match buf.deref_mut() {
-            Units::Bytes(buf) => (buf.capacity(), buf.len(), buf.as_mut_ptr() as *mut _, false),
-            Units::Wide(buf) => (buf.capacity(), buf.len(), buf.as_mut_ptr() as *mut _, true),
+        #[inline(always)]
+        fn into_parts<T>(buf: Vec<T>) -> (NonNull<()>, usize, usize) {
+            let (ptr, len, cap) = buf.into_parts();
+
+            (ptr.cast(), len, cap)
+        }
+
+        let ((data, len, cap), is_wide) = match buf {
+            Units::Bytes(buf) => (into_parts(buf), false),
+            Units::Wide(buf) => (into_parts(buf), true),
         };
 
-        // SAFETY:
-        // - we've taken ownership of the buffer with `ManuallyDrop`;
-        // - the caller guarantees that the length and capacity are valid.
-        unsafe {
-            Self {
-                data: NonNull::new_unchecked(ptr),
-                meta: ptr::WStrMetadata::new(len, is_wide),
-                capacity: cap as u32,
-            }
+        // SAFETY: The caller guarantees that `len` is at most `WStr::MAX_LEN`.
+        let meta = unsafe { ptr::WStrMetadata::new(len, is_wide) };
+
+        // The caller guarantees that `cap` is at most `WStr::MAX_LEN`, so it
+        // fits in a `u32`.
+        Self {
+            data,
+            meta,
+            capacity: cap as u32,
         }
     }
 
@@ -87,12 +93,12 @@ impl WString {
             }
 
             buf.shrink_to(WStr::MAX_LEN);
-            let ptr = ManuallyDrop::new(mem::take(buf)).as_mut_ptr();
+            let (ptr, _, _) = mem::take(buf).into_parts();
             // SAFETY:
             // Per its contract, `Vec::shrink_to` reallocated the buffer to have
             // a capacity between `WStr::MAX_LEN` and `buf.capacity()`.
             unsafe {
-                *buf = Vec::from_raw_parts(ptr, len, WStr::MAX_LEN);
+                *buf = Vec::from_parts(ptr, len, WStr::MAX_LEN);
             }
         }
 
@@ -227,17 +233,18 @@ impl WString {
     /// - the returned buffer shouldn't be dropped unless self is forgotten.
     #[inline]
     unsafe fn steal_buf(&mut self) -> ManuallyDrop<Units<Vec<u8>, Vec<u16>>> {
-        let ptr = self.data.as_ptr();
+        let data = self.data;
         let len = self.meta.len();
         let cap = self.capacity as usize;
 
-        // SAFETY: we reconstruct the `Vec<T>` deconstructed in `Self::from_buf`;
-        // the caller guarantees the returned buffer is used correctly.
+        // SAFETY: we reconstruct the `Vec<T>` deconstructed with `Vec::into_parts`
+        // in `Self::from_buf_unchecked`; the caller guarantees the returned buffer
+        // is used correctly.
         ManuallyDrop::new(unsafe {
             if self.meta.is_wide() {
-                Units::Wide(Vec::from_raw_parts(ptr.cast(), len, cap))
+                Units::Wide(Vec::from_parts(data.cast(), len, cap))
             } else {
-                Units::Bytes(Vec::from_raw_parts(ptr.cast(), len, cap))
+                Units::Bytes(Vec::from_parts(data.cast(), len, cap))
             }
         })
     }
@@ -257,22 +264,22 @@ impl WString {
     /// - the length (number of codepoints) and wideness;
     /// - the total capacity, in term of codepoints (guaranteed to be less than `WStr::MAX_LEN`).
     ///
-    /// `Self::from_raw_parts` can then be called later to rebuild the `WString` back.
+    /// `Self::from_parts` can then be called later to rebuild the `WString` back.
     #[inline]
-    pub fn into_raw_parts(self) -> (*mut (), WStrMetadata, u32) {
+    pub fn into_parts(self) -> (NonNull<()>, WStrMetadata, u32) {
         // Don't drop the contnts; they are managed by the caller now.
         let this = ManuallyDrop::new(self);
-        (this.data.as_ptr(), this.meta, this.capacity)
+        (this.data, this.meta, this.capacity)
     }
 
     /// Rebuilds a `WString` from its raw components.
     ///
     /// # Safety
-    /// The arguments must come from a previous call to `Self::into_raw_parts`.
+    /// The arguments must come from a previous call to `Self::into_parts`.
     #[inline]
-    pub unsafe fn from_raw_parts(ptr: *mut (), meta: WStrMetadata, capacity: u32) -> Self {
+    pub unsafe fn from_parts(data: NonNull<()>, meta: WStrMetadata, capacity: u32) -> Self {
         Self {
-            data: unsafe { NonNull::new_unchecked(ptr) },
+            data,
             meta,
             capacity,
         }

@@ -29,6 +29,7 @@ use crate::html::{
     FormatSpans, Layout, LayoutBox, LayoutContent, LayoutContext, LayoutLine, LayoutMetrics,
     Position, TextFormat,
 };
+use crate::player::PlayerRuntime;
 use crate::string::{AvmString, SwfStrExt as _, WStr, WString, utils as string_utils};
 use crate::tag_utils::SwfMovie;
 use crate::vminterface::{AvmObject, Instantiator};
@@ -1152,7 +1153,7 @@ impl<'gc> EditText<'gc> {
         });
     }
 
-    /// Render the black selection background.
+    /// Render the selection background.
     fn render_selection_background(self, context: &mut RenderContext<'_, 'gc>) {
         let Some(selection) = self.visible_selection() else {
             return;
@@ -1205,12 +1206,17 @@ impl<'gc> EditText<'gc> {
         let width = x_end - x_start;
         let height = line_bounds.height() + leading;
 
-        let color = if self.has_focus() {
-            Color::BLACK
-        } else {
-            Color::GRAY
+        // AIR's selection colors differ from Flash Player's.
+        let color = match (context.player_runtime, self.has_focus()) {
+            (PlayerRuntime::FlashPlayer, true) => Color::BLACK,
+            (PlayerRuntime::FlashPlayer, false) => Color::GRAY,
+            (PlayerRuntime::AIR, true) => Color::from_rgb(0xB5D5FF, 255),
+            (PlayerRuntime::AIR, false) => Color::from_rgb(0xD4D4D4, 255),
         };
-        let selection_box = context.transform_stack.transform().matrix
+
+        let transform = context.transform_stack.transform();
+        let color = &transform.color_transform * color;
+        let selection_box = transform.matrix
             * Matrix::create_box(
                 width.to_pixels() as f32,
                 height.to_pixels() as f32,
@@ -1307,10 +1313,13 @@ impl<'gc> EditText<'gc> {
                     if glyph.renderable(context) {
                         // If it's highlighted, override the color.
                         if matches!(visible_selection, Some(visible_selection) if visible_selection.contains(start + pos)) {
-                            // Set text color to white
+                            let color_transform = match context.player_runtime {
+                                PlayerRuntime::AIR => ColorTransform::multiply_from(Color::BLACK),
+                                PlayerRuntime::FlashPlayer => ColorTransform::IDENTITY,
+                            };
                             context.transform_stack.push(&Transform {
                                 matrix: transform.matrix,
-                                color_transform: ColorTransform::IDENTITY,
+                                color_transform,
                                 perspective_projection: transform.perspective_projection,
                                 tz: transform.tz,
                             });
@@ -3135,6 +3144,9 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
         focused: bool,
         _other: Option<InteractiveObject<'gc>>,
     ) {
+        // The selection and caret depend on focus.
+        self.invalidate_cached_bitmap();
+
         if !focused {
             // Commit IME on focus lost.
             self.ensure_ime_committed(context);

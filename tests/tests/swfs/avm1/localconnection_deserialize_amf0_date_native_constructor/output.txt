@@ -1,0 +1,7 @@
+LocalConnection connected: true
+--- Native non-Date constructor ---
+Date type: object
+Date is undefined: false
+Date is BlurFilter: true
+Date blurX: 4
+Original Date getTime: undefined

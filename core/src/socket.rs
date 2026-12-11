@@ -121,9 +121,8 @@ impl<'gc> Sockets<'gc> {
     ) {
         let (sender, receiver) = unbounded();
 
-        let xml_socket = match XmlSocket::cast(target.into()) {
-            Some(xml_socket) => xml_socket,
-            None => return,
+        let Some(xml_socket) = XmlSocket::cast(target.into()) else {
+            return;
         };
 
         let socket = Socket::new(SocketKind::Avm1(target), sender);

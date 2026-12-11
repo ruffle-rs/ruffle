@@ -299,5 +299,5 @@ fn optimize_png(image: &[u8]) -> anyhow::Result<Vec<u8>> {
     options.strip = oxipng::StripChunks::Safe;
 
     oxipng::optimize_from_memory(image, &options)
-        .map_err(|e| anyhow::anyhow!("oxipng optimization failed: {}", e))
+        .map_err(|e| anyhow::anyhow!("oxipng optimization failed: {e}"))
 }

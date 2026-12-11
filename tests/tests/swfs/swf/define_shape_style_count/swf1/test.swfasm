@@ -1,0 +1,283 @@
+Swf(
+    version: 1,
+    stage: (width: 140, height: 140),
+    tags: [
+        SetBackgroundColor("#FFFFFF"),
+
+        // DefineShape with 300 fill styles
+        Raw(
+            code: 2,
+            data: InlineBytes([
+                "01 00", // Character ID
+                "58 00 4b 00 01 2c 00", // Bounds: 0..30 px
+                "ff", // Fill style count: extended
+                "2c 01", // Extended fill style count: 300
+                // Fill styles 1-43: blue
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 ff 00 00", // Fill style 44: red
+                // Fill styles 45-299: blue
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 00", // Fill style 300: black
+                "00", // Line style count
+                "90", // 9 fill bits, 0 line bits
+                // Shape records: a 0..30 px square with fill style 1 = 300
+                "12 59 c8 96 39 52 c7 25 a8 e5 b5 00 00",
+            ]),
+        ),
+        PlaceObject(depth: 1, character: 1, matrix: (translate_x: 10, translate_y: 10)),
+
+        // DefineShape2 with 300 fill styles
+        Raw(
+            code: 22,
+            data: InlineBytes([
+                "02 00", // Character ID
+                "58 00 4b 00 01 2c 00", // Bounds: 0..30 px
+                "ff", // Fill style count: extended
+                "2c 01", // Extended fill style count: 300
+                // Fill styles 1-43: blue
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 ff 00 00", // Fill style 44: red
+                // Fill styles 45-299: blue
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff  00 00 00 ff",
+                "00 00 00 00", // Fill style 300: black
+                "00", // Line style count
+                "90", // 9 fill bits, 0 line bits
+                // Shape records: a 0..30 px square with fill style 1 = 300
+                "12 59 c8 96 39 52 c7 25 a8 e5 b5 00 00",
+            ]),
+        ),
+        PlaceObject(depth: 2, character: 2, matrix: (translate_x: 10, translate_y: 55)),
+
+        // DefineShape with 300 line styles
+        Raw(
+            code: 2,
+            data: InlineBytes([
+                "03 00", // Character ID
+                "6f e7 00 c9 f9 c6 72 00", // Bounds: -5..5 x -5..165 px
+                "00", // Fill style count
+                "ff 2c 01", // Line style count: extended, 300
+                // Line styles 1-43: 10 px, blue
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff",
+                "c8 00 ff 00 00", // Line style 44: 10 px, red
+                // Line styles 45-299: 10 px, blue
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 00", // Line style 300: 10 px, black
+                "09", // 0 fill bits, 9 line bits
+                // Shape records: a 160 px vertical line with line style 300
+                "22 59 da c8 00 00",
+            ]),
+        ),
+        PlaceObject(depth: 3, character: 3, matrix: (translate_x: 75, translate_y: -10)),
+
+        // DefineShape2 with 300 line styles
+        Raw(
+            code: 22,
+            data: InlineBytes([
+                "04 00", // Character ID
+                "6f e7 00 c9 f9 c6 72 00", // Bounds: -5..5 x -5..165 px
+                "00", // Fill style count
+                "ff 2c 01", // Line style count: extended, 300
+                // Line styles 1-43: 10 px, blue
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff",
+                "c8 00 ff 00 00", // Line style 44: 10 px, red
+                // Line styles 45-299: 10 px, blue
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 ff  c8 00 00 00 ff  c8 00 00 00 ff",
+                "c8 00 00 00 00", // Line style 300: 10 px, black
+                "09", // 0 fill bits, 9 line bits
+                // Shape records: a 160 px vertical line with line style 300
+                "22 59 da c8 00 00",
+            ]),
+        ),
+        PlaceObject(depth: 4, character: 4, matrix: (translate_x: 105, translate_y: -10)),
+
+        // Marker, defined and placed last
+        DefineShape(
+            id: 5,
+            bounds: (width: 30, height: 30),
+            shape: (
+                fill_styles: [Solid("#00FF00")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 30),
+                    StraightEdge(dy: 30),
+                    StraightEdge(dx: -30),
+                    StraightEdge(dy: -30),
+                ],
+            ),
+        ),
+        PlaceObject(depth: 5, character: 5, matrix: (translate_x: 10, translate_y: 100)),
+
+        ShowFrame,
+        End,
+    ],
+)
