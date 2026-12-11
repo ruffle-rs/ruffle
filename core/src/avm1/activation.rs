@@ -2087,19 +2087,16 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             return Ok(FrameControl::Continue);
         }
 
-        match target {
-            Value::Undefined => {
-                // In SWF6 and below, SetTarget2 on an undefined object resets the target to the base clip
-                if self.swf_version() > 6 {
-                    self.set_target_clip(None);
-                } else {
-                    self.set_target_clip(Some(base_clip));
-                }
+        if let Value::Undefined = target {
+            // In SWF6 and below, SetTarget2 on an undefined object resets the target to the base clip
+            if self.swf_version() > 6 {
+                self.set_target_clip(None);
+            } else {
+                self.set_target_clip(Some(base_clip));
             }
-            _ => {
-                let target = target.coerce_to_string(self)?;
-                return self.set_target(&target);
-            }
+        } else {
+            let target = target.coerce_to_string(self)?;
+            return self.set_target(&target);
         };
 
         let clip_obj = self.target_clip_or_base_clip().object1_or_bare(self.gc());

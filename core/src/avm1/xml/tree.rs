@@ -383,15 +383,14 @@ impl<'gc> XmlNode<'gc> {
     /// Obtain the script object for a given XML tree node, constructing a new
     /// script object if one does not exist.
     pub fn script_object(self, activation: &mut Activation<'_, 'gc>) -> Object<'gc> {
-        match self.get_script_object() {
-            Some(object) => object,
-            None => {
-                let proto = activation.resolve_prototype([istr!("XMLNode")]);
-                let native = NativeObject::XmlNode(self);
-                let object = Object::new_with_native(activation.strings(), proto, native);
-                self.introduce_script_object(activation.gc(), object);
-                object
-            }
+        if let Some(object) = self.get_script_object() {
+            object
+        } else {
+            let proto = activation.resolve_prototype([istr!("XMLNode")]);
+            let native = NativeObject::XmlNode(self);
+            let object = Object::new_with_native(activation.strings(), proto, native);
+            self.introduce_script_object(activation.gc(), object);
+            object
         }
     }
 

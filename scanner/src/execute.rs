@@ -134,16 +134,14 @@ pub fn execute_report_main(execute_report_opt: ExecuteReportOpt) -> Result<(), s
                 checkpoint(&mut file_result, &start, &mut writer)?;
             }
         },
-        Err(e) => match e.downcast::<String>() {
-            Ok(e) => {
-                file_result.error = Some(format!("PANIC: {e}"));
-                checkpoint(&mut file_result, &start, &mut writer)?;
-            }
-            Err(_) => {
-                file_result.error = Some("PANIC".to_string());
-                checkpoint(&mut file_result, &start, &mut writer)?;
-            }
-        },
+        Err(e) => {
+            file_result.error = Some(if let Ok(e) = e.downcast::<String>() {
+                format!("PANIC: {e}")
+            } else {
+                "PANIC".to_string()
+            });
+            checkpoint(&mut file_result, &start, &mut writer)?;
+        }
     };
 
     checkpoint(&mut file_result, &start, &mut writer)?;
@@ -151,16 +149,12 @@ pub fn execute_report_main(execute_report_opt: ExecuteReportOpt) -> Result<(), s
 
     //Run one frame of the movie in Ruffle.
     if let Err(e) = catch_unwind(|| execute_swf(&file_path)) {
-        match e.downcast::<String>() {
-            Ok(e) => {
-                file_result.error = Some(format!("PANIC: {e}"));
-                checkpoint(&mut file_result, &start, &mut writer)?;
-            }
-            Err(_) => {
-                file_result.error = Some("PANIC".to_string());
-                checkpoint(&mut file_result, &start, &mut writer)?;
-            }
-        }
+        file_result.error = Some(if let Ok(e) = e.downcast::<String>() {
+            format!("PANIC: {e}")
+        } else {
+            "PANIC".to_string()
+        });
+        checkpoint(&mut file_result, &start, &mut writer)?;
     }
 
     let errors = LOCAL_LOGGER.with(|log_buffer| {

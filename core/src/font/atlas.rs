@@ -44,20 +44,21 @@ impl FontAtlas {
 
         let mut data = self.0.borrow_mut();
 
-        let atlas_region = match data.pages.iter().find_map(|page| allocate(page, &bitmap)) {
-            Some(atlas_region) => atlas_region,
-            None => {
-                // None of the existing pages have room; start a fresh one, sized to
-                // guarantee it fits `bitmap` (plus its margin) even if it's larger
-                // than the configured size.
-                let width = data.size.width.max(bitmap.width() + GLYPH_MARGIN * 2);
-                let height = data.size.height.max(bitmap.height() + GLYPH_MARGIN * 2);
-                let new_page = BitmapAtlas::new(width, height, data.format);
-                let atlas_region = allocate(&new_page, &bitmap)
-                    .expect("a fresh page sized to fit `bitmap` should fit `bitmap`");
-                data.pages.push(new_page);
-                atlas_region
-            }
+        let atlas_region = if let Some(atlas_region) =
+            data.pages.iter().find_map(|page| allocate(page, &bitmap))
+        {
+            atlas_region
+        } else {
+            // None of the existing pages have room; start a fresh one, sized to
+            // guarantee it fits `bitmap` (plus its margin) even if it's larger
+            // than the configured size.
+            let width = data.size.width.max(bitmap.width() + GLYPH_MARGIN * 2);
+            let height = data.size.height.max(bitmap.height() + GLYPH_MARGIN * 2);
+            let new_page = BitmapAtlas::new(width, height, data.format);
+            let atlas_region = allocate(&new_page, &bitmap)
+                .expect("a fresh page sized to fit `bitmap` should fit `bitmap`");
+            data.pages.push(new_page);
+            atlas_region
         };
 
         let region = trim_margin(&atlas_region);

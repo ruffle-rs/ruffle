@@ -20,12 +20,11 @@ fn main() -> Result<()> {
     let opt: Opt = Opt::parse();
 
     let _tempfile;
-    let stub_report = match opt.stub_report {
-        Some(path) => path,
-        None => {
-            _tempfile = tempfile::NamedTempFile::new()?;
-            _tempfile.path().to_path_buf()
-        }
+    let stub_report = if let Some(path) = opt.stub_report {
+        path
+    } else {
+        _tempfile = tempfile::NamedTempFile::new()?;
+        _tempfile.path().to_path_buf()
     };
 
     PlayerBuilder::new()

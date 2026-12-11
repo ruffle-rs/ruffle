@@ -3609,33 +3609,30 @@ impl EditTextPixelSnapping {
     }
 
     pub fn apply(&self, matrix: &mut Matrix) {
-        match self.quality {
-            StageQuality::Low => {
-                // We are snapping x and y in order to match the expected positions.
-                // However, we do not need to snap scale, because
-                // at low quality antialiasing is disabled anyway,
-                // and the aliased border is pretty close to the expected position.
-                matrix.tx = matrix.tx.round_to_pixel_ties_even();
-                matrix.ty = matrix.ty.round_to_pixel_ties_even();
+        if self.quality == StageQuality::Low {
+            // We are snapping x and y in order to match the expected positions.
+            // However, we do not need to snap scale, because
+            // at low quality antialiasing is disabled anyway,
+            // and the aliased border is pretty close to the expected position.
+            matrix.tx = matrix.tx.round_to_pixel_ties_even();
+            matrix.ty = matrix.ty.round_to_pixel_ties_even();
+        } else {
+            // For higher qualities, we need to snap x, y, and scales not only to match
+            // FP's positioning, but also for the border not to look blurry.
+            // The snapping here is fine-tuned for high quality (the default).
+            // It is not perfect (FP's logic is very complicated), but it's
+            // accurate for whole-pixel positions and relatively close for subpixel positions.
+            matrix.tx = (matrix.tx + Twips::new(2)).trunc_to_pixel();
+            matrix.ty = (matrix.ty + Twips::new(2)).trunc_to_pixel();
+            let x_snap = matrix.c.abs() < 0.001 || matrix.d.abs() < 0.001;
+            let y_snap = matrix.a.abs() < 0.001 || matrix.b.abs() < 0.001;
+            if x_snap {
+                matrix.a = (matrix.a - 0.35).round_ties_even();
+                matrix.b = (matrix.b - 0.35).round_ties_even();
             }
-            _ => {
-                // For higher qualities, we need to snap x, y, and scales not only to match
-                // FP's positioning, but also for the border not to look blurry.
-                // The snapping here is fine-tuned for high quality (the default).
-                // It is not perfect (FP's logic is very complicated), but it's
-                // accurate for whole-pixel positions and relatively close for subpixel positions.
-                matrix.tx = (matrix.tx + Twips::new(2)).trunc_to_pixel();
-                matrix.ty = (matrix.ty + Twips::new(2)).trunc_to_pixel();
-                let x_snap = matrix.c.abs() < 0.001 || matrix.d.abs() < 0.001;
-                let y_snap = matrix.a.abs() < 0.001 || matrix.b.abs() < 0.001;
-                if x_snap {
-                    matrix.a = (matrix.a - 0.35).round_ties_even();
-                    matrix.b = (matrix.b - 0.35).round_ties_even();
-                }
-                if y_snap {
-                    matrix.c = (matrix.c - 0.35).round_ties_even();
-                    matrix.d = (matrix.d - 0.35).round_ties_even();
-                }
+            if y_snap {
+                matrix.c = (matrix.c - 0.35).round_ties_even();
+                matrix.d = (matrix.d - 0.35).round_ties_even();
             }
         }
     }
