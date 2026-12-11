@@ -1672,9 +1672,9 @@ checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
 
 [[package]]
 name = "fearless_simd"
-version = "1.0.0"
+version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f3772b63c40606beea8fe1f7b06a60de27ceb9bfc2d9dad3427368ca41dc7e62"
+checksum = "6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599"
 
 [[package]]
 name = "filetime"
@@ -2880,9 +2880,9 @@ dependencies = [
 
 [[package]]
 name = "jxr"
-version = "0.5.2"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1f395d0c599ae7646ecbb18d263680f259c146b3cd9370d0af92b9003ef6b8b"
+checksum = "5e679c4f5499f4b02558daa128a79aa64e6808136fd3fc80fa8803afd1684532"
 dependencies = [
  "jxr-core",
  "jxr-native",
@@ -2907,11 +2907,11 @@ checksum = "b24234c8ebcf37523036973859f2cf7cbb931a654ff1d24fcb72e30e1ff0591a"
 
 [[package]]
 name = "jxr-native"
-version = "0.5.2"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be54619d2bf336cff4f99ff917642a10632db84b5c3ac304e3d8f7fee6a756bb"
+checksum = "5ccef39b5547cc60b84be2082d88747f23b44b4cfeb3ebb2ad16a46ba28a0170"
 dependencies = [
- "fearless_simd 1.0.0",
+ "fearless_simd 1.3.0",
  "jxr-core",
  "jxr-math",
  "rayon",
