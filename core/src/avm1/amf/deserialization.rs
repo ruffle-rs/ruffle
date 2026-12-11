@@ -1,5 +1,7 @@
 //! Shared AMF0 value deserialization.
 
+use std::collections::HashMap;
+
 use super::amf0_array_length;
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::globals::date::from_amf0_with_native_constructor as date_from_amf0_with_native_constructor;
@@ -12,22 +14,95 @@ use flash_lso::types::{Element, Reference, Value as AmfValue};
 
 pub(super) const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 
-/// Tracks AMF0 referenceable values in wire order.
+/// Tracks ordinary AMF0 reference values and LocalConnection XML wire slots.
 #[derive(Default)]
 pub(crate) struct Amf0ReferenceCache<'gc> {
     pub(super) values: Vec<Value<'gc>>,
+    /// Date timestamps indexed by wire reference ID, including XML slots.
+    date_times: Vec<Option<f64>>,
+    local_connection_xml_references: HashMap<u16, LocalConnectionXmlReference<'gc>>,
+    wire_reference_count: usize,
+    current_argument_index: usize,
+}
+
+#[derive(Clone, Copy)]
+struct LocalConnectionXmlReference<'gc> {
+    argument_index: usize,
+    value: Value<'gc>,
+    containing_value: Option<Value<'gc>>,
 }
 
 impl<'gc> Amf0ReferenceCache<'gc> {
+    /// Allocate the next AMF0 wire reference index.
+    fn next_wire_reference_index(&mut self) -> Option<u16> {
+        if self.wire_reference_count >= MAX_AMF0_REFERENCES {
+            return None;
+        }
+
+        let index = self.wire_reference_count as u16;
+        self.wire_reference_count += 1;
+        self.date_times.push(None);
+        Some(index)
+    }
+
     pub(crate) fn insert(&mut self, value: Value<'gc>) {
-        // AMF0 reference indices are unsigned 16-bit integers.
-        if self.values.len() < MAX_AMF0_REFERENCES {
+        if self.next_wire_reference_index().is_some() {
             self.values.push(value);
         }
     }
 
+    /// Register a Date with its timestamp so LocalConnection can instantiate
+    /// a distinct Date object when a later property references this slot.
+    fn insert_date(&mut self, value: Value<'gc>, time: f64) {
+        if let Some(index) = self.next_wire_reference_index() {
+            self.values.push(value);
+            self.date_times[usize::from(index)] = Some(time);
+        }
+    }
+
+    /// Track the wire slot of LocalConnection XML without adding it to the
+    /// ordinary receive cache. XML references use Flash's argument and
+    /// containing-object behavior, while ordinary references retain the
+    /// compact receive-cache indexing used by Flash.
+    fn insert_local_connection_xml(
+        &mut self,
+        value: Value<'gc>,
+        containing_value: Option<Value<'gc>>,
+    ) {
+        if let Some(index) = self.next_wire_reference_index() {
+            self.local_connection_xml_references.insert(
+                index,
+                LocalConnectionXmlReference {
+                    argument_index: self.current_argument_index,
+                    value,
+                    containing_value,
+                },
+            );
+        }
+    }
+
+    pub(crate) fn set_current_argument_index(&mut self, index: usize) {
+        self.current_argument_index = index;
+    }
+
     fn get(&self, reference: Reference) -> Option<Value<'gc>> {
         self.values.get(usize::from(reference.index())).copied()
+    }
+
+    fn date_time(&self, reference: Reference) -> Option<f64> {
+        self.date_times
+            .get(usize::from(reference.index()))
+            .copied()
+            .flatten()
+    }
+
+    fn local_connection_xml_reference(
+        &self,
+        reference: Reference,
+    ) -> Option<LocalConnectionXmlReference<'gc>> {
+        self.local_connection_xml_references
+            .get(&reference.index())
+            .copied()
     }
 }
 
@@ -36,10 +111,29 @@ impl<'gc> Amf0ReferenceCache<'gc> {
 pub(crate) enum DeserializationContext {
     /// NetConnection remoting: XML values participate in the reference table.
     NetConnection,
-    /// LocalConnection: Date construction is deferred and XML is not referenceable.
+    /// LocalConnection: Date references create distinct instances. XML wire
+    /// slots are tracked separately from the ordinary receive cache.
     LocalConnection,
     /// SharedObject LSO: XML values do not participate in the reference table.
     SharedObject,
+}
+
+/// Position of a value within the current AMF0 argument.
+#[derive(Clone, Copy)]
+pub(super) enum DeserializationLocation {
+    /// The value is the root AMF0 argument.
+    TopLevel,
+    /// The value is an element of an AMF0 array.
+    ArrayElement,
+    /// The value is a named AMF0 object or ECMA-array property.
+    ObjectProperty,
+}
+
+/// The value's position and its containing object or array.
+#[derive(Clone, Copy)]
+pub(super) struct DeserializationFrame<'gc> {
+    pub location: DeserializationLocation,
+    pub containing_value: Option<Value<'gc>>,
 }
 
 /// Deserialize an AMF0 value using the transport's reference-table semantics.
@@ -58,6 +152,10 @@ pub(crate) fn deserialize_value<'gc>(
         deserialization_context,
         deferred_dates,
         date_constructor,
+        DeserializationFrame {
+            location: DeserializationLocation::TopLevel,
+            containing_value: None,
+        },
     )
 }
 
@@ -68,6 +166,7 @@ pub(super) fn deserialize_value_inner<'gc>(
     deserialization_context: DeserializationContext,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
     date_constructor: Option<Object<'gc>>,
+    frame: DeserializationFrame<'gc>,
 ) -> Value<'gc> {
     match val {
         AmfValue::Null => Value::Null,
@@ -78,7 +177,7 @@ pub(super) fn deserialize_value_inner<'gc>(
         AmfValue::ECMAArray { data, .. } => {
             let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(data.length));
 
-            // Register before deserializing children so references back to this array work.
+            // Register before decoding children so shared and self-references work.
             reference_cache.insert(obj.into());
 
             let entries = data.elements.iter().map(Amf0ArrayEntry::Property);
@@ -90,13 +189,17 @@ pub(super) fn deserialize_value_inner<'gc>(
                     deserialization_context,
                     deferred_dates,
                     date_constructor,
+                    DeserializationFrame {
+                        location: DeserializationLocation::ArrayElement,
+                        containing_value: Some(obj.into()),
+                    },
                 )
             })
         }
         AmfValue::StrictArray { values, .. } => {
             let obj = ArrayBuilder::empty_with_len(activation, amf0_array_length(values.len()));
 
-            // Register before deserializing children so self-references work.
+            // Register before decoding children so shared and self-references work.
             reference_cache.insert(obj.into());
 
             let entries = values
@@ -111,6 +214,10 @@ pub(super) fn deserialize_value_inner<'gc>(
                     deserialization_context,
                     deferred_dates,
                     date_constructor,
+                    DeserializationFrame {
+                        location: DeserializationLocation::ArrayElement,
+                        containing_value: Some(obj.into()),
+                    },
                 )
             })
         }
@@ -122,21 +229,25 @@ pub(super) fn deserialize_value_inner<'gc>(
 
             let value: Value<'gc> = obj.into();
 
-            // Register before deserializing children so self-references work.
+            // Register before decoding children so typed-object references work.
             reference_cache.insert(value);
 
             deserialize_object_entries(
                 activation,
                 obj,
                 data.elements.iter(),
-                |activation, value| {
+                |activation, child| {
                     deserialize_value_inner(
                         activation,
-                        value,
+                        child,
                         reference_cache,
                         deserialization_context,
                         deferred_dates,
                         date_constructor,
+                        DeserializationFrame {
+                            location: DeserializationLocation::ObjectProperty,
+                            containing_value: Some(obj.into()),
+                        },
                     )
                 },
             )
@@ -151,7 +262,7 @@ pub(super) fn deserialize_value_inner<'gc>(
                 }
             };
 
-            reference_cache.insert(value);
+            reference_cache.insert_date(value, data.time);
             value
         }
         AmfValue::XML { value: content, .. } => {
@@ -159,15 +270,44 @@ pub(super) fn deserialize_value_inner<'gc>(
             // without invoking the script-visible XML constructor.
             let value = xml_from_amf0(activation, content);
 
-            if matches!(
-                deserialization_context,
-                DeserializationContext::NetConnection
-            ) {
-                reference_cache.insert(value);
+            match deserialization_context {
+                DeserializationContext::NetConnection => reference_cache.insert(value),
+                DeserializationContext::LocalConnection => {
+                    reference_cache.insert_local_connection_xml(value, frame.containing_value);
+                }
+                DeserializationContext::SharedObject => {}
             }
             value
         }
         AmfValue::Reference(reference) => {
+            if matches!(
+                deserialization_context,
+                DeserializationContext::LocalConnection
+            ) {
+                if let Some(xml_reference) =
+                    reference_cache.local_connection_xml_reference(*reference)
+                {
+                    if xml_reference.argument_index == reference_cache.current_argument_index {
+                        return Value::Undefined;
+                    }
+
+                    return match frame.location {
+                        DeserializationLocation::TopLevel => xml_reference
+                            .containing_value
+                            .unwrap_or(xml_reference.value),
+                        DeserializationLocation::ArrayElement
+                        | DeserializationLocation::ObjectProperty => {
+                            frame.containing_value.unwrap_or(Value::Undefined)
+                        }
+                    };
+                }
+
+                // Flash creates a distinct Date instance for each reference.
+                if let Some(time) = reference_cache.date_time(*reference) {
+                    return deferred_date_from_amf0(activation, time, deferred_dates);
+                }
+            }
+
             // Invalid references in malformed files resolve to undefined.
             reference_cache.get(*reference).unwrap_or(Value::Undefined)
         }
@@ -272,6 +412,10 @@ mod tests {
             // Additional objects cannot be addressed by an AMF0 reference.
             reference_cache.insert(Value::Null);
             assert_eq!(reference_cache.values.len(), MAX_AMF0_REFERENCES);
+
+            // LocalConnection XML references must also respect the AMF0 limit.
+            reference_cache.insert_local_connection_xml(Value::Null, None);
+            assert!(reference_cache.local_connection_xml_references.is_empty());
 
             Ok(())
         });

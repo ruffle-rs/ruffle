@@ -2,24 +2,22 @@
 
 use super::amf0_array_length;
 use super::deserialization::{
-    Amf0ArrayEntry, Amf0ReferenceCache, DeserializationContext, deserialize_array_entries,
-    deserialize_value,
+    Amf0ArrayEntry, Amf0ReferenceCache, DeserializationContext, DeserializationFrame,
+    DeserializationLocation, deserialize_array_entries, deserialize_value, deserialize_value_inner,
 };
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::{Activation, ArrayBuilder, Value};
 use flash_lso::types::Value as AmfValue;
 
-/// Deserialize one top-level LocalConnection argument using a single AMF0
-/// reference cache. References from later sibling properties must resolve to
-/// the same objects created while decoding earlier siblings.
+/// Deserialize one top-level LocalConnection argument using AMF0 references.
+/// References to earlier Dates create distinct instances, matching Flash Player.
 pub(crate) fn deserialize_local_connection_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     deserialization_context: DeserializationContext,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
+    reference_cache: &mut Amf0ReferenceCache<'gc>,
 ) -> Value<'gc> {
-    let mut reference_cache = Amf0ReferenceCache::default();
-
     match val {
         AmfValue::ECMAArray { data, .. } => {
             let array = ArrayBuilder::empty_with_len(activation, amf0_array_length(data.length));
@@ -41,13 +39,17 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 array,
                 dense_entries.chain(property_entries),
                 |activation, value| {
-                    deserialize_value(
+                    deserialize_value_inner(
                         activation,
                         value,
-                        &mut reference_cache,
+                        reference_cache,
                         deserialization_context,
                         deferred_dates,
                         None,
+                        DeserializationFrame {
+                            location: DeserializationLocation::ObjectProperty,
+                            containing_value: Some(root),
+                        },
                     )
                 },
             )
@@ -55,7 +57,7 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
         _ => deserialize_value(
             activation,
             val,
-            &mut reference_cache,
+            reference_cache,
             deserialization_context,
             deferred_dates,
             None,
@@ -65,7 +67,7 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
 
 #[cfg(test)]
 mod tests {
-    use super::{DeserializationContext, deserialize_local_connection_value};
+    use super::{Amf0ReferenceCache, DeserializationContext, deserialize_local_connection_value};
     use crate::avm1::Value;
     use crate::avm1::error::Error;
     use crate::avm1::test_utils::with_avm;
@@ -99,11 +101,13 @@ mod tests {
             };
 
             let mut deferred_dates = Vec::new();
+            let mut reference_cache = Amf0ReferenceCache::default();
             let array = deserialize_local_connection_value(
                 activation,
                 &value,
                 DeserializationContext::LocalConnection,
                 &mut deferred_dates,
+                &mut reference_cache,
             )
             .as_object_ignoring_clip()
             .expect("LocalConnection ECMA array should deserialize to an array");

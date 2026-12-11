@@ -2,8 +2,8 @@
 
 use crate::avm1::activation::Activation;
 use crate::avm1::amf::{
-    DeserializationContext, SerializationContext, deserialize_local_connection_value,
-    serialize_with_context,
+    Amf0ReferenceCache, DeserializationContext, SerializationContext,
+    deserialize_local_connection_value, serialize_arguments_with_shared_references,
 };
 use crate::avm1::error::Error;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
@@ -113,12 +113,15 @@ impl<'gc> LocalConnection<'gc> {
         );
         let mut args = Vec::with_capacity(amf_arguments.len());
         let mut deferred_dates = Vec::new();
-        for arg in amf_arguments.into_iter().rev() {
+        let mut reference_cache = Amf0ReferenceCache::default();
+        for (argument_index, arg) in amf_arguments.iter().enumerate().rev() {
+            reference_cache.set_current_argument_index(argument_index);
             args.push(deserialize_local_connection_value(
                 &mut activation,
-                &arg,
+                arg,
                 DeserializationContext::LocalConnection,
                 &mut deferred_dates,
+                &mut reference_cache,
             ));
         }
         args.reverse();
@@ -245,14 +248,11 @@ pub fn send<'gc>(
         return Ok(false.into());
     }
 
-    let mut amf_arguments = Vec::with_capacity(args.len() - 2);
-    for arg in &args[2..] {
-        amf_arguments.push(serialize_with_context(
-            activation,
-            *arg,
-            SerializationContext::LocalConnection,
-        ));
-    }
+    let amf_arguments = serialize_arguments_with_shared_references(
+        activation,
+        &args[2..],
+        SerializationContext::LocalConnection,
+    );
 
     activation.context.local_connections.send(
         &LocalConnections::get_domain(activation.context.root_swf.url()),
