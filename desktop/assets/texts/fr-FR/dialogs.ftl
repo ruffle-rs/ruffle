@@ -1,3 +1,3 @@
 dialog-ok = OK
 dialog-cancel = Annuler
-dialog-show-all-files = Montrer tous les fichiers
+dialog-show-all-files = Afficher tous les fichiers
