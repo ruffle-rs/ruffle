@@ -1,0 +1,5 @@
+--- Reload SharedObject ---
+Has own node property: true
+Loaded type: undefined
+Loaded undefined: true
+Loaded null: false

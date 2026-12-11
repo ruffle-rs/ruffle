@@ -1,6 +1,6 @@
 use crate::avm1::amf::{
-    Amf0ReferenceCache, DeserializationContext, SerializationContext, deserialize_value,
-    recursive_serialize,
+    Amf0ReferenceCache, DeserializationContext, deserialize_value,
+    serialize_shared_object_properties,
 };
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
@@ -164,7 +164,7 @@ fn new_lso<'gc>(
     let root_reference = w.make_reference();
     w.cache_add(CacheKey::from_ptr(data.as_ptr()), root_reference);
 
-    recursive_serialize(activation, data, &mut w, SerializationContext::SharedObject)?;
+    serialize_shared_object_properties(activation, data, &mut w)?;
     Ok(w.commit_lso(
         &name
             .split('/')
