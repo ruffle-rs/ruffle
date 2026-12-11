@@ -56,6 +56,21 @@ const F4V_AUDIO_LOOKAHEAD_MS: f64 = 150.0;
 /// MPEG-2 Audio).
 const F4V_OBJECT_TYPE_MPEG4_AUDIO: u8 = 0x40;
 
+/// The four-character code of an F4V track's sample entry.
+fn f4v_sample_entry_name(stsd: &re_mp4::StsdBoxContent) -> String {
+    match stsd {
+        re_mp4::StsdBoxContent::Unknown(fourcc) => fourcc.to_string(),
+        re_mp4::StsdBoxContent::Av01(_) => "av01".into(),
+        re_mp4::StsdBoxContent::Avc1(_) => "avc1".into(),
+        re_mp4::StsdBoxContent::Hev1(_) => "hev1".into(),
+        re_mp4::StsdBoxContent::Hvc1(_) => "hvc1".into(),
+        re_mp4::StsdBoxContent::Vp08(_) => "vp08".into(),
+        re_mp4::StsdBoxContent::Vp09(_) => "vp09".into(),
+        re_mp4::StsdBoxContent::Mp4a(_) => "mp4a".into(),
+        re_mp4::StsdBoxContent::Tx3g(_) => "tx3g".into(),
+    }
+}
+
 /// The video codec of an F4V track's sample entry, if Ruffle can play it.
 fn f4v_video_codec(stsd: &re_mp4::StsdBoxContent) -> Option<VideoCodec> {
     match stsd {
@@ -75,6 +90,11 @@ fn f4v_audio_compression(stsd: &re_mp4::StsdBoxContent) -> Option<AudioCompressi
                 == Some(F4V_OBJECT_TYPE_MPEG4_AUDIO) =>
         {
             Some(AudioCompression::Aac)
+        }
+        // Video File Format Specification Version 10, page 35: the leading dot
+        // is part of the four-character code.
+        re_mp4::StsdBoxContent::Unknown(fourcc) if &fourcc.value == b".mp3" => {
+            Some(AudioCompression::Mp3)
         }
         _ => None,
     }
@@ -1427,8 +1447,9 @@ impl<'gc> NetStream<'gc> {
 
             match re_mp4::Mp4::read_bytes(&buffer[..complete_boxes_len]) {
                 Ok(mp4) => {
-                    // Pick the tracks by their sample entry, which says what
-                    // the samples actually hold.
+                    // `Track::kind` is only set for the sample entries `re_mp4`
+                    // parses, so it is `None` for the VP6 and `.mp3` ones. Pick
+                    // the tracks by their sample entry instead.
                     for (i, trak) in mp4.tracks().iter() {
                         let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
 
@@ -1443,10 +1464,12 @@ impl<'gc> NetStream<'gc> {
                                 *audio_compression = Some(compression);
                             }
                         } else if !matches!(trak.kind, Some(re_mp4::TrackKind::Subtitle)) {
+                            // `codec_string` is `None` for every entry `re_mp4`
+                            // doesn't parse, so name the sample entry itself.
                             tracing::warn!(
-                                "Ignoring F4V track {} with an unsupported sample entry: {:?}",
+                                "Ignoring F4V track {} with an unsupported {} sample entry",
                                 i,
-                                trak.codec_string(&mp4)
+                                f4v_sample_entry_name(stsd)
                             );
                         }
                     }
@@ -1624,7 +1647,7 @@ impl<'gc> NetStream<'gc> {
         status
     }
 
-    /// Feed the F4V (AAC) audio track's samples up to `F4V_AUDIO_LOOKAHEAD_MS`
+    /// Feed the F4V audio track's samples up to `F4V_AUDIO_LOOKAHEAD_MS`
     /// past `max_time` (in ms) into the audio substream, creating it first if
     /// needed.
     ///
@@ -1700,6 +1723,19 @@ impl<'gc> NetStream<'gc> {
                         Some(asc.into()),
                     )
                 }
+                (AudioCompression::Mp3, _) => (
+                    SoundFormat {
+                        compression: AudioCompression::Mp3,
+                        // `re_mp4` doesn't parse the `.mp3` sample entry, so
+                        // these are placeholders. The MP3 decoder takes the
+                        // real rate and channel count from the bitstream,
+                        // and ignores what is declared here.
+                        sample_rate: 44100,
+                        is_stereo: true,
+                        is_16_bit: true,
+                    },
+                    None,
+                ),
                 // `f4v_audio_compression` yields nothing else.
                 _ => unreachable!(),
             };
