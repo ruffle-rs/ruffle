@@ -1,0 +1,12 @@
+--- NetConnection StrictArray XML Stringification Error ---
+Attribute object retained: true
+--- NetConnection addHeader ---
+addHeader threw: Intentional XML attribute conversion error
+--- NetConnection call ---
+Call threw: Intentional XML attribute conversion error
+Attribute toString calls: 2
+Navigator::fetch:
+  URL: http://localhost:8000/
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 01, 00, 04, 74, 65, 73, 74, 01, 00, 00, 00, 22, 0F, 00, 00, 00, 1D, 3C, 72, 6F, 6F, 74, 20, 74, 65, 73, 74, 3D, 22, 5B, 74, 79, 70, 65, 20, 4F, 62, 6A, 65, 63, 74, 5D, 22, 20, 2F, 3E, 00, 01, 00, 13, 74, 65, 73, 74, 2E, 73, 74, 72, 69, 63, 74, 41, 72, 72, 61, 79, 58, 6D, 6C, 00, 02, 2F, 31, 00, 00, 00, 2C, 0A, 00, 00, 00, 01, 0A, 00, 00, 00, 01, 0F, 00, 00, 00, 1D, 3C, 72, 6F, 6F, 74, 20, 74, 65, 73, 74, 3D, 22, 5B, 74, 79, 70, 65, 20, 4F, 62, 6A, 65, 63, 74, 5D, 22, 20, 2F, 3E]

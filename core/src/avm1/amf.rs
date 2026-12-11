@@ -16,5 +16,5 @@ pub(crate) use deserialization::{Amf0ReferenceCache, DeserializationContext, des
 pub(crate) use local_connection::deserialize_local_connection_value;
 pub(crate) use serialization::{
     SerializationContext, recursive_serialize, serialize_arguments_with_shared_references,
-    serialize_with_context,
+    serialize_with_context_and_deferred_errors,
 };

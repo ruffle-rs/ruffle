@@ -1,6 +1,6 @@
 use crate::avm1::amf::{
     Amf0ReferenceCache, DeserializationContext, SerializationContext, deserialize_value,
-    serialize_with_context,
+    serialize_with_context_and_deferred_errors,
 };
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{
@@ -256,11 +256,13 @@ fn add_header<'gc>(
         .unwrap_or(&Value::Bool(true))
         .as_bool(activation.swf_version());
 
-    let value = serialize_with_context(
+    let mut serialization_error = None;
+    let value = serialize_with_context_and_deferred_errors(
         activation,
         *args.get(2).unwrap_or(&Value::Null),
         SerializationContext::NetConnection,
-    );
+        &mut serialization_error,
+    )?;
 
     if let Some(handle) = net_connection.handle() {
         activation.context.net_connections.set_header(
@@ -273,6 +275,9 @@ fn add_header<'gc>(
         );
     }
 
+    if let Some(error) = serialization_error {
+        return Err(error);
+    }
     Ok(Value::Undefined)
 }
 
@@ -290,15 +295,18 @@ fn call<'gc>(
         .unwrap_or(&Value::Undefined)
         .coerce_to_string(activation)?;
     let mut arguments = Vec::new();
+    let mut serialization_error = None;
 
     if args.len() > 2 {
-        for arg in &args[2..] {
-            arguments.push(serialize_with_context(
+        for arg in args[2..].iter().rev() {
+            arguments.push(serialize_with_context_and_deferred_errors(
                 activation,
                 *arg,
                 SerializationContext::NetConnection,
-            ));
+                &mut serialization_error,
+            )?);
         }
+        arguments.reverse();
     }
 
     if let Some(handle) = net_connection.handle() {
@@ -327,6 +335,9 @@ fn call<'gc>(
         }
     }
 
+    if let Some(error) = serialization_error {
+        return Err(error);
+    }
     Ok(Value::Undefined)
 }
 

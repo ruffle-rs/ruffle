@@ -1,0 +1,11 @@
+Attribute objects retained: true
+--- Send LocalConnection ---
+Send threw: Third XML attribute conversion error
+Attribute toString calls: 1
+--- Receiver callback after send error ---
+Argument type: object
+Is Array: true
+Length: 2
+First XML: <first b="[type Object]" a="[type Object]" />
+Second XML: <second c="[type Object]" />
+Second argument: <third d="[type Object]" />

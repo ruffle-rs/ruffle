@@ -1,0 +1,6 @@
+Connected: true
+Direct XMLNode type: undefined
+Direct XMLNode is undefined: true
+Nested payload marker: retained
+Nested XMLNode type: undefined
+Nested XMLNode is undefined: true
