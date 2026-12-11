@@ -40,7 +40,7 @@ loaderURL: alf.jpg
 parameters: [object Object]
 parentAllowsChild: true
 parentSandboxBridge: null
-sameDomain: false
+sameDomain: true
 sharedEvents: [object EventDispatcher]
 swfVersion: 0
 uncaughtErrorEvents: [object UncaughtErrorEvents]

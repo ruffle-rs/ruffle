@@ -1,0 +1,7 @@
+nested same origin true true true
+before grants false false false
+bare host and port false false false
+full URL with different port false false true
+child callback
+after callback false true true
+cross-origin image false false true
