@@ -75,6 +75,20 @@ fn f4v_sample_entry_name(stsd: &re_mp4::StsdBoxContent) -> String {
 fn f4v_video_codec(stsd: &re_mp4::StsdBoxContent) -> Option<VideoCodec> {
     match stsd {
         re_mp4::StsdBoxContent::Avc1(_) => Some(VideoCodec::H264),
+        // Video File Format Specification Version 10, page 35: VP6F, VP60, VP61
+        // and VP62 all hold On2 VP6 video, and Flash Player plays all four of
+        // them the same way, from the bare VP6 bitstream - unlike in FLVs, the
+        // samples carry no horizontal/vertical adjustment byte.
+        re_mp4::StsdBoxContent::Unknown(fourcc)
+            if matches!(&fourcc.value, b"VP6F" | b"VP60" | b"VP61" | b"VP62") =>
+        {
+            Some(VideoCodec::Vp6)
+        }
+        // VP6A is VP6 with an alpha channel, its samples prefixed with the same
+        // 3-byte offset to the alpha data as in SWF `VideoFrame` tags.
+        re_mp4::StsdBoxContent::Unknown(fourcc) if &fourcc.value == b"VP6A" => {
+            Some(VideoCodec::Vp6WithAlpha)
+        }
         _ => None,
     }
 }
