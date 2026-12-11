@@ -1,0 +1,23 @@
+The plain On2 VP6 counterpart of visual/video/f4v_vp6a: VP6 video in a
+`VP6F` sample entry, and MP3 audio in a `.mp3` one. See that test's
+NOTE.txt for what the standalone Flash Player debugger was found to do
+with F4Vs like these, including the two behaviours neither test
+reproduces, and for the steps test.mp4 was built with.
+
+output.5.expected.png is the expected image of
+visual/video/colorconversion/vp6, which came from Flash Player, and
+Ruffle reproduces it here out of the F4V container.
+
+The video is that test's single VP6 keyframe, repeated twice so the file
+ends up with an `stss` box, and the audio is the stepped sine of
+visual/video/f4v as MP3. Built exactly as f4v_vp6a/test.mp4 was, except
+that the frame type and codec ID byte of the FLV video tags is 0x14 for
+the keyframe and 0x24 for the frame marked as an inter one, and that the
+`VideoFrame` payload is the VP6 bitstream alone, with no offset to alpha
+data in front of it.
+
+Flash Player makes no distinction between the `VP6F`, `VP60`, `VP61` and
+`VP62` media types: patching this file's sample entry to each of the
+other three in turn left its picture pixel for pixel the same. Only this
+one is covered here, as the other three would need a copy of the whole
+file each to tell apart one arm of a `matches!`.
