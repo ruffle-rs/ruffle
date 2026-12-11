@@ -190,9 +190,6 @@ pub struct UpdateContext<'gc> {
     /// External interface for (for example) JavaScript <-> ActionScript interaction
     pub external_interface: &'gc mut ExternalInterface<'gc>,
 
-    /// The instant at which the SWF was launched.
-    pub start_time: Instant,
-
     /// The instant at which the current update started.
     pub update_start: Instant,
 
