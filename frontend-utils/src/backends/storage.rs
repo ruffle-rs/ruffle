@@ -18,7 +18,7 @@ impl DiskStorageBackend {
             }
         }
 
-        DiskStorageBackend {
+        Self {
             shared_objects_path,
         }
     }

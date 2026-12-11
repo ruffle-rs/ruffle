@@ -35,7 +35,7 @@ pub struct ExecutionLimit {
 
 impl ExecutionLimit {
     /// Construct an execution limit that allows unlimited execution.
-    pub fn none() -> ExecutionLimit {
+    pub fn none() -> Self {
         Self {
             current_oplimit: None,
             max_ops_per_check: None,
@@ -45,7 +45,7 @@ impl ExecutionLimit {
 
     /// Construct an execution limit that checks the current wall-clock time
     /// after a certain number of operations are executed.
-    pub fn with_max_ops_and_time(ops: usize, time_limit: Duration) -> ExecutionLimit {
+    pub fn with_max_ops_and_time(ops: usize, time_limit: Duration) -> Self {
         Self {
             current_oplimit: Some(ops),
             max_ops_per_check: Some(ops),
@@ -54,7 +54,7 @@ impl ExecutionLimit {
     }
 
     /// Create an execution limit that is already exhausted.
-    pub fn exhausted() -> ExecutionLimit {
+    pub fn exhausted() -> Self {
         Self {
             current_oplimit: Some(0),
             max_ops_per_check: Some(0),

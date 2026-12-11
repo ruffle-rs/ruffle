@@ -22,11 +22,11 @@ pub struct Buffer(Arc<RwLock<Vec<u8>>>);
 
 impl Buffer {
     pub fn new() -> Self {
-        Buffer(Arc::new(RwLock::new(Vec::new())))
+        Self(Arc::new(RwLock::new(Vec::new())))
     }
 
     pub fn with_capacity(cap: usize) -> Self {
-        Buffer(Arc::new(RwLock::new(Vec::with_capacity(cap))))
+        Self(Arc::new(RwLock::new(Vec::with_capacity(cap))))
     }
 
     pub fn capacity(&self) -> usize {
@@ -109,7 +109,7 @@ impl Buffer {
 
 impl Default for Buffer {
     fn default() -> Self {
-        Buffer::new()
+        Self::new()
     }
 }
 
@@ -120,7 +120,7 @@ impl From<Vec<u8>> for Buffer {
 }
 
 impl PartialEq for Buffer {
-    fn eq(&self, other: &Buffer) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         Arc::ptr_eq(&self.0, &other.0)
     }
 }
@@ -165,7 +165,7 @@ impl Slice {
     /// Get a subslice of this slice.
     ///
     /// Normal subslicing bounds rules will be respected.
-    pub fn get<T: RangeBounds<usize>>(&self, range: T) -> Option<Slice> {
+    pub fn get<T: RangeBounds<usize>>(&self, range: T) -> Option<Self> {
         let s = self.buf.0.read().expect("unlock read");
 
         let start = match range.start_bound() {
@@ -181,7 +181,7 @@ impl Slice {
         };
 
         if start <= s.len() && end <= s.len() && start <= end {
-            Some(Slice {
+            Some(Self {
                 buf: self.buf.clone(),
                 start: self.start + start,
                 end: self.start + end,

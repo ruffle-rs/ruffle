@@ -348,7 +348,7 @@ impl<'gc> Object<'gc> {
     pub fn is_instance_of(
         self,
         activation: &mut Activation<'_, 'gc>,
-        prototype: Object<'gc>,
+        prototype: Self,
     ) -> Result<bool, Error<'gc>> {
         // TODO(moulins): should we guard against infinite loops here?
         // A recursive prototype and/or interface chain will hang Flash Player.
@@ -383,7 +383,7 @@ impl<'gc> Object<'gc> {
     }
 
     /// Check if this object is in the prototype chain of the specified test object.
-    pub fn is_prototype_of(self, activation: &mut Activation<'_, 'gc>, other: Object<'gc>) -> bool {
+    pub fn is_prototype_of(self, activation: &mut Activation<'_, 'gc>, other: Self) -> bool {
         // TODO(moulins): should we guard against infinite loops here?
         // A recursive prototype chain will hang Flash Player.
 
@@ -400,7 +400,7 @@ impl<'gc> Object<'gc> {
         false
     }
 
-    pub fn ptr_eq(a: Object<'gc>, b: Object<'gc>) -> bool {
+    pub fn ptr_eq(a: Self, b: Self) -> bool {
         std::ptr::eq(a.as_ptr(), b.as_ptr())
     }
 

@@ -64,7 +64,7 @@ impl<'gc> FunctionObject<'gc> {
         scope: ScopeChain<'gc>,
         receiver: Option<Value<'gc>>,
         bound_superclass_object: Option<ClassObject<'gc>>,
-    ) -> FunctionObject<'gc> {
+    ) -> Self {
         let fn_class = context.avm2.classes().function;
         let exec = BoundMethod::from_method(method, scope, receiver, bound_superclass_object);
 

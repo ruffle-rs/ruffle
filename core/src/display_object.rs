@@ -952,7 +952,7 @@ pub enum BoundsMode {
 impl BoundsMode {
     pub fn includes_strokes(self) -> bool {
         // All bounds modes except `ScriptWithoutStrokes` include strokes.
-        !matches!(self, BoundsMode::ScriptWithoutStrokes)
+        !matches!(self, Self::ScriptWithoutStrokes)
     }
 }
 
@@ -2938,7 +2938,7 @@ impl<'gc> DisplayObject<'gc> {
         std::ptr::eq(a.as_ptr(), b.as_ptr())
     }
 
-    pub fn option_ptr_eq(a: Option<DisplayObject<'gc>>, b: Option<DisplayObject<'gc>>) -> bool {
+    pub fn option_ptr_eq(a: Option<Self>, b: Option<Self>) -> bool {
         a.map(|o| o.as_ptr()) == b.map(|o| o.as_ptr())
     }
 
@@ -3159,7 +3159,7 @@ impl SoundTransform {
 
     /// Applies another SoundTransform on top of this SoundTransform.
     #[must_use]
-    pub fn concat(mut self, other: SoundTransform) -> SoundTransform {
+    pub fn concat(mut self, other: Self) -> Self {
         const MAX_VOLUME: i64 = SoundTransform::MAX_VOLUME as i64;
 
         // It seems like Flash masks the results below to 30-bit integers:
@@ -3205,7 +3205,7 @@ impl SoundTransform {
     /// -100 is full left and 100 is full right.
     /// This matches the behavior of AVM1 `Sound.setPan()`.
     #[must_use]
-    pub fn with_pan(mut self, pan: i32) -> SoundTransform {
+    pub fn with_pan(mut self, pan: i32) -> Self {
         if pan >= 0 {
             self.left_to_left = Self::MAX_VOLUME - pan;
             self.right_to_right = Self::MAX_VOLUME;
@@ -3223,7 +3223,7 @@ impl SoundTransform {
             .as_sound_transform()
             .expect("Should pass SoundTransform");
 
-        SoundTransform {
+        Self {
             left_to_left: (sound_transform.left_to_left() * 100.0) as i32,
             left_to_right: (sound_transform.left_to_right() * 100.0) as i32,
             right_to_left: (sound_transform.right_to_left() * 100.0) as i32,

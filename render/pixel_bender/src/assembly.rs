@@ -102,14 +102,14 @@ enum RegisterSize {
 impl RegisterSize {
     fn valid(self) -> bool {
         match self {
-            RegisterSize::Standard(s) => 1 <= s && s <= 4,
-            RegisterSize::Matrix(s) => 2 <= s && s <= 4,
-            RegisterSize::None => true,
+            Self::Standard(s) => 1 <= s && s <= 4,
+            Self::Matrix(s) => 2 <= s && s <= 4,
+            Self::None => true,
         }
     }
 
     fn is_matrix(self) -> bool {
-        matches!(self, RegisterSize::Matrix(_))
+        matches!(self, Self::Matrix(_))
     }
 }
 

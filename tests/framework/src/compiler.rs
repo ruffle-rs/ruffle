@@ -20,17 +20,17 @@ pub enum SwfCompilerOptions {
 impl SwfCompilerOptions {
     pub fn validate(&self) -> anyhow::Result<()> {
         match self {
-            SwfCompilerOptions::Rascal(options) => options.validate(),
-            SwfCompilerOptions::Asc(options) => options.validate(),
-            SwfCompilerOptions::Swfasm(options) => options.validate(),
+            Self::Rascal(options) => options.validate(),
+            Self::Asc(options) => options.validate(),
+            Self::Swfasm(options) => options.validate(),
         }
     }
 
     pub fn create_compiler(&self) -> anyhow::Result<Box<dyn SwfCompiler>> {
         match self {
-            SwfCompilerOptions::Rascal(options) => options.create_compiler(),
-            SwfCompilerOptions::Asc(options) => options.create_compiler(),
-            SwfCompilerOptions::Swfasm(options) => options.create_compiler(),
+            Self::Rascal(options) => options.create_compiler(),
+            Self::Asc(options) => options.create_compiler(),
+            Self::Swfasm(options) => options.create_compiler(),
         }
     }
 }

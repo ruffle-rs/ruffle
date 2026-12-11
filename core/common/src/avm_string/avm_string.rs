@@ -46,7 +46,7 @@ impl<'gc> AvmString<'gc> {
         Self(Gc::new(gc_context, repr))
     }
 
-    pub fn substring(mc: &Mutation<'gc>, string: AvmString<'gc>, start: usize, end: usize) -> Self {
+    pub fn substring(mc: &Mutation<'gc>, string: Self, start: usize, end: usize) -> Self {
         let repr = AvmStringRepr::new_dependent(string.0, start, end);
         Self(Gc::new(mc, repr))
     }
@@ -67,11 +67,7 @@ impl<'gc> AvmString<'gc> {
         }
     }
 
-    pub fn concat(
-        mc: &Mutation<'gc>,
-        left: AvmString<'gc>,
-        right: AvmString<'gc>,
-    ) -> AvmString<'gc> {
+    pub fn concat(mc: &Mutation<'gc>, left: Self, right: Self) -> Self {
         if left.is_empty() {
             right
         } else if right.is_empty() {

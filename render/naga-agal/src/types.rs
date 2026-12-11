@@ -71,11 +71,11 @@ pub struct DestField {
 }
 
 impl DestField {
-    pub fn parse(val: u32) -> Result<DestField, AgalError> {
+    pub fn parse(val: u32) -> Result<Self, AgalError> {
         let reg_num = (val & 0xFFFF) as u16;
         let write_mask = Mask::from_bits(((val >> 16) & 0xF) as u8).unwrap();
         let reg_type = RegisterType::from_u16(((val >> 24) & 0xF) as u16).unwrap();
-        Ok(DestField {
+        Ok(Self {
             register_type: reg_type,
             write_mask,
             reg_num,
@@ -105,7 +105,7 @@ bitflags::bitflags! {
 }
 
 impl SourceField {
-    pub fn parse(val: u64) -> Result<SourceField, AgalError> {
+    pub fn parse(val: u64) -> Result<Self, AgalError> {
         // FIXME - check that all the other bits are 0
         let reg_num = (val & 0xFFFF) as u16;
         let indirect_offset = ((val >> 16) & 0xFF) as u8;
@@ -114,7 +114,7 @@ impl SourceField {
         let index_type = RegisterType::from_u16(((val >> 40) & 0xF) as u16).unwrap();
         let index_select = ((val >> 48) & 0x3) as u8;
         let direct_mode = DirectMode::from_u16(((val >> 63) & 0x1) as u16).unwrap();
-        Ok(SourceField {
+        Ok(Self {
             direct_mode,
             index_select,
             index_type,
@@ -163,8 +163,8 @@ pub struct Special {
 }
 
 impl Special {
-    pub fn parse(val: u8) -> Result<Special, AgalError> {
-        Ok(Special {
+    pub fn parse(val: u8) -> Result<Self, AgalError> {
+        Ok(Self {
             ignore_sampler: (val & 0x4) != 0,
         })
     }
@@ -193,7 +193,7 @@ pub struct SamplerConfig {
 
 impl Default for SamplerConfig {
     fn default() -> Self {
-        SamplerConfig {
+        Self {
             wrapping: Wrapping::Clamp,
             filter: Filter::Nearest,
             mipmap: Mipmap::Disable,
@@ -202,7 +202,7 @@ impl Default for SamplerConfig {
 }
 
 impl SamplerField {
-    pub fn parse(val: u64) -> Result<SamplerField, AgalError> {
+    pub fn parse(val: u64) -> Result<Self, AgalError> {
         let reg_num = (val & 0xFFFF) as u16;
         let load_bias = ((val >> 16) & 0xFF) as i8;
         let reg_type = RegisterType::from_u64((val >> 32) & 0xF).unwrap();
@@ -212,7 +212,7 @@ impl SamplerField {
         let mipmap = Mipmap::from_u64((val >> 56) & 0xF).unwrap();
         let filter = Filter::from_u64((val >> 60) & 0xF).unwrap();
 
-        Ok(SamplerField {
+        Ok(Self {
             filter,
             mipmap,
             wrapping,
@@ -234,13 +234,13 @@ pub enum Source2 {
 impl Source2 {
     pub fn assert_source_field(&self) -> &SourceField {
         match self {
-            Source2::SourceField(s) => s,
+            Self::SourceField(s) => s,
             _ => panic!("Expected SourceField"),
         }
     }
     pub fn assert_sampler(&self) -> &SamplerField {
         match self {
-            Source2::Sampler(s) => s,
+            Self::Sampler(s) => s,
             _ => panic!("Expected SamplerField"),
         }
     }

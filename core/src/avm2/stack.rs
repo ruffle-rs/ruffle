@@ -101,14 +101,14 @@ pub struct StackFrame<'a, 'gc> {
 }
 
 impl<'a, 'gc> StackFrame<'a, 'gc> {
-    pub fn empty() -> StackFrame<'a, 'gc> {
+    pub fn empty() -> Self {
         Self {
             data: &[],
             stack_pointer: Cell::new(0),
         }
     }
 
-    fn for_data(data: &'a [Cell<Value<'gc>>]) -> StackFrame<'a, 'gc> {
+    fn for_data(data: &'a [Cell<Value<'gc>>]) -> Self {
         Self {
             data,
             stack_pointer: Cell::new(0),

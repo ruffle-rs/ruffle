@@ -39,8 +39,8 @@ impl<T> Clone for Index<T> {
 }
 
 impl<T> Index<T> {
-    pub fn new(i: u32) -> Index<T> {
-        Index(i, PhantomData)
+    pub fn new(i: u32) -> Self {
+        Self(i, PhantomData)
     }
 
     pub fn as_u30(&self) -> u32 {
@@ -94,8 +94,8 @@ pub enum Multiname {
         namespace_set: Index<NamespaceSet>,
     },
     TypeName {
-        base_type: Index<Multiname>,
-        parameters: Vec<Index<Multiname>>,
+        base_type: Index<Self>,
+        parameters: Vec<Index<Self>>,
     },
 }
 

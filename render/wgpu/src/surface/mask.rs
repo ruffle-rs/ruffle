@@ -16,7 +16,7 @@ pub struct MaskState {
 
 impl MaskState {
     pub fn empty() -> Self {
-        MaskState {
+        Self {
             mode: MaskMode::NoMask,
             count: 0,
         }

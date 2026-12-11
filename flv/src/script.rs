@@ -24,7 +24,7 @@ pub enum Value<'a> {
     Undefined = 6,
     Reference(u16) = 7,
     EcmaArray(Vec<Variable<'a>>) = 8,
-    StrictArray(Vec<Value<'a>>) = 10,
+    StrictArray(Vec<Self>) = 10,
     Date {
         /// The number of milliseconds since January 1st, 1970.
         unix_time: f64,

@@ -74,26 +74,26 @@ impl BundleSource {
     /// Reads any file from the bundle.
     pub fn read_file(&self, path: &str) -> Result<Vec<u8>, Error> {
         match self {
-            BundleSource::Directory(directory) => {
+            Self::Directory(directory) => {
                 let mut file = directory.read_file(path)?;
                 let mut data = vec![];
                 file.read_to_end(&mut data)?;
                 Ok(data)
             }
-            BundleSource::ZipFile(zip) => zip.read_file(path).map(|cursor| cursor.into_inner()),
+            Self::ZipFile(zip) => zip.read_file(path).map(|cursor| cursor.into_inner()),
         }
     }
 
     /// Reads a file specifically from the content directory of the bundle.
     pub fn read_content(&self, path: &str) -> Result<Vec<u8>, Error> {
         match self {
-            BundleSource::Directory(directory) => {
+            Self::Directory(directory) => {
                 let mut file = directory.read_content(path)?;
                 let mut data = vec![];
                 file.read_to_end(&mut data)?;
                 Ok(data)
             }
-            BundleSource::ZipFile(zip) => zip.read_content(path).map(|cursor| cursor.into_inner()),
+            Self::ZipFile(zip) => zip.read_content(path).map(|cursor| cursor.into_inner()),
         }
     }
 }

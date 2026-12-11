@@ -249,7 +249,7 @@ impl<'gc> Class<'gc> {
     /// Create an unlinked class from its name, superclass, and traits.
     pub fn custom_new(
         name: QName<'gc>,
-        super_class: Option<Class<'gc>>,
+        super_class: Option<Self>,
         instance_init: Option<Method<'gc>>,
         traits: Box<[Trait<'gc>]>,
         mc: &Mutation<'gc>,
@@ -261,7 +261,7 @@ impl<'gc> Class<'gc> {
         Class(Gc::new(mc, class))
     }
 
-    pub fn add_application(self, mc: &Mutation<'gc>, param: Option<Class<'gc>>, cls: Class<'gc>) {
+    pub fn add_application(self, mc: &Mutation<'gc>, param: Option<Self>, cls: Self) {
         let write = unlock!(Gc::write(mc, self.0), ClassData, cell);
         write.borrow_mut().applications.insert(param, cls);
     }
@@ -272,9 +272,9 @@ impl<'gc> Class<'gc> {
     /// longer be generic.
     pub fn with_type_param(
         context: &mut UpdateContext<'gc>,
-        this: Class<'gc>,
-        param: Option<Class<'gc>>,
-    ) -> Class<'gc> {
+        this: Self,
+        param: Option<Self>,
+    ) -> Self {
         let mc = context.gc();
 
         let read = Gc::as_ref(this.0).cell.borrow();
@@ -493,7 +493,7 @@ impl<'gc> Class<'gc> {
     pub fn class_from_abc_index(
         unit: TranslationUnit<'gc>,
         class_index: u32,
-        class_class: Class<'gc>,
+        class_class: Self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Self, Error<'gc>> {
         let abc = unit.abc();
@@ -841,7 +841,7 @@ impl<'gc> Class<'gc> {
     pub fn init_vtable_with_interfaces(
         self,
         context: &mut UpdateContext<'gc>,
-        interfaces: Box<[Class<'gc>]>,
+        interfaces: Box<[Self]>,
     ) -> Result<(), VTableInitError> {
         if self.0.traits.get().is_none() {
             panic!(
@@ -884,7 +884,7 @@ impl<'gc> Class<'gc> {
     fn gather_interfaces(
         self,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<Box<[Class<'gc>]>, Error<'gc>> {
+    ) -> Result<Box<[Self]>, Error<'gc>> {
         let mut interfaces = Vec::with_capacity(self.direct_interfaces().len());
         let mut dedup = HashSet::new();
         let mut queue = vec![self];
@@ -913,7 +913,7 @@ impl<'gc> Class<'gc> {
         translation_unit: TranslationUnit<'gc>,
         method: &AbcMethod,
         body: &AbcMethodBody,
-    ) -> Result<Class<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let name = translation_unit.pool_string(method.name, activation)?;
 
         let load_trait = |trait_entry| -> Result<Trait<'gc>, Error<'gc>> {
@@ -949,8 +949,8 @@ impl<'gc> Class<'gc> {
     pub fn for_catch(
         activation: &mut Activation<'_, 'gc>,
         variable_name: QName<'gc>,
-        target_class: Option<Class<'gc>>,
-    ) -> Result<Class<'gc>, Error<'gc>> {
+        target_class: Option<Self>,
+    ) -> Result<Self, Error<'gc>> {
         // Yes, the name of the class is the variable's name
         let mut i_class = ClassData::empty(variable_name);
         i_class.attributes = Cell::new(ClassAttributes::FINAL | ClassAttributes::SEALED);
@@ -972,7 +972,7 @@ impl<'gc> Class<'gc> {
     /// interface we are checking against this class.
     ///
     /// To test if a class *instance* is of a given type, see `Object::is_of_type`.
-    pub fn has_class_in_chain(self, test_class: Class<'gc>) -> bool {
+    pub fn has_class_in_chain(self, test_class: Self) -> bool {
         let mut my_class = Some(self);
 
         while let Some(class) = my_class {
@@ -1027,15 +1027,15 @@ impl<'gc> Class<'gc> {
         unlock!(Gc::write(mc, self.0), ClassData, name).set(name);
     }
 
-    pub fn param(self) -> Option<Option<Class<'gc>>> {
+    pub fn param(self) -> Option<Option<Self>> {
         self.0.param.get()
     }
 
-    pub fn set_param(self, mc: &Mutation<'gc>, param: Option<Option<Class<'gc>>>) {
+    pub fn set_param(self, mc: &Mutation<'gc>, param: Option<Option<Self>>) {
         unlock!(Gc::write(mc, self.0), ClassData, param).set(param);
     }
 
-    pub fn super_class(self) -> Option<Class<'gc>> {
+    pub fn super_class(self) -> Option<Self> {
         self.0.super_class
     }
 
@@ -1077,11 +1077,11 @@ impl<'gc> Class<'gc> {
         self.0.call_handler
     }
 
-    pub fn direct_interfaces(&self) -> &[Class<'gc>] {
+    pub fn direct_interfaces(&self) -> &[Self] {
         &self.0.direct_interfaces
     }
 
-    pub fn all_interfaces(&self) -> &[Class<'gc>] {
+    pub fn all_interfaces(&self) -> &[Self] {
         self.0
             .all_interfaces
             .get()
@@ -1160,7 +1160,7 @@ impl<'gc> Class<'gc> {
         self.0.builtin_type.set(Some(builtin_type));
     }
 
-    pub fn c_class(self) -> Option<Class<'gc>> {
+    pub fn c_class(self) -> Option<Self> {
         if let ClassLink::LinkToClass(c_class) = self.0.linked_class.get() {
             Some(c_class)
         } else {
@@ -1172,7 +1172,7 @@ impl<'gc> Class<'gc> {
         matches!(self.0.linked_class.get(), ClassLink::LinkToInstance(_))
     }
 
-    pub fn i_class(self) -> Option<Class<'gc>> {
+    pub fn i_class(self) -> Option<Self> {
         if let ClassLink::LinkToInstance(i_class) = self.0.linked_class.get() {
             Some(i_class)
         } else {
@@ -1184,7 +1184,7 @@ impl<'gc> Class<'gc> {
         matches!(self.0.linked_class.get(), ClassLink::LinkToClass(_))
     }
 
-    pub fn link_with_c_class(self, mc: &Mutation<'gc>, c_class: Class<'gc>) {
+    pub fn link_with_c_class(self, mc: &Mutation<'gc>, c_class: Self) {
         let i_class = self;
         let i_link = unlock!(Gc::write(mc, i_class.0), ClassData, linked_class);
         let c_link = unlock!(Gc::write(mc, c_class.0), ClassData, linked_class);

@@ -207,8 +207,8 @@ impl<T> From<BoxBounds<T>> for Rectangle<Twips>
 where
     T: Into<Twips> + Add<T, Output = T>,
 {
-    fn from(bounds: BoxBounds<T>) -> Rectangle<Twips> {
-        Rectangle {
+    fn from(bounds: BoxBounds<T>) -> Self {
+        Self {
             x_min: bounds.offset_x.into(),
             x_max: bounds.extent_x.into(),
             y_min: bounds.offset_y.into(),

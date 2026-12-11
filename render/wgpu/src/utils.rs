@@ -260,7 +260,7 @@ pub struct SampleCountMap<T> {
 
 impl<T: Default> Default for SampleCountMap<T> {
     fn default() -> Self {
-        SampleCountMap {
+        Self {
             one: Default::default(),
             two: Default::default(),
             four: Default::default(),

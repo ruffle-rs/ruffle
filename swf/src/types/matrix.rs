@@ -98,7 +98,7 @@ impl Matrix {
         let c = c / -det;
         let d = a / det;
         let (out_tx, out_ty) = ((d * tx - c * ty) / -det, (b * tx - a * ty) / det);
-        *self = Matrix {
+        *self = Self {
             a: Fixed16::from_f32(a),
             b: Fixed16::from_f32(b),
             c: Fixed16::from_f32(c),
@@ -124,7 +124,7 @@ impl ops::Mul for Matrix {
                 .wrapping_add(self.d.mul_int(rhs_ty))
                 .wrapping_add(self.ty.get()),
         );
-        Matrix {
+        Self {
             a: self.a * rhs.a + self.c * rhs.b,
             b: self.b * rhs.a + self.d * rhs.b,
             c: self.a * rhs.c + self.c * rhs.d,
@@ -162,8 +162,8 @@ impl ops::Mul<Point<Twips>> for Matrix {
 
 impl Default for Matrix {
     #[inline]
-    fn default() -> Matrix {
-        Matrix::IDENTITY
+    fn default() -> Self {
+        Self::IDENTITY
     }
 }
 

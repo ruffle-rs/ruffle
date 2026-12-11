@@ -38,10 +38,8 @@ impl ByteArrayError {
     #[inline(never)]
     pub fn to_avm<'gc>(self, activation: &mut Activation<'_, 'gc>) -> Error<'gc> {
         match self {
-            ByteArrayError::EndOfFile => make_error_2030(activation),
-            ByteArrayError::IndexOutOfBounds => {
-                make_error_2006(activation, Error2006Type::RangeError)
-            }
+            Self::EndOfFile => make_error_2030(activation),
+            Self::IndexOutOfBounds => make_error_2006(activation, Error2006Type::RangeError),
         }
     }
 }
@@ -70,8 +68,8 @@ pub struct ByteArrayStorage {
 
 impl ByteArrayStorage {
     /// Create a new ByteArrayStorage
-    pub fn new(context: &mut UpdateContext<'_>) -> ByteArrayStorage {
-        ByteArrayStorage {
+    pub fn new(context: &mut UpdateContext<'_>) -> Self {
+        Self {
             bytes: Vec::new(),
             position: Cell::new(0),
             endian: Endian::Big,
@@ -80,8 +78,8 @@ impl ByteArrayStorage {
     }
 
     /// Create a new ByteArrayStorage using an already existing vector
-    pub fn from_vec(context: &mut UpdateContext<'_>, bytes: Vec<u8>) -> ByteArrayStorage {
-        ByteArrayStorage {
+    pub fn from_vec(context: &mut UpdateContext<'_>, bytes: Vec<u8>) -> Self {
+        Self {
             bytes,
             position: Cell::new(0),
             endian: Endian::Big,

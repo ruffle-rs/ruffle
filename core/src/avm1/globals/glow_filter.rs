@@ -46,12 +46,12 @@ impl GlowFilterData {
 }
 
 impl From<&GlowFilterData> for swf::GlowFilter {
-    fn from(filter: &GlowFilterData) -> swf::GlowFilter {
+    fn from(filter: &GlowFilterData) -> Self {
         let mut flags = GlowFilterFlags::COMPOSITE_SOURCE;
         flags |= GlowFilterFlags::from_passes(filter.quality.get() as u8);
         flags.set(GlowFilterFlags::KNOCKOUT, filter.knockout.get());
         flags.set(GlowFilterFlags::INNER_GLOW, filter.inner.get());
-        swf::GlowFilter {
+        Self {
             color: filter.color.get(),
             blur_x: Fixed16::from_f64(filter.blur_x.get()),
             blur_y: Fixed16::from_f64(filter.blur_y.get()),
@@ -62,7 +62,7 @@ impl From<&GlowFilterData> for swf::GlowFilter {
 }
 
 impl From<swf::GlowFilter> for GlowFilterData {
-    fn from(filter: swf::GlowFilter) -> GlowFilterData {
+    fn from(filter: swf::GlowFilter) -> Self {
         let inner = filter.is_inner();
         let knockout = filter.is_knockout();
         Self {

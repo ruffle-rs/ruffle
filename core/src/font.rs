@@ -101,12 +101,12 @@ pub enum DefaultFont {
 impl DefaultFont {
     pub fn from_name(name: &str) -> Option<Self> {
         Some(match name {
-            "_serif" => DefaultFont::Serif,
-            "_sans" => DefaultFont::Sans,
-            "_typewriter" => DefaultFont::Typewriter,
-            "_ゴシック" => DefaultFont::JapaneseGothic,
-            "_等幅" => DefaultFont::JapaneseGothicMono,
-            "_明朝" => DefaultFont::JapaneseMincho,
+            "_serif" => Self::Serif,
+            "_sans" => Self::Sans,
+            "_typewriter" => Self::Typewriter,
+            "_ゴシック" => Self::JapaneseGothic,
+            "_等幅" => Self::JapaneseGothicMono,
+            "_明朝" => Self::JapaneseMincho,
             _ => return None,
         })
     }
@@ -140,16 +140,16 @@ pub(crate) enum GlyphSource {
 impl GlyphSource {
     pub fn get_by_index(&self, index: usize) -> Option<GlyphRef<'_>> {
         match self {
-            GlyphSource::Memory { glyphs, .. } => glyphs.get(index).map(GlyphRef::Direct),
-            GlyphSource::FontFace { .. } => None, // Unsupported.
-            GlyphSource::ExternalRenderer(_) => None, // Unsupported.
-            GlyphSource::Empty => None,
+            Self::Memory { glyphs, .. } => glyphs.get(index).map(GlyphRef::Direct),
+            Self::FontFace { .. } => None,     // Unsupported.
+            Self::ExternalRenderer(_) => None, // Unsupported.
+            Self::Empty => None,
         }
     }
 
     pub fn get_by_code_point(&self, code_point: char) -> Option<GlyphRef<'_>> {
         match self {
-            GlyphSource::Memory {
+            Self::Memory {
                 glyphs,
                 code_point_to_glyph,
                 ..
@@ -162,28 +162,24 @@ impl GlyphSource {
                     None
                 }
             }
-            GlyphSource::FontFace { face, .. } => face.get_glyph(code_point).map(GlyphRef::Direct),
-            GlyphSource::ExternalRenderer(glyph_source) => {
-                glyph_source.get_by_code_point(code_point)
-            }
-            GlyphSource::Empty => None,
+            Self::FontFace { face, .. } => face.get_glyph(code_point).map(GlyphRef::Direct),
+            Self::ExternalRenderer(glyph_source) => glyph_source.get_by_code_point(code_point),
+            Self::Empty => None,
         }
     }
 
     pub fn has_kerning_info(&self) -> bool {
         match self {
-            GlyphSource::Memory { kerning_pairs, .. } => !kerning_pairs.is_empty(),
-            GlyphSource::FontFace { face, .. } => face.has_kerning_info(),
-            GlyphSource::ExternalRenderer(glyph_source) => {
-                glyph_source.font_renderer().has_kerning_info()
-            }
-            GlyphSource::Empty => false,
+            Self::Memory { kerning_pairs, .. } => !kerning_pairs.is_empty(),
+            Self::FontFace { face, .. } => face.has_kerning_info(),
+            Self::ExternalRenderer(glyph_source) => glyph_source.font_renderer().has_kerning_info(),
+            Self::Empty => false,
         }
     }
 
     pub fn get_kerning_offset(&self, left: char, right: char) -> Twips {
         match self {
-            GlyphSource::Memory { kerning_pairs, .. } => {
+            Self::Memory { kerning_pairs, .. } => {
                 // TODO: Properly handle UTF-16/out-of-bounds code points.
                 let left_code_point = left as u16;
                 let right_code_point = right as u16;
@@ -192,37 +188,31 @@ impl GlyphSource {
                     .cloned()
                     .unwrap_or_default()
             }
-            GlyphSource::FontFace { face, .. } => face.get_kerning_offset(left, right),
-            GlyphSource::ExternalRenderer(glyph_source) => {
-                glyph_source.get_kerning_offset(left, right)
-            }
-            GlyphSource::Empty => Twips::ZERO,
+            Self::FontFace { face, .. } => face.get_kerning_offset(left, right),
+            Self::ExternalRenderer(glyph_source) => glyph_source.get_kerning_offset(left, right),
+            Self::Empty => Twips::ZERO,
         }
     }
 
     pub fn metrics(&self) -> FontMetrics {
         match self {
-            GlyphSource::Memory { metrics, .. } => *metrics,
-            GlyphSource::FontFace { metrics, .. } => *metrics,
-            GlyphSource::ExternalRenderer(glyph_source) => {
-                glyph_source.font_renderer().get_font_metrics()
-            }
-            GlyphSource::Empty => FontMetrics::ZERO,
+            Self::Memory { metrics, .. } => *metrics,
+            Self::FontFace { metrics, .. } => *metrics,
+            Self::ExternalRenderer(glyph_source) => glyph_source.font_renderer().get_font_metrics(),
+            Self::Empty => FontMetrics::ZERO,
         }
     }
 
     pub fn scale(&self) -> f32 {
         match self {
-            GlyphSource::ExternalRenderer(glyph_source) => glyph_source.font_renderer().scale(),
-            GlyphSource::Memory { metrics, .. } | GlyphSource::FontFace { metrics, .. } => {
-                metrics.scale
-            }
-            GlyphSource::Empty => 1.0,
+            Self::ExternalRenderer(glyph_source) => glyph_source.font_renderer().scale(),
+            Self::Memory { metrics, .. } | Self::FontFace { metrics, .. } => metrics.scale,
+            Self::Empty => 1.0,
         }
     }
 
     pub fn sweep_caches(&self) {
-        if let GlyphSource::ExternalRenderer(glyph_source) = self {
+        if let Self::ExternalRenderer(glyph_source) = self {
             glyph_source.sweep_caches(false);
         }
     }
@@ -268,7 +258,7 @@ pub struct FontMetrics {
 
 impl FontMetrics {
     /// Zero metrics, used when e.g. there's no font.
-    pub const ZERO: FontMetrics = Self {
+    pub const ZERO: Self = Self {
         scale: 1.0,
         ascent: 0,
         descent: 0,
@@ -331,7 +321,7 @@ impl<'gc> Font<'gc> {
         data: FontFileData,
         font_index: u32,
         font_type: FontType,
-    ) -> Result<Font<'gc>, ttf_parser::FaceParsingError> {
+    ) -> Result<Self, ttf_parser::FaceParsingError> {
         let face = FontFace::new(data, font_index)?;
         let metrics = face.metrics();
 
@@ -353,7 +343,7 @@ impl<'gc> Font<'gc> {
         tag: swf::Font,
         encoding: &'static swf::Encoding,
         font_type: FontType,
-    ) -> Font<'gc> {
+    ) -> Self {
         let mut code_point_to_glyph = fnv::FnvHashMap::default();
 
         let descriptor = FontDescriptor::from_swf_tag(&tag, encoding);
@@ -428,7 +418,7 @@ impl<'gc> Font<'gc> {
         gc_context: &Mutation<'gc>,
         tag: swf::Font4,
         encoding: &'static swf::Encoding,
-    ) -> Result<Font<'gc>, ttf_parser::FaceParsingError> {
+    ) -> Result<Self, ttf_parser::FaceParsingError> {
         let name = tag.name.to_str_lossy(encoding);
         let descriptor = FontDescriptor::from_parts(&name, tag.is_bold, tag.is_italic);
 
@@ -476,7 +466,7 @@ impl<'gc> Font<'gc> {
         is_bold: bool,
         is_italic: bool,
         font_type: FontType,
-    ) -> Font<'gc> {
+    ) -> Self {
         let descriptor = FontDescriptor::from_parts(name, is_bold, is_italic);
 
         Font(Gc::new(

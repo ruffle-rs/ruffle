@@ -52,14 +52,14 @@ enum NetstreamError {
 }
 
 impl From<DecodeError> for NetstreamError {
-    fn from(err: DecodeError) -> NetstreamError {
-        NetstreamError::DecodeError(err)
+    fn from(err: DecodeError) -> Self {
+        Self::DecodeError(err)
     }
 }
 
 impl From<SubstreamError> for NetstreamError {
-    fn from(err: SubstreamError) -> NetstreamError {
-        NetstreamError::SubstreamError(err)
+    fn from(err: SubstreamError) -> Self {
+        Self::SubstreamError(err)
     }
 }
 

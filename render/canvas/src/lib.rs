@@ -190,7 +190,7 @@ impl BitmapData {
             .dyn_into()
             .expect("get_context method returned something other than a CanvasRenderingContext2d");
         context.put_image_data(&image_data, 0, 0).into_js_result()?;
-        Ok(BitmapData {
+        Ok(Self {
             image_data,
             canvas,
             context,
