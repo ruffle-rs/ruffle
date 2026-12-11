@@ -1,0 +1,10 @@
+Connected: true
+--- Repeated references in top-level array ---
+Elements share identity: true
+First value: repeated
+Second value: repeated
+--- Repeated references in nested object ---
+Properties share identity: true
+Property value: nested
+--- Self-reference in top-level array ---
+Array refers to itself: true

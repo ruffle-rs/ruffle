@@ -1,0 +1,13 @@
+Connected: true
+--- XMLNode Array ---
+Length: 2
+Index 0 is own property: true
+Index 0 is undefined: true
+Index 1 is own property: true
+Index 1 value: after
+--- Explicit Undefined Array ---
+Length: 2
+Index 0 is own property: true
+Index 0 is undefined: true
+Index 1 is own property: true
+Index 1 value: after

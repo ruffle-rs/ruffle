@@ -1,7 +1,10 @@
 //! LocalConnection class
 
 use crate::avm1::activation::Activation;
-use crate::avm1::amf::{deserialize_local_connection_value, serialize_local_connection};
+use crate::avm1::amf::{
+    Amf0ReferenceCache, DeserializationContext, SerializationContext,
+    deserialize_local_connection_value, serialize_arguments_with_shared_references,
+};
 use crate::avm1::error::Error;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{ActivationIdentifier, Avm1, ExecutionReason, NativeObject, Object, Value};
@@ -110,11 +113,14 @@ impl<'gc> LocalConnection<'gc> {
         );
         let mut args = Vec::with_capacity(amf_arguments.len());
         let mut deferred_dates = Vec::new();
-        for arg in amf_arguments.into_iter().rev() {
+        let mut reference_cache = Amf0ReferenceCache::default();
+        for arg in amf_arguments.iter().rev() {
             args.push(deserialize_local_connection_value(
                 &mut activation,
-                &arg,
+                arg,
+                DeserializationContext::LocalConnection,
                 &mut deferred_dates,
+                &mut reference_cache,
             ));
         }
         args.reverse();
@@ -241,10 +247,13 @@ pub fn send<'gc>(
         return Ok(false.into());
     }
 
-    let mut amf_arguments = Vec::with_capacity(args.len() - 2);
-    for arg in &args[2..] {
-        amf_arguments.push(serialize_local_connection(activation, *arg));
-    }
+    let mut serialization_error = None;
+    let amf_arguments = serialize_arguments_with_shared_references(
+        activation,
+        &args[2..],
+        SerializationContext::LocalConnection,
+        &mut serialization_error,
+    )?;
 
     activation.context.local_connections.send(
         &LocalConnections::get_domain(activation.context.root_swf.url()),
@@ -253,6 +262,10 @@ pub fn send<'gc>(
         *method_name,
         amf_arguments,
     );
+
+    if let Some(error) = serialization_error {
+        return Err(error);
+    }
     Ok(true.into())
 }
 

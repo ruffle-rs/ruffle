@@ -1,0 +1,15 @@
+Connected: true
+--- Top-Level Object References ---
+Same object: true
+--- Top-Level Array References ---
+Same array: true
+--- References Across Arguments ---
+Parent child matches separate argument: true
+--- Nested Array References ---
+Nested array properties share identity: true
+Repeated object references in array: true
+Nested array self-reference: true
+--- Typed Object References ---
+Nested typed object references share identity: true
+Top-level typed object references share identity: true
+Typed object marker: typed

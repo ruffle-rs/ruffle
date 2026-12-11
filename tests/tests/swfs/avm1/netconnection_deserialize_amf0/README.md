@@ -20,6 +20,7 @@ child directory name for the other tests:
 - `constructor_probe`
 - `date_constructor_throws`
 - `date_xml_edge_cases`
+- `ecma_array_length`
 - `malformed_xml`
 
 The server reads the response from that child's `localhost` directory.

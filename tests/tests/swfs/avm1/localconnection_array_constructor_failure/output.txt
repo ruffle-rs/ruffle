@@ -1,5 +1,10 @@
 Connected: true
 Original Array constructor: true
 ECMAArray result type: object
+ECMAArray length: 3
+ECMAArray dense object type: object
+ECMAArray dense object marker: dense-object
+ECMAArray dense number: 42
+ECMAArray explicit undefined: true
 StrictArray result type: object
 Restored Array constructor: true
