@@ -151,9 +151,10 @@ fn resolve_multiname_ns<'a>(abc: &'a AbcFile, multiname: &Multiname) -> Cow<'a, 
             &abc.constant_pool.namespaces[namespace.0 as usize - 1]
         }
         Multiname::Multiname { namespace_set, .. } => {
-            if namespace_set.0 == 0 {
-                panic!("Multiname namespace set must not be null");
-            }
+            assert_ne!(
+                namespace_set.0, 0,
+                "Multiname namespace set must not be null"
+            );
 
             let actual_index = namespace_set.0 as usize - 1;
             let ns_set = abc
@@ -396,11 +397,10 @@ fn check_weird_namespace_lookup(abc: &AbcFile) -> Result<(), Box<dyn std::error:
                 {
                     let name =
                         String::from_utf8_lossy(&abc.constant_pool.strings[name.0 as usize - 1]);
-                    if name == "AS3" {
-                        panic!(
-                            r#"Found getlex of "AS3" in method body. Make sure you have `namespace AS3 = "http://adobe.com/AS3/2006/builtin";` in your `package` block"#
-                        );
-                    }
+                    assert_ne!(
+                        name, "AS3",
+                        r#"Found getlex of "AS3" in method body. Make sure you have `namespace AS3 = "http://adobe.com/AS3/2006/builtin";` in your `package` block"#
+                    )
                 }
             }
         }

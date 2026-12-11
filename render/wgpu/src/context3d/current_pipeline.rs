@@ -534,10 +534,12 @@ impl CurrentPipeline {
                 // However, the total size of the bindings can be at most the total
                 // amount of data per vertex. Verify that here
                 let data_bytes_per_vertex = (data.buffer.data_32_per_vertex * 4) as u64;
-                if data.total_size > data_bytes_per_vertex as usize {
-                    panic!("Total size of bound vertex attributes {:?} exceeds data_bytes_per_vertex {:?}", data.total_size,
-                    data_bytes_per_vertex);
-                }
+                assert!(
+                    data.total_size <= data_bytes_per_vertex as usize,
+                    "Total size of bound vertex attributes {:?} exceeds data_bytes_per_vertex {:?}",
+                    data.total_size,
+                    data_bytes_per_vertex
+                );
 
                 let attrs = &data.attrs;
                 Some(wgpu::VertexBufferLayout {

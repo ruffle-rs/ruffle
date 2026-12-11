@@ -1074,9 +1074,10 @@ impl RenderBackend for WebGlRenderBackend {
         commands: CommandList,
         cache_entries: Vec<BitmapCacheEntry>,
     ) {
-        if !cache_entries.is_empty() {
-            panic!("Bitmap caching is unavailable on the webgl backend");
-        }
+        assert!(
+            cache_entries.is_empty(),
+            "Bitmap caching is unavailable on the webgl backend"
+        );
         self.begin_frame(clear);
         commands.execute(self);
         self.end_frame();

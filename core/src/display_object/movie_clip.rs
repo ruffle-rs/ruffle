@@ -1334,9 +1334,10 @@ impl<'gc> MovieClip<'gc> {
         all_event_flags: ClipEventFlag,
         event_handlers: Box<[ClipEventHandler]>,
     ) {
-        if self.0.clip_event_handlers.get().is_some() {
-            panic!("Clip event handlers already initialized");
-        }
+        assert!(
+            self.0.clip_event_handlers.get().is_none(),
+            "Clip event handlers already initialized"
+        );
 
         self.0.clip_event_handlers.get_or_init(|| event_handlers);
         self.0.clip_event_flags.set(all_event_flags);
