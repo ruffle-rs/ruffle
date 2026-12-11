@@ -38,7 +38,8 @@ impl<'a> Reader<'a> {
     pub fn read(&mut self) -> Result<AbcFile> {
         let minor_version = self.read_u16()?;
         let major_version = self.read_u16()?;
-        let constant_pool = self.read_constant_pool()?;
+        let constant_pool =
+            self.read_constant_pool(AbcFile::version_has_floats(major_version, minor_version))?;
 
         let mut methods = self.read_vec_with_len(Self::read_method)?;
         let metadata = self.read_vec_with_len(Self::read_metadata_entry)?;
@@ -184,7 +185,7 @@ impl<'a> Reader<'a> {
         })
     }
 
-    fn read_constant_pool(&mut self) -> Result<ConstantPool> {
+    fn read_constant_pool(&mut self, has_floats: bool) -> Result<ConstantPool> {
         fn read_vec_with_len_sub_1<'a, T>(
             this: &mut Reader<'a>,
             read_elem: impl FnMut(&mut Reader<'a>) -> Result<T>,
@@ -197,6 +198,11 @@ impl<'a> Reader<'a> {
             ints: read_vec_with_len_sub_1(self, Self::read_i32)?,
             uints: read_vec_with_len_sub_1(self, Self::read_u30)?,
             doubles: read_vec_with_len_sub_1(self, |this| this.read_f64().map_err(Into::into))?,
+            floats: if has_floats {
+                read_vec_with_len_sub_1(self, |this| this.read_f32().map_err(Into::into))?
+            } else {
+                Vec::new()
+            },
             strings: read_vec_with_len_sub_1(self, Self::read_string)?,
             namespaces: read_vec_with_len_sub_1(self, Self::read_namespace)?,
             namespace_sets: read_vec_with_len_sub_1(self, Self::read_namespace_set)?,
@@ -836,6 +842,48 @@ pub mod tests {
                 extra: 300,
             }
         );
+    }
+
+    #[test]
+    fn test_round_trip_float_pool() {
+        use crate::avm2::write::Writer;
+
+        // ABC 47.16 with nothing but two floats (2.25 and 1.5) in the pool that
+        // follows the doubles; everything else is empty.
+        #[rustfmt::skip]
+        let bytes = [
+            16, 0, 47, 0,
+            0, 0, 0,
+            3, 0x00, 0x00, 0x10, 0x40, 0x00, 0x00, 0xc0, 0x3f,
+            0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+        ];
+        let parsed = Reader::new(&bytes).read().unwrap();
+        assert_eq!(parsed.constant_pool.floats, [2.25, 1.5]);
+
+        let mut out = vec![];
+        Writer::new(&mut out).write(parsed).unwrap();
+        assert_eq!(out, bytes);
+    }
+
+    #[test]
+    fn test_no_float_pool_before_47_16() {
+        use crate::avm2::write::Writer;
+
+        // ABC 47.15: the strings pool follows the doubles directly.
+        #[rustfmt::skip]
+        let bytes = [
+            15, 0, 47, 0,
+            0, 0, 0,
+            0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+        ];
+        let parsed = Reader::new(&bytes).read().unwrap();
+        assert!(parsed.constant_pool.floats.is_empty());
+
+        let mut out = vec![];
+        Writer::new(&mut out).write(parsed).unwrap();
+        assert_eq!(out, bytes);
     }
 
     #[test]
