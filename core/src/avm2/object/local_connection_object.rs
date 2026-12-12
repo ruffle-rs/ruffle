@@ -83,7 +83,9 @@ impl<'gc> LocalConnectionObject<'gc> {
             return false;
         }
 
+        let gc = activation.gc();
         let connection_handle = activation.context.local_connections.connect(
+            gc,
             &LocalConnections::get_domain(activation.context.root_swf.url()),
             (activation.domain(), self),
             &name,
