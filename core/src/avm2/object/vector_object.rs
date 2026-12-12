@@ -5,7 +5,7 @@ use crate::avm2::activation::Activation;
 use crate::avm2::error::{Error, ReferenceErrorCode, make_error_1125, make_reference_error};
 use crate::avm2::index::ArrayIndex;
 use crate::avm2::object::script_object::ScriptObjectData;
-use crate::avm2::object::{ClassObject, Object, TObject};
+use crate::avm2::object::{ClassObject, Object, TObject, index_after};
 use crate::avm2::value::Value;
 use crate::avm2::vector::VectorStorage;
 use crate::string::WStr;
@@ -14,6 +14,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::{Collect, Gc, GcWeak, Mutation, lock::RefLock};
 use ruffle_common::utils::HasPrefixField;
 use std::cell::{Ref, RefMut};
+use std::num::NonZeroU32;
 
 /// A class instance allocator that allocates Vector objects.
 pub fn vector_allocator<'gc>(
@@ -297,26 +298,23 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
-        if last_index < self.0.vector.borrow().length() as u32 {
-            Ok(last_index.saturating_add(1))
-        } else {
-            Ok(0)
-        }
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
+        let length = self.0.vector.borrow().length();
+
+        Ok(index_after(last_index).filter(|next| next.get() as usize <= length))
     }
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        let index = index.get();
+
         if self.0.vector.borrow().length() as u32 >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            Ok((index - 1).into())
         } else {
             Ok(Value::Null)
         }

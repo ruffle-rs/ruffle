@@ -10,6 +10,7 @@ use crate::string::AvmString;
 use core::fmt;
 use gc_arena::{Collect, Gc, GcWeak, Mutation};
 use ruffle_common::utils::HasPrefixField;
+use std::num::NonZeroU32;
 
 /// A class instance allocator that allocates Dictionary objects.
 pub fn dictionary_allocator<'gc>(
@@ -94,13 +95,13 @@ impl<'gc> TObject<'gc> for DictionaryObject<'gc> {
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         Ok(*self
             .base()
             .values()
-            .value_at(index as usize)
+            .value_at(index.get() as usize)
             .unwrap_or(&Value::Undefined))
     }
 }

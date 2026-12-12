@@ -27,21 +27,23 @@ fn object_to_index_map<'gc>(
     obj: &Object<'gc>,
 ) -> Result<IndexMap<String, String>, Error<'gc>> {
     let mut map = IndexMap::new();
-    let mut last_index = obj.get_next_enumerant(0, activation)?;
-    while last_index != 0 {
-        let name = obj
-            .get_enumerant_name(last_index, activation)?
-            .coerce_to_string(activation)?;
-        let value = obj
-            .get_enumerant_value(last_index, activation)?
+
+    obj.for_each_enumerant(activation, |activation, name, value| {
+        let name = name
             .coerce_to_string(activation)?
             .to_utf8_lossy()
             .to_string();
 
-        let name = name.to_utf8_lossy().to_string();
+        let value = value
+            .coerce_to_string(activation)?
+            .to_utf8_lossy()
+            .to_string();
+
         map.insert(name, value);
-        last_index = obj.get_next_enumerant(last_index, activation)?;
-    }
+
+        Ok(())
+    })?;
+
     Ok(map)
 }
 

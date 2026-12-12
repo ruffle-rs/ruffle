@@ -14,6 +14,8 @@ use ruffle_macros::istr;
 use serde::Serialize;
 use serde_json::{Map as JsonObject, Value as JsonValue};
 use std::borrow::Cow;
+use std::iter;
+use std::num::NonZeroU32;
 use std::ops::Deref;
 
 fn deserialize_json_inner<'gc>(
@@ -190,12 +192,12 @@ impl<'gc> AvmSerializer<'gc> {
                     );
                 }
             }
-            for i in 1.. {
-                match obj.get_enumerant_name(i, activation)? {
+            for index in iter::successors(Some(NonZeroU32::MIN), |index| index.checked_add(1)) {
+                match obj.get_enumerant_name(index, activation)? {
                     Value::Null => break,
                     name_val => {
                         let name = name_val.coerce_to_string(activation)?;
-                        let value = obj.get_enumerant_value(i, activation)?;
+                        let value = obj.get_enumerant_value(index, activation)?;
                         let mapped = self.map_value(activation, || name, value)?;
                         if !skip_value(mapped) {
                             js_obj.insert(
