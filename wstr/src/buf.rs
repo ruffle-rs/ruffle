@@ -292,40 +292,12 @@ impl WString {
     where
         F: FnOnce(&mut Units<Vec<u8>, Vec<u16>>) -> R,
     {
-        struct Guard<'a> {
-            source: &'a mut WString,
-            buffer: ManuallyDrop<Units<Vec<u8>, Vec<u16>>>,
-        }
+        // Leave an empty string behind, so that `self` stays valid if `f` or
+        // `from_buf` panics.
+        let mut buffer = mem::take(self).into_buf();
+        let result = f(&mut buffer);
+        *self = WString::from_buf(buffer);
 
-        impl<'a> Guard<'a> {
-            fn init(source: &'a mut WString) -> Self {
-                let buffer = unsafe { source.steal_buf() };
-                Self { source, buffer }
-            }
-
-            fn commit(mut self) {
-                // SAFETY: we disable the Drop impl, so we can put the ManuallyDrop'd buffer back
-                unsafe {
-                    let buffer = ManuallyDrop::take(&mut self.buffer);
-                    core::ptr::write(self.source, WString::from_buf(buffer));
-                    mem::forget(self);
-                }
-            }
-        }
-
-        impl Drop for Guard<'_> {
-            fn drop(&mut self) {
-                // SAFETY: something has gone wrong, replace the buffer with an empty one and drop it.
-                unsafe {
-                    core::ptr::write(self.source, WString::new());
-                    ManuallyDrop::drop(&mut self.buffer);
-                }
-            }
-        }
-
-        let mut guard = Guard::init(self);
-        let result = f(&mut guard.buffer);
-        guard.commit();
         result
     }
 
