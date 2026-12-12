@@ -307,9 +307,12 @@ impl<'gc> Context3DObject<'gc> {
                 // FIXME - The Stage3D should not be scaled
                 // when resizing the player window.
                 let mut transform = context.transform_stack.transform();
-                transform.matrix *= Matrix::translate(
-                    Twips::from_pixels(self.stage3d().x()),
-                    Twips::from_pixels(self.stage3d().y()),
+                transform.matrix = transform.matrix.multiply(
+                    &Matrix::translate(
+                        Twips::from_pixels(self.stage3d().x()),
+                        Twips::from_pixels(self.stage3d().y()),
+                    )
+                    .into(),
                 );
 
                 context.commands.render_stage3d(handle, transform);

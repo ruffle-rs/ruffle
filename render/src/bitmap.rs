@@ -94,6 +94,7 @@ impl FromWStr for PixelSnapping {
 
 impl PixelSnapping {
     pub fn apply(&self, matrix: &mut Matrix) {
+        // TODO: Should we support matrix:Matrix3D?
         match self {
             PixelSnapping::Always => {
                 matrix.tx = Twips::from_pixels(matrix.tx.to_pixels().round());

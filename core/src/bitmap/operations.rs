@@ -1385,8 +1385,11 @@ pub fn draw<'gc>(
     clip_rect: Option<Rectangle<Twips>>,
     quality: StageQuality,
 ) -> Result<(), BitmapDataDrawError> {
+    // The argument to Bitmap.draw should have noly 2D matrix.
+    let matrix = transform.matrix.to_matrix2d();
+
     // Calculate the maximum potential area that this draw call will affect
-    let bounds = transform.matrix * source.bounds();
+    let bounds = matrix * source.bounds();
     let mut dirty_region = PixelRegion::from(bounds);
     dirty_region.clamp(target.width(), target.height());
     if dirty_region.width() == 0 || dirty_region.height() == 0 {
@@ -1406,15 +1409,15 @@ pub fn draw<'gc>(
         }
 
         if (blend_mode == BlendMode::Normal || blend_mode == BlendMode::Layer)
-            && transform.matrix.a == 1.0
-            && transform.matrix.b == 0.0
-            && transform.matrix.c == 0.0
-            && transform.matrix.d == 1.0
+            && matrix.a == 1.0
+            && matrix.b == 0.0
+            && matrix.c == 0.0
+            && matrix.d == 1.0
         {
             let mut source_region = PixelRegion::for_whole_size(source.width(), source.height());
             let mut dest_region = PixelRegion::for_whole_size(target.width(), target.height());
-            let tx = transform.matrix.tx.to_pixels().floor() as i32;
-            let ty = transform.matrix.ty.to_pixels().floor() as i32;
+            let tx = matrix.tx.to_pixels().floor() as i32;
+            let ty = matrix.ty.to_pixels().floor() as i32;
 
             let (cx, cy, cw, ch) = if let Some(clip_rect) = &clip_rect {
                 (
