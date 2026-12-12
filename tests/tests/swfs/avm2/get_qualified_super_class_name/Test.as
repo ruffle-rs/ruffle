@@ -1,5 +1,6 @@
 package {
     import com.very.long.namespace.example;
+    import end_with_dollar.Child$;
     import flash.display.Sprite;
     import flash.utils.ByteArray;
 
@@ -23,6 +24,8 @@ package {
                 trace(currentFunction(null));
                 trace(currentFunction(undefined));
                 trace(currentFunction(478));
+                trace(currentFunction(Child$));
+                trace(currentFunction(new Child$()));
             }
         }
     }
