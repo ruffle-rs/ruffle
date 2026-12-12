@@ -8,7 +8,9 @@ use std::ptr;
 use std::rc::Rc;
 
 use crate::decoder::VideoDecoder;
-use crate::decoder::openh264_sys::{self, ISVCDecoder, OpenH264, videoFormatI420};
+use crate::decoder::openh264_sys::{
+    self, ISVCDecoder, ISVCDecoder__bindgen_vtable as DecoderVtable, OpenH264, videoFormatI420,
+};
 
 use ruffle_render::bitmap::BitmapFormat;
 use ruffle_video::error::Error;
@@ -201,6 +203,27 @@ impl OpenH264Codec {
     }
 }
 
+/// Zero-initialized decoding output information, like
+/// `memset(&sDstBufInfo, 0, sizeof(SBufferInfo));` in OpenH264's codec_api.h.
+impl Default for openh264_sys::SBufferInfo {
+    fn default() -> Self {
+        Self {
+            iBufferStatus: 0,
+            uiInBsTimeStamp: 0,
+            uiOutYuvTimeStamp: 0,
+            UsrData: openh264_sys::TagBufferInfo__bindgen_ty_1 {
+                sSystemBuffer: openh264_sys::SSysMEMBuffer {
+                    iWidth: 0,
+                    iHeight: 0,
+                    iFormat: 0,
+                    iStride: [0; 2],
+                },
+            },
+            pDst: [ptr::null_mut(); 3],
+        }
+    }
+}
+
 /// H264 video decoder.
 pub struct H264Decoder {
     /// How many bytes are used to store the length of the NALU (1, 2, 3, or 4).
@@ -219,37 +242,100 @@ struct OpenH264Data {
 }
 
 impl H264Decoder {
-    pub fn new(h264: &OpenH264Codec) -> Self {
-        let openh264 = h264.openh264.clone();
+    pub fn new(h264: &OpenH264Codec) -> Result<Self, Error> {
         let mut decoder: *mut ISVCDecoder = ptr::null_mut();
-        unsafe {
-            openh264.WelsCreateDecoder(&mut decoder);
+        // SAFETY: `WelsCreateDecoder` writes the new decoder through its
+        // `ppDecoder` argument (codec_api.h), and `&mut decoder` points to a
+        // live local `*mut ISVCDecoder`.
+        let ret = unsafe { h264.openh264.WelsCreateDecoder(&mut decoder) };
 
-            let decoder_vtbl = (*decoder).as_ref().unwrap();
-
-            let mut dec_param: openh264_sys::SDecodingParam = std::mem::zeroed();
-            dec_param.sVideoProperty.eVideoBsType = openh264_sys::VIDEO_BITSTREAM_AVC;
-
-            (decoder_vtbl.Initialize.unwrap())(decoder, &dec_param);
-
-            Self {
-                length_size: 0,
-                openh264,
-                decoder,
-                scratch: Vec::new(),
-            }
+        if ret != 0 {
+            return Err(Error::DecoderError(
+                format!("Creating the decoder failed with status code: {ret}").into(),
+            ));
         }
+
+        // SAFETY: `WelsCreateDecoder` returned 0, which codec_api.h documents
+        // as success, so `decoder` points to the created decoder object, and
+        // `h264` keeps the library loaded for as long as this function runs.
+        let vtable = unsafe { decoder_vtable(decoder) };
+
+        let dec_param = openh264_sys::SDecodingParam {
+            pFileNameRestructed: ptr::null_mut(),
+            uiCpuLoad: 0,
+            uiTargetDqLayer: 0,
+            eEcActiveIdc: openh264_sys::ERROR_CON_DISABLE,
+            bParseOnly: false,
+            sVideoProperty: openh264_sys::SVideoProperty {
+                size: 0,
+                eVideoBsType: openh264_sys::VIDEO_BITSTREAM_AVC,
+            },
+        };
+
+        // SAFETY: `Initialize` takes the decoder created by
+        // `WelsCreateDecoder` and a pointer to an `SDecodingParam`
+        // (codec_api.h); `dec_param` is fully initialized above.
+        let ret = unsafe { (vtable.ISVCDecoder_Initialize)(decoder, &dec_param) };
+
+        if ret != 0 {
+            // SAFETY: `decoder` was created by `WelsCreateDecoder` and isn't
+            // used after this call. No `H264Decoder` owns it yet, so `Drop`
+            // won't destroy it again.
+            unsafe { h264.openh264.WelsDestroyDecoder(decoder) };
+
+            return Err(Error::DecoderError(
+                format!("Initializing the decoder failed with status code: {ret}").into(),
+            ));
+        }
+
+        Ok(Self {
+            length_size: 0,
+            openh264: h264.openh264.clone(),
+            decoder,
+            scratch: Vec::new(),
+        })
     }
+
+    /// Returns the vtable of `self.decoder`.
+    fn vtable(&self) -> &DecoderVtable {
+        // SAFETY: `self.decoder` points to the decoder object created in
+        // `new`, which is only destroyed when `self` is dropped, and
+        // `self.openh264` keeps the library loaded for as long as `self`
+        // lives.
+        unsafe { decoder_vtable(self.decoder) }
+    }
+}
+
+/// Returns the vtable of an OpenH264 decoder object.
+///
+/// OpenH264 implements the decoder as `CWelsDecoder`, a C++ class that
+/// overrides all of the pure virtual methods of `ISVCDecoder`, so none of the
+/// entries in the vtable is null.
+///
+/// # Safety
+///
+/// The caller guarantees that `decoder` points to a decoder object created by
+/// `WelsCreateDecoder` and not yet destroyed, and that the library stays
+/// loaded for `'a`.
+unsafe fn decoder_vtable<'a>(decoder: *mut ISVCDecoder) -> &'a DecoderVtable {
+    // SAFETY: The caller guarantees that `decoder` points to a live decoder
+    // object.
+    let vtable = unsafe { (*decoder).vtable_ };
+
+    // SAFETY: The decoder object's vtable is read-only and belongs to the
+    // library, which the caller guarantees stays loaded for `'a`.
+    unsafe { &*vtable }
 }
 
 impl Drop for H264Decoder {
     fn drop(&mut self) {
-        unsafe {
-            let decoder_vtbl = (*self.decoder).as_ref().unwrap();
+        // SAFETY: `self.decoder` was created by `WelsCreateDecoder` and
+        // initialized in `new`, and isn't used after this.
+        unsafe { (self.vtable().ISVCDecoder_Uninitialize)(self.decoder) };
 
-            (decoder_vtbl.Uninitialize.unwrap())(self.decoder);
-            self.openh264.WelsDestroyDecoder(self.decoder);
-        }
+        // SAFETY: `self.decoder` was created by `WelsCreateDecoder`, has
+        // been uninitialized above, and isn't used after this.
+        unsafe { self.openh264.WelsDestroyDecoder(self.decoder) };
     }
 }
 
@@ -267,8 +353,6 @@ impl VideoDecoder for H264Decoder {
             // configuration_data[5]: 3 reserved bits | number of SPSs
 
             self.length_size = (configuration_data[4] & 0b0000_0011) + 1;
-
-            let decoder_vtbl = (*self.decoder).as_ref().unwrap();
 
             //input: encoded bitstream start position; should include start code prefix
             self.scratch.clear();
@@ -302,12 +386,12 @@ impl VideoDecoder for H264Decoder {
 
             //output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = openh264_sys::SBufferInfo::default();
 
-            let _ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(
+            let _ret = (self.vtable().ISVCDecoder_DecodeFrameNoDelay)(
                 self.decoder,
-                buffer.as_mut_ptr(),
-                buffer.len() as c_int,
+                self.scratch.as_mut_ptr(),
+                self.scratch.len() as c_int,
                 output.as_mut_ptr(),
                 &mut dest_buf_info as *mut openh264_sys::SBufferInfo,
             );
@@ -336,9 +420,8 @@ impl VideoDecoder for H264Decoder {
         callback: &mut dyn FnMut(DecodedFrame<'_>),
     ) -> Result<(), Error> {
         assert!(self.length_size > 0, "Decoder not configured");
-        unsafe {
-            let decoder_vtbl = (*self.decoder).as_ref().unwrap();
 
+        unsafe {
             // input: encoded bitstream start position; should include start code prefix
             // converting from AVCC (file-like) to Annex B (stream-like) format
             // Thankfully the start code emulation prevention is there in both.
@@ -362,12 +445,12 @@ impl VideoDecoder for H264Decoder {
 
             // output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = openh264_sys::SBufferInfo::default();
 
-            let ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(
+            let ret = (self.vtable().ISVCDecoder_DecodeFrameNoDelay)(
                 self.decoder,
-                buffer.as_mut_ptr(),
-                buffer.len() as c_int,
+                self.scratch.as_mut_ptr(),
+                self.scratch.len() as c_int,
                 output.as_mut_ptr(),
                 &mut dest_buf_info as *mut openh264_sys::SBufferInfo,
             );
