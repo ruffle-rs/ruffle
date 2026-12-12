@@ -9,6 +9,7 @@ use crate::avm2::error::{
 };
 use crate::avm2::filters::FilterAvm2Ext;
 use crate::avm2::function::FunctionArgs;
+use crate::avm2::globals::array::resolve_array_hole;
 use crate::avm2::globals::flash::display::display_object::object_to_rectangle;
 use crate::avm2::globals::flash::geom::transform::object_to_color_transform;
 use crate::avm2::globals::flash::geom::transform::object_to_matrix;
@@ -29,7 +30,6 @@ use crate::bitmap::is_size_valid;
 use crate::bitmap::operations::{self, EncodeOptions};
 use crate::character::{Character, CompressedBitmap};
 use crate::ecma_conversions::round_to_even;
-use crate::string::AvmString;
 use crate::swf::BlendMode;
 use image::ImageError;
 use ruffle_render::bitmap::PixelRegion;
@@ -1220,33 +1220,32 @@ pub fn palette_map<'gc>(
         let dest_point = get_point_x_y(activation, dest_point)?;
 
         let mut get_channel = |index: usize, shift: usize| -> Result<[u32; 256], Error<'gc>> {
-            let arg = args.try_get_object(index);
-            let mut array = [0_u32; 256];
-            for (i, item) in array.iter_mut().enumerate() {
-                *item = if let Some(arg) = arg {
-                    let length = arg.as_array_storage().map_or(0, |array| array.length());
-                    let element = arg.as_array_storage().and_then(|array| array.get(i));
+            let Some(arg) = args.try_get_object(index) else {
+                // This is an "identity mapping", fulfilling the part of the spec that
+                // says that channels which have no array provided are simply copied.
+                return Ok(std::array::from_fn(|i| (i << shift) as u32));
+            };
 
-                    // Holes are looked up on the prototype chain, but values
-                    // past the end of the array map to 0.
-                    let value = if i >= length {
-                        Value::Undefined
-                    } else if let Some(element) = element {
-                        element
-                    } else {
-                        let key = AvmString::new_utf8(activation.gc(), i.to_string());
+            let array_object = arg
+                .as_array_object()
+                .expect("paletteMap arrays are typed as Array");
 
-                        Value::from(arg).get_public_property(key, activation)?
-                    };
+            // Entries are only read up to the length the array has when this
+            // channel starts, even if converting an entry makes the array longer.
+            let length = array_object.storage().length();
+            let mut channel = [0_u32; 256];
 
-                    value.coerce_to_u32(activation)?
-                } else {
-                    // This is an "identity mapping", fulfilling the part of the spec that
-                    // says that channels which have no array provided are simply copied.
-                    (i << shift) as u32
-                }
+            for (i, item) in channel.iter_mut().enumerate().take(length) {
+                // Converting an entry can run valueOf(), which may change the
+                // array, so each entry is read right before it's converted.
+                // Entries removed by shortening the array count as holes.
+                let element = array_object.storage().get(i);
+                let value = resolve_array_hole(activation, arg, i, element)?;
+
+                *item = value.coerce_to_u32(activation)?;
             }
-            Ok(array)
+
+            Ok(channel)
         };
 
         let red_array = get_channel(3, 16)?;
