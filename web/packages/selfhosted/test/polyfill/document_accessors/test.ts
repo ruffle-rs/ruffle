@@ -256,7 +256,8 @@ describe("Document accessor", () => {
             const nativeCollection = namedDocument[
                 nativeCollectionName
             ] as HTMLCollectionOf<HTMLElement>;
-            const nativeCollectionByName = nativeCollection as unknown as Record<string, unknown>;
+            const nativeCollectionByName =
+                nativeCollection as unknown as Record<string, unknown>;
             const nativeCollectionNamedSetResult = Reflect.set(
                 nativeCollectionByName,
                 nativeCollectionFirst.id,
@@ -344,9 +345,11 @@ describe("Document accessor", () => {
             ) as HTMLEmbedElement;
             nativeOwnPropertyEmbed.name = nativeOwnPropertyName;
             container.appendChild(nativeOwnPropertyEmbed);
-            const nativeDocumentOverridesOwnProperty = namedDocument[nativeOwnPropertyName] === nativeOwnPropertyEmbed;
+            const nativeDocumentOverridesOwnProperty =
+                namedDocument[nativeOwnPropertyName] === nativeOwnPropertyEmbed;
             nativeOwnPropertyEmbed.remove();
-            const nativeOwnPropertyRestored = namedDocument[nativeOwnPropertyName] === nativeOwnPropertyValue;
+            const nativeOwnPropertyRestored =
+                namedDocument[nativeOwnPropertyName] === nativeOwnPropertyValue;
             Reflect.deleteProperty(document, nativeOwnPropertyName);
 
             const nativeOverrideName = "nativeOverrideBaseline";
@@ -588,7 +591,8 @@ describe("Document accessor", () => {
                 nativeImageIdOnlyValue === nativeImageIdOnly;
             nativeImageIdOnly.remove();
             await new Promise<void>((resolve) => setTimeout(resolve, 0));
-            const nativeImageIdOnlyAccessorAfterRemoval = namedDocument["nativeImageIdOnly"] === nativeImageIdOnlyEmbed;
+            const nativeImageIdOnlyAccessorAfterRemoval =
+                namedDocument["nativeImageIdOnly"] === nativeImageIdOnlyEmbed;
             nativeImageIdOnlyEmbed.remove();
 
             const nativeEmbed = document.createElement("embed");
@@ -836,11 +840,6 @@ describe("Document accessor", () => {
             };
         });
 
-        console.log(
-            "[document named access native behavior]",
-            JSON.stringify(results.nativeBehavior),
-        );
-
         expect(results.orderBefore).to.deep.equal(["emb1", "emb2"]);
         expect(results.namedPropertyEmb1).to.equal("emb1");
         expect(results.namedPropertyPresent).to.equal(true);
@@ -916,13 +915,13 @@ describe("Document accessor", () => {
         expect(results.numericExpandoSetSucceeded).to.equal(
             results.nativeBehavior.numericSetResult,
         );
-        expect(results.numericExpandoValue).to.equal(
+        expect(results.numericExpandoValue ?? null).to.equal(
             results.nativeBehavior.numericValueAfterSet,
         );
         expect(results.numericDefineResult).to.equal(
             results.nativeBehavior.numericDefineResult,
         );
-        expect(results.numericDefinedExpandoValue).to.equal(
+        expect(results.numericDefinedExpandoValue ?? null).to.equal(
             results.nativeBehavior.numericValueAfterDefine,
         );
         expect(results.numericExpandoDeleteSucceeded).to.equal(
