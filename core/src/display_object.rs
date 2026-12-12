@@ -980,9 +980,14 @@ pub fn render_base<'gc>(
         context.transform_stack.push(&transform);
     }
 
+    // An object with a blend mode is drawn as a group: its children are put
+    // together first, and the color transform it is drawn with (its alpha,
+    // most of the time) is applied to the result. Children that overlap
+    // don't show through each other the way they do without a blend mode.
     let blend_mode = this.blend_mode();
     let original_commands = if blend_mode != ExtendedBlendMode::Normal {
-        Some(std::mem::take(&mut context.commands))
+        let color_transform = context.transform_stack.push_without_color_transform();
+        Some((std::mem::take(&mut context.commands), color_transform))
     } else {
         None
     };
@@ -1161,7 +1166,8 @@ pub fn render_base<'gc>(
         );
     }
 
-    if let Some(original_commands) = original_commands {
+    if let Some((original_commands, color_transform)) = original_commands {
+        context.transform_stack.pop();
         let sub_commands = std::mem::replace(&mut context.commands, original_commands);
         // If there's nothing to draw, throw away the blend entirely.
         if !sub_commands.is_empty() {
@@ -1177,7 +1183,9 @@ pub fn render_base<'gc>(
             } else {
                 RenderBlendMode::Builtin(blend_mode.try_into().unwrap())
             };
-            context.commands.blend(sub_commands, render_blend_mode);
+            context
+                .commands
+                .blend(sub_commands, render_blend_mode, color_transform);
         }
     }
 
