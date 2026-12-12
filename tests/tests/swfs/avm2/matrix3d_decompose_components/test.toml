@@ -13,7 +13,7 @@ swf_version = 15
 output_path = "output.unix.txt"
 player_options.platform = "linux"
 
+# Flash Player for Windows' results, which Ruffle matches on every host.
 [subtests.windows]
 output_path = "output.windows.txt"
-# Ruffle doesn't match Flash Player for Windows here.
-known_failure = true
+player_options.platform = "windows"
