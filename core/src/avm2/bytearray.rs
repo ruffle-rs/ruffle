@@ -11,10 +11,12 @@ use std::cmp;
 use std::io::prelude::*;
 use std::io::{self, SeekFrom};
 
-#[derive(Clone, Collect, Debug, Copy, PartialEq, Eq)]
+#[derive(Clone, Collect, Debug, Copy, PartialEq, Eq, Avm2Enum)]
 #[collect(no_drop)]
 pub enum Endian {
+    #[avm2_variant("bigEndian")]
     Big,
+    #[avm2_variant("littleEndian")]
     Little,
 }
 
