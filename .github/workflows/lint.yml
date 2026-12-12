@@ -13,7 +13,7 @@ concurrency:
 jobs:
   editorconfig:
     name: EditorConfig
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       VERSION: "v3.3.0"
       OS: "linux"
