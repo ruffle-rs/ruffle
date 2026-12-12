@@ -1291,22 +1291,14 @@ impl CommandHandler for WebGlRenderBackend {
         };
 
         let mut matrix = transform.matrix;
-        pixel_snapping.apply(&mut matrix);
+        if let ruffle_render::transform::TransformMatrix::Matrix2D(matrix2d) = &mut matrix {
+            pixel_snapping.apply(matrix2d);
+        }
         // Scale the quad to the region's dimensions.
-        matrix *= Matrix::scale(region.width() as f32, region.height() as f32);
+        matrix =
+            matrix.multiply(&Matrix::scale(region.width() as f32, region.height() as f32).into());
 
-        let world_matrix = [
-            [matrix.a, matrix.b, 0.0, 0.0],
-            [matrix.c, matrix.d, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [
-                matrix.tx.to_pixels() as f32,
-                matrix.ty.to_pixels() as f32,
-                0.0,
-                1.0,
-            ],
-        ];
-
+        let world_matrix = bytemuck::cast(matrix.to_matrix3d().raw_data);
         let mult_color = transform.color_transform.mult_rgba_normalized();
         let add_color = transform.color_transform.add_rgba_normalized();
 
@@ -1367,17 +1359,7 @@ impl CommandHandler for WebGlRenderBackend {
     }
 
     fn render_shape(&mut self, shape: ShapeHandle, transform: Transform) {
-        let world_matrix = [
-            [transform.matrix.a, transform.matrix.b, 0.0, 0.0],
-            [transform.matrix.c, transform.matrix.d, 0.0, 0.0],
-            [0.0, 0.0, 1.0, 0.0],
-            [
-                transform.matrix.tx.to_pixels() as f32,
-                transform.matrix.ty.to_pixels() as f32,
-                0.0,
-                1.0,
-            ],
-        ];
+        let world_matrix = bytemuck::cast(transform.matrix.to_matrix3d().raw_data);
 
         let mult_color = transform.color_transform.mult_rgba_normalized();
         let add_color = transform.color_transform.add_rgba_normalized();

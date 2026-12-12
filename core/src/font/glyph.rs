@@ -205,7 +205,7 @@ impl Glyph {
                 };
 
                 context.transform_stack.push(&Transform {
-                    matrix: Matrix::translate(atlas_glyph.tx(), atlas_glyph.ty()),
+                    matrix: Matrix::translate(atlas_glyph.tx(), atlas_glyph.ty()).into(),
                     ..Default::default()
                 });
 

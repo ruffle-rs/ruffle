@@ -1,6 +1,7 @@
 use crate::avm1::{
     ActivationIdentifier as Avm1ActivationIdentifier, Object as Avm1Object, Value as Avm1Value,
 };
+use crate::avm2::object::Matrix3DObject;
 use crate::avm2::{
     Activation as Avm2Activation, Avm2, Error as Avm2Error, LoaderInfoObject,
     Multiname as Avm2Multiname, Object as Avm2Object, StageObject as Avm2StageObject, TObject as _,
@@ -18,6 +19,7 @@ use gc_arena::lock::Lock;
 use gc_arena::{Collect, Gc, Mutation};
 use ruffle_macros::{enum_trait_object, istr};
 use ruffle_render::matrix::Matrix;
+use ruffle_render::matrix3d::Matrix3D;
 use ruffle_render::perspective_projection::PerspectiveProjection;
 use ruffle_render::pixel_bender::PixelBenderShaderHandle;
 use ruffle_render::transform::{Transform, TransformStack};
@@ -271,7 +273,9 @@ pub struct DisplayObjectBase<'gc> {
     matrix: Cell<Matrix>,
     color_transform: Cell<ColorTransform>,
     perspective_projection: Cell<Option<PerspectiveProjection>>,
-    tz: Cell<f64>,
+    // When matrix3d is None, the matrix(2d) is used.
+    // Otherwise, matrix3d is used for transform.
+    matrix3d: Lock<Option<Matrix3DObject<'gc>>>,
 
     // Cached transform properties `_xscale`, `_yscale`, `_rotation`.
     // These are expensive to calculate, so they will be calculated and cached
@@ -348,7 +352,7 @@ impl Default for DisplayObjectBase<'_> {
             matrix: Default::default(),
             color_transform: Default::default(),
             perspective_projection: Default::default(),
-            tz: Cell::new(0.0),
+            matrix3d: Lock::new(None),
             rotation: Cell::new(Degrees::from_radians(0.0)),
             scale_x: Cell::new(Percent::from_unit(1.0)),
             scale_y: Cell::new(Percent::from_unit(1.0)),
@@ -403,13 +407,16 @@ impl<'gc> DisplayObjectBase<'gc> {
     fn transform(&self, apply_matrix: bool) -> Transform {
         Transform {
             matrix: if apply_matrix {
-                self.matrix.get()
+                if let Some(matrix3d) = self.matrix3d() {
+                    matrix3d.matrix().into()
+                } else {
+                    self.matrix().into()
+                }
             } else {
-                Matrix::IDENTITY
+                Matrix::IDENTITY.into()
             },
             color_transform: self.color_transform.get(),
             perspective_projection: self.perspective_projection.get(),
-            tz: self.tz.get(),
         }
     }
 
@@ -420,6 +427,15 @@ impl<'gc> DisplayObjectBase<'gc> {
     pub fn set_matrix(&self, matrix: Matrix) {
         self.matrix.set(matrix);
         self.set_scale_rotation_cached(false);
+    }
+
+    pub fn matrix3d(&self) -> Option<Matrix3DObject<'gc>> {
+        self.matrix3d.get()
+    }
+
+    pub fn set_matrix3d(this: &Write<Self>, matrix3d: Option<Matrix3DObject<'gc>>) {
+        unlock!(this, Self, matrix3d).set(matrix3d);
+        this.set_scale_rotation_cached(false);
     }
 
     pub fn color_transform(&self) -> ColorTransform {
@@ -443,40 +459,73 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     fn x(&self) -> Twips {
-        self.matrix.get().tx
+        if let Some(matobj) = self.matrix3d.get() {
+            Twips::from_pixels(matobj.matrix().tx() as f64)
+        } else {
+            self.matrix.get().tx
+        }
     }
 
     fn set_x(&self, x: Twips) -> bool {
-        let mut matrix = self.matrix.get();
-        let changed = matrix.tx != x;
-        matrix.tx = x;
-        self.matrix.set(matrix);
-        self.set_transformed_by_script(true);
-        changed
+        if let Some(matobj) = self.matrix3d.get() {
+            let mut matrix3d = matobj.matrix_mut();
+            let changed = Twips::from_pixels(matrix3d.tx() as f64) != x;
+            matrix3d.set_tx(x.to_pixels() as f32);
+            self.set_transformed_by_script(true);
+            changed
+        } else {
+            let mut matrix = self.matrix.get();
+            let changed = matrix.tx != x;
+            matrix.tx = x;
+            self.matrix.set(matrix);
+            self.set_transformed_by_script(true);
+            changed
+        }
     }
 
     fn y(&self) -> Twips {
-        self.matrix.get().ty
+        if let Some(matobj) = self.matrix3d.get() {
+            Twips::from_pixels(matobj.matrix().ty() as f64)
+        } else {
+            self.matrix.get().ty
+        }
     }
 
     fn set_y(&self, y: Twips) -> bool {
-        let mut matrix = self.matrix.get();
-        let changed = matrix.ty != y;
-        matrix.ty = y;
-        self.matrix.set(matrix);
-        self.set_transformed_by_script(true);
-        changed
+        if let Some(matobj) = self.matrix3d.get() {
+            let mut matrix = matobj.matrix_mut();
+            let changed = Twips::from_pixels(matrix.ty() as f64) != y;
+            matrix.set_ty(y.to_pixels() as f32);
+            self.set_transformed_by_script(true);
+            changed
+        } else {
+            let mut matrix = self.matrix.get();
+            let changed = matrix.ty != y;
+            matrix.ty = y;
+            self.matrix.set(matrix);
+            self.set_transformed_by_script(true);
+            changed
+        }
     }
 
     fn z(&self) -> f64 {
-        self.tz.get()
+        if let Some(matobj) = self.matrix3d.get() {
+            matobj.matrix().tz() as f64
+        } else {
+            0.0
+        }
     }
 
     fn set_z(&self, tz: f64) -> bool {
-        let changed = self.tz.get() != tz;
-        self.set_transformed_by_script(true);
-        self.tz.set(tz);
-        changed
+        if let Some(matobj) = self.matrix3d.get() {
+            let mut matrix = matobj.matrix_mut();
+            let changed = matrix.tz() as f64 != tz;
+            matrix.set_tz(tz as f32);
+            self.set_transformed_by_script(true);
+            changed
+        } else {
+            unreachable!("Matrix3DObject should be assigned before setting z");
+        }
     }
 
     /// Caches the scale and rotation factors for this display object, if necessary.
@@ -919,14 +968,6 @@ impl<'gc> DisplayObjectBase<'gc> {
     fn set_meta_data(this: &Write<Self>, value: Avm2Object<'gc>) {
         unlock!(this, Self, meta_data).set(Some(value));
     }
-
-    pub fn has_matrix3d_stub(&self) -> bool {
-        self.contains_flag(DisplayObjectFlags::HAS_MATRIX3D_STUB)
-    }
-
-    pub fn set_has_matrix3d_stub(&self, value: bool) {
-        self.set_flag(DisplayObjectFlags::HAS_MATRIX3D_STUB, value)
-    }
 }
 
 /// Indicates which kind of bounds should be returned by `self_bounds`.
@@ -970,6 +1011,45 @@ pub fn render_base<'gc>(
     context: &mut RenderContext<'_, 'gc>,
     options: RenderOptions,
 ) {
+    fn cache_prepare_matrix(
+        base_matrix: ruffle_render::transform::TransformMatrix,
+        view_matrix: Matrix,
+    ) -> Matrix {
+        // TODO: confirm 4 cases: This DO is_3d x base_matrix is_3d.
+        match base_matrix {
+            ruffle_render::transform::TransformMatrix::Matrix2D(matrix) => {
+                // Cache the bitmap without tx/ty translations.
+                Matrix {
+                    tx: Twips::ZERO,
+                    ty: Twips::ZERO,
+                    ..matrix
+                }
+            }
+            ruffle_render::transform::TransformMatrix::Matrix3D(_) => {
+                // Cache the bitmap with scaling only.
+                Matrix::scale(view_matrix.a, view_matrix.d)
+            }
+        }
+    }
+    fn cache_draw_matrix(
+        base_matrix: &ruffle_render::transform::TransformMatrix,
+        view_matrix: Matrix,
+    ) -> ruffle_render::transform::TransformMatrix {
+        // TODO: confirm 4 cases: This DO is_3d x base_matrix is_3d.
+        match base_matrix {
+            ruffle_render::transform::TransformMatrix::Matrix2D(matrix) => {
+                Matrix::translate(matrix.tx, matrix.ty).into()
+            }
+            ruffle_render::transform::TransformMatrix::Matrix3D(matrix3d) => matrix3d
+                .multiply(&Matrix3D::scale(
+                    1.0 / view_matrix.a,
+                    1.0 / view_matrix.d,
+                    1.0,
+                ))
+                .into(),
+        }
+    }
+
     if options.skip_masks && this.maskee().is_some() {
         // Skip rendering masks (unless we are rendering one explicitly).
         return;
@@ -990,8 +1070,12 @@ pub fn render_base<'gc>(
     let cache_info = if context.use_bitmap_cache && this.is_bitmap_cached() {
         let mut cache_info: Option<DrawCacheInfo> = None;
         let base_transform = context.transform_stack.transform();
+        let cache_prepare_matrix = cache_prepare_matrix(
+            context.transform_stack.transform().matrix,
+            context.stage.view_matrix(),
+        );
         let bounds: Rectangle<Twips> = this.render_bounds_with_transform(
-            &base_transform.matrix,
+            &cache_prepare_matrix,
             false, // we want to do the filter growth for this object ourselves, to know the offsets
             &context.stage.view_matrix(),
         );
@@ -1025,10 +1109,10 @@ pub fn render_base<'gc>(
                     y_max: filter_rect.y_max.to_pixels().ceil() as i32,
                 };
                 let draw_offset = Point::new(filter_rect.x_min, filter_rect.y_min);
-                if cache.is_dirty(&base_transform.matrix, width, height) {
+                if cache.is_dirty(&cache_prepare_matrix, width, height) {
                     cache.update(
                         context.renderer,
-                        base_transform.matrix,
+                        cache_prepare_matrix,
                         width,
                         height,
                         filter_rect.width() as u32,
@@ -1076,22 +1160,34 @@ pub fn render_base<'gc>(
         // In order to render an object to a texture, we need to draw its entire bounds.
         // Calculate the offset from tx/ty in order to accommodate any drawings that extend the bounds
         // negatively
-        let offset_x = cache_info.bounds.x_min - cache_info.base_transform.matrix.tx
-            + Twips::from_pixels_i32(cache_info.draw_offset.x);
-        let offset_y = cache_info.bounds.y_min - cache_info.base_transform.matrix.ty
-            + Twips::from_pixels_i32(cache_info.draw_offset.y);
+        let offset_x = cache_info.bounds.x_min + Twips::from_pixels_i32(cache_info.draw_offset.x);
+        let offset_y = cache_info.bounds.y_min + Twips::from_pixels_i32(cache_info.draw_offset.y);
 
         if cache_info.dirty {
             let mut transform_stack = TransformStack::new();
             transform_stack.push(&Transform {
                 color_transform: Default::default(),
-                matrix: Matrix {
-                    tx: -offset_x,
-                    ty: -offset_y,
-                    ..cache_info.base_transform.matrix
+                matrix: match &cache_info.base_transform.matrix {
+                    // Draw into the cache with the full a/b/c/d, only translating by the offset.
+                    ruffle_render::transform::TransformMatrix::Matrix2D(matrix) => Matrix {
+                        tx: -offset_x,
+                        ty: -offset_y,
+                        ..*matrix
+                    }
+                    .into(),
+                    ruffle_render::transform::TransformMatrix::Matrix3D(_) => {
+                        // The cache holds the unrotated content at screen scale;
+                        // the 3D matrix is applied when the cache is drawn.
+                        let view_matrix = context.stage.view_matrix();
+                        Matrix {
+                            tx: -offset_x,
+                            ty: -offset_y,
+                            ..Matrix::scale(view_matrix.a, view_matrix.d)
+                        }
+                        .into()
+                    }
                 },
                 perspective_projection: cache_info.base_transform.perspective_projection,
-                tz: Default::default(),
             });
             let mut offscreen_context = RenderContext {
                 renderer: context.renderer,
@@ -1124,14 +1220,13 @@ pub fn render_base<'gc>(
                 context.commands.render_bitmap(
                     cache_info.bitmap.handle,
                     Transform {
-                        matrix: Matrix {
-                            tx: context.transform_stack.transform().matrix.tx + offset_x,
-                            ty: context.transform_stack.transform().matrix.ty + offset_y,
-                            ..Default::default()
-                        },
+                        matrix: cache_draw_matrix(
+                            &context.transform_stack.transform().matrix,
+                            context.stage.view_matrix(),
+                        )
+                        .multiply(&Matrix::translate(offset_x, offset_y).into()),
                         color_transform: cache_info.base_transform.color_transform,
                         perspective_projection: cache_info.base_transform.perspective_projection,
-                        tz: cache_info.base_transform.tz,
                     },
                     true,
                     PixelSnapping::Always, // cacheAsBitmap forces pixel snapping
@@ -1145,7 +1240,7 @@ pub fn render_base<'gc>(
             // This is intended for use with cacheAsBitmap, but can be set for non-cached objects too
             // It wants the entire bounding box to be cleared before any draws happen
             let bounds: Rectangle<Twips> = this.render_bounds_with_transform(
-                &context.transform_stack.transform().matrix,
+                &context.transform_stack.transform().matrix.to_matrix2d(),
                 true,
                 &context.stage.view_matrix(),
             );
@@ -1203,11 +1298,13 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
         // The matrix we use for actually drawing a rectangle for cropping purposes
         // Note that we do *not* apply the translation yet
         Some(
-            cur_transform.matrix
-                * Matrix::scale(
+            cur_transform.matrix.multiply(
+                &Matrix::scale(
                     rect.width().to_pixels() as f32,
                     rect.height().to_pixels() as f32,
-                ),
+                )
+                .into(),
+            ),
         )
     } else {
         None
@@ -1216,10 +1313,9 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
     if let Some(rect) = this.scroll_rect() {
         // Translate everything that we render (including DisplayObject.mask)
         context.transform_stack.push(&Transform {
-            matrix: Matrix::translate(-rect.x_min, -rect.y_min),
+            matrix: Matrix::translate(-rect.x_min, -rect.y_min).into(),
             color_transform: Default::default(),
             perspective_projection: None,
-            tz: 0.0,
         });
     }
 
@@ -1227,9 +1323,11 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
     let mut mask_transform = ruffle_render::transform::Transform::default();
     if let RenderMask::Stencil(m) | RenderMask::Alpha(m) = mask {
         if options.apply_transform {
-            mask_transform.matrix = this.global_to_local_matrix().unwrap_or_default();
+            mask_transform.matrix = this.global_to_local_matrix().unwrap_or_default().into();
         }
-        mask_transform.matrix *= m.local_to_global_matrix();
+        mask_transform.matrix = mask_transform
+            .matrix
+            .multiply(&m.local_to_global_matrix().into());
     }
     if let RenderMask::Stencil(m) = mask {
         context.commands.push_mask();
@@ -1250,10 +1348,12 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
     // with 'DisplayObject.mask'. We will end up rendering content that
     // lies in the intersection of the scroll rect and DisplayObject.mask,
     // which is exactly the behavior that we want.
-    if let Some(rect_mat) = scroll_rect_matrix {
+    if let Some(rect_mat) = scroll_rect_matrix.clone() {
         context.commands.push_mask();
         // The color doesn't matter, as this is a mask.
-        context.commands.draw_rect(Color::WHITE, rect_mat);
+        context
+            .commands
+            .draw_rect(Color::WHITE, rect_mat.to_matrix2d()); // FIXME: Do we need support 3D?
         context.commands.activate_mask();
     }
 
@@ -1282,11 +1382,13 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
         draw(context);
     }
 
-    if let Some(rect_mat) = scroll_rect_matrix {
+    if let Some(rect_mat) = scroll_rect_matrix.clone() {
         // Draw the rectangle again after deactivating the mask,
         // to reset the stencil buffer.
         context.commands.deactivate_mask();
-        context.commands.draw_rect(Color::WHITE, rect_mat);
+        context
+            .commands
+            .draw_rect(Color::WHITE, rect_mat.to_matrix2d());
         context.commands.pop_mask();
     }
 
@@ -1491,6 +1593,13 @@ pub trait TDisplayObject<'gc>:
     /// It is the callers responsibility to do so.
     fn set_matrix(self, matrix: Matrix) {
         self.base().set_matrix(matrix);
+    }
+
+    /// Sets the matrix3d of this object.
+    /// This does NOT invalidate the cache, as it's often used with other operations.
+    /// It is the callers responsibility to do so.
+    fn set_matrix3d(self, mc: &Mutation<'gc>, matrix: Option<Matrix3DObject<'gc>>) {
+        DisplayObjectBase::set_matrix3d(Gc::write(mc, self.base()), matrix);
     }
 
     /// Sets the color transform of this object.
