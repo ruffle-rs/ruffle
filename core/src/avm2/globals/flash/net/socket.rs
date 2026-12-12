@@ -3,7 +3,7 @@ use crate::avm2::error::{make_error_2002, make_error_2003, make_error_2008, make
 use crate::avm2::function::FunctionArgs;
 pub use crate::avm2::object::socket_allocator;
 use crate::avm2::parameters::ParametersExt;
-use crate::avm2::{Activation, Error, Value};
+use crate::avm2::{Activation, Avm2StrRepresentable, Error, Value};
 use crate::config::NetworkingAccessMode;
 use crate::context::UpdateContext;
 use crate::string::AvmString;
@@ -12,7 +12,6 @@ use encoding_rs::UTF_8;
 use flash_lso::amf0::read::AMF0Decoder;
 use flash_lso::amf3::read::AMF3Decoder;
 use flash_lso::types::{AMFVersion, Element};
-use ruffle_macros::istr;
 
 macro_rules! assert_socket_open {
     ($activation:expr, $socket:expr) => {
@@ -128,10 +127,7 @@ pub fn get_endian<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(socket) = this.as_socket() {
-        return Ok(match socket.endian() {
-            Endian::Big => istr!("bigEndian").into(),
-            Endian::Little => istr!("littleEndian").into(),
-        });
+        return Ok(socket.endian().as_avm2_str(activation).into());
     }
 
     Ok(Value::Undefined)
@@ -146,13 +142,11 @@ pub fn set_endian<'gc>(
 
     if let Some(socket) = this.as_socket() {
         let endian = args.get_string(activation, 0);
-        if &endian == b"bigEndian" {
-            socket.set_endian(Endian::Big);
-        } else if &endian == b"littleEndian" {
-            socket.set_endian(Endian::Little);
-        } else {
+        let Some(endian) = Endian::from_avm2_str(&endian) else {
             return Err(make_error_2008(activation, "endian"));
-        }
+        };
+
+        socket.set_endian(endian);
     }
 
     Ok(Value::Undefined)
