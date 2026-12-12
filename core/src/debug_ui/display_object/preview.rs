@@ -88,7 +88,8 @@ impl RenderedPreview {
                 d: scale as f32,
                 tx: Twips::from_pixels(-bounds.x_min.to_pixels() * scale),
                 ty: Twips::from_pixels(-bounds.y_min.to_pixels() * scale),
-            },
+            }
+            .into(),
             ..Default::default()
         };
 

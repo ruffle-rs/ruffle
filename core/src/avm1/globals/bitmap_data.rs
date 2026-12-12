@@ -18,7 +18,7 @@ use crate::display_object::DisplayObject;
 use crate::swf::{BlendMode, Rectangle};
 use num_traits::ToPrimitive;
 use ruffle_macros::istr;
-use ruffle_render::transform::Transform;
+use ruffle_render::transform::{Transform, TransformMatrix};
 
 const PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "width" => property(width);
@@ -568,7 +568,7 @@ fn draw<'gc>(
         bitmap_data,
         source,
         Transform {
-            matrix,
+            matrix: TransformMatrix::Matrix2D(matrix),
             color_transform,
             perspective_projection: None,
             tz: 0.0,

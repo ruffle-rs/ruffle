@@ -147,7 +147,7 @@ impl<'gc> TDisplayObject<'gc> for Text<'gc> {
 
         let shared = self.0.shared.get();
         context.transform_stack.push(&Transform {
-            matrix: shared.text_transform,
+            matrix: shared.text_transform.into(),
             ..Default::default()
         });
 
@@ -160,12 +160,13 @@ impl<'gc> TDisplayObject<'gc> for Text<'gc> {
         let mut font_id = 0;
         let mut height = Twips::ZERO;
         let mut transform: Transform = Default::default();
+        let mut matrix = Matrix::default();
         for block in &shared.text_blocks {
             if let Some(x) = block.x_offset {
-                transform.matrix.tx = x;
+                matrix.tx = x;
             }
             if let Some(y) = block.y_offset {
-                transform.matrix.ty = y;
+                matrix.ty = y;
             }
             color = block.color.unwrap_or(color);
             font_id = block.font_id.unwrap_or(font_id);
@@ -177,8 +178,10 @@ impl<'gc> TDisplayObject<'gc> for Text<'gc> {
                 .get_font(font_id)
             {
                 let scale = (height.get() as f32) / font.scale();
-                transform.matrix.a = scale;
-                transform.matrix.d = scale;
+                matrix.a = scale;
+                matrix.d = scale;
+
+                transform.matrix = matrix.into();
                 transform.color_transform.set_mult_color(color);
                 for c in &block.glyphs {
                     if let Some(glyph) = font.get_glyph(c.index as usize) {
@@ -188,7 +191,8 @@ impl<'gc> TDisplayObject<'gc> for Text<'gc> {
                             context.transform_stack.pop();
                         }
 
-                        transform.matrix.tx += Twips::new(c.advance);
+                        matrix.tx += Twips::new(c.advance);
+                        transform.matrix = matrix.into();
                     }
                 }
             }

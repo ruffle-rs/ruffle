@@ -2,6 +2,7 @@ use crate::font::glyph::GlyphRef;
 use crate::font::{Font, FontMetrics, FontType, Glyph};
 use crate::html::TextSpan;
 use crate::string::WStr;
+use ruffle_render::matrix::Matrix;
 use ruffle_render::transform::Transform;
 use swf::Twips;
 
@@ -109,7 +110,7 @@ pub trait FontLike<'gc> {
         let kerning_enabled =
             self.has_kerning_info() && (self.font_type().is_device() || params.kerning);
 
-        let mut x = Twips::ZERO;
+        let mut matrix = Matrix::default();
         while let Some((pos, c)) = char_indices.next() {
             if let Some(resolution) = self.resolve_glyph(c) {
                 let glyph = resolution.glyph;
@@ -136,23 +137,29 @@ pub trait FontLike<'gc> {
                     Twips::new((advance.get() as f32 * scale) as i32) + params.letter_spacing
                 };
 
-                transform.matrix.a = scale;
-                transform.matrix.d = scale;
-                transform.matrix.ty = if glyph.rendered_at_baseline() {
+                matrix.a = scale;
+                matrix.d = scale;
+                matrix.ty = if glyph.rendered_at_baseline() {
                     baseline
                 } else {
                     Twips::ZERO
                 };
-
-                glyph_func(pos, &transform, glyph, twips_advance, x);
+                transform.matrix = matrix.into();
+                glyph_func(pos, &transform, glyph, twips_advance, matrix.tx);
 
                 // Step horizontally.
-                transform.matrix.tx += twips_advance;
-                x += twips_advance;
+                matrix.tx += twips_advance;
+                transform.matrix = matrix.into();
             } else {
                 // No glyph, zero advance.  This makes it possible to use this method for purposes
                 // other than rendering the font, e.g. measurement, iterating over characters.
-                glyph_func(pos, &transform, Glyph::empty(c).as_ref(), Twips::ZERO, x);
+                glyph_func(
+                    pos,
+                    &transform,
+                    Glyph::empty(c).as_ref(),
+                    Twips::ZERO,
+                    matrix.tx,
+                );
             }
         }
     }

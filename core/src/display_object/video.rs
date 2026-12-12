@@ -567,9 +567,12 @@ impl<'gc> TDisplayObject<'gc> for Video<'gc> {
         if let Some(bitmap) = decoded_frame {
             // The actual decoded frames might be different in size than the declared
             // bounds of the VideoStream tag, so a final scale adjustment has to be done.
-            transform.matrix *= Matrix::scale(
-                bounds.width().to_pixels() as f32 / bitmap.width as f32,
-                bounds.height().to_pixels() as f32 / bitmap.height as f32,
+            transform.matrix = transform.matrix.multiply(
+                &Matrix::scale(
+                    bounds.width().to_pixels() as f32 / bitmap.width as f32,
+                    bounds.height().to_pixels() as f32 / bitmap.height as f32,
+                )
+                .into(),
             );
 
             let region = bitmap.full_region();

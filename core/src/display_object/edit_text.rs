@@ -1212,7 +1212,7 @@ impl<'gc> EditText<'gc> {
 
         let transform = context.transform_stack.transform();
         let color = &transform.color_transform * color;
-        let selection_box = transform.matrix
+        let selection_box = transform.matrix.to_matrix2d() // TODO: Do we need 3D support for selection box?
             * Matrix::create_box(
                 width.to_pixels() as f32,
                 height.to_pixels() as f32,
@@ -1258,7 +1258,7 @@ impl<'gc> EditText<'gc> {
         }
 
         context.transform_stack.push(&Transform {
-            matrix: Matrix::translate(origin.x(), origin.y()),
+            matrix: Matrix::translate(origin.x(), origin.y()).into(),
             ..Default::default()
         });
 
@@ -1314,7 +1314,7 @@ impl<'gc> EditText<'gc> {
                                 PlayerRuntime::FlashPlayer => ColorTransform::IDENTITY,
                             };
                             context.transform_stack.push(&Transform {
-                                matrix: transform.matrix,
+                                matrix: transform.matrix.clone(),
                                 color_transform,
                                 perspective_projection: transform.perspective_projection,
                                 tz: transform.tz,
@@ -1368,7 +1368,8 @@ impl<'gc> EditText<'gc> {
         color: Color,
         render_state: &mut EditTextRenderState,
     ) {
-        let mut caret = context.transform_stack.transform().matrix
+        // TODO: Do we need 3D support for caret?
+        let mut caret = context.transform_stack.transform().matrix.to_matrix2d()
             * Matrix::create_box_with_rotation(
                 1.0,
                 height.to_pixels() as f32,
@@ -1394,7 +1395,8 @@ impl<'gc> EditText<'gc> {
         y: Twips,
         color: Color,
     ) {
-        let mut underline = context.transform_stack.transform().matrix
+        // TODO: Do we need 3D support for underline?
+        let mut underline = context.transform_stack.transform().matrix.to_matrix2d()
             * Matrix::create_box_with_rotation(width.to_pixels() as f32, 1.0, 0.0, Twips::ZERO, y);
 
         let pixel_snapping = EditTextPixelSnapping::new(context.stage.quality());
@@ -2699,8 +2701,11 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
             return;
         }
 
-        fn is_transform_positive_scale_only(context: &mut RenderContext) -> bool {
-            let Matrix { a, b, c, d, .. } = context.transform_stack.transform().matrix;
+        // TODO: Do we need to care 3D here for device font rendering?
+        let transform_matrix = context.transform_stack.transform().matrix.to_matrix2d();
+
+        fn is_transform_positive_scale_only(matrix: Matrix) -> bool {
+            let Matrix { a, b, c, d, .. } = matrix;
             // Flash does allow small shear. The following value is higher than
             // expected due to the fact that the final calculated shear differs
             // between Flash and Ruffle, and using a precise value would hide
@@ -2711,7 +2716,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
 
         // EditText is not rendered if device font is used
         // and if it's rotated, sheared, or reflected.
-        if self.is_device_font() && !is_transform_positive_scale_only(context) {
+        if self.is_device_font() && !is_transform_positive_scale_only(transform_matrix) {
             return;
         }
 
@@ -2751,14 +2756,13 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
         let mask_bounds = self.0.bounds.get().grow_x(-Self::GUTTER);
         let mask = Matrix::create_box_from_rectangle(&mask_bounds);
 
-        context.commands.draw_rect(
-            Color::WHITE,
-            context.transform_stack.transform().matrix * mask,
-        );
+        context
+            .commands
+            .draw_rect(Color::WHITE, transform_matrix * mask);
         context.commands.activate_mask();
 
         context.transform_stack.push(&Transform {
-            matrix: self.layout_to_local_matrix(),
+            matrix: self.layout_to_local_matrix().into(),
             ..Default::default()
         });
 
@@ -2774,10 +2778,9 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
         context.transform_stack.pop();
 
         context.commands.deactivate_mask();
-        context.commands.draw_rect(
-            Color::WHITE,
-            context.transform_stack.transform().matrix * mask,
-        );
+        context
+            .commands
+            .draw_rect(Color::WHITE, transform_matrix * mask);
         context.commands.pop_mask();
 
         if let Some(draw_caret_command) = render_state.draw_caret_command {
@@ -2864,7 +2867,7 @@ impl<'gc> EditText<'gc> {
         border_color: Option<Color>,
     ) {
         let transform = context.transform_stack.transform();
-        let bounds = transform.matrix * bounds;
+        let bounds = transform.matrix.to_matrix2d() * bounds; // TODO: Do we need 3D support here?
 
         let width_twips = bounds.width().round_to_pixel_ties_even();
         let height_twips = bounds.height().round_to_pixel_ties_even();
@@ -2956,8 +2959,9 @@ impl<'gc> EditText<'gc> {
         let width = bounds.width().to_pixels() as f32;
         let height = bounds.height().to_pixels() as f32;
 
-        let mut text_box =
-            transform.matrix * Matrix::create_box(width, height, bounds.x_min, bounds.y_min);
+        // TODO: Do we need 3D support here?
+        let mut text_box = transform.matrix.to_matrix2d()
+            * Matrix::create_box(width, height, bounds.x_min, bounds.y_min);
         pixel_snapping.apply(&mut text_box);
 
         if let Some(background_color) = background_color {

@@ -248,7 +248,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
         match blend_type {
             BlendType::Trivial(blend_mode) => {
                 let transform = Transform {
-                    matrix: Matrix::scale(target.width() as f32, target.height() as f32),
+                    matrix: Matrix::scale(target.width() as f32, target.height() as f32).into(),
                     tz: 0.0,
                     color_transform: Default::default(),
                     perspective_projection: None,
@@ -322,8 +322,12 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
     ) {
         let texture = as_texture(&bitmap);
 
-        pixel_snapping.apply(&mut transform.matrix);
-        transform.matrix *= Matrix::scale(region.width() as f32, region.height() as f32);
+        if let ruffle_render::transform::TransformMatrix::Matrix2D(matrix) = &mut transform.matrix {
+            pixel_snapping.apply(matrix);
+        }
+        transform.matrix = transform
+            .matrix
+            .multiply(&Matrix::scale(region.width() as f32, region.height() as f32).into());
 
         let binds = texture.bind_group(
             false,
@@ -385,9 +389,12 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
     fn render_stage3d(&mut self, bitmap: BitmapHandle, mut transform: Transform) {
         {
             let texture = as_texture(&bitmap);
-            transform.matrix *= Matrix::scale(
-                texture.texture.width() as f32,
-                texture.texture.height() as f32,
+            transform.matrix = transform.matrix.multiply(
+                &Matrix::scale(
+                    texture.texture.width() as f32,
+                    texture.texture.height() as f32,
+                )
+                .into(),
             );
         }
         let texture = as_texture(&bitmap);
@@ -471,7 +478,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
     fn draw_rect(&mut self, color: Color, matrix: Matrix) {
         self.add_to_current(
             &Transform {
-                matrix,
+                matrix: matrix.into(),
                 tz: 0.0,
                 color_transform: ColorTransform::multiply_from(color),
                 perspective_projection: None,
@@ -492,7 +499,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             matrix.ty += Twips::HALF_PX;
             self.add_to_current(
                 &Transform {
-                    matrix,
+                    matrix: matrix.into(),
                     tz: 0.0,
                     color_transform: ColorTransform::multiply_from(color),
                     perspective_projection: None,
@@ -514,7 +521,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             matrix.ty += Twips::HALF_PX;
             self.add_to_current(
                 &Transform {
-                    matrix,
+                    matrix: matrix.into(),
                     tz: 0.0,
                     color_transform: ColorTransform::multiply_from(color),
                     perspective_projection: None,
@@ -614,7 +621,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
 
         self.add_to_current(
             &Transform {
-                matrix,
+                matrix: matrix.into(),
                 tz: 0.0,
                 color_transform: Default::default(),
                 perspective_projection: None,
