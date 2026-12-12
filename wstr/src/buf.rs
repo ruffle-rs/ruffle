@@ -68,7 +68,7 @@ impl WString {
         };
 
         // SAFETY: The caller guarantees that `len` is at most `WStr::MAX_LEN`.
-        let meta = unsafe { ptr::WStrMetadata::new(len, is_wide) };
+        let meta = unsafe { WStrMetadata::new(len, is_wide) };
 
         // The caller guarantees that `cap` is at most `WStr::MAX_LEN`, so it
         // fits in a `u32`.
@@ -350,7 +350,7 @@ impl WString {
     /// Truncates this `WString`, removing all contents.
     #[inline]
     pub fn clear(&mut self) {
-        self.meta = ptr::WStrMetadata::new32(0, self.meta.is_wide());
+        self.meta = WStrMetadata::new32(0, self.meta.is_wide());
     }
 
     /// Appends a UTF-16 code unit to `self`.

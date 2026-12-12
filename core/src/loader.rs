@@ -2448,7 +2448,7 @@ fn broadcast_avm1_file_event<'gc>(
     event: AvmString<'gc>,
     activation: &mut Activation<'_, 'gc>,
 ) -> Result<bool, crate::avm1::Error<'gc>> {
-    crate::avm1::globals::object::broadcast_internal(target, &[target.into()], event, activation)
+    broadcast_internal(target, &[target.into()], event, activation)
 }
 
 /// Display a dialog allowing a user to select a file from an AVM1 scope.

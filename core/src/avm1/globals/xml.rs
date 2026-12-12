@@ -332,7 +332,7 @@ pub(crate) fn from_amf0<'gc>(activation: &mut Activation<'_, 'gc>, content: &str
     // The constructor reads ignoreWhite from stored properties, so it does
     // not invoke virtual accessors installed on XML.prototype. AMF0 treats
     // constructor errors as an undefined value.
-    self::constructor(activation, object, &[content]).unwrap_or(Value::Undefined)
+    constructor(activation, object, &[content]).unwrap_or(Value::Undefined)
 }
 
 /// XML (document) constructor
