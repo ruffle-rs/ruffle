@@ -2654,6 +2654,193 @@ type DocumentNamedAccessGetter = () =>
 const documentNamedAccessElements = new Map<string, Set<HTMLElement>>();
 const documentNamedAccessNames = new WeakMap<HTMLElement, Set<string>>();
 const documentNamedAccessGetters = new Map<string, DocumentNamedAccessGetter>();
+const documentNamedAccessBlockedNames = new Set<string>();
+const documentNamedAccessDeferredNativeDescriptors = new Map<
+    string,
+    PropertyDescriptor
+>();
+
+let documentNamedAccessMutationObserver: MutationObserver | null = null;
+
+interface NativeDocumentNamedAccessBehavior {
+    documentSetReturnsTrue: boolean;
+    collectionNamedSetReturnsTrue: boolean;
+    collectionNamedDefineReturnsTrue: boolean;
+    collectionIndexedSetReturnsTrue: boolean;
+    collectionIndexedDefineReturnsTrue: boolean;
+    collectionUnsupportedIndexedSetReturnsTrue: boolean;
+    collectionUnsupportedIndexedDefineReturnsTrue: boolean;
+    overridesOwnProperties: boolean;
+    canOverrideNativeProperty: boolean;
+}
+
+let nativeDocumentNamedAccessBehavior:
+    NativeDocumentNamedAccessBehavior | undefined;
+
+/**
+ * Measure the current browser's native Document and HTMLCollection named
+ * property behavior. Flash embeds and objects use these browser-defined
+ * platform objects; the Flash plugin does not implement named access itself.
+ *
+ * @returns The native property operation results for this browser.
+ */
+function getNativeDocumentNamedAccessBehavior(): NativeDocumentNamedAccessBehavior {
+    if (nativeDocumentNamedAccessBehavior) {
+        return nativeDocumentNamedAccessBehavior;
+    }
+
+    const behavior: NativeDocumentNamedAccessBehavior = {
+        documentSetReturnsTrue: false,
+        collectionNamedSetReturnsTrue: false,
+        collectionNamedDefineReturnsTrue: false,
+        collectionIndexedSetReturnsTrue: false,
+        collectionIndexedDefineReturnsTrue: false,
+        collectionUnsupportedIndexedSetReturnsTrue: false,
+        collectionUnsupportedIndexedDefineReturnsTrue: false,
+        overridesOwnProperties: false,
+        canOverrideNativeProperty: false,
+    };
+    const root = document.documentElement;
+    if (!root) {
+        nativeDocumentNamedAccessBehavior = behavior;
+        return behavior;
+    }
+
+    const namedDocument = document as unknown as Record<string, unknown>;
+    const probeElements: HTMLElement[] = [];
+    let nameIndex = 0;
+    const nextName = (kind: string): string => {
+        let name = "__ruffle_named_access_probe_" + kind + "_" + nameIndex++;
+        while (Reflect.has(document, name)) {
+            name = "__ruffle_named_access_probe_" + kind + "_" + nameIndex++;
+        }
+        return name;
+    };
+    const createEmbed = (name: string, id: string): HTMLEmbedElement => {
+        const element = document.createElement("embed") as HTMLEmbedElement;
+        element.name = name;
+        element.id = id;
+        element.style.display = "none";
+        return element;
+    };
+    const append = (...elements: HTMLEmbedElement[]): void => {
+        for (const element of elements) {
+            probeElements.push(element);
+            root.appendChild(element);
+        }
+    };
+    const remove = (...elements: HTMLEmbedElement[]): void => {
+        for (const element of elements) {
+            element.remove();
+            const index = probeElements.indexOf(element);
+            if (index !== -1) {
+                probeElements.splice(index, 1);
+            }
+        }
+    };
+
+    try {
+        const expandoName = nextName("expando");
+        const expandoValue = {};
+        Object.defineProperty(document, expandoName, {
+            value: expandoValue,
+            writable: true,
+            enumerable: true,
+            configurable: true,
+        });
+        const expandoEmbed = createEmbed(expandoName, expandoName + "_id");
+        append(expandoEmbed);
+        behavior.overridesOwnProperties =
+            namedDocument[expandoName] === expandoEmbed;
+        remove(expandoEmbed);
+        Reflect.deleteProperty(document, expandoName);
+
+        const documentName = nextName("document");
+        const documentEmbed = createEmbed(documentName, documentName + "_id");
+        append(documentEmbed);
+        behavior.documentSetReturnsTrue = Reflect.set(
+            document,
+            documentName,
+            "ignored document assignment",
+        );
+        remove(documentEmbed);
+        Reflect.deleteProperty(document, documentName);
+
+        const collectionName = nextName("collection");
+        const first = createEmbed(collectionName, collectionName + "_first");
+        const second = createEmbed(collectionName, collectionName + "_second");
+        append(first, second);
+        const collection = namedDocument[collectionName];
+        if (collection instanceof HTMLCollection) {
+            behavior.collectionNamedSetReturnsTrue = Reflect.set(
+                collection,
+                first.id,
+                "ignored named assignment",
+            );
+            behavior.collectionNamedDefineReturnsTrue = Reflect.defineProperty(
+                collection,
+                second.id,
+                { value: "ignored named definition" },
+            );
+            behavior.collectionIndexedSetReturnsTrue = Reflect.set(
+                collection,
+                "0",
+                "ignored indexed assignment",
+            );
+            behavior.collectionIndexedDefineReturnsTrue =
+                Reflect.defineProperty(collection, "1", {
+                    value: "ignored indexed definition",
+                });
+            behavior.collectionUnsupportedIndexedSetReturnsTrue = Reflect.set(
+                collection,
+                "12",
+                "ignored unsupported indexed assignment",
+            );
+            behavior.collectionUnsupportedIndexedDefineReturnsTrue =
+                Reflect.defineProperty(collection, "13", {
+                    value: "ignored unsupported indexed definition",
+                    configurable: true,
+                });
+        }
+        remove(first, second);
+        Reflect.deleteProperty(document, collectionName);
+
+        const overrideName = nextName("override");
+        const overrideFirst = createEmbed(
+            overrideName,
+            overrideName + "_first",
+        );
+        const overrideSecond = createEmbed(
+            overrideName,
+            overrideName + "_second",
+        );
+        append(overrideFirst, overrideSecond);
+        const overrideValue = {};
+        const overrideGetter = () => overrideValue;
+        try {
+            Object.defineProperty(document, overrideName, {
+                get: overrideGetter,
+                configurable: true,
+                enumerable: true,
+            });
+            behavior.canOverrideNativeProperty =
+                namedDocument[overrideName] === overrideValue;
+        } catch {
+            // Some browsers reject replacing a native named property.
+        }
+        remove(overrideFirst, overrideSecond);
+        Reflect.deleteProperty(document, overrideName);
+    } catch {
+        // Keep conservative defaults if the host object cannot be probed.
+    } finally {
+        for (const element of probeElements) {
+            element.remove();
+        }
+    }
+
+    nativeDocumentNamedAccessBehavior = behavior;
+    return behavior;
+}
 
 /**
  * Find native elements which participate in Document named access for a name.
@@ -2668,11 +2855,14 @@ function getNativeDocumentNamedAccessElements(name: string): HTMLElement[] {
         document.querySelectorAll<HTMLElement>(
             "embed, form, iframe, img, object",
         ),
-    ).filter(
-        (element) =>
-            element.getAttribute("name") === name ||
-            (element.localName === "object" && element.id === name),
-    );
+    ).filter((element) => {
+        const elementName = element.getAttribute("name");
+        return (
+            elementName === name ||
+            (element.localName === "object" && element.id === name) ||
+            (element.localName === "img" && element.id === name)
+        );
+    });
 }
 
 /**
@@ -2687,7 +2877,7 @@ function getDocumentNamedAccessElements(name: string): HTMLElement[] {
     const elements = new Set(getNativeDocumentNamedAccessElements(name));
 
     for (const element of documentNamedAccessElements.get(name) ?? []) {
-        if (element.isConnected) {
+        if (element.getRootNode() === document) {
             elements.add(element);
         }
     }
@@ -2708,6 +2898,21 @@ function getDocumentNamedAccessElements(name: string): HTMLElement[] {
 }
 
 /**
+ * Parse a property name as an HTMLCollection index.
+ *
+ * @param property - The property name to parse.
+ * @returns The numeric index, or null if the property is not an index.
+ */
+function documentNamedAccessIndex(property: string): number | null {
+    if (!/^(0|[1-9][0-9]*)$/.test(property)) {
+        return null;
+    }
+
+    const index = Number(property);
+    return index < 0xffff_ffff ? index : null;
+}
+
+/**
  * Create a live HTMLCollection-compatible view over a resolver.
  *
  * @param resolveElements - Resolves the elements in the collection.
@@ -2719,54 +2924,260 @@ function makeDocumentNamedAccessCollection(
     const base = Object.create(
         HTMLCollection.prototype,
     ) as HTMLCollectionOf<HTMLElement>;
+    const behavior = getNativeDocumentNamedAccessBehavior();
+    const placeholders = new Set<string>();
 
-    Object.defineProperties(base, {
-        length: {
-            get: () => resolveElements().length,
-            enumerable: true,
+    const item = (index: number): HTMLElement | null =>
+        resolveElements()[index] ?? null;
+    const namedItem = (name: string): HTMLElement | null => {
+        if (!name) {
+            return null;
+        }
+        return (
+            resolveElements().find(
+                (element) =>
+                    element.id === name ||
+                    element.getAttribute("name") === name,
+            ) ?? null
+        );
+    };
+    const iterator = function* (): Iterator<HTMLElement> {
+        yield* resolveElements();
+    };
+    const virtualValue = (property: string): HTMLElement | undefined => {
+        const index = documentNamedAccessIndex(property);
+        if (index !== null) {
+            return resolveElements()[index];
+        }
+        if (
+            property.length === 0 ||
+            (Reflect.has(base, property) && !placeholders.has(property))
+        ) {
+            return undefined;
+        }
+        return namedItem(property) ?? undefined;
+    };
+    const isVisibleNamedProperty = (
+        property: PropertyKey,
+    ): property is string =>
+        typeof property === "string" &&
+        property.length > 0 &&
+        documentNamedAccessIndex(property) === null &&
+        (placeholders.has(property) || !Reflect.has(base, property)) &&
+        namedItem(property) !== null;
+    const clearStalePlaceholder = (property: string): void => {
+        if (placeholders.has(property) && !virtualValue(property)) {
+            placeholders.delete(property);
+            Reflect.deleteProperty(base, property);
+        }
+    };
+    const clearStalePlaceholders = (): void => {
+        for (const property of [...placeholders]) {
+            clearStalePlaceholder(property);
+        }
+    };
+    const ensurePlaceholder = (property: string): void => {
+        if (
+            placeholders.has(property) ||
+            Reflect.getOwnPropertyDescriptor(base, property)
+        ) {
+            return;
+        }
+        const index = documentNamedAccessIndex(property);
+        Object.defineProperty(base, property, {
+            get: () => virtualValue(property),
+            enumerable: index !== null,
             configurable: true,
-        },
-        item: {
-            value: (index: number): HTMLElement | null =>
-                resolveElements()[index] ?? null,
-            configurable: true,
-        },
-        namedItem: {
-            value: (name: string): HTMLElement | null =>
-                resolveElements().find(
-                    (element) =>
-                        element.id === name ||
-                        element.getAttribute("name") === name,
-                ) ?? null,
-            configurable: true,
-        },
-    });
-
-    Object.defineProperty(base, Symbol.iterator, {
-        value: function* (): Iterator<HTMLElement> {
-            yield* resolveElements();
-        },
-        configurable: true,
-    });
+        });
+        placeholders.add(property);
+    };
 
     return new Proxy(base, {
         get(target, property, receiver) {
-            if (
-                typeof property === "string" &&
-                /^(0|[1-9][0-9]*)$/.test(property)
-            ) {
-                return resolveElements()[Number(property)];
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null) {
+                    const element = resolveElements()[index];
+                    if (element) {
+                        return element;
+                    }
+                }
+                if (placeholders.has(property)) {
+                    const element = virtualValue(property);
+                    if (element) {
+                        return element;
+                    }
+                    clearStalePlaceholder(property);
+                }
+            }
+
+            // Real own properties take precedence over named properties and
+            // the interface prototype, just as they do on a legacy platform
+            // object.
+            if (Reflect.getOwnPropertyDescriptor(target, property)) {
+                return Reflect.get(target, property, receiver);
+            }
+            if (property === "length") {
+                return resolveElements().length;
+            }
+            if (property === "item") {
+                return item;
+            }
+            if (property === "namedItem") {
+                return namedItem;
+            }
+            if (property === Symbol.iterator) {
+                return iterator;
+            }
+            if (isVisibleNamedProperty(property)) {
+                return namedItem(property) ?? undefined;
             }
             return Reflect.get(target, property, receiver);
         },
         has(target, property) {
-            if (
-                typeof property === "string" &&
-                /^(0|[1-9][0-9]*)$/.test(property)
-            ) {
-                return Number(property) < resolveElements().length;
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null && index < resolveElements().length) {
+                    return true;
+                }
+                if (isVisibleNamedProperty(property)) {
+                    return true;
+                }
+                clearStalePlaceholder(property);
             }
             return Reflect.has(target, property);
+        },
+        ownKeys(target) {
+            clearStalePlaceholders();
+            const elements = resolveElements();
+            const keys: (string | symbol)[] = elements.map((_, index) =>
+                String(index),
+            );
+            const keySet = new Set<string | symbol>(keys);
+            const namedProperties = new Set<string>();
+
+            for (const element of elements) {
+                if (element.id) {
+                    namedProperties.add(element.id);
+                }
+                const name = element.getAttribute("name");
+                if (name) {
+                    namedProperties.add(name);
+                }
+            }
+
+            // LegacyUnenumerableNamedProperties still exposes named keys to
+            // Reflect.ownKeys(), but not to Object.keys().
+            for (const name of namedProperties) {
+                if (
+                    documentNamedAccessIndex(name) === null &&
+                    !keySet.has(name) &&
+                    isVisibleNamedProperty(name)
+                ) {
+                    keys.push(name);
+                    keySet.add(name);
+                }
+            }
+
+            // Include ordinary expando properties after indexed and named
+            // properties, preserving symbols as well.
+            for (const key of Reflect.ownKeys(target)) {
+                if (!keySet.has(key)) {
+                    keys.push(key);
+                    keySet.add(key);
+                }
+            }
+            return keys;
+        },
+        getOwnPropertyDescriptor(target, property) {
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null) {
+                    const element = resolveElements()[index];
+                    if (element) {
+                        return {
+                            value: element,
+                            writable: false,
+                            enumerable: true,
+                            configurable: true,
+                        };
+                    }
+                } else if (isVisibleNamedProperty(property)) {
+                    const element = namedItem(property);
+                    if (element) {
+                        return {
+                            value: element,
+                            writable: false,
+                            enumerable: false,
+                            configurable: true,
+                        };
+                    }
+                }
+                clearStalePlaceholder(property);
+            }
+            return Reflect.getOwnPropertyDescriptor(target, property);
+        },
+        set(target, property, value) {
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null) {
+                    return index < resolveElements().length
+                        ? behavior.collectionIndexedSetReturnsTrue
+                        : behavior.collectionUnsupportedIndexedSetReturnsTrue;
+                }
+                if (isVisibleNamedProperty(property)) {
+                    return behavior.collectionNamedSetReturnsTrue;
+                }
+                clearStalePlaceholder(property);
+            }
+            return Reflect.set(target, property, value, target);
+        },
+        defineProperty(target, property, descriptor) {
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null) {
+                    if (index >= resolveElements().length) {
+                        return behavior.collectionUnsupportedIndexedDefineReturnsTrue;
+                    }
+                    if (!behavior.collectionIndexedDefineReturnsTrue) {
+                        return false;
+                    }
+                    ensurePlaceholder(property);
+                    return true;
+                }
+                if (isVisibleNamedProperty(property)) {
+                    if (!behavior.collectionNamedDefineReturnsTrue) {
+                        return false;
+                    }
+                    ensurePlaceholder(property);
+                    return true;
+                }
+                clearStalePlaceholder(property);
+            }
+            return Reflect.defineProperty(target, property, descriptor);
+        },
+        deleteProperty(target, property) {
+            if (typeof property === "string") {
+                const index = documentNamedAccessIndex(property);
+                if (index !== null) {
+                    if (index < resolveElements().length) {
+                        return false;
+                    }
+                    clearStalePlaceholder(property);
+                    // Deleting an unsupported array index succeeds without
+                    // deleting an ordinary expando with the same name.
+                    return true;
+                }
+                if (isVisibleNamedProperty(property)) {
+                    return false;
+                }
+                clearStalePlaceholder(property);
+            }
+            return Reflect.deleteProperty(target, property);
+        },
+        preventExtensions() {
+            // Legacy platform objects must remain extensible.
+            return false;
         },
     }) as HTMLCollectionOf<HTMLElement>;
 }
@@ -2780,7 +3191,25 @@ function makeDocumentNamedAccessCollection(
  */
 function isNativeDocumentNamedAccessProperty(name: string): boolean {
     const nativeElements = getNativeDocumentNamedAccessElements(name);
-    const value = (document as unknown as Record<string, unknown>)[name];
+    const descriptor = Object.getOwnPropertyDescriptor(document, name);
+
+    // A native Document named property is a data property whose value is
+    // the matching native element. Browsers differ in how they expose its
+    // writable, enumerable, and configurable flags. If a page-owned expando
+    // points to that same element, its descriptor will remain after removal
+    // and is preserved when the observer retries this installation.
+    if (!descriptor || !("value" in descriptor)) {
+        return false;
+    }
+
+    const value = descriptor.value;
+    if (
+        nativeElements.length === 1 &&
+        nativeElements[0]?.localName === "iframe" &&
+        value === (nativeElements[0] as HTMLIFrameElement).contentWindow
+    ) {
+        return true;
+    }
 
     if (value instanceof HTMLElement) {
         return nativeElements.includes(value);
@@ -2800,8 +3229,102 @@ function isNativeDocumentNamedAccessProperty(name: string): boolean {
 }
 
 /**
+ * Observe DOM changes while a native named property prevents installing a
+ * Ruffle accessor. Once the native name disappears, the accessor can be added.
+ */
+function observeBlockedDocumentNamedAccessors(): void {
+    if (documentNamedAccessMutationObserver) {
+        return;
+    }
+
+    documentNamedAccessMutationObserver = new MutationObserver(() => {
+        for (const name of documentNamedAccessBlockedNames) {
+            if (!documentNamedAccessElements.has(name)) {
+                documentNamedAccessBlockedNames.delete(name);
+                documentNamedAccessDeferredNativeDescriptors.delete(name);
+                continue;
+            }
+
+            if (getNativeDocumentNamedAccessElements(name).length === 0) {
+                // A native named property may be exposed as an own data
+                // descriptor while its element is connected. If that exact
+                // descriptor remains after removal, clear it before installing
+                // the Ruffle accessor. Do not remove a property the page has
+                // replaced in the meantime.
+                const deferredDescriptor =
+                    documentNamedAccessDeferredNativeDescriptors.get(name);
+                const currentDescriptor = Object.getOwnPropertyDescriptor(
+                    document,
+                    name,
+                );
+                if (
+                    deferredDescriptor &&
+                    currentDescriptor &&
+                    "value" in currentDescriptor &&
+                    "value" in deferredDescriptor &&
+                    currentDescriptor.value === deferredDescriptor.value &&
+                    currentDescriptor.writable === false &&
+                    currentDescriptor.configurable
+                ) {
+                    Reflect.deleteProperty(document, name);
+                }
+                documentNamedAccessDeferredNativeDescriptors.delete(name);
+            }
+
+            ensureDocumentNamedAccessor(name);
+        }
+
+        if (documentNamedAccessBlockedNames.size === 0) {
+            documentNamedAccessMutationObserver?.disconnect();
+            documentNamedAccessMutationObserver = null;
+        }
+    });
+    documentNamedAccessMutationObserver.observe(document, {
+        attributes: true,
+        attributeFilter: ["id", "name"],
+        childList: true,
+        subtree: true,
+    });
+}
+
+/**
+ * Stop observing DOM changes when no blocked document names remain.
+ */
+function stopObservingBlockedDocumentNamedAccessorsIfUnused(): void {
+    if (documentNamedAccessBlockedNames.size === 0) {
+        documentNamedAccessMutationObserver?.disconnect();
+        documentNamedAccessMutationObserver = null;
+    }
+}
+
+/**
+ * Compare a value read from Document with the expected native named-access
+ * result for the same name.
+ *
+ * @param actual - The value exposed by Document.
+ * @param expected - The expected single element, collection, or undefined.
+ * @returns Whether the actual value matches the expected named-access value.
+ */
+function documentNamedAccessValueMatches(
+    actual: unknown,
+    expected: HTMLElement | HTMLCollectionOf<HTMLElement> | undefined,
+): boolean {
+    if (expected instanceof HTMLCollection) {
+        return (
+            actual instanceof HTMLCollection &&
+            Array.from(actual).length === Array.from(expected).length &&
+            Array.from(expected).every(
+                (element, index) => Array.from(actual)[index] === element,
+            )
+        );
+    }
+    return actual === expected;
+}
+
+/**
  * Install a document accessor for a name currently used by a connected Ruffle
- * polyfill element. Existing page-defined own properties are left untouched.
+ * polyfill element. Native browser behavior is retained where the host object
+ * cannot be overridden.
  *
  * @param name - The name to install.
  */
@@ -2821,23 +3344,147 @@ function ensureDocumentNamedAccessor(name: string): void {
         };
     }
 
+    const behavior = getNativeDocumentNamedAccessBehavior();
+    const nativeElements = getNativeDocumentNamedAccessElements(name);
     const descriptor = Object.getOwnPropertyDescriptor(document, name);
+    const isNativeProperty = isNativeDocumentNamedAccessProperty(name);
+    const pageExpando =
+        descriptor &&
+        !isNativeProperty &&
+        "value" in descriptor &&
+        descriptor.configurable
+            ? descriptor
+            : undefined;
+
     if (descriptor?.get === getter) {
-        return;
+        if (
+            nativeElements.length > 0 &&
+            !documentNamedAccessValueMatches(
+                (document as unknown as Record<string, unknown>)[name],
+                getter(),
+            )
+        ) {
+            // A native named property may take precedence over an accessor
+            // installed before the native element was connected.
+            if (!behavior.canOverrideNativeProperty) {
+                documentNamedAccessDeferredNativeDescriptors.set(
+                    name,
+                    descriptor,
+                );
+                documentNamedAccessBlockedNames.add(name);
+                observeBlockedDocumentNamedAccessors();
+                return;
+            }
+            try {
+                const nativeAccessorDescriptor: PropertyDescriptor = {
+                    get: getter,
+                    configurable: true,
+                    enumerable: true,
+                };
+                if (behavior.documentSetReturnsTrue) {
+                    nativeAccessorDescriptor.set = function () {
+                        // Native Document named-property assignment is a
+                        // successful no-op in browsers that allow it.
+                    };
+                }
+                Object.defineProperty(document, name, nativeAccessorDescriptor);
+            } catch {
+                documentNamedAccessBlockedNames.add(name);
+                observeBlockedDocumentNamedAccessors();
+                return;
+            }
+        }
+        if (
+            documentNamedAccessValueMatches(
+                (document as unknown as Record<string, unknown>)[name],
+                getter(),
+            )
+        ) {
+            documentNamedAccessBlockedNames.delete(name);
+            documentNamedAccessDeferredNativeDescriptors.delete(name);
+            stopObservingBlockedDocumentNamedAccessorsIfUnused();
+            return;
+        }
     }
-    if (descriptor && !isNativeDocumentNamedAccessProperty(name)) {
+
+    if (descriptor && !isNativeProperty && !pageExpando) {
+        // Preserve page-defined accessors and non-configurable properties.
+        documentNamedAccessBlockedNames.delete(name);
+        documentNamedAccessDeferredNativeDescriptors.delete(name);
+        stopObservingBlockedDocumentNamedAccessorsIfUnused();
         return;
     }
 
+    if (pageExpando && !behavior.overridesOwnProperties) {
+        // Firefox gives an own Document expando precedence over a native
+        // named property, so preserve that behavior for the polyfill too.
+        documentNamedAccessBlockedNames.delete(name);
+        documentNamedAccessDeferredNativeDescriptors.delete(name);
+        stopObservingBlockedDocumentNamedAccessorsIfUnused();
+        return;
+    }
+
+    if (
+        nativeElements.length > 0 &&
+        isNativeProperty &&
+        !behavior.canOverrideNativeProperty
+    ) {
+        // Some browsers expose native named properties as non-overridable
+        // legacy platform properties. Retry once the native name disappears.
+        if (descriptor) {
+            documentNamedAccessDeferredNativeDescriptors.set(name, descriptor);
+        }
+        documentNamedAccessBlockedNames.add(name);
+        observeBlockedDocumentNamedAccessors();
+        return;
+    }
+
+    const accessorDescriptor: PropertyDescriptor = {
+        get: getter,
+        configurable: true,
+        enumerable: true,
+    };
+    if (behavior.documentSetReturnsTrue) {
+        accessorDescriptor.set = function () {
+            // Native Document named-property assignment is a successful no-op.
+        };
+    }
+
     try {
-        Object.defineProperty(document, name, {
-            get: getter,
-            configurable: true,
-            enumerable: true,
-        });
+        Object.defineProperty(document, name, accessorDescriptor);
+        const installedDescriptor = Object.getOwnPropertyDescriptor(
+            document,
+            name,
+        );
+        if (installedDescriptor?.get !== getter) {
+            if (nativeElements.length > 0 && isNativeProperty) {
+                if (descriptor) {
+                    documentNamedAccessDeferredNativeDescriptors.set(
+                        name,
+                        descriptor,
+                    );
+                }
+                documentNamedAccessBlockedNames.add(name);
+                observeBlockedDocumentNamedAccessors();
+            }
+            return;
+        }
+
         documentNamedAccessGetters.set(name, getter);
+        documentNamedAccessBlockedNames.delete(name);
+        documentNamedAccessDeferredNativeDescriptors.delete(name);
+        stopObservingBlockedDocumentNamedAccessorsIfUnused();
     } catch {
-        // Some host-defined document properties cannot be shadowed.
+        if (isNativeProperty && nativeElements.length > 0) {
+            if (descriptor) {
+                documentNamedAccessDeferredNativeDescriptors.set(
+                    name,
+                    descriptor,
+                );
+            }
+            documentNamedAccessBlockedNames.add(name);
+            observeBlockedDocumentNamedAccessors();
+        }
     }
 }
 
@@ -2863,6 +3510,9 @@ function removeDocumentNamedAccessorElement(
     }
 
     documentNamedAccessElements.delete(name);
+    documentNamedAccessBlockedNames.delete(name);
+    documentNamedAccessDeferredNativeDescriptors.delete(name);
+    stopObservingBlockedDocumentNamedAccessorsIfUnused();
     const getter = documentNamedAccessGetters.get(name);
     if (
         getter &&
@@ -2882,7 +3532,7 @@ function removeDocumentNamedAccessorElement(
  */
 export function updateDocumentNamedAccessors(element: HTMLElement): void {
     const nextNames = new Set<string>();
-    if (element.isConnected) {
+    if (element.getRootNode() === document) {
         const name = element.getAttribute("name");
         if (name) {
             nextNames.add(name);
