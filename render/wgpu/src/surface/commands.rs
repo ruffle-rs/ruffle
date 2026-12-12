@@ -1,6 +1,7 @@
 use crate::backend::RenderTargetMode;
 use crate::blend::BlendType;
 use crate::blend::TrivialBlend;
+use crate::blend::alpha_blend_source;
 use crate::buffer_pool::TexturePool;
 use crate::mesh::{DrawType, Mesh, as_mesh};
 use crate::surface::Surface;
@@ -217,6 +218,11 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             LayerRef::Current
         } else {
             self.nearest_layer
+        };
+        let commands = if let RenderBlendMode::Builtin(BlendMode::Alpha) = &blend_mode {
+            alpha_blend_source(&commands)
+        } else {
+            commands
         };
         let blend_type = BlendType::from(blend_mode);
         let clear_color = blend_type.default_color();
