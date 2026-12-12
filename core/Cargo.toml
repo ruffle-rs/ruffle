@@ -38,6 +38,7 @@ id3 = "1.17.0"
 image = { workspace = true, features = ["png", "jpeg"] }
 indexmap = { workspace = true }
 itertools = "0.15.0"
+libm = "0.2.16"
 linkme = { version = "0.3", optional = true }
 lzma-rs = { workspace = true, optional = true }
 memchr = "2.8.3"
