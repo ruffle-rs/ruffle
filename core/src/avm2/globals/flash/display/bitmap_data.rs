@@ -893,7 +893,7 @@ pub fn draw<'gc>(
         let mut blend_mode = BlendMode::Normal;
 
         if let Some(matrix) = args.try_get_object(1) {
-            transform.matrix = object_to_matrix(matrix);
+            transform.set_matrix(object_to_matrix(matrix));
         }
 
         if let Some(color_transform) = args.try_get_object(2) {
@@ -966,7 +966,7 @@ pub fn draw_with_quality<'gc>(
         let mut blend_mode = BlendMode::Normal;
 
         if let Some(matrix) = args.try_get_object(1) {
-            transform.matrix = object_to_matrix(matrix);
+            transform.set_matrix(object_to_matrix(matrix));
         }
 
         if let Some(color_transform) = args.try_get_object(2) {

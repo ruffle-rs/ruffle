@@ -253,7 +253,8 @@ impl<'gc> TDisplayObject<'gc> for Graphic<'gc> {
 
             // Calculate the current scale from the transform, to determine if
             // we can reuse a cached tessellation or need to retessellate.
-            let matrix = &transform.matrix;
+            // TODO: Do we need to care 3D here?
+            let matrix = &transform.matrix.to_matrix2d();
             let scale_x = f32::abs(matrix.a + matrix.c);
             let scale_y = f32::abs(matrix.b + matrix.d);
             let current_scale = ((scale_x * scale_x + scale_y * scale_y) / 2.0).sqrt();
