@@ -50,6 +50,7 @@ impl<'gc> LocalConnection<'gc> {
         }
 
         let connection_handle = activation.context.local_connections.connect(
+            activation.gc(),
             &LocalConnections::get_domain(activation.context.root_swf.url()),
             this,
             &name,
