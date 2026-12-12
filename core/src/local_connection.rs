@@ -6,8 +6,7 @@ use crate::context::UpdateContext;
 use crate::string::AvmString;
 use flash_lso::types::Value as AmfValue;
 use fnv::FnvHashMap;
-use gc_arena::Collect;
-use gc_arena::collect::Trace;
+use gc_arena::{Collect, Mutation};
 use ruffle_macros::istr;
 use ruffle_wstr::{WStr, WString};
 use std::borrow::Cow;
@@ -115,19 +114,11 @@ impl<'gc> QueuedMessageKind<'gc> {
 pub struct LocalConnectionHandle(WString);
 
 /// Manages the collection of local connections.
+#[derive(Collect)]
+#[collect(no_drop)]
 pub struct LocalConnections<'gc> {
-    connections: FnvHashMap<WString, LocalConnectionKind<'gc>>,
+    connections: FnvHashMap<AvmString<'gc>, LocalConnectionKind<'gc>>,
     messages: Vec<QueuedMessage<'gc>>,
-}
-
-// TODO(moulins): use gc_arena::Static to avoid unsafe impl?
-unsafe impl<'gc> Collect<'gc> for LocalConnections<'gc> {
-    fn trace<C: Trace<'gc>>(&self, cc: &mut C) {
-        for v in self.connections.values() {
-            cc.trace(v);
-        }
-        cc.trace(&self.messages);
-    }
 }
 
 impl<'gc> LocalConnections<'gc> {
@@ -140,6 +131,7 @@ impl<'gc> LocalConnections<'gc> {
 
     pub fn connect<C: Into<LocalConnectionKind<'gc>>>(
         &mut self,
+        gc: &Mutation<'gc>,
         domain: &str,
         connection: C,
         name: &WStr,
@@ -154,16 +146,19 @@ impl<'gc> LocalConnections<'gc> {
             key
         };
 
-        if self.connections.contains_key(&key) {
-            None
-        } else {
-            self.connections.insert(key.to_owned(), connection.into());
-            Some(LocalConnectionHandle(key))
+        if self.connections.contains_key(key.as_wstr()) {
+            return None;
         }
+
+        let handle = LocalConnectionHandle(key.clone());
+        self.connections
+            .insert(AvmString::new(gc, key), connection.into());
+
+        Some(handle)
     }
 
     pub fn close(&mut self, handle: LocalConnectionHandle) {
-        self.connections.remove(&handle.0);
+        self.connections.remove(handle.0.as_wstr());
     }
 
     pub fn send<C: Into<LocalConnectionKind<'gc>>>(
