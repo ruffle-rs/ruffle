@@ -51,6 +51,7 @@ use crate::loader::{LoadBehavior, LoadManager};
 use crate::local_connection::LocalConnections;
 use crate::net_connection::NetConnections;
 use crate::orphan_manager::OrphanManager;
+use crate::platform::PlayerPlatform;
 use crate::socket::Sockets;
 use crate::streams::StreamManager;
 use crate::string::{AvmString, AvmStringInterner, StringContext};
@@ -334,6 +335,9 @@ pub struct Player {
 
     /// Whether we're emulating the release or the debug build.
     player_mode: PlayerMode,
+
+    /// The platform of the Flash Player whose behaviour we're matching.
+    platform: PlayerPlatform,
 
     tick_mode: TickMode,
 
@@ -2301,6 +2305,7 @@ impl Player {
             let mut update_context = UpdateContext {
                 player_version: this.player_version,
                 player_mode: this.player_mode,
+                platform: this.platform,
                 allow_networking: this.allow_networking,
                 root_swf,
                 library,
@@ -2647,6 +2652,7 @@ pub struct PlayerBuilder {
     player_version: Option<u8>,
     player_runtime: PlayerRuntime,
     player_mode: PlayerMode,
+    platform: PlayerPlatform,
     tick_mode: TickMode,
     quality: StageQuality,
     page_url: Option<String>,
@@ -2707,6 +2713,7 @@ impl PlayerBuilder {
             player_version: None,
             player_runtime: PlayerRuntime::default(),
             player_mode: PlayerMode::default(),
+            platform: PlayerPlatform::Linux,
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
             page_url: None,
@@ -2907,6 +2914,13 @@ impl PlayerBuilder {
     /// Configures the player mode (default is `PlayerMode::Release`)
     pub fn with_player_mode(mut self, mode: PlayerMode) -> Self {
         self.player_mode = mode;
+        self
+    }
+
+    /// Configures the platform of the Flash Player whose behaviour to match
+    /// where it differs between platforms (default is `PlayerPlatform::Linux`).
+    pub fn with_platform(mut self, platform: PlayerPlatform) -> Self {
+        self.platform = platform;
         self
     }
 
@@ -3120,6 +3134,7 @@ impl PlayerBuilder {
                 player_version,
                 player_runtime: self.player_runtime,
                 player_mode: self.player_mode,
+                platform: self.platform,
                 tick_mode: self.tick_mode,
                 run_state: if self.autoplay {
                     RunState::Playing

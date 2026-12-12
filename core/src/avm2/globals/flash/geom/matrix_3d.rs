@@ -6,25 +6,14 @@ use crate::avm2::parameters::ParametersExt;
 use crate::avm2::vector::VectorStorage;
 use crate::avm2::{Activation, Avm2StrRepresentable as _, Error, Object, TObject as _, Value};
 use crate::avm2_stub_method;
+use crate::math::Orientation3D;
 use num_traits::Zero;
-use ruffle_macros::Avm2Enum;
 use ruffle_render::matrix3d::Matrix3D;
 
 pub use crate::avm2::object::matrix_3d_allocator;
 
 /// A 4x4 matrix, stored in column-major order, like `Matrix3D.rawData`.
 type RawData = [f32; 16];
-
-/// A value of `flash.geom.Orientation3D`, as passed to `recompose`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Avm2Enum)]
-enum Orientation3D {
-    #[avm2_variant("eulerAngles")]
-    EulerAngles,
-    #[avm2_variant("axisAngle")]
-    AxisAngle,
-    #[avm2_variant("quaternion")]
-    Quaternion,
-}
 
 /// Reads the `x`, `y`, `z` and `w` components of a `Vector3D`, or `None` if it's null.
 fn read_vector3d(vector: Object<'_>) -> [f64; 4] {
@@ -787,8 +776,6 @@ pub fn recompose<'gc>(
 }
 
 /// Implements `Matrix3D.decompose`.
-///
-/// Based on OpenFL: https://github.com/openfl/openfl/blob/971a4c9e43b5472fd84d73920a2b7c1b3d8d9257/src/openfl/geom/Matrix3D.hx#L437
 pub fn decompose<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
@@ -796,96 +783,16 @@ pub fn decompose<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap().as_matrix3d_object().unwrap();
 
-    let orientation = args.get_string_non_null(activation, 0, "orientationStyle")?;
-    let Some(orientation) = Orientation3D::from_avm2_str(&orientation) else {
-        return Err(make_error_2187(activation, orientation));
-    };
+    let orientation = args
+        .get_string_non_null(activation, 0, "orientationStyle")
+        .and_then(|name| {
+            Orientation3D::from_avm2_str(&name).ok_or_else(|| make_error_2187(activation, name))
+        })?;
 
-    let mut mr = this.matrix_ref().raw_data.map(|f| f as f64);
-
-    let translation = [mr[12], mr[13], mr[14], 0.0];
-
-    let scale_x = (mr[0] * mr[0] + mr[1] * mr[1] + mr[2] * mr[2]).sqrt();
-    let scale_y = (mr[4] * mr[4] + mr[5] * mr[5] + mr[6] * mr[6]).sqrt();
-    let mut scale_z = (mr[8] * mr[8] + mr[9] * mr[9] + mr[10] * mr[10]).sqrt();
-
-    if mr[0] * (mr[5] * mr[10] - mr[6] * mr[9]) - mr[1] * (mr[4] * mr[10] - mr[6] * mr[8])
-        + mr[2] * (mr[4] * mr[9] - mr[5] * mr[8])
-        < 0.0
-    {
-        scale_z = -scale_z;
-    }
-
-    mr[0] /= scale_x;
-    mr[1] /= scale_x;
-    mr[2] /= scale_x;
-    mr[4] /= scale_y;
-    mr[5] /= scale_y;
-    mr[6] /= scale_y;
-    mr[8] /= scale_z;
-    mr[9] /= scale_z;
-    mr[10] /= scale_z;
-
-    let mut rotation = [0.0; 4];
-
-    match orientation {
-        Orientation3D::AxisAngle => {
-            rotation[3] = ((mr[0] + mr[5] + mr[10] - 1.0) / 2.0).acos();
-
-            let length = ((mr[6] - mr[9]) * (mr[6] - mr[9])
-                + (mr[8] - mr[2]) * (mr[8] - mr[2])
-                + (mr[1] - mr[4]) * (mr[1] - mr[4]))
-                .sqrt();
-
-            if length != 0.0 {
-                rotation[0] = (mr[6] - mr[9]) / length;
-                rotation[1] = (mr[8] - mr[2]) / length;
-                rotation[2] = (mr[1] - mr[4]) / length;
-            }
-        }
-
-        Orientation3D::Quaternion => {
-            let trace = mr[0] + mr[5] + mr[10];
-
-            if trace > 0.0 {
-                rotation[3] = (1.0 + trace).sqrt() / 2.0;
-
-                rotation[0] = (mr[6] - mr[9]) / (4.0 * rotation[3]);
-                rotation[1] = (mr[8] - mr[2]) / (4.0 * rotation[3]);
-                rotation[2] = (mr[1] - mr[4]) / (4.0 * rotation[3]);
-            } else if mr[0] > mr[5] && mr[0] > mr[10] {
-                rotation[0] = (1.0 + mr[0] - mr[5] - mr[10]).sqrt() / 2.0;
-
-                rotation[3] = (mr[6] - mr[9]) / (4.0 * rotation[0]);
-                rotation[1] = (mr[1] + mr[4]) / (4.0 * rotation[0]);
-                rotation[2] = (mr[8] + mr[2]) / (4.0 * rotation[0]);
-            } else if mr[5] > mr[10] {
-                rotation[1] = (1.0 + mr[5] - mr[0] - mr[10]).sqrt() / 2.0;
-
-                rotation[0] = (mr[1] + mr[4]) / (4.0 * rotation[1]);
-                rotation[3] = (mr[8] - mr[2]) / (4.0 * rotation[1]);
-                rotation[2] = (mr[6] + mr[9]) / (4.0 * rotation[1]);
-            } else {
-                rotation[2] = (1.0 + mr[10] - mr[0] - mr[5]).sqrt() / 2.0;
-
-                rotation[0] = (mr[8] + mr[2]) / (4.0 * rotation[2]);
-                rotation[1] = (mr[6] + mr[9]) / (4.0 * rotation[2]);
-                rotation[3] = (mr[1] - mr[4]) / (4.0 * rotation[2]);
-            }
-        }
-
-        Orientation3D::EulerAngles => {
-            rotation[1] = (-mr[2]).asin();
-
-            if mr[2] != 1.0 && mr[2] != -1.0 {
-                rotation[0] = mr[6].atan2(mr[10]);
-                rotation[2] = mr[1].atan2(mr[0]);
-            } else {
-                rotation[2] = 0.0;
-                rotation[0] = mr[4].atan2(mr[5]);
-            }
-        }
-    }
+    let [translation, rotation, scale] = activation
+        .context
+        .platform
+        .decompose_matrix(&this.matrix_ref(), orientation);
 
     // NOTE: It looks like Flash Player returns uninitialized values here when
     // it doesn't write to a certain component, e.g. rotation.w in case of
@@ -893,7 +800,7 @@ pub fn decompose<'gc>(
     let components = [
         vector3d_to_object(activation, translation),
         vector3d_to_object(activation, rotation),
-        vector3d_to_object(activation, [scale_x, scale_y, scale_z, 0.0]),
+        vector3d_to_object(activation, scale),
     ];
 
     let vector3d = activation

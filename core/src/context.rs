@@ -32,6 +32,7 @@ use crate::loader::LoadManager;
 use crate::local_connection::LocalConnections;
 use crate::net_connection::NetConnections;
 use crate::orphan_manager::OrphanManager;
+use crate::platform::PlayerPlatform;
 use crate::player::PostFrameCallback;
 use crate::player::{MouseData, Player, PlayerRuntime};
 use crate::socket::Sockets;
@@ -91,6 +92,9 @@ pub struct UpdateContext<'gc> {
     pub player_version: u8,
 
     pub player_mode: PlayerMode,
+
+    /// The platform of the Flash Player whose behaviour we're matching.
+    pub platform: PlayerPlatform,
 
     /// The value of the `allowNetworking` parameter.
     pub allow_networking: NetworkingAccessMode,

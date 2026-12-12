@@ -2,6 +2,7 @@ use crate::backends::{FontRendererKind, TestAudioBackend};
 use crate::environment::{Environment, RenderInterface};
 use crate::options::RenderOptions;
 use ruffle_core::config::NetworkingAccessMode;
+use ruffle_core::platform::PlayerPlatform;
 use ruffle_core::tag_utils::SwfMovieData;
 use ruffle_core::{PlayerBuilder, PlayerMode, PlayerRuntime};
 use ruffle_render::backend::{RenderBackend, ViewportDimensions};
@@ -19,6 +20,7 @@ pub struct PlayerOptions {
     runtime: PlayerRuntime,
     version: Option<u8>,
     mode: Option<PlayerMode>,
+    platform: Option<PlayerPlatform>,
     allow_networking: Option<NetworkingAccessMode>,
     with_default_font: bool,
     device_font_renderer: FontRendererKind,
@@ -44,6 +46,9 @@ impl PlayerOptions {
             .with_allow_networking(self.allow_networking.unwrap_or(NetworkingAccessMode::All))
             // Assume flashplayerdebugger is used in tests
             .with_player_mode(self.mode.unwrap_or(PlayerMode::Debug))
+            // Expected outputs come from Flash Player for Linux unless a test
+            // says otherwise, whichever platform the tests run on.
+            .with_platform(self.platform.unwrap_or(PlayerPlatform::Linux))
             .with_default_font(self.with_default_font);
 
         if self.with_video {
