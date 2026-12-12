@@ -191,7 +191,11 @@ pub fn get_qualified_superclass_name<'gc>(
     };
 
     if let Some(super_class) = class.super_class() {
-        Ok(super_class.name().to_qualified_name(activation.gc()).into())
+        let mc = activation.gc();
+        Ok(super_class
+            .dollar_removed_name(mc)
+            .to_qualified_name(mc)
+            .into())
     } else {
         Ok(Value::Null)
     }

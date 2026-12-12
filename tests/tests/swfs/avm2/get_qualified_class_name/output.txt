@@ -8,6 +8,8 @@ flash.utils::ByteArray
 String
 null
 void
+end_with_dollar::Base$
+end_with_dollar::Base
 Test
 flash.utils::ByteArray
 com.very.long.namespace::example
@@ -18,3 +20,5 @@ flash.utils::ByteArray
 String
 null
 void
+end_with_dollar::Base$
+end_with_dollar::Base
