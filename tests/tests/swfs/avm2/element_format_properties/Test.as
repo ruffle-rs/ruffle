@@ -30,6 +30,9 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.alignmentBaseline = null; });
         testSetter(getter, function() { ef.alignmentBaseline = ""; });
         testSetter(getter, function() { ef.alignmentBaseline = "<invalid>"; });
+        testSetter(getter, function() { ef.alignmentBaseline = "Roman"; });
+        testSetter(getter, function() { ef.alignmentBaseline = "ASCENT"; });
+        testSetter(getter, function() { ef.alignmentBaseline = "ideographicbottom"; });
         testSetter(getter, function() { ef.alignmentBaseline = "ascent"; });
         testSetter(getter, function() { ef.alignmentBaseline = "descent"; });
         testSetter(getter, function() { ef.alignmentBaseline = "ideographicBottom"; });
@@ -69,6 +72,8 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.breakOpportunity = null; });
         testSetter(getter, function() { ef.breakOpportunity = ""; });
         testSetter(getter, function() { ef.breakOpportunity = "<invalid>"; });
+        testSetter(getter, function() { ef.breakOpportunity = "All"; });
+        testSetter(getter, function() { ef.breakOpportunity = "NONE"; });
         testSetter(getter, function() { ef.breakOpportunity = "all"; });
         testSetter(getter, function() { ef.breakOpportunity = "any"; });
         testSetter(getter, function() { ef.breakOpportunity = "auto"; });
@@ -87,6 +92,9 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.digitCase = null; });
         testSetter(getter, function() { ef.digitCase = ""; });
         testSetter(getter, function() { ef.digitCase = "<invalid>"; });
+        testSetter(getter, function() { ef.digitCase = "Lining"; });
+        testSetter(getter, function() { ef.digitCase = "OLDSTYLE"; });
+        testSetter(getter, function() { ef.digitCase = "oldstyle"; });
         testSetter(getter, function() { ef.digitCase = "default"; });
         testSetter(getter, function() { ef.digitCase = "lining"; });
         testSetter(getter, function() { ef.digitCase = "oldStyle"; });
@@ -96,6 +104,8 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.digitWidth = null; });
         testSetter(getter, function() { ef.digitWidth = ""; });
         testSetter(getter, function() { ef.digitWidth = "<invalid>"; });
+        testSetter(getter, function() { ef.digitWidth = "Tabular"; });
+        testSetter(getter, function() { ef.digitWidth = "PROPORTIONAL"; });
         testSetter(getter, function() { ef.digitWidth = "default"; });
         testSetter(getter, function() { ef.digitWidth = "proportional"; });
         testSetter(getter, function() { ef.digitWidth = "tabular"; });
@@ -105,6 +115,9 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.dominantBaseline = null; });
         testSetter(getter, function() { ef.dominantBaseline = ""; });
         testSetter(getter, function() { ef.dominantBaseline = "<invalid>"; });
+        testSetter(getter, function() { ef.dominantBaseline = "Roman"; });
+        testSetter(getter, function() { ef.dominantBaseline = "DESCENT"; });
+        testSetter(getter, function() { ef.dominantBaseline = "ideographictop"; });
         testSetter(getter, function() { ef.dominantBaseline = "ascent"; });
         testSetter(getter, function() { ef.dominantBaseline = "descent"; });
         testSetter(getter, function() { ef.dominantBaseline = "ideographicBottom"; });
@@ -136,6 +149,8 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.kerning = null; });
         testSetter(getter, function() { ef.kerning = ""; });
         testSetter(getter, function() { ef.kerning = "<invalid>"; });
+        testSetter(getter, function() { ef.kerning = "On"; });
+        testSetter(getter, function() { ef.kerning = "OFF"; });
         testSetter(getter, function() { ef.kerning = "on"; });
         testSetter(getter, function() { ef.kerning = "off"; });
         testSetter(getter, function() { ef.kerning = "auto"; });
@@ -145,6 +160,8 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.ligatureLevel = null; });
         testSetter(getter, function() { ef.ligatureLevel = ""; });
         testSetter(getter, function() { ef.ligatureLevel = "<invalid>"; });
+        testSetter(getter, function() { ef.ligatureLevel = "Common"; });
+        testSetter(getter, function() { ef.ligatureLevel = "EXOTIC"; });
         testSetter(getter, function() { ef.ligatureLevel = "none"; });
         testSetter(getter, function() { ef.ligatureLevel = "minimum"; });
         testSetter(getter, function() { ef.ligatureLevel = "common"; });
@@ -172,6 +189,8 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.textRotation = null; });
         testSetter(getter, function() { ef.textRotation = ""; });
         testSetter(getter, function() { ef.textRotation = "<invalid>"; });
+        testSetter(getter, function() { ef.textRotation = "Rotate90"; });
+        testSetter(getter, function() { ef.textRotation = "ROTATE180"; });
         testSetter(getter, function() { ef.textRotation = "auto"; });
         testSetter(getter, function() { ef.textRotation = "rotate0"; });
         testSetter(getter, function() { ef.textRotation = "rotate90"; });
@@ -209,6 +228,9 @@ public class Test extends Sprite {
         testSetter(getter, function() { ef.typographicCase = null; });
         testSetter(getter, function() { ef.typographicCase = ""; });
         testSetter(getter, function() { ef.typographicCase = "<invalid>"; });
+        testSetter(getter, function() { ef.typographicCase = "Caps"; });
+        testSetter(getter, function() { ef.typographicCase = "UPPERCASE"; });
+        testSetter(getter, function() { ef.typographicCase = "smallcaps"; });
         testSetter(getter, function() { ef.typographicCase = "caps"; });
         testSetter(getter, function() { ef.typographicCase = "capsAndSmallCaps"; });
         testSetter(getter, function() { ef.typographicCase = "default"; });

@@ -26,6 +26,15 @@ alignmentBaseline
   Caught error:ArgumentError: Error #2008: Parameter alignmentBaseline must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set alignmentBaseline()
   Value:useDominantBaseline
+  Caught error:ArgumentError: Error #2008: Parameter alignmentBaseline must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set alignmentBaseline()
+  Value:useDominantBaseline
+  Caught error:ArgumentError: Error #2008: Parameter alignmentBaseline must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set alignmentBaseline()
+  Value:useDominantBaseline
+  Caught error:ArgumentError: Error #2008: Parameter alignmentBaseline must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set alignmentBaseline()
+  Value:useDominantBaseline
   Value:ascent
   Value:descent
   Value:ideographicBottom
@@ -65,6 +74,12 @@ breakOpportunity
   Caught error:ArgumentError: Error #2008: Parameter breakOpportunity must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set breakOpportunity()
   Value:auto
+  Caught error:ArgumentError: Error #2008: Parameter breakOpportunity must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set breakOpportunity()
+  Value:auto
+  Caught error:ArgumentError: Error #2008: Parameter breakOpportunity must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set breakOpportunity()
+  Value:auto
   Value:all
   Value:any
   Value:auto
@@ -77,6 +92,15 @@ color
   Value:4294967295
 digitCase
   Caught error:TypeError: Error #2007: Parameter digitCase must be non-null.
+	at flash.text.engine::ElementFormat/set digitCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter digitCase must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set digitCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter digitCase must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set digitCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter digitCase must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set digitCase()
   Value:default
   Caught error:ArgumentError: Error #2008: Parameter digitCase must be one of the accepted values.
@@ -98,11 +122,26 @@ digitWidth
   Caught error:ArgumentError: Error #2008: Parameter digitWidth must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set digitWidth()
   Value:default
+  Caught error:ArgumentError: Error #2008: Parameter digitWidth must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set digitWidth()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter digitWidth must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set digitWidth()
+  Value:default
   Value:default
   Value:proportional
   Value:tabular
 dominantBaseline
   Caught error:TypeError: Error #2007: Parameter dominantBaseline must be non-null.
+	at flash.text.engine::ElementFormat/set dominantBaseline()
+  Value:roman
+  Caught error:ArgumentError: Error #2008: Parameter dominantBaseline must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set dominantBaseline()
+  Value:roman
+  Caught error:ArgumentError: Error #2008: Parameter dominantBaseline must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set dominantBaseline()
+  Value:roman
+  Caught error:ArgumentError: Error #2008: Parameter dominantBaseline must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set dominantBaseline()
   Value:roman
   Caught error:ArgumentError: Error #2008: Parameter dominantBaseline must be one of the accepted values.
@@ -150,11 +189,23 @@ kerning
   Caught error:ArgumentError: Error #2008: Parameter kerning must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set kerning()
   Value:on
+  Caught error:ArgumentError: Error #2008: Parameter kerning must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set kerning()
+  Value:on
+  Caught error:ArgumentError: Error #2008: Parameter kerning must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set kerning()
+  Value:on
   Value:on
   Value:off
   Value:auto
 ligatureLevel
   Caught error:TypeError: Error #2007: Parameter ligatureLevel must be non-null.
+	at flash.text.engine::ElementFormat/set ligatureLevel()
+  Value:common
+  Caught error:ArgumentError: Error #2008: Parameter ligatureLevel must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set ligatureLevel()
+  Value:common
+  Caught error:ArgumentError: Error #2008: Parameter ligatureLevel must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set ligatureLevel()
   Value:common
   Caught error:ArgumentError: Error #2008: Parameter ligatureLevel must be one of the accepted values.
@@ -181,6 +232,12 @@ locked
   Value:true
 textRotation
   Caught error:TypeError: Error #2007: Parameter textRotation must be non-null.
+	at flash.text.engine::ElementFormat/set textRotation()
+  Value:auto
+  Caught error:ArgumentError: Error #2008: Parameter textRotation must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set textRotation()
+  Value:auto
+  Caught error:ArgumentError: Error #2008: Parameter textRotation must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set textRotation()
   Value:auto
   Caught error:ArgumentError: Error #2008: Parameter textRotation must be one of the accepted values.
@@ -218,6 +275,15 @@ trackingRight
   Value:-Infinity
 typographicCase
   Caught error:TypeError: Error #2007: Parameter typographicCase must be non-null.
+	at flash.text.engine::ElementFormat/set typographicCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter typographicCase must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set typographicCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter typographicCase must be one of the accepted values.
+	at flash.text.engine::ElementFormat/set typographicCase()
+  Value:default
+  Caught error:ArgumentError: Error #2008: Parameter typographicCase must be one of the accepted values.
 	at flash.text.engine::ElementFormat/set typographicCase()
   Value:default
   Caught error:ArgumentError: Error #2008: Parameter typographicCase must be one of the accepted values.
