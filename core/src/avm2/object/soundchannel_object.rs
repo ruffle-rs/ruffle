@@ -28,6 +28,7 @@ pub fn sound_channel_allocator<'gc>(
                 should_stop: false,
             }),
             position: Cell::new(0.0),
+            last_sound_transform: Cell::new(None),
         },
     ))
     .into())
@@ -61,6 +62,10 @@ pub struct SoundChannelObjectData<'gc> {
 
     /// Position of the last playing sound in milliseconds.
     position: Cell<f64>,
+
+    /// The sound transform the sound last had. The channel keeps reporting it
+    /// once the sound is over and its instance is gone.
+    last_sound_transform: Cell<Option<SoundTransform>>,
 }
 
 pub enum SoundChannelData {
@@ -88,6 +93,7 @@ impl<'gc> SoundChannelObject<'gc> {
                     should_stop: false,
                 }),
                 position: Cell::new(0.0),
+                last_sound_transform: Cell::new(None),
             },
         ))
     }
@@ -137,6 +143,11 @@ impl<'gc> SoundChannelObject<'gc> {
                     context.set_local_sound_transform(instance, *sound_transform);
                 }
 
+                // The transform can also have come from `Sound.play`.
+                self.0
+                    .last_sound_transform
+                    .set(context.local_sound_transform(instance).cloned());
+
                 if *should_stop {
                     context.stop_sound(instance);
                 }
@@ -158,10 +169,16 @@ impl<'gc> SoundChannelObject<'gc> {
             SoundChannelData::NotLoaded {
                 sound_transform, ..
             } => sound_transform,
-            SoundChannelData::Loaded { sound_instance } => activation
-                .context
-                .local_sound_transform(sound_instance)
-                .cloned(),
+            SoundChannelData::Loaded { sound_instance } => {
+                // A sound that has finished or was stopped has no instance to
+                // ask anymore, but its channel still has the transform.
+                if let Some(sound_transform) =
+                    activation.context.local_sound_transform(sound_instance)
+                {
+                    self.0.last_sound_transform.set(Some(*sound_transform));
+                }
+                self.0.last_sound_transform.get()
+            }
         }
     }
 
@@ -181,6 +198,7 @@ impl<'gc> SoundChannelObject<'gc> {
                 activation
                     .context
                     .set_local_sound_transform(*sound_instance, new_sound_transform);
+                self.0.last_sound_transform.set(Some(new_sound_transform));
             }
         }
     }
