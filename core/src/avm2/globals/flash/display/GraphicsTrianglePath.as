@@ -19,7 +19,11 @@ package flash.display {
             uvtData:Vector.<Number> = null,
             culling:String = "none"
         ) {
-            this.culling = culling;
+            if (!isCulling(culling)) {
+                Error.throwError(ArgumentError, 2008, "culling");
+            }
+
+            this._culling = culling;
             this.indices = indices;
             this.uvtData = uvtData;
             this.vertices = vertices;
@@ -29,8 +33,17 @@ package flash.display {
             return this._culling;
         }
         public function set culling(value:String):void {
-            // TODO do validation
+            if (!isCulling(value)) {
+                Error.throwError(ArgumentError, 2008, "culling");
+            }
+
             this._culling = value;
+        }
+
+        private static function isCulling(value:String):Boolean {
+            return value == TriangleCulling.NONE ||
+                value == TriangleCulling.POSITIVE ||
+                value == TriangleCulling.NEGATIVE;
         }
     }
 }

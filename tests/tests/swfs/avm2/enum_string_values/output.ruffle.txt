@@ -190,22 +190,100 @@ undefined -> TypeError: Error #2007: Parameter display must be non-null.
 "none" -> "none"
 "positive" -> "positive"
 "negative" -> "negative"
-"Positive" -> "Positive"
-"NEGATIVE" -> "NEGATIVE"
-"None" -> "None"
-"" -> ""
-"foo" -> "foo"
-null -> null
+"Positive" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
+"NEGATIVE" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
+"None" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
+"" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
+"foo" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
+null -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/traceSet()
+	at Test$/testTrianglePathCulling()
+	at Test()
 // GraphicsTrianglePath constructor
 "none" -> "none"
 "positive" -> "positive"
 "negative" -> "negative"
-"Positive" -> "Positive"
-"NEGATIVE" -> "NEGATIVE"
-"None" -> "None"
-"" -> ""
-"foo" -> "foo"
-null -> null
+"Positive" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
+"NEGATIVE" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
+"None" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
+"" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
+"foo" -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
+null -> ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTrianglePathConstructor()
+	at Test()
 // FontDescription.fontWeight
 "normal" -> "normal"
 "bold" -> "bold"
