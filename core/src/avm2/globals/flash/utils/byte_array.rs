@@ -353,7 +353,7 @@ pub fn set_endian<'gc>(
     if let Some(mut bytearray) = this.as_bytearray_mut() {
         let endian = args.get_string_non_null(activation, 0, "endian")?;
         let Some(endian) = Endian::from_avm2_str(&endian) else {
-            return Err(make_error_2008(activation, "endian"));
+            return Err(make_error_2008(activation, "type"));
         };
 
         bytearray.set_endian(endian);
