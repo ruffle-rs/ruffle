@@ -14,12 +14,13 @@ use crate::avm2::object::{Object, TObject as _, VectorObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2::vector::VectorStorage;
-use crate::avm2::{ArrayStorage, Error};
+use crate::avm2::{ArrayStorage, Avm2StrRepresentable, Error};
 use crate::avm2_stub_method;
 use crate::display_object::TDisplayObject;
 use crate::drawing::Drawing;
 use crate::string::{AvmString, WStr};
 use either::Either;
+use ruffle_macros::Avm2Enum;
 use ruffle_render::shape_utils::{DrawCommand, FillRule, GradientType};
 use std::f64::consts::FRAC_1_SQRT_2;
 use swf::{
@@ -1073,7 +1074,7 @@ pub fn draw_triangles<'gc>(
 
         let culling = {
             let culling = args.get_string(activation, 3);
-            TriangleCulling::from_string(culling)
+            TriangleCulling::from_avm2_str(&culling)
                 .ok_or_else(|| make_error_2004(activation, Error2004Type::ArgumentError))?
         };
 
@@ -1236,26 +1237,17 @@ fn make_point([x, y]: &[Value; 2]) -> Point<Twips> {
     Point::new(x, y)
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Avm2Enum)]
 enum TriangleCulling {
+    #[avm2_variant("none")]
     None,
+    #[avm2_variant("positive")]
     Positive,
+    #[avm2_variant("negative")]
     Negative,
 }
 
 impl TriangleCulling {
-    fn from_string(value: AvmString) -> Option<Self> {
-        if &value == b"none" {
-            Some(Self::None)
-        } else if &value == b"positive" {
-            Some(Self::Positive)
-        } else if &value == b"negative" {
-            Some(Self::Negative)
-        } else {
-            None
-        }
-    }
-
     #[inline]
     fn cull(self, points: [Point<Twips>; 3]) -> bool {
         fn triangle_orientation([a, b, c]: [Point<Twips>; 3]) -> i64 {
@@ -1621,7 +1613,7 @@ fn handle_graphics_triangle_path<'gc>(
             .get_slot(graphics_triangle_path_slots::_CULLING)
             .coerce_to_string(activation)?;
 
-        TriangleCulling::from_string(culling)
+        TriangleCulling::from_avm2_str(&culling)
             .ok_or_else(|| make_error_2008(activation, "culling"))?
     };
 
