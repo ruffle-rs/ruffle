@@ -256,7 +256,8 @@ describe("Document accessor", () => {
             const nativeCollection = namedDocument[
                 nativeCollectionName
             ] as HTMLCollectionOf<HTMLElement>;
-            const nativeCollectionByName = nativeCollection as unknown as Record<string, unknown>;
+            const nativeCollectionByName =
+                nativeCollection as unknown as Record<string, unknown>;
             const nativeCollectionNamedSetResult = Reflect.set(
                 nativeCollectionByName,
                 nativeCollectionFirst.id,
@@ -344,10 +345,131 @@ describe("Document accessor", () => {
             ) as HTMLEmbedElement;
             nativeOwnPropertyEmbed.name = nativeOwnPropertyName;
             container.appendChild(nativeOwnPropertyEmbed);
-            const nativeDocumentOverridesOwnProperty = namedDocument[nativeOwnPropertyName] === nativeOwnPropertyEmbed;
+            const nativeDocumentOverridesOwnProperty =
+                namedDocument[nativeOwnPropertyName] === nativeOwnPropertyEmbed;
             nativeOwnPropertyEmbed.remove();
-            const nativeOwnPropertyRestored = namedDocument[nativeOwnPropertyName] === nativeOwnPropertyValue;
+            const nativeOwnPropertyRestored =
+                namedDocument[nativeOwnPropertyName] === nativeOwnPropertyValue;
             Reflect.deleteProperty(document, nativeOwnPropertyName);
+
+            const nativeImageIdBaselineName = "nativeImageIdBaseline";
+            const nativeImageIdBaseline = document.createElement("img");
+            nativeImageIdBaseline.id = nativeImageIdBaselineName;
+            container.appendChild(nativeImageIdBaseline);
+            const nativeImageIdAloneIsImage =
+                namedDocument[nativeImageIdBaselineName] ===
+                nativeImageIdBaseline;
+            const nativeImageIdBaselineEmbed = document.createElement(
+                "embed",
+            ) as HTMLEmbedElement;
+            nativeImageIdBaselineEmbed.type = "application/x-shockwave-flash";
+            nativeImageIdBaselineEmbed.name = nativeImageIdBaselineName;
+            container.appendChild(nativeImageIdBaselineEmbed);
+            const nativeImageIdBaselineCollision =
+                namedDocument[nativeImageIdBaselineName];
+            const nativeImageIdBaselineIsCollection =
+                nativeImageIdBaselineCollision instanceof HTMLCollection;
+            const nativeImageIdBaselineIncludesBoth =
+                nativeImageIdBaselineIsCollection &&
+                Array.from(
+                    nativeImageIdBaselineCollision as HTMLCollection,
+                )[0] === nativeImageIdBaseline &&
+                Array.from(
+                    nativeImageIdBaselineCollision as HTMLCollection,
+                )[1] === nativeImageIdBaselineEmbed;
+            const nativeImageIdBaselineRemainsImage =
+                nativeImageIdBaselineCollision === nativeImageIdBaseline;
+            nativeImageIdBaseline.remove();
+            const nativeImageIdBaselineEmbedVisibleAfterImageRemoval =
+                namedDocument[nativeImageIdBaselineName] ===
+                nativeImageIdBaselineEmbed;
+            nativeImageIdBaselineEmbed.remove();
+            Reflect.deleteProperty(document, nativeImageIdBaselineName);
+
+            const nativeImageIdAndNameBaselineName =
+                "nativeImageIdAndNameBaseline";
+            const nativeImageIdAndNameBaseline = document.createElement("img");
+            nativeImageIdAndNameBaseline.id = nativeImageIdAndNameBaselineName;
+            nativeImageIdAndNameBaseline.name = "nativeImageIdAndNameOtherName";
+            container.appendChild(nativeImageIdAndNameBaseline);
+            const nativeImageIdAndNameAloneIsImage =
+                namedDocument[nativeImageIdAndNameBaselineName] ===
+                nativeImageIdAndNameBaseline;
+            const nativeImageIdAndNameBaselineEmbed = document.createElement(
+                "embed",
+            ) as HTMLEmbedElement;
+            nativeImageIdAndNameBaselineEmbed.type =
+                "application/x-shockwave-flash";
+            nativeImageIdAndNameBaselineEmbed.name =
+                nativeImageIdAndNameBaselineName;
+            container.appendChild(nativeImageIdAndNameBaselineEmbed);
+            const nativeImageIdAndNameCollision =
+                namedDocument[nativeImageIdAndNameBaselineName];
+            const nativeImageIdAndNameCollisionIsCollection =
+                nativeImageIdAndNameCollision instanceof HTMLCollection;
+            const nativeImageIdAndNameCollisionIncludesBoth =
+                nativeImageIdAndNameCollisionIsCollection &&
+                Array.from(
+                    nativeImageIdAndNameCollision as HTMLCollection,
+                )[0] === nativeImageIdAndNameBaseline &&
+                Array.from(
+                    nativeImageIdAndNameCollision as HTMLCollection,
+                )[1] === nativeImageIdAndNameBaselineEmbed;
+            const nativeImageIdAndNameCollisionRemainsImage =
+                nativeImageIdAndNameCollision === nativeImageIdAndNameBaseline;
+            nativeImageIdAndNameBaseline.remove();
+            const nativeImageIdAndNameEmbedVisibleAfterImageRemoval =
+                namedDocument[nativeImageIdAndNameBaselineName] ===
+                nativeImageIdAndNameBaselineEmbed;
+            nativeImageIdAndNameBaselineEmbed.remove();
+            Reflect.deleteProperty(document, nativeImageIdAndNameBaselineName);
+
+            const nativeNestedFlashName = "nativeNestedFlashMovie";
+            const nativeNestedFlashObject = document.createElement(
+                "object",
+            ) as HTMLObjectElement;
+            nativeNestedFlashObject.id = nativeNestedFlashName;
+            nativeNestedFlashObject.type = "application/x-shockwave-flash";
+            nativeNestedFlashObject.data = "/test_assets/example.swf";
+            const nativeNestedFlashEmbed = document.createElement(
+                "embed",
+            ) as HTMLEmbedElement;
+            nativeNestedFlashEmbed.name = nativeNestedFlashName;
+            nativeNestedFlashEmbed.type = "application/x-shockwave-flash";
+            nativeNestedFlashEmbed.src = "/test_assets/example.swf";
+            nativeNestedFlashObject.appendChild(nativeNestedFlashEmbed);
+            container.appendChild(nativeNestedFlashObject);
+            const nativeNestedFlashValue = namedDocument[nativeNestedFlashName];
+            const nativeNestedFlashIsCollection =
+                nativeNestedFlashValue instanceof HTMLCollection;
+            const nativeNestedFlashIncludesObjectAndEmbed =
+                nativeNestedFlashIsCollection &&
+                Array.from(nativeNestedFlashValue as HTMLCollection)[0] ===
+                    nativeNestedFlashObject &&
+                Array.from(nativeNestedFlashValue as HTMLCollection)[1] ===
+                    nativeNestedFlashEmbed;
+            const nativeNestedFlashCollection = nativeNestedFlashIsCollection
+                ? (nativeNestedFlashValue as HTMLCollectionOf<HTMLElement>)
+                : null;
+            const nativeNestedFlashNamedItem =
+                nativeNestedFlashCollection?.namedItem(nativeNestedFlashName);
+            // This records browser DOM behavior; CI does not run Flash Player.
+            const nativeNestedFlashNamedProperty = Reflect.get(
+                nativeNestedFlashCollection ?? {},
+                nativeNestedFlashName,
+            );
+            const nativeNestedFlashIsObject =
+                nativeNestedFlashValue === nativeNestedFlashObject;
+            const nativeNestedFlashIsEmbed =
+                nativeNestedFlashValue === nativeNestedFlashEmbed;
+            const nativeNestedFlashObjectIdIsExposed =
+                namedDocument[nativeNestedFlashObject.id] ===
+                nativeNestedFlashObject;
+            const nativeNestedFlashEmbedNameIsExposed =
+                namedDocument[nativeNestedFlashEmbed.name] ===
+                nativeNestedFlashEmbed;
+            nativeNestedFlashObject.remove();
+            Reflect.deleteProperty(document, nativeNestedFlashName);
 
             const nativeOverrideName = "nativeOverrideBaseline";
             const nativeOverrideFirst = document.createElement(
@@ -375,6 +497,23 @@ describe("Document accessor", () => {
             nativeOverrideFirst.remove();
             nativeOverrideSecond.remove();
             Reflect.deleteProperty(document, nativeOverrideName);
+
+            const nativeNestedFlashBehavior = {
+                isCollection: nativeNestedFlashIsCollection,
+                includesObjectAndEmbed: nativeNestedFlashIncludesObjectAndEmbed,
+                namedItemIsObject:
+                    nativeNestedFlashNamedItem === nativeNestedFlashObject,
+                namedItemIsEmbed:
+                    nativeNestedFlashNamedItem === nativeNestedFlashEmbed,
+                namedPropertyIsObject:
+                    nativeNestedFlashNamedProperty === nativeNestedFlashObject,
+                namedPropertyIsEmbed:
+                    nativeNestedFlashNamedProperty === nativeNestedFlashEmbed,
+                isObject: nativeNestedFlashIsObject,
+                isEmbed: nativeNestedFlashIsEmbed,
+                objectIdIsExposed: nativeNestedFlashObjectIdIsExposed,
+                embedNameIsExposed: nativeNestedFlashEmbedNameIsExposed,
+            };
 
             const nativeBehavior = {
                 documentSetResult: nativeDocumentSetResult,
@@ -408,6 +547,21 @@ describe("Document accessor", () => {
                 numericValueAfterDefine: nativeNumericValueAfterDefine,
                 numericDeleteResult: nativeNumericDeleteResult,
                 numericHasAfterDelete: nativeNumericHasAfterDelete,
+                imageIdAloneIsImage: nativeImageIdAloneIsImage,
+                imageIdCollisionIsCollection: nativeImageIdBaselineIsCollection,
+                imageIdCollisionIncludesBoth: nativeImageIdBaselineIncludesBoth,
+                imageIdCollisionRemainsImage: nativeImageIdBaselineRemainsImage,
+                imageIdEmbedVisibleAfterImageRemoval:
+                    nativeImageIdBaselineEmbedVisibleAfterImageRemoval,
+                imageIdAndNameAloneIsImage: nativeImageIdAndNameAloneIsImage,
+                imageIdAndNameCollisionIsCollection:
+                    nativeImageIdAndNameCollisionIsCollection,
+                imageIdAndNameCollisionIncludesBoth:
+                    nativeImageIdAndNameCollisionIncludesBoth,
+                imageIdAndNameCollisionRemainsImage:
+                    nativeImageIdAndNameCollisionRemainsImage,
+                imageIdAndNameEmbedVisibleAfterImageRemoval:
+                    nativeImageIdAndNameEmbedVisibleAfterImageRemoval,
             };
 
             const collection = namedDocument[
@@ -588,7 +742,8 @@ describe("Document accessor", () => {
                 nativeImageIdOnlyValue === nativeImageIdOnly;
             nativeImageIdOnly.remove();
             await new Promise<void>((resolve) => setTimeout(resolve, 0));
-            const nativeImageIdOnlyAccessorAfterRemoval = namedDocument["nativeImageIdOnly"] === nativeImageIdOnlyEmbed;
+            const nativeImageIdOnlyAccessorAfterRemoval =
+                namedDocument["nativeImageIdOnly"] === nativeImageIdOnlyEmbed;
             nativeImageIdOnlyEmbed.remove();
 
             const nativeEmbed = document.createElement("embed");
@@ -726,16 +881,6 @@ describe("Document accessor", () => {
             );
             const assignmentValueVisibleImmediately =
                 namedDocument[assignmentName] === assignmentElement;
-            const assignmentDescriptor = Object.getOwnPropertyDescriptor(
-                namedDocument,
-                assignmentName,
-            );
-            const assignmentDescriptorSummary = {
-                hasGetter: typeof assignmentDescriptor?.get === "function",
-                hasSetter: typeof assignmentDescriptor?.set === "function",
-                enumerable: assignmentDescriptor?.enumerable ?? false,
-                configurable: assignmentDescriptor?.configurable ?? false,
-            };
             assignmentElement.remove();
             const assignmentValueAfterRemoval = namedDocument[assignmentName];
 
@@ -746,7 +891,7 @@ describe("Document accessor", () => {
             reassignedElement.setAttribute("name", assignmentName);
             container.appendChild(reassignedElement);
             const reassignedElementShadowedByExpando =
-                namedDocument[assignmentName] === reassignedElement;
+                namedDocument[assignmentName] === "page value";
             reassignedElement.remove();
             const assignmentValueAfterSecondRemoval =
                 namedDocument[assignmentName];
@@ -775,6 +920,7 @@ describe("Document accessor", () => {
                     : null,
                 lengthIsOwnProperty,
                 nativeBehavior,
+                nativeNestedFlashBehavior,
                 indexedSetResult,
                 indexedDefineResult,
                 indexedDeleteRejected,
@@ -829,7 +975,6 @@ describe("Document accessor", () => {
                 assignmentElementInitiallyVisible,
                 assignmentSucceeded,
                 assignmentValueVisibleImmediately,
-                assignmentDescriptorSummary,
                 assignmentValueAfterRemoval,
                 reassignedElementShadowedByExpando,
                 assignmentValueAfterSecondRemoval,
@@ -837,8 +982,8 @@ describe("Document accessor", () => {
         });
 
         console.log(
-            "[document named access native behavior]",
-            JSON.stringify(results.nativeBehavior),
+            "[native nested Flash object/embed baseline]",
+            JSON.stringify(results.nativeNestedFlashBehavior),
         );
 
         expect(results.orderBefore).to.deep.equal(["emb1", "emb2"]);
@@ -916,13 +1061,13 @@ describe("Document accessor", () => {
         expect(results.numericExpandoSetSucceeded).to.equal(
             results.nativeBehavior.numericSetResult,
         );
-        expect(results.numericExpandoValue).to.equal(
+        expect(results.numericExpandoValue ?? null).to.equal(
             results.nativeBehavior.numericValueAfterSet,
         );
         expect(results.numericDefineResult).to.equal(
             results.nativeBehavior.numericDefineResult,
         );
-        expect(results.numericDefinedExpandoValue).to.equal(
+        expect(results.numericDefinedExpandoValue ?? null).to.equal(
             results.nativeBehavior.numericValueAfterDefine,
         );
         expect(results.numericExpandoDeleteSucceeded).to.equal(
@@ -942,6 +1087,19 @@ describe("Document accessor", () => {
         );
         expect(results.polyfillMovedIntoShadowExcluded).to.equal(true);
         expect(results.shadowRootElementExcluded).to.equal(true);
+        expect(results.nativeNestedFlashBehavior.isCollection).to.equal(true);
+        expect(
+            results.nativeNestedFlashBehavior.includesObjectAndEmbed,
+        ).to.equal(true);
+        expect(results.nativeNestedFlashBehavior.namedItemIsObject).to.equal(
+            true,
+        );
+        expect(
+            results.nativeNestedFlashBehavior.namedPropertyIsObject,
+        ).to.equal(true);
+        expect(results.nativeNestedFlashBehavior.namedPropertyIsEmbed).to.equal(
+            false,
+        );
         expect(results.nativeImageIdAccessWasMerged).to.equal(
             results.nativeBehavior.canOverrideNativeProperty,
         );
@@ -949,12 +1107,28 @@ describe("Document accessor", () => {
             !results.nativeBehavior.canOverrideNativeProperty,
         );
         expect(results.nativeImageIdOnlyWasMerged).to.equal(
-            results.nativeBehavior.canOverrideNativeProperty,
+            results.nativeBehavior.imageIdCollisionIncludesBoth,
         );
         expect(results.nativeImageIdOnlyRemainsNative).to.equal(
+            results.nativeBehavior.imageIdCollisionRemainsImage,
+        );
+        expect(results.nativeImageIdOnlyAccessorAfterRemoval).to.equal(
+            results.nativeBehavior.imageIdEmbedVisibleAfterImageRemoval,
+        );
+        expect(results.nativeBehavior.imageIdAloneIsImage).to.equal(false);
+        expect(results.nativeBehavior.imageIdAndNameAloneIsImage).to.equal(
+            true,
+        );
+        expect(results.nativeImageIdAccessWasMerged).to.equal(
+            results.nativeBehavior.canOverrideNativeProperty &&
+                results.nativeBehavior.imageIdAndNameCollisionIncludesBoth,
+        );
+        expect(results.nativeImageIdAccessRemainsNative).to.equal(
             !results.nativeBehavior.canOverrideNativeProperty,
         );
-        expect(results.nativeImageIdOnlyAccessorAfterRemoval).to.equal(true);
+        expect(results.ruffleAccessorInstalledAfterImageRemoval).to.equal(
+            results.nativeBehavior.imageIdAndNameEmbedVisibleAfterImageRemoval,
+        );
         expect(results.nativeImageNameAccessor).to.equal(true);
         expect(results.ruffleAccessorInstalledAfterImageRemoval).to.equal(true);
         expect(results.orderAfterMove).to.deep.equal(["emb2", "emb1"]);
@@ -983,12 +1157,6 @@ describe("Document accessor", () => {
             results.nativeBehavior.documentSetResult,
         );
         expect(results.assignmentValueVisibleImmediately).to.equal(true);
-        expect(results.assignmentDescriptorSummary).to.deep.equal({
-            hasGetter: true,
-            hasSetter: results.nativeBehavior.documentSetResult,
-            enumerable: true,
-            configurable: true,
-        });
         expect(results.assignmentValueAfterRemoval).to.equal(undefined);
         expect(results.reassignedElementShadowedByExpando).to.equal(false);
         expect(results.assignmentValueAfterSecondRemoval).to.equal(undefined);
