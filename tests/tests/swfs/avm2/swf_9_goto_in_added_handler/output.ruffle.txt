@@ -7,11 +7,11 @@ Named constructor added
 after target.gotoAndStop(2): currentFrame = 2, kid = null
 -- frameConstructed
 Test frame2
+target frame2, currentFrame = 2, kid = null
 -- exitFrame
 -- enterFrame 1
 Kid constructor (parent target)
 -- frameConstructed
-target frame2, currentFrame = 2, kid = [object Kid]
 -- exitFrame
 -- enterFrame 2
 -- frameConstructed
