@@ -4,6 +4,7 @@ import {
     isFallbackElement,
     isYoutubeFlashSource,
     workaroundYoutubeMixedContent,
+    updateDocumentNamedAccessors,
 } from "./inner.js";
 import { registerElement } from "../register-element.js";
 import { isSwf } from "../../swf-utils.js";
@@ -23,6 +24,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      */
     override connectedCallback(): void {
         super.connectedCallback();
+        updateDocumentNamedAccessors(this);
         const src = this.attributes.getNamedItem("src");
         if (src) {
             // Get the configuration options that have been overwritten for this movie.
@@ -33,6 +35,15 @@ export class RuffleEmbedElement extends RufflePlayerElement {
             // Kick off the SWF download.
             this.load(options, true);
         }
+    }
+
+    /**
+     * @ignore
+     * @internal
+     */
+    override disconnectedCallback(): void {
+        updateDocumentNamedAccessors(this);
+        super.disconnectedCallback();
     }
 
     /**
@@ -76,7 +87,7 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      * @internal
      */
     static override get observedAttributes(): string[] {
-        return [...RufflePlayerElement.observedAttributes, "src"];
+        return [...RufflePlayerElement.observedAttributes, "src", "name"];
     }
 
     /**
@@ -89,6 +100,10 @@ export class RuffleEmbedElement extends RufflePlayerElement {
         newValue: string | undefined,
     ): void {
         super.attributeChangedCallback(name, oldValue, newValue);
+        if (name === "name" && oldValue !== newValue) {
+            updateDocumentNamedAccessors(this);
+            return;
+        }
         if (this.isConnected && name === "src") {
             const src = this.attributes.getNamedItem("src");
             if (src) {
@@ -207,5 +222,25 @@ export class RuffleEmbedElement extends RufflePlayerElement {
      */
     set type(typeVal: string) {
         this.setAttribute("type", typeVal);
+    }
+
+    /**
+     * Polyfill of name getter
+     *
+     * @ignore
+     * @internal
+     */
+    get name(): string {
+        return this.getAttribute("name") ?? "";
+    }
+
+    /**
+     * Polyfill of name setter
+     *
+     * @ignore
+     * @internal
+     */
+    set name(name: string) {
+        this.setAttribute("name", name);
     }
 }
