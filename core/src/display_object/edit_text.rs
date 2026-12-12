@@ -1313,7 +1313,6 @@ impl<'gc> EditText<'gc> {
                                 matrix: transform.matrix.clone(),
                                 color_transform,
                                 perspective_projection: transform.perspective_projection,
-                                tz: transform.tz,
                             });
                         } else {
                             context.transform_stack.push(transform);
