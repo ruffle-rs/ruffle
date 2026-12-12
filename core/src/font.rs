@@ -20,6 +20,7 @@ pub use text_render_settings::TextRenderSettings;
 use crate::font::glyph::GlyphRef;
 use crate::string::WStr;
 use gc_arena::{Collect, Gc, Mutation};
+use ruffle_macros::Avm2Enum;
 use ruffle_render::backend::RenderBackend;
 use std::hash::{Hash, Hasher};
 use swf::Twips;
@@ -228,11 +229,14 @@ impl GlyphSource {
     }
 }
 
-#[derive(Debug, Clone, Copy, Eq, PartialEq, Collect, Hash)]
+#[derive(Debug, Clone, Copy, Eq, PartialEq, Collect, Hash, Avm2Enum)]
 #[collect(require_static)]
 pub enum FontType {
+    #[avm2_variant("embedded")]
     Embedded,
+    #[avm2_variant("embeddedCFF")]
     EmbeddedCFF,
+    #[avm2_variant("device")]
     Device,
 }
 

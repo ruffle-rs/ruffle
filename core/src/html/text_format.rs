@@ -7,6 +7,7 @@ use crate::tag_utils::SwfMovie;
 use gc_arena::Collect;
 use quick_xml::{Reader, escape::escape, events::Event};
 use ruffle_common::xml::{CoalescedEvent, TextCoalescer};
+use ruffle_macros::Avm2Enum;
 use ruffle_wstr::utils::{swf_is_ascii_hexdigit, swf_is_newline, swf_is_whitespace};
 use std::borrow::Cow;
 use std::cmp::{Ordering, min};
@@ -114,11 +115,14 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
     Some(result_str)
 }
 
-#[derive(Default, Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Default, Clone, Copy, Debug, Eq, PartialEq, Avm2Enum)]
 pub enum TextDisplay {
     #[default]
+    #[avm2_variant("block")]
     Block,
+    #[avm2_variant("inline")]
     Inline,
+    #[avm2_variant("none")]
     None,
 }
 

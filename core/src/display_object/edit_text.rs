@@ -40,7 +40,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::lock::{Lock, RefLock};
 use gc_arena::{Collect, Gc, Mutation};
 use ruffle_common::utils::HasPrefixField;
-use ruffle_macros::istr;
+use ruffle_macros::{Avm2Enum, istr};
 use ruffle_render::commands::Command as RenderCommand;
 use ruffle_render::commands::CommandHandler;
 use ruffle_render::matrix::Matrix;
@@ -55,12 +55,16 @@ use unicode_segmentation::UnicodeSegmentation;
 use super::interactive::Avm2MousePick;
 
 /// The kind of autosizing behavior an `EditText` should have, if any
-#[derive(Copy, Clone, Collect, Debug, PartialEq, Eq)]
+#[derive(Copy, Clone, Collect, Debug, PartialEq, Eq, Avm2Enum)]
 #[collect(no_drop)]
 pub enum AutoSizeMode {
+    #[avm2_variant("none")]
     None,
+    #[avm2_variant("left")]
     Left,
+    #[avm2_variant("center")]
     Center,
+    #[avm2_variant("right")]
     Right,
 }
 

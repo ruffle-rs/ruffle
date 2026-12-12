@@ -7,7 +7,7 @@ use crate::avm2::globals::flash::display::display_object::initialize_for_allocat
 use crate::avm2::object::{ClassObject, Object, TextFormatObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage, Error};
+use crate::avm2::{ArrayObject, ArrayStorage, Avm2StrRepresentable, Error};
 use crate::display_object::{AutoSizeMode, EditText, TextSelection};
 use crate::html::TextFormat;
 use crate::string::AvmString;
@@ -74,14 +74,7 @@ pub fn get_auto_size<'gc>(
         .as_display_object()
         .and_then(|this| this.as_edit_text())
     {
-        let autosize = match this.autosize() {
-            AutoSizeMode::None => istr!("none"),
-            AutoSizeMode::Left => istr!("left"),
-            AutoSizeMode::Center => istr!("center"),
-            AutoSizeMode::Right => istr!("right"),
-        };
-
-        return Ok(autosize.into());
+        return Ok(this.autosize().as_avm2_str(activation).into());
     }
 
     Ok(Value::Undefined)
@@ -99,20 +92,11 @@ pub fn set_auto_size<'gc>(
         .and_then(|this| this.as_edit_text())
     {
         let value = args.get_string_non_null(activation, 0, "autoSize")?;
-        this.set_autosize(
-            if &value == b"left" {
-                AutoSizeMode::Left
-            } else if &value == b"center" {
-                AutoSizeMode::Center
-            } else if &value == b"right" {
-                AutoSizeMode::Right
-            } else if &value == b"none" {
-                AutoSizeMode::None
-            } else {
-                return Err(make_error_2008(activation, "autoSize"));
-            },
-            activation.context,
-        );
+        let Some(autosize) = AutoSizeMode::from_avm2_str(&value) else {
+            return Err(make_error_2008(activation, "autoSize"));
+        };
+
+        this.set_autosize(autosize, activation.context);
     }
 
     Ok(Value::Undefined)
