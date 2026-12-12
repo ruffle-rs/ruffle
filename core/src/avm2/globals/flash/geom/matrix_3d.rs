@@ -796,7 +796,8 @@ pub fn decompose<'gc>(
 
     // NOTE: It looks like Flash Player returns uninitialized values here when
     // it doesn't write to a certain component, e.g. rotation.w in case of
-    // "eulerAngles". Take this into account when testing.
+    // "eulerAngles", and for all of them when the f32 determinant is 0.
+    // Take this into account when testing.
     let components = [
         vector3d_to_object(activation, translation),
         vector3d_to_object(activation, rotation),
