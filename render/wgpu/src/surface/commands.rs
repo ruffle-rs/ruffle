@@ -249,7 +249,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             BlendType::Trivial(blend_mode) => {
                 let transform = Transform {
                     matrix: Matrix::scale(target.width() as f32, target.height() as f32).into(),
-                    tz: 0.0,
                     color_transform: Default::default(),
                     perspective_projection: None,
                 };
@@ -479,7 +478,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
         self.add_to_current(
             &Transform {
                 matrix: matrix.into(),
-                tz: 0.0,
                 color_transform: ColorTransform::multiply_from(color),
                 perspective_projection: None,
             },
@@ -500,7 +498,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             self.add_to_current(
                 &Transform {
                     matrix: matrix.into(),
-                    tz: 0.0,
                     color_transform: ColorTransform::multiply_from(color),
                     perspective_projection: None,
                 },
@@ -522,7 +519,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             self.add_to_current(
                 &Transform {
                     matrix: matrix.into(),
-                    tz: 0.0,
                     color_transform: ColorTransform::multiply_from(color),
                     perspective_projection: None,
                 },
@@ -622,7 +618,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
         self.add_to_current(
             &Transform {
                 matrix: matrix.into(),
-                tz: 0.0,
                 color_transform: Default::default(),
                 perspective_projection: None,
             },
