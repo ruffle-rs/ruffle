@@ -7,6 +7,8 @@ flash.display::DisplayObjectContainer
 null
 null
 Object
+end_with_dollar::Base
+end_with_dollar::Base
 flash.display::MovieClip
 Object
 flash.display::Sprite
@@ -16,3 +18,5 @@ flash.display::DisplayObjectContainer
 null
 null
 Object
+end_with_dollar::Base
+end_with_dollar::Base
