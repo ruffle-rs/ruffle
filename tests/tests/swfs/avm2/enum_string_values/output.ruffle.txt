@@ -1,42 +1,42 @@
 // ByteArray.endian
 "bigEndian" -> "bigEndian"
 "littleEndian" -> "littleEndian"
-"BIGENDIAN" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"BIGENDIAN" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testByteArrayEndian()
 	at Test()
-"bigendian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"bigendian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testByteArrayEndian()
 	at Test()
-"BigEndian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"BigEndian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testByteArrayEndian()
 	at Test()
-"LittleEndian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"LittleEndian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testByteArrayEndian()
 	at Test()
-"" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testByteArrayEndian()
 	at Test()
-"foo" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"foo" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.utils::ByteArray/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
@@ -53,49 +53,49 @@ null -> TypeError: Error #2007: Parameter endian must be non-null.
 // Socket.endian
 "bigEndian" -> "bigEndian"
 "littleEndian" -> "littleEndian"
-"BIGENDIAN" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"BIGENDIAN" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-"bigendian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"bigendian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-"BigEndian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"BigEndian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-"LittleEndian" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"LittleEndian" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-"" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-"foo" -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+"foo" -> ArgumentError: Error #2008: Parameter type must be one of the accepted values.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()
 	at Test$/traceSet()
 	at Test$/testSocketEndian()
 	at Test()
-null -> ArgumentError: Error #2008: Parameter endian must be one of the accepted values.
+null -> TypeError: Error #2007: Parameter endian must be non-null.
 	at flash.net::Socket/set endian()
 	at Function/<anonymous>()
 	at Test$/traceResult()

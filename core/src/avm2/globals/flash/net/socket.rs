@@ -141,9 +141,9 @@ pub fn set_endian<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(socket) = this.as_socket() {
-        let endian = args.get_string(activation, 0);
+        let endian = args.get_string_non_null(activation, 0, "endian")?;
         let Some(endian) = Endian::from_avm2_str(&endian) else {
-            return Err(make_error_2008(activation, "endian"));
+            return Err(make_error_2008(activation, "type"));
         };
 
         socket.set_endian(endian);
