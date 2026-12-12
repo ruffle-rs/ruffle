@@ -116,7 +116,7 @@ version = 32
 # The platform of the Flash Player whose behaviour to match where it differs
 # between platforms: "windows", "linux" or "macos". Falls back to "linux",
 # whichever platform the tests run on.
-platform = "linux"
+platform = "windows"
 
 # The value of the `allowNetworking` parameter: "all", "internal", or "none".
 # Defaults to "all".

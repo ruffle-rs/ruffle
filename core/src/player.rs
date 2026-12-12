@@ -2713,7 +2713,7 @@ impl PlayerBuilder {
             player_version: None,
             player_runtime: PlayerRuntime::default(),
             player_mode: PlayerMode::default(),
-            platform: PlayerPlatform::Linux,
+            platform: PlayerPlatform::Windows,
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
             page_url: None,
@@ -2918,7 +2918,7 @@ impl PlayerBuilder {
     }
 
     /// Configures the platform of the Flash Player whose behaviour to match
-    /// where it differs between platforms (default is `PlayerPlatform::Linux`).
+    /// where it differs between platforms (default is `PlayerPlatform::Windows`).
     pub fn with_platform(mut self, platform: PlayerPlatform) -> Self {
         self.platform = platform;
         self
