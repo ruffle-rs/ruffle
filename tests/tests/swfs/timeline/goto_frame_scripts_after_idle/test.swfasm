@@ -1,0 +1,30 @@
+// Nothing on the stage has a frame script to run, and then, one after the other
+// and each time followed by a goto that doesn't change anything: a clip with a
+// frame script is added to an object that has been walked already, another one
+// is added under a container that was just added, a frame script is registered
+// on a clip that has none, and a clip is added whose frame script goes to
+// another frame. Does each goto run the frame scripts that are due?
+Swf(
+    version: 16,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame]),
+        DefineSprite(id: 3, tags: [ShowFrame]),
+        DefineSprite(id: 4, tags: [ShowFrame, ShowFrame, ShowFrame]),
+        DoAbc(Asc(file: "Main.as", scripts: ["Holder.as", "Scripted.as", "Quiet.as", "Jumper.as"])),
+        SymbolClass([
+            (character: 0, name: "Main"),
+            (character: 1, name: "Holder"),
+            (character: 2, name: "Scripted"),
+            (character: 3, name: "Quiet"),
+            (character: 4, name: "Jumper"),
+        ]),
+        PlaceObject2(depth: 1, character: 1, name: "holder"),
+        PlaceObject2(depth: 2, character: 3, name: "quiet"),
+        ShowFrame,
+        End,
+    ],
+)

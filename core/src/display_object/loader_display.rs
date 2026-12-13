@@ -114,6 +114,26 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
         }
     }
 
+    fn run_frame_scripts(self, context: &mut UpdateContext<'gc>) {
+        // Nothing that could run a frame script has changed here since the last time.
+        if self.base().frame_scripts_idle() {
+            return;
+        }
+
+        for child in self.iter_render_list() {
+            child.run_frame_scripts(context);
+        }
+
+        self.base().set_frame_scripts_idle(
+            self.iter_render_list()
+                .all(|child| !child.may_have_frame_scripts_to_run()),
+        );
+    }
+
+    fn may_have_frame_scripts_to_run(self) -> bool {
+        !self.base().frame_scripts_idle()
+    }
+
     fn post_instantiation(
         self,
         context: &mut UpdateContext<'gc>,

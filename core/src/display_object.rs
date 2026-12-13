@@ -690,6 +690,14 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.contains_flag(DisplayObjectFlags::AVM1_PENDING_REMOVAL)
     }
 
+    pub fn frame_scripts_idle(&self) -> bool {
+        self.contains_flag(DisplayObjectFlags::FRAME_SCRIPTS_IDLE)
+    }
+
+    pub fn set_frame_scripts_idle(&self, value: bool) {
+        self.set_flag(DisplayObjectFlags::FRAME_SCRIPTS_IDLE, value);
+    }
+
     pub fn should_skip_next_enter_frame(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::SKIP_NEXT_ENTER_FRAME)
     }
@@ -1959,6 +1967,11 @@ pub trait TDisplayObject<'gc>:
         DisplayObjectBase::set_parent_ignoring_orphan_list(write, parent);
         let parent_removed = had_parent && parent.is_none();
 
+        // This object may bring clips with frame scripts to run to where a goto looks for them.
+        if let Some(parent) = parent {
+            parent.invalidate_frame_scripts();
+        }
+
         if parent_removed {
             if let Some(int) = self.as_interactive() {
                 int.drop_focus(context);
@@ -2395,6 +2408,24 @@ pub trait TDisplayObject<'gc>:
     /// 2. That newly created children have been instantiated and are present
     ///    as properties on the class
     fn construct_frame(self, _context: &mut UpdateContext<'gc>) {}
+
+    /// Whether this object, or one of its children, may have a frame script (or a queued goto) to run.
+    ///
+    /// A goto runs the frame scripts of the whole stage, and this is what lets it skip
+    /// the parts of the display list where there are none. Objects that can't have any,
+    /// such as shapes, never do; containers that don't keep track of it always may.
+    fn may_have_frame_scripts_to_run(self) -> bool {
+        self.as_container().is_some()
+    }
+
+    /// To be called when this object, or one of its children, may have a frame script
+    /// to run again: makes the next `run_frame_scripts` reach it.
+    #[no_dynamic]
+    fn invalidate_frame_scripts(self) {
+        for object in core::iter::successors(Some(self), |object| object.parent()) {
+            object.base().set_frame_scripts_idle(false);
+        }
+    }
 
     /// To be called when an AVM2 display object has finished being constructed.
     ///
@@ -3060,6 +3091,10 @@ bitflags! {
         /// events before removing it. Removing it again with these methods in
         /// the meantime throws an error.
         const BEING_REMOVED_BY_AVM2   = 1 << 17;
+
+        /// Whether `run_frame_scripts` has nothing to run for this object and its children.
+        /// It's unset on an object and its ancestors whenever that may have changed.
+        const FRAME_SCRIPTS_IDLE      = 1 << 18;
     }
 }
 
