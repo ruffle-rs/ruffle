@@ -41,16 +41,24 @@ package flash.utils {
         public native function clear():void;
 
         public function deflate():void {
-            this.compress("deflate");
+            this._compress("deflate");
         }
 
-        public native function compress(algorithm:String = CompressionAlgorithm.ZLIB):void;
+        public function compress(algorithm:String = CompressionAlgorithm.ZLIB):void {
+            this._compress(algorithm);
+        }
+
+        private native function _compress(algorithm:String):void;
 
         public function inflate():void {
-            this.uncompress("deflate");
+            this._uncompress("deflate");
         }
 
-        public native function uncompress(algorithm:String = CompressionAlgorithm.ZLIB):void;
+        public function uncompress(algorithm:String = CompressionAlgorithm.ZLIB):void {
+            this._uncompress(algorithm);
+        }
+
+        private native function _uncompress(algorithm:String):void;
 
         public native function toString():String;
 
