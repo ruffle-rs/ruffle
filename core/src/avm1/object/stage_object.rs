@@ -38,7 +38,7 @@ pub fn get_property<'gc>(
             .object1()
             // If an object doesn't have an object representation, e.g. Graphic,
             // then trying to access it returns the parent instead
-            .or_else(|| child.parent().and_then(|p| p.object1()))
+            .or_else(|| child.parent()?.object1())
             .map_or(Value::Undefined, Value::from);
         return Some(value);
     }
@@ -199,7 +199,7 @@ fn parse_level_id(digits: &WStr) -> i32 {
     let mut level_id: i32 = 0;
     for digit in digits
         .iter()
-        .map_while(|c| char::from_u32(c.into()).and_then(|c| c.to_digit(10)))
+        .map_while(|c| char::from_u32(c.into())?.to_digit(10))
     {
         level_id = level_id.wrapping_mul(10);
         level_id = level_id.wrapping_add(digit as i32);

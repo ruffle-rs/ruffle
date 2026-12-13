@@ -913,8 +913,9 @@ impl RuffleHandle {
         element
             .get_root_node()
             .dyn_ref::<ShadowRoot>()
-            .map(|root| root.host())
-            .and_then(|el| el.dyn_into::<HtmlElement>().ok())
+            .map(|root| root.host())?
+            .dyn_into::<HtmlElement>()
+            .ok()
     }
 
     fn set_up_focus_management(

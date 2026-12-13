@@ -241,9 +241,7 @@ impl<'gc> Object<'gc> {
             .filter(|property| property.allow_swf_version(activation.swf_version()))
             .map(|property| property.data())
             .or_else(|| {
-                read.native
-                    .as_display_object()
-                    .and_then(|dobj| stage_object::get_property(dobj, name, activation))
+                stage_object::get_property(read.native.as_display_object()?, name, activation)
             })
     }
 

@@ -1608,11 +1608,9 @@ fn to_xml_string_inner<'gc>(
     }
 
     let get_prefix = |node: &E4XNode<'gc>| {
-        node.namespace().and_then(|ns| {
-            get_namespace(&namespace_declarations, &ns)
-                .and_then(|ns| ns.prefix)
-                .filter(|p| !p.is_empty())
-        })
+        get_namespace(&namespace_declarations, &node.namespace()?)?
+            .prefix
+            .filter(|p| !p.is_empty())
     };
 
     buf.push_char('<');

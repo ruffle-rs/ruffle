@@ -273,9 +273,7 @@ pub fn string_to_f64(mut s: &WStr, swf_version: u8, strict: bool) -> Option<f64>
     }
 
     fn to_decimal_digit(c: u16) -> Option<u32> {
-        u8::try_from(c)
-            .ok()
-            .and_then(|c| char::from(c).to_digit(10))
+        char::from(u8::try_from(c).ok()?).to_digit(10)
     }
 
     // Allow leading whitespace.
