@@ -478,7 +478,7 @@ PASSED: staticmc._yscale  ==  100 [matrix_test.c:907]
 PASSED: staticmc._rotation  ==  0 [matrix_test.c:908]
 PASSED: printBounds(staticmc.getBounds(_root), 0)  ==  '170,170 230,230' [matrix_test.c:909]
 PASSED: printBounds(staticmc.getBounds(_root))  ==  '169.95,169.95 230.05,230.05' [matrix_test.c:912]
-FAILED: expected: '(a=1, b=0, c=0, d=1, tx=200, ty=200)' obtained: (a=1, b=0, c=-1.22464685258517e-16, d=1, tx=200, ty=200) [matrix_test.c:913] 
+PASSED: staticmc.transform.matrix.toString()  ==  '(a=1, b=0, c=0, d=1, tx=200, ty=200)' [matrix_test.c:913]
 PASSED: staticmc._yscale  ==  -100 [matrix_test.c:914]
 PASSED: staticmc._xscale  ==  100 [matrix_test.c:915]
 PASSED: staticmc._rotation  ==  0 [matrix_test.c:916]
@@ -1081,6 +1081,6 @@ FAILED: expected: '(a=0, b=-2, c=-1, d=0, tx=0, ty=0)' obtained: (a=-1.224646852
 PASSED: staticmc._rotation  ==  90 [matrix_test.c:1884]
 PASSED: staticmc._xscale  ==  -200 [matrix_test.c:1885]
 PASSED: staticmc._yscale  ==  100 [matrix_test.c:1886]
-#passed: 1076
-#failed: 7
+#passed: 1077
+#failed: 6
 #total tests run: 1083

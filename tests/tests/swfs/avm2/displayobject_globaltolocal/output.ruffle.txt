@@ -2,7 +2,7 @@ scale 0.0009765625: globalToLocal (x=512, y=512), hitTestPoint true
 scale 0.000244140625: globalToLocal (x=2048, y=2048), hitTestPoint true
 scale 0.0001220703125: globalToLocal (x=4096, y=4096), hitTestPoint true
 scale 0.0000152587890625: globalToLocal (x=32768, y=32768), hitTestPoint true
-scale 0.000015258789062499998: globalToLocal (x=32768, y=32768), hitTestPoint true
+scale 0.000015258789062499998: globalToLocal (x=100.5, y=100.5), hitTestPoint false
 nested child: globalToLocal (x=2048, y=2048), hitTestPoint true
 nested parent: globalToLocal (x=32, y=32), hitTestPoint true
 d 2^-126: c 0 (x=0.5, y=0), c 1 (x=0.5, y=0)
