@@ -1,6 +1,7 @@
 //! Loader-info object
 
 use crate::avm2::activation::Activation;
+use crate::avm2::globals::slots::flash_events_event_dispatcher as event_dispatcher_slots;
 use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::object::{EventObject, Object, StageObject, TObject};
 use crate::avm2::{Avm2, Error};
@@ -143,6 +144,16 @@ impl<'gc> LoaderInfoObject<'gc> {
                 errored: Cell::new(false),
             },
         ));
+
+        // In Flash Player, `uncaughtError` events are dispatched with the
+        // `LoaderInfo` (not its `uncaughtErrorEvents`) as their target.
+        let mc = activation.gc();
+        object.uncaught_error_events().set_slot_no_coerce(
+            event_dispatcher_slots::TARGET,
+            Object::from(object).into(),
+            mc,
+        );
+        activation.avm2().register_loader_info(mc, object);
 
         Ok(object)
     }
