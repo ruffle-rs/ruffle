@@ -255,19 +255,7 @@ impl Default for Matrix {
 
 impl std::ops::MulAssign for Matrix {
     fn mul_assign(&mut self, rhs: Self) {
-        let (rhs_tx, rhs_ty) = (rhs.tx.get() as f32, rhs.ty.get() as f32);
-        let (out_tx, out_ty) = (
-            round_to_i32(self.a * rhs_tx + self.c * rhs_ty) + self.tx.get(),
-            round_to_i32(self.b * rhs_tx + self.d * rhs_ty) + self.ty.get(),
-        );
-        *self = Matrix {
-            a: self.a * rhs.a + self.c * rhs.b,
-            b: self.b * rhs.a + self.d * rhs.b,
-            c: self.a * rhs.c + self.c * rhs.d,
-            d: self.b * rhs.c + self.d * rhs.d,
-            tx: Twips::new(out_tx),
-            ty: Twips::new(out_ty),
-        }
+        *self = *self * rhs;
     }
 }
 
