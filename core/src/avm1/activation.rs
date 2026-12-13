@@ -268,7 +268,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         &self,
         path: impl IntoIterator<Item = AvmString<'gc>>,
     ) -> Option<Value<'gc>> {
-        self.resolve_class(path).and_then(|c| c.prototype(self))
+        self.resolve_class(path)?.prototype(self)
     }
 
     /// Instiantiate the given class. This ignores the prototype chain, getters, and attributes.
@@ -2771,7 +2771,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                             .object1()
                             // If an object doesn't have an object representation, e.g. Graphic,
                             // then trying to access it returns the parent instead
-                            .or_else(|| child.parent().and_then(|p| p.object1()))
+                            .or_else(|| child.parent()?.object1())
                             .map_or(Value::Undefined, Value::from)
                     } else {
                         let name = AvmString::new(self.gc(), name);
@@ -3008,8 +3008,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Tries to resolve a level by ID. Returns None if it does not exist.
     pub fn get_level(&mut self, level_id: i32) -> Option<DisplayObject<'gc>> {
-        self.get_root_parent_container()
-            .and_then(|c| c.child_by_depth(level_id))
+        self.get_root_parent_container()?.child_by_depth(level_id)
     }
 
     /// The current target clip of the executing code.

@@ -81,9 +81,7 @@ impl<'gc> FocusTracker<'gc> {
     }
 
     pub fn get_as_edit_text(&self) -> Option<EditText<'gc>> {
-        self.get()
-            .map(|o| o.as_displayobject())
-            .and_then(|o| o.as_edit_text())
+        self.get().map(|o| o.as_displayobject())?.as_edit_text()
     }
 
     /// Set the focus programmatically.
