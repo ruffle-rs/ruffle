@@ -25,7 +25,7 @@ use crate::ecma_conversions::{f64_to_wrapping_i32, round_to_even};
 use crate::string::AvmString;
 use crate::types::{Degrees, Percent};
 use crate::vminterface::Instantiator;
-use crate::{avm2_stub_getter, avm2_stub_setter};
+use crate::{avm2_stub_getter, avm2_stub_method, avm2_stub_setter};
 use ruffle_render::filters::Filter;
 use ruffle_render::scale9;
 use std::str::FromStr;
@@ -201,8 +201,14 @@ pub fn set_scale9grid<'gc>(
             return Err(make_error_2004(activation, Error2004Type::ArgumentError));
         }
 
-        // Nothing renders with the grid yet.
-        avm2_stub_setter!(activation, "flash.display.DisplayObject", "scale9Grid");
+        if dobj.as_avm2_button().is_some() || dobj.as_morph_shape().is_some() {
+            avm2_stub_method!(
+                activation,
+                "flash.display.DisplayObject",
+                "scale9Grid",
+                "with buttons or morph shapes"
+            );
+        }
     }
 
     Ok(Value::Undefined)

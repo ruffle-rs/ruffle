@@ -2086,6 +2086,7 @@ impl Player {
                 use_bitmap_cache: true,
                 stage,
                 player_runtime: this.player_runtime,
+                scale9_stack: Vec::new(),
             };
 
             stage.render_viewport(&mut render_context);

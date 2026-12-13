@@ -1,4 +1,7 @@
 use ruffle_render::backend::ShapeHandle;
+use ruffle_render::scale9::Scale9;
+use std::cell::Cell;
+use std::fmt;
 
 /// The scale ratio threshold beyond which a graphic or a drawing will be retessellated.
 const RETESSELLATION_SCALE_THRESHOLD: f32 = 2.0;
@@ -108,5 +111,65 @@ impl TessellationCache {
         // Move touched entry to MRU position (end)
         self.entries[self.len - 1] = Some(entry.clone());
         entry.1
+    }
+}
+
+/// A slicing and the tessellations made with it.
+type Scale9Entry = Option<(Scale9, TessellationCache)>;
+
+/// Tessellations of a 9-sliced shape for the last two slicings, as an object moving by one twip
+/// can alternate between them. Boxed, as most shapes have no grid.
+// NOTE: Two is a guess. An object that cycles through more slicings than that gets
+// tessellated again on every change, which is slower but looks the same.
+#[derive(Default)]
+pub(crate) struct Scale9TessellationCache(Cell<Option<Box<[Scale9Entry; 2]>>>);
+
+impl Clone for Scale9TessellationCache {
+    /// A copy starts empty, as a `Cell` can't be cloned.
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+
+impl fmt::Debug for Scale9TessellationCache {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Scale9TessellationCache")
+            .finish_non_exhaustive()
+    }
+}
+
+impl Scale9TessellationCache {
+    pub(crate) fn get_or_tessellate(
+        &self,
+        scale9: Scale9,
+        scale: f32,
+        tessellate: impl FnOnce() -> ShapeHandle,
+    ) -> ShapeHandle {
+        let mut entries = self.0.take().unwrap_or_default();
+        let is_same_slicing =
+            |entry: &Scale9Entry| entry.as_ref().is_some_and(|(cached, _)| *cached == scale9);
+
+        // The most recently used slicing comes first, so a new one replaces the older of the two.
+        if !is_same_slicing(&entries[0]) {
+            entries.swap(0, 1);
+        }
+        if !is_same_slicing(&entries[0]) {
+            entries[0] = None;
+        }
+
+        let (_, cache) = entries[0].get_or_insert_with(|| (scale9, TessellationCache::new()));
+        let handle = cache.find_near_and_touch(scale).unwrap_or_else(|| {
+            let handle = tessellate();
+            cache.insert(scale, handle.clone());
+            handle
+        });
+
+        self.0.set(Some(entries));
+
+        handle
+    }
+
+    pub(crate) fn clear(&self) {
+        self.0.take();
     }
 }

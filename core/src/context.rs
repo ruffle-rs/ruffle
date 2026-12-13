@@ -51,6 +51,7 @@ use gc_arena::{Collect, Mutation};
 use ruffle_render::backend::{BitmapCacheEntry, RenderBackend};
 use ruffle_render::commands::{CommandHandler, CommandList};
 use ruffle_render::matrix::Matrix;
+use ruffle_render::scale9::Scale9;
 use ruffle_render::transform::TransformStack;
 use ruffle_video::backend::VideoBackend;
 use std::collections::{HashMap, VecDeque};
@@ -610,6 +611,10 @@ pub struct RenderContext<'a, 'gc> {
 
     /// The runtime we're emulating (Flash Player or AIR).
     pub player_runtime: PlayerRuntime,
+
+    /// How each object being rendered is 9-sliced, from the outermost to the current one;
+    /// `None` where it isn't.
+    pub scale9_stack: Vec<Option<Scale9>>,
 }
 
 impl<'gc> RenderContext<'_, 'gc> {
@@ -618,6 +623,11 @@ impl<'gc> RenderContext<'_, 'gc> {
     #[inline(always)]
     pub fn gc(&self) -> &'gc Mutation<'gc> {
         self.gc_context
+    }
+
+    /// How the object being rendered is 9-sliced, which its shape children inherit.
+    pub fn scale9(&self) -> Option<Scale9> {
+        self.scale9_stack.last().copied().flatten()
     }
 
     /// Draw a rectangle outline.

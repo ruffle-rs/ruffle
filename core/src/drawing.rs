@@ -1,4 +1,5 @@
 use crate::context::RenderContext;
+use crate::tessellation_cache::Scale9TessellationCache;
 use ruffle_render::backend::{RenderBackend, ShapeHandle};
 use ruffle_render::bitmap::{BitmapHandle, BitmapInfo, BitmapSize, BitmapSource};
 use ruffle_render::commands::CommandHandler;
@@ -12,6 +13,7 @@ use swf::{FillStyle, LineStyle, Point, Rectangle, Twips};
 #[derive(Clone, Debug)]
 pub struct Drawing {
     render_handle: OnceCell<ShapeHandle>,
+    scale9_cache: Scale9TessellationCache,
     shape_bounds: Rectangle<Twips>,
     edge_bounds: Rectangle<Twips>,
     paths: Vec<DrawingPath>,
@@ -36,6 +38,7 @@ impl Drawing {
     pub fn new() -> Self {
         Self {
             render_handle: OnceCell::new(),
+            scale9_cache: Default::default(),
             shape_bounds: Default::default(),
             edge_bounds: Default::default(),
             paths: Vec::new(),
@@ -53,6 +56,7 @@ impl Drawing {
     fn mark_dirty(&mut self) {
         self.is_empty = false;
         self.render_handle.take();
+        self.scale9_cache.clear();
     }
 
     /// Set fill style and reset fill rule to default.
@@ -109,6 +113,7 @@ impl Drawing {
 
         // An empty drawing doesn't need to hold onto a `ShapeHandle`.
         self.render_handle.take();
+        self.scale9_cache.clear();
     }
 
     pub fn set_line_style(&mut self, style: Option<LineStyle>) {
@@ -267,6 +272,29 @@ impl Drawing {
     }
 
     pub fn render(&self, context: &mut RenderContext) {
+        if let Some(scale9) = context.scale9()
+            && !self.is_empty
+        {
+            let mut transform = context.transform_stack.transform();
+            transform.matrix *= scale9.sliced_to_local();
+
+            // Slicing already scaled the strokes, so the minimum stroke width has to scale too.
+            // Capped, as a child squashed almost flat would need endless detail.
+            let tessellation_scale = (1.0 / scale9.stroke_scale()).min(100.0);
+            let tessellate = || {
+                let shape = scale9.slice(self.distill());
+                context
+                    .renderer
+                    .register_shape_with_scale(shape, self, tessellation_scale)
+            };
+            let handle =
+                self.scale9_cache
+                    .get_or_tessellate(scale9, tessellation_scale, tessellate);
+
+            context.commands.render_shape(handle, transform);
+            return;
+        }
+
         if let Some(handle) = self.register_or_replace(context.renderer) {
             context
                 .commands
