@@ -50,61 +50,6 @@ impl Drawing {
         }
     }
 
-    pub fn from_swf_shape(shape: &swf::Shape) -> Self {
-        let mut this = Self {
-            render_handle: OnceCell::new(),
-            shape_bounds: shape.shape_bounds,
-            edge_bounds: shape.edge_bounds,
-            paths: Vec::new(),
-            bitmaps: Vec::new(),
-            current_fill: None,
-            current_line: None,
-            pending_lines: Vec::new(),
-            cursor: Point::ZERO,
-            fill_start: Point::ZERO,
-            default_winding_rule: if shape.flags.contains(swf::ShapeFlag::NON_ZERO_WINDING_RULE) {
-                FillRule::NonZero
-            } else {
-                FillRule::EvenOdd
-            },
-            is_empty: true,
-        };
-
-        let shape: DistilledShape = shape.into();
-        for path in shape.paths {
-            match path {
-                DrawPath::Stroke {
-                    style,
-                    is_closed: _,
-                    commands,
-                } => {
-                    this.set_line_style(Some(style.into_owned()));
-
-                    for command in commands {
-                        this.draw_command(command);
-                    }
-
-                    this.set_line_style(None);
-                }
-                DrawPath::Fill {
-                    style,
-                    commands,
-                    winding_rule,
-                } => {
-                    this.new_fill(Some(style.into_owned()), Some(winding_rule));
-
-                    for command in commands {
-                        this.draw_command(command);
-                    }
-
-                    this.set_fill_style(None);
-                }
-            }
-        }
-
-        this
-    }
-
     fn mark_dirty(&mut self) {
         self.is_empty = false;
         self.render_handle.take();
