@@ -161,17 +161,14 @@ impl Matrix {
             let b = self.b / -det;
             let c = self.c / -det;
             let d = self.a / det;
-            let (out_tx, out_ty) = (
-                round_to_i32((self.d * tx - self.c * ty) / -det),
-                round_to_i32((self.b * tx - self.a * ty) / det),
-            );
+            // The translation is -(inverse * t), computed from the inverted entries above.
             Some(Matrix {
                 a,
                 b,
                 c,
                 d,
-                tx: Twips::new(out_tx),
-                ty: Twips::new(out_ty),
+                tx: Twips::new(round_to_i32(-(a * tx + c * ty))),
+                ty: Twips::new(round_to_i32(-(b * tx + d * ty))),
             })
         } else {
             None
