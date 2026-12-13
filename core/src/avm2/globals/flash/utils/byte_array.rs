@@ -724,7 +724,7 @@ pub fn write_utf_bytes<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn compress<'gc>(
+pub fn _compress<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
@@ -747,7 +747,7 @@ pub fn compress<'gc>(
     Ok(Value::Undefined)
 }
 
-pub fn uncompress<'gc>(
+pub fn _uncompress<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
