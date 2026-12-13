@@ -19,6 +19,7 @@ use crate::binary_data::BinaryData;
 use crate::character::{BitmapCharacter, Character, CompressedBitmap};
 use crate::config::NetworkingAccessMode;
 use crate::context::{ActionType, RenderContext, UpdateContext};
+use crate::context_stub;
 use crate::display_object::container::{
     ChildContainer, TDisplayObjectContainer, dispatch_removed_event,
 };
@@ -3534,10 +3535,13 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         let id = reader.read_u16()?;
         let rect = reader.read_rectangle()?;
         if let Some(character) = self.library_mut(context).character_by_id(id) {
-            if let Character::MovieClip(clip) = character {
-                clip.set_scaling_grid(rect);
-            } else {
-                tracing::warn!("DefineScalingGrid for invalid ID {}", id);
+            match character {
+                Character::MovieClip(clip) => clip.set_scaling_grid(rect),
+                Character::Graphic(graphic) => graphic.set_scaling_grid(rect),
+                Character::Avm1Button(_) | Character::Avm2Button(_) | Character::MorphShape(_) => {
+                    context_stub!(context, "DefineScalingGrid on buttons and morph shapes");
+                }
+                _ => tracing::warn!("DefineScalingGrid for invalid ID {}", id),
             }
         }
         Ok(())
