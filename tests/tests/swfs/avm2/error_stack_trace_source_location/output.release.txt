@@ -1,0 +1,7 @@
+Error: boom
+	at Test/inner()
+	at Test/outer()
+	at Test()
+Error: from closure
+	at Function/<anonymous>()
+	at Test()

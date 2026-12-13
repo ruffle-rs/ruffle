@@ -9,7 +9,7 @@ use crate::avm2::method::Method;
 use crate::avm2::op::{LookupSwitch, Op};
 use crate::avm2::script::TranslationUnit;
 use crate::avm2::{Activation, Error, QName};
-use crate::string::AvmString;
+use crate::string::{AvmAtom, AvmString};
 
 use gc_arena::{Collect, Gc};
 use std::cell::Cell;
@@ -26,6 +26,33 @@ pub struct VerifiedMethodInfo<'gc> {
     pub parsed_code: Vec<Op<'gc>>,
 
     pub exceptions: Vec<Exception<'gc>>,
+
+    /// Line table built from the `debugfile`/`debugline` ops of SWFs compiled
+    /// with debugging enabled. Sorted by `start`; empty when the SWF has no
+    /// debug information.
+    pub debug_lines: Vec<DebugLineEntry<'gc>>,
+}
+
+impl<'gc> VerifiedMethodInfo<'gc> {
+    /// Source file and line of the op at index `ip` of `parsed_code`, if known.
+    pub fn debug_line_at(&self, ip: usize) -> Option<&DebugLineEntry<'gc>> {
+        let idx = self.debug_lines.partition_point(|e| e.start <= ip);
+        if idx == 0 {
+            None
+        } else {
+            self.debug_lines.get(idx - 1)
+        }
+    }
+}
+
+/// An entry of the line table: ops from index `start` (until the next entry)
+/// come from line `line` of `file`.
+#[derive(Clone, Collect, Copy, Debug)]
+#[collect(no_drop)]
+pub struct DebugLineEntry<'gc> {
+    pub start: usize,
+    pub line: u32,
+    pub file: Option<AvmAtom<'gc>>,
 }
 
 #[derive(Collect)]
@@ -510,7 +537,7 @@ pub fn verify_method<'gc>(
         }
     }
 
-    crate::avm2::optimizer::optimize(
+    let debug_lines = crate::avm2::optimizer::optimize(
         activation,
         method,
         &mut verified_code,
@@ -522,6 +549,7 @@ pub fn verify_method<'gc>(
     Ok(VerifiedMethodInfo {
         parsed_code: verified_code,
         exceptions: new_exceptions,
+        debug_lines,
     })
 }
 
