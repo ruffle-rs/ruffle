@@ -191,13 +191,28 @@ impl std::ops::Mul for Matrix {
             round_to_i32(self.a * rhs_tx + self.c * rhs_ty).wrapping_add(self.tx.get()),
             round_to_i32(self.b * rhs_tx + self.d * rhs_ty).wrapping_add(self.ty.get()),
         );
-        Matrix {
-            a: self.a * rhs.a + self.c * rhs.b,
-            b: self.b * rhs.a + self.d * rhs.b,
-            c: self.a * rhs.c + self.c * rhs.d,
-            d: self.b * rhs.c + self.d * rhs.d,
-            tx: Twips::new(out_tx),
-            ty: Twips::new(out_ty),
+        // Two pure scales give a pure scale, even with NaN or infinite scales, where the
+        // general formula would turn b and c into 0 * NaN. Only +0 counts as zero here, not -0.
+        let pure_scales =
+            (self.b.to_bits() | self.c.to_bits() | rhs.b.to_bits() | rhs.c.to_bits()) == 0;
+        if pure_scales {
+            Matrix {
+                a: self.a * rhs.a,
+                b: 0.0,
+                c: 0.0,
+                d: self.d * rhs.d,
+                tx: Twips::new(out_tx),
+                ty: Twips::new(out_ty),
+            }
+        } else {
+            Matrix {
+                a: self.a * rhs.a + self.c * rhs.b,
+                b: self.b * rhs.a + self.d * rhs.b,
+                c: self.a * rhs.c + self.c * rhs.d,
+                d: self.b * rhs.c + self.d * rhs.d,
+                tx: Twips::new(out_tx),
+                ty: Twips::new(out_ty),
+            }
         }
     }
 }
