@@ -313,6 +313,14 @@ impl<'gc> Method<'gc> {
         self.0.resolved_info.get().unwrap().return_type
     }
 
+    /// The verified info of a bytecode method, if it was already verified.
+    pub fn verified_info(&self) -> Option<&VerifiedMethodInfo<'gc>> {
+        match &self.0.method_kind {
+            MethodKind::Bytecode { verified_info } => verified_info.get(),
+            _ => None,
+        }
+    }
+
     pub fn get_verified_info(&self) -> &VerifiedMethodInfo<'gc> {
         match &self.0.method_kind {
             MethodKind::Bytecode { verified_info } => verified_info.get().unwrap(),

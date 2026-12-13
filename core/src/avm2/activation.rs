@@ -613,11 +613,18 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let verified_info = method.get_verified_info();
         let opcodes = verified_info.parsed_code.as_slice();
 
+        // Only methods compiled with debug information pay for tracking the
+        // current op (used to print `[File.as:line]` in stack traces).
+        let track_ip = !verified_info.debug_lines.is_empty();
+
         self.timeout_check()?;
 
         let mut ip = 0;
 
         loop {
+            if track_ip {
+                self.context.avm2.set_current_ip(ip);
+            }
             let op = &opcodes[ip];
             ip += 1;
 
@@ -2992,17 +2999,17 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     fn op_debug_file(&mut self, _file_name: AvmAtom<'gc>) -> Result<(), Error<'gc>> {
-        // TODO: Use file name information in stack traces
-
         // NOTE: This op will be removed by the optimizer. See comment in `op_debug`.
+        // Its information is kept in `VerifiedMethodInfo::debug_lines` and used
+        // in stack traces.
 
         Ok(())
     }
 
     fn op_debug_line(&mut self, _line_num: u32) -> Result<(), Error<'gc>> {
-        // TODO: Use line number information in stack traces
-
         // NOTE: This op will be removed by the optimizer. See comment in `op_debug`.
+        // Its information is kept in `VerifiedMethodInfo::debug_lines` and used
+        // in stack traces.
 
         Ok(())
     }
