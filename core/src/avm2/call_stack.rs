@@ -80,6 +80,11 @@ impl<'gc> CallStack<'gc> {
     pub fn is_empty(&self) -> bool {
         self.stack.is_empty()
     }
+
+    /// Iterates over the methods of this call stack, innermost first.
+    pub fn iter_innermost(&self) -> impl Iterator<Item = Method<'gc>> + '_ {
+        self.stack.iter().rev().copied()
+    }
 }
 
 /// Appends `[File.as:line]` like Flash Player does, when the method has debug

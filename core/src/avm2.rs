@@ -94,7 +94,7 @@ pub use crate::avm2::qname::QName;
 pub use crate::avm2::value::Value;
 
 use self::api_version::ApiVersion;
-use self::object::WeakObject;
+use self::object::{LoaderInfoObjectWeak, LoaderStream, WeakObject};
 use self::scope::Scope;
 
 const BROADCAST_WHITELIST: [&[u8]; 4] =
@@ -198,7 +198,23 @@ pub struct Avm2<'gc> {
 
     #[collect(require_static)]
     pub optimizer_settings: OptimizerSettings,
+
+    /// Every `LoaderInfo` created so far (weak), used to find the
+    /// `uncaughtErrorEvents` of the SWF an uncaught error came from.
+    loader_infos: Vec<LoaderInfoObjectWeak<'gc>>,
+
+    /// `loader_infos` length at which dead entries are pruned.
+    #[collect(require_static)]
+    loader_infos_prune_at: usize,
+
+    /// Set while an `uncaughtError` event is being dispatched, so an error
+    /// thrown by one of its listeners is only logged.
+    #[collect(require_static)]
+    dispatching_uncaught_error: bool,
 }
+
+/// Maximum number of `LoaderInfo`s an `uncaughtError` event bubbles through.
+const MAX_UNCAUGHT_ERROR_LOADER_DEPTH: usize = 16;
 
 impl<'gc> Avm2<'gc> {
     /// Construct a new AVM interpreter.
@@ -248,6 +264,10 @@ impl<'gc> Avm2<'gc> {
             root_api_version: ApiVersion::AllVersions,
 
             optimizer_settings: OptimizerSettings::enable_all(),
+
+            loader_infos: Vec::new(),
+            loader_infos_prune_at: 64,
+            dispatching_uncaught_error: false,
         }
     }
 
@@ -702,10 +722,17 @@ impl<'gc> Avm2<'gc> {
     #[inline(never)]
     pub fn uncaught_error(
         activation: &mut Activation<'_, 'gc>,
-        _display_object: Option<DisplayObject<'gc>>,
+        display_object: Option<DisplayObject<'gc>>,
         error: Error<'gc>,
         extra_info: &str,
     ) {
+        // Give `loaderInfo.uncaughtErrorEvents` listeners a chance to handle
+        // it. If one calls `preventDefault()`, the error is not reported.
+        if Self::dispatch_uncaught_error_event(activation, display_object, &error) {
+            tracing::debug!("{}: handled by an uncaughtError listener", extra_info);
+            return;
+        }
+
         // Flash Player traces uncaught errors, but when trace is disabled
         // (e.g. release mode), FP doesn't stringify the error for the second
         // time, which is observable.
@@ -717,8 +744,125 @@ impl<'gc> Avm2<'gc> {
         // This will print the properly formatted error
         let stringified = error.to_string(activation);
         tracing::error!("{}: {}", extra_info, stringified);
+    }
 
-        // TODO: push the error onto `loaderInfo.uncaughtErrorEvents`
+    /// Remembers a `LoaderInfo`, so uncaught errors from its SWF can be
+    /// dispatched to its `uncaughtErrorEvents`.
+    pub fn register_loader_info(&mut self, mc: &Mutation<'gc>, loader_info: LoaderInfoObject<'gc>) {
+        if self.loader_infos.len() >= self.loader_infos_prune_at {
+            self.loader_infos
+                .retain(|weak| weak.0.upgrade(mc).is_some());
+            self.loader_infos_prune_at = (self.loader_infos.len() * 2).max(64);
+        }
+        self.loader_infos
+            .push(LoaderInfoObjectWeak(Gc::downgrade(loader_info.0)));
+    }
+
+    /// Finds the `LoaderInfo` of the given SWF (never the Stage's).
+    fn find_loader_info(
+        &self,
+        mc: &Mutation<'gc>,
+        movie: SwfMovie<'gc>,
+    ) -> Option<LoaderInfoObject<'gc>> {
+        self.loader_infos
+            .iter()
+            .filter_map(|weak| weak.0.upgrade(mc).map(LoaderInfoObject))
+            .find(|loader_info| match loader_info.loader_stream() {
+                LoaderStream::Swf(m, _) | LoaderStream::NotYetLoaded(m, _, false) => {
+                    SwfMovie::ptr_eq(&m, &movie)
+                }
+                LoaderStream::NotYetLoaded(_, _, true) => false,
+            })
+    }
+
+    /// The `LoaderInfo` an uncaught error is dispatched to: the one of the SWF
+    /// whose code created/threw the error (innermost frame of its captured
+    /// stack), falling back to the display object's root and then the root movie.
+    fn uncaught_error_loader_info(
+        activation: &mut Activation<'_, 'gc>,
+        display_object: Option<DisplayObject<'gc>>,
+        error: &Error<'gc>,
+    ) -> Option<LoaderInfoObject<'gc>> {
+        let mc = activation.gc();
+        if let Some(call_stack) = error.call_stack() {
+            for method in call_stack.iter_innermost() {
+                let found = activation.avm2().find_loader_info(mc, method.owner_movie());
+                if found.is_some() {
+                    return found;
+                }
+            }
+        }
+
+        display_object
+            .and_then(|dobj| dobj.avm2_root())
+            .and_then(|root| root.loader_info())
+            .or_else(|| {
+                activation
+                    .context
+                    .stage
+                    .root_clip()
+                    .and_then(|root| root.loader_info())
+            })
+    }
+
+    /// The `LoaderInfo` of the SWF containing the `Loader` that loaded this one.
+    fn parent_loader_info(loader_info: LoaderInfoObject<'gc>) -> Option<LoaderInfoObject<'gc>> {
+        let loader = loader_info.loader()?;
+        let root = loader.display_object().avm2_root()?;
+        root.loader_info()
+            .filter(|parent| !Gc::ptr_eq(parent.0, loader_info.0))
+    }
+
+    /// Dispatches an `UncaughtErrorEvent` to `loaderInfo.uncaughtErrorEvents`
+    /// of the SWF the error came from, then to the ones of the SWFs that loaded
+    /// it. Returns `true` if a listener called `preventDefault()`.
+    ///
+    /// The event carries the original error object, so `getStackTrace()` in a
+    /// listener returns the stack captured where the error was thrown.
+    fn dispatch_uncaught_error_event(
+        activation: &mut Activation<'_, 'gc>,
+        display_object: Option<DisplayObject<'gc>>,
+        error: &Error<'gc>,
+    ) -> bool {
+        let avm2 = activation.avm2();
+        if avm2.dispatching_uncaught_error || avm2.system_classes.is_none() {
+            return false;
+        }
+        let Some(error_value) = error.as_avm_error() else {
+            return false;
+        };
+        let loader_info = Self::uncaught_error_loader_info(activation, display_object, error);
+        let Some(mut loader_info) = loader_info else {
+            return false;
+        };
+
+        let class = activation.avm2().classes().uncaughterrorevent;
+        let event_type = AvmString::new_utf8(activation.gc(), "uncaughtError");
+        let event = EventObject::from_class_and_args(
+            activation,
+            class,
+            &[event_type.into(), true.into(), true.into(), error_value],
+        );
+
+        activation.avm2().dispatching_uncaught_error = true;
+        for _ in 0..MAX_UNCAUGHT_ERROR_LOADER_DEPTH {
+            events::dispatch_event(
+                activation,
+                loader_info.uncaught_error_events(),
+                event,
+                false,
+            );
+            if event.event().is_propagation_stopped() {
+                break;
+            }
+            match Self::parent_loader_info(loader_info) {
+                Some(parent) => loader_info = parent,
+                None => break,
+            }
+        }
+        activation.avm2().dispatching_uncaught_error = false;
+
+        event.event().is_cancelled()
     }
 }
 
