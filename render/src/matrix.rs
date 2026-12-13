@@ -155,24 +155,30 @@ impl Matrix {
     #[inline]
     pub fn inverse(&self) -> Option<Self> {
         let (tx, ty) = (self.tx.get() as f32, self.ty.get() as f32);
-        let det = self.determinant();
-        if det.abs() > f32::EPSILON {
-            let a = self.d / det;
-            let b = self.b / -det;
-            let c = self.c / -det;
-            let d = self.a / det;
-            // The translation is -(inverse * t), computed from the inverted entries above.
-            Some(Matrix {
-                a,
-                b,
-                c,
-                d,
-                tx: Twips::new(round_to_i32(-(a * tx + c * ty))),
-                ty: Twips::new(round_to_i32(-(b * tx + d * ty))),
-            })
+        let (a, b, c, d) = if self.b == 0.0 && self.c == 0.0 {
+            // A pure scale inverts each axis on its own, so it works even when a * d
+            // underflows or overflows. A subnormal scale counts as zero; NaN and Inf don't.
+            if self.a.abs() < f32::MIN_POSITIVE || self.d.abs() < f32::MIN_POSITIVE {
+                return None;
+            }
+            (1.0 / self.a, 0.0, 0.0, 1.0 / self.d)
         } else {
-            None
-        }
+            // Any other determinant inverts, however small, unless it is exactly zero.
+            let det = self.determinant();
+            if det == 0.0 {
+                return None;
+            }
+            (self.d / det, self.b / -det, self.c / -det, self.a / det)
+        };
+        // The translation is -(inverse * t), computed from the inverted entries above.
+        Some(Matrix {
+            a,
+            b,
+            c,
+            d,
+            tx: Twips::new(round_to_i32(-(a * tx + c * ty))),
+            ty: Twips::new(round_to_i32(-(b * tx + d * ty))),
+        })
     }
 }
 
@@ -482,6 +488,39 @@ mod tests {
                 ty: Twips::from_pixels(234.0),
             },
             None,
+        ),
+    );
+
+    // A pure scale inverts however small its determinant is, but not a subnormal scale.
+    test_inverse!(
+        inverse_tiny_scale_matrices,
+        (
+            Matrix::scale(1.0 / 4096.0, 1.0 / 4096.0),
+            Some(Matrix::scale(4096.0, 4096.0)),
+        ),
+        (Matrix::scale(1.0, f32::MIN_POSITIVE / 2.0), None),
+    );
+
+    // Other matrices invert unless the determinant is exactly zero, even if it is subnormal.
+    test_inverse!(
+        inverse_subnormal_determinant,
+        (
+            Matrix {
+                a: 1.0,
+                b: 0.0,
+                c: 1.0,
+                d: f32::MIN_POSITIVE / 2.0,
+                tx: Twips::ZERO,
+                ty: Twips::ZERO,
+            },
+            Some(Matrix {
+                a: 1.0,
+                b: 0.0,
+                c: -(2.0f32.powi(127)),
+                d: 2.0f32.powi(127),
+                tx: Twips::ZERO,
+                ty: Twips::ZERO,
+            }),
         ),
     );
 
