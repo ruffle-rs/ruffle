@@ -296,7 +296,7 @@ impl From<Matrix> for swf::Matrix {
 /// (e.g., both 1.5 and 2.5 will round to 2).
 /// This is the rounding method used by Flash for the above transforms.
 /// This also clamps out-of-range values and NaN to `i32::MIN`.
-fn round_to_i32(f: f32) -> i32 {
+pub(crate) fn round_to_i32(f: f32) -> i32 {
     if f.is_finite() {
         if f < 2_147_483_648.0_f32 {
             f.round_ties_even() as i32
