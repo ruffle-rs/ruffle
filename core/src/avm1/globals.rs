@@ -175,11 +175,11 @@ pub fn parse_int_internal<'gc>(
     let string = string.as_wstr();
 
     fn parse_sign(string: &WStr) -> Option<f64> {
-        string.get(0).and_then(|c| match u8::try_from(c) {
+        match u8::try_from(string.get(0)?) {
             Ok(b'+') => Some(1.),
             Ok(b'-') => Some(-1.),
             _ => None,
-        })
+        }
     }
 
     let (radix, ignore_sign, string) = {

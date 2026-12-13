@@ -98,7 +98,7 @@ impl WebNavigatorBackend {
 
             Url::parse(&base_url)
                 .ok()
-                .or_else(|| document_base_uri().and_then(|base_uri| base_uri.join(&base_url).ok()))
+                .or_else(|| document_base_uri()?.join(&base_url).ok())
         } else {
             document_base_uri()
         };
