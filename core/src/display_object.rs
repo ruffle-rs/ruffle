@@ -8,6 +8,7 @@ use crate::avm2::{
 };
 use crate::context::{RenderContext, UpdateContext};
 use crate::drawing::Drawing;
+use crate::math_tables::fixed16_sin_cos;
 use crate::string::{AvmString, WString};
 use crate::tag_utils::SwfMovie;
 use crate::types::{Degrees, Percent};
@@ -276,6 +277,7 @@ pub struct DisplayObjectBase<'gc> {
     // Cached transform properties `_xscale`, `_yscale`, `_rotation`.
     // These are expensive to calculate, so they will be calculated and cached
     // when AS requests one of these properties.
+    // The rotation is kept as it was set, and is only normalized when read.
     rotation: Cell<Degrees>,
     scale_x: Cell<Percent>,
     scale_y: Cell<Percent>,
@@ -517,42 +519,25 @@ impl<'gc> DisplayObjectBase<'gc> {
 
     fn rotation(&self) -> Degrees {
         self.cache_scale_rotation();
-        self.rotation.get()
+        // Normalize into the range of [-180, 180].
+        let mut degrees = f64::from(self.rotation.get()) % 360.0;
+        if degrees < -180.0 {
+            degrees += 360.0
+        } else if degrees > 180.0 {
+            degrees -= 360.0
+        }
+        degrees.into()
     }
 
     fn set_rotation(&self, degrees: Degrees) -> bool {
         self.set_transformed_by_script(true);
         self.cache_scale_rotation();
+        // Compared unnormalized, so 360 after 0 rebuilds; NaN always does.
         let changed = self.rotation.get() != degrees;
-        self.rotation.set(degrees);
-
-        // FIXME - this isn't quite correct. In Flash player,
-        // trying to set rotation to NaN does nothing if the current
-        // matrix 'b' and 'd' terms are both zero. However, if one
-        // of those terms is non-zero, then the entire matrix gets
-        // modified in a way that depends on its starting values.
-        // I haven't been able to figure out how to reproduce those
-        // values, so for now, we never modify the matrix if the
-        // rotation is NaN. Hopefully, there are no SWFs depending
-        // on the weird behavior when b or d is non-zero.
-        if degrees.into_radians().is_nan() {
-            return changed;
+        if changed {
+            self.rotation.set(degrees);
+            self.update_matrix_from_scale_rotation();
         }
-
-        let skew = self.skew.get();
-        let cos_x = f64::cos(degrees.into_radians());
-        let sin_x = f64::sin(degrees.into_radians());
-        let cos_y = f64::cos(degrees.into_radians() + skew);
-        let sin_y = f64::sin(degrees.into_radians() + skew);
-        let scale_x = self.scale_x.get().unit();
-        let scale_y = self.scale_y.get().unit();
-        let mut matrix = self.matrix.get();
-        matrix.a = (scale_x * cos_x) as f32;
-        matrix.b = (scale_x * sin_x) as f32;
-        matrix.c = (scale_y * -sin_y) as f32;
-        matrix.d = (scale_y * cos_y) as f32;
-        self.matrix.set(matrix);
-
         changed
     }
 
@@ -589,7 +574,7 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     /// Rebuilds a, b, c and d from the cached scale, rotation and skew in 16.16 fixed point,
-    /// as FP's scale setters do.
+    /// as FP's scale and rotation setters do.
     fn update_matrix_from_scale_rotation(&self) {
         fn to_fixed16(value: f64) -> Fixed16 {
             // Out of range is MIN even if positive; from_f64 truncates and maps NaN to 0.
@@ -605,24 +590,20 @@ impl<'gc> DisplayObjectBase<'gc> {
             let half = 1 << (Fixed16::FRACTIONAL_BITS - 1);
             let product =
                 (i64::from(a.get()) * i64::from(b.get()) + half) >> Fixed16::FRACTIONAL_BITS;
+
             // Only MIN * -1 can overflow; it wraps back to MIN.
             Fixed16::from_bits(product as i32)
-        }
-
-        fn fixed16_sin_cos(degrees: Fixed16) -> (Fixed16, Fixed16) {
-            // TODO: FP takes the sine from its own table; rounding the f64 sine only matches it
-            // at some angles (30 does, 30.1 doesn't).
-            let (sin, cos) = degrees.to_f64().to_radians().sin_cos();
-            let round = |value: f64| Fixed16::from_bits((value * 65536.0).round() as i32);
-            (round(sin), round(cos))
         }
 
         let rotation = to_fixed16(self.rotation.get().into());
         let skew = to_fixed16(self.skew.get().to_degrees());
         let scale_x = to_fixed16(self.scale_x.get().unit());
         let scale_y = to_fixed16(self.scale_y.get().unit());
+
         let (sin_x, cos_x) = fixed16_sin_cos(rotation);
+        // Wraps like FP; visible past +-32768 deg.
         let (sin_y, cos_y) = fixed16_sin_cos(rotation.wrapping_add(skew));
+
         let mut matrix = self.matrix.get();
         matrix.a = fixed16_mul_round(cos_x, scale_x).to_f32();
         matrix.b = fixed16_mul_round(sin_x, scale_x).to_f32();
@@ -1680,8 +1661,8 @@ pub trait TDisplayObject<'gc>:
     /// Set by the `_rotation`/`rotation` ActionScript properties.
     /// This invalidates any ancestors cacheAsBitmap automatically.
     #[no_dynamic]
-    fn set_rotation(self, radians: Degrees) {
-        if self.base().set_rotation(radians) {
+    fn set_rotation(self, degrees: Degrees) {
+        if self.base().set_rotation(degrees) {
             self.set_scale_rotation_cached();
             if let Some(parent) = self.parent() {
                 // Self-transform changes are automatically handled,
