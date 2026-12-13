@@ -8,6 +8,7 @@ use ruffle_core::swf::{
     SymbolClassLink, Tag, Twips,
 };
 use serde::Deserialize;
+use std::path::{Path, PathBuf};
 use tempfile::TempDir;
 use vfs::VfsPath;
 
@@ -80,6 +81,16 @@ impl Default for AscOptions {
     }
 }
 
+/// Returns the root of the Ruffle repository.
+pub(crate) fn repo_root() -> anyhow::Result<PathBuf> {
+    // Read at runtime: `env!` would bake in the path of whichever checkout
+    // compiled this crate, which may not be the one running it.
+    // Cargo (and nextest) set it to the `tests` package directory.
+    let tests_dir = std::env::var_os("CARGO_MANIFEST_DIR")
+        .ok_or_else(|| anyhow!("CARGO_MANIFEST_DIR is not set, run tests through cargo"))?;
+    Ok(Path::new(&tests_dir).join(".."))
+}
+
 struct SwfMetadata {
     width: f64,
     height: f64,
@@ -132,7 +143,7 @@ impl SwfCompiler for AscCompiler {
 
         java_args.push(&class_script);
 
-        let mut asc_config = asc::AscConfig::new(java_args);
+        let mut asc_config = asc::AscConfig::new(&repo_root()?, java_args);
         asc_config.working_directory(tmp_dir);
         asc::run_asc(asc_config)?;
 

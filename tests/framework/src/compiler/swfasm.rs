@@ -1,4 +1,5 @@
 use crate::compiler::SwfCompiler;
+use crate::compiler::asc::repo_root;
 use crate::util::{read_bytes, write_bytes_and_verify_if_changed};
 use ruffle_core::PLAYERGLOBAL_ABC_PATH;
 use serde::Deserialize;
@@ -41,7 +42,7 @@ impl SwfCompiler for SwfasmCompiler {
         // Paths in the source are relative to the directory of the source.
         let files = VfsFileProvider(source_path.parent());
         let asc = AscConfig {
-            jar: AscFile::Path(asc::jar_path()),
+            jar: AscFile::Path(asc::jar_path(&repo_root()?)),
             playerglobal: AscFile::Path(PLAYERGLOBAL_ABC_PATH.into()),
         };
         let swf = Compiler::new()
