@@ -1524,8 +1524,16 @@ pub trait TDisplayObject<'gc>:
     /// without applying the translation of this object's own scroll rect.
     #[no_dynamic]
     fn local_to_global_matrix_without_own_scroll_rect(self) -> Matrix {
+        self.apply_ancestor_transforms(self.base().matrix())
+    }
+
+    /// Applies the scroll rects and matrices of this object's ancestors, up to the Stage,
+    /// to `matrix`.
+    #[no_dynamic]
+    fn apply_ancestor_transforms(self, matrix: Matrix) -> Matrix {
+        // Not a `mut` parameter, which #[no_dynamic] makes warn as unused.
+        let mut matrix = matrix;
         let mut node = self.parent();
-        let mut matrix = self.base().matrix();
         while let Some(display_object) = node {
             // We want to transform to Stage-local coordinates,
             // so do *not* apply the Stage's matrix
@@ -1547,7 +1555,9 @@ pub trait TDisplayObject<'gc>:
         if let Some(rect) = self.scroll_rect() {
             matrix = Matrix::translate(-rect.x_min, -rect.y_min) * matrix;
         }
-        self.local_to_global_matrix_without_own_scroll_rect() * matrix
+        // Every matrix multiplication rounds the translation to twips, so the scroll translation
+        // is combined with this object's matrix before its ancestors' matrices are applied.
+        self.apply_ancestor_transforms(self.base().matrix() * matrix)
     }
 
     /// Returns the matrix for transforming from global stage to this object's local space.
