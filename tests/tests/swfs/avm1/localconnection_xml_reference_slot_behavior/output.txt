@@ -1,0 +1,38 @@
+Connected: true
+--- Repeated XML in One Object Argument ---
+First type: object
+Second type: undefined
+First is XML: true
+Second is XML: false
+First is undefined: false
+Second is undefined: true
+Same identity: false
+--- Repeated XML in One Array Argument ---
+First type: object
+Second type: undefined
+First is XML: true
+Second is XML: false
+First is undefined: false
+Second is undefined: true
+Same identity: false
+--- Object Followed by XML Argument ---
+First is containing object: true
+Second is containing object: true
+Later argument is XML: true
+Later argument value: <root marker="shared" />
+--- Array Followed by XML Argument ---
+First is containing array: true
+Second is containing array: true
+Later argument is XML: true
+Later argument value: <root marker="shared" />
+--- XML Argument Followed by Object ---
+Earlier argument is XML: false
+Earlier argument value: [object Object]
+First object property is XML: true
+Second object property is XML: false
+--- Repeated Top-Level XML Arguments ---
+First argument is XML: true
+Second argument is XML: true
+First value: <root marker="shared" />
+Second value: <root marker="shared" />
+Same identity: true
