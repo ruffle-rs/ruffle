@@ -107,33 +107,22 @@ pub(crate) fn serialize_with_context<'gc>(
     value: Value<'gc>,
     serialization_context: SerializationContext,
 ) -> AmfValue {
-    match classify_amf0_value(activation, value) {
-        Amf0ValueSerializationKind::Object {
-            object,
-            kind: Amf0ObjectSerializationKind::Array,
-        } => {
-            // Keep root arrays on this path: their elements currently use
-            // independent value serializers rather than one shared writer cache.
-            serialize_array(activation, object, serialization_context)
-        }
-        classification => {
-            let mut writer = Amf0Writer::default();
-            serialize_classified_value_to_writer(
-                activation,
-                "root",
-                classification,
-                &mut writer,
-                serialization_context,
-            );
+    let mut writer = Amf0Writer::default();
+    let classification = classify_amf0_value(activation, value);
+    serialize_classified_value_to_writer(
+        activation,
+        "root",
+        classification,
+        &mut writer,
+        serialization_context,
+    );
 
-            writer
-                .commit_lso("root")
-                .into_iter()
-                .next()
-                .expect("Top-level AMF0 serialization must produce one value")
-                .value
-        }
-    }
+    writer
+        .commit_lso("root")
+        .into_iter()
+        .next()
+        .expect("Top-level AMF0 serialization must produce one value")
+        .value
 }
 
 /// Serialize all LocalConnection arguments with one AMF0 reference table.
@@ -176,61 +165,16 @@ fn net_connection_array_index(name: &str) -> Option<u32> {
     }
 }
 
-/// Serialize a top-level array using the shared AMF0 array-writer path.
-fn serialize_array<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    array: Object<'gc>,
-    serialization_context: SerializationContext,
-) -> AmfValue {
-    let mut writer = Amf0Writer::default();
-
-    serialize_array_to_writer(
-        activation,
-        "root",
-        array,
-        &mut writer,
-        serialization_context,
-        |activation, property_name, value, array_writer| {
-            // Root array entries retain independent value-serialization contexts
-            // instead of sharing the root array's reference cache.
-            let value = if property_name.is_some() {
-                serialize_with_context(activation, value, serialization_context)
-            } else {
-                serialize_array_element(activation, value, serialization_context)
-            };
-            let property_name = property_name
-                .map(|name| name.to_string())
-                .unwrap_or_default();
-            array_writer.add_element(&property_name, value);
-        },
-    );
-
-    writer
-        .commit_lso("root")
-        .into_iter()
-        .next()
-        .expect("Top-level AMF0 array serialization must produce one value")
-        .value
-}
-
-/// Build an AMF0 array with a caller-specific child-value serializer.
+/// Build an AMF0 array using the active object writer.
 ///
-/// Root arrays serialize each entry through an independent AMF-value context,
-/// while nested arrays serialize entries into the enclosing object writer.
-/// The array representation, entry traversal, length, and reference handling
-/// remain common to both paths.
+/// Top-level and nested arrays serialize their entries into the same writer,
+/// so the array and its elements share one AMF0 reference cache.
 fn serialize_array_to_writer<'gc>(
     activation: &mut Activation<'_, 'gc>,
     name: &str,
     array: Object<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-    mut serialize_entry: impl FnMut(
-        &mut Activation<'_, 'gc>,
-        Option<AvmString<'gc>>,
-        Value<'gc>,
-        &mut dyn ObjWriter<'_>,
-    ),
 ) {
     let (keys, array_info) =
         array_serialization_info_for_array(activation, array, serialization_context);
@@ -245,8 +189,14 @@ fn serialize_array_to_writer<'gc>(
                 array,
                 &keys,
                 &array_info,
-                |activation, property_name, value| {
-                    serialize_entry(activation, property_name, value, &mut array_writer);
+                |activation, _property_name, value| {
+                    serialize_array_element_to_writer(
+                        activation,
+                        "",
+                        value,
+                        &mut array_writer,
+                        serialization_context,
+                    );
                 },
             );
             array_writer.commit(name);
@@ -265,7 +215,16 @@ fn serialize_array_to_writer<'gc>(
                 &keys,
                 &array_info,
                 |activation, property_name, value| {
-                    serialize_entry(activation, property_name, value, &mut array_writer);
+                    let property_name =
+                        property_name.expect("ECMA array entries have property names");
+                    let property_name = property_name.to_utf8_lossy();
+                    serialize_value_to_writer(
+                        activation,
+                        property_name.as_ref(),
+                        value,
+                        &mut array_writer,
+                        serialization_context,
+                    );
                 },
             );
             array_writer.set_length(array_info.length as u32);
@@ -306,21 +265,6 @@ fn array_element_for_serialization<'gc>(
     array
         .get_stored_property(activation, name)
         .unwrap_or(Value::Undefined)
-}
-
-/// Serialize an array element. Unlike an ordinary object property, a
-/// function-valued array element occupies an index and therefore becomes
-/// undefined instead of being omitted.
-fn serialize_array_element<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    value: Value<'gc>,
-    serialization_context: SerializationContext,
-) -> AmfValue {
-    if matches!(value, Value::Object(object) if object.as_function().is_some()) {
-        AmfValue::Undefined
-    } else {
-        serialize_with_context(activation, value, serialization_context)
-    }
 }
 
 /// The transport whose AMF0 serialization rules are being applied.
@@ -502,33 +446,7 @@ fn serialize_classified_value_to_writer<'gc>(
         Amf0ValueSerializationKind::Object { object, kind } => match kind {
             Amf0ObjectSerializationKind::DisplayObject => writer.undefined(name),
             Amf0ObjectSerializationKind::Array => {
-                serialize_array_to_writer(
-                    activation,
-                    name,
-                    object,
-                    writer,
-                    serialization_context,
-                    |activation, property_name, value, array_writer| {
-                        if let Some(property_name) = property_name {
-                            let property_name = property_name.to_utf8_lossy();
-                            serialize_value_to_writer(
-                                activation,
-                                property_name.as_ref(),
-                                value,
-                                array_writer,
-                                serialization_context,
-                            );
-                        } else {
-                            serialize_array_element_to_writer(
-                                activation,
-                                "",
-                                value,
-                                array_writer,
-                                serialization_context,
-                            );
-                        }
-                    },
-                );
+                serialize_array_to_writer(activation, name, object, writer, serialization_context);
             }
             Amf0ObjectSerializationKind::Xml(value) => {
                 if matches!(serialization_context, SerializationContext::SharedObject) {

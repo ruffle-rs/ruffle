@@ -88,6 +88,22 @@ receiver.onRepeatedXmlArguments = function(firstXml, secondXml) {
     trace("Same identity: " + (firstXml === secondXml));
 };
 
+// The same XML document appears in properties of the object argument and
+// elements of the array argument.
+receiver.onObjectAndArray = function(objectArgument, arrayArgument) {
+    trace("--- Shared XML Across Object and Array Arguments ---");
+
+    trace("First object property is containing object: " +
+        (objectArgument.first === objectArgument));
+    trace("Second object property is containing object: " +
+        (objectArgument.second === objectArgument));
+
+    trace("First array element is XML: " +
+        (arrayArgument[0] instanceof XML));
+    trace("Second array element is undefined: " +
+        (arrayArgument[1] === undefined));
+};
+
 trace("Connected: " +
     receiver.connect("xml_reference_slot_behavior"));
 
@@ -131,4 +147,11 @@ sender.send(
     "onRepeatedXmlArguments",
     sharedXml,
     sharedXml
+);
+
+sender.send(
+    "xml_reference_slot_behavior",
+    "onObjectAndArray",
+    objectPayload,
+    arrayPayload
 );

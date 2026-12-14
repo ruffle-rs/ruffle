@@ -36,3 +36,8 @@ Second argument is XML: true
 First value: <root marker="shared" />
 Second value: <root marker="shared" />
 Same identity: true
+--- Shared XML Across Object and Array Arguments ---
+First object property is containing object: true
+Second object property is containing object: true
+First array element is XML: true
+Second array element is undefined: true
