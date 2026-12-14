@@ -1,0 +1,10 @@
+--- AMF0 ECMAArray oversized length deserialization ---
+Navigator::fetch:
+  URL: http://localhost:8000/test1
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 14, 74, 65, 73, 74, 2E, 65, 63, 6D, 61, 41, 72, 72, 61, 79, 4C, 65, 6E, 67, 74, 68, 00, 02, 2F, 31, 00, 00, 00, 05, 0A, 00, 00, 00, 00]
+0x80000000 length: -2147483648
+0xFFFFFFFF length: -1
+0x80000000 marker: present
+0xFFFFFFFF marker: present
