@@ -48,6 +48,28 @@ describe("Key up and down events work", () => {
         ]);
     });
 
+    it("keydown/keyup events that aren't KeyboardEvents are ignored", async () => {
+        const player = await browser.$("<ruffle-player>").getElement();
+        await player.click();
+
+        await browser.execute(() => {
+            window.dispatchEvent(new Event("keydown"));
+            window.dispatchEvent(new Event("keyup"));
+        });
+
+        await browser.keys("a");
+        await expectTraceOutput(browser, player, [
+            "onKeyDown",
+            "event.charCode = 97",
+            "event.keyCode = 65",
+            "",
+            "onKeyUp",
+            "event.charCode = 97",
+            "event.keyCode = 65",
+            "",
+        ]);
+    });
+
     it("no more traces", async function () {
         const player = await browser.$("<ruffle-object>").getElement();
         assertNoMoreTraceOutput(browser, player);
