@@ -3595,7 +3595,13 @@ impl<'gc, 'a> MovieClipShared<'gc> {
                 text.set_render_settings(settings.into());
             }
             Some(Character::EditText(edit_text)) => {
+                let was_advanced = edit_text.render_settings().is_advanced();
                 edit_text.set_render_settings(settings.into());
+                if edit_text.render_settings().is_advanced() != was_advanced {
+                    // The text was laid out when it was defined, and SmallText
+                    // fonts round their advances only without advanced rendering.
+                    edit_text.relayout(context);
+                }
             }
             Some(_) => {
                 tracing::warn!(
@@ -3843,7 +3849,11 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         context: &mut UpdateContext<'gc>,
         reader: &mut SwfStream<'a>,
     ) -> Result<(), Error> {
-        let font = reader.read_define_font_2(2)?;
+        let mut font = reader.read_define_font_2(2)?;
+        // Flash Player ignores the SmallText flag before SWF 7.
+        if self.movie().version() < 7 {
+            font.flags.remove(swf::FontFlag::IS_SMALL_TEXT);
+        }
         let font_id = font.id;
         let font_object = Font::from_swf_tag(
             context.gc(),
@@ -3863,7 +3873,11 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         context: &mut UpdateContext<'gc>,
         reader: &mut SwfStream<'a>,
     ) -> Result<(), Error> {
-        let font = reader.read_define_font_2(3)?;
+        let mut font = reader.read_define_font_2(3)?;
+        // Flash Player ignores the SmallText flag before SWF 7.
+        if self.movie().version() < 7 {
+            font.flags.remove(swf::FontFlag::IS_SMALL_TEXT);
+        }
         let font_id = font.id;
         let font_object = Font::from_swf_tag(
             context.gc(),

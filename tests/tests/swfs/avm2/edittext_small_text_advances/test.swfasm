@@ -1,0 +1,160 @@
+// Test.as with two fonts that differ only in the SmallText flag, which [Embed]
+// cannot set, and text fields with CSMTextSettings tags. swfasm has no tags for
+// fonts and text fields yet, so they are written as Raw tags.
+Swf(
+    version: 10,
+    stage: (width: 400, height: 300),
+    tags: [
+        FileAttributes(action_script_3: true),
+
+        // Fonts 1 and 2 are the same font, a solid bar for every glyph but the
+        // space. Advances are in a 1024 unit em, stored 20 times larger.
+        // SmallTextFont, with the SmallText flag.
+        Raw(code: 75, data: InlineBytes([
+            "01 00",                                        // ID
+            "a4",                                           // flags: layout, SmallText, wide codes
+            "01",                                           // language: Latin
+            "0d 53 6d 61 6c 6c 54 65 78 74 46 6f 6e 74",    // name: "SmallTextFont"
+            "06 00",                                        // 6 glyphs
+            "0e 00 10 00 1f 00 2e 00 3d 00 4c 00",          // offsets of the shapes
+            "5b 00",                                        // offset of the code table
+            "10 00",                                        // space: no shape
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'a': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'b': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'c': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'd': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'k': a solid bar
+            "20 00 61 00 62 00 63 00 64 00 6b 00",          // code table: space 'a' 'b' 'c' 'd' 'k'
+            "50 46 a0 0f 00 00",                            // ascent 900, descent 200, leading 0 (x20)
+            "00 14",                                        // advance of space: 256
+            "60 22",                                        // advance of 'a': 440
+            "00 28",                                        // advance of 'b': 512
+            "14 14",                                        // advance of 'c': 257
+            "e0 2e",                                        // advance of 'd': 600
+            "60 22",                                        // advance of 'k': 440
+            "78 00 00 00 12 04 00 00 00",                   // bounds of space
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'a'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'b'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'c'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'd'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'k'
+            "01 00",                                        // 1 kerning pair
+            "6b 00 6b 00 48 f4",                            // 'k' 'k': -150
+        ])),
+        // PlainFont, without the flag.
+        Raw(code: 75, data: InlineBytes([
+            "02 00",                                        // ID
+            "84",                                           // flags: layout, wide codes
+            "01",                                           // language: Latin
+            "09 50 6c 61 69 6e 46 6f 6e 74",                // name: "PlainFont"
+            "06 00",                                        // 6 glyphs
+            "0e 00 10 00 1f 00 2e 00 3d 00 4c 00",          // offsets of the shapes
+            "5b 00",                                        // offset of the code table
+            "10 00",                                        // space: no shape
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'a': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'b': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'c': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'd': a solid bar
+            "10 0c 27 b1 81 1e b2 04 3b 27 f1 ea df c0 00", // 'k': a solid bar
+            "20 00 61 00 62 00 63 00 64 00 6b 00",          // code table: space 'a' 'b' 'c' 'd' 'k'
+            "50 46 a0 0f 00 00",                            // ascent 900, descent 200, leading 0 (x20)
+            "00 14",                                        // advance of space: 256
+            "60 22",                                        // advance of 'a': 440
+            "00 28",                                        // advance of 'b': 512
+            "14 14",                                        // advance of 'c': 257
+            "e0 2e",                                        // advance of 'd': 600
+            "60 22",                                        // advance of 'k': 440
+            "78 00 00 00 12 04 00 00 00",                   // bounds of space
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'a'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'b'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'c'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'd'
+            "78 00 01 81 12 04 00 00 00",                   // bounds of 'k'
+            "01 00",                                        // 1 kerning pair
+            "6b 00 6b 00 48 f4",                            // 'k' 'k': -150
+        ])),
+
+        // DefineEditText for csmSmallTextAdvancedNone: SmallTextFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0a 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "01 00 c8 00",                      // font 1, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 10, advanced_rendering: true, grid_fit: None),
+
+        // DefineEditText for csmPlainAdvancedNone: PlainFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0b 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "02 00 c8 00",                      // font 2, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 11, advanced_rendering: true, grid_fit: None),
+
+        // DefineEditText for csmSmallTextAdvancedPixel: SmallTextFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0c 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "01 00 c8 00",                      // font 1, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 12, advanced_rendering: true, grid_fit: Pixel),
+
+        // DefineEditText for csmPlainAdvancedPixel: PlainFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0d 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "02 00 c8 00",                      // font 2, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 13, advanced_rendering: true, grid_fit: Pixel),
+
+        // DefineEditText for csmSmallTextNormal: SmallTextFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0e 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "01 00 c8 00",                      // font 1, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 14),
+
+        // DefineEditText for csmPlainNormal: PlainFont, 10 px.
+        Raw(code: 37, data: InlineBytes([
+            "0f 00",                            // ID
+            "70 00 0e d8 00 00 0d c0",          // bounds: 380x22
+            "8d 11",                            // flags: text, read only, color, font, no select, outlines
+            "02 00 c8 00",                      // font 2, 10 px
+            "00 00 00 ff",                      // color: black
+            "00",                               // no variable
+            "61 61 61 61 61 61 61 61 61 61 00", // text: "aaaaaaaaaa"
+        ])),
+        CsmTextSettings(text: 15),
+
+        DoAbc(Asc(file: "Test.as")),
+        SymbolClass([(character: 0, name: "Test")]),
+        PlaceObject2(depth: 1, character: 10, name: "csmSmallTextAdvancedNone", matrix: (translate_y: 232)),
+        PlaceObject2(depth: 2, character: 11, name: "csmPlainAdvancedNone", matrix: (translate_y: 244)),
+        PlaceObject2(depth: 3, character: 12, name: "csmSmallTextAdvancedPixel", matrix: (translate_y: 256)),
+        PlaceObject2(depth: 4, character: 13, name: "csmPlainAdvancedPixel", matrix: (translate_y: 268)),
+        PlaceObject2(depth: 5, character: 14, name: "csmSmallTextNormal", matrix: (translate_y: 280)),
+        PlaceObject2(depth: 6, character: 15, name: "csmPlainNormal", matrix: (translate_y: 292)),
+        ShowFrame,
+        End,
+    ],
+)

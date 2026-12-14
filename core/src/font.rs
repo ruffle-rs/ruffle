@@ -322,6 +322,13 @@ struct FontData {
     /// Whether this font was defined by `DefineFont`, which has no style
     /// flags. Its bold and italic flags come from `DefineFontInfo` instead.
     is_define_font_1: bool,
+
+    /// Whether this font has the SmallText flag set, in a SWF of version 7
+    /// or later (Flash Player ignores the flag in older SWFs).
+    ///
+    /// Flash Player rounds glyph advances of such fonts up to whole pixels,
+    /// unless the text uses advanced rendering.
+    is_small_text: bool,
 }
 
 impl<'gc> Font<'gc> {
@@ -343,6 +350,7 @@ impl<'gc> Font<'gc> {
                 font_type,
                 has_layout: true,
                 is_define_font_1: false,
+                is_small_text: false,
             },
         )))
     }
@@ -420,6 +428,7 @@ impl<'gc> Font<'gc> {
                 font_type,
                 has_layout: tag.layout.is_some(),
                 is_define_font_1: tag.version == 1,
+                is_small_text: tag.flags.contains(swf::FontFlag::IS_SMALL_TEXT),
             },
         ))
     }
@@ -466,6 +475,7 @@ impl<'gc> Font<'gc> {
                 font_type: FontType::Device,
                 has_layout: true,
                 is_define_font_1: false,
+                is_small_text: false,
             },
         ))
     }
@@ -487,6 +497,7 @@ impl<'gc> Font<'gc> {
                 font_type,
                 has_layout: true,
                 is_define_font_1: false,
+                is_small_text: false,
             },
         ))
     }
@@ -540,6 +551,10 @@ impl<'gc> Font<'gc> {
 
     pub fn is_define_font_1(self) -> bool {
         self.0.is_define_font_1
+    }
+
+    pub fn is_small_text(self) -> bool {
+        self.0.is_small_text
     }
 
     pub fn sweep_caches(&self) {

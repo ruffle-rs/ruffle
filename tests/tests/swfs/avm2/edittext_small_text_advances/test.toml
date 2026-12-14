@@ -1,0 +1,8 @@
+num_ticks = 1
+# TODO Implement the glyph metrics of advanced anti-aliasing
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

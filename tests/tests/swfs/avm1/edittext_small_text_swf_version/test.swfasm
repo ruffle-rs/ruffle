@@ -1,0 +1,47 @@
+// Loads child6.swf and child7.swf, which differ only in the SWF version, and
+// traces the textWidth of their text fields.
+Swf(
+    version: 8,
+    stage: (width: 400, height: 300),
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // Frame 1
+        DoAction(Rascal(r#"
+            createEmptyMovieClip("v6", 1);
+            v6.loadMovie("child6.swf");
+            createEmptyMovieClip("v7", 2);
+            v7.loadMovie("child7.swf");
+        "#)),
+        ShowFrame,
+
+        // Frame 2
+        ShowFrame,
+
+        // Frame 3
+        DoAction(Rascal(r#"
+            if (v6.f1 == undefined || v7.f1 == undefined) {
+                gotoAndPlay(2);
+            } else {
+                var fields = [
+                    ["f1", "SmallText DefineFont2 10px"],
+                    ["f2", "SmallText DefineFont2 20px"],
+                    ["f3", "plain DefineFont2 10px"],
+                    ["f4", "SmallText DefineFont3 10px"],
+                    ["f5", "SmallText DefineFont3 20px"]
+                ];
+                for (var version = 6; version <= 7; version++) {
+                    var clip = this["v" + version];
+                    for (var i = 0; i < fields.length; i++) {
+                        var field = clip[fields[i][0]];
+                        trace("SWF " + version + " " + fields[i][1] + ": textWidth " + field.textWidth);
+                    }
+                }
+                stop();
+            }
+        "#)),
+        ShowFrame,
+        End,
+    ],
+)
