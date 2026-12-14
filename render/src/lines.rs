@@ -24,7 +24,7 @@ pub fn emulate_line_rect(handler: &mut impl CommandHandler, color: Color, matrix
     emulate_line_as_rect(handler, color, d, a);
 }
 
-// Note that we cannot simply crate a rect and then transform it using
+// Note that we cannot simply create a rect and then transform it using
 // the transformation matrix, as the thickness and line caps should not be transformed.
 // That's why two already transformed [`Point`]s are taken as input,
 // and then a 1px wide rectangle is fit inbetween them.
@@ -37,7 +37,7 @@ fn emulate_line_as_rect(
     let PointDelta { dx, dy } = b - a;
     let (dx, dy) = (dx.to_pixels(), dy.to_pixels());
 
-    let len = (dx * dx + dy * dy).sqrt() as f32;
+    let len = dx.hypot(dy) as f32;
     let angle = dy.atan2(dx) as f32;
 
     let rotation = Matrix::rotate(angle);

@@ -843,8 +843,8 @@ pub fn draw_command_stroke_hit_test(
 /// Does not yet support vertical/horizontal stroke scaling flags.
 /// This might be better to add as a method to Matrix.
 fn stroke_minimum_width(matrix: &Matrix) -> f64 {
-    let sx = (matrix.a * matrix.a + matrix.b * matrix.b).sqrt();
-    let sy = (matrix.c * matrix.c + matrix.d * matrix.d).sqrt();
+    let sx = matrix.a.hypot(matrix.b);
+    let sy = matrix.c.hypot(matrix.d);
     let scale: f64 = sx.max(sy).into();
     20.0 * scale
 }
