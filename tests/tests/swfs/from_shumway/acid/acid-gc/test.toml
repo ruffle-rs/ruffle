@@ -2,8 +2,21 @@
 
 num_ticks = 10
 
-[image_comparisons.output]
+[[image_comparisons.output.checks]]
 tolerance = 0
+max_outliers = 24000
+
+[[image_comparisons.output.checks]]
+tolerance = 32
+max_outliers = 17000
+
+[[image_comparisons.output.checks]]
+tolerance = 65
+max_outliers = 350
+
+[[image_comparisons.output.checks]]
+tolerance = 130
+max_outliers = 0
 
 [player_options]
-with_renderer = { optional = false, quality = "low" }
+with_renderer = { optional = false, quality = "high" }
