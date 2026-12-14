@@ -255,7 +255,7 @@ pub fn send<'gc>(
         &args[2..],
         SerializationContext::LocalConnection,
         &mut serialization_error,
-    )?;
+    );
 
     activation.context.local_connections.send(
         &LocalConnections::get_domain(activation.context.root_swf.url()),

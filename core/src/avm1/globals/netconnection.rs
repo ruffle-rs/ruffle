@@ -262,7 +262,7 @@ fn add_header<'gc>(
         *args.get(2).unwrap_or(&Value::Null),
         SerializationContext::NetConnection,
         &mut serialization_error,
-    )?;
+    );
 
     if let Some(handle) = net_connection.handle() {
         activation.context.net_connections.set_header(
@@ -304,7 +304,7 @@ fn call<'gc>(
                 *arg,
                 SerializationContext::NetConnection,
                 &mut serialization_error,
-            )?);
+            ));
         }
     }
 

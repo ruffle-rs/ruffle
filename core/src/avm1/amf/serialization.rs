@@ -48,7 +48,7 @@ pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
     value: Value<'gc>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<AmfValue, Error<'gc>> {
+) -> AmfValue {
     let mut writer = Amf0Writer::default();
     write_value(
         activation,
@@ -57,15 +57,14 @@ pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
         &mut writer,
         serialization_context,
         deferred_error,
-    )?;
+    );
 
-    let value = writer
+    writer
         .commit_lso("root")
         .into_iter()
         .next()
         .expect("Top-level AMF0 serialization must produce one value")
-        .value;
-    Ok(value)
+        .value
 }
 
 /// Serialize all LocalConnection arguments with one AMF0 reference table.
@@ -75,7 +74,7 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
     values: &[Value<'gc>],
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<Vec<AmfValue>, Error<'gc>> {
+) -> Vec<AmfValue> {
     let mut writer = Amf0Writer::default();
     for (index, value) in values.iter().enumerate().rev() {
         write_value(
@@ -85,7 +84,7 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
             &mut writer,
             serialization_context,
             deferred_error,
-        )?;
+        );
     }
 
     let mut values: Vec<AmfValue> = writer
@@ -94,7 +93,7 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
         .map(|element| element.value)
         .collect();
     values.reverse();
-    Ok(values)
+    values
 }
 
 /// Parse a numeric array key the way Flash's NetConnection AMF serializer does.
@@ -120,7 +119,7 @@ fn serialize_array_to_writer<'gc>(
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+) {
     let (keys, array_info) =
         array_serialization_info_for_array(activation, array, serialization_context);
     let cache_key = CacheKey::from_ptr(array.as_ptr());
@@ -144,8 +143,7 @@ fn serialize_array_to_writer<'gc>(
                         deferred_error,
                     )
                 },
-            )
-            .expect("LocalConnection and NetConnection defer XML stringification errors");
+            );
             array_writer.commit(name);
         } else {
             writer.reference(name, token);
@@ -174,15 +172,13 @@ fn serialize_array_to_writer<'gc>(
                         deferred_error,
                     )
                 },
-            )?;
+            );
             array_writer.set_length(array_info.length as u32);
             array_writer.commit(name);
         } else {
             writer.reference(name, token);
         }
     }
-
-    Ok(())
 }
 
 /// Determine whether a LocalConnection array needs ECMA encoding to preserve
@@ -321,16 +317,12 @@ fn for_each_array_entry<'gc>(
     array: Object<'gc>,
     keys: &[AvmString<'gc>],
     array_info: &ArraySerializationInfo,
-    mut serialize_entry: impl FnMut(
-        &mut Activation<'_, 'gc>,
-        Option<AvmString<'gc>>,
-        Value<'gc>,
-    ) -> Result<(), Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+    mut serialize_entry: impl FnMut(&mut Activation<'_, 'gc>, Option<AvmString<'gc>>, Value<'gc>),
+) {
     if array_info.is_strict_array {
         for index in 0..array_info.length {
             let value = array_element_for_serialization(activation, array, index);
-            serialize_entry(activation, None, value)?;
+            serialize_entry(activation, None, value);
         }
     } else {
         for key in keys.iter().rev() {
@@ -342,11 +334,9 @@ fn for_each_array_entry<'gc>(
                 continue;
             }
 
-            serialize_entry(activation, Some(*key), value)?;
+            serialize_entry(activation, Some(*key), value);
         }
     }
-
-    Ok(())
 }
 
 /// Serialize an array element while preserving its index if it is a function.
@@ -357,10 +347,9 @@ fn serialize_array_element_to_writer<'gc>(
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+) {
     if matches!(elem, Value::Object(object) if object.as_function().is_some()) {
         writer.undefined(name);
-        Ok(())
     } else {
         serialize_value_to_writer(
             activation,
@@ -381,12 +370,12 @@ fn serialize_value_to_writer<'gc>(
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+) {
     if let Value::Object(object) = elem
         && object.as_function().is_some()
     {
         // Flash entirely skips functions during object serialization.
-        return Ok(());
+        return;
     }
 
     write_value(
@@ -408,32 +397,32 @@ fn write_value<'gc>(
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+) {
     let object = match value {
         Value::Undefined | Value::MovieClip(_) => {
             writer.add_element(name, AmfValue::Undefined);
 
-            return Ok(());
+            return;
         }
         Value::Null => {
             writer.add_element(name, AmfValue::Null);
 
-            return Ok(());
+            return;
         }
         Value::Bool(bool) => {
             writer.add_element(name, AmfValue::Bool(bool));
 
-            return Ok(());
+            return;
         }
         Value::Number(number) => {
             writer.add_element(name, AmfValue::Number(number));
 
-            return Ok(());
+            return;
         }
         Value::String(string) => {
             writer.add_element(name, AmfValue::String(string.to_string()));
 
-            return Ok(());
+            return;
         }
         Value::Object(object) => object,
     };
@@ -448,32 +437,22 @@ fn write_value<'gc>(
             writer,
             serialization_context,
             deferred_error,
-        )?;
-    } else if matches!(object.native(), NativeObject::XmlNode(_))
-        && matches!(
-            serialization_context,
-            SerializationContext::LocalConnection | SerializationContext::NetConnection
-        )
-    {
-        match serialization_context {
-            SerializationContext::LocalConnection => writer.undefined(name),
-            SerializationContext::NetConnection => writer.add_element(name, AmfValue::Unsupported),
-            SerializationContext::SharedObject => {
-                unreachable!("XMLNode is classified only for LocalConnection and NetConnection")
-            }
+        );
+    } else if matches!(object.native(), NativeObject::XmlNode(_)) {
+        if matches!(serialization_context, SerializationContext::LocalConnection) {
+            writer.undefined(name);
+        } else {
+            // Flash writes XMLNode as Unsupported for NetConnection and SharedObject.
+            writer.add_element(name, AmfValue::Unsupported);
         }
     } else if let NativeObject::Xml(xml) = object.native() {
         // Only XML documents use the AMF0 XML type. XMLNode instances have
         // transport-specific AMF0 representations.
-        let string = if matches!(
-            serialization_context,
-            SerializationContext::LocalConnection | SerializationContext::NetConnection
-        ) {
-            xml.root()
-                .into_string_with_deferred_errors(activation, deferred_error)
-        } else {
-            xml.root().into_string(activation)?
-        };
+        // All AMF0 transports defer XML attribute conversion errors until the
+        // complete value has been serialized.
+        let string = xml
+            .root()
+            .into_string_with_deferred_errors(activation, deferred_error);
         let value = string.to_utf8_lossy().into_owned();
 
         if matches!(serialization_context, SerializationContext::SharedObject) {
@@ -509,7 +488,7 @@ fn write_value<'gc>(
                     &mut ow,
                     serialization_context,
                     deferred_error,
-                )?;
+                );
                 ow.commit(name);
             } else {
                 writer.reference(name, token);
@@ -524,36 +503,31 @@ fn write_value<'gc>(
                     &mut ow,
                     serialization_context,
                     deferred_error,
-                )?;
+                );
                 ow.commit(name);
             } else {
                 writer.reference(name, token);
             }
         }
     }
-
-    Ok(())
 }
 
-/// Serialize the enumerable properties of an object using the given AMF0 context.
-pub(crate) fn recursive_serialize<'gc>(
+/// Serialize the enumerable properties of a SharedObject.data object.
+pub(crate) fn serialize_shared_object_properties<'gc>(
     activation: &mut Activation<'_, 'gc>,
     obj: Object<'gc>,
     writer: &mut dyn ObjWriter<'_>,
-    serialization_context: SerializationContext,
-) -> Result<(), Error<'gc>> {
+) -> Option<Error<'gc>> {
     let mut deferred_error = None;
     recursive_serialize_with_deferred_errors(
         activation,
         obj,
         writer,
-        serialization_context,
+        SerializationContext::SharedObject,
         &mut deferred_error,
-    )?;
-    if let Some(error) = deferred_error {
-        return Err(error);
-    }
-    Ok(())
+    );
+
+    deferred_error
 }
 
 fn recursive_serialize_with_deferred_errors<'gc>(
@@ -562,7 +536,7 @@ fn recursive_serialize_with_deferred_errors<'gc>(
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
-) -> Result<(), Error<'gc>> {
+) {
     // Reversed to match flash player ordering
     // Note that because get_keys can recurse, this may result in an OS stack overflow
     // This is still better than Flash's behavior, which results in a memory leak/crash
@@ -582,8 +556,6 @@ fn recursive_serialize_with_deferred_errors<'gc>(
             writer,
             serialization_context,
             deferred_error,
-        )?;
+        );
     }
-
-    Ok(())
 }

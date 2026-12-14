@@ -1,0 +1,5 @@
+--- Starting SharedObject XML error persistence test ---
+Attribute object retained: true
+--- Flush SharedObject ---
+Flush threw: Intentional XML attribute conversion error
+Attribute toString calls: 1
