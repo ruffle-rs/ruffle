@@ -714,15 +714,6 @@ bitflags! {
     }
 }
 
-/// Identity closure shim which exists purely to decorate closure types with
-/// the HRTB necessary to accept an activation.
-fn constrain<'a, 'gc, 'ctxt, F>(f: F) -> F
-where
-    F: FnMut(&mut Activation<'a, 'gc>, Value<'gc>, Value<'gc>) -> Result<Ordering, Error<'gc>>,
-{
-    f
-}
-
 /// Sort array storage.
 ///
 /// This function expects its values to have been pre-enumerated and
@@ -1074,39 +1065,29 @@ pub fn sort<'gc>(
         // See <https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/ArrayClass.cpp#L821>
         // See <https://bugzilla.mozilla.org/show_bug.cgi?id=532454>
         if activation.caller_movie_or_root().version() < 13 {
-            sort_inner(
-                activation,
-                &mut values,
-                options,
-                constrain(|activation, a, b| {
-                    let args = &[a, b];
-                    let order = v
-                        .call(activation, this.into(), FunctionArgs::from_slice(args))?
-                        .coerce_to_i32(activation)?;
+            sort_inner(activation, &mut values, options, |activation, a, b| {
+                let args = &[a, b];
+                let order = v
+                    .call(activation, this.into(), FunctionArgs::from_slice(args))?
+                    .coerce_to_i32(activation)?;
 
-                    Ok(order.cmp(&0))
-                }),
-            )?
+                Ok(order.cmp(&0))
+            })?
         } else {
-            sort_inner(
-                activation,
-                &mut values,
-                options,
-                constrain(|activation, a, b| {
-                    let args = &[a, b];
-                    let order = v
-                        .call(activation, this.into(), FunctionArgs::from_slice(args))?
-                        .coerce_to_number(activation)?;
+            sort_inner(activation, &mut values, options, |activation, a, b| {
+                let args = &[a, b];
+                let order = v
+                    .call(activation, this.into(), FunctionArgs::from_slice(args))?
+                    .coerce_to_number(activation)?;
 
-                    if order > 0.0 {
-                        Ok(Ordering::Greater)
-                    } else if order < 0.0 {
-                        Ok(Ordering::Less)
-                    } else {
-                        Ok(Ordering::Equal)
-                    }
-                }),
-            )?
+                if order > 0.0 {
+                    Ok(Ordering::Greater)
+                } else if order < 0.0 {
+                    Ok(Ordering::Less)
+                } else {
+                    Ok(Ordering::Equal)
+                }
+            })?
         }
     } else if options.contains(SortOptions::NUMERIC) {
         if activation.caller_movie_or_root().version() < 11 {
@@ -1217,11 +1198,8 @@ pub fn sort_on<'gc>(
         );
     }
 
-    let unique_satisfied = sort_inner(
-        activation,
-        &mut values,
-        first_option,
-        constrain(|activation, a, b| {
+    let unique_satisfied =
+        sort_inner(activation, &mut values, first_option, |activation, a, b| {
             for (field_name, options) in field_names.iter().zip(options.iter()) {
                 // note: these are incorrect: pretty sure
                 // if the object is null/undefined or does not have the field,
@@ -1253,8 +1231,7 @@ pub fn sort_on<'gc>(
             }
 
             Ok(Ordering::Equal)
-        }),
-    )?;
+        })?;
 
     sort_postprocess(activation, this, first_option, unique_satisfied, values)
 }
