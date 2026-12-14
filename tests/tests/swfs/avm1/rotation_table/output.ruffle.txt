@@ -1,0 +1,36 @@
+_rotation set to -0.1: a 8388595 * 2^-7 b -14992257 * 2^-17 c 14992257 * 2^-17 d 8388595 * 2^-7; _rotation reads -(53687091 * 2^26 + 13421773) * 2^-55, _xscale 100, _yscale 100
+_rotation set to -33.4: a 14006423 * 2^-8 b -4617767 * 2^-7 c 4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads -(70044876 * 2^26 + 53687091) * 2^-47, _xscale 100, _yscale 100
+_rotation set to -180: a -65536 b -4626585 * 2^-59 c 4626585 * 2^-59 d -65536; _rotation reads -180, _xscale 100, _yscale 100
+_rotation set to -270: a 4626585 * 2^-60 b 65536 c -65536 d 4626585 * 2^-60; _rotation reads 90, _xscale 100, _yscale 100
+_rotation set to 360.1: a 8388595 * 2^-7 b 14992257 * 2^-17 c -14992257 * 2^-17 d 8388595 * 2^-7; _rotation reads 879609302221 * 2^-43, _xscale 100, _yscale 100
+_rotation set to 393.4: a 14006423 * 2^-8 b 4617767 * 2^-7 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads 293789506941747 * 2^-43, _xscale 100, _yscale 100
+_rotation set to 30.2203521728516: a 7248563 * 2^-7 b 1055553 * 2^-5 c -1055553 * 2^-5 d 7248563 * 2^-7; _rotation reads 1980521 * 2^-16, _xscale 100, _yscale 100
+_rotation set to 32768: a 16613941 * 2^-8 b 9339749 * 2^-10 c -9339749 * 2^-10 d 16613941 * 2^-8; _rotation reads 8, _xscale 100, _yscale 100
+_rotation set to 1000000.3: a 5999607 * 2^-9 b -4126713 * 2^-6 c 4126713 * 2^-6 d 5999607 * 2^-9; _rotation reads -342308893491 * 2^-32, _xscale 100, _yscale 100
+_rotation set to Infinity: a 65536 b 0 c -0 d 65536; _rotation reads NaN, _xscale 100, _yscale 100
+_rotation 33.4, then _xscale 63 and _yscale 150: a 34469 b 22728 c -54114 d 82070; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 63, _yscale 150
+_xscale 63 and _yscale 150, then _rotation 33.4: a 4412023 * 2^-7 b 11636773 * 2^-9 c -13853301 * 2^-8 d 10504817 * 2^-7; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 63, _yscale 150
+_rotation 33.4, then _xscale -5 and _yscale 100: a -2735 b -1803 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale -5, _yscale 100
+_xscale -5 and _yscale 100, then _rotation 33.4: a -5602569 * 2^-11 b -14776855 * 2^-13 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale -5, _yscale 100
+_rotation 33.4, then _xscale -63 and _yscale -150: a -34469 b -22728 c 54114 d -82069; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale -63, _yscale -150
+_xscale -63 and _yscale -150, then _rotation 33.4: a -4412023 * 2^-7 b -11636773 * 2^-9 c 13853301 * 2^-8 d -10504817 * 2^-7; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale -63, _yscale -150
+_rotation 33.4, then _xscale 0 and _yscale 100: a 0 b 0 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 0, _yscale 100
+_xscale 0 and _yscale 100, then _rotation 33.4: a 0 b 0 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 0, _yscale 100
+_rotation 33.4, then _xscale 0.001 and _yscale 100: a 0 b 0 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale (17179869 * 2^26 + 12348031) * 2^-60, _yscale 100
+_xscale 0.001 and _yscale 100, then _rotation 33.4: a 9179249 * 2^-24 b 12105199 * 2^-25 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale (17179869 * 2^26 + 12348031) * 2^-60, _yscale 100
+_rotation 33.4, then _xscale 1000000 and _yscale 100: a 547129984 b 360760000 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 1000000, _yscale 100
+_xscale 1000000 and _yscale 100, then _rotation 33.4: a 547125888 b 360763072 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 1000000, _yscale 100
+_rotation 33.4, then _xscale 10000000 and _yscale 100: a -1792835584 b -1182138368 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 10000000, _yscale 100
+_xscale 10000000 and _yscale 100, then _rotation 33.4: a 5471259136 b 3607630592 c -4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 10000000, _yscale 100
+new clip, _rotation set to -33.4: a 14006423 * 2^-8 b -4617767 * 2^-7 c 4617767 * 2^-7 d 14006423 * 2^-8; _rotation reads -(70044876 * 2^26 + 53687091) * 2^-47, _xscale 100, _yscale 100
+new clip, _rotation set to Infinity: a 65536 b 0 c 0 d 65536; _rotation reads NaN, _xscale 100, _yscale 100
+new clip, _rotation 33.4, then _xscale 0: a 0 b 0 c -36076 d 54713; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale 0, _yscale 100
+new clip, _xscale -63 and _yscale -150, then _rotation 33.4: a -4412023 * 2^-7 b -11636773 * 2^-9 c 13853301 * 2^-8 d -10504817 * 2^-7; _rotation reads (70044876 * 2^26 + 53687091) * 2^-47, _xscale -63, _yscale -150
+square placed rotated (a 54775, b 35981, c -35981, d 54775): a 54775 b 35981 c -35981 d 54775
+then _xscale set to 100: a 54775 b 35981 c -35980 d 54774
+another, _rotation set to what it reads: a 54775 b 35981 c -35981 d 54775
+square placed skewed (a 65536, b 0, c 32768, d 65536): a 65536 b 0 c 32768 d 65536; _rotation reads 0, _xscale 100, _yscale (58617180 * 2^26 + 26130211) * 2^-45
+then _rotation set to 30: a 14529495 * 2^-8 b 32768 c -8990883 * 2^-11 d 2340475 * 2^-5; _rotation reads 30, _xscale 100, _yscale (58617180 * 2^26 + 26130211) * 2^-45
+another, _xscale set to 50: a 32768 b 0 c 32768 d 65535; _rotation reads 0, _xscale 50, _yscale (58617180 * 2^26 + 26130211) * 2^-45
+another, _yscale set to 50: a 65536 b 0 c 14654 d 29309; _rotation reads 0, _xscale 100, _yscale 50
+// Done
