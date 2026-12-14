@@ -1,4 +1,5 @@
 mod deserialization;
+mod local_connection;
 mod serialization;
 
 /// Convert an AMF0 array length to AVM1's signed 32-bit representation.

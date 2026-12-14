@@ -113,7 +113,7 @@ fn deserialize_lso<'gc>(
 
     // The flattened LSO body omits SharedObject.data itself, but Flash Player
     // still reserves reference-table slot 0 for that implicit root object.
-    reference_cache.insert(obj.into());
+    reference_cache.insert(obj.into(), DeserializationContext::SharedObject);
 
     let mut deferred_dates = Vec::new();
     for child in &lso.body {
