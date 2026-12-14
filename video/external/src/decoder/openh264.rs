@@ -1,7 +1,6 @@
 use core::slice;
 use std::ffi::{c_int, c_uchar};
 use std::fmt::Display;
-use std::fs::File;
 use std::io::copy;
 use std::path::{Path, PathBuf};
 use std::ptr;
@@ -141,16 +140,14 @@ impl OpenH264Codec {
             let _ = temp_path.persist(&filepath);
         }
 
-        // Regardless of whether the library was already there, or we just downloaded it, let's check the MD5 hash.
-        let mut sha256 = Sha256::new();
-        copy(&mut File::open(filepath.clone())?, &mut sha256)?;
-        let sha256digest = sha256.finalize();
-        let result: [u8; 32] = sha256digest.into();
+        // Regardless of whether the library was already there, or we just downloaded it, let's check the SHA256 hash.
+        let sha256digest = Sha256::digest(std::fs::read(&filepath)?);
 
-        if result[..] != hex::decode(sha256sum)?[..] {
+        if sha256digest[..] != hex::decode(sha256sum)?[..] {
             let size = filepath.metadata().map(|f| f.len()).unwrap_or_default();
             return Err(format!(
-                "SHA256 checksum mismatch for {filename}; expected {sha256sum}, found {sha256digest:x} (with a size of {size} bytes)",
+                "SHA256 checksum mismatch for {filename}; expected {sha256sum}, found {} (with a size of {size} bytes)",
+                hex::encode(sha256digest),
             )
             .into());
         }
