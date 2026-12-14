@@ -585,8 +585,8 @@ impl<'gc> XmlNode<'gc> {
 
     /// Convert this node to a string while retaining the first attribute conversion error.
     ///
-    /// Subsequent values retain their normal primitive and native conversions,
-    /// but script-defined toString methods are not invoked after the first error.
+    /// After the first error, subsequent attribute values still undergo primitive
+    /// and native conversions, but script-defined `toString` methods are skipped.
     pub fn into_string_with_deferred_errors(
         self,
         activation: &mut Activation<'_, 'gc>,
