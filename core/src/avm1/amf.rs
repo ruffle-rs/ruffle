@@ -604,7 +604,7 @@ pub(crate) fn recursive_serialize<'gc>(
 
 /// Selects the Flash-specific behavior used when deserializing an AMF0 value.
 #[derive(Clone, Copy)]
-enum DeserializationContext {
+pub(crate) enum DeserializationContext {
     /// NetConnection remoting: XML values participate in the reference table.
     NetConnection,
     /// LocalConnection: Date construction is deferred and XML is not referenceable.
@@ -613,70 +613,8 @@ enum DeserializationContext {
     SharedObject,
 }
 
-/// Deserialize an AmfValue to a Value, using AMF remoting reference-table semantics.
-pub fn deserialize_value<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    val: &AmfValue,
-    reference_cache: &mut Amf0ReferenceCache<'gc>,
-    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
-) -> Value<'gc> {
-    deserialize_value_inner(
-        activation,
-        val,
-        reference_cache,
-        DeserializationContext::NetConnection,
-        deferred_dates,
-        None,
-    )
-}
-
-/// Deserialize an LSO value, where XML values do not occupy reference-table slots.
-/// Used by SharedObject deserialization.
-pub(crate) fn deserialize_lso_value<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    val: &AmfValue,
-    reference_cache: &mut Amf0ReferenceCache<'gc>,
-    date_constructor: Option<Object<'gc>>,
-) -> Value<'gc> {
-    let mut deferred_dates = Vec::new();
-    deserialize_value_inner(
-        activation,
-        val,
-        reference_cache,
-        DeserializationContext::SharedObject,
-        &mut deferred_dates,
-        date_constructor,
-    )
-}
-
-/// Deserialize a LocalConnection LSO value, applying LocalConnection-specific class behavior.
-fn deserialize_local_connection_lso_value<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    val: &AmfValue,
-    reference_cache: &mut Amf0ReferenceCache<'gc>,
-    deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
-) -> Value<'gc> {
-    deserialize_value_inner(
-        activation,
-        val,
-        reference_cache,
-        DeserializationContext::LocalConnection,
-        deferred_dates,
-        None,
-    )
-}
-
-/// Convert an AMF0 array length to AVM1's signed 32-bit representation.
-///
-/// AMF0 lengths are unsigned, but AVM1 stores array lengths as an `i32`. Clamp
-/// oversized values to `i32::MAX` rather than wrapping them to a negative
-/// length.
-fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
-    // TODO: Determine how Flash handles ECMAArray lengths above `i32::MAX`.
-    length.try_into().unwrap_or(i32::MAX)
-}
-
-fn deserialize_value_inner<'gc>(
+/// Deserialize an AMF0 value using the transport's reference-table semantics.
+pub(crate) fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,
@@ -698,7 +636,7 @@ fn deserialize_value_inner<'gc>(
 
             let entries = data.elements.iter().map(Amf0ArrayEntry::Property);
             deserialize_array_entries(activation, obj, entries, |activation, value| {
-                deserialize_value_inner(
+                deserialize_value(
                     activation,
                     value,
                     reference_cache,
@@ -719,7 +657,7 @@ fn deserialize_value_inner<'gc>(
                 .enumerate()
                 .map(|(index, value)| Amf0ArrayEntry::Dense { index, value });
             deserialize_array_entries(activation, obj, entries, |activation, value| {
-                deserialize_value_inner(
+                deserialize_value(
                     activation,
                     value,
                     reference_cache,
@@ -745,7 +683,7 @@ fn deserialize_value_inner<'gc>(
                 obj,
                 data.elements.iter(),
                 |activation, value| {
-                    deserialize_value_inner(
+                    deserialize_value(
                         activation,
                         value,
                         reference_cache,
@@ -788,6 +726,16 @@ fn deserialize_value_inner<'gc>(
         }
         _ => Value::Undefined,
     }
+}
+
+/// Convert an AMF0 array length to AVM1's signed 32-bit representation.
+///
+/// AMF0 lengths are unsigned, but AVM1 stores array lengths as an `i32`. Clamp
+/// oversized values to `i32::MAX` rather than wrapping them to a negative
+/// length.
+fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
+    // TODO: Determine how Flash handles ECMAArray lengths above `i32::MAX`.
+    length.try_into().unwrap_or(i32::MAX)
 }
 
 const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
@@ -948,6 +896,7 @@ fn deserialize_local_connection_array<'gc, 'a>(
     activation: &mut Activation<'_, 'gc>,
     obj: Object<'gc>,
     entries: impl Iterator<Item = Amf0ArrayEntry<'a>>,
+    deserialization_context: DeserializationContext,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
 ) -> Value<'gc> {
     let root: Value<'gc> = obj.into();
@@ -955,11 +904,13 @@ fn deserialize_local_connection_array<'gc, 'a>(
 
     deserialize_array_entries(activation, obj, entries, |activation, value| {
         let mut reference_cache = reference_state.cache_for_property(root);
-        let child = deserialize_local_connection_lso_value(
+        let child = deserialize_value(
             activation,
             value,
             &mut reference_cache,
+            deserialization_context,
             deferred_dates,
+            None,
         );
         reference_state.advance(value);
         child
@@ -972,6 +923,7 @@ fn deserialize_local_connection_array<'gc, 'a>(
 pub(crate) fn deserialize_local_connection_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
+    deserialization_context: DeserializationContext,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,
 ) -> Value<'gc> {
     match val {
@@ -989,11 +941,13 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 data.elements.iter(),
                 |activation, value| {
                     let mut reference_cache = reference_state.cache_for_property(root);
-                    let child = deserialize_local_connection_lso_value(
+                    let child = deserialize_value(
                         activation,
                         value,
                         &mut reference_cache,
+                        deserialization_context,
                         deferred_dates,
+                        None,
                     );
                     reference_state.advance(value);
                     child
@@ -1013,6 +967,7 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 activation,
                 obj,
                 dense_entries.chain(property_entries),
+                deserialization_context,
                 deferred_dates,
             )
         }
@@ -1023,15 +978,23 @@ pub(crate) fn deserialize_local_connection_value<'gc>(
                 .enumerate()
                 .map(|(index, value)| Amf0ArrayEntry::Dense { index, value });
 
-            deserialize_local_connection_array(activation, obj, entries, deferred_dates)
+            deserialize_local_connection_array(
+                activation,
+                obj,
+                entries,
+                deserialization_context,
+                deferred_dates,
+            )
         }
         _ => {
             let mut reference_cache = Amf0ReferenceCache::default();
-            deserialize_local_connection_lso_value(
+            deserialize_value(
                 activation,
                 val,
                 &mut reference_cache,
+                deserialization_context,
                 deferred_dates,
+                None,
             )
         }
     }
@@ -1163,9 +1126,14 @@ mod tests {
             };
 
             let mut deferred_dates = Vec::new();
-            let array = deserialize_local_connection_value(activation, &value, &mut deferred_dates)
-                .as_object_ignoring_clip()
-                .expect("LocalConnection ECMA array should deserialize to an array");
+            let array = deserialize_local_connection_value(
+                activation,
+                &value,
+                DeserializationContext::LocalConnection,
+                &mut deferred_dates,
+            )
+            .as_object_ignoring_clip()
+            .expect("LocalConnection ECMA array should deserialize to an array");
 
             let Value::Object(first) = array.get_element(activation, 0) else {
                 panic!("First dense ECMA array value should be an object");
