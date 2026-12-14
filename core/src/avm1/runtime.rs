@@ -208,7 +208,7 @@ impl<'gc> Avm1<'gc> {
     /// Add a stack frame that executes code in initializer scope.
     ///
     /// This creates a new frame stack.
-    pub fn run_with_stack_frame_for_display_object<'a, F, R>(
+    pub fn run_with_stack_frame_for_display_object<F, R>(
         active_clip: DisplayObject<'gc>,
         action_context: &mut UpdateContext<'gc>,
         function: F,
