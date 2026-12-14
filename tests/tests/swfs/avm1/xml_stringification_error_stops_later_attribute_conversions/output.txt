@@ -1,0 +1,13 @@
+--- XML.toString ---
+First attribute retained: true
+Later attribute retained: true
+XML.toString threw: Intentional XML.toString attribute error
+XML failing toString calls: 1
+XML later toString calls: 0
+--- SharedObject.flush ---
+First attribute retained: true
+Later attribute retained: true
+Flush threw: Intentional SharedObject XML attribute error
+SharedObject failing toString calls: 1
+SharedObject later toString calls: 0
+Cleanup flush returned: true

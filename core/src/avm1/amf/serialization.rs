@@ -1,5 +1,5 @@
 use crate::avm1::object::parse_canonical_array_index;
-use crate::avm1::{Activation, NativeObject, Object, Value};
+use crate::avm1::{Activation, Error, NativeObject, Object, Value};
 use crate::string::AvmString;
 use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
 use flash_lso::types::Value as AmfValue;
@@ -44,6 +44,7 @@ fn object_class_name<'gc>(
 /// The AMF0 representation of an AVM1 object before backend-specific writing.
 enum Amf0ObjectSerializationKind {
     DisplayObject,
+    XmlNode,
     Array,
     Xml(String),
     Date(f64),
@@ -54,22 +55,40 @@ enum Amf0ObjectSerializationKind {
 fn classify_amf0_object<'gc>(
     activation: &mut Activation<'_, 'gc>,
     object: Object<'gc>,
-) -> Amf0ObjectSerializationKind {
-    if object.as_display_object().is_some() {
+    serialization_context: SerializationContext,
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<Amf0ObjectSerializationKind, Error<'gc>> {
+    let kind = if object.as_display_object().is_some() {
         Amf0ObjectSerializationKind::DisplayObject
     } else if object.is_native_array() {
         Amf0ObjectSerializationKind::Array
-    } else if let Some(xml_node) = object.as_xml_node() {
-        // TODO: What happens if an exception is thrown here?
-        let string = xml_node
-            .into_string(activation)
-            .expect("Failed to convert xml to string in SharedObject");
+    } else if matches!(object.native(), NativeObject::XmlNode(_))
+        && matches!(
+            serialization_context,
+            SerializationContext::LocalConnection | SerializationContext::NetConnection
+        )
+    {
+        Amf0ObjectSerializationKind::XmlNode
+    } else if let NativeObject::Xml(xml) = object.native() {
+        // Only XML documents use the AMF0 XML type. XMLNode instances have
+        // transport-specific AMF0 representations.
+        let string = if matches!(
+            serialization_context,
+            SerializationContext::LocalConnection | SerializationContext::NetConnection
+        ) {
+            xml.root()
+                .into_string_with_deferred_errors(activation, deferred_error)
+        } else {
+            xml.root().into_string(activation)?
+        };
         Amf0ObjectSerializationKind::Xml(string.to_utf8_lossy().into_owned())
     } else if let NativeObject::Date(date) = object.native() {
         Amf0ObjectSerializationKind::Date(date.get().time())
     } else {
         Amf0ObjectSerializationKind::Object(object_class_name(activation, object))
-    }
+    };
+
+    Ok(kind)
 }
 
 /// The classification shared by top-level AMF-value and nested object-writer output.
@@ -85,8 +104,10 @@ enum Amf0ValueSerializationKind<'gc> {
 fn classify_amf0_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
-) -> Amf0ValueSerializationKind<'gc> {
-    match value {
+    serialization_context: SerializationContext,
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<Amf0ValueSerializationKind<'gc>, Error<'gc>> {
+    let kind = match value {
         Value::Undefined => Amf0ValueSerializationKind::Primitive(AmfValue::Undefined),
         Value::Null => Amf0ValueSerializationKind::Primitive(AmfValue::Null),
         Value::Bool(bool) => Amf0ValueSerializationKind::Primitive(AmfValue::Bool(bool)),
@@ -97,32 +118,40 @@ fn classify_amf0_value<'gc>(
         Value::MovieClip(_) => Amf0ValueSerializationKind::Primitive(AmfValue::Undefined),
         Value::Object(object) => Amf0ValueSerializationKind::Object {
             object,
-            kind: classify_amf0_object(activation, object),
+            kind: classify_amf0_object(activation, object, serialization_context, deferred_error)?,
         },
-    }
+    };
+
+    Ok(kind)
 }
 
-pub(crate) fn serialize_with_context<'gc>(
+/// Serialize one value, retaining XML attribute conversion errors so the
+/// caller can queue the completed message or request before propagating them.
+pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
     serialization_context: SerializationContext,
-) -> AmfValue {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<AmfValue, Error<'gc>> {
     let mut writer = Amf0Writer::default();
-    let classification = classify_amf0_value(activation, value);
+    let classification =
+        classify_amf0_value(activation, value, serialization_context, deferred_error)?;
     serialize_classified_value_to_writer(
         activation,
         "root",
         classification,
         &mut writer,
         serialization_context,
-    );
+        deferred_error,
+    )?;
 
-    writer
+    let value = writer
         .commit_lso("root")
         .into_iter()
         .next()
         .expect("Top-level AMF0 serialization must produce one value")
-        .value
+        .value;
+    Ok(value)
 }
 
 /// Serialize all LocalConnection arguments with one AMF0 reference table.
@@ -131,17 +160,20 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
     activation: &mut Activation<'_, 'gc>,
     values: &[Value<'gc>],
     serialization_context: SerializationContext,
-) -> Vec<AmfValue> {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<Vec<AmfValue>, Error<'gc>> {
     let mut writer = Amf0Writer::default();
     for (index, value) in values.iter().enumerate().rev() {
-        let classification = classify_amf0_value(activation, *value);
+        let classification =
+            classify_amf0_value(activation, *value, serialization_context, deferred_error)?;
         serialize_classified_value_to_writer(
             activation,
             &index.to_string(),
             classification,
             &mut writer,
             serialization_context,
-        );
+            deferred_error,
+        )?;
     }
 
     let mut values: Vec<AmfValue> = writer
@@ -150,7 +182,7 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
         .map(|element| element.value)
         .collect();
     values.reverse();
-    values
+    Ok(values)
 }
 
 /// Parse a numeric array key the way Flash's NetConnection AMF serializer does.
@@ -175,7 +207,8 @@ fn serialize_array_to_writer<'gc>(
     array: Object<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-) {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     let (keys, array_info) =
         array_serialization_info_for_array(activation, array, serialization_context);
     let cache_key = CacheKey::from_ptr(array.as_ptr());
@@ -196,9 +229,11 @@ fn serialize_array_to_writer<'gc>(
                         value,
                         &mut array_writer,
                         serialization_context,
-                    );
+                        deferred_error,
+                    )
                 },
-            );
+            )
+            .expect("LocalConnection and NetConnection defer XML stringification errors");
             array_writer.commit(name);
         } else {
             writer.reference(name, token);
@@ -224,15 +259,18 @@ fn serialize_array_to_writer<'gc>(
                         value,
                         &mut array_writer,
                         serialization_context,
-                    );
+                        deferred_error,
+                    )
                 },
-            );
+            )?;
             array_writer.set_length(array_info.length as u32);
             array_writer.commit(name);
         } else {
             writer.reference(name, token);
         }
     }
+
+    Ok(())
 }
 
 /// Determine whether a LocalConnection array needs ECMA encoding to preserve
@@ -372,12 +410,16 @@ fn for_each_array_entry<'gc>(
     array: Object<'gc>,
     keys: &[AvmString<'gc>],
     array_info: &ArraySerializationInfo,
-    mut serialize_entry: impl FnMut(&mut Activation<'_, 'gc>, Option<AvmString<'gc>>, Value<'gc>),
-) {
+    mut serialize_entry: impl FnMut(
+        &mut Activation<'_, 'gc>,
+        Option<AvmString<'gc>>,
+        Value<'gc>,
+    ) -> Result<(), Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     if array_info.is_strict_array {
         for index in 0..array_info.length {
             let value = array_element_for_serialization(activation, array, index);
-            serialize_entry(activation, None, value);
+            serialize_entry(activation, None, value)?;
         }
     } else {
         for key in keys.iter().rev() {
@@ -389,9 +431,11 @@ fn for_each_array_entry<'gc>(
                 continue;
             }
 
-            serialize_entry(activation, Some(*key), value);
+            serialize_entry(activation, Some(*key), value)?;
         }
     }
+
+    Ok(())
 }
 
 /// Serialize an array element while preserving its index if it is a function.
@@ -401,11 +445,20 @@ fn serialize_array_element_to_writer<'gc>(
     elem: Value<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-) {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     if matches!(elem, Value::Object(object) if object.as_function().is_some()) {
         writer.undefined(name);
+        Ok(())
     } else {
-        serialize_value_to_writer(activation, name, elem, writer, serialization_context);
+        serialize_value_to_writer(
+            activation,
+            name,
+            elem,
+            writer,
+            serialization_context,
+            deferred_error,
+        )
     }
 }
 
@@ -416,22 +469,25 @@ fn serialize_value_to_writer<'gc>(
     elem: Value<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-) {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     if let Value::Object(object) = elem
         && object.as_function().is_some()
     {
         // Flash entirely skips functions during object serialization.
-        return;
+        return Ok(());
     }
 
-    let classification = classify_amf0_value(activation, elem);
+    let classification =
+        classify_amf0_value(activation, elem, serialization_context, deferred_error)?;
     serialize_classified_value_to_writer(
         activation,
         name,
         classification,
         writer,
         serialization_context,
-    );
+        deferred_error,
+    )
 }
 
 fn serialize_classified_value_to_writer<'gc>(
@@ -440,13 +496,30 @@ fn serialize_classified_value_to_writer<'gc>(
     classification: Amf0ValueSerializationKind<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-) {
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     match classification {
         Amf0ValueSerializationKind::Primitive(value) => writer.add_element(name, value),
         Amf0ValueSerializationKind::Object { object, kind } => match kind {
             Amf0ObjectSerializationKind::DisplayObject => writer.undefined(name),
+            Amf0ObjectSerializationKind::XmlNode => match serialization_context {
+                SerializationContext::LocalConnection => writer.undefined(name),
+                SerializationContext::NetConnection => {
+                    writer.add_element(name, AmfValue::Unsupported)
+                }
+                SerializationContext::SharedObject => {
+                    unreachable!("XMLNode is classified only for LocalConnection and NetConnection")
+                }
+            },
             Amf0ObjectSerializationKind::Array => {
-                serialize_array_to_writer(activation, name, object, writer, serialization_context);
+                serialize_array_to_writer(
+                    activation,
+                    name,
+                    object,
+                    writer,
+                    serialization_context,
+                    deferred_error,
+                )?;
             }
             Amf0ObjectSerializationKind::Xml(value) => {
                 if matches!(serialization_context, SerializationContext::SharedObject) {
@@ -472,7 +545,13 @@ fn serialize_classified_value_to_writer<'gc>(
                 if let Some(class_name) = class_name {
                     let (ow, token) = writer.typed_object(&class_name, key);
                     if let Some(mut ow) = ow {
-                        recursive_serialize(activation, object, &mut ow, serialization_context);
+                        recursive_serialize_with_deferred_errors(
+                            activation,
+                            object,
+                            &mut ow,
+                            serialization_context,
+                            deferred_error,
+                        )?;
                         ow.commit(name);
                     } else {
                         writer.reference(name, token);
@@ -480,7 +559,13 @@ fn serialize_classified_value_to_writer<'gc>(
                 } else {
                     let (ow, token) = writer.object(key);
                     if let Some(mut ow) = ow {
-                        recursive_serialize(activation, object, &mut ow, serialization_context);
+                        recursive_serialize_with_deferred_errors(
+                            activation,
+                            object,
+                            &mut ow,
+                            serialization_context,
+                            deferred_error,
+                        )?;
                         ow.commit(name);
                     } else {
                         writer.reference(name, token);
@@ -489,6 +574,8 @@ fn serialize_classified_value_to_writer<'gc>(
             }
         },
     }
+
+    Ok(())
 }
 
 /// Serialize the enumerable properties of an object using the given AMF0 context.
@@ -497,7 +584,28 @@ pub(crate) fn recursive_serialize<'gc>(
     obj: Object<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
-) {
+) -> Result<(), Error<'gc>> {
+    let mut deferred_error = None;
+    recursive_serialize_with_deferred_errors(
+        activation,
+        obj,
+        writer,
+        serialization_context,
+        &mut deferred_error,
+    )?;
+    if let Some(error) = deferred_error {
+        return Err(error);
+    }
+    Ok(())
+}
+
+fn recursive_serialize_with_deferred_errors<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    obj: Object<'gc>,
+    writer: &mut dyn ObjWriter<'_>,
+    serialization_context: SerializationContext,
+    deferred_error: &mut Option<Error<'gc>>,
+) -> Result<(), Error<'gc>> {
     // Reversed to match flash player ordering
     // Note that because get_keys can recurse, this may result in an OS stack overflow
     // This is still better than Flash's behavior, which results in a memory leak/crash
@@ -516,6 +624,9 @@ pub(crate) fn recursive_serialize<'gc>(
             elem,
             writer,
             serialization_context,
-        );
+            deferred_error,
+        )?;
     }
+
+    Ok(())
 }

@@ -1,0 +1,14 @@
+--- NetConnection.call Argument Serialization Order ---
+--- Successful call ---
+attribute.toString: first
+attribute.toString: second
+attribute.toString: third
+Successful call returned
+--- Throwing call ---
+attribute.toString: first-error
+Throwing call threw: first-error XML attribute conversion error
+Navigator::fetch:
+  URL: http://localhost:8000/
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 02, 00, 14, 74, 65, 73, 74, 2E, 73, 75, 63, 63, 65, 73, 73, 66, 75, 6C, 4F, 72, 64, 65, 72, 00, 02, 2F, 31, 00, 00, 00, 57, 0A, 00, 00, 00, 03, 0F, 00, 00, 00, 16, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 66, 69, 72, 73, 74, 22, 20, 2F, 3E, 0F, 00, 00, 00, 17, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 73, 65, 63, 6F, 6E, 64, 22, 20, 2F, 3E, 0F, 00, 00, 00, 16, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 74, 68, 69, 72, 64, 22, 20, 2F, 3E, 00, 12, 74, 65, 73, 74, 2E, 74, 68, 72, 6F, 77, 69, 6E, 67, 4F, 72, 64, 65, 72, 00, 02, 2F, 32, 00, 00, 00, 6E, 0A, 00, 00, 00, 03, 0F, 00, 00, 00, 1E, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 5B, 74, 79, 70, 65, 20, 4F, 62, 6A, 65, 63, 74, 5D, 22, 20, 2F, 3E, 0F, 00, 00, 00, 1E, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 5B, 74, 79, 70, 65, 20, 4F, 62, 6A, 65, 63, 74, 5D, 22, 20, 2F, 3E, 0F, 00, 00, 00, 1E, 3C, 72, 6F, 6F, 74, 20, 76, 61, 6C, 75, 65, 3D, 22, 5B, 74, 79, 70, 65, 20, 4F, 62, 6A, 65, 63, 74, 5D, 22, 20, 2F, 3E]

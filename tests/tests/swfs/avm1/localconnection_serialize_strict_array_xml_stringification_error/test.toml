@@ -1,0 +1,9 @@
+# Flash Player output was captured using a fixed UTC+05:45 timezone,
+# matching Ruffle's DeterministicLocaleBackend.
+num_ticks = 10
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
