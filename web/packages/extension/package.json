@@ -18,13 +18,13 @@
     "devDependencies": {
         "@tsconfig/strictest": "^2.0.9",
         "@types/archiver": "^8.0.0",
-        "@types/chrome": "^0.3.9",
+        "@types/chrome": "^0.3.10",
         "@types/common-tags": "^1.8.4",
         "@types/jsonwebtoken": "^9.0.10",
         "archiver": "^8.0.0",
         "axios": "^1.22.0",
         "esbuild": "^0.28.2",
-        "form-data": "^4.0.6",
+        "form-data": "^4.0.7",
         "json5": "^2.2.3",
         "jsonwebtoken": "^9.0.3",
         "typescript": "^6.0.3"
