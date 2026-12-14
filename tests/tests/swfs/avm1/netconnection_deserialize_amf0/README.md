@@ -21,6 +21,7 @@ child directory name for the other tests:
 - `date_constructor_throws`
 - `date_xml_edge_cases`
 - `malformed_xml`
+- `unsupported_value`
 
 The server reads the response from that child's `localhost` directory.
 Only run one server at a time because each instance listens on port 8000.

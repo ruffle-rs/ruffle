@@ -58,6 +58,11 @@ var nestedFunctionContainer = {
     values: nestedFunctionArray
 };
 
+// 8. A leading-plus numeric-looking key is an associative property, not an
+// array index. This must force ECMA-array encoding and preserve the value.
+var leadingPlusArray = new Array();
+leadingPlusArray["+1"] = "leading_plus_value";
+
 trace("--- Testing NetConnection Array Serialization ---");
 nc.call(
     "test.arrays",
@@ -68,5 +73,6 @@ nc.call(
     sparseArray,
     nestedContainer,
     functionArray,
-    nestedFunctionContainer
+    nestedFunctionContainer,
+    leadingPlusArray
 );
