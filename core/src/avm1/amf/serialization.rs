@@ -42,7 +42,7 @@ fn object_class_name<'gc>(
 }
 
 /// The AMF0 representation of an AVM1 object before backend-specific writing.
-pub(super) enum Amf0ObjectSerializationKind {
+enum Amf0ObjectSerializationKind {
     DisplayObject,
     Array,
     Xml(String),
@@ -73,7 +73,7 @@ fn classify_amf0_object<'gc>(
 }
 
 /// The classification shared by top-level AMF-value and nested object-writer output.
-pub(super) enum Amf0ValueSerializationKind<'gc> {
+enum Amf0ValueSerializationKind<'gc> {
     Primitive(AmfValue),
     Object {
         object: Object<'gc>,
@@ -82,7 +82,7 @@ pub(super) enum Amf0ValueSerializationKind<'gc> {
 }
 
 /// Classify an AVM1 value before either serializer chooses its output backend.
-pub(super) fn classify_amf0_value<'gc>(
+fn classify_amf0_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Amf0ValueSerializationKind<'gc> {
@@ -309,9 +309,9 @@ pub(crate) enum SerializationContext {
 }
 
 /// The wire representation and effective length selected for an AVM1 array.
-pub(super) struct ArraySerializationInfo {
-    pub(super) is_strict_array: bool,
-    pub(super) length: usize,
+struct ArraySerializationInfo {
+    is_strict_array: bool,
+    length: usize,
 }
 
 /// Determine the array representation and entries using one shared set of AVM1 rules.
@@ -335,7 +335,7 @@ fn array_serialization_info_for_array<'gc>(
 ///
 /// Keep this shared by both AMF-value and LSO-writer serialization so nested
 /// and top-level arrays apply exactly the same classification and length rules.
-pub(super) fn array_serialization_info(
+fn array_serialization_info(
     keys: &[AvmString],
     mut length: usize,
     serialization_context: SerializationContext,
