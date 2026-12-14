@@ -1,6 +1,6 @@
 //! Shared AMF0 value deserialization.
 
-use super::{MAX_AMF0_REFERENCES, amf0_array_length};
+use super::amf0_array_length;
 use crate::avm1::globals::date::DeferredDateConstruction;
 use crate::avm1::globals::date::from_amf0_with_native_constructor as date_from_amf0_with_native_constructor;
 use crate::avm1::globals::date::from_deferred_amf0 as deferred_date_from_amf0;
@@ -9,6 +9,8 @@ use crate::avm1::object::parse_canonical_array_index;
 use crate::avm1::{Activation, ArrayBuilder, Attribute, Object, Value};
 use crate::string::{AvmString, from_utf8};
 use flash_lso::types::{Element, Reference, Value as AmfValue};
+
+pub(super) const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 
 /// Tracks AMF0 referenceable values in wire order.
 #[derive(Default)]
