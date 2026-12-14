@@ -1,0 +1,26 @@
+Attribute objects retained: true
+--- Send LocalConnection ---
+Send threw: Trigger XML attribute conversion error
+Attribute toString calls: 1
+Inherited toString calls: 0
+--- Receiver callback after send error ---
+Argument type: object
+Is Array: true
+Length: 4
+First XML: <first b="[type Object]" a="[type Object]" />
+Second XML: <second c="[type Object]" />
+Third XML: <plain ordinary="[object Object]" />
+Fallback string: hello
+Fallback number: 5
+Fallback boolean: true
+Fallback null: null
+Fallback undefined: undefined
+Fallback inherited toString: [type Object]
+Fallback non-function toString: [type Object]
+Fallback function: [type Function]
+Fallback array: 1,2
+Fallback date: Thu Jan 1 05:45:00 GMT+0545 1970
+Expected Date.toString: Thu Jan 1 05:45:00 GMT+0545 1970
+Fallback date matches Date.toString: true
+Fallback plain object: [object Object]
+Trigger XML: <trigger d="[type Object]" />

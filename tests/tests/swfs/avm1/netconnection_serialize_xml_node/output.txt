@@ -1,0 +1,8 @@
+--- NetConnection XMLNode Serialization ---
+--- NetConnection addHeader ---
+--- NetConnection call ---
+Navigator::fetch:
+  URL: http://localhost:8000/
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 01, 00, 07, 78, 6D, 6C, 4E, 6F, 64, 65, 01, 00, 00, 00, 01, 0D, 00, 01, 00, 19, 74, 65, 73, 74, 2E, 78, 6D, 6C, 4E, 6F, 64, 65, 53, 65, 72, 69, 61, 6C, 69, 7A, 61, 74, 69, 6F, 6E, 00, 02, 2F, 31, 00, 00, 00, 3A, 0A, 00, 00, 00, 03, 0D, 03, 00, 06, 6D, 61, 72, 6B, 65, 72, 02, 00, 08, 72, 65, 74, 61, 69, 6E, 65, 64, 00, 04, 6E, 6F, 64, 65, 0D, 00, 00, 09, 0A, 00, 00, 00, 02, 0D, 02, 00, 0D, 61, 72, 72, 61, 79, 20, 73, 69, 62, 6C, 69, 6E, 67]

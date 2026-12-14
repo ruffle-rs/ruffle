@@ -39,6 +39,90 @@ fn escape_xml_value(value: AvmString<'_>) -> WString {
     result
 }
 
+/// Coerce a value to a string without invoking ActionScript-defined
+/// toString functions after an earlier XML attribute conversion error.
+///
+/// Primitive values and native toString implementations retain their
+/// normal conversions. Script-defined or non-callable toString properties
+/// fall back to the value's AVM1 object type.
+fn coerce_to_string_without_script_functions<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    value: Value<'gc>,
+    array_stack: &mut Vec<Object<'gc>>,
+) -> AvmString<'gc> {
+    let Value::Object(object) = value else {
+        return value
+            .coerce_to_string(activation)
+            .unwrap_or_else(|_| istr!("[type Object]"));
+    };
+
+    let fallback = if object.as_function().is_some() {
+        istr!("[type Function]")
+    } else {
+        istr!("[type Object]")
+    };
+
+    // Value::coerce_to_string handles boxed strings and display objects
+    // without invoking script-defined toString methods.
+    if matches!(object.native(), NativeObject::String(_))
+        || object.as_display_object_no_super().is_some()
+    {
+        return value.coerce_to_string(activation).unwrap_or(fallback);
+    }
+
+    // Look through the prototype chain, but do not invoke getters.
+    let Some(Value::Object(to_string)) = object.get_stored_property(activation, istr!("toString"))
+    else {
+        return fallback;
+    };
+
+    let Some(function) = to_string.as_function() else {
+        return fallback;
+    };
+
+    // Never execute ActionScript bytecode after the first conversion error.
+    if !function.is_native() {
+        return fallback;
+    }
+
+    // Array.toString delegates to join. Convert its elements through this
+    // helper too, so nested ActionScript-defined toString methods are skipped.
+    if object.is_native_array() {
+        if array_stack
+            .iter()
+            .any(|array| Object::ptr_eq(*array, object))
+        {
+            return istr!("");
+        }
+
+        array_stack.push(object);
+
+        let length = object.length(activation).unwrap_or(0).max(0);
+        let mut parts = Vec::with_capacity(length as usize);
+
+        for index in 0..length {
+            let element = object.get_element(activation, index);
+            parts.push(coerce_to_string_without_script_functions(
+                activation,
+                element,
+                array_stack,
+            ));
+        }
+
+        let _ = array_stack.pop();
+
+        let joined = crate::string::join(&parts, &istr!(","));
+        return AvmString::new(activation.gc(), joined);
+    }
+
+    // Invoke the native method directly, bypassing another property lookup.
+    // Do not replace the original deferred error if native conversion fails.
+    match to_string.call("toString", activation, object.into(), &[]) {
+        Ok(Value::String(string)) => string,
+        _ => fallback,
+    }
+}
+
 pub const ELEMENT_NODE: u8 = 1;
 pub const TEXT_NODE: u8 = 3;
 
@@ -495,8 +579,22 @@ impl<'gc> XmlNode<'gc> {
     /// Convert the given node to a string of UTF-8 encoded XML.
     pub fn into_string(self, activation: &mut Activation<'_, 'gc>) -> Result<WString, Error<'gc>> {
         let mut result = WString::new();
-        self.write_node_to_string(activation, &mut result)?;
+        self.write_node_to_string(activation, &mut result, None)?;
         Ok(result)
+    }
+
+    /// Convert this node to a string while retaining the first attribute conversion error.
+    ///
+    /// Subsequent values retain their normal primitive and native conversions,
+    /// but script-defined toString methods are not invoked after the first error.
+    pub fn into_string_with_deferred_errors(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        deferred_error: &mut Option<Error<'gc>>,
+    ) -> WString {
+        let mut result = WString::new();
+        let _ = self.write_node_to_string(activation, &mut result, Some(deferred_error));
+        result
     }
 
     /// Write the contents of this node, including its children, to the given string.
@@ -504,6 +602,7 @@ impl<'gc> XmlNode<'gc> {
         self,
         activation: &mut Activation<'_, 'gc>,
         result: &mut WString,
+        mut deferred_error: Option<&mut Option<Error<'gc>>>,
     ) -> Result<(), Error<'gc>> {
         // TODO: we convert some strings to utf8, replacing unpaired surrogates by the replacement char.
         // It is correct?
@@ -514,7 +613,25 @@ impl<'gc> XmlNode<'gc> {
                 result.push_str(&tag_name);
 
                 for (key, value) in self.attributes().own_properties() {
-                    let value = value.coerce_to_string(activation)?;
+                    let value = match deferred_error.as_deref_mut() {
+                        Some(deferred_error) if deferred_error.is_some() => {
+                            let mut array_stack = Vec::new();
+
+                            coerce_to_string_without_script_functions(
+                                activation,
+                                value,
+                                &mut array_stack,
+                            )
+                        }
+                        Some(deferred_error) => match value.coerce_to_string(activation) {
+                            Ok(value) => value,
+                            Err(error) => {
+                                *deferred_error = Some(error);
+                                istr!("[type Object]")
+                            }
+                        },
+                        None => value.coerce_to_string(activation)?,
+                    };
                     let value = escape_xml_value(value);
 
                     result.push_byte(b' ');
@@ -529,7 +646,11 @@ impl<'gc> XmlNode<'gc> {
                 } else {
                     result.push_byte(b'>');
                     for child in &*children {
-                        child.write_node_to_string(activation, result)?;
+                        child.write_node_to_string(
+                            activation,
+                            result,
+                            deferred_error.as_deref_mut(),
+                        )?;
                     }
                     result.push_str(WStr::from_units(b"</"));
                     result.push_str(&tag_name);
@@ -537,7 +658,11 @@ impl<'gc> XmlNode<'gc> {
                 }
             } else {
                 for child in &*children {
-                    child.write_node_to_string(activation, result)?;
+                    child.write_node_to_string(
+                        activation,
+                        result,
+                        deferred_error.as_deref_mut(),
+                    )?;
                 }
             }
         } else {

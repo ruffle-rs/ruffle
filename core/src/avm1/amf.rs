@@ -14,5 +14,5 @@ pub(super) fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
 pub(crate) use deserialization::{Amf0ReferenceCache, DeserializationContext, deserialize_value};
 pub(crate) use serialization::{
     SerializationContext, recursive_serialize, serialize_arguments_with_shared_references,
-    serialize_with_context,
+    serialize_with_context_and_deferred_errors,
 };

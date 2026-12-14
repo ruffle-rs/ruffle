@@ -249,11 +249,13 @@ pub fn send<'gc>(
         return Ok(false.into());
     }
 
+    let mut serialization_error = None;
     let amf_arguments = serialize_arguments_with_shared_references(
         activation,
         &args[2..],
         SerializationContext::LocalConnection,
-    );
+        &mut serialization_error,
+    )?;
 
     activation.context.local_connections.send(
         &LocalConnections::get_domain(activation.context.root_swf.url()),
@@ -262,6 +264,10 @@ pub fn send<'gc>(
         *method_name,
         amf_arguments,
     );
+
+    if let Some(error) = serialization_error {
+        return Err(error);
+    }
     Ok(true.into())
 }
 

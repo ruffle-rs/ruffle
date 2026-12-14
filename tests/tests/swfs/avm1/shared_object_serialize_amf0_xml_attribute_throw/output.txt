@@ -1,0 +1,5 @@
+Attribute object retained: true
+--- Flush SharedObject ---
+Flush returned normally
+Attribute toString called: false
+Cleanup flush returned: true
