@@ -34,10 +34,85 @@ use ruffle_video::VideoStreamHandle;
 use ruffle_video::frame::EncodedFrame;
 use std::cell::{Cell, RefCell};
 use std::cmp::max;
-use std::io::{Seek, SeekFrom};
+use std::io::{Cursor, Seek, SeekFrom};
+use std::rc::Rc;
 use swf::{AudioCompression, SoundFormat, VideoCodec, VideoDeblocking};
 use thiserror::Error;
 use url::Url;
+
+/// How far ahead of the stream time (in ms) F4V audio samples are fed to the
+/// audio backend.
+///
+/// The backend ends a sound as soon as it runs out of data, so some slack is
+/// needed to bridge the gaps between ticks. Comparable to the 5 tags of audio
+/// lookahead in FLVs (about 116 ms of AAC at 44.1 kHz), plus some margin.
+const F4V_AUDIO_LOOKAHEAD_MS: f64 = 150.0;
+
+/// The MPEG-4 Audio object type indication, as found in the `esds` box of an
+/// `mp4a` sample entry.
+///
+/// An `mp4a` entry does not imply AAC on its own: MP3, for one, is carried in
+/// the same entry, told apart only by this value (0x6B there, or 0x69 for
+/// MPEG-2 Audio).
+const F4V_OBJECT_TYPE_MPEG4_AUDIO: u8 = 0x40;
+
+/// The four-character code of an F4V track's sample entry.
+fn f4v_sample_entry_name(stsd: &re_mp4::StsdBoxContent) -> String {
+    match stsd {
+        re_mp4::StsdBoxContent::Unknown(fourcc) => fourcc.to_string(),
+        re_mp4::StsdBoxContent::Av01(_) => "av01".into(),
+        re_mp4::StsdBoxContent::Avc1(_) => "avc1".into(),
+        re_mp4::StsdBoxContent::Hev1(_) => "hev1".into(),
+        re_mp4::StsdBoxContent::Hvc1(_) => "hvc1".into(),
+        re_mp4::StsdBoxContent::Vp08(_) => "vp08".into(),
+        re_mp4::StsdBoxContent::Vp09(_) => "vp09".into(),
+        re_mp4::StsdBoxContent::Mp4a(_) => "mp4a".into(),
+        re_mp4::StsdBoxContent::Tx3g(_) => "tx3g".into(),
+    }
+}
+
+/// The video codec of an F4V track's sample entry, if Ruffle can play it.
+fn f4v_video_codec(stsd: &re_mp4::StsdBoxContent) -> Option<VideoCodec> {
+    match stsd {
+        re_mp4::StsdBoxContent::Avc1(_) => Some(VideoCodec::H264),
+        // Video File Format Specification Version 10, page 35: VP6F, VP60, VP61
+        // and VP62 all hold On2 VP6 video, and Flash Player plays all four of
+        // them the same way, from the bare VP6 bitstream - unlike in FLVs, the
+        // samples carry no horizontal/vertical adjustment byte.
+        re_mp4::StsdBoxContent::Unknown(fourcc)
+            if matches!(&fourcc.value, b"VP6F" | b"VP60" | b"VP61" | b"VP62") =>
+        {
+            Some(VideoCodec::Vp6)
+        }
+        // VP6A is VP6 with an alpha channel, its samples prefixed with the same
+        // 3-byte offset to the alpha data as in SWF `VideoFrame` tags.
+        re_mp4::StsdBoxContent::Unknown(fourcc) if &fourcc.value == b"VP6A" => {
+            Some(VideoCodec::Vp6WithAlpha)
+        }
+        _ => None,
+    }
+}
+
+/// The audio compression of an F4V track's sample entry, if Ruffle can play it.
+fn f4v_audio_compression(stsd: &re_mp4::StsdBoxContent) -> Option<AudioCompression> {
+    match stsd {
+        re_mp4::StsdBoxContent::Mp4a(mp4a)
+            if mp4a
+                .esds
+                .as_ref()
+                .map(|esds| esds.es_desc.dec_config.object_type_indication)
+                == Some(F4V_OBJECT_TYPE_MPEG4_AUDIO) =>
+        {
+            Some(AudioCompression::Aac)
+        }
+        // Video File Format Specification Version 10, page 35: the leading dot
+        // is part of the four-character code.
+        re_mp4::StsdBoxContent::Unknown(fourcc) if &fourcc.value == b".mp3" => {
+            Some(AudioCompression::Mp3)
+        }
+        _ => None,
+    }
+}
 
 #[derive(Debug, Error)]
 enum NetstreamError {
@@ -199,6 +274,49 @@ pub enum NetStreamType {
         /// frame IDs ourselves for various API related purposes.
         frame_id: u32,
     },
+    F4v {
+        context: Option<Rc<re_mp4::Mp4>>,
+
+        /// ID of the video track being played (first one with a recognized codec, if any).
+        video_track_id: Option<re_mp4::TrackId>,
+
+        /// Codec of the video track being played.
+        video_codec: Option<VideoCodec>,
+
+        /// ID of the audio track being played (first one with a recognized codec, if any).
+        audio_track_id: Option<re_mp4::TrackId>,
+
+        /// Compression of the audio track being played.
+        audio_compression: Option<AudioCompression>,
+
+        /// The currently playing video track's stream instance.
+        video_stream: Option<VideoStreamHandle>,
+
+        /// Index of the next video sample to decode.
+        next_frame: u32,
+
+        /// Index of the first audio sample not yet reached by the stream time.
+        next_audio_sample: u32,
+
+        /// Index of the next audio sample to feed into the audio substream.
+        ///
+        /// Runs ahead of `next_audio_sample` by up to `F4V_AUDIO_LOOKAHEAD_MS`.
+        next_fed_audio_sample: u32,
+    },
+}
+
+/// The state of an F4V track after advancing it in a tick.
+#[derive(Clone, Copy, Debug)]
+enum F4vTrackStatus {
+    /// The track has been advanced up to the requested time.
+    Ready,
+
+    /// The track is waiting for a sample, at the given time (in ms), to be
+    /// downloaded.
+    Buffering(f64),
+
+    /// There is no such track, or it has been played to the end.
+    Exhausted,
 }
 
 #[derive(Clone, Debug, Collect)]
@@ -573,6 +691,93 @@ impl<'gc> NetStream<'gc> {
             source.offset.set(offset);
         }
 
+        if matches!(
+            &*source.stream_type.borrow(),
+            Some(NetStreamType::F4v { .. })
+        ) {
+            // Extract the context and video track index without holding the borrow alive,
+            // so we can later take a mutable borrow to update frame_id.
+            let (mp4_context, video_track_id, audio_track_id) = {
+                let st = source.stream_type.borrow();
+                match &*st {
+                    Some(NetStreamType::F4v {
+                        context,
+                        video_track_id,
+                        audio_track_id,
+                        ..
+                    }) => (context.clone(), *video_track_id, *audio_track_id),
+                    _ => unreachable!(),
+                }
+            };
+
+            // Find the last sync (keyframe) sample whose decode timestamp is at or before
+            // the seek target. `offset` here is in milliseconds.
+            let mut seek_frame: Option<u32> = None;
+            let mut seek_time_ms: f64 = 0.0;
+            if let Some(mp4) = &mp4_context
+                && let Some(vti) = video_track_id
+                && let Some(trk) = mp4.tracks().get(&vti)
+            {
+                for (idx, sample) in trk.samples.iter().enumerate() {
+                    let sample_time_ms =
+                        sample.decode_timestamp as f64 * 1000.0 / sample.timescale as f64;
+                    if sample_time_ms > offset {
+                        break;
+                    }
+                    if sample.is_sync {
+                        seek_frame = Some(idx as u32);
+                        seek_time_ms = sample_time_ms;
+                    }
+                }
+            } else if let Some(mp4) = &mp4_context
+                && let Some(ati) = audio_track_id
+                && let Some(trk) = mp4.tracks().get(&ati)
+            {
+                // Without a video track, snap to the start of the audio sample
+                // the seek target falls into instead.
+                for sample in trk.samples.iter() {
+                    let sample_time_ms =
+                        sample.decode_timestamp as f64 * 1000.0 / sample.timescale as f64;
+                    if sample_time_ms > offset {
+                        break;
+                    }
+                    seek_time_ms = sample_time_ms;
+                }
+            }
+
+            // Find the first audio sample at or after the seek target time.
+            let mut seek_audio_sample: u32 = 0;
+            if let Some(mp4) = &mp4_context
+                && let Some(ati) = audio_track_id
+                && let Some(trk) = mp4.tracks().get(&ati)
+            {
+                // If the seek target is past the end of the audio track - it can
+                // be shorter than the video one - then all of it has been played.
+                seek_audio_sample = trk.samples.len() as u32;
+                for (idx, sample) in trk.samples.iter().enumerate() {
+                    let sample_time_ms =
+                        sample.decode_timestamp as f64 * 1000.0 / sample.timescale as f64;
+                    if sample_time_ms >= seek_time_ms {
+                        seek_audio_sample = idx as u32;
+                        break;
+                    }
+                }
+            }
+
+            if let Some(NetStreamType::F4v {
+                next_frame,
+                next_audio_sample,
+                next_fed_audio_sample,
+                ..
+            }) = &mut *source.stream_type.borrow_mut()
+            {
+                *next_frame = seek_frame.unwrap_or(0);
+                *next_audio_sample = seek_audio_sample;
+                *next_fed_audio_sample = seek_audio_sample;
+            }
+            source.stream_time.set(seek_time_ms);
+        }
+
         if let Some(NetStreamKind::Avm2(_)) = self.0.avm_object.get() {
             self.trigger_status_event(
                 context,
@@ -860,8 +1065,13 @@ impl<'gc> NetStream<'gc> {
             return false;
         }
 
-        match buffer.get(0..3) {
-            Some([0x46, 0x4C, 0x56]) => {
+        if buffer.len() < 8 {
+            return false;
+        }
+
+        match buffer.get(0..8) {
+            // Only version 1 is valid.
+            Some([b'F', b'L', b'V', 1, _, _, _, _]) => {
                 let mut reader = FlvReader::from_parts(&buffer, source.offset.get());
                 match FlvHeader::parse(&mut reader) {
                     Ok(header) => {
@@ -882,6 +1092,28 @@ impl<'gc> NetStream<'gc> {
                         false
                     }
                 }
+            }
+            // Video File Format Specification Version 10, page 32
+            // Flash Player expects a valid F4V file to begin with the one of the following top-level boxes:
+            //  - ftyp (see “ftyp box” on page 18)
+            //  - moov (see “moov box” on page 19)
+            //  - mdat (see “mdat box” on page 32)
+            // And the first 4 bytes are the length of the first box.
+            Some([_, _, _, _, b'f', b't', b'y', b'p'])
+            | Some([_, _, _, _, b'm', b'o', b'o', b'v'])
+            | Some([_, _, _, _, b'm', b'd', b'a', b't']) => {
+                source.stream_type.replace(Some(NetStreamType::F4v {
+                    context: None,
+                    video_track_id: None,
+                    video_codec: None,
+                    audio_track_id: None,
+                    audio_compression: None,
+                    video_stream: None,
+                    next_frame: 0,
+                    next_audio_sample: 0,
+                    next_fed_audio_sample: 0,
+                }));
+                true
             }
             Some(magic) => {
                 //Unrecognized signature
@@ -1182,6 +1414,422 @@ impl<'gc> NetStream<'gc> {
         }
     }
 
+    /// Parse the F4V (MP4) container metadata and select the tracks to play,
+    /// if not done already and enough of the stream has been buffered.
+    ///
+    /// `slice` must reference the full stream buffer. The current stream type
+    /// must be `NetStreamType::F4v`.
+    ///
+    /// Returns `true` if the parsed context is available.
+    fn f4v_parse_context(self, slice: &Slice) -> bool {
+        let source = self.source();
+        let buffer = slice.data();
+        let Some(NetStreamType::F4v {
+            context: media_context,
+            video_track_id,
+            video_codec,
+            audio_track_id,
+            audio_compression,
+            ..
+        }) = &mut *source.stream_type.borrow_mut()
+        else {
+            unreachable!()
+        };
+
+        if media_context.is_none() && buffer.len() > source.preload_offset.get() {
+            // Walk the top-level boxes with re_mp4's own header parser, advancing
+            // only past boxes that are fully buffered. `BoxHeader::read` errors out
+            // once fewer than a header's worth of bytes remain, and `skip_box` seeks
+            // to the box end (a `Cursor` happily seeks past the buffer, so we treat
+            // an out-of-bounds position as "not yet complete").
+            let mut cursor = Cursor::new(&buffer[..]);
+            let mut complete_boxes_len = 0;
+
+            while let Ok(header) = re_mp4::BoxHeader::read(&mut cursor) {
+                // A zero size means "extends to end of file"; in a partial stream
+                // that box can never be considered complete, so stop here.
+                if header.size == 0 || re_mp4::skip_box(&mut cursor, header.size).is_err() {
+                    break;
+                }
+
+                let box_end = cursor.position() as usize;
+                if box_end > buffer.len() {
+                    break;
+                }
+                complete_boxes_len = box_end;
+            }
+
+            match re_mp4::Mp4::read_bytes(&buffer[..complete_boxes_len]) {
+                Ok(mp4) => {
+                    // `Track::kind` is only set for the sample entries `re_mp4`
+                    // parses, so it is `None` for the VP6 and `.mp3` ones. Pick
+                    // the tracks by their sample entry instead.
+                    for (i, trak) in mp4.tracks().iter() {
+                        let stsd = &trak.trak(&mp4).mdia.minf.stbl.stsd.contents;
+
+                        if let Some(codec) = f4v_video_codec(stsd) {
+                            if video_track_id.is_none() {
+                                *video_track_id = Some(*i);
+                                *video_codec = Some(codec);
+                            }
+                        } else if let Some(compression) = f4v_audio_compression(stsd) {
+                            if audio_track_id.is_none() {
+                                *audio_track_id = Some(*i);
+                                *audio_compression = Some(compression);
+                            }
+                        } else if !matches!(trak.kind, Some(re_mp4::TrackKind::Subtitle)) {
+                            // `codec_string` is `None` for every entry `re_mp4`
+                            // doesn't parse, so name the sample entry itself.
+                            tracing::warn!(
+                                "Ignoring F4V track {} with an unsupported {} sample entry",
+                                i,
+                                f4v_sample_entry_name(stsd)
+                            );
+                        }
+                    }
+
+                    media_context.replace(Rc::new(mp4));
+                }
+                Err(_) => {
+                    // moov box not yet fully buffered; skip until more data arrives.
+                    source.preload_offset.set(buffer.len());
+                }
+            }
+        }
+
+        media_context.is_some()
+    }
+
+    /// Decode the F4V video track's samples up to `max_time` (in ms).
+    ///
+    /// `slice` must reference the full stream buffer. The current stream type
+    /// must be `NetStreamType::F4v` with an already parsed context.
+    ///
+    /// Returns `Exhausted` if there is no video track, or if every sample of it
+    /// has been decoded.
+    fn f4v_advance_video(
+        self,
+        context: &mut UpdateContext<'gc>,
+        slice: &Slice,
+        max_time: f64,
+    ) -> F4vTrackStatus {
+        let source = self.source();
+        let buffer = slice.data();
+        // Copy out what we need without holding the borrow alive; the updated
+        // `video_stream` and `next_frame` are written back at the end.
+        let (mp4, video_track_id, video_codec, mut video_stream, mut next_frame) =
+            match &*source.stream_type.borrow() {
+                Some(NetStreamType::F4v {
+                    context: Some(mp4),
+                    video_track_id,
+                    video_codec,
+                    video_stream,
+                    next_frame,
+                    ..
+                }) => (
+                    mp4.clone(),
+                    *video_track_id,
+                    *video_codec,
+                    *video_stream,
+                    *next_frame,
+                ),
+                _ => unreachable!(),
+            };
+
+        // Both are set together when the track is selected.
+        let (Some(vti), Some(codec)) = (video_track_id, video_codec) else {
+            return F4vTrackStatus::Exhausted;
+        };
+        // `vti` was taken from this same immutable `Rc<Mp4>` context's
+        // track map, so the lookup always succeeds.
+        let trk = mp4.tracks().get(&vti).unwrap();
+
+        // Ensure the video stream is registered before the decode loop.
+        if video_stream.is_none() {
+            match context.video.register_video_stream(
+                1,
+                (trk.width, trk.height),
+                codec,
+                VideoDeblocking::UseVideoPacketValue,
+            ) {
+                Ok(new_handle) => {
+                    video_stream = Some(new_handle);
+                    // Only H.264 is configured out-of-band, from the `avcC` box of
+                    // its `Avc1` sample entry. VP6 carries all the decoder needs in
+                    // the frames themselves, just as it does in FLVs.
+                    if codec == VideoCodec::H264 {
+                        // The track was only selected as `video_track_id` after
+                        // confirming its sample description is `Avc1`, for which
+                        // `raw_codec_config` always returns `Some`.
+                        let ccfg = trk.raw_codec_config(&mp4).unwrap();
+                        if let Err(e) = context
+                            .video
+                            .configure_video_stream_decoder(new_handle, &ccfg)
+                        {
+                            tracing::error!("Failed to configure H.264 decoder: {}", e);
+                        }
+                    }
+                }
+                Err(e) => {
+                    tracing::error!("Got error when registering F4V video stream: {}", e);
+                }
+            }
+        }
+
+        let status = if let Some(video_handle) = video_stream {
+            // When lagging by more than 500 ms, jump to the latest keyframe within
+            // the current tick window rather than decoding every intermediate frame.
+            // H.264 frames between keyframes cannot be safely skipped without
+            // resetting decoder state, so we seek to the nearest sync sample instead.
+            if let Some(first_smpl) = trk.samples.get(next_frame as usize) {
+                let first_time_ms =
+                    first_smpl.decode_timestamp as f64 * 1000.0 / first_smpl.timescale as f64;
+                if first_time_ms + 500.0 < max_time {
+                    let skip_to = trk
+                        .samples
+                        .iter()
+                        .enumerate()
+                        .skip(next_frame as usize)
+                        .filter(|(_, s)| {
+                            let t = s.decode_timestamp as f64 * 1000.0 / s.timescale as f64;
+                            s.is_sync && t <= max_time
+                        })
+                        .map(|(i, _)| i)
+                        .next_back();
+                    if let Some(idx) = skip_to {
+                        next_frame = idx as u32;
+                    }
+                }
+            }
+
+            loop {
+                let sample_id = next_frame;
+                let Some(smpl) = trk.samples.get(sample_id as usize) else {
+                    break F4vTrackStatus::Exhausted;
+                };
+
+                let sample_time_ms = smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
+                if sample_time_ms > max_time {
+                    break F4vTrackStatus::Ready;
+                }
+
+                let offs = smpl.offset as usize;
+                let siz = smpl.size as usize;
+
+                if buffer.len() < offs + siz {
+                    break F4vTrackStatus::Buffering(sample_time_ms);
+                }
+                next_frame += 1;
+
+                let encoded_frame = EncodedFrame {
+                    codec,
+                    data: buffer[offs..offs + siz].as_ref(),
+                    frame_id: sample_id,
+                };
+
+                match context.video.decode_video_stream_frame(
+                    video_handle,
+                    encoded_frame,
+                    context.renderer,
+                ) {
+                    Ok(frame) => {
+                        self.0.last_decoded_bitmap.replace(Some(frame));
+                        if let Some(mc) = self.0.attached_to.get() {
+                            mc.invalidate_cached_bitmap();
+                            *context.needs_render = true;
+                        }
+                    }
+                    Err(e) => {
+                        tracing::error!("Decoding video frame {} failed: {}", sample_id, e);
+                    }
+                }
+            }
+        } else {
+            F4vTrackStatus::Ready
+        };
+
+        if let Some(NetStreamType::F4v {
+            video_stream: vs,
+            next_frame: nf,
+            ..
+        }) = &mut *source.stream_type.borrow_mut()
+        {
+            *vs = video_stream;
+            *nf = next_frame;
+        }
+
+        status
+    }
+
+    /// Feed the F4V audio track's samples up to `F4V_AUDIO_LOOKAHEAD_MS`
+    /// past `max_time` (in ms) into the audio substream, creating it first if
+    /// needed.
+    ///
+    /// `slice` must reference the full stream buffer. The current stream type
+    /// must be `NetStreamType::F4v` with an already parsed context.
+    ///
+    /// Returns `Exhausted` if there is no audio track, or if every sample of it
+    /// has been reached by `max_time`.
+    fn f4v_advance_audio(self, slice: &Slice, max_time: f64) -> F4vTrackStatus {
+        let source = self.source();
+        // As in `f4v_advance_video`, the sample indices are written back at the end.
+        let (
+            mp4,
+            audio_track_id,
+            audio_compression,
+            mut next_audio_sample,
+            mut next_fed_audio_sample,
+        ) = match &*source.stream_type.borrow() {
+            Some(NetStreamType::F4v {
+                context: Some(mp4),
+                audio_track_id,
+                audio_compression,
+                next_audio_sample,
+                next_fed_audio_sample,
+                ..
+            }) => (
+                mp4.clone(),
+                *audio_track_id,
+                *audio_compression,
+                *next_audio_sample,
+                *next_fed_audio_sample,
+            ),
+            _ => unreachable!(),
+        };
+
+        // Both are set together when the track is selected.
+        let (Some(ati), Some(compression)) = (audio_track_id, audio_compression) else {
+            return F4vTrackStatus::Exhausted;
+        };
+        // As with the video track, `ati` indexes this same immutable context,
+        // so the lookup always succeeds.
+        let audio_trk = mp4.tracks().get(&ati).unwrap();
+
+        // Initialize audio stream on first use, or after the previous one ended.
+        // Once the whole track has been fed, there is nothing left to play, so
+        // don't keep making empty substreams - and starting empty sounds from
+        // them - on every tick for the rest of the stream.
+        if source.audio_stream.borrow().is_none()
+            && (next_fed_audio_sample as usize) < audio_trk.samples.len()
+        {
+            let stsd = &audio_trk.trak(&mp4).mdia.minf.stbl.stsd.contents;
+            let (swf_format, extra_data) = match (compression, stsd) {
+                (AudioCompression::Aac, re_mp4::StsdBoxContent::Mp4a(mp4a)) => {
+                    // The track is only selected as the audio one once its
+                    // `esds` box has been found.
+                    let esds = mp4a.esds.as_ref().unwrap();
+                    let ds = &esds.es_desc.dec_config.dec_specific;
+                    // Reconstruct the two-byte AudioSpecificConfig from the
+                    // `esds` box and hand it to the decoder out-of-band via
+                    // `SoundStreamInfo::extra_data`. The substream itself then
+                    // carries nothing but raw AAC access units.
+                    let asc: [u8; 2] = [
+                        (ds.profile << 3) | (ds.freq_index >> 1),
+                        ((ds.freq_index & 1) << 7) | (ds.chan_conf << 3),
+                    ];
+                    (
+                        SoundFormat {
+                            compression: AudioCompression::Aac,
+                            sample_rate: mp4a.samplerate.value(),
+                            is_stereo: mp4a.channelcount == 2,
+                            is_16_bit: true,
+                        },
+                        Some(asc.into()),
+                    )
+                }
+                (AudioCompression::Mp3, _) => (
+                    SoundFormat {
+                        compression: AudioCompression::Mp3,
+                        // `re_mp4` doesn't parse the `.mp3` sample entry, so
+                        // these are placeholders. The MP3 decoder takes the
+                        // real rate and channel count from the bitstream,
+                        // and ignores what is declared here.
+                        sample_rate: 44100,
+                        is_stereo: true,
+                        is_16_bit: true,
+                    },
+                    None,
+                ),
+                // `f4v_audio_compression` yields nothing else.
+                _ => unreachable!(),
+            };
+
+            let sound_stream_info = SoundStreamInfo {
+                wrapping: SoundStreamWrapping::Unwrapped,
+                stream_format: swf_format,
+                num_samples_per_block: 0,
+                latency_seek: 0,
+                extra_data,
+            };
+            // Draw the samples straight out of the MP4 buffer; no separate
+            // buffer and no FLV-style packet framing.
+            let substream = Substream::new(slice.buffer().clone());
+            *source.audio_stream.borrow_mut() = Some((substream, sound_stream_info));
+
+            // The lookahead fed into the previous substream (if any) may not
+            // have been played, so start over from the stream time, just like
+            // FLVs re-read their lookahead tags.
+            next_fed_audio_sample = next_audio_sample;
+        }
+
+        {
+            let mut audio_stream = source.audio_stream.borrow_mut();
+            if let Some((substream, _)) = &mut *audio_stream {
+                // Feed audio samples up to the lookahead limit.
+                while let Some(smpl) = audio_trk.samples.get(next_fed_audio_sample as usize) {
+                    let sample_time_ms =
+                        smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
+                    if sample_time_ms > max_time + F4V_AUDIO_LOOKAHEAD_MS {
+                        break;
+                    }
+                    let offs = smpl.offset as usize;
+                    let siz = smpl.size as usize;
+                    // Wait for the sample to be downloaded instead of skipping it.
+                    let Some(audio_slice) = slice.get(offs..offs + siz) else {
+                        break;
+                    };
+                    next_fed_audio_sample += 1;
+                    // Append the raw AAC access unit directly from the MP4 buffer.
+                    let _ = substream.append(audio_slice);
+                }
+            }
+        }
+
+        // Advance over the fed samples that the stream time has reached.
+        while next_audio_sample < next_fed_audio_sample {
+            let smpl = &audio_trk.samples[next_audio_sample as usize];
+            let sample_time_ms = smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
+            if sample_time_ms > max_time {
+                break;
+            }
+            next_audio_sample += 1;
+        }
+
+        if let Some(NetStreamType::F4v {
+            next_audio_sample: nas,
+            next_fed_audio_sample: nfas,
+            ..
+        }) = &mut *source.stream_type.borrow_mut()
+        {
+            *nas = next_audio_sample;
+            *nfas = next_fed_audio_sample;
+        }
+
+        match audio_trk.samples.get(next_audio_sample as usize) {
+            None => F4vTrackStatus::Exhausted,
+            // The stream time has reached a sample that couldn't be fed yet.
+            Some(smpl) if next_audio_sample == next_fed_audio_sample => {
+                let sample_time_ms = smpl.decode_timestamp as f64 * 1000.0 / smpl.timescale as f64;
+                if sample_time_ms <= max_time {
+                    F4vTrackStatus::Buffering(sample_time_ms)
+                } else {
+                    F4vTrackStatus::Ready
+                }
+            }
+            Some(_) => F4vTrackStatus::Ready,
+        }
+    }
+
     /// Process stream data.
     ///
     /// `dt` is the elapsed time since the last tick.
@@ -1207,7 +1855,7 @@ impl<'gc> NetStream<'gc> {
         let slice = source.buffer.borrow().to_full_slice();
         let buffer = slice.data();
 
-        let max_time = source.stream_time.get() + dt.as_millis();
+        let mut max_time = source.stream_time.get() + dt.as_millis();
         let mut buffer_underrun = false;
         let mut error = false;
         let mut max_lookahead_audio_tags = 5;
@@ -1281,6 +1929,48 @@ impl<'gc> NetStream<'gc> {
                         .preload_offset
                         .set(max(source.offset.get(), source.preload_offset.get()));
                 }
+            }
+        }
+
+        if matches!(
+            &*source.stream_type.borrow(),
+            Some(NetStreamType::F4v { .. })
+        ) {
+            if !self.f4v_parse_context(&slice) {
+                return;
+            }
+
+            // Hold the stream time at the first sample that hasn't been
+            // downloaded yet, instead of letting it run ahead of the data.
+            let video_status = self.f4v_advance_video(context, &slice, max_time);
+            if let F4vTrackStatus::Buffering(time) = video_status {
+                max_time = max_time.min(time);
+            }
+            let audio_status = self.f4v_advance_audio(&slice, max_time);
+            if let F4vTrackStatus::Buffering(time) = audio_status {
+                max_time = max_time.min(time);
+            }
+
+            if matches!(video_status, F4vTrackStatus::Buffering(_))
+                || matches!(audio_status, F4vTrackStatus::Buffering(_))
+            {
+                // Don't let the audio play on through its lookahead while the
+                // stream time is held. Once the data has arrived, a new substream
+                // is started from the held stream time, in sync with the video.
+                if let Some(sound) = source.sound_instance.get() {
+                    context.stop_sound(sound);
+                    context.audio.stop_sound(sound);
+                    source.sound_instance.set(None);
+                }
+                source.audio_stream.replace(None);
+            }
+
+            // Signal buffer underrun only when every present track is exhausted,
+            // so audio-only or video-only completion doesn't cut the other track short.
+            if matches!(video_status, F4vTrackStatus::Exhausted)
+                && matches!(audio_status, F4vTrackStatus::Exhausted)
+            {
+                buffer_underrun = true;
             }
         }
 

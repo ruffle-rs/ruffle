@@ -1,0 +1,41 @@
+num_ticks = 45 # 1 sec of video, 4 secs of audio, then half a second of silence.
+
+[player_options]
+with_renderer = { optional = false, quality = "low" }
+with_audio = true
+with_video = true
+
+# The decoded VP6 frame, against the Flash Player image of the very same
+# frame played out of a SWF by visual/video/colorconversion/vp6.
+[image_comparisons."output.5"]
+trigger = 5
+tolerance = 0
+
+# The audio steps up every second, and is silent for the first one.
+[audio_assertions."sound.5"]
+frames = [5]
+max_amplitude = 0.01
+[audio_assertions."sound.15"]
+frames = [15]
+min_max_amplitude = 0.29
+max_amplitude = 0.31
+[audio_assertions."sound.25"]
+frames = [25]
+min_max_amplitude = 0.58
+max_amplitude = 0.61
+[audio_assertions."sound.35"]
+frames = [35]
+min_max_amplitude = 0.88
+max_amplitude = 0.91
+
+# Past the end of the audio track.
+[audio_assertions."sound.43"]
+frames = [43]
+max_amplitude = 0.01
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 9

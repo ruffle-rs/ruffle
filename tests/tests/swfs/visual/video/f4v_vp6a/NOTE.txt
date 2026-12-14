@@ -1,0 +1,74 @@
+Covers playing an F4V whose tracks neither Ruffle nor `re_mp4` handled
+before: On2 VP6 video with an alpha channel, in a `VP6A` sample entry,
+and MP3 audio in a `.mp3` one.
+
+output.5.expected.png is the expected image of
+visual/video/colorconversion/vp6a, which came from Flash Player, and
+Test.as sets the same #FF6699 stage colour that test's SWF does, so the
+alpha channel composites against the same background. Ruffle reproduces
+that image here out of the F4V container.
+
+
+How test.mp4 was made
+---------------------
+
+The video is the single VP6A frame of colorconversion/vp6a (see the NOTES
+file in its parent directory for how that was put together), and the
+audio is the stepped sine of visual/video/f4v, as MP3 this time:
+
+ffmpeg -f lavfi -i "sine=frequency=440:sample_rate=44100:duration=4" \
+  -af "volume=10,volume=enable='between(t,0,1)':volume=0.0,
+       volume=enable='between(t,1,2)':volume=0.25,
+       volume=enable='between(t,2,3)':volume=0.5,
+       volume=enable='between(t,3,4)':volume=0.75" \
+  -c:a libmp3lame -b:a 64k audio.flv
+
+No tool here writes VP6 into MP4 directly, so the frame went through an
+FLV, which ffmpeg does remux into an F4V, with the right media types for
+both codecs. Done with a short script, as:
+
+ 1. Walk the tags of colorconversion/vp6a/test.swf and take the payload
+    of its `VideoFrame` tag (code 61), past the 2-byte stream ID and
+    2-byte frame number. For VP6A that payload is the 3-byte offset to
+    the alpha data, then the colour frame, then the alpha frame.
+ 2. Write an FLV holding that payload twice, 500 ms apart, each in a
+    video tag prefixed with a frame type and codec ID byte (0x15 for a
+    VP6A keyframe, 0x25 for an inter frame) and a zero adjustment byte,
+    interleaved by timestamp with the audio tags copied over from
+    audio.flv. The second frame is marked as an inter frame although it
+    is a keyframe, purely so that the next step emits an `stss` box.
+ 3. ffmpeg -i combined.flv -c copy -f f4v test.mp4
+
+
+What Flash Player does with it
+------------------------------
+
+Checked in the standalone Flash Player debugger, with a SWF that traced
+`NetStatusEvent` codes, the stream metadata, `Video.videoWidth` and
+`videoHeight`, and pixels read back through `BitmapData.draw`:
+
+ - It plays `.mp3` audio tracks, reporting `audiocodecid=.mp3`.
+ - It decodes VP6 from `VP6F`, `VP60`, `VP61` and `VP62` alike, and from
+   `VP6A`. The samples hold the bare VP6 bitstream; putting the FLV
+   adjustment byte in front of each one, with the sample table fixed up
+   to match, makes Flash Player stop decoding the track altogether,
+   whatever that byte's value.
+ - It only decodes a VP6 track if the file has an `stss` box. ffmpeg
+   leaves that box out when every sample is a sync sample, which the ISO
+   base media format allows, and in every such file tried here Flash
+   Player played the audio, reported the video track's metadata, and then
+   drew nothing. Hence step 2 above. Ruffle plays those files.
+
+Two things Flash Player does that are deliberately not reproduced:
+
+ - For every VP6 F4V tried here it reports `videoWidth`/`videoHeight` 15
+   pixels smaller than the track, and scales the frame into the `Video`
+   object accordingly, so its own picture of this file does not match
+   output.5.expected.png - that image is its render of the same frame out
+   of a SWF. H.264 F4Vs report the track's size, so this is VP6-only, and
+   it does not come from the sample data. Ruffle decodes at the track's
+   size, which is what Flash Player itself does for VP6 in a SWF.
+ - It fires `onMetaData` for F4Vs, with the track layout, duration and
+   codec IDs in it. Ruffle does not, for FLVs or F4Vs, so Test.as only
+   installs the empty handler that `NetStream` wants and output.txt is
+   empty.
