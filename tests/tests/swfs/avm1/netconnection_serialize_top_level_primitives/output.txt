@@ -1,0 +1,6 @@
+--- Testing NetConnection Top-Level Primitive Serialization ---
+Navigator::fetch:
+  URL: http://localhost:8000/
+  Method: POST
+  Mime-Type: application/x-amf
+  Body: [00, 00, 00, 00, 00, 01, 00, 0F, 74, 65, 73, 74, 2E, 70, 72, 69, 6D, 69, 74, 69, 76, 65, 73, 00, 02, 2F, 31, 00, 00, 00, 1A, 0A, 00, 00, 00, 05, 06, 05, 01, 01, 00, 40, 45, 40, 00, 00, 00, 00, 00, 02, 00, 05, 76, 61, 6C, 75, 65]

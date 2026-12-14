@@ -1,0 +1,6 @@
+Connected: true
+First type: object
+Second type: object
+First Date timestamp: 1672531200000
+Second Date timestamp: 1672531200000
+First and second are identical: false
