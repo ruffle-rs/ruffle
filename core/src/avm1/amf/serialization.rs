@@ -41,90 +41,6 @@ fn object_class_name<'gc>(
     }
 }
 
-/// The AMF0 representation of an AVM1 object before backend-specific writing.
-enum Amf0ObjectSerializationKind {
-    DisplayObject,
-    XmlNode,
-    Array,
-    Xml(String),
-    Date(f64),
-    Object(Option<String>),
-}
-
-/// Classify an AVM1 object once for either AMF-value or object-writer serialization.
-fn classify_amf0_object<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    object: Object<'gc>,
-    serialization_context: SerializationContext,
-    deferred_error: &mut Option<Error<'gc>>,
-) -> Result<Amf0ObjectSerializationKind, Error<'gc>> {
-    let kind = if object.as_display_object().is_some() {
-        Amf0ObjectSerializationKind::DisplayObject
-    } else if object.is_native_array() {
-        Amf0ObjectSerializationKind::Array
-    } else if matches!(object.native(), NativeObject::XmlNode(_))
-        && matches!(
-            serialization_context,
-            SerializationContext::LocalConnection | SerializationContext::NetConnection
-        )
-    {
-        Amf0ObjectSerializationKind::XmlNode
-    } else if let NativeObject::Xml(xml) = object.native() {
-        // Only XML documents use the AMF0 XML type. XMLNode instances have
-        // transport-specific AMF0 representations.
-        let string = if matches!(
-            serialization_context,
-            SerializationContext::LocalConnection | SerializationContext::NetConnection
-        ) {
-            xml.root()
-                .into_string_with_deferred_errors(activation, deferred_error)
-        } else {
-            xml.root().into_string(activation)?
-        };
-        Amf0ObjectSerializationKind::Xml(string.to_utf8_lossy().into_owned())
-    } else if let NativeObject::Date(date) = object.native() {
-        Amf0ObjectSerializationKind::Date(date.get().time())
-    } else {
-        Amf0ObjectSerializationKind::Object(object_class_name(activation, object))
-    };
-
-    Ok(kind)
-}
-
-/// The classification shared by top-level AMF-value and nested object-writer output.
-enum Amf0ValueSerializationKind<'gc> {
-    Primitive(AmfValue),
-    Object {
-        object: Object<'gc>,
-        kind: Amf0ObjectSerializationKind,
-    },
-}
-
-/// Classify an AVM1 value before either serializer chooses its output backend.
-fn classify_amf0_value<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    value: Value<'gc>,
-    serialization_context: SerializationContext,
-    deferred_error: &mut Option<Error<'gc>>,
-) -> Result<Amf0ValueSerializationKind<'gc>, Error<'gc>> {
-    let kind = match value {
-        Value::Undefined => Amf0ValueSerializationKind::Primitive(AmfValue::Undefined),
-        Value::Null => Amf0ValueSerializationKind::Primitive(AmfValue::Null),
-        Value::Bool(bool) => Amf0ValueSerializationKind::Primitive(AmfValue::Bool(bool)),
-        Value::Number(number) => Amf0ValueSerializationKind::Primitive(AmfValue::Number(number)),
-        Value::String(string) => {
-            Amf0ValueSerializationKind::Primitive(AmfValue::String(string.to_string()))
-        }
-        Value::MovieClip(_) => Amf0ValueSerializationKind::Primitive(AmfValue::Undefined),
-        Value::Object(object) => Amf0ValueSerializationKind::Object {
-            object,
-            kind: classify_amf0_object(activation, object, serialization_context, deferred_error)?,
-        },
-    };
-
-    Ok(kind)
-}
-
 /// Serialize one value, retaining XML attribute conversion errors so the
 /// caller can queue the completed message or request before propagating them.
 pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
@@ -134,12 +50,10 @@ pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
     deferred_error: &mut Option<Error<'gc>>,
 ) -> Result<AmfValue, Error<'gc>> {
     let mut writer = Amf0Writer::default();
-    let classification =
-        classify_amf0_value(activation, value, serialization_context, deferred_error)?;
-    serialize_classified_value_to_writer(
+    write_value(
         activation,
         "root",
-        classification,
+        value,
         &mut writer,
         serialization_context,
         deferred_error,
@@ -164,12 +78,10 @@ pub(crate) fn serialize_arguments_with_shared_references<'gc>(
 ) -> Result<Vec<AmfValue>, Error<'gc>> {
     let mut writer = Amf0Writer::default();
     for (index, value) in values.iter().enumerate().rev() {
-        let classification =
-            classify_amf0_value(activation, *value, serialization_context, deferred_error)?;
-        serialize_classified_value_to_writer(
+        write_value(
             activation,
             &index.to_string(),
-            classification,
+            *value,
             &mut writer,
             serialization_context,
             deferred_error,
@@ -343,8 +255,7 @@ fn array_serialization_info_for_array<'gc>(
 
 /// Select an array representation using the rules of its transport.
 ///
-/// Keep this shared by both AMF-value and LSO-writer serialization so nested
-/// and top-level arrays apply exactly the same classification and length rules.
+/// Apply the same classification and length rules to top-level and nested arrays.
 fn array_serialization_info(
     keys: &[AvmString],
     mut length: usize,
@@ -478,101 +389,147 @@ fn serialize_value_to_writer<'gc>(
         return Ok(());
     }
 
-    let classification =
-        classify_amf0_value(activation, elem, serialization_context, deferred_error)?;
-    serialize_classified_value_to_writer(
+    write_value(
         activation,
         name,
-        classification,
+        elem,
         writer,
         serialization_context,
         deferred_error,
     )
 }
 
-fn serialize_classified_value_to_writer<'gc>(
+/// Write one AVM1 value with the AMF0 representation Flash Player uses for
+/// `serialization_context`.
+fn write_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     name: &str,
-    classification: Amf0ValueSerializationKind<'gc>,
+    value: Value<'gc>,
     writer: &mut dyn ObjWriter<'_>,
     serialization_context: SerializationContext,
     deferred_error: &mut Option<Error<'gc>>,
 ) -> Result<(), Error<'gc>> {
-    match classification {
-        Amf0ValueSerializationKind::Primitive(value) => writer.add_element(name, value),
-        Amf0ValueSerializationKind::Object { object, kind } => match kind {
-            Amf0ObjectSerializationKind::DisplayObject => writer.undefined(name),
-            Amf0ObjectSerializationKind::XmlNode => match serialization_context {
-                SerializationContext::LocalConnection => writer.undefined(name),
-                SerializationContext::NetConnection => {
-                    writer.add_element(name, AmfValue::Unsupported)
-                }
-                SerializationContext::SharedObject => {
-                    unreachable!("XMLNode is classified only for LocalConnection and NetConnection")
-                }
-            },
-            Amf0ObjectSerializationKind::Array => {
-                serialize_array_to_writer(
+    let object = match value {
+        Value::Undefined | Value::MovieClip(_) => {
+            writer.add_element(name, AmfValue::Undefined);
+
+            return Ok(());
+        }
+        Value::Null => {
+            writer.add_element(name, AmfValue::Null);
+
+            return Ok(());
+        }
+        Value::Bool(bool) => {
+            writer.add_element(name, AmfValue::Bool(bool));
+
+            return Ok(());
+        }
+        Value::Number(number) => {
+            writer.add_element(name, AmfValue::Number(number));
+
+            return Ok(());
+        }
+        Value::String(string) => {
+            writer.add_element(name, AmfValue::String(string.to_string()));
+
+            return Ok(());
+        }
+        Value::Object(object) => object,
+    };
+
+    if object.as_display_object().is_some() {
+        writer.undefined(name);
+    } else if object.is_native_array() {
+        serialize_array_to_writer(
+            activation,
+            name,
+            object,
+            writer,
+            serialization_context,
+            deferred_error,
+        )?;
+    } else if matches!(object.native(), NativeObject::XmlNode(_))
+        && matches!(
+            serialization_context,
+            SerializationContext::LocalConnection | SerializationContext::NetConnection
+        )
+    {
+        match serialization_context {
+            SerializationContext::LocalConnection => writer.undefined(name),
+            SerializationContext::NetConnection => writer.add_element(name, AmfValue::Unsupported),
+            SerializationContext::SharedObject => {
+                unreachable!("XMLNode is classified only for LocalConnection and NetConnection")
+            }
+        }
+    } else if let NativeObject::Xml(xml) = object.native() {
+        // Only XML documents use the AMF0 XML type. XMLNode instances have
+        // transport-specific AMF0 representations.
+        let string = if matches!(
+            serialization_context,
+            SerializationContext::LocalConnection | SerializationContext::NetConnection
+        ) {
+            xml.root()
+                .into_string_with_deferred_errors(activation, deferred_error)
+        } else {
+            xml.root().into_string(activation)?
+        };
+        let value = string.to_utf8_lossy().into_owned();
+
+        if matches!(serialization_context, SerializationContext::SharedObject) {
+            // SharedObject LSO values do not occupy XML reference-table entries.
+            writer.add_element(
+                name,
+                AmfValue::XML {
+                    value,
+                    is_string: true,
+                },
+            );
+        } else {
+            // LocalConnection and NetConnection XML values occupy reference-table entries.
+            writer.xml(CacheKey::from_ptr(object.as_ptr()), name, &value, true);
+        }
+    } else if let NativeObject::Date(date) = object.native() {
+        writer.date(
+            CacheKey::from_ptr(object.as_ptr()),
+            name,
+            date.get().time(),
+            None,
+        );
+    } else {
+        let key = CacheKey::from_ptr(object.as_ptr());
+
+        if let Some(class_name) = object_class_name(activation, object) {
+            let (ow, token) = writer.typed_object(&class_name, key);
+
+            if let Some(mut ow) = ow {
+                recursive_serialize_with_deferred_errors(
                     activation,
-                    name,
                     object,
-                    writer,
+                    &mut ow,
                     serialization_context,
                     deferred_error,
                 )?;
+                ow.commit(name);
+            } else {
+                writer.reference(name, token);
             }
-            Amf0ObjectSerializationKind::Xml(value) => {
-                if matches!(serialization_context, SerializationContext::SharedObject) {
-                    // SharedObject LSO values do not occupy XML reference-table entries.
-                    writer.add_element(
-                        name,
-                        AmfValue::XML {
-                            value,
-                            is_string: true,
-                        },
-                    );
-                } else {
-                    // LocalConnection and NetConnection XML values occupy reference-table entries.
-                    writer.xml(CacheKey::from_ptr(object.as_ptr()), name, &value, true);
-                }
-            }
-            Amf0ObjectSerializationKind::Date(time) => {
-                writer.date(CacheKey::from_ptr(object.as_ptr()), name, time, None)
-            }
-            Amf0ObjectSerializationKind::Object(class_name) => {
-                let key = CacheKey::from_ptr(object.as_ptr());
+        } else {
+            let (ow, token) = writer.object(key);
 
-                if let Some(class_name) = class_name {
-                    let (ow, token) = writer.typed_object(&class_name, key);
-                    if let Some(mut ow) = ow {
-                        recursive_serialize_with_deferred_errors(
-                            activation,
-                            object,
-                            &mut ow,
-                            serialization_context,
-                            deferred_error,
-                        )?;
-                        ow.commit(name);
-                    } else {
-                        writer.reference(name, token);
-                    }
-                } else {
-                    let (ow, token) = writer.object(key);
-                    if let Some(mut ow) = ow {
-                        recursive_serialize_with_deferred_errors(
-                            activation,
-                            object,
-                            &mut ow,
-                            serialization_context,
-                            deferred_error,
-                        )?;
-                        ow.commit(name);
-                    } else {
-                        writer.reference(name, token);
-                    }
-                }
+            if let Some(mut ow) = ow {
+                recursive_serialize_with_deferred_errors(
+                    activation,
+                    object,
+                    &mut ow,
+                    serialization_context,
+                    deferred_error,
+                )?;
+                ow.commit(name);
+            } else {
+                writer.reference(name, token);
             }
-        },
+        }
     }
 
     Ok(())
