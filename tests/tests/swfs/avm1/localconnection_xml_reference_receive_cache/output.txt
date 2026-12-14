@@ -1,0 +1,3 @@
+Connected: true
+XML reference resolves to containing array: true
+XML reference resolves to nested object: true

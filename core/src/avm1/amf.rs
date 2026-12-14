@@ -11,8 +11,8 @@ pub(super) fn amf0_array_length(length: impl TryInto<i32>) -> i32 {
     length.try_into().unwrap_or(i32::MAX)
 }
 
-pub(crate) use deserialization::{
-    Amf0ReferenceCache, DeserializationContext, deserialize_local_connection_value,
-    deserialize_value,
+pub(crate) use deserialization::{Amf0ReferenceCache, DeserializationContext, deserialize_value};
+pub(crate) use serialization::{
+    SerializationContext, recursive_serialize, serialize_arguments_with_shared_references,
+    serialize_with_context,
 };
-pub(crate) use serialization::{SerializationContext, recursive_serialize, serialize_with_context};
