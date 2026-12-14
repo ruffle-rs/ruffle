@@ -9,6 +9,7 @@ TEST_DIRECTORIES = {
     "malformed_xml",
     "date_constructor_throws",
     "unsupported_value",
+    "ecma_array_length",
 }
 
 
