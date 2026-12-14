@@ -137,9 +137,8 @@ pub fn verify_method<'gc>(
                     if exception.from_offset as i32 <= previous_position
                         && previous_position < exception.to_offset as i32
                     {
-                        if !seen_targets.contains(&(exception.target_offset as i32)) {
+                        if seen_targets.insert(exception.target_offset as i32) {
                             worklist.push(exception.target_offset);
-                            seen_targets.insert(exception.target_offset as i32);
                         }
 
                         // Keep track of all the valid exceptions, and only verify
@@ -207,9 +206,8 @@ pub fn verify_method<'gc>(
                     check_target(&seen_targets, *offset, true)?;
 
                     let offset = offset + new_position;
-                    if !seen_targets.contains(&offset) {
+                    if seen_targets.insert(offset) {
                         worklist.push(offset as u32);
-                        seen_targets.insert(offset);
                     }
                 }
 
@@ -217,9 +215,7 @@ pub fn verify_method<'gc>(
                     check_target(&seen_targets, lookup_switch.default_offset, false)?;
                     let default_offset = lookup_switch.default_offset + previous_position;
 
-                    if !seen_targets.contains(&default_offset) {
-                        seen_targets.insert(default_offset);
-
+                    if seen_targets.insert(default_offset) {
                         worklist.push(default_offset as u32);
                     }
 
@@ -227,9 +223,7 @@ pub fn verify_method<'gc>(
                         check_target(&seen_targets, *case_offset, false)?;
 
                         let case_offset = case_offset + previous_position;
-                        if !seen_targets.contains(&case_offset) {
-                            seen_targets.insert(case_offset);
-
+                        if seen_targets.insert(case_offset) {
                             worklist.push(case_offset as u32);
                         }
                     }
