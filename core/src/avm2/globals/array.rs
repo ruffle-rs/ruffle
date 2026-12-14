@@ -727,7 +727,7 @@ bitflags! {
 /// this case, you should cancel the in-place sorting operation and return 0 to
 /// the caller. In the event that this function yields a runtime error, the
 /// contents of the `values` array will be sorted in a random order.
-fn sort_inner<'a, 'gc, 'ctxt, C>(
+fn sort_inner<'a, 'gc, C>(
     activation: &mut Activation<'a, 'gc>,
     values: &mut [(usize, Value<'gc>)],
     options: SortOptions,
