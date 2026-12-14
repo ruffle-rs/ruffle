@@ -19,6 +19,7 @@ use ruffle_render::backend::{
 use ruffle_render::bitmap::{Bitmap, BitmapFormat};
 use ruffle_render::commands::CommandHandler;
 use ruffle_render::matrix::Matrix;
+use std::borrow::Cow;
 use std::cell::Cell;
 use std::rc::Rc;
 use swf::{Rectangle, Twips};
@@ -348,30 +349,35 @@ impl<'gc> Context3DObject<'gc> {
         dest: Rc<dyn Texture>,
         layer: u32,
     ) {
-        // Note - Flash appears to allow a source that's larger than the destination.
-        // Let's leave in this assertion to see if there any real SWFS relying on this
-        // behavior.
-        assert!(
-            source.width() <= dest.width(),
-            "Source width {:?} larger than dest width {:?}",
-            source.width(),
-            dest.width()
-        );
-        assert!(
-            source.height() <= dest.height(),
-            "Source height {:?} larger than dest height {:?}",
-            source.height(),
-            dest.height()
-        );
+        // Flash Player's results for bgra and compressedAlpha textures match
+        // copying the bitmap to the top left corner, cropped to the texture's
+        // size, and filling the rest with transparent black.
+        // TODO: With compressed textures, Flash Player fills the rest with
+        // opaque black instead.
+        // TODO: Find out what Flash Player does for cube, rectangle and
+        // rgbaHalfFloat textures.
+        let width = dest.width();
+        let height = dest.height();
+        let pixels = if source.width() == width && source.height() == height {
+            Cow::Borrowed(source.pixels_rgba())
+        } else {
+            let mut pixels = vec![0; width as usize * height as usize * 4];
+            let copy_len = source.width().min(width) as usize * 4;
+            let dest_rows = pixels.chunks_exact_mut(width as usize * 4);
+            let source_rows = source
+                .pixels_rgba()
+                .chunks_exact(source.width() as usize * 4);
+
+            for (dest_row, source_row) in dest_rows.zip(source_rows) {
+                dest_row[..copy_len].copy_from_slice(&source_row[..copy_len]);
+            }
+
+            Cow::Owned(pixels)
+        };
 
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::CopyBitmapToTexture {
-                source: Bitmap::new(
-                    source.width(),
-                    source.height(),
-                    BitmapFormat::Rgba,
-                    source.pixels_rgba(),
-                ),
+                source: Bitmap::new(width, height, BitmapFormat::Rgba, pixels),
                 dest,
                 layer,
             })

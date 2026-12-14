@@ -1,0 +1,110 @@
+// bgra, 4x4 bitmap
+080840 180840 280840 380840 ff00ff ff00ff ff00ff ff00ff
+081840 181840 281840 381840 ff00ff ff00ff ff00ff ff00ff
+082840 182840 282840 382840 ff00ff ff00ff ff00ff ff00ff
+083840 183840 283840 383840 ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// bgra, 6x6 bitmap
+080840 180840 280840 380840 480840 580840 ff00ff ff00ff
+081840 181840 281840 381840 481840 581840 ff00ff ff00ff
+082840 182840 282840 382840 482840 582840 ff00ff ff00ff
+083840 183840 283840 383840 483840 583840 ff00ff ff00ff
+084840 184840 284840 384840 484840 584840 ff00ff ff00ff
+085840 185840 285840 385840 485840 585840 ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// bgra, 1x1 bitmap
+080840 ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// bgra, 16x16 bitmap
+080840 180840 280840 380840 480840 580840 680840 780840
+081840 181840 281840 381840 481840 581840 681840 781840
+082840 182840 282840 382840 482840 582840 682840 782840
+083840 183840 283840 383840 483840 583840 683840 783840
+084840 184840 284840 384840 484840 584840 684840 784840
+085840 185840 285840 385840 485840 585840 685840 785840
+086840 186840 286840 386840 486840 586840 686840 786840
+087840 187840 287840 387840 487840 587840 687840 787840
+// bgra, 16x4 bitmap
+080840 180840 280840 380840 480840 580840 680840 780840
+081840 181840 281840 381840 481840 581840 681840 781840
+082840 182840 282840 382840 482840 582840 682840 782840
+083840 183840 283840 383840 483840 583840 683840 783840
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// compressed, 16x16 bitmap
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+// compressedAlpha, 6x6 bitmap
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// compressedAlpha, 2x2 bitmap
+ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff ff00ff
+// compressedAlpha, 4x8 bitmap
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+ff0000 ff0000 ff0000 ff0000 ff00ff ff00ff ff00ff ff00ff
+// compressedAlpha, 16x16 bitmap
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000 ff0000
+// Disposed bitmaps
+Texture: ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display3D.textures::Texture/uploadFromBitmapData()
+	at Function/<anonymous>()
+	at Test$/tryUpload()
+	at Test$/uploadDisposedBitmaps()
+	at Test/contextCreated()
+CubeTexture: ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display3D.textures::CubeTexture/uploadFromBitmapData()
+	at Function/<anonymous>()
+	at Test$/tryUpload()
+	at Test$/uploadDisposedBitmaps()
+	at Test/contextCreated()
+RectangleTexture: ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display3D.textures::RectangleTexture/uploadFromBitmapData()
+	at Function/<anonymous>()
+	at Test$/tryUpload()
+	at Test$/uploadDisposedBitmaps()
+	at Test/contextCreated()
+// Done

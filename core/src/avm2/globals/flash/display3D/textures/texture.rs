@@ -139,6 +139,7 @@ pub fn upload_from_bitmap_data<'gc>(
         let source_obj = args.get_object(activation, 0, "source")?;
 
         if let Some(source) = source_obj.as_bitmap_data() {
+            source.check_valid(activation)?;
             check_bitmap_data_upload(activation, texture)?;
 
             let mip_level = args.get_u32(1);
