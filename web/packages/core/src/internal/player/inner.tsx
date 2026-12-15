@@ -153,6 +153,10 @@ export class InnerPlayer {
     private readonly shadow: ShadowRoot;
     private readonly dynamicStyles: HTMLStyleElement;
     private readonly container: HTMLElement;
+    private preparingForTabExit = false;
+    private tabExitPrepared = false;
+    private tabExitPreviousFocus: HTMLElement | null = null;
+    private playerPointerAbortController: AbortController | null = null;
     private readonly playButton: HTMLElement;
     private readonly unmuteOverlay: HTMLElement;
     private readonly splashScreen: HTMLElement;
@@ -221,7 +225,6 @@ export class InnerPlayer {
 
         this.shadow = this.element.attachShadow({
             mode: "open",
-            delegatesFocus: true,
         });
         this.shadow.appendChild(ruffleShadowTemplate.content.cloneNode(true));
 
@@ -229,6 +232,106 @@ export class InnerPlayer {
             "dynamic-styles",
         ) as HTMLStyleElement;
         this.container = this.shadow.getElementById("container")!;
+        // The host is the sequential tab stop; focus the inner container
+        // programmatically when the host receives focus.
+        this.element.addEventListener("focusin", (event: FocusEvent) => {
+            if (
+                this.preparingForTabExit ||
+                this.tabExitPrepared ||
+                this.playerPointerAbortController !== null
+            ) {
+                return;
+            }
+
+            // Only redirect focus when the host itself receives focus. Focus on
+            // native controls inside the shadow root must remain on the control.
+            if (event.composedPath()[0] === this.element) {
+                this.focusMovie();
+            }
+        });
+        this.element.addEventListener(
+            "keydown",
+            () => {
+                // Focusing an already-focused host does not fire focusin again.
+                // Restore movie focus on the next key unless focus was deliberately
+                // moved to the host to let the browser leave the player.
+                if (
+                    !this.preparingForTabExit &&
+                    !this.tabExitPrepared &&
+                    !this.shadow.activeElement
+                ) {
+                    this.focusMovie();
+                }
+            },
+            { capture: true },
+        );
+        const clearPlayerPointerDown = (controller: AbortController) => {
+            if (this.playerPointerAbortController !== controller) {
+                return;
+            }
+            this.playerPointerAbortController = null;
+            controller.abort();
+        };
+        this.element.addEventListener(
+            "pointerdown",
+            (event) => {
+                const path = event.composedPath();
+                const onMovieSurface =
+                    path[0] === this.element ||
+                    (path.includes(this.container) &&
+                        path[0] !== this.virtualKeyboard);
+                // Any pointer interaction inside the shadow tree can move focus
+                // away from the hidden virtual keyboard. This includes custom
+                // context-menu entries, which are siblings of the movie container.
+                if (path.includes(this.shadow) || path[0] === this.element) {
+                    this.playerPointerAbortController?.abort();
+                    const controller = new AbortController();
+                    this.playerPointerAbortController = controller;
+
+                    // Listen on the owning document because a drag can be
+                    // released on an element outside the player's host.
+                    const clear = () => clearPlayerPointerDown(controller);
+                    const options: AddEventListenerOptions = {
+                        capture: true,
+                        signal: controller.signal,
+                    };
+                    this.element.ownerDocument.addEventListener(
+                        "pointerup",
+                        clear,
+                        options,
+                    );
+                    this.element.ownerDocument.addEventListener(
+                        "pointercancel",
+                        clear,
+                        options,
+                    );
+                    this.element.ownerDocument.defaultView?.addEventListener(
+                        "blur",
+                        clear,
+                        options,
+                    );
+
+                    if (onMovieSurface) {
+                        if (
+                            !this.isVirtualKeyboardFocused() &&
+                            !this.isMovieFocused()
+                        ) {
+                            this.focusMovie();
+                        }
+                        queueMicrotask(() => {
+                            if (
+                                this.playerPointerAbortController !== null &&
+                                !this.isVirtualKeyboardFocused() &&
+                                !this.isMovieFocused()
+                            ) {
+                                this.focusMovie();
+                            }
+                        });
+                    }
+                }
+            },
+            { capture: true },
+        );
         this.playButton = this.shadow.getElementById("play-button")!;
         this.playButton.addEventListener("click", () => this.play());
 
@@ -359,9 +462,13 @@ export class InnerPlayer {
     private addModalJavaScript(modalElement: HTMLDivElement): void {
         const videoHolder = modalElement.querySelector("#video-holder");
         const hideModal = () => {
+            const hadFocus = modalElement.contains(this.shadow.activeElement);
             modalElement.classList.add("hidden");
             if (videoHolder) {
                 videoHolder.textContent = "";
+            }
+            if (hadFocus) {
+                this.focusMovie();
             }
         };
 
@@ -387,22 +494,19 @@ export class InnerPlayer {
     private addVolumeControlsJavaScript(
         volumeControlsModal: HTMLDivElement,
     ): void {
-        const volumeMuteCheckbox = volumeControlsModal.querySelector(
-            "#mute-checkbox",
-        ) as HTMLInputElement;
         const volumeMuteIcon = volumeControlsModal.querySelector(
             "#volume-mute",
-        ) as HTMLLabelElement;
+        ) as HTMLButtonElement;
         const volumeIcons = [
             volumeControlsModal.querySelector(
                 "#volume-min",
-            ) as HTMLLabelElement,
+            ) as HTMLButtonElement,
             volumeControlsModal.querySelector(
                 "#volume-mid",
-            ) as HTMLLabelElement,
+            ) as HTMLButtonElement,
             volumeControlsModal.querySelector(
                 "#volume-max",
-            ) as HTMLLabelElement,
+            ) as HTMLButtonElement,
         ];
         const volumeSlider = volumeControlsModal.querySelector(
             "#volume-slider",
@@ -413,7 +517,7 @@ export class InnerPlayer {
 
         const setVolumeIcon = () => {
             if (this.volumeSettings.isMuted) {
-                volumeMuteIcon.style.display = "inline";
+                volumeMuteIcon.style.display = "inline-block";
                 volumeIcons.forEach((icon) => {
                     icon.style.display = "none";
                 });
@@ -421,24 +525,33 @@ export class InnerPlayer {
                 volumeMuteIcon.style.display = "none";
                 const iconIndex = Math.round(this.volumeSettings.volume / 50);
                 volumeIcons.forEach((icon, i) => {
-                    icon.style.display = i === iconIndex ? "inline" : "none";
+                    icon.style.display =
+                        i === iconIndex ? "inline-block" : "none";
                 });
             }
         };
 
         // Set the controls to the current settings.
-        volumeMuteCheckbox.checked = this.volumeSettings.isMuted;
-        volumeSlider.disabled = volumeMuteCheckbox.checked;
+        volumeSlider.disabled = this.volumeSettings.isMuted;
         volumeSlider.valueAsNumber = this.volumeSettings.volume;
         volumeSliderText.textContent = volumeSlider.value + "%";
         setVolumeIcon();
 
-        // Add event listeners to update the settings and controls.
-        volumeMuteCheckbox.addEventListener("change", () => {
-            volumeSlider.disabled = volumeMuteCheckbox.checked;
-            this.volumeSettings.isMuted = volumeMuteCheckbox.checked;
+        // The visible icon is a button. Its accessible name describes the action
+        // it performs, not the current volume state.
+        volumeMuteIcon.addEventListener("click", () => {
+            this.volumeSettings.isMuted = false;
+            volumeSlider.disabled = false;
             this.instance?.set_volume(this.volumeSettings.get_volume());
             setVolumeIcon();
+        });
+        volumeIcons.forEach((icon) => {
+            icon.addEventListener("click", () => {
+                this.volumeSettings.isMuted = true;
+                volumeSlider.disabled = true;
+                this.instance?.set_volume(this.volumeSettings.get_volume());
+                setVolumeIcon();
+            });
         });
         volumeSlider.addEventListener("input", () => {
             volumeSliderText.textContent = volumeSlider.value + "%";
@@ -851,6 +964,8 @@ export class InnerPlayer {
      * Destroys the currently running instance of Ruffle.
      */
     destroy(): void {
+        this.playerPointerAbortController?.abort();
+        this.playerPointerAbortController = null;
         if (this.instance) {
             this.stopBackgroundTick();
             this.instance.destroy();
@@ -1304,10 +1419,12 @@ export class InnerPlayer {
             <tr>
                 <td title={rowKey}>{solName}</td>
                 <td>
-                    <span
+                    <button
+                        type="button"
                         class="save-option"
                         id="download-save"
                         title={text("save-download")}
+                        aria-label={text("save-download")}
                         onClick={() =>
                             saveFile(
                                 base64ToBlob(
@@ -1317,7 +1434,7 @@ export class InnerPlayer {
                                 solName + ".sol",
                             )
                         }
-                    ></span>
+                    ></button>
                 </td>
                 <td>
                     <input
@@ -1327,20 +1444,28 @@ export class InnerPlayer {
                         id={"replace-save-" + rowKey}
                         onChange={(ev) => this.replaceSOL(ev, rowKey)}
                     />
-                    <label
-                        for={"replace-save-" + rowKey}
+                    <button
+                        type="button"
                         class="save-option"
                         id="replace-save"
                         title={text("save-replace")}
-                    ></label>
+                        aria-label={text("save-replace")}
+                        onClick={() =>
+                            this.shadow
+                                .getElementById("replace-save-" + rowKey)
+                                ?.click()
+                        }
+                    ></button>
                 </td>
                 <td>
-                    <span
+                    <button
+                        type="button"
                         class="save-option"
                         id="delete-save"
                         title={text("save-delete")}
+                        aria-label={text("save-delete")}
                         onClick={() => this.deleteSave(rowKey)}
-                    ></span>
+                    ></button>
                 </td>
             </tr>
         );
@@ -1492,8 +1617,135 @@ export class InnerPlayer {
         }
     }
 
+    /**
+     * Focus the movie container without creating another sequential tab stop.
+     */
+    private focusMovie(): void {
+        this.tabExitPrepared = false;
+        this.tabExitPreviousFocus = null;
+        // This must be focusable even before WASM sets up the player.
+        this.container.tabIndex = -1;
+        this.container.focus({ preventScroll: true });
+    }
+
+    /**
+     * Move focus to the host so the browser can perform reverse Tab navigation
+     * out of the shadow tree.
+     */
+    public prepareForTabExit(): void {
+        this.preparingForTabExit = true;
+        this.tabExitPrepared = true;
+        try {
+            this.tabExitPreviousFocus = this.shadow
+                .activeElement as HTMLElement | null;
+            this.tabExitPreviousFocus?.blur();
+            this.element.focus({ preventScroll: true });
+        } finally {
+            this.preparingForTabExit = false;
+        }
+    }
+
+    /**
+     * Finish the handoff after all synchronous keydown listeners have run.
+     * Restore the previous shadow focus only when a later page listener cancels
+     * the browser's reverse Tab navigation.
+     *
+     * @param event The keydown event that initiated the focus handoff.
+     */
+    public finishTabExit(event: KeyboardEvent): void {
+        setTimeout(() => {
+            if (!this.tabExitPrepared) {
+                return;
+            }
+
+            // A page listener may cancel Tab while deliberately moving focus.
+            // Restore the previous shadow focus only if focus is still on the
+            // host, which is the temporary state created by prepareForTabExit.
+            const shouldRestorePreviousFocus =
+                event.defaultPrevented &&
+                this.isPlayerFocused() &&
+                !this.shadow.activeElement;
+            const previousFocus = this.tabExitPreviousFocus;
+            this.tabExitPrepared = false;
+            this.tabExitPreviousFocus = null;
+
+            if (!shouldRestorePreviousFocus) {
+                return;
+            }
+
+            if (previousFocus && this.shadow.contains(previousFocus)) {
+                previousFocus.focus({ preventScroll: true });
+            }
+            if (!this.shadow.activeElement) {
+                this.focusMovie();
+            }
+        }, 0);
+    }
+
+    public isTabExitPrepared(): boolean {
+        return this.tabExitPrepared;
+    }
+
+    public isPlayerPointerDown(): boolean {
+        return this.playerPointerAbortController !== null;
+    }
+
     protected isVirtualKeyboardFocused(): boolean {
         return this.shadow.activeElement === this.virtualKeyboard;
+    }
+
+    protected isMovieFocused(): boolean {
+        const activeElement = this.shadow.activeElement;
+        return (
+            this.isPlayerFocused() &&
+            activeElement !== null &&
+            this.container.contains(activeElement)
+        );
+    }
+
+    protected isPlayerFocused(): boolean {
+        const root = this.element.getRootNode() as Document | ShadowRoot;
+        return root.activeElement === this.element;
+    }
+
+    /**
+     * Whether the active element is first in the sequential order of Ruffle's shadow UI.
+     *
+     * This selector-based approximation covers the current shadow template. If the
+     * template gains slots or nested shadow components, replace it with traversal
+     * of the flattened focus-navigation scopes instead of extending this selector.
+     *
+     * @returns Whether the active element is the first sequential tab stop.
+     */
+    public isFirstTabStopInPlayerShadowRoot(): boolean {
+        const activeElement = this.shadow.activeElement as HTMLElement | null;
+        if (!activeElement) {
+            return false;
+        }
+
+        const tabStops = Array.from(
+            this.shadow.querySelectorAll<HTMLElement>("*"),
+        ).filter((element) => {
+            return (
+                element.tabIndex >= 0 &&
+                !element.matches(":disabled") &&
+                !element.closest("[inert]") &&
+                element.getClientRects().length > 0 &&
+                getComputedStyle(element).visibility !== "hidden"
+            );
+        });
+
+        // Positive tabindex values precede the normal (zero) tab order.
+        // querySelectorAll already provides tree order within each group.
+        tabStops.sort((left, right) => {
+            const leftIndex =
+                left.tabIndex > 0 ? left.tabIndex : Number.POSITIVE_INFINITY;
+            const rightIndex =
+                right.tabIndex > 0 ? right.tabIndex : Number.POSITIVE_INFINITY;
+            return leftIndex - rightIndex;
+        });
+
+        return tabStops[0] === activeElement;
     }
 
     private contextMenuItems(): Array<ContextMenuItem | null> {
