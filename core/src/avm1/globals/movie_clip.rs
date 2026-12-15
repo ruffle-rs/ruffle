@@ -789,7 +789,7 @@ fn attach_movie<'gc>(
     if let Some(new_clip) = activation
         .context
         .library
-        .library_for_movie(movie_clip.movie())
+        .library_for_movie(movie_clip.library_movie())
         .and_then(|l| l.instantiate_by_export_name(&export_name, activation.gc()))
     {
         new_clip.set_placed_by_avm1_script(true);
@@ -830,6 +830,7 @@ fn create_empty_movie_clip<'gc>(
     // Create empty movie clip.
     let swf_movie = movie_clip.movie();
     let new_clip = MovieClip::new(swf_movie, activation.gc());
+    new_clip.set_library_movie(activation.gc(), movie_clip.library_movie());
     new_clip.set_placed_by_avm1_script(true);
 
     // Set name and attach to parent.

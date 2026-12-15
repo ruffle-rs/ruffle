@@ -405,6 +405,21 @@ impl<'gc> MovieClip<'gc> {
         write.audio_stream.take();
     }
 
+    /// Returns the movie whose library should be used for AVM1 attachMovie lookups.
+    pub fn library_movie(self) -> SwfMovie<'gc> {
+        self.0.shared.get().library_movie()
+    }
+
+    /// Sets the movie whose library should be used for AVM1 attachMovie lookups.
+    pub fn set_library_movie(self, mc: &Mutation<'gc>, movie: SwfMovie<'gc>) {
+        unlock!(
+            Gc::write(mc, self.0.shared.get()),
+            MovieClipShared,
+            library_movie
+        )
+        .set(movie);
+    }
+
     pub fn set_initialized(self) {
         self.0.set_initialized(true);
     }
@@ -2437,6 +2452,10 @@ impl<'gc> MovieClip<'gc> {
     /// This happens if a MovieClip has been unloaded. The state is then changed one
     /// frame after the command to unload the MovieClip has been read.
     fn transform_to_unloaded_state(self, context: &mut UpdateContext<'gc>) {
+        // Keep the original library available for attachMovie after replacing the
+        // timeline with the empty movie used to represent the unloaded state.
+        let library_movie = self.library_movie();
+
         let movie = if let Some(DisplayObject::MovieClip(parent_mc)) = self.parent() {
             let parent_movie = parent_mc.movie();
             let parent_version = parent_movie.version();
@@ -2450,6 +2469,7 @@ impl<'gc> MovieClip<'gc> {
         };
 
         self.replace_with_movie(context, movie, self.is_root(), None);
+        self.set_library_movie(context.gc(), library_movie);
     }
 
     pub fn attach_audio(self, context: &mut UpdateContext<'gc>, netstream: Option<NetStream<'gc>>) {
@@ -4666,6 +4686,11 @@ struct MovieClipShared<'gc> {
     cell: RefCell<MovieClipSharedMut>,
     id: CharacterId,
     movie: SwfMovie<'gc>,
+    /// The movie whose library is used for AVM1 attachMovie lookups.
+    ///
+    /// This can differ from `movie` after unloadMovie replaces the timeline
+    /// with an empty movie stub.
+    library_movie: Lock<SwfMovie<'gc>>,
     swf_data: SwfSlice,
     header_frames: FrameNumber,
     /// Preload progress for the given clip's tag stream.
@@ -4750,6 +4775,7 @@ impl<'gc> MovieClipShared<'gc> {
             cell: Default::default(),
             id,
             movie,
+            library_movie: Lock::new(movie),
             swf_data,
             header_frames,
             preload_progress: Default::default(),
@@ -4762,6 +4788,10 @@ impl<'gc> MovieClipShared<'gc> {
 
     fn movie(&self) -> SwfMovie<'gc> {
         self.movie
+    }
+
+    fn library_movie(&self) -> SwfMovie<'gc> {
+        self.library_movie.get()
     }
 
     fn library<'a>(&self, context: &'a UpdateContext<'gc>) -> Option<&'a MovieLibrary<'gc>> {
