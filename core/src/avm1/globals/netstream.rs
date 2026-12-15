@@ -4,6 +4,7 @@ use crate::avm1::property_decl::{
 };
 use crate::avm1::{Activation, Error, NativeObject, Object, Value};
 use crate::avm1_stub;
+use crate::config::NetworkingAccessMode;
 use crate::streams::NetStream;
 
 pub fn constructor<'gc>(
@@ -130,6 +131,10 @@ fn play<'gc>(
             Some(Value::Undefined | Value::Null) | None => None,
             Some(v) => Some(v.coerce_to_string(activation)?),
         };
+
+        if activation.context.allow_networking == NetworkingAccessMode::None && name.is_some() {
+            return Ok(Value::Undefined);
+        }
 
         ns.play(activation.context, name);
     }

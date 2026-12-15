@@ -124,9 +124,6 @@ Navigator::fetch:
   URL: http://example.com/method-vars.txt
   Method: GET
 Navigator::fetch:
-  URL: http://example.com/video.flv
-  Method: GET
-Navigator::fetch:
   URL: http://example.com/xml-load
   Method: POST
   Mime-Type: application/x-www-form-urlencoded
