@@ -406,7 +406,7 @@ function createPanicError(error: Error | null): {
     return {
         body: textAsParagraphs("error-unknown", {
             buildDate: buildInfo.buildDate,
-            outdated: String(isBuildOutdated),
+            outdated: String(isBuildOutdated()),
         }),
         actions: [
             CommonActions.createReportOrUpdate(),
