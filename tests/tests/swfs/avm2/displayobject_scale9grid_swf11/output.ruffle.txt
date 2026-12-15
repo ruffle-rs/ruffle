@@ -1,0 +1,6 @@
+shape child, grid where it is drawn: (x=120, y=20, w=20, h=20)
+shape child, grid in its own coordinates: (x=20, y=20, w=20, h=20)
+bitmap child, grid where it is drawn: (x=120, y=20, w=20, h=20)
+bitmap child, grid in its own coordinates: (x=20, y=20, w=20, h=20)
+sprite child, grid where it is drawn: (x=120, y=20, w=20, h=20)
+sprite child, grid in its own coordinates: (x=20, y=20, w=20, h=20)
