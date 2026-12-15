@@ -2,7 +2,10 @@
 
 use crate::avm2::StageObject;
 use crate::avm2::activation::Activation;
-use crate::avm2::error::{make_error_2005, make_error_2007, make_error_2008, make_error_2078};
+use crate::avm2::error::{
+    Error2004Type, make_error_2004, make_error_2005, make_error_2007, make_error_2008,
+    make_error_2078,
+};
 use crate::avm2::filters::FilterAvm2Ext;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::flash::geom::transform::color_transform_from_transform_object;
@@ -18,7 +21,7 @@ use crate::avm2::{ArrayObject, ArrayStorage};
 use crate::avm2::{ClassObject, Error};
 use crate::context::UpdateContext;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
-use crate::ecma_conversions::round_to_even;
+use crate::ecma_conversions::{f64_to_wrapping_i32, round_to_even};
 use crate::string::AvmString;
 use crate::types::{Degrees, Percent};
 use crate::vminterface::Instantiator;
@@ -127,11 +130,19 @@ pub fn get_scale9grid<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    avm2_stub_getter!(activation, "flash.display.DisplayObject", "scale9Grid");
     if let Some(dobj) = this.as_display_object() {
         let rect = dobj.scaling_grid();
         return if rect.is_valid() {
-            new_rectangle(activation, rect)
+            let size = |min: Twips, max: Twips| Twips::new(max.get().wrapping_sub(min.get()));
+            let args = [
+                rect.x_min,
+                rect.y_min,
+                size(rect.x_min, rect.x_max),
+                size(rect.y_min, rect.y_max),
+            ]
+            .map(|twips| Value::from(twips.trunc_to_pixel().to_pixels()));
+            let rectangle_class = activation.avm2().classes().rectangle;
+            rectangle_class.construct(activation, &args)
         } else {
             Ok(Value::Null)
         };
@@ -146,15 +157,59 @@ pub fn set_scale9grid<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
+    fn accepts_scale9_grid(dobj: DisplayObject<'_>, grid: Rectangle<Twips>) -> bool {
+        // The largest skew Flash Player still treats as axis-aligned.
+        const MAX_SKEW: f32 = 1.0 / 4096.0;
+        let matrix = dobj.base().matrix();
+        let axis_aligned = matrix.a > 0.0
+            && matrix.d > 0.0
+            && matrix.b.abs() <= MAX_SKEW
+            && matrix.c.abs() <= MAX_SKEW;
+        let bounds = dobj.scale9_bounds();
+        let strictly_inside =
+            |bounds_min: Twips, grid_min: Twips, grid_max: Twips, bounds_max: Twips| {
+                bounds_min < grid_min && grid_min < grid_max && grid_max < bounds_max
+            };
+        // An object in 3D can be rotated, skewed or flipped.
+        (axis_aligned || dobj.base().has_matrix3d_stub())
+            && strictly_inside(bounds.x_min, grid.x_min, grid.x_max, bounds.x_max)
+            && strictly_inside(bounds.y_min, grid.y_min, grid.y_max, bounds.y_max)
+    }
+
     let this = this.as_object().unwrap();
 
-    avm2_stub_setter!(activation, "flash.display.DisplayObject", "scale9Grid");
     if let Some(dobj) = this.as_display_object() {
-        let rect = match args.try_get_object(0) {
-            None => Rectangle::default(),
-            Some(rect) => object_to_rectangle(rect),
+        let Some(rect) = args.try_get_object(0) else {
+            dobj.set_scaling_grid(Rectangle::default());
+            return Ok(Value::Undefined);
         };
-        dobj.set_scaling_grid(rect);
+        let [x, y, width, height] = [
+            rectangle_slots::X,
+            rectangle_slots::Y,
+            rectangle_slots::WIDTH,
+            rectangle_slots::HEIGHT,
+        ]
+        .map(|slot| rect.get_slot(slot).as_f64());
+        // The grid is kept to the twip, not rounded to whole pixels.
+        let twips = |pixels: f64| {
+            Twips::new(f64_to_wrapping_i32(
+                (pixels * f64::from(Twips::TWIPS_PER_PIXEL)).round_ties_even(),
+            ))
+        };
+        let grid = Rectangle {
+            x_min: twips(x),
+            y_min: twips(y),
+            x_max: twips(x + width),
+            y_max: twips(y + height),
+        };
+
+        // A refused grid is still stored.
+        dobj.set_scaling_grid(grid);
+        if !accepts_scale9_grid(dobj, grid) {
+            return Err(make_error_2004(activation, Error2004Type::ArgumentError));
+        }
+        // Nothing renders with the grid yet.
+        avm2_stub_setter!(activation, "flash.display.DisplayObject", "scale9Grid");
     }
 
     Ok(Value::Undefined)

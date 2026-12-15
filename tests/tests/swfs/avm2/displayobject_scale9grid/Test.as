@@ -26,6 +26,7 @@ package {
             trySetGrid("outside", box, new Rectangle(70, 70, 10, 10));
             trySetGrid("zero width", box, new Rectangle(20, 20, 0, 20));
             trySetGrid("negative width", box, new Rectangle(30, 20, -10, 20));
+            trySetGrid("NaN x", box, new Rectangle(NaN, 20, 20, 20));
 
             trySetGrid("fractions", box, new Rectangle(10.02, 10.02, 20.97, 20.97));
             trySetGrid("right edge on half a twip", box, new Rectangle(0.125, 20, 59.5, 20));
@@ -165,6 +166,14 @@ package {
             trySetGrid("button, sprite up state with its own graphics",
                 new SimpleButton(square(new Sprite()), null, null, square(new Shape())), new Rectangle(20, 20, 20, 20));
 
+            trySetGrid("Infinity x", square(new Sprite()), new Rectangle(Infinity, 20, 20, 20));
+            trySetGrid("-Infinity x", square(new Sprite()), new Rectangle(-Infinity, 20, 20, 20));
+            trySetGrid("huge width", square(new Sprite()), new Rectangle(20, 20, 2e8, 20));
+            trySetGrid("huge negative x, huge width", square(new Sprite()), new Rectangle(-1e8, 0, 2e8, 10));
+            trySetGrid("huge negative y, huge height", square(new Sprite()), new Rectangle(0, -1e8, 10, 2e8));
+            // The twip range of an int, in pixels.
+            trySetGrid("whole twip range", square(new Sprite()),
+                new Rectangle(-107374182, -107374182, 214748364, 214748364));
 
             var tiny:Sprite = square(new Sprite());
             tiny.transform.matrix = new Matrix(0.0001, 1 / 4096, 1 / 4096, 0.0001);
