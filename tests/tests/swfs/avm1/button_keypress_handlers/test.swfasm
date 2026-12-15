@@ -1,0 +1,137 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // DefineButton2 tags without records, each with an action on one
+        // keyPress that runs `trace(this + " keyPress <Key>");`.
+        Raw(code: 34, data: InlineBytes([
+            "0100", // character ID
+            "00", // flags
+            "0300", // action offset
+            "00", // end of records
+            "0000", // last action
+            "0004", // conditions: keyPress "<Right>"
+            "96 0600 00 7468697300", // Push "this"
+            "1c", // GetVariable
+            "96 1300 00 206b6579507265737320 3c52696768743e00", // Push " keyPress <Right>"
+            "47", // Add2
+            "26", // Trace
+            "00", // End
+        ])),
+        Raw(code: 34, data: InlineBytes([
+            "0200", // character ID
+            "00", // flags
+            "0300", // action offset
+            "00", // end of records
+            "0000", // last action
+            "0002", // conditions: keyPress "<Left>"
+            "96 0600 00 7468697300", // Push "this"
+            "1c", // GetVariable
+            "96 1200 00 206b6579507265737320 3c4c6566743e00", // Push " keyPress <Left>"
+            "47", // Add2
+            "26", // Trace
+            "00", // End
+        ])),
+        Raw(code: 34, data: InlineBytes([
+            "0300", // character ID
+            "00", // flags
+            "0300", // action offset
+            "00", // end of records
+            "0000", // last action
+            "001c", // conditions: keyPress "<Up>"
+            "96 0600 00 7468697300", // Push "this"
+            "1c", // GetVariable
+            "96 1000 00 206b6579507265737320 3c55703e00", // Push " keyPress <Up>"
+            "47", // Add2
+            "26", // Trace
+            "00", // End
+        ])),
+        Raw(code: 34, data: InlineBytes([
+            "0400", // character ID
+            "00", // flags
+            "0300", // action offset
+            "00", // end of records
+            "0000", // last action
+            "001e", // conditions: keyPress "<Down>"
+            "96 0600 00 7468697300", // Push "this"
+            "1c", // GetVariable
+            "96 1200 00 206b6579507265737320 3c446f776e3e00", // Push " keyPress <Down>"
+            "47", // Add2
+            "26", // Trace
+            "00", // End
+        ])),
+
+        // Sprites whose second frame contains one of the buttons and traces.
+        DefineSprite(
+            id: 5,
+            tags: [
+                DoAction(Rascal("stop();")),
+                ShowFrame,
+                PlaceObject2(depth: 1, character: 1),
+                DoAction(Rascal(r#"trace(this + " frame 2");"#)),
+                ShowFrame,
+                End,
+            ],
+        ),
+        DefineSprite(
+            id: 6,
+            tags: [
+                DoAction(Rascal("stop();")),
+                ShowFrame,
+                PlaceObject2(depth: 1, character: 2),
+                DoAction(Rascal(r#"trace(this + " frame 2");"#)),
+                ShowFrame,
+                End,
+            ],
+        ),
+        DefineSprite(
+            id: 7,
+            tags: [
+                DoAction(Rascal("stop();")),
+                ShowFrame,
+                PlaceObject2(depth: 1, character: 3),
+                DoAction(Rascal(r#"trace(this + " frame 2");"#)),
+                ShowFrame,
+                End,
+            ],
+        ),
+        DefineSprite(
+            id: 8,
+            tags: [
+                DoAction(Rascal("stop();")),
+                ShowFrame,
+                PlaceObject2(depth: 1, character: 4),
+                DoAction(Rascal(r#"trace(this + " frame 2");"#)),
+                ShowFrame,
+                End,
+            ],
+        ),
+
+        PlaceObject2(depth: 1, character: 5, name: "placedByListener"),
+        PlaceObject2(
+            depth: 2,
+            character: 6,
+            name: "placedByClipEvent",
+            clip_actions: [
+                (events: [KeyDown], actions: Rascal(file: "placing_clip_event.as")),
+            ],
+        ),
+        PlaceObject2(depth: 3, character: 7, name: "removedByListener"),
+        PlaceObject2(
+            depth: 4,
+            character: 8,
+            name: "removedByClipEvent",
+            clip_actions: [
+                (events: [KeyDown], actions: Rascal(file: "removing_clip_event.as")),
+            ],
+        ),
+
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

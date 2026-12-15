@@ -1,0 +1,26 @@
+_level0.removedByListener frame 2
+_level0.removedByClipEvent frame 2
+placedByClipEvent onClipEvent(keyDown) 39
+_level0.placedByListener frame 2
+Key.onKeyUp 39
+placedByClipEvent onClipEvent(keyDown) 37
+_level0.placedByClipEvent frame 2
+Key.onKeyUp 37
+placedByClipEvent onClipEvent(keyDown) 38
+_level0.removedByListener keyPress <Up>
+Key.onKeyUp 38
+placedByClipEvent onClipEvent(keyDown) 40
+_level0.removedByClipEvent keyPress <Down>
+Key.onKeyUp 40
+placedByClipEvent onClipEvent(keyDown) 39
+_level0.placedByListener keyPress <Right>
+Key.onKeyUp 39
+placedByClipEvent onClipEvent(keyDown) 37
+_level0.placedByClipEvent keyPress <Left>
+Key.onKeyUp 37
+placedByClipEvent onClipEvent(keyDown) 38
+_level0.removedByListener keyPress <Up>
+Key.onKeyUp 38
+placedByClipEvent onClipEvent(keyDown) 40
+Key.onKeyUp 40
+// Done
