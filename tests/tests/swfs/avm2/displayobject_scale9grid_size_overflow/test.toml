@@ -1,5 +1,4 @@
 num_ticks = 1
-known_failure.panic = "attempt to subtract with overflow"
 
 [[compilers]]
 type = "Asc"
