@@ -882,14 +882,23 @@ pub fn hit_test_bitmapdata<'gc>(
         )
     };
 
-    let target = target.read_area(
-        PixelRegion::for_region(self_x0, self_y0, width, height),
-        renderer,
-    );
-    let test = test.read_area(
-        PixelRegion::for_region(test_x0, test_y0, width, height),
-        renderer,
-    );
+    let self_region = PixelRegion::for_region(self_x0, self_y0, width, height);
+    let test_region = PixelRegion::for_region(test_x0, test_y0, width, height);
+
+    // When both objects are the same, a second `read_area` could sync the
+    // pixels while the first borrow is still held, so read both areas at once.
+    let (target, test) = if target.ptr_eq(test) {
+        let mut region = self_region;
+        region.union(test_region);
+        let read = target.read_area(region, renderer);
+
+        (Ref::clone(&read), read)
+    } else {
+        (
+            target.read_area(self_region, renderer),
+            test.read_area(test_region, renderer),
+        )
+    };
 
     for x in 0..width {
         for y in 0..height {
