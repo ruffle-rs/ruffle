@@ -12,8 +12,8 @@ use crate::loader::ContentType;
 use crate::string::AvmString;
 use crate::tag_utils::SwfMovie;
 use crate::{avm2_stub_getter, avm2_stub_method};
+use ruffle_common::sandbox::domain::ContentOrigin;
 use swf::{Compression, write_swf};
-use url::Url;
 
 /// `actionScriptVersion` getter
 pub fn get_action_script_version<'gc>(
@@ -229,27 +229,38 @@ pub fn get_is_url_inaccessible<'gc>(
     Ok(false.into())
 }
 
+fn loaded_movies<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+) -> Result<Option<(SwfMovie<'gc>, SwfMovie<'gc>)>, Error<'gc>> {
+    let loader_info = this.as_object().unwrap().as_loader_info_object().unwrap();
+    let LoaderStream::Swf(child, _) = loader_info.loader_stream() else {
+        return Err(make_error_2099(activation));
+    };
+    if child.is_from_bytes() {
+        return Ok(None);
+    }
+    Ok(loader_info
+        .loader()
+        .map(|loader| (child, loader.display_object().movie())))
+}
+
+fn movie_origin(movie: SwfMovie<'_>) -> ContentOrigin {
+    ContentOrigin::from_url(movie.sandbox_type(), movie.url())
+}
+
 /// `sameDomain` getter
 pub fn get_same_domain<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
-        match loader_stream {
-            LoaderStream::NotYetLoaded(_, _, _) => {
-                return Err(make_error_2099(activation));
-            }
-            LoaderStream::Swf(_root, _) => {
-                avm2_stub_getter!(activation, "flash.display.LoaderInfo", "sameDomain");
-                return Ok(false.into());
-            }
-        }
-    }
-
-    Ok(Value::Undefined)
+    let Some((child, parent)) = loaded_movies(activation, this)? else {
+        return Ok(true.into());
+    };
+    Ok(movie_origin(child)
+        .is_same_domain(&movie_origin(parent))
+        .into())
 }
 
 /// `childAllowsParent` getter
@@ -258,38 +269,16 @@ pub fn get_child_allows_parent<'gc>(
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let loader_info = this.as_loader_info_object().unwrap();
-    let loader_stream = loader_info.loader_stream();
-    match loader_stream {
-        LoaderStream::NotYetLoaded(_, _, _) => Err(make_error_2099(activation)),
-        LoaderStream::Swf(root, dobj) => {
-            // TODO: respect allowDomain() and polices.
-            avm2_stub_getter!(activation, "flash.display.LoaderInfo", "childAllowsParent");
-
-            if let Some(loader) = loader_info.loader() {
-                let loader = loader.display_object();
-                let parent_movie = loader.movie();
-
-                if let Ok(child_url) = Url::parse(root.url())
-                    && let Ok(parent_url) = Url::parse(parent_movie.url())
-                    && child_url.host() == parent_url.host()
-                {
-                    return Ok(true.into());
-                }
-                Ok(false.into())
-            } else {
-                // Only the root movie is LoaderStream::Swf but missing a loader.
-                // In that case, return true.
-                assert!(
-                    SwfMovie::ptr_eq(&root, activation.context.root_swf)
-                        && dobj.as_movie_clip().is_some()
-                );
-                Ok(true.into())
-            }
-        }
-    }
+    let Some((child, parent)) = loaded_movies(activation, this)? else {
+        return Ok(true.into());
+    };
+    let child_origin = movie_origin(child);
+    let parent_origin = movie_origin(parent);
+    // TODO: Check crossdomain.xml / checkPolicyFile policy for images (#20986).
+    // Non-SWF content never registers allowDomain grants.
+    Ok(child_origin
+        .allows_accessor(&child.domain_permissions(), &parent_origin)
+        .into())
 }
 
 /// `parentAllowsChild` getter
@@ -298,37 +287,12 @@ pub fn get_parent_allows_child<'gc>(
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let loader_info = this.as_loader_info_object().unwrap();
-    let loader_stream = loader_info.loader_stream();
-    match loader_stream {
-        LoaderStream::NotYetLoaded(_, _, _) => Err(make_error_2099(activation)),
-        LoaderStream::Swf(root, dobj) => {
-            // TODO: respect allowDomain() and polices.
-            avm2_stub_getter!(activation, "flash.display.LoaderInfo", "parentAllowsChild");
-
-            if let Some(loader) = loader_info.loader() {
-                let loader = loader.display_object();
-                let parent_movie = loader.movie();
-
-                if let Ok(child_url) = Url::parse(root.url())
-                    && let Ok(parent_url) = Url::parse(parent_movie.url())
-                    && child_url.host() == parent_url.host()
-                {
-                    return Ok(true.into());
-                }
-                Ok(false.into())
-            } else {
-                // See comment on childAllowsParent
-                assert!(
-                    SwfMovie::ptr_eq(&root, activation.context.root_swf)
-                        && dobj.as_movie_clip().is_some()
-                );
-                Ok(true.into())
-            }
-        }
-    }
+    let Some((child, parent)) = loaded_movies(activation, this)? else {
+        return Ok(true.into());
+    };
+    Ok(movie_origin(parent)
+        .allows_accessor(&parent.domain_permissions(), &movie_origin(child))
+        .into())
 }
 
 /// `swfVersion` getter
