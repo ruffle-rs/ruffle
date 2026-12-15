@@ -14,7 +14,7 @@ workspace = true
 [dependencies]
 linkme = { version = "0.3", optional = true }
 byteorder = { workspace = true }
-bitstream-io = { workspace = true }
+bitstream-io = { workspace = true, optional = true }
 flate2 = { workspace = true }
 fnv = { workspace = true }
 gc-arena = { workspace = true }
@@ -87,7 +87,7 @@ timeline_debug = []
 mp3 = ["symphonia", "symphonia/mp3"]
 aac = ["symphonia", "symphonia/aac"]
 nellymoser = ["nellymoser-rs"]
-audio = ["dasp"]
+audio = ["dasp", "dep:bitstream-io"]
 known_stubs = ["linkme", "serde"]
 default_compatibility_rules = []
 egui = ["dep:egui", "dep:egui_extras", "png"]
