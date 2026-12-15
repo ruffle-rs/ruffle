@@ -1,0 +1,4 @@
+NaN x: ArgumentError 2004, kept (x=0, y=20, w=0, h=20)
+Infinity x: ArgumentError 2004, kept (x=0, y=20, w=0, h=20)
+-Infinity x: ArgumentError 2004, kept (x=0, y=20, w=0, h=20)
+huge width: ArgumentError 2004, kept (x=20, y=20, w=-14748364, h=20)

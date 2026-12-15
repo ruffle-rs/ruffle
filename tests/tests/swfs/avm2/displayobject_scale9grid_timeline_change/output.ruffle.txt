@@ -1,0 +1,7 @@
+accepted: (x=20, y=20, w=20, h=20)
+refused: (x=70, y=70, w=20, h=20)
+null: null
+no grid set, x on frame 2: 50
+accepted grid, x on frame 2: 50
+refused grid, x on frame 2: 50
+null grid, x on frame 2: 50

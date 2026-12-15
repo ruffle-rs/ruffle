@@ -1,0 +1,16 @@
+swf11.swf: [object Bitmap] at x=8
+swf11.swf, on its root, grid in its own coordinates: (x=1, y=20, w=2, h=2)
+swf11.swf, on its root, grid where it is drawn: ArgumentError 2004, kept (x=65, y=20, w=2, h=2)
+swf11.swf, moved into a new Sprite, grid in its own coordinates: (x=1, y=20, w=2, h=2)
+swf11.swf, moved into a new Sprite, grid where it is drawn: ArgumentError 2004, kept (x=65, y=20, w=2, h=2)
+swf11.swf: [object LinkedBitmap] at x=8
+swf11.swf, new LinkedBitmap in a new Sprite, grid in its own coordinates: ArgumentError 2004, kept (x=1, y=20, w=2, h=2)
+swf11.swf, new LinkedBitmap in a new Sprite, grid where it is drawn: (x=65, y=20, w=2, h=2)
+swf12.swf: [object Bitmap] at x=8
+swf12.swf, on its root, grid in its own coordinates: ArgumentError 2004, kept (x=1, y=20, w=2, h=2)
+swf12.swf, on its root, grid where it is drawn: (x=65, y=20, w=2, h=2)
+swf12.swf, moved into a new Sprite, grid in its own coordinates: ArgumentError 2004, kept (x=1, y=20, w=2, h=2)
+swf12.swf, moved into a new Sprite, grid where it is drawn: (x=65, y=20, w=2, h=2)
+swf12.swf: [object LinkedBitmap] at x=8
+swf12.swf, new LinkedBitmap in a new Sprite, grid in its own coordinates: ArgumentError 2004, kept (x=1, y=20, w=2, h=2)
+swf12.swf, new LinkedBitmap in a new Sprite, grid where it is drawn: (x=65, y=20, w=2, h=2)

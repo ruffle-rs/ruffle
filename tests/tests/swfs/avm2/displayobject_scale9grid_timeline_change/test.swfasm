@@ -1,0 +1,26 @@
+Swf(
+    version: 12,
+    stage: (x: 0, y: 0, width: 200, height: 100),
+    frame_rate: 24,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        // Four sprites, all moved to x = 50 on the second frame.
+        DefineSprite(id: 2, tags: [
+            PlaceObject2(depth: 1, character: 1),
+            PlaceObject2(depth: 2, character: 1),
+            PlaceObject2(depth: 3, character: 1),
+            PlaceObject2(depth: 4, character: 1),
+            ShowFrame,
+            PlaceObject2(depth: 1, move: true, matrix: (translate_x: 50)),
+            PlaceObject2(depth: 2, move: true, matrix: (translate_x: 50)),
+            PlaceObject2(depth: 3, move: true, matrix: (translate_x: 50)),
+            PlaceObject2(depth: 4, move: true, matrix: (translate_x: 50)),
+            ShowFrame,
+        ]),
+        DoAbc(Asc(file: "Test.as")),
+        SymbolClass([(character: 0, name: "Test")]),
+        PlaceObject2(depth: 1, character: 2),
+        ShowFrame,
+    ],
+)
