@@ -1,0 +1,14 @@
+Key.onKeyDown 9, focus: null
+Key.onKeyUp 9, focus: _level0.first
+Key.onKeyDown 13, focus: _level0.first
+setFocus: _level0.second
+_level0.first onPress
+_level0.first onRelease
+Key.onKeyUp 13, focus: _level0.second
+Key.onKeyDown 40, focus: _level0.second
+setFocus: _level0.first
+Key.onKeyUp 40, focus: _level0.third
+Key.onKeyDown 9, focus: _level0.third
+setFocus: _level0.third
+Key.onKeyUp 9, focus: _level0.first
+// Done
