@@ -23,7 +23,16 @@ impl Iterator for Iter<'_> {
             Units::Wide(it) => it.next().copied(),
         }
     }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        match &self.inner {
+            Units::Bytes(it) => it.size_hint(),
+            Units::Wide(it) => it.size_hint(),
+        }
+    }
 }
+
+impl ExactSizeIterator for Iter<'_> {}
 
 impl DoubleEndedIterator for Iter<'_> {
     #[inline]
@@ -56,6 +65,10 @@ impl Iterator for CharIndices<'_> {
 
         self.start += if in_bmp { 1 } else { 2 };
         Some(res)
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.chars.size_hint()
     }
 }
 
