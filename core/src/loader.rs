@@ -758,7 +758,7 @@ impl<'gc> MovieLoader<'gc> {
                 MovieLoader::movie_loader_start(handle, uc)
             })?;
 
-            let response = wait_for_full_response(fetch).await;
+            let response = Self::download_with_progress(&player, handle, fetch).await?;
             let player = player.lock().unwrap();
             match response {
                 Ok((body, url, status, redirected)) if replacing_root_movie => {
@@ -776,6 +776,79 @@ impl<'gc> MovieLoader<'gc> {
 
             Ok(())
         })
+    }
+
+    /// Download the response body chunk by chunk, reporting the progress to
+    /// script code as the data arrives, like Flash Player does.
+    ///
+    /// Only the progress before the last chunk is reported here; the final
+    /// progress events are dispatched once the movie is processed.
+    async fn download_with_progress(
+        player: &Arc<Mutex<Player>>,
+        handle: LoaderHandle,
+        fetch: OwnedFuture<Box<dyn SuccessResponse>, ErrorResponse>,
+    ) -> Result<Result<(Vec<u8>, String, u16, bool), ErrorResponse>, Error> {
+        let mut response = match fetch.await {
+            Ok(response) => response,
+            Err(error) => return Ok(Err(error)),
+        };
+        let url = response.url().to_string();
+        let status = response.status();
+        let redirected = response.redirected();
+        // Without a known length (e.g. no `Content-Length` header), progress
+        // is only reported once the download completes.
+        // FIXME - Flash Player reports partial progress with bytesTotal=0.
+        let total = response
+            .expected_length()
+            .ok()
+            .flatten()
+            .map(|total| total as usize);
+
+        let report = |loaded: usize, total: usize, first: bool| {
+            player.lock().unwrap().update(|uc| {
+                let vm_data = match uc.load_manager.get_loader(handle) {
+                    Some(MovieLoader { vm_data, .. }) => *vm_data,
+                    None => return Err(Error::Cancelled),
+                };
+
+                if let MovieLoaderVMData::Avm2 { loader_info, .. } = vm_data {
+                    // Flash always fires an initial 'progress' event with
+                    // bytesLoaded=0 and bytesTotal set to the proper value.
+                    if first {
+                        loader_info.set_download_progress(Some((0, total)));
+                        MovieLoader::movie_loader_progress(handle, uc, 0, total)?;
+                    }
+                    loader_info.set_download_progress(Some((loaded, total)));
+                }
+
+                MovieLoader::movie_loader_progress(handle, uc, loaded, total)
+            })
+        };
+
+        let mut body = Vec::new();
+        let mut first = true;
+        loop {
+            let chunk = match response.next_chunk().await {
+                Ok(Some(chunk)) => chunk,
+                Ok(None) => break,
+                Err(error) => return Ok(Err(ErrorResponse { url, error })),
+            };
+            if chunk.is_empty() {
+                continue;
+            }
+            body.extend_from_slice(&chunk);
+
+            // The final (complete) progress is reported once the movie is
+            // processed, so only report partial progress here.
+            if let Some(total) = total
+                && body.len() < total
+            {
+                report(body.len(), total, first)?;
+                first = false;
+            }
+        }
+
+        Ok(Ok((body, url, status, redirected)))
     }
 
     fn on_success_root_movie(
@@ -1235,7 +1308,7 @@ pub fn load_data_into_url_loader<'gc>(
             .lock()
             .unwrap()
             .fetch(request, FetchReason::UrlLoader);
-        let response = wait_for_full_response(fetch).await;
+        let response = url_loader_download_with_progress(&player, &target, fetch).await;
 
         player.lock().unwrap().update(|uc| {
             let target = Avm2Object::from(target.fetch(uc));
@@ -1298,24 +1371,20 @@ pub fn load_data_into_url_loader<'gc>(
             }
 
             match response {
-                Ok((body, _, status, redirected)) => {
+                Ok((body, _, status, redirected, opened)) => {
                     let total_len = body.len();
 
-                    // FIXME - the "open" event should be fired earlier, just before
-                    // we start to fetch the data.
-                    // However, the "open" event should not be fired if an IO error
-                    // occurs opening the connection (e.g. if a file does not exist on disk).
-                    // We currently have no way of detecting this, so we settle for firing
-                    // the event after the entire fetch is complete. This causes there
-                    // to a longer delay between the initial load triggered by the script
-                    // and the "load" event firing, but it ensures that we match
-                    // the Flash behavior w.r.t when an event is fired vs not fired.
-                    let open_evt = Avm2EventObject::bare_default_event(activation.context, "open");
-                    Avm2::dispatch_event(activation.context, open_evt, target);
+                    // The "open" event is fired once the response arrives
+                    // (see `url_loader_download_with_progress`), but not if an
+                    // IO error occurs opening the connection (e.g. if a file
+                    // does not exist on disk).
+                    if !opened {
+                        let open_evt =
+                            Avm2EventObject::bare_default_event(activation.context, "open");
+                        Avm2::dispatch_event(activation.context, open_evt, target);
+                    }
                     set_data(body, &mut activation, target);
 
-                    // FIXME - we should fire "progress" events as we receive data, not
-                    // just at the end
                     let progress_evt = Avm2EventObject::progress_event(
                         &mut activation,
                         "progress",
@@ -1374,6 +1443,83 @@ pub fn load_data_into_url_loader<'gc>(
             Ok(())
         })
     })
+}
+
+/// Download the response body of a `URLLoader` chunk by chunk, reporting the
+/// progress to script code as the data arrives, like Flash Player does.
+///
+/// Progress is only reported while it's partial and the length of the
+/// response is known (e.g. through `Content-Length`); the final events are
+/// dispatched once the whole response has arrived. Returns, besides the
+/// response, whether the "open" event was already dispatched.
+async fn url_loader_download_with_progress(
+    player: &Arc<Mutex<Player>>,
+    target: &Avm2ScriptObjectHandle,
+    fetch: OwnedFuture<Box<dyn SuccessResponse>, ErrorResponse>,
+) -> Result<(Vec<u8>, String, u16, bool, bool), ErrorResponse> {
+    let mut response = fetch.await?;
+    let url = response.url().to_string();
+    let status = response.status();
+    let redirected = response.redirected();
+    let total = response
+        .expected_length()
+        .ok()
+        .flatten()
+        .map(|total| total as usize);
+
+    let mut body = Vec::new();
+    let mut opened = false;
+    loop {
+        let chunk = match response.next_chunk().await {
+            Ok(Some(chunk)) => chunk,
+            Ok(None) => break,
+            Err(error) => return Err(ErrorResponse { url, error }),
+        };
+        if chunk.is_empty() {
+            continue;
+        }
+        body.extend_from_slice(&chunk);
+
+        let Some(total) = total.filter(|total| body.len() < *total) else {
+            continue;
+        };
+        let loaded = body.len();
+        let first = !opened;
+        opened = true;
+
+        player.lock().unwrap().update(|uc| {
+            use crate::avm2::globals::slots::flash_net_url_loader as url_loader_slots;
+
+            let target = Avm2Object::from(target.fetch(uc));
+            let mut activation = Avm2Activation::from_nothing(uc);
+
+            if first {
+                let open_evt = Avm2EventObject::bare_default_event(activation.context, "open");
+                Avm2::dispatch_event(activation.context, open_evt, target);
+            }
+
+            target
+                .set_slot(
+                    url_loader_slots::BYTES_LOADED,
+                    Avm2Value::from_usize_lossy(loaded),
+                    &mut activation,
+                )
+                .unwrap();
+            target
+                .set_slot(
+                    url_loader_slots::BYTES_TOTAL,
+                    Avm2Value::from_usize_lossy(total),
+                    &mut activation,
+                )
+                .unwrap();
+
+            let progress_evt =
+                Avm2EventObject::progress_event(&mut activation, "progress", loaded, total);
+            Avm2::dispatch_event(activation.context, progress_evt, target);
+        });
+    }
+
+    Ok((body, url, status, redirected, opened))
 }
 
 /// Kick off an AVM1 audio load.
@@ -1775,7 +1921,11 @@ impl<'gc> MovieLoader<'gc> {
             // Flash always fires an initial 'progress' event with
             // bytesLoaded=0 and bytesTotal set to the proper value.
             // This only seems to happen for an AVM2 event handler
-            MovieLoader::movie_loader_progress(handle, uc, 0, length)?;
+            // If progress was already reported while downloading, the
+            // initial event was fired back then.
+            if loader_info.take_download_progress().is_none() {
+                MovieLoader::movie_loader_progress(handle, uc, 0, length)?;
+            }
 
             // Update the LoaderStream - we now have a real SWF movie and a real target clip
             // This is intentionally set *after* the first 'progress' event, to match Flash's behavior
@@ -2301,6 +2451,8 @@ impl<'gc> MovieLoader<'gc> {
                 }
             }
             MovieLoaderVMData::Avm2 { loader_info, .. } => {
+                loader_info.set_download_progress(None);
+
                 let mut activation = Avm2Activation::from_nothing(uc);
 
                 let http_status_evt =
