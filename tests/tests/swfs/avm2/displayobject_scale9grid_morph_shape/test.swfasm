@@ -1,0 +1,64 @@
+Swf(
+    version: 12,
+    stage: (x: 0, y: 0, width: 200, height: 200),
+    frame_rate: 24,
+    tags: [
+        FileAttributes(action_script_3: true),
+        // DefineMorphShape, which has no bounds without strokes.
+        Raw(code: 46, data: InlineBytes([
+            "01 00", // character id 1
+            "87 FC E0 28 A7 FC E0 28 A0", // start bounds: x -5..65, y -5..65
+            "80 0C 80 5D C0 12 C0 6A 40", // end bounds: x 20..150, y 30..170
+            "2B 00 00 00", // offset of the end edges
+            "01 00 FF 00 00 FF 00 00 FF FF", // one fill, red to blue
+            "01 C8 00 90 01 00 00 FF FF FF 00 00 FF", // one line, 10 px to 20 px, blue to red
+            "11 2E 00 00 00 00 1F C0 25 87 C8 25 87 C7 DA 87 CF DA 80 00", // start edges, a rectangle
+            "00 06 00 4B 00 64 1F 01 13 1F 21 2C 1F 1E ED 1F 3E D4 00 00", // end edges, a rectangle
+        ])),
+        // DefineMorphShape2, the same shape.
+        Raw(code: 84, data: InlineBytes([
+            "02 00", // character id 2
+            "87 FC E0 28 A7 FC E0 28 A0", // start bounds: x -5..65, y -5..65
+            "80 0C 80 5D C0 12 C0 6A 40", // end bounds: x 20..150, y 30..170
+            "80 00 00 25 80 00 00 25 80", // start bounds without strokes: x 0..60, y 0..60
+            "80 12 C0 57 80 19 00 64 00", // end bounds without strokes: x 30..140, y 40..160
+            "01", // scaling strokes
+            "2D 00 00 00", // offset of the end edges
+            "01 00 FF 00 00 FF 00 00 FF FF", // one fill, red to blue
+            "01 C8 00 90 01 00 00 00 00 FF FF FF 00 00 FF", // one line, 10 px to 20 px, blue to red
+            "11 2E 00 00 00 00 1F C0 25 87 C8 25 87 C7 DA 87 CF DA 80 00", // start edges, a rectangle
+            "00 06 00 4B 00 64 1F 01 13 1F 21 2C 1F 1E ED 1F 3E D4 00 00", // end edges, a rectangle
+        ])),
+        // DefineMorphShape2 with bounds that end up between twips.
+        Raw(code: 84, data: InlineBytes([
+            "03 00", // character id 3
+            "87 E2 90 47 B7 F9 80 2E E8", // start bounds: x -47.1..114.7, y -10.4..75.05
+            "87 84 A0 50 CF B2 A0 7D 08", // end bounds: x -197.4..129.25, y -123.8..200.05
+            "87 E2 90 47 B7 F9 80 2E E8", // start bounds without strokes: x -47.1..114.7, y -10.4..75.05
+            "87 84 A0 50 CF B2 A0 7D 08", // end bounds without strokes: x -197.4..129.25, y -123.8..200.05
+            "01", // scaling strokes
+            "1F 00 00 00", // offset of the end edges
+            "01 00 FF 00 00 FF 00 00 FF FF", // one fill, red to blue
+            "00", // no lines
+            "10 0E 1F 8A 5F E6 1F 80 CA 4F 90 6A DF 8F 35 CF 9F 95 30 00", // start edges, a rectangle
+            "00 06 1E 12 9E CA 9F 03 30 BF 23 29 BF 1C CF 7F 3C D6 60 00", // end edges, a rectangle
+        ])),
+        DefineSprite(id: 4, tags: [
+            PlaceObject2(depth: 1, character: 2, ratio: 0),
+            ShowFrame,
+            PlaceObject2(depth: 1, move: true, ratio: 32768),
+            ShowFrame,
+        ]),
+        DoAbc(Asc(file: "Test.as")),
+        SymbolClass([(character: 0, name: "Test")]),
+        PlaceObject2(depth: 1, character: 1, ratio: 0),
+        PlaceObject2(depth: 2, character: 1, ratio: 32768),
+        PlaceObject2(depth: 3, character: 1, ratio: 65535),
+        PlaceObject2(depth: 4, character: 2, ratio: 0),
+        PlaceObject2(depth: 5, character: 2, ratio: 32768),
+        PlaceObject2(depth: 6, character: 2, ratio: 65535),
+        PlaceObject2(depth: 7, character: 3, ratio: 49152),
+        PlaceObject2(depth: 8, character: 4),
+        ShowFrame,
+    ],
+)

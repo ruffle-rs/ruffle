@@ -1,0 +1,9 @@
+num_ticks = 1
+known_failure.panic = "attempt to multiply with overflow"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 12

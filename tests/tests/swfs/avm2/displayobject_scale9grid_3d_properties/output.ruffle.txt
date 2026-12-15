@@ -1,0 +1,7 @@
+rotated: (x=20, y=20, w=20, h=20)
+rotated, then rotationX 10: (x=20, y=20, w=20, h=20)
+rotated, then rotationY 10: (x=20, y=20, w=20, h=20)
+rotated, then rotationZ 30: (x=20, y=20, w=20, h=20)
+rotated, then scaleZ 2: (x=20, y=20, w=20, h=20)
+rotated, then rotationX 0: (x=20, y=20, w=20, h=20)
+rotated, then scaleZ 1: (x=20, y=20, w=20, h=20)

@@ -1,0 +1,4 @@
+grid where it is drawn: ArgumentError 2004, kept (x=120, y=20, w=20, h=20)
+grid in its own coordinates: (x=20, y=20, w=20, h=20)
+sprite, grid where it is drawn: (x=120, y=20, w=20, h=20)
+sprite, grid in its own coordinates: ArgumentError 2004, kept (x=20, y=20, w=20, h=20)
