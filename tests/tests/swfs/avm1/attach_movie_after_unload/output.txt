@@ -1,0 +1,5 @@
+direct attachMovie succeeded: true
+direct child exists: true
+nested parent created: true
+nested attachMovie succeeded: true
+nested child exists: true
