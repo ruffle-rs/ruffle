@@ -375,7 +375,8 @@ function createPanicError(error: Error | null): {
         if (
             message.includes("is not a valid url") ||
             message.includes("invalid url") ||
-            message.includes("invalid base url")
+            message.includes("invalid base url") ||
+            message.includes("cannot be parsed as a url")
         ) {
             // TODO: Switch to `URL.canParse` when support improves
             let baseURIValid;
