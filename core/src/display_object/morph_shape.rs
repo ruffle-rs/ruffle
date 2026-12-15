@@ -2,6 +2,7 @@ use crate::avm1::Object as Avm1Object;
 use crate::avm2::StageObject as Avm2StageObject;
 use crate::context::{RenderContext, UpdateContext};
 use crate::display_object::{BoundsMode, DisplayObjectBase, HitTestOptions, TDisplayObject};
+use crate::fixed16_math::Fixed16Ext;
 use crate::library::MovieLibrarySource;
 use crate::tag_utils::SwfMovie;
 use crate::vminterface::Instantiator;
@@ -56,6 +57,26 @@ impl<'gc> MorphShape<'gc> {
 
     pub fn instantiate(self, gc_context: &Mutation<'gc>) -> Self {
         Self(Gc::new(gc_context, (*self.0).clone()))
+    }
+
+    /// The declared bounds without strokes, interpolated at the current ratio.
+    pub fn edge_bounds_at_ratio(self) -> Rectangle<Twips> {
+        let shared = self.0.shared.get();
+        let (start, end) = (&shared.start.edge_bounds, &shared.end.edge_bounds);
+        // In 1/65536ths, so even the maximum ratio can fall short of the end shape.
+        let ratio = Fixed16::from_bits(self.ratio().into());
+
+        let lerp = |start: Twips, end: Twips| {
+            let distance = Fixed16::from_bits((end - start).get());
+            start + Twips::new(ratio.rounding_mul(distance).get())
+        };
+
+        Rectangle {
+            x_min: lerp(start.x_min, end.x_min),
+            x_max: lerp(start.x_max, end.x_max),
+            y_min: lerp(start.y_min, end.y_min),
+            y_max: lerp(start.y_max, end.y_max),
+        }
     }
 }
 

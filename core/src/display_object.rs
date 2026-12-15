@@ -2063,6 +2063,85 @@ pub trait TDisplayObject<'gc>:
         self.base().scaling_grid.set(rect);
     }
 
+    /// The bounds a scaling grid has to lie inside: the object's own and its direct children's,
+    /// without strokes or text.
+    #[no_dynamic]
+    fn scale9_bounds(self) -> Rectangle<Twips> {
+        // A sprite in button mode is measured with all its descendants.
+        if self
+            .as_movie_clip()
+            .is_some_and(|clip| clip.forced_button_mode())
+        {
+            return self.bounds(BoundsMode::ScriptWithoutStrokes);
+        }
+
+        let own_bounds = |object: DisplayObject<'gc>| match object {
+            DisplayObject::EditText(_) | DisplayObject::Text(_) | DisplayObject::TextLine(_) => {
+                Rectangle::INVALID
+            }
+            DisplayObject::MorphShape(morph_shape) => morph_shape.edge_bounds_at_ratio(),
+            _ => object.self_bounds(BoundsMode::ScriptWithoutStrokes),
+        };
+
+        let ignores_matrix = |child: DisplayObject<'gc>| {
+            if child.base().has_matrix3d_stub() {
+                return true;
+            }
+
+            let made_by_code = !child.instantiated_by_timeline();
+            if child.as_bitmap().is_some() && made_by_code {
+                return false;
+            }
+
+            // A shape counts as part of its parent's movie, even when made by code.
+            let movie = match child {
+                DisplayObject::Graphic(_) => self.movie(),
+                _ => child.movie(),
+            };
+
+            movie.version() < 12
+        };
+
+        let mut bounds = own_bounds(self);
+
+        if let Some(container) = self.as_container() {
+            for child in container.iter_render_list() {
+                let child_bounds = if ignores_matrix(child) {
+                    own_bounds(child)
+                } else {
+                    child.base().matrix() * own_bounds(child)
+                };
+
+                bounds = bounds.union(&child_bounds);
+            }
+        }
+
+        // A button without a hit state has no bounds.
+        if let Some(button) = self.as_avm2_button()
+            && button.get_state_child(swf::ButtonState::HIT_TEST).is_some()
+        {
+            for state in [
+                swf::ButtonState::UP,
+                swf::ButtonState::OVER,
+                swf::ButtonState::DOWN,
+            ] {
+                if let Some(child) = button.get_state_child(state) {
+                    let child_bounds = match child {
+                        // Buttons measure the start shape, whatever the ratio.
+                        DisplayObject::MorphShape(_) => {
+                            child.self_bounds(BoundsMode::ScriptWithoutStrokes)
+                        }
+                        _ => own_bounds(child),
+                    };
+
+                    bounds = bounds.union(&child_bounds);
+                }
+            }
+        }
+
+        bounds
+    }
+
     #[no_dynamic]
     /// Whether this object has been removed. Only applies to AVM1.
     fn avm1_removed(self) -> bool {
