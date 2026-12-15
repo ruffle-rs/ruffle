@@ -106,9 +106,6 @@ Navigator::fetch:
   URL: http://example4.com
   Method: GET
 Navigator::fetch:
-  URL: http://example5.com
-  Method: GET
-Navigator::fetch:
   URL: http://example.com/global-movie.swf
   Method: GET
 Navigator::fetch:
