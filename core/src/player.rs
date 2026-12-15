@@ -5,7 +5,8 @@ use crate::avm1::Avm1;
 use crate::avm1::Object;
 use crate::avm1::Value;
 use crate::avm1::{Activation, ActivationIdentifier};
-use crate::avm2::object::EventObject as Avm2EventObject;
+use crate::avm2::globals::flash::net::file_reference;
+use crate::avm2::object::{EventObject as Avm2EventObject, FileReferenceObjectWeak};
 use crate::avm2::{
     Activation as Avm2Activation, Avm2, CallStack, OptimizerSettings, SharedObjectObject,
 };
@@ -238,11 +239,17 @@ struct GcRootData<'gc> {
 
 #[derive(Collect)]
 #[collect(no_drop)]
-pub struct PostFrameCallback<'gc> {
-    #[collect(require_static)]
-    #[expect(clippy::type_complexity)]
-    pub callback: Box<dyn for<'b> FnOnce(&mut UpdateContext<'b>, DisplayObject<'b>) + 'static>,
-    pub data: DisplayObject<'gc>,
+pub enum PostFrameCallback<'gc> {
+    DisplayObject {
+        #[collect(require_static)]
+        #[expect(clippy::type_complexity)]
+        callback: Box<dyn for<'b> FnOnce(&mut UpdateContext<'b>, DisplayObject<'b>) + 'static>,
+        data: DisplayObject<'gc>,
+    },
+    FileReferenceLoad {
+        target: FileReferenceObjectWeak<'gc>,
+        generation: u64,
+    },
 }
 
 impl<'gc> GcRootData<'gc> {
@@ -2036,8 +2043,13 @@ impl Player {
 
             // Only run the current list of callbacks - any callbacks added during callback execution
             // will be run at the end of the *next* frame.
-            for cb in std::mem::take(context.post_frame_callbacks) {
-                (cb.callback)(context, cb.data);
+            for callback in std::mem::take(context.post_frame_callbacks) {
+                match callback {
+                    PostFrameCallback::DisplayObject { callback, data } => callback(context, data),
+                    PostFrameCallback::FileReferenceLoad { target, generation } => {
+                        file_reference::dispatch_load(context, target, generation);
+                    }
+                }
             }
         });
 

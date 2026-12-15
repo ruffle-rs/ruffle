@@ -1,0 +1,59 @@
+
+retry while load is pending
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+second load() threw #2174
+OPEN: name=test.txt, data=null
+PROGRESS 0/13: name=test.txt, data=null
+OPEN: name=test.txt, data=null
+PROGRESS 13/13: name=test.txt, data=null
+COMPLETE: name=test.txt, data=Hello, World!
+after cancel() in COMPLETE: name=test.txt, data=Hello, World!
+
+cancel before OPEN and retry
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+cancel() returned
+second load() threw #2037
+
+cancel in first OPEN
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+OPEN: name=test.txt, data=null
+cancel() returned
+PROGRESS 0/13: name=test.txt, data=null
+
+cancel in initial PROGRESS
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+OPEN: name=test.txt, data=null
+PROGRESS 0/13: name=test.txt, data=null
+cancel() returned
+
+cancel in second OPEN
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+OPEN: name=test.txt, data=null
+PROGRESS 0/13: name=test.txt, data=null
+OPEN: name=test.txt, data=null
+cancel() returned
+PROGRESS 13/13: name=test.txt, data=null
+COMPLETE: name=test.txt, data=Hello, World!
+after cancel() in COMPLETE: name=test.txt, data=null
+
+cancel in final PROGRESS
+browse() returned true
+SELECT: name=test.txt, data=null
+load() returned
+OPEN: name=test.txt, data=null
+PROGRESS 0/13: name=test.txt, data=null
+OPEN: name=test.txt, data=null
+PROGRESS 13/13: name=test.txt, data=null
+cancel() returned
+COMPLETE: name=test.txt, data=Hello, World!
+after cancel() in COMPLETE: name=test.txt, data=null
