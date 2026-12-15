@@ -1,0 +1,972 @@
+== timelineDepths: frame 1
+case 1, depth -15990: c1a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 5, depth -15950: c5a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15940: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15925: undefined
+case 8, depth -15920: undefined
+case 9, depth -15910: c9a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 11, depth -15890: c11a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth -15870: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 17, depth -15830: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth -15770: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15760: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: undefined
+case 25, depth -15750: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: undefined
+case 29, depth -15710: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15705: undefined
+case 30, depth -15700: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: undefined
+case 31, depth -15690: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: undefined
+case 37, depth -15630: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: undefined
+case 39, depth -15610: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: undefined
+case 41, depth -15590: c41e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 45, depth -15550: undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth -15510: undefined bounds=empty chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth -15470: undefined bounds=empty chars=0
+case 54 in toFrame3, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: frame 1
+case 1, depth 110: c1a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 5, depth 150: c5a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 160: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 175: undefined
+case 8, depth 180: undefined
+case 9, depth 190: c9a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 11, depth 210: c11a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth 230: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 17, depth 270: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth 330: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 340: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: undefined
+case 25, depth 350: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 380: c28a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: undefined
+case 29, depth 390: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 395: undefined
+case 30, depth 400: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: undefined
+case 31, depth 410: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: undefined
+case 37, depth 470: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: undefined
+case 39, depth 490: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: undefined
+case 41, depth 510: c41e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 45, depth 550: undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth 590: undefined bounds=empty chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth 630: undefined bounds=empty chars=0
+case 54 in toFrame3, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: frame 2
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=undefined x=7 y=203 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,20 10,30 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,20 12,32 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: frame 2
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: undefined
+case 7, depth -15925: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth -15920: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: undefined
+case 13, depth -15870: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 17, depth -15830: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18x markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth -15770: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth -15760: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth -15750: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15710: undefined
+case 29, depth -15705: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15700: c30b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth -15690: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth -15630: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth -15610: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth -15590: c41e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=undefined x=7 y=203 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 45, depth -15550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,20 10,30 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth -15510: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,20 12,32 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth -15470: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: frame 3
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=7 y=3 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=2 x=7 y=203 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,20 10,30 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,20 12,32 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- scriptDepths: toFrame3 after gotoAndStop(3)
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- scriptDepths: toFrame3 after gotoAndStop(2)
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- scriptDepths: toFrame4 after gotoAndStop(4)
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- scriptDepths: toFrame4 after gotoAndStop(2)
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: after gotoAndStop(1)
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: frame 3
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: undefined
+case 7, depth -15925: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth -15920: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: undefined
+case 13, depth -15870: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=7 y=3 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 17, depth -15830: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth -15770: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth -15760: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth -15750: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15710: undefined
+case 29, depth -15705: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15700: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth -15690: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth -15630: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth -15610: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth -15590: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=2 x=7 y=203 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=7 y=3 alpha=100 customVar=undefined
+case 45, depth -15550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,20 10,30 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth -15510: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,20 12,32 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth -15470: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: c54a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth -15450: c55a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- timelineDepths: toFrame3 after gotoAndStop(3)
+case 54 in toFrame3, depth -15460: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- timelineDepths: toFrame3 after gotoAndStop(2)
+case 54 in toFrame3, depth -15460: undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- timelineDepths: toFrame4 after gotoAndStop(4)
+case 54 in toFrame4, depth -15460: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+-- timelineDepths: toFrame4 after gotoAndStop(2)
+case 54 in toFrame4, depth -15460: undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: after gotoAndStop(1)
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15925: undefined
+case 8, depth -15920: undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth -15870: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth -15830: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth -15770: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15760: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: undefined
+case 25, depth -15750: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: undefined
+case 29, depth -15710: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15705: undefined
+case 30, depth -15700: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: undefined
+case 31, depth -15690: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: undefined
+case 37, depth -15630: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: undefined
+case 39, depth -15610: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: undefined
+case 41, depth -15590: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth -15550: undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth -15510: undefined bounds=empty chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth -15470: undefined bounds=empty chars=0
+case 54 in toFrame3, depth -15460: undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: frame 1 after rewind
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: frame 1 after rewind
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15925: undefined
+case 8, depth -15920: undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth -15870: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth -15830: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth -15770: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15760: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: undefined
+case 25, depth -15750: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: undefined
+case 29, depth -15710: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15705: undefined
+case 30, depth -15700: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: undefined
+case 31, depth -15690: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: undefined
+case 37, depth -15630: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: undefined
+case 39, depth -15610: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: undefined
+case 41, depth -15590: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth -15550: undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth -15510: undefined bounds=empty chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth -15470: undefined bounds=empty chars=0
+case 54 in toFrame3, depth -15460: undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: enterFrame 1
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: enterFrame 1
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15925: undefined
+case 8, depth -15920: undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth -15870: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth -15830: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth -15770: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15760: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: undefined
+case 25, depth -15750: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: undefined
+case 29, depth -15710: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15705: undefined
+case 30, depth -15700: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: undefined
+case 31, depth -15690: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: undefined
+case 37, depth -15630: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: undefined
+case 39, depth -15610: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: undefined
+case 41, depth -15590: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth -15550: undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth -15510: undefined bounds=empty chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth -15470: undefined bounds=empty chars=0
+case 54 in toFrame3, depth -15460: undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: enterFrame 2
+case 1, depth 110: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth 120: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth 130: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth 140: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth 150: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth 160: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth 165: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 170: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth 175: c7a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 8, depth 180: c8b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 9, depth 190: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth 200: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth 210: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth 220: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth 230: c13d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth 240: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth 250: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth 260: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth 270: c17b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth 280: c18x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 19, depth 290: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth 300: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth 310: c21b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 22, depth 320: c22b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 23, depth 330: c23b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 24, depth 340: c24b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth 345: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 25, depth 350: c25a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 360: c26b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth 365: undefined
+case 27, depth 370: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 380: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth 385: c28d markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 390: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth 395: c29a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 400: c30b markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 30, depth 405: c30a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 31, depth 410: c31b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth 420: c32b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth 430: c33b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth 440: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth 450: c35s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth 460: c36s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 37, depth 470: c37s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth 480: c38s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 39, depth 490: c39s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth 500: c40s markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 41, depth 510: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth 520: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth 530: c43e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 44, depth 540: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth 550: c45e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 46 in clip46, depth 560: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth 570: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth 580: the clip itself bounds=0,40 10,50 chars=0
+case 49 in clip49, depth 590: the clip itself bounds=0,0 10,10 chars=0
+case 50 in clip50, depth 600: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth 610: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth 620: the clip itself bounds=0,0 24,12 chars=1
+case 53 in clip53, depth 630: the clip itself bounds=0,0 12,12 chars=1
+case 54 in toFrame3, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame3, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth 640: c54c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 55 in toFrame4, depth 650: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth 660: c56c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== scriptDepths: done
+== timelineDepths: enterFrame 2
+case 1, depth -15990: c1b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 2, depth -15980: c2a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 3, depth -15970: c3b markedOnFrame=undefined x=5 y=0 alpha=100 customVar=undefined
+case 4, depth -15960: c4b markedOnFrame=undefined x=0 y=0 alpha=50 customVar=undefined
+case 5, depth -15950: c5b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=1
+case 6, depth -15940: c6b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 6, depth -15935: c6a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15930: c7a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 7, depth -15925: undefined
+case 8, depth -15920: undefined
+case 9, depth -15910: c9a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 10, depth -15900: c10a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 11, depth -15890: c11x markedOnFrame=2 x=0 y=0 alpha=100 customVar=undefined
+case 12, depth -15880: c12a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 13, depth -15870: c13a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 14, depth -15860: c14b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 15, depth -15850: c15b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 16, depth -15840: c16b markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 17, depth -15830: c17a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 18, depth -15820: c18a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 19, depth -15810: c19b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 20, depth -15800: c20a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 21, depth -15790: c21a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 22, depth -15780: c22a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 23, depth -15770: c23a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15760: c24a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 24, depth -15755: undefined
+case 25, depth -15750: c25a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15740: c26a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 26, depth -15735: undefined
+case 27, depth -15730: c27a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15720: c28a markedOnFrame=1 x=0 y=0 alpha=100 customVar=undefined
+case 28, depth -15715: undefined
+case 29, depth -15710: c29a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 29, depth -15705: undefined
+case 30, depth -15700: c30a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 30, depth -15695: undefined
+case 31, depth -15690: c31a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 32, depth -15680: c32a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 33, depth -15670: c33a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 34, depth -15660: c34b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 35, depth -15650: c35a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 36, depth -15640: undefined
+case 37, depth -15630: c37a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 38, depth -15620: undefined
+case 39, depth -15610: c39a markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 40, depth -15600: undefined
+case 41, depth -15590: c41e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 42, depth -15580: c42e markedOnFrame=2 x=0 y=200 alpha=100 customVar=undefined
+case 43, depth -15570: c43e markedOnFrame=undefined x=0 y=200 alpha=100 customVar=undefined
+case 44, depth -15560: c44e markedOnFrame=1 x=0 y=200 alpha=100 customVar=undefined
+case 45, depth -15550: undefined
+case 46 in clip46, depth -15540: the clip itself bounds=0,0 10,10 chars=0
+case 47 in clip47, depth -15530: the clip itself bounds=0,0 10,10 chars=0
+case 48 in clip48, depth -15520: the clip itself bounds=0,0 10,10 chars=0
+case 49 in clip49, depth -15510: undefined bounds=empty chars=0
+case 50 in clip50, depth -15500: the clip itself bounds=0,0 12,12 chars=1
+case 51 in clip51, depth -15490: the clip itself bounds=0,0 12,12 chars=1
+case 52 in clip52, depth -15480: the clip itself bounds=0,0 12,12 chars=1
+case 53 in clip53, depth -15470: undefined bounds=empty chars=0
+case 54 in toFrame3, depth -15460: undefined
+case 55 in toFrame3, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame3, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 54 in toFrame4, depth -15460: undefined
+case 55 in toFrame4, depth -15450: c55c markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+case 56 in toFrame4, depth -15440: c56b markedOnFrame=undefined x=0 y=0 alpha=100 customVar=undefined
+== timelineDepths: done
