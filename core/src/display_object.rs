@@ -2224,7 +2224,7 @@ pub trait TDisplayObject<'gc>:
         sound_transform: SoundTransform,
     ) {
         self.base().set_sound_transform(sound_transform);
-        context.set_sound_transforms_dirty();
+        context.update_sound_transforms();
     }
 
     /// Whether this display object is used as the _root of itself and its children.

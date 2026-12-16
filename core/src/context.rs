@@ -264,7 +264,7 @@ impl<'gc> UpdateContext<'gc> {
 
     pub fn set_global_sound_transform(&mut self, sound_transform: SoundTransform) {
         self.audio_manager
-            .set_global_sound_transform(sound_transform);
+            .set_global_sound_transform(self.audio, sound_transform);
     }
 
     /// Get the local sound transform of a single sound instance.
@@ -279,7 +279,7 @@ impl<'gc> UpdateContext<'gc> {
         sound_transform: SoundTransform,
     ) {
         self.audio_manager
-            .set_local_sound_transform(instance, sound_transform);
+            .set_local_sound_transform(self.audio, instance, sound_transform);
     }
 
     /// Set the local sound transform for each instance in a handle.
@@ -289,7 +289,11 @@ impl<'gc> UpdateContext<'gc> {
         sound_transform: SoundTransform,
     ) {
         self.audio_manager
-            .set_sound_transform_with_handle(sound, sound_transform);
+            .set_sound_transform_with_handle(self.audio, sound, sound_transform);
+    }
+
+    pub fn update_sound_transforms(&mut self) {
+        self.audio_manager.update_sound_transforms(self.audio);
     }
 
     pub fn start_sound(
@@ -353,10 +357,6 @@ impl<'gc> UpdateContext<'gc> {
     ) -> Option<SoundInstanceHandle> {
         self.audio_manager
             .start_stream(self.audio, movie_clip, frame, data, stream_info)
-    }
-
-    pub fn set_sound_transforms_dirty(&mut self) {
-        self.audio_manager.set_sound_transforms_dirty()
     }
 
     /// Change the root movie.
