@@ -1,0 +1,6 @@
+positive max: true
+negative overflow: true
+parse control valid: true
+parse overflow rejected: true
+large day UTC month: 0
+large day UTC date: -2147483647

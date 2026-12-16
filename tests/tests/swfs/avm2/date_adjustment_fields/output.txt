@@ -1,0 +1,225 @@
+--- setUTCFullYear args: 0
+result: 8639999999999999
+stored: 8639999999999999
+--- setUTCMonth args: 0
+result: 8639999999999999
+stored: 8639999999999999
+--- setUTCDate args: 0
+result: 8639999999999999
+stored: 8639999999999999
+--- setUTCHours args: 0
+result: 8639999917199999
+stored: 8639999917199999
+--- setUTCMinutes args: 0
+result: 8639999917199999
+stored: 8639999917199999
+--- setUTCSeconds args: 0
+result: 8639999917199999
+stored: 8639999917199999
+--- setUTCMilliseconds args: 0
+result: 8639999917199999
+stored: 8639999917199999
+--- setUTCFullYear with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setUTCMonth with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setUTCDate with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setUTCHours with seven extra arguments
+same result: true
+same timestamp: true
+--- setUTCMinutes with seven extra arguments
+same result: true
+same timestamp: true
+--- setUTCSeconds with seven extra arguments
+same result: true
+same timestamp: true
+--- setUTCMilliseconds with seven extra arguments
+same result: true
+same timestamp: true
+--- setFullYear with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setMonth with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setDate with seven extra arguments
+extra argument #1 coerced
+extra argument #2 coerced
+extra argument #3 coerced
+extra argument #4 coerced
+same result: true
+same timestamp: true
+--- setHours with seven extra arguments
+same result: true
+same timestamp: true
+--- setMinutes with seven extra arguments
+same result: true
+same timestamp: true
+--- setSeconds with seven extra arguments
+same result: true
+same timestamp: true
+--- setMilliseconds with seven extra arguments
+same result: true
+same timestamp: true
+--- setUTCFullYear args: 1
+result: NaN
+stored: NaN
+--- setUTCHours args: 1
+result: NaN
+stored: NaN
+--- setUTCFullYear NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setUTCFullYear NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setUTCFullYear NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setUTCFullYear NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
+--- setUTCMonth NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setUTCMonth NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setUTCMonth NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setUTCMonth NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
+--- setUTCDate NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setUTCDate NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setUTCDate NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setUTCDate NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
+--- setFullYear NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setFullYear NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setFullYear NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setFullYear NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
+--- setMonth NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setMonth NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setMonth NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setMonth NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
+--- setDate NaN in hour
+coerced: hour
+result: NaN
+stored: NaN
+--- setDate NaN in minute
+coerced: hour
+coerced: minute
+result: NaN
+stored: NaN
+--- setDate NaN in second
+coerced: hour
+coerced: minute
+coerced: second
+result: NaN
+stored: NaN
+--- setDate NaN in millisecond
+coerced: hour
+coerced: minute
+coerced: second
+coerced: millisecond
+result: NaN
+stored: NaN
