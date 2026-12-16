@@ -83,6 +83,9 @@ pub struct XmlData<'gc> {
 
     /// The last parse error encountered, if any.
     status: Cell<XmlStatus>,
+
+    /// The value of `loaded`, if it was set to anything but `undefined`.
+    loaded: Cell<Option<bool>>,
 }
 
 impl<'gc> Xml<'gc> {
@@ -101,6 +104,7 @@ impl<'gc> Xml<'gc> {
                 doctype: Lock::new(None),
                 id_map: Object::new_without_proto(context.gc()),
                 status: Cell::new(XmlStatus::NoError),
+                loaded: Cell::new(None),
             },
         ));
         object.set_native(gc_context, NativeObject::Xml(xml));
@@ -298,11 +302,12 @@ const PROTO_DECLS: StaticDeclarations = declare_static_properties! {
 /// [`property_decl::define_lazy_proto_properties`].
 ///
 /// TODO: In Flash Player, `contentType` and `ignoreWhite` are properties
-/// too, and `loaded` is also defined this way.
+/// too.
 const LAZY_PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "contentType" => value("application/x-www-form-urlencoded"; READ_ONLY);
     "docTypeDecl" => property(doc_type_decl; READ_ONLY);
     "ignoreWhite" => value(false);
+    "loaded" => property(loaded, set_loaded);
     "status" => property(status);
     "xmlDecl" => property(xml_decl);
 };
@@ -562,6 +567,37 @@ fn status<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let NativeObject::Xml(xml) = this.native() {
         return Ok((xml.status() as i8).into());
+    }
+
+    Ok(Value::Undefined)
+}
+
+fn loaded<'gc>(
+    _activation: &mut Activation<'_, 'gc>,
+    this: Object<'gc>,
+    _args: &[Value<'gc>],
+) -> Result<Value<'gc>, Error<'gc>> {
+    if let NativeObject::Xml(xml) = this.native()
+        && let Some(value) = xml.0.loaded.get()
+    {
+        return Ok(value.into());
+    }
+
+    Ok(Value::Undefined)
+}
+
+fn set_loaded<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    this: Object<'gc>,
+    args: &[Value<'gc>],
+) -> Result<Value<'gc>, Error<'gc>> {
+    if let NativeObject::Xml(xml) = this.native()
+        && let Some(value) = args.get(0)
+        && !matches!(value, Value::Undefined)
+    {
+        xml.0
+            .loaded
+            .set(Some(value.as_bool(activation.swf_version())));
     }
 
     Ok(Value::Undefined)
