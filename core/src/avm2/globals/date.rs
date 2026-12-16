@@ -2,184 +2,93 @@
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
+use crate::avm2::date::{
+    Date, DateField, MONTH_NAMES, WEEKDAY_NAMES, format_ampm, format_timezone, local_date,
+    parse_full_date,
+};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::DateObject;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::string::{AvmString, WStr, utils as string_utils};
-use chrono::{DateTime, Datelike, Duration, FixedOffset, LocalResult, TimeZone, Timelike, Utc};
-use num_traits::ToPrimitive;
+use crate::string::AvmString;
+use enum_map::{EnumMap, enum_map};
 use ruffle_macros::istr;
 
 pub use crate::avm2::object::date_allocator;
 
-struct DateAdjustment<'builder, 'activation_a: 'builder, 'gc: 'activation_a, T: TimeZone + 'builder>
-{
-    activation: &'builder mut Activation<'activation_a, 'gc>,
-    timezone: &'builder T,
-    year: Option<Option<f64>>,
-    month: Option<Option<f64>>,
-    day: Option<Option<f64>>,
-    hour: Option<Option<f64>>,
-    minute: Option<Option<f64>>,
-    second: Option<Option<f64>>,
-    millisecond: Option<Option<f64>>,
+enum DateAdjustment {
+    Calendar,
+    Time,
 }
 
-impl<'builder, 'activation_a, 'gc, T: TimeZone> DateAdjustment<'builder, 'activation_a, 'gc, T> {
-    fn new(
-        activation: &'builder mut Activation<'activation_a, 'gc>,
-        timezone: &'builder T,
-    ) -> Self {
-        Self {
-            activation,
-            timezone,
-            year: None,
-            month: None,
-            day: None,
-            hour: None,
-            minute: None,
-            second: None,
-            millisecond: None,
+fn apply_adjustment<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    object: DateObject<'gc>,
+    fields: EnumMap<DateField, Option<Value<'gc>>>,
+    adjustment: DateAdjustment,
+    utc: bool,
+) -> Result<Value<'gc>, Error<'gc>> {
+    // Coercion can call back into ActionScript and mutate this Date.
+    // Calendar setters also coerce extra arguments through milliseconds,
+    // even though those time fields are not used in the calculation.
+    // EnumMap iterates in DateField declaration order.
+    let mut values = EnumMap::<DateField, Option<f64>>::default();
+    for (field, arg) in fields.iter() {
+        if let Some(arg) = *arg {
+            let value = arg.coerce_to_number(activation)?;
+            if value.is_nan() {
+                object.set_date(Date::INVALID);
+                return Ok(f64::NAN.into());
+            }
+            values[field] = Some(value);
         }
     }
 
-    fn map_year(&mut self, data_fn: impl Fn(f64) -> f64) -> &mut Self {
-        if let Some(year) = self.year.flatten() {
-            self.year = Some(Some(data_fn(year)));
-        }
-        self
-    }
+    let current = object.date();
+    let year = values[DateField::Year];
+    let month = values[DateField::Month];
+    let day = values[DateField::Day];
+    let hour = values[DateField::Hour];
+    let minute = values[DateField::Minute];
+    let second = values[DateField::Second];
+    let millisecond = values[DateField::Millisecond];
+    let offset = if utc {
+        0.0
+    } else {
+        f64::from(activation.context.locale.get_timezone().local_minus_utc()) * 1000.0
+    };
+    let base = if current.is_valid() {
+        Date::from_millis_unclipped(current.time() + offset)
+    } else if year.is_some() {
+        Date::EPOCH
+    } else {
+        return Ok(f64::NAN.into());
+    };
 
-    fn year(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.year = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn month(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.month = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn day(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.day = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn hour(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.hour = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn minute(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.minute = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn second(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.second = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn millisecond(&mut self, value: Option<Value<'gc>>) -> Result<&mut Self, Error<'gc>> {
-        self.millisecond = match value {
-            Some(value) => Some(Some(value.coerce_to_number(self.activation)?)),
-            None => None,
-        };
-        Ok(self)
-    }
-
-    fn check_value(
-        &self,
-        specified: Option<Option<f64>>,
-        current: impl ToPrimitive,
-    ) -> Option<i64> {
-        match specified {
-            Some(Some(value)) if value.is_finite() => Some(value as i64),
-            Some(_) => None,
-            None => current.to_i64(),
-        }
-    }
-
-    fn check_mapped_value(
-        &self,
-        specified: Option<Option<f64>>,
-        map: impl FnOnce(i64) -> i64,
-        current: impl ToPrimitive,
-    ) -> Option<i64> {
-        match specified {
-            Some(Some(value)) if value.is_finite() => Some(map(value as i64)),
-            Some(_) => None,
-            None => current.to_i64(),
-        }
-    }
-
-    fn calculate(&mut self, current: DateTime<T>) -> Option<DateTime<Utc>> {
-        let month_rem = self
-            .month
-            .flatten()
-            .map(|v| v as i64)
-            .unwrap_or_default()
-            .div_euclid(12);
-        let month = self.check_mapped_value(self.month, |v| v.rem_euclid(12), current.month0())?;
-        let year = self
-            .check_value(self.year, current.year())?
-            .wrapping_add(month_rem) as i32;
-        let day = self.check_value(self.day, current.day())?;
-        let hour = self.check_value(self.hour, current.hour())?;
-        let minute = self.check_value(self.minute, current.minute())?;
-        let second = self.check_value(self.second, current.second())?;
-        let millisecond = self.check_value(self.millisecond, current.timestamp_subsec_millis())?;
-
-        let duration = Duration::try_days(day.checked_sub(1)?)?
-            .checked_add(&Duration::try_hours(hour)?)?
-            .checked_add(&Duration::try_minutes(minute)?)?
-            .checked_add(&Duration::try_seconds(second)?)?
-            .checked_add(&Duration::try_milliseconds(millisecond)?)?;
-
-        if let LocalResult::Single(Some(result)) = current
-            .timezone()
-            .with_ymd_and_hms(year, (month + 1) as u32, 1, 0, 0, 0)
-            .map(|date| date.checked_add_signed(duration))
-        {
-            Some(result.with_timezone(&Utc))
-        } else {
-            None
-        }
-    }
-
-    fn apply(&mut self, object: DateObject<'gc>) -> f64 {
-        let date = if let Some(current) = object.date_time().map(|v| v.with_timezone(self.timezone))
-        {
-            self.calculate(current)
-        } else {
-            None
-        };
-        object.set_date_time(date);
-        if let Some(date) = date {
-            date.timestamp_millis() as f64
-        } else {
-            f64::NAN
-        }
-    }
+    let (day, time) = if matches!(adjustment, DateAdjustment::Calendar) {
+        // The raw time within the day preserves the timestamp at hour rounding boundaries.
+        (
+            Date::make_day(
+                year.unwrap_or_else(|| f64::from(base.year())),
+                month.unwrap_or_else(|| f64::from(base.month())),
+                day.unwrap_or_else(|| f64::from(base.date())),
+            ),
+            base.time_within_day(),
+        )
+    } else {
+        (
+            base.day(),
+            Date::make_time(
+                hour.unwrap_or_else(|| f64::from(base.hours())),
+                minute.unwrap_or_else(|| f64::from(base.minutes())),
+                second.unwrap_or_else(|| f64::from(base.seconds())),
+                millisecond.unwrap_or_else(|| f64::from(base.milliseconds())),
+            ),
+        )
+    };
+    let result = Date::from_millis_unclipped(Date::make_date(day, time).time() - offset).clip();
+    object.set_date(result);
+    Ok(result.time().into())
 }
 
 pub fn init_custom_prototype<'gc>(
@@ -210,41 +119,55 @@ pub fn init<'gc>(
     let timestamp = args.get_optional(0).unwrap_or(Value::Undefined);
     if !matches!(timestamp, Value::Undefined) {
         if args.len() > 1 {
+            let mut year = args.get_value(0).coerce_to_number(activation)?;
+            let month = args.get_value(1).coerce_to_number(activation)?;
+            let day = args
+                .get_optional(2)
+                .unwrap_or(Value::Integer(1))
+                .coerce_to_number(activation)?;
+            let hour = args
+                .get_optional(3)
+                .unwrap_or(Value::Integer(0))
+                .coerce_to_number(activation)?;
+            let minute = args
+                .get_optional(4)
+                .unwrap_or(Value::Integer(0))
+                .coerce_to_number(activation)?;
+            let second = args
+                .get_optional(5)
+                .unwrap_or(Value::Integer(0))
+                .coerce_to_number(activation)?;
+            let millisecond = args
+                .get_optional(6)
+                .unwrap_or(Value::Integer(0))
+                .coerce_to_number(activation)?;
+
+            if year < 100.0 {
+                year += 1900.0;
+            }
+
+            let local_date = Date::make_date(
+                Date::make_day(year, month, day),
+                Date::make_time(hour, minute, second, millisecond),
+            );
+
             let timezone = activation.context.locale.get_timezone();
+            let date = Date::from_millis_unclipped(
+                local_date.time() - f64::from(timezone.local_minus_utc()) * 1000.0,
+            );
 
-            // We need a starting value to adjust from.
-            this.set_date_time(Some(
-                timezone
-                    .with_ymd_and_hms(0, 1, 1, 0, 0, 0)
-                    .single()
-                    .expect("Found ambiguous epoch time when constructing Date")
-                    .into(),
-            ));
-
-            DateAdjustment::new(activation, &timezone)
-                .year(args.get_optional(0))?
-                .month(args.get_optional(1))?
-                .day(args.get_optional(2))?
-                .hour(args.get_optional(3))?
-                .minute(args.get_optional(4))?
-                .second(args.get_optional(5))?
-                .millisecond(args.get_optional(6))?
-                .map_year(|year| if year < 100.0 { year + 1900.0 } else { year })
-                .apply(this);
+            this.set_date(date);
         } else {
             let timestamp = if let Value::String(date_str) = timestamp {
                 parse_full_date(activation, date_str).unwrap_or(f64::NAN)
             } else {
                 timestamp.coerce_to_number(activation)?
             };
-            if timestamp.is_finite()
-                && let LocalResult::Single(time) = Utc.timestamp_millis_opt(timestamp as i64)
-            {
-                this.set_date_time(Some(time))
-            }
+            this.set_date(Date::from_millis_unclipped(timestamp).clip());
         }
     } else {
-        this.set_date_time(Some(activation.context.locale.get_current_date_time()))
+        let now = activation.context.locale.get_current_date_time();
+        this.set_date(Date::from_millis_unclipped(now.timestamp_millis() as f64));
     }
 
     Ok(Value::Undefined)
@@ -268,11 +191,7 @@ pub fn get_time<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.timestamp_millis() as f64).into())
-    } else {
-        Ok(f64::NAN.into())
-    }
+    Ok(this.date().time().into())
 }
 
 /// Implements `setTime` method.
@@ -285,17 +204,9 @@ pub fn _set_time<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    let new_time = args.get_f64(0);
-
-    if new_time.is_finite()
-        && let LocalResult::Single(time) = Utc.timestamp_millis_opt(new_time as i64)
-    {
-        this.set_date_time(Some(time));
-        Ok((time.timestamp_millis() as f64).into())
-    } else {
-        this.set_date_time(None);
-        Ok(f64::NAN.into())
-    }
+    let new_date = Date::from_millis_unclipped(args.get_f64(0)).clip();
+    this.set_date(new_date);
+    Ok(new_date.time().into())
 }
 
 /// Implements the `getMilliseconds` method.
@@ -308,11 +219,10 @@ pub fn get_milliseconds<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.timestamp_subsec_millis() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.milliseconds() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -324,15 +234,13 @@ pub fn _set_milliseconds<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .millisecond(args.get_optional(0))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Millisecond => args.get_optional(0),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, false)
 }
 
 /// Implements the `getSeconds` method.
@@ -345,11 +253,10 @@ pub fn get_seconds<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.second() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.seconds() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -361,16 +268,14 @@ pub fn _set_seconds<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .second(args.get_optional(0))?
-        .millisecond(args.get_optional(1))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Second => args.get_optional(0),
+        DateField::Millisecond => args.get_optional(1),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, false)
 }
 
 /// Implements `getMinutes` method.
@@ -383,11 +288,10 @@ pub fn get_minutes<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.minute() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.minutes() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -399,17 +303,15 @@ pub fn _set_minutes<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .minute(args.get_optional(0))?
-        .second(args.get_optional(1))?
-        .millisecond(args.get_optional(2))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Minute => args.get_optional(0),
+        DateField::Second => args.get_optional(1),
+        DateField::Millisecond => args.get_optional(2),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, false)
 }
 
 /// Implements the `getHours` method.
@@ -422,11 +324,10 @@ pub fn get_hours<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.hour() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.hours() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -438,18 +339,16 @@ pub fn _set_hours<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .hour(args.get_optional(0))?
-        .minute(args.get_optional(1))?
-        .second(args.get_optional(2))?
-        .millisecond(args.get_optional(3))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Hour => args.get_optional(0),
+        DateField::Minute => args.get_optional(1),
+        DateField::Second => args.get_optional(2),
+        DateField::Millisecond => args.get_optional(3),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, false)
 }
 
 /// Implements `getDate` method.
@@ -462,11 +361,10 @@ pub fn get_date<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.day() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.date() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -478,15 +376,20 @@ pub fn _set_date<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Day => args.get_optional(0),
 
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .day(args.get_optional(0))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(1),
+        DateField::Minute => args.get_optional(2),
+        DateField::Second => args.get_optional(3),
+        DateField::Millisecond => args.get_optional(4),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, false)
 }
 
 /// Implements the `getMonth` method.
@@ -499,11 +402,10 @@ pub fn get_month<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.month0() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.month() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -515,16 +417,21 @@ pub fn _set_month<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Month => args.get_optional(0),
+        DateField::Day => args.get_optional(1),
 
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .month(args.get_optional(0))?
-        .day(args.get_optional(1))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(2),
+        DateField::Minute => args.get_optional(3),
+        DateField::Second => args.get_optional(4),
+        DateField::Millisecond => args.get_optional(5),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, false)
 }
 
 /// Implements the `getFullYear` method.
@@ -537,10 +444,9 @@ pub fn get_full_year<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
         Ok((date.year() as f64).into())
     } else {
         Ok(f64::NAN.into())
@@ -553,26 +459,21 @@ pub fn _set_full_year<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Year => args.get_optional(0),
+        DateField::Month => args.get_optional(1),
+        DateField::Day => args.get_optional(2),
 
-    let this = this.as_date_object().unwrap();
-
-    let timezone = activation.context.locale.get_timezone();
-    if this.date_time().is_none() {
-        this.set_date_time(Some(
-            timezone
-                .with_ymd_and_hms(0, 1, 1, 0, 0, 0)
-                .single()
-                .expect("Found ambiguous epoch time when constructing Date")
-                .into(),
-        ));
-    }
-    let timestamp = DateAdjustment::new(activation, &timezone)
-        .year(args.get_optional(0))?
-        .month(args.get_optional(1))?
-        .day(args.get_optional(2))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(3),
+        DateField::Minute => args.get_optional(4),
+        DateField::Second => args.get_optional(5),
+        DateField::Millisecond => args.get_optional(6),
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, false)
 }
 
 /// Implements the `getDay` method.
@@ -585,11 +486,10 @@ pub fn get_day<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok((date.weekday().num_days_from_sunday() as f64).into())
+    let date = local_date(this.date(), activation.context.locale.get_timezone());
+
+    if date.is_valid() {
+        Ok((date.week_day() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -605,8 +505,10 @@ pub fn get_utc_milliseconds<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.timestamp_subsec_millis() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.milliseconds() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -618,14 +520,13 @@ pub fn _set_utc_milliseconds<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .millisecond(args.get_optional(0))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Millisecond => args.get_optional(0),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, true)
 }
 
 /// Implements the `getUTCSeconds` method.
@@ -638,8 +539,10 @@ pub fn get_utc_seconds<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.second() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.seconds() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -651,15 +554,14 @@ pub fn _set_utc_seconds<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .second(args.get_optional(0))?
-        .millisecond(args.get_optional(1))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Second => args.get_optional(0),
+        DateField::Millisecond => args.get_optional(1),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, true)
 }
 
 /// Implements the `getUTCMinutes` method.
@@ -672,8 +574,10 @@ pub fn get_utc_minutes<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.minute() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.minutes() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -685,16 +589,15 @@ pub fn _set_utc_minutes<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .minute(args.get_optional(0))?
-        .second(args.get_optional(1))?
-        .millisecond(args.get_optional(2))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Minute => args.get_optional(0),
+        DateField::Second => args.get_optional(1),
+        DateField::Millisecond => args.get_optional(2),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, true)
 }
 
 /// Implements the `getUTCHours` method.
@@ -707,8 +610,10 @@ pub fn get_utc_hours<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.hour() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.hours() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -720,17 +625,16 @@ pub fn _set_utc_hours<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
-
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .hour(args.get_optional(0))?
-        .minute(args.get_optional(1))?
-        .second(args.get_optional(2))?
-        .millisecond(args.get_optional(3))?
-        .apply(this);
-    Ok(timestamp.into())
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Only these arguments are used; extra arguments are ignored.
+        DateField::Hour => args.get_optional(0),
+        DateField::Minute => args.get_optional(1),
+        DateField::Second => args.get_optional(2),
+        DateField::Millisecond => args.get_optional(3),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Time, true)
 }
 
 /// Implements the `getUTCDate` method.
@@ -743,8 +647,10 @@ pub fn get_utc_date<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.day() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.date() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -756,14 +662,20 @@ pub fn _set_utc_date<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Day => args.get_optional(0),
 
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .day(args.get_optional(0))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(1),
+        DateField::Minute => args.get_optional(2),
+        DateField::Second => args.get_optional(3),
+        DateField::Millisecond => args.get_optional(4),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, true)
 }
 
 /// Implements the `getUTCMonth` method.
@@ -776,8 +688,10 @@ pub fn get_utc_month<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.month0() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.month() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -789,15 +703,21 @@ pub fn _set_utc_month<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Month => args.get_optional(0),
+        DateField::Day => args.get_optional(1),
 
-    let this = this.as_date_object().unwrap();
-
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .month(args.get_optional(0))?
-        .day(args.get_optional(1))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(2),
+        DateField::Minute => args.get_optional(3),
+        DateField::Second => args.get_optional(4),
+        DateField::Millisecond => args.get_optional(5),
+        _ => None,
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, true)
 }
 
 /// Implements the `getUTCFullYear` method.
@@ -810,7 +730,9 @@ pub fn get_utc_full_year<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
+    let date = this.date();
+
+    if date.is_valid() {
         Ok((date.year() as f64).into())
     } else {
         Ok(f64::NAN.into())
@@ -823,23 +745,21 @@ pub fn _set_utc_full_year<'gc>(
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_date_object().unwrap();
+    let fields = enum_map! {
+        // Values used to change the date.
+        DateField::Year => args.get_optional(0),
+        DateField::Month => args.get_optional(1),
+        DateField::Day => args.get_optional(2),
 
-    let this = this.as_date_object().unwrap();
-
-    if this.date_time().is_none() {
-        this.set_date_time(Some(
-            Utc.with_ymd_and_hms(0, 1, 1, 0, 0, 0)
-                .single()
-                .expect("Found ambiguous epoch time when constructing Date"),
-        ));
-    }
-    let timestamp = DateAdjustment::new(activation, &Utc)
-        .year(args.get_optional(0))?
-        .month(args.get_optional(1))?
-        .day(args.get_optional(2))?
-        .apply(this);
-    Ok(timestamp.into())
+        // Extra arguments coerced to match Flash's behavior,
+        // but not used to change the date.
+        DateField::Hour => args.get_optional(3),
+        DateField::Minute => args.get_optional(4),
+        DateField::Second => args.get_optional(5),
+        DateField::Millisecond => args.get_optional(6),
+    };
+    apply_adjustment(activation, this, fields, DateAdjustment::Calendar, true)
 }
 
 /// Implements the `getUTCDay` method.
@@ -852,8 +772,10 @@ pub fn get_utc_day<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this.date_time() {
-        Ok((date.weekday().num_days_from_sunday() as f64).into())
+    let date = this.date();
+
+    if date.is_valid() {
+        Ok((date.week_day() as f64).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -869,12 +791,10 @@ pub fn get_timezone_offset<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        let offset = date.offset().utc_minus_local() as f64;
-        Ok((offset / 60.0).into())
+    if this.date().is_valid() {
+        let timezone = activation.context.locale.get_timezone();
+        let offset = f64::from(timezone.utc_minus_local()) / 60.0;
+        Ok(offset.into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -886,35 +806,24 @@ pub fn utc<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let year = args.get_value(0);
-    let month = args.get_value(1);
-    let day = args.get_value(2);
-    let hour = args.get_value(3);
-    let minute = args.get_value(4);
-    let second = args.get_value(5);
-    let millisecond = args.get_value(6);
+    let mut year = args.get_value(0).coerce_to_number(activation)?;
+    let month = args.get_value(1).coerce_to_number(activation)?;
+    let day = args.get_value(2).coerce_to_number(activation)?;
+    let hour = args.get_value(3).coerce_to_number(activation)?;
+    let minute = args.get_value(4).coerce_to_number(activation)?;
+    let second = args.get_value(5).coerce_to_number(activation)?;
+    let millisecond = args.get_value(6).coerce_to_number(activation)?;
 
-    let date = DateAdjustment::new(activation, &Utc)
-        .year(Some(year))?
-        .month(Some(month))?
-        .day(Some(day))?
-        .hour(Some(hour))?
-        .minute(Some(minute))?
-        .second(Some(second))?
-        .millisecond(Some(millisecond))?
-        .map_year(|year| if year < 100.0 { year + 1900.0 } else { year })
-        .calculate(
-            Utc.with_ymd_and_hms(0, 1, 1, 0, 0, 0)
-                .single()
-                .expect("Found ambiguous UTC time conversions"),
-        );
-    let millis = if let Some(date) = date {
-        date.timestamp_millis() as f64
-    } else {
-        f64::NAN
-    };
+    if year < 100.0 {
+        year += 1900.0;
+    }
 
-    Ok(millis.into())
+    let date = Date::make_date(
+        Date::make_day(year, month, day),
+        Date::make_time(hour, minute, second, millisecond),
+    );
+
+    Ok(date.time().into())
 }
 
 /// Implements the `toString` method.
@@ -924,21 +833,28 @@ pub fn to_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(
-            activation.gc(),
-            date.format("%a %b %-d %T GMT%z %-Y").to_string(),
-        )
-        .into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
+
+    let timezone = activation.context.locale.get_timezone();
+    let local = local_date(date, timezone);
+    let value = format!(
+        "{} {} {} {:02}:{:02}:{:02} GMT{} {}",
+        WEEKDAY_NAMES[local.week_day() as usize],
+        MONTH_NAMES[local.month() as usize],
+        local.date(),
+        local.hours(),
+        local.minutes(),
+        local.seconds(),
+        format_timezone(timezone),
+        local.year(),
+    );
+
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `toUTCString` method.
@@ -948,18 +864,25 @@ pub fn to_utc_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this.date_time() {
-        Ok(AvmString::new_utf8(
-            activation.gc(),
-            date.format("%a %b %-d %T %-Y UTC").to_string(),
-        )
-        .into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
+
+    let value = format!(
+        "{} {} {} {:02}:{:02}:{:02} {} UTC",
+        WEEKDAY_NAMES[date.week_day() as usize],
+        MONTH_NAMES[date.month() as usize],
+        date.date(),
+        date.hours(),
+        date.minutes(),
+        date.seconds(),
+        date.year(),
+    );
+
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `toLocaleString` method.
@@ -969,21 +892,27 @@ pub fn to_locale_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(
-            activation.gc(),
-            date.format("%a %b %-d %-Y %T %p").to_string(),
-        )
-        .into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
+
+    let local = local_date(date, activation.context.locale.get_timezone());
+    let value = format!(
+        "{} {} {} {} {:02}:{:02}:{:02} {}",
+        WEEKDAY_NAMES[local.week_day() as usize],
+        MONTH_NAMES[local.month() as usize],
+        local.date(),
+        local.year(),
+        local.hours(),
+        local.minutes(),
+        local.seconds(),
+        format_ampm(local.hours()),
+    );
+
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `toTimeString` method.
@@ -993,17 +922,24 @@ pub fn to_time_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(activation.gc(), date.format("%T GMT%z").to_string()).into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
+
+    let timezone = activation.context.locale.get_timezone();
+    let local = local_date(date, timezone);
+    let value = format!(
+        "{:02}:{:02}:{:02} GMT{}",
+        local.hours(),
+        local.minutes(),
+        local.seconds(),
+        format_timezone(timezone),
+    );
+
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `toLocaleTimeString` method.
@@ -1013,17 +949,23 @@ pub fn to_locale_time_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(activation.gc(), date.format("%T %p").to_string()).into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
+
+    let local = local_date(date, activation.context.locale.get_timezone());
+    let value = format!(
+        "{:02}:{:02}:{:02} {}",
+        local.hours(),
+        local.minutes(),
+        local.seconds(),
+        format_ampm(local.hours()),
+    );
+
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `toDateString` & `toLocaleDateString` method.
@@ -1033,235 +975,23 @@ pub fn to_date_string<'gc>(
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
-
     let this = this.as_date_object().unwrap();
+    let date = this.date();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(activation.gc(), date.format("%a %b %-d %-Y").to_string()).into())
-    } else {
-        Ok(istr!("Invalid Date").into())
+    if !date.is_valid() {
+        return Ok(istr!("Invalid Date").into());
     }
-}
 
-/// Parse a date, in any of the three formats: YYYY/MM/DD, MM/DD/YYYY, Mon/DD/YYYY.
-/// The output will always be: (year, month, day), or None if format is invalid.
-fn parse_date(item: &WStr) -> Option<(u32, u32, u32)> {
-    let mut iter = item.split(b'/');
-    let first = iter.next()?;
-    let parsed = if first.len() == 4 {
-        // If the first item in this date is 4 characters long, we parse as YYYY/MM/DD
-        let month = iter.next()?;
-        if month.len() != 2 {
-            return None;
-        }
-        let day = iter.next()?;
-        if day.len() != 2 {
-            return None;
-        }
-        (
-            first.parse::<u32>().ok()?,
-            month.parse::<u32>().ok()?.checked_sub(1)?,
-            day.parse::<u32>().ok()?,
-        )
-    } else if first.len() == 2 {
-        // If the first item in this date is 2 characters long, we parse as MM/DD/YYYY
-        let day = iter.next()?;
-        if day.len() != 2 {
-            return None;
-        }
-        let year = iter.next()?;
-        if year.len() != 4 {
-            return None;
-        }
-        (
-            year.parse::<u32>().ok()?,
-            first.parse::<u32>().ok()?.checked_sub(1)?,
-            day.parse::<u32>().ok()?,
-        )
-    } else if first.len() == 3 {
-        // If the first item in this date is 3 characters long, we parse as Mon/DD/YYYY
+    let local = local_date(date, activation.context.locale.get_timezone());
+    let value = format!(
+        "{} {} {} {}",
+        WEEKDAY_NAMES[local.week_day() as usize],
+        MONTH_NAMES[local.month() as usize],
+        local.date(),
+        local.year(),
+    );
 
-        // First lets parse the Month
-        let month = parse_mon(first)?;
-        let day = iter.next()?;
-        if day.len() != 2 {
-            return None;
-        }
-        let year = iter.next()?;
-        if year.len() != 4 {
-            return None;
-        }
-        (
-            year.parse::<u32>().ok()?,
-            month as u32,
-            day.parse::<u32>().ok()?,
-        )
-    } else {
-        return None;
-    };
-    if iter.next().is_some() {
-        // the iterator should have been empty
-        return None;
-    }
-    Some(parsed)
-}
-
-/// Convert a month abbreviation to a number.
-fn parse_mon(item: &WStr) -> Option<usize> {
-    const MONTHS: [&[u8]; 12] = [
-        b"Jan", b"Feb", b"Mar", b"Apr", b"May", b"Jun", b"Jul", b"Aug", b"Sep", b"Oct", b"Nov",
-        b"Dec",
-    ];
-    MONTHS.iter().position(|&x| x == item)
-}
-
-/// Parses HH:MM:SS. The output is always (hours, minutes, seconds), or None if format was invalid.
-fn parse_hms(item: &WStr) -> Option<(u32, u32, u32)> {
-    let mut iter = item.split(b':');
-    let hours = iter.next()?;
-    if hours.len() != 2 {
-        return None;
-    }
-    let minutes = iter.next()?;
-    if minutes.len() != 2 {
-        return None;
-    }
-    let seconds = iter.next()?;
-    if seconds.len() != 2 {
-        return None;
-    }
-    if iter.next().is_some() {
-        // the iterator should have been empty
-        return None;
-    }
-    Some((
-        hours.parse::<u32>().ok()?,
-        minutes.parse::<u32>().ok()?,
-        seconds.parse::<u32>().ok()?,
-    ))
-}
-
-pub fn parse_full_date<'gc>(
-    activation: &mut Activation<'_, 'gc>,
-    date: AvmString<'gc>,
-) -> Option<f64> {
-    const DAYS: [&[u8]; 7] = [b"Sun", b"Mon", b"Tue", b"Wed", b"Thu", b"Fri", b"Sat"];
-
-    let timezone = activation.context.locale.get_timezone();
-    let mut final_time = DateAdjustment::new(activation, &timezone);
-    let mut new_timezone = None;
-    // The Date parser is flash is super flexible, so we need to go through each item individually and parse it to match Flash.
-    // NOTE: DateTime::parse_from_str is not flexible enough for this, so we need to parse manually.
-    for item in date
-        .split(string_utils::swf_is_whitespace)
-        .filter(|s| !s.is_empty())
-    {
-        if let Some((year, month, day)) = parse_date(item) {
-            // Parse YYYY/MM/DD, MM/DD/YYYY, Mon/DD/YYYY
-
-            // First we check if the fields we are going to set have already been set, if they are, we return NaN.
-            // The same logic applies for all other if/else branches.
-            if final_time.year.is_some() || final_time.month.is_some() || final_time.day.is_some() {
-                return None;
-            }
-            final_time.year = Some(Some(year as f64));
-            final_time.month = Some(Some(month as f64));
-            final_time.day = Some(Some(day as f64));
-        } else if let Some((hours, minutes, seconds)) = parse_hms(item) {
-            // Parse HH:MM:SS
-
-            if final_time.hour.is_some()
-                || final_time.minute.is_some()
-                || final_time.second.is_some()
-            {
-                return None;
-            }
-            final_time.hour = Some(Some(hours as f64));
-            final_time.minute = Some(Some(minutes as f64));
-            final_time.second = Some(Some(seconds as f64));
-        } else if DAYS.iter().any(|&d| d == item) {
-            // Parse abbreviated weekname (Sun, Mon, etc...)
-            // DO NOTHING
-        } else if let Some(month) = parse_mon(item) {
-            // Parse abbreviated month name (Jan, Feb, etc...)
-            final_time.month = Some(Some(month as f64));
-        } else if item.starts_with(WStr::from_units(b"GMT"))
-            || item.starts_with(WStr::from_units(b"UTC"))
-        {
-            // Parse GMT-HHMM/GMT+HHMM or UTC-HHMM/UTC+HHMM
-            // Also handle standalone GMT/UTC (means UTC+0000)
-
-            if new_timezone.is_some() {
-                return None;
-            }
-
-            if item == b"GMT" || item == b"UTC" {
-                new_timezone = Some(FixedOffset::east_opt(0).expect("UTC offset should be valid"));
-            } else if item.len() == 8 {
-                let (other, tzn) = item.split_at(4);
-                if tzn.len() != 4 {
-                    return None;
-                }
-                let (hours, minutes) = tzn.split_at(2);
-                let hours = hours.parse::<u32>().ok()?;
-                let minutes = minutes.parse::<u32>().ok()?;
-                let sign = other.at(3);
-                // NOTE: In real flash, invalid (out of bounds) timezones were allowed, but there isn't a way to construct these using FixedOffset.
-                // Since it is insanely rare to ever parse a date with an invalid timezone, for now we just return an error.
-                new_timezone = Some(if sign == b'-' as u16 {
-                    FixedOffset::west_opt(((hours * 60 * 60) + minutes * 60) as i32)?
-                } else if sign == b'+' as u16 {
-                    FixedOffset::east_opt(((hours * 60 * 60) + minutes * 60) as i32)?
-                } else {
-                    return None;
-                });
-            } else {
-                return None;
-            }
-        } else if let Ok(mut num) = item.parse::<u32>() {
-            // Parse either a day or a year
-
-            // If the number is greater than 70, lets parse as a year
-            if num >= 70 {
-                if final_time.year.is_some() {
-                    return None;
-                }
-                // If the number is less than 100, we add 1900 to it.
-                if num < 100 {
-                    num += 1900;
-                }
-                final_time.year = Some(Some(num as f64));
-            // Otherwise, lets parse as a day
-            } else {
-                if final_time.day.is_some() {
-                    return None;
-                }
-                final_time.day = Some(Some(num as f64))
-            }
-        } else {
-            return None;
-        }
-    }
-    // It is required that year, month, and day all have data.
-    if final_time.year.is_none() || final_time.month.is_none() || final_time.day.is_none() {
-        return None;
-    }
-    if let Some(timestamp) = final_time.calculate(
-        new_timezone
-            .unwrap_or(timezone)
-            .with_ymd_and_hms(0, 1, 1, 0, 0, 0)
-            .single()
-            .expect(
-                "Found ambiguous starting time when converting parsed dates into local timezone",
-            ),
-    ) {
-        Some(timestamp.timestamp_millis() as f64)
-    } else {
-        None
-    }
+    Ok(AvmString::new_utf8(activation.gc(), value).into())
 }
 
 /// Implements the `parse` class method.

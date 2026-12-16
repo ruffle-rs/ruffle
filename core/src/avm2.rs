@@ -39,6 +39,7 @@ mod array;
 pub mod bytearray;
 mod call_stack;
 mod class;
+pub mod date;
 mod domain;
 mod dynamic_map;
 mod e4x;
