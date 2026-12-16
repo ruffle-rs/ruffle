@@ -1,0 +1,16 @@
+// Test() constructor start
+// play()
+isPlaying: false
+// stop()
+isPlaying: false
+// Test() constructor end
+// Test() frame1 start
+// play()
+isPlaying: false
+// stop()
+isPlaying: false
+// play()
+isPlaying: false
+// gotoAndPlay(1)
+isPlaying: false
+// Test() frame1 end
