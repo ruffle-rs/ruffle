@@ -7,7 +7,10 @@ use std::ptr;
 use std::rc::Rc;
 
 use crate::decoder::VideoDecoder;
-use crate::decoder::openh264_sys::{self, ISVCDecoder, OpenH264, videoFormatI420};
+use crate::decoder::openh264_sys::{
+    self, ISVCDecoder, OpenH264, SBufferInfo, SDecodingParam, SVideoProperty, VIDEO_BITSTREAM_AVC,
+    videoFormatI420,
+};
 
 use ruffle_render::bitmap::BitmapFormat;
 use ruffle_video::error::Error;
@@ -224,8 +227,13 @@ impl H264Decoder {
 
             let decoder_vtbl = (*decoder).as_ref().unwrap();
 
-            let mut dec_param: openh264_sys::SDecodingParam = std::mem::zeroed();
-            dec_param.sVideoProperty.eVideoBsType = openh264_sys::VIDEO_BITSTREAM_AVC;
+            let dec_param = SDecodingParam {
+                sVideoProperty: SVideoProperty {
+                    eVideoBsType: VIDEO_BITSTREAM_AVC,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
 
             (decoder_vtbl.Initialize.unwrap())(decoder, &dec_param);
 
@@ -299,14 +307,14 @@ impl VideoDecoder for H264Decoder {
 
             //output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = SBufferInfo::default();
 
             let _ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(
                 self.decoder,
                 buffer.as_mut_ptr(),
                 buffer.len() as c_int,
                 output.as_mut_ptr(),
-                &mut dest_buf_info as *mut openh264_sys::SBufferInfo,
+                &mut dest_buf_info as *mut SBufferInfo,
             );
         }
         Ok(())
@@ -359,14 +367,14 @@ impl VideoDecoder for H264Decoder {
 
             // output: [0~2] for Y,U,V buffer
             let mut output = [ptr::null_mut() as *mut c_uchar; 3];
-            let mut dest_buf_info: openh264_sys::SBufferInfo = std::mem::zeroed();
+            let mut dest_buf_info = SBufferInfo::default();
 
             let ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(
                 self.decoder,
                 buffer.as_mut_ptr(),
                 buffer.len() as c_int,
                 output.as_mut_ptr(),
-                &mut dest_buf_info as *mut openh264_sys::SBufferInfo,
+                &mut dest_buf_info as *mut SBufferInfo,
             );
 
             if ret != 0 {

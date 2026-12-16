@@ -143,7 +143,7 @@ pub type SliceInfo = SliceInformation;
 pub type PSliceInfo = *mut SliceInformation;
 #[doc = " @brief thresholds of the initial, maximal and minimal rate"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct SRateThresholds {
     #[doc = "< frame width"]
     pub iWidth: ::std::os::raw::c_int,
@@ -166,7 +166,7 @@ pub struct SRateThresholds {
 pub type PRateThresholds = *mut SRateThresholds;
 #[doc = " @brief  Structure for decoder memery"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct TagSysMemBuffer {
     #[doc = "< width of decoded pic for display"]
     pub iWidth: ::std::os::raw::c_int,
@@ -199,11 +199,29 @@ pub union TagBufferInfo__bindgen_ty_1 {
     #[doc = "<  memory info for one picture"]
     pub sSystemBuffer: SSysMEMBuffer,
 }
+impl Default for TagBufferInfo__bindgen_ty_1 {
+    fn default() -> Self {
+        let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
+        unsafe {
+            ::std::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+            s.assume_init()
+        }
+    }
+}
+impl Default for TagBufferInfo {
+    fn default() -> Self {
+        let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
+        unsafe {
+            ::std::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+            s.assume_init()
+        }
+    }
+}
 #[doc = " @brief  Buffer info"]
 pub type SBufferInfo = TagBufferInfo;
 #[doc = " @brief Struct of OpenH264 version\n/\n///\n/// E.g. SDK version is 1.2.0.0, major version number is 1, minor version number is 2, and revision number is 0."]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct _tagVersion {
     #[doc = "< The major version number"]
     pub uMajor: ::std::os::raw::c_uint,
@@ -377,7 +395,7 @@ pub const LTR_MARKING_FAILED: KEY_FRAME_REQUEST_TYPE = 5;
 pub type KEY_FRAME_REQUEST_TYPE = ::std::os::raw::c_uint;
 #[doc = " @brief Structure for LTR recover request"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct SLTRRecoverRequest {
     #[doc = "< IDR request or LTR recovery request"]
     pub uiFeedbackType: ::std::os::raw::c_uint,
@@ -390,7 +408,7 @@ pub struct SLTRRecoverRequest {
 }
 #[doc = " @brief Structure for LTR marking feedback"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct SLTRMarkingFeedback {
     #[doc = "< mark failed or successful"]
     pub uiFeedbackType: ::std::os::raw::c_uint,
@@ -402,7 +420,7 @@ pub struct SLTRMarkingFeedback {
 }
 #[doc = " @brief Structure for LTR configuration"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct SLTRConfig {
     #[doc = "< 1: on, 0: off"]
     pub bEnableLongTermReference: bool,
@@ -752,6 +770,15 @@ pub struct SVideoProperty {
     #[doc = "< video stream type (AVC/SVC)"]
     pub eVideoBsType: VIDEO_BITSTREAM_TYPE,
 }
+impl Default for SVideoProperty {
+    fn default() -> Self {
+        let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
+        unsafe {
+            ::std::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+            s.assume_init()
+        }
+    }
+}
 #[doc = " @brief SVC Decoding Parameters, reserved here and potential applicable in the future"]
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -768,6 +795,15 @@ pub struct TagSVCDecodingParam {
     pub bParseOnly: bool,
     #[doc = "< video stream property"]
     pub sVideoProperty: SVideoProperty,
+}
+impl Default for TagSVCDecodingParam {
+    fn default() -> Self {
+        let mut s = ::std::mem::MaybeUninit::<Self>::uninit();
+        unsafe {
+            ::std::ptr::write_bytes(s.as_mut_ptr(), 0, 1);
+            s.assume_init()
+        }
+    }
 }
 #[doc = " @brief SVC Decoding Parameters, reserved here and potential applicable in the future"]
 pub type SDecodingParam = TagSVCDecodingParam;
@@ -873,7 +909,7 @@ pub struct TagLevelInfo {
 pub type SLevelInfo = TagLevelInfo;
 #[doc = " @brief Structure for dilivery status"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct TagDeliveryStatus {
     #[doc = "< 0: the previous frame isn't delivered,1: the previous frame is delivered"]
     pub bDeliveryFlag: bool,
@@ -886,7 +922,7 @@ pub struct TagDeliveryStatus {
 pub type SDeliveryStatus = TagDeliveryStatus;
 #[doc = " @brief The capability of decoder, for SDP negotiation"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct TagDecoderCapability {
     #[doc = "< profile_idc"]
     pub iProfileIdc: ::std::os::raw::c_int,
@@ -972,7 +1008,7 @@ pub struct TagVideoEncoderStatistics {
 pub type SEncoderStatistics = TagVideoEncoderStatistics;
 #[doc = " @brief  Structure for decoder statistics"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct TagVideoDecoderStatistics {
     #[doc = "< the width of encode/decode frame"]
     pub uiWidth: ::std::os::raw::c_uint,
@@ -1031,7 +1067,7 @@ pub struct TagVideoDecoderStatistics {
 pub type SDecoderStatistics = TagVideoDecoderStatistics;
 #[doc = " @brief Structure for sample aspect ratio (SAR) info in VUI"]
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct TagVuiSarInfo {
     #[doc = "< SAR width"]
     pub uiSarWidth: ::std::os::raw::c_uint,
@@ -1102,7 +1138,7 @@ pub struct ISVCEncoderVtbl {
 }
 pub type ISVCDecoder = *const ISVCDecoderVtbl;
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Default, Copy, Clone)]
 pub struct ISVCDecoderVtbl {
     pub Initialize: ::std::option::Option<
         unsafe extern "C" fn(
