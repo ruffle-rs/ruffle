@@ -124,7 +124,7 @@ setFullYear(2006, 3, NaN) on valid date
 setFullYear(2006, 3, 12) on invalid date
   2006 3 12 0 0 0 0
 setFullYear() on invalid date
-  0 0 1 0 0 0 0
+  NaN NaN NaN NaN NaN NaN NaN
 setFullYear(2006) on invalid date
   2006 0 1 0 0 0 0
 setFullYear(NaN, 3, 12) on invalid date
@@ -256,7 +256,7 @@ setUTCFullYear(2006, 3, NaN) on valid date
 setUTCFullYear(2006, 3, 12) on invalid date
   2006 3 12 0 0 0 0 UTC
 setUTCFullYear() on invalid date
-  0 0 1 0 0 0 0 UTC
+  NaN NaN NaN NaN NaN NaN NaN UTC
 setUTCFullYear(2006) on invalid date
   2006 0 1 0 0 0 0 UTC
 setUTCFullYear(NaN, 3, 12) on invalid date
@@ -386,21 +386,13 @@ setUTCFullYear(arg0, arg1, arg2) on invalid date
   2006 3 12 0 0 0 0 UTC
 setUTCHours(hour, min, sec, ms) on valid date
   hour.valueOf()
-  min.valueOf()
-  sec.valueOf()
-  ms.valueOf()
   NaN NaN NaN NaN NaN NaN NaN UTC
 setUTCHours(hour, min, sec, ms) on valid date
   hour.valueOf()
   min.valueOf()
-  sec.valueOf()
-  ms.valueOf()
   NaN NaN NaN NaN NaN NaN NaN UTC
 setUTCHours(hour, min, sec, ms) on invalid date
   hour.valueOf()
-  min.valueOf()
-  sec.valueOf()
-  ms.valueOf()
   NaN NaN NaN NaN NaN NaN NaN UTC
 setFullYear(year, month, day) on valid date
   year.valueOf()

@@ -1,5 +1,6 @@
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
+use crate::avm2::date::Date;
 use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::object::{ClassObject, Object, TObject};
 use crate::avm2::value::Hint;
@@ -19,11 +20,12 @@ pub fn date_allocator<'gc>(
         activation.gc(),
         DateObjectData {
             base: ScriptObjectData::new(class),
-            date_time: Cell::new(None),
+            date: Cell::new(Date::INVALID),
         },
     ))
     .into())
 }
+
 #[derive(Clone, Collect, Copy)]
 #[collect(no_drop)]
 pub struct DateObject<'gc>(pub Gc<'gc, DateObjectData<'gc>>);
@@ -52,7 +54,9 @@ impl<'gc> DateObject<'gc> {
             context.gc(),
             DateObjectData {
                 base,
-                date_time: Cell::new(Some(date_time)),
+                date: Cell::new(Date::from_millis_unclipped(
+                    date_time.timestamp_millis() as f64
+                )),
             },
         ))
         .into()
@@ -69,24 +73,22 @@ impl<'gc> DateObject<'gc> {
             date_class.instance_vtable(),
         );
 
-        let instance: Object<'gc> = DateObject(Gc::new(
+        DateObject(Gc::new(
             context.gc(),
             DateObjectData {
                 base,
-                date_time: Cell::new(None),
+                date: Cell::new(Date::INVALID),
             },
         ))
-        .into();
-
-        instance
+        .into()
     }
 
-    pub fn date_time(self) -> Option<DateTime<Utc>> {
-        self.0.date_time.get()
+    pub fn date(self) -> Date {
+        self.0.date.get()
     }
 
-    pub fn set_date_time(self, date_time: Option<DateTime<Utc>>) {
-        self.0.date_time.set(date_time);
+    pub fn set_date(self, date: Date) {
+        self.0.date.set(date);
     }
 }
 
@@ -97,7 +99,8 @@ pub struct DateObjectData<'gc> {
     /// Base script object
     base: ScriptObjectData<'gc>,
 
-    date_time: Cell<Option<DateTime<Utc>>>,
+    #[collect(require_static)]
+    date: Cell<Date>,
 }
 
 impl<'gc> TObject<'gc> for DateObject<'gc> {
