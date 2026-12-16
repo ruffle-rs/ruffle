@@ -8,6 +8,7 @@ use crate::avm2::{
 };
 use crate::context::{RenderContext, UpdateContext};
 use crate::drawing::Drawing;
+use crate::loader::LOADER_INSERTED_AVM1_DEPTH;
 use crate::string::{AvmString, WString};
 use crate::tag_utils::SwfMovie;
 use crate::types::{Degrees, Percent};
@@ -1895,6 +1896,10 @@ pub trait TDisplayObject<'gc>:
                 path.push_str(&name);
             }
             path
+        } else if self.parent().is_some_and(|parent| {
+            parent.movie().is_action_script_3() && self.depth() == LOADER_INSERTED_AVM1_DEPTH
+        }) {
+            WString::from_utf8_owned("_root".to_string())
         } else {
             WString::from_utf8_owned(format!("_level{}", self.depth()))
         }
@@ -1912,6 +1917,10 @@ pub trait TDisplayObject<'gc>:
                     path.push_str(&name);
                 }
                 path
+            } else if object.parent().is_some_and(|parent| {
+                parent.movie().is_action_script_3() && object.depth() == LOADER_INSERTED_AVM1_DEPTH
+            }) {
+                WString::new()
             } else {
                 let level = object.depth();
                 if level == 0 {
