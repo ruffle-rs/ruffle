@@ -1,0 +1,20 @@
+Swf(
+    version: 6,
+    tags: [
+        SetBackgroundColor("#ffffff"),
+        // An unknown tag like those used by obfuscators
+        Raw(code: 253, data: InlineBytes([
+            "96 06 00 00 70 61 73 73 00", // Push "pass"
+            "26",                         // Trace
+            "00",                         // End
+        ])),
+        DoAction(InlineBytes([
+            "96 07 00 00 73 74 61 72 74 00", // Push "start"
+            "26",                            // Trace
+            "99 02 00 e3 ff",                // Jump -29: to the start of the unknown tag's body
+            "00",                            // End
+        ])),
+        ShowFrame,
+        End,
+    ],
+)
