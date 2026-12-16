@@ -12,6 +12,6 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-ruffle_render = { path = "../" }
-naga = { workspace = true, features = ["wgsl-in"] }
 anyhow = { workspace = true }
+naga = { workspace = true, features = ["wgsl-in"] }
+ruffle_render = { path = "../" }
