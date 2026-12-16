@@ -2,6 +2,7 @@
 members = [
     "core",
     "core/build_playerglobal",
+    "core/common",
     "core/macros",
     "desktop",
 
@@ -14,6 +15,7 @@ members = [
     "render",
     "render/canvas",
     "render/naga-agal",
+    "render/naga-pixelbender",
     "render/pixel_bender",
     "render/pixel_bender/assembly_tests",
     "render/webgl",
@@ -36,6 +38,7 @@ members = [
     "video/external",
     "video/software",
     "web",
+    "web/common",
     "web/packages/extension/safari",
     "wstr",
 ]
