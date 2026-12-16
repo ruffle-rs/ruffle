@@ -652,7 +652,9 @@ fn constructor<'gc>(
     );
     if is_new {
         define_instance_properties(activation, this);
-        property_decl::define_lazy_proto_properties_of(activation, this, LAZY_PROTO_DECLS);
+        if let Some(Value::Object(proto)) = this.get_data(istr!("__proto__"), activation) {
+            property_decl::define_lazy_proto_properties(activation, proto, LAZY_PROTO_DECLS);
+        }
     }
     Ok(this.into())
 }

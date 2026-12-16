@@ -12,6 +12,7 @@ use crate::avm1::{Object, Value, globals};
 use crate::avm1_stub;
 use crate::display_object::{Avm1Button, TDisplayObject, TInteractiveObject};
 use crate::string::AvmString;
+use ruffle_macros::istr;
 
 macro_rules! button_getter {
     ($name:ident) => {
@@ -79,7 +80,9 @@ fn constructor<'gc>(
     this: Object<'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    property_decl::define_lazy_proto_properties_of(activation, this, LAZY_PROTO_DECLS);
+    if let Some(Value::Object(proto)) = this.get_data(istr!("__proto__"), activation) {
+        property_decl::define_lazy_proto_properties(activation, proto, LAZY_PROTO_DECLS);
+    }
     Ok(this.into())
 }
 
