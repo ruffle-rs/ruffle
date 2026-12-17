@@ -1,0 +1,123 @@
+Loading swf8.swf
+styles_r regular: TextFormat 40, html 40
+styles_r italic: TextFormat 0, html 0
+styles_r bold: TextFormat 0, html 0
+styles_r bold italic: TextFormat 0, html 0
+styles_i regular: TextFormat 0, html 0
+styles_i italic: TextFormat 50, html 50
+styles_i bold: TextFormat 0, html 0
+styles_i bold italic: TextFormat 0, html 0
+styles_b regular: TextFormat 0, html 0
+styles_b italic: TextFormat 0, html 0
+styles_b bold: TextFormat 60, html 60
+styles_b bold italic: TextFormat 0, html 0
+styles_bi regular: TextFormat 0, html 0
+styles_bi italic: TextFormat 0, html 0
+styles_bi bold: TextFormat 0, html 0
+styles_bi bold italic: TextFormat 70, html 70
+styles_r_i regular: TextFormat 40, html 40
+styles_r_i italic: TextFormat 50, html 50
+styles_r_i bold: TextFormat 0, html 0
+styles_r_i bold italic: TextFormat 0, html 0
+styles_r_b regular: TextFormat 40, html 40
+styles_r_b italic: TextFormat 0, html 0
+styles_r_b bold: TextFormat 60, html 60
+styles_r_b bold italic: TextFormat 0, html 0
+styles_r_bi regular: TextFormat 40, html 40
+styles_r_bi italic: TextFormat 0, html 0
+styles_r_bi bold: TextFormat 0, html 0
+styles_r_bi bold italic: TextFormat 70, html 70
+styles_i_b regular: TextFormat 0, html 0
+styles_i_b italic: TextFormat 50, html 50
+styles_i_b bold: TextFormat 60, html 60
+styles_i_b bold italic: TextFormat 0, html 0
+styles_i_bi regular: TextFormat 0, html 0
+styles_i_bi italic: TextFormat 50, html 50
+styles_i_bi bold: TextFormat 0, html 0
+styles_i_bi bold italic: TextFormat 70, html 70
+styles_b_bi regular: TextFormat 0, html 0
+styles_b_bi italic: TextFormat 0, html 0
+styles_b_bi bold: TextFormat 60, html 60
+styles_b_bi bold italic: TextFormat 70, html 70
+styles_r_i_b regular: TextFormat 40, html 40
+styles_r_i_b italic: TextFormat 50, html 50
+styles_r_i_b bold: TextFormat 60, html 60
+styles_r_i_b bold italic: TextFormat 0, html 0
+styles_r_i_bi regular: TextFormat 40, html 40
+styles_r_i_bi italic: TextFormat 50, html 50
+styles_r_i_bi bold: TextFormat 0, html 0
+styles_r_i_bi bold italic: TextFormat 70, html 70
+styles_r_b_bi regular: TextFormat 40, html 40
+styles_r_b_bi italic: TextFormat 0, html 0
+styles_r_b_bi bold: TextFormat 60, html 60
+styles_r_b_bi bold italic: TextFormat 70, html 70
+styles_i_b_bi regular: TextFormat 0, html 0
+styles_i_b_bi italic: TextFormat 50, html 50
+styles_i_b_bi bold: TextFormat 60, html 60
+styles_i_b_bi bold italic: TextFormat 70, html 70
+styles_r_i_b_bi regular: TextFormat 40, html 40
+styles_r_i_b_bi italic: TextFormat 50, html 50
+styles_r_i_b_bi bold: TextFormat 60, html 60
+styles_r_i_b_bi bold italic: TextFormat 70, html 70
+Loading swf9.swf
+styles_r regular: TextFormat 40, html 40
+styles_r italic: TextFormat 40, html 40
+styles_r bold: TextFormat 40, html 40
+styles_r bold italic: TextFormat 40, html 40
+styles_i regular: TextFormat 50, html 50
+styles_i italic: TextFormat 50, html 50
+styles_i bold: TextFormat 50, html 50
+styles_i bold italic: TextFormat 50, html 50
+styles_b regular: TextFormat 60, html 60
+styles_b italic: TextFormat 60, html 60
+styles_b bold: TextFormat 60, html 60
+styles_b bold italic: TextFormat 60, html 60
+styles_bi regular: TextFormat 70, html 70
+styles_bi italic: TextFormat 70, html 70
+styles_bi bold: TextFormat 70, html 70
+styles_bi bold italic: TextFormat 70, html 70
+styles_r_i regular: TextFormat 40, html 40
+styles_r_i italic: TextFormat 50, html 50
+styles_r_i bold: TextFormat 40, html 40
+styles_r_i bold italic: TextFormat 40, html 40
+styles_r_b regular: TextFormat 40, html 40
+styles_r_b italic: TextFormat 40, html 40
+styles_r_b bold: TextFormat 60, html 60
+styles_r_b bold italic: TextFormat 40, html 40
+styles_r_bi regular: TextFormat 40, html 40
+styles_r_bi italic: TextFormat 40, html 40
+styles_r_bi bold: TextFormat 40, html 40
+styles_r_bi bold italic: TextFormat 70, html 70
+styles_i_b regular: TextFormat 60, html 60
+styles_i_b italic: TextFormat 50, html 50
+styles_i_b bold: TextFormat 60, html 60
+styles_i_b bold italic: TextFormat 60, html 60
+styles_i_bi regular: TextFormat 50, html 50
+styles_i_bi italic: TextFormat 50, html 50
+styles_i_bi bold: TextFormat 70, html 70
+styles_i_bi bold italic: TextFormat 70, html 70
+styles_b_bi regular: TextFormat 60, html 60
+styles_b_bi italic: TextFormat 70, html 70
+styles_b_bi bold: TextFormat 60, html 60
+styles_b_bi bold italic: TextFormat 70, html 70
+styles_r_i_b regular: TextFormat 40, html 40
+styles_r_i_b italic: TextFormat 50, html 50
+styles_r_i_b bold: TextFormat 60, html 60
+styles_r_i_b bold italic: TextFormat 40, html 40
+styles_r_i_bi regular: TextFormat 40, html 40
+styles_r_i_bi italic: TextFormat 50, html 50
+styles_r_i_bi bold: TextFormat 40, html 40
+styles_r_i_bi bold italic: TextFormat 70, html 70
+styles_r_b_bi regular: TextFormat 40, html 40
+styles_r_b_bi italic: TextFormat 40, html 40
+styles_r_b_bi bold: TextFormat 60, html 60
+styles_r_b_bi bold italic: TextFormat 70, html 70
+styles_i_b_bi regular: TextFormat 60, html 60
+styles_i_b_bi italic: TextFormat 50, html 50
+styles_i_b_bi bold: TextFormat 60, html 60
+styles_i_b_bi bold italic: TextFormat 70, html 70
+styles_r_i_b_bi regular: TextFormat 40, html 40
+styles_r_i_b_bi italic: TextFormat 50, html 50
+styles_r_i_b_bi bold: TextFormat 60, html 60
+styles_r_i_b_bi bold italic: TextFormat 70, html 70
+Done
