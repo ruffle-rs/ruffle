@@ -14,10 +14,6 @@ Navigator::navigate_to_url:
 return: undefined
 END
 TEST: LoadVars.send
-Navigator::navigate_to_url:
-  URL: https://example.com/
-  Target: _blank
-  Method: POST
 return: true
 END
 TEST: LoadVars.load
@@ -91,14 +87,6 @@ END
 TEST: TextField.htmlText img
 return: undefined
 END
-Navigator::fetch:
-  URL: http://example1.com
-  Method: GET
-Navigator::fetch:
-  URL: http://example2.com
-  Method: POST
-  Mime-Type: application/x-www-form-urlencoded
-  Body: probe=test
 Navigator::fetch:
   URL: http://example3.com
   Method: GET

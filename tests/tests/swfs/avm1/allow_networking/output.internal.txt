@@ -8,10 +8,6 @@ TEST: MovieClip.getURL
 return: undefined
 END
 TEST: LoadVars.send
-Navigator::navigate_to_url:
-  URL: https://example.com/
-  Target: _blank
-  Method: POST
 return: true
 END
 TEST: LoadVars.load
