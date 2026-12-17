@@ -211,6 +211,10 @@ pub struct Activation<'a, 'gc: 'a> {
     /// in the code it is (for example, a with{} block).
     pub id: ActivationIdentifier<'a>,
 
+    /// Whether this activation is executing inside an AVM1 onUnload handler.
+    /// Nested ActionScript activations inherit this state.
+    is_unload_handler: bool,
+
     #[cfg(feature = "tracy_avm")]
     _tracy_span: tracy_client::Span,
 }
@@ -223,6 +227,13 @@ impl<'gc> HasStringContext<'gc> for Activation<'_, 'gc> {
 }
 
 impl<'a, 'gc> Activation<'a, 'gc> {
+    pub(crate) fn is_unload_handler(&self) -> bool {
+        self.is_unload_handler
+    }
+
+    pub(crate) fn set_is_unload_handler(&mut self, value: bool) {
+        self.is_unload_handler = value;
+    }
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
@@ -337,6 +348,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             this,
             callee,
             local_registers,
+            is_unload_handler: false,
         }
     }
 
@@ -369,6 +381,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             this: self.this,
             callee: self.callee,
             local_registers: self.local_registers,
+            is_unload_handler: self.is_unload_handler,
         }
     }
 
@@ -408,6 +421,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             callee: None,
             local_registers: &[],
             context,
+            is_unload_handler: false,
         }
     }
 
@@ -459,6 +473,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         );
         let constant_pool = self.context.avm1.constant_pool();
         let child_name = self.id.child(name);
+        let is_unload_handler = self.is_unload_handler;
         let mut child_activation = Activation::from_action(
             self.context,
             child_name,
@@ -470,6 +485,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             None,
             &[],
         );
+        child_activation.set_is_unload_handler(is_unload_handler);
         child_activation.run_actions(code)
     }
 
@@ -496,6 +512,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             ),
         );
         let constant_pool = self.context.avm1.constant_pool();
+        let is_unload_handler = self.is_unload_handler;
         let mut activation = Activation::from_action(
             self.context,
             self.id.child(name),
@@ -507,6 +524,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             None,
             &[],
         );
+        activation.set_is_unload_handler(is_unload_handler);
         function(&mut activation)
     }
 
@@ -2348,6 +2366,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             && let Err(Error::ThrownValue(value)) = &result
         {
             self.context.avm1.truncate_stack(original_stack_size);
+            let is_unload_handler = self.is_unload_handler;
             let mut activation = Activation::from_action(
                 self.context,
                 self.id.child("[Catch]"),
@@ -2361,6 +2380,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             );
 
             activation.local_registers = self.local_registers;
+            activation.set_is_unload_handler(is_unload_handler);
 
             match catch_vars {
                 CatchVar::Var(name) => {

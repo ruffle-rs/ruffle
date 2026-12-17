@@ -298,12 +298,35 @@ impl<'gc> Object<'gc> {
         activation: &mut Activation<'_, 'gc>,
         reason: ExecutionReason,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        self.call_method_inner(name, args, activation, reason, false)
+    }
+
+    pub(crate) fn call_method_for_unload(
+        self,
+        name: AvmString<'gc>,
+        args: &[Value<'gc>],
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Result<Value<'gc>, Error<'gc>> {
+        self.call_method_inner(name, args, activation, ExecutionReason::Special, true)
+    }
+
+    fn call_method_inner(
+        self,
+        name: AvmString<'gc>,
+        args: &[Value<'gc>],
+        activation: &mut Activation<'_, 'gc>,
+        reason: ExecutionReason,
+        allow_removed: bool,
+    ) -> Result<Value<'gc>, Error<'gc>> {
         match self.native_no_super() {
-            NativeObject::Super(zuper) => return zuper.call_method(name, args, activation, reason),
+            NativeObject::Super(zuper) => {
+                return zuper.call_method(name, args, activation, reason);
+            }
             native => {
-                if native
-                    .as_display_object()
-                    .is_some_and(|dobj| dobj.avm1_removed())
+                if !allow_removed
+                    && native
+                        .as_display_object()
+                        .is_some_and(|dobj| dobj.avm1_removed())
                 {
                     return Ok(Value::Undefined);
                 }

@@ -2789,7 +2789,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
         false
     }
 
-    fn avm1_unload(self, context: &mut UpdateContext<'gc>) {
+    fn avm1_unload(self, context: &mut UpdateContext<'gc>, _dispatch_unload_events: bool) {
         self.drop_focus(context);
 
         if let Some(node) = self.maskee() {

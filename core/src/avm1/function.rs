@@ -362,6 +362,7 @@ impl<'gc> Avm1Function<'gc> {
             .collect();
 
         let max_recursion_depth = activation.context.avm1.max_recursion_depth();
+        let is_unload_handler = activation.is_unload_handler();
         let mut frame = Activation::from_action(
             activation.context,
             activation.id.function(&name, reason, max_recursion_depth)?,
@@ -373,6 +374,7 @@ impl<'gc> Avm1Function<'gc> {
             Some(callee),
             &local_registers,
         );
+        frame.set_is_unload_handler(is_unload_handler);
 
         // Local register #0 is always left free.
         let mut preload_r = 1;

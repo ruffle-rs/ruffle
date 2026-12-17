@@ -2246,7 +2246,14 @@ impl Player {
                 }
                 // Event handler method call (e.g. onEnterFrame).
                 ActionType::Method { object, name, args } => {
-                    Avm1::run_stack_frame_for_method(action.clip, object, name, &args, context);
+                    Avm1::run_stack_frame_for_method(
+                        action.clip,
+                        object,
+                        name,
+                        &args,
+                        action.is_unload,
+                        context,
+                    );
                 }
 
                 // Reconstruct and publish fresh AVM1 state during unloadMovie.

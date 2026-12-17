@@ -291,6 +291,7 @@ impl<'gc> Avm1<'gc> {
         obj: Object<'gc>,
         name: AvmString<'gc>,
         args: &[Value<'gc>],
+        is_unload: bool,
         context: &mut UpdateContext<'gc>,
     ) {
         if context.avm1.halted {
@@ -301,8 +302,13 @@ impl<'gc> Avm1<'gc> {
         let name_utf8 = &name.to_utf8_lossy();
         let mut activation =
             Activation::from_nothing(context, ActivationIdentifier::root(name_utf8), active_clip);
+        activation.set_is_unload_handler(is_unload);
 
-        let _ = obj.call_method(name, args, &mut activation, ExecutionReason::Special);
+        if is_unload {
+            let _ = obj.call_method_for_unload(name, args, &mut activation);
+        } else {
+            let _ = obj.call_method(name, args, &mut activation, ExecutionReason::Special);
+        }
     }
 
     pub fn notify_system_listeners(
