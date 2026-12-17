@@ -534,6 +534,13 @@ pub fn get_objects_under_point<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let thisobj = this.as_object().unwrap();
 
+    avm2_stub_method!(
+        activation,
+        "flash.display.DisplayObjectContainer",
+        "getObjectsUnderPoint",
+        "proper hit-test behavior"
+    );
+
     let point = args.get_object(activation, 0, "point")?;
     let x = point.get_slot(point_slots::X).as_f64();
     let y = point.get_slot(point_slots::Y).as_f64();
