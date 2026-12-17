@@ -325,6 +325,13 @@ impl<'gc> LoadManager<'gc> {
             }
         }
 
+        if matches!(vm_data, MovieLoaderVMData::Avm1 { .. })
+            && let Some(mc) = target_clip.as_movie_clip()
+        {
+            // Loading new content into this clip supersedes a pending unloadMovie.
+            mc.cancel_avm1_unload_movie();
+        }
+
         let loader = MovieLoader {
             self_handle: None,
             target_clip,

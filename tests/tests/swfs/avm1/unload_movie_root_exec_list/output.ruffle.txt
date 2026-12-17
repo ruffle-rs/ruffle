@@ -1,9 +1,0 @@
-root onEnterFrame 1
-root onEnterFrame 2
-unloading root
-unloadMovie returned
-root onUnload
-root onEnterFrame 3
-root onEnterFrame 4
-root onEnterFrame 5
-root onEnterFrame 6
