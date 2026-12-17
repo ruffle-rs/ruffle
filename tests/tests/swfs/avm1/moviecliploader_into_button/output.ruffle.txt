@@ -1,0 +1,8 @@
+before loadClip: typeof btn object, btn._width 100, btn._height 40
+loadClip: true
+after loadClip: typeof btn object, btn._width 100, btn._height 40
+onLoadStart: object
+onLoadComplete: object 0
+onLoadInit: object
+10 frames later: typeof btn object, btn._width 100, btn._height 40
+Done
