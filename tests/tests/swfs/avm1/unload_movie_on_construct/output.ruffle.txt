@@ -1,0 +1,13 @@
+before constructCalls=1
+immediate throwing custom=number
+immediate constructCalls=1 custom=number fromConstruct=1
+throwing onUnload custom=number
+construct #1 custom=undefined fromConstruct=undefined x=0 y=0 lockroot=false
+unload custom=number fromConstruct=1 viaParentCustom=number viaParentConstruct=1 savedConstruct=1
+final constructCalls=1 unloadCalls=1
+final custom=number onRelease=function fromConstruct=1
+final x=37 y=49 lockroot=true
+final defaultPrototype=true
+throwing constructCalls=1 unloadCalls=1
+throwing final custom=number onUnload=function defaultPrototype=true
+UNLOAD_CONSTRUCT_COMPLETE
