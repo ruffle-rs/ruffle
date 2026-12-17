@@ -3449,7 +3449,6 @@ mod avm2_panic_tests {
     /// The stack frame of a native method that panics has to be disposed of, as
     /// the next garbage collection asserts that the AVM2 stack is empty.
     #[test]
-    #[should_panic(expected = "assertion `left == right` failed")]
     fn panic_in_native_call_disposes_stack_frame() {
         let movie =
             SwfMovieData::from_data(FSCOMMAND_SWF, "file:///test.swf".to_string(), None, None)
