@@ -4,8 +4,12 @@
 export function MainContainer() {
     return (
         <div id="container">
-            <div id="play-button">
-                <div class="icon">
+            <button
+                type="button"
+                id="play-button"
+                data-i18n-aria-label-key="play"
+            >
+                <span class="icon">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         preserveAspectRatio="xMidYMid"
@@ -50,11 +54,15 @@ export function MainContainer() {
                         </defs>
                         <use xmlns="http://www.w3.org/2000/svg" href="#b"></use>
                     </svg>
-                </div>
-            </div>
-            <div id="unmute-overlay">
-                <div class="background"></div>
-                <div class="icon">
+                </span>
+            </button>
+            <button
+                type="button"
+                id="unmute-overlay"
+                data-i18n-aria-label-key="click-to-unmute"
+            >
+                <span class="background"></span>
+                <span class="icon">
                     <svg
                         id="unmute-overlay-svg"
                         xmlns="http://www.w3.org/2000/svg"
@@ -93,10 +101,11 @@ export function MainContainer() {
                             data-i18n-key="click-to-unmute"
                         ></text>
                     </svg>
-                </div>
-            </div>
+                </span>
+            </button>
             <input
                 aria-hidden="true"
+                tabIndex={-1}
                 id="virtual-keyboard"
                 type="text"
                 autocomplete="off"
