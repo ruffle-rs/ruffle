@@ -143,6 +143,7 @@ impl<'gc> Avm1<'gc> {
         active_clip: DisplayObject<'gc>,
         name: &str,
         code: SwfSlice,
+        is_unload: bool,
         context: &mut UpdateContext<'gc>,
     ) {
         if context.avm1.halted {
@@ -171,6 +172,7 @@ impl<'gc> Avm1<'gc> {
             None,
             &[],
         );
+        child_activation.set_unload_target(is_unload.then_some(active_clip));
         if let Err(e) = child_activation.run_actions(code) {
             Self::handle_error(&mut child_activation, e);
         }
@@ -302,7 +304,7 @@ impl<'gc> Avm1<'gc> {
         let name_utf8 = &name.to_utf8_lossy();
         let mut activation =
             Activation::from_nothing(context, ActivationIdentifier::root(name_utf8), active_clip);
-        activation.set_is_unload_handler(is_unload);
+        activation.set_unload_target(is_unload.then_some(active_clip));
 
         if is_unload {
             let _ = obj.call_method_for_unload(name, args, &mut activation);

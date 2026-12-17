@@ -2197,7 +2197,13 @@ impl Player {
                 // DoAction/clip event code.
                 ActionType::Normal { bytecode, name }
                 | ActionType::Initialize { bytecode, name } => {
-                    Avm1::run_stack_frame_for_action(action.clip, name, bytecode, context);
+                    Avm1::run_stack_frame_for_action(
+                        action.clip,
+                        name,
+                        bytecode,
+                        action.is_unload,
+                        context,
+                    );
                 }
                 // Change the prototype of a MovieClip and run constructor events.
                 ActionType::Construct {
@@ -2209,6 +2215,7 @@ impl Player {
                         ActivationIdentifier::root("[Construct]"),
                         action.clip,
                     );
+                    activation.set_unload_target(action.is_unload.then_some(action.clip));
                     // TODO(moulins): should this use `Object::prototype`?
                     if let Ok(prototype) = constructor.get(istr!("prototype"), &mut activation)
                         && let Some(object) = action.clip.object1()
@@ -2240,6 +2247,7 @@ impl Player {
                             action.clip,
                             "[Construct]",
                             event,
+                            action.is_unload,
                             context,
                         );
                     }

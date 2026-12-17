@@ -1,9 +1,0 @@
-UNLOAD_REFERENCE_TEST_STARTED
-unloading targets
-clipEvent onUnload self marker=cached target value
-clipEvent onUnload child exists=true
-clipEvent onUnload child has savedGrandchild=false
-method onUnload self marker=cached target value
-method onUnload child exists=true
-method onUnload child has savedGrandchild=true
-UNLOAD_CLIP_EVENT_REFERENCE_COMPLETE
