@@ -1,0 +1,97 @@
+redMultiplier 1 -> 1
+redMultiplier 0.001 -> 0
+redMultiplier -0.001 -> 0
+redMultiplier -3.3 -> -3.296875
+redMultiplier 127.99 -> 127.98828125
+redMultiplier 128 -> -128
+redMultiplier 200 -> -56
+redMultiplier 255 -> -1
+redMultiplier 256 -> 0
+redMultiplier 300 -> 44
+redMultiplier -128 -> -128
+redMultiplier -129 -> 127
+redMultiplier 8388607.99 -> -0.01171875
+redMultiplier 8388608 -> 0
+redMultiplier -8388609 -> 0
+redMultiplier 10000000000 -> 0
+redMultiplier -10000000000 -> 0
+redMultiplier 9.99999999999999e+299 -> 0
+redMultiplier NaN -> 0
+redMultiplier Infinity -> 0
+redMultiplier -Infinity -> 0
+redOffset 10.7 -> 10
+redOffset -10.7 -> -10
+redOffset 255 -> 255
+redOffset 256 -> 256
+redOffset 32767 -> 32767
+redOffset 32768 -> -32768
+redOffset 40000 -> -25536
+redOffset -32768 -> -32768
+redOffset -32769 -> 32767
+redOffset -40000 -> 25536
+redOffset 65536 -> 0
+redOffset 65537 -> 1
+redOffset 2147483647 -> -1
+redOffset 2147483647.5 -> -1
+redOffset 2147483648 -> 0
+redOffset 4294967301 -> 0
+redOffset -2147483649 -> 0
+redOffset 10000000000 -> 0
+redOffset 9.99999999999999e+299 -> 0
+redOffset NaN -> 0
+redOffset Infinity -> 0
+redOffset -Infinity -> 0
+all (redMultiplier=-56, greenMultiplier=127, blueMultiplier=44, alphaMultiplier=-127.5, redOffset=-25536, greenOffset=25536, blueOffset=1, alphaOffset=-32768)
+Color ra 100 -> 100
+Color ra 0.1 -> 0
+Color ra -0.1 -> 0
+Color ra -330 -> -329.6875
+Color ra 12799 -> 12798.828125
+Color ra 12800 -> -12800
+Color ra 20000 -> -5600
+Color ra 25500 -> -100
+Color ra 25600 -> 0
+Color ra 30000 -> 4400
+Color ra -12800 -> -12800
+Color ra -12900 -> 12700
+Color ra 838860799 -> -1.171875
+Color ra 838860800 -> 0
+Color ra -838860900 -> 0
+Color ra 1000000000000 -> 0
+Color ra -1000000000000 -> 0
+Color ra 9.99999999999999e+301 -> 0
+Color ra NaN -> 0
+Color ra Infinity -> 0
+Color ra -Infinity -> 0
+Color rb 10.7 -> 10
+Color rb -10.7 -> -10
+Color rb 255 -> 255
+Color rb 256 -> 256
+Color rb 32767 -> 32767
+Color rb 32768 -> -32768
+Color rb 40000 -> -25536
+Color rb -32768 -> -32768
+Color rb -32769 -> 32767
+Color rb -40000 -> 25536
+Color rb 65536 -> 0
+Color rb 65537 -> 1
+Color rb 2147483647 -> -1
+Color rb 2147483647.5 -> -1
+Color rb 2147483648 -> 0
+Color rb 4294967301 -> 5
+Color rb -2147483649 -> -1
+Color rb 10000000000 -> -7168
+Color rb 9.99999999999999e+299 -> 0
+Color rb NaN -> 0
+Color rb Infinity -> 0
+Color rb -Infinity -> 0
+BitmapData colorTransform 1 40000 -> red 0
+BitmapData draw 1 40000 -> red 0
+BitmapData colorTransform 1 65537 -> red 129
+BitmapData draw 1 65537 -> red 129
+BitmapData colorTransform 1 2147483647.5 -> red 127
+BitmapData draw 1 2147483647.5 -> red 127
+BitmapData colorTransform 257 0 -> red 128
+BitmapData draw 257 0 -> red 128
+BitmapData colorTransform -255 0 -> red 128
+BitmapData draw -255 0 -> red 128
