@@ -1,10 +1,12 @@
 num_ticks = 30
-known_failure.panic = "attempt to subtract with overflow"
+known_failure = true
 
 [subtests.fp9]
+# Expected to "PASS" completely.
 output_path = "output.fp9.txt"
 player_options.version = 9
 
 [subtests.fp10]
+# Expected to "FAIL" in some cases.
 output_path = "output.fp10.txt"
 player_options.version = 10
