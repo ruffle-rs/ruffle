@@ -3,6 +3,8 @@ use crate::avm2::bytearray::ByteArrayStorage;
 use crate::avm2::error::{Error, make_error_3675, make_error_3679};
 use crate::avm2::object::{Object, TextureObject};
 use crate::avm2_stub_method;
+use lzma_rs::decompress::{Options, UnpackedSize};
+use lzma_rs::error::Error as LzmaError;
 use ruffle_render::atf::ATFTexture;
 use ruffle_render::atf::ATFTextureData;
 use ruffle_render::jpegxr;
@@ -44,25 +46,10 @@ pub fn do_compressed_upload<'gc>(
             dxt5_rgb_compressed,
             jpegxr_bgr: orig_jpegxr_bgr,
         } => {
-            // See https://github.com/adobe/dds2atf/issues/5
-            // The ATF format uses a weird version of LZMA that doesn't store the uncompressed length.
-            // Compute it ourselves, and insert it where it should be
-            let mut dxt1_alpha_compressed = dxt1_alpha_compressed.clone();
-            let mut dxt5_rgb_compressed = dxt5_rgb_compressed.clone();
-
-            let dxt1_uncompressed_length = u64::MAX;
-            let dxt5_uncompressed_length = u64::MAX;
-
-            dxt1_alpha_compressed.splice(5..5, dxt1_uncompressed_length.to_le_bytes());
-            dxt5_rgb_compressed.splice(5..5, dxt5_uncompressed_length.to_le_bytes());
-
-            let mut dxt1_alpha = Vec::with_capacity(dxt1_alpha_compressed.len());
-            lzma_rs::lzma_decompress(&mut dxt1_alpha_compressed.as_slice(), &mut dxt1_alpha)
-                .expect("Failed to decompress DXT1 alpha");
-
-            let mut dxt5_rgb = Vec::with_capacity(dxt5_rgb_compressed.len());
-            lzma_rs::lzma_decompress(&mut dxt5_rgb_compressed.as_slice(), &mut dxt5_rgb)
-                .expect("Failed to decompress DXT5 RGB");
+            let dxt1_alpha =
+                decompress_lzma(dxt1_alpha_compressed).expect("Failed to decompress DXT1 alpha");
+            let dxt5_rgb =
+                decompress_lzma(dxt5_rgb_compressed).expect("Failed to decompress DXT5 RGB");
 
             // 'COMPRESSED_ALPHA' images are encoded in a very strange way. The LZMA-compressed DXT1/DXT5
             // sections just hold the DXT lookup table block. The associated values for each block
@@ -177,4 +164,18 @@ fn check_size(data: &[u8], atf_width: u32, atf_height: u32) {
     let (width, height) = jpegxr::dimensions(data).expect("Failed to parse JPEG-XR image");
     assert_eq!(width, atf_width, "Mismatched JPEG-XR width");
     assert_eq!(height, atf_height, "Mismatched JPEG-XR height");
+}
+
+/// Decompresses LZMA data from an ATF file, whose header doesn't store the
+/// uncompressed size (see <https://github.com/adobe/dds2atf/issues/5>).
+fn decompress_lzma(mut data: &[u8]) -> Result<Vec<u8>, LzmaError> {
+    let options = Options {
+        unpacked_size: UnpackedSize::UseProvided(None),
+        ..Default::default()
+    };
+
+    let mut output = Vec::with_capacity(data.len());
+    lzma_rs::lzma_decompress_with_options(&mut data, &mut output, &options)?;
+
+    Ok(output)
 }
