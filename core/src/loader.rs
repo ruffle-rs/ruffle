@@ -654,18 +654,22 @@ impl<'gc> MovieLoader<'gc> {
                     return Ok(true);
                 }
 
-                if target_clip.as_movie_clip().is_none() {
-                    // Non-movie-clip loads should not be handled in preload_tick
-                    tracing::error!("Cannot preload non-movie-clip loader");
-                    return Ok(false);
-                }
-
                 *target_clip
             }
             None => return Err(Error::Cancelled),
         };
 
-        let mc = mc.as_movie_clip().unwrap();
+        // SWF loads only leave the parsing state here, so a load into a
+        // non-movie-clip (e.g. a button) has to complete here, or
+        // `Player::preload` never finishes.
+        // TODO: Flash Player replaces the button with the loaded movie (#9704).
+        // TODO: Find out what Flash Player does for other non-movie-clip
+        //    targets, like text fields.
+        let Some(mc) = mc.as_movie_clip() else {
+            MovieLoader::movie_loader_complete(handle, context, None, status, redirected)?;
+
+            return Ok(true);
+        };
 
         let did_finish = mc.preload(context, limit);
 
@@ -2196,8 +2200,11 @@ impl<'gc> MovieLoader<'gc> {
             }
         } else if let Some(dobj) = dobj {
             // This is a load of an image into AVM1 - add it as a child of the target clip.
-            if dobj.as_movie_clip().is_none() {
-                let mc = target_clip.as_movie_clip().unwrap();
+            // TODO: Flash Player also loads images into buttons, replacing
+            // them with a movie clip (#9704).
+            if dobj.as_movie_clip().is_none()
+                && let Some(mc) = target_clip.as_movie_clip()
+            {
                 mc.replace_with_movie(uc, Some(movie.unwrap()), true, None);
                 mc.replace_at_depth(uc, dobj, 1);
 

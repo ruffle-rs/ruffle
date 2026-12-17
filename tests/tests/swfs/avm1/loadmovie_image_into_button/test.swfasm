@@ -1,0 +1,33 @@
+// image.png was made with: magick -size 20x10 xc:'#3366cc' -define png:exclude-chunks=date,time -strip image.png
+Swf(
+    version: 8,
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(),
+
+        DefineShape(
+            id: 1,
+            bounds: (width: 100, height: 40),
+            shape: (
+                fill_styles: [Solid("#CC3333")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 100),
+                    StraightEdge(dy: 40),
+                    StraightEdge(dx: -100),
+                    StraightEdge(dy: -40),
+                ],
+            ),
+        ),
+        DefineButton(
+            id: 2,
+            records: [(states: [Up, Over, Down, HitTest], character: 1, depth: 1)],
+            actions: InlineBytes(["00"]),
+        ),
+        PlaceObject2(depth: 1, character: 2, name: "btn"),
+
+        DoAction(Rascal(file: "frame1.as")),
+        ShowFrame,
+        End,
+    ],
+)
