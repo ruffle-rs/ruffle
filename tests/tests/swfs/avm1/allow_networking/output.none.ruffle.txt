@@ -83,7 +83,7 @@ TEST: SharedObject.getRemote
 return: undefined
 END
 TEST: XML.send
-return: undefined
+return: true
 END
 TEST: XML.sendAndLoad
 return: undefined

@@ -1081,6 +1081,7 @@ Testing _global.XML.prototype
   getBytesLoaded, own, type=[function with prototype]
   onData, own, type=[function with prototype]
   sendAndLoad, own, type=[function]
+  send, own, type=[function]
   load, own, type=[function]
   parseXML, own, type=[function]
   createTextNode, own, type=[function]
