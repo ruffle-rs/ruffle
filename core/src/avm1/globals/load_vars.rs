@@ -9,6 +9,7 @@ use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations,
 use crate::avm1::{Object, Value};
 use crate::avm1_stub;
 use crate::backend::navigator::{NavigationMethod, Request};
+use crate::config::NetworkingAccessMode;
 use crate::string::AvmString;
 use ruffle_macros::istr;
 use ruffle_wstr::WString;
@@ -169,6 +170,12 @@ fn send<'gc>(
     let Some(url) = url else {
         return Ok(false.into());
     };
+    if activation.context.allow_networking != NetworkingAccessMode::All {
+        tracing::warn!(
+            "Blocked LoadVars.send because allowNetworking disallows browser navigation"
+        );
+        return Ok(true.into());
+    }
 
     activation.context.navigator.navigate_to_url(
         &url.to_utf8_lossy(),
@@ -284,9 +291,13 @@ fn spawn_load_var_fetch<'gc>(
         loader_object.set(bytes_total_string, Value::Undefined, activation)?;
     }
 
-    let future =
-        crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
-    activation.context.navigator.spawn_future(future);
+    if activation.context.allow_networking != NetworkingAccessMode::None {
+        let future =
+            crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
+        activation.context.navigator.spawn_future(future);
+    } else {
+        tracing::warn!("Blocked LoadVars fetch because allowNetworking is set to none");
+    }
 
     Ok(())
 }
