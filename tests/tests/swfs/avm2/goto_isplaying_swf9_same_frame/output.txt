@@ -1,0 +1,40 @@
+// Tick 1
+playSameFrame state: frame 2, isPlaying false
+playOtherFrame state: frame 2, isPlaying false
+stopSameFrame state: frame 2, isPlaying false
+playThenStop state: frame 2, isPlaying false
+playThenGotoStop state: frame 2, isPlaying false
+// Tick 2
+playSameFrame state: frame 3, isPlaying false
+playOtherFrame state: frame 3, isPlaying false
+stopSameFrame state: frame 3, isPlaying false
+playThenStop state: frame 3, isPlaying false
+playThenGotoStop state: frame 3, isPlaying false
+playSameFrame after stop(): frame 3, isPlaying false
+playSameFrame after gotoAndPlay(currentFrame): frame 3, isPlaying false
+playOtherFrame after stop(): frame 3, isPlaying false
+playOtherFrame after gotoAndPlay(5): frame 3, isPlaying false
+stopSameFrame after play(): frame 3, isPlaying true
+stopSameFrame after gotoAndStop(currentFrame): frame 3, isPlaying true
+playThenStop after gotoAndPlay(currentFrame): frame 3, isPlaying false
+playThenStop after stop(): frame 3, isPlaying false
+playThenGotoStop after gotoAndStop(currentFrame): frame 3, isPlaying false
+// Tick 3
+playSameFrame state: frame 3, isPlaying true
+playOtherFrame state: frame 5, isPlaying true
+stopSameFrame state: frame 3, isPlaying true
+playThenStop state: frame 3, isPlaying true
+playThenGotoStop state: frame 3, isPlaying false
+// Tick 4
+playSameFrame state: frame 4, isPlaying true
+playOtherFrame state: frame 1, isPlaying true
+stopSameFrame state: frame 3, isPlaying true
+playThenStop state: frame 4, isPlaying true
+playThenGotoStop state: frame 3, isPlaying false
+// Tick 5
+playSameFrame state: frame 5, isPlaying true
+playOtherFrame state: frame 2, isPlaying true
+stopSameFrame state: frame 3, isPlaying true
+playThenStop state: frame 5, isPlaying true
+playThenGotoStop state: frame 3, isPlaying false
+Done
