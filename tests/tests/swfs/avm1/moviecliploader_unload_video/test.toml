@@ -1,0 +1,10 @@
+num_ticks = 1
+known_failure = true
+
+[player_options]
+with_video = true
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
