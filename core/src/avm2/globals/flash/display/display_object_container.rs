@@ -540,7 +540,6 @@ pub fn get_objects_under_point<'gc>(
         "getObjectsUnderPoint",
         "proper hit-test behavior"
     );
-    // FIXME: different result at from_shumway/hittesting/hittesting "two-layer button".
 
     let point = args.get_object(activation, 0, "point")?;
     let x = point.get_slot(point_slots::X).as_f64();
@@ -565,7 +564,15 @@ pub fn get_objects_under_point<'gc>(
                 under_point.push(Some(obj.into()));
             }
         }
-        if let Some(container) = child.as_container() {
+        if let Some(button) = child.as_avm2_button() {
+            if let Some(state) = button.get_state_child(button.state().into())
+                && let Some(container) = state.as_container()
+            {
+                for child in container.iter_render_list().rev() {
+                    children.push(child);
+                }
+            }
+        } else if let Some(container) = child.as_container() {
             for child in container.iter_render_list().rev() {
                 children.push(child);
             }
