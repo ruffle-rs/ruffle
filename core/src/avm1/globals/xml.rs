@@ -2,7 +2,6 @@
 
 use std::cell::Cell;
 
-use crate::avm_warn;
 use crate::avm1::function::ExecutionReason;
 use crate::avm1::property_decl::{
     self, DeclContext, PropertyOrder, StaticDeclarations, SystemClass,
@@ -11,6 +10,7 @@ use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode};
 use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
 use crate::backend::navigator::Request;
 use crate::string::{AvmString, StringContext, WStr, WString};
+use crate::{avm_warn, avm1_stub};
 use gc_arena::barrier::unlock;
 use gc_arena::lock::Lock;
 use gc_arena::{Collect, Gc};
@@ -290,6 +290,7 @@ const PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "createTextNode" => method(create_text_node);
     "parseXML" => method(parse_xml);
     "load" => method(load);
+    "send" => method(send);
     "sendAndLoad" => method(send_and_load);
     "onData" => method(@As2 on_data);
     "getBytesLoaded" => method(@As2 get_bytes_loaded);
@@ -439,6 +440,15 @@ fn parse_xml<'gc>(
     }
 
     Ok(Value::Undefined)
+}
+
+fn send<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Object<'gc>,
+    _args: &[Value<'gc>],
+) -> Result<Value<'gc>, Error<'gc>> {
+    avm1_stub!(activation, "XML", "send");
+    Ok(true.into())
 }
 
 fn send_and_load<'gc>(

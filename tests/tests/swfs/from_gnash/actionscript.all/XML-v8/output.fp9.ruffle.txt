@@ -25,7 +25,7 @@ PASSED: !XML.prototype.hasOwnProperty("_bytesTotal") [./XML.as:57]
 PASSED: !XML.prototype.hasOwnProperty("_bytesLoaded") [./XML.as:58]
 PASSED: XML.prototype.hasOwnProperty("load") [./XML.as:59]
 PASSED: XML.prototype.hasOwnProperty("parseXML") [./XML.as:60]
-FAILED: XML.prototype.hasOwnProperty("send") [./XML.as:61]
+PASSED: XML.prototype.hasOwnProperty("send") [./XML.as:61]
 PASSED: XML.prototype.hasOwnProperty("sendAndLoad") [./XML.as:62]
 PASSED: !XML.prototype.hasOwnProperty("docTypeDecl") [./XML.as:64]
 PASSED: !XML.prototype.hasOwnProperty("xmlDecl") [./XML.as:65]
@@ -130,7 +130,7 @@ PASSED: XML::insertBefore() exists
 PASSED: XML::load() exists
 PASSED: XML::parseXML() exists
 PASSED: XML::removeNode() exists
-FAILED: XML::send() doesn't exist
+PASSED: XML::send() exists
 PASSED: XML::sendAndLoad() exists
 PASSED: XML::toString() exists
 PASSED: XML [./XML.as:313]
@@ -460,8 +460,8 @@ PASSED: myxml.nodeName == null [./XML.as:877]
 PASSED: topnode.nodeName == 'XML' [./XML.as:884]
 PASSED: topnode.attributes.attr1 == 'attr1 value' [./XML.as:885]
 PASSED: myxml.childNodes.length == 3 [./XML.as:900]
-#passed: 374
-#failed: 82
+#passed: 376
+#failed: 80
 #total tests run: 456
 PASSED: typeof(myxml.status) == 'number' [./XML.as:835]
 PASSED: typeof(myxml.loaded) == 'boolean' [./XML.as:836]
