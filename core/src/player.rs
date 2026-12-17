@@ -3379,3 +3379,108 @@ mod frame_pacing_tests {
         );
     }
 }
+
+#[cfg(test)]
+mod avm2_panic_tests {
+    use super::*;
+    use std::mem;
+    use std::panic::{self, AssertUnwindSafe};
+
+    /// A SWF whose only script calls
+    /// `flash.system.fscommand("panic", "Panic in a native call")`.
+    #[rustfmt::skip]
+    const FSCOMMAND_SWF: &[u8] = &[
+        0x46, 0x57, 0x53, 0x0f, 0x85, 0x00, 0x00, 0x00,         // Uncompressed SWF 15, 133 bytes
+        0x00,                                                   // Frame size: empty rectangle
+        0x00, 0x18,                                             // Frame rate: 24
+        0x01, 0x00,                                             // 1 frame
+        0x44, 0x11,                                             // FileAttributes, 4 bytes
+            0x08, 0x00, 0x00, 0x00,                             // ActionScript 3
+        0xbf, 0x14, 0x68, 0x00, 0x00, 0x00,                     // DoABC, 104 bytes
+            0x00, 0x00, 0x00, 0x00,                             // Flags: run immediately
+            0x00,                                               // Name: ""
+            0x10, 0x00, 0x2e, 0x00,                             // Version 46.16
+            0x00,                                               // No integers
+            0x00,                                               // No unsigned integers
+            0x00,                                               // No doubles
+            0x05,                                               // 4 strings:
+                0x0c, 0x66, 0x6c, 0x61, 0x73, 0x68, 0x2e, 0x73, // 1: "flash.system"
+                0x79, 0x73, 0x74, 0x65, 0x6d,
+                0x09, 0x66, 0x73, 0x63, 0x6f, 0x6d, 0x6d, 0x61, // 2: "fscommand"
+                0x6e, 0x64,
+                0x05, 0x70, 0x61, 0x6e, 0x69, 0x63,             // 3: "panic"
+                0x16, 0x50, 0x61, 0x6e, 0x69, 0x63, 0x20, 0x69, // 4: "Panic in a native call"
+                0x6e, 0x20, 0x61, 0x20, 0x6e, 0x61, 0x74, 0x69,
+                0x76, 0x65, 0x20, 0x63, 0x61, 0x6c, 0x6c,
+            0x02,                                               // 1 namespace:
+                0x16, 0x01,                                     // 1: Package "flash.system"
+            0x00,                                               // No namespace sets
+            0x02,                                               // 1 multiname:
+                0x07, 0x01, 0x02,                               // 1: QName flash.system::fscommand
+            0x01,                                               // 1 method:
+                0x00, 0x00, 0x00, 0x00,                         // 0: No params/name/flags, any type
+            0x00,                                               // No metadata
+            0x00,                                               // No classes
+            0x01,                                               // 1 script:
+                0x00, 0x00,                                     // 0: Initializer method 0, no traits
+            0x01,                                               // 1 method body:
+                0x00, 0x03, 0x01, 0x00, 0x01,                   // Method 0, stack 3, 1 local, scopes 0-1
+                0x0c,                                           // Code length: 12 bytes
+                    0xd0,                                       // getlocal0
+                    0x30,                                       // pushscope
+                    0x5d, 0x01,                                 // findpropstrict fscommand
+                    0x2c, 0x03,                                 // pushstring "panic"
+                    0x2c, 0x04,                                 // pushstring "Panic in a native call"
+                    0x4f, 0x01, 0x02,                           // callpropvoid fscommand, 2 args
+                    0x47,                                       // returnvoid
+                0x00, 0x00,                                     // No exceptions, no traits
+        0x40, 0x00,                                             // ShowFrame
+        0x00, 0x00,                                             // End
+    ];
+
+    struct PanickingFsCommands;
+
+    impl FsCommandProvider for PanickingFsCommands {
+        fn on_fs_command(&self, _command: &str, args: &str) -> bool {
+            panic!("{args}");
+        }
+    }
+
+    /// The stack frame of a native method that panics has to be disposed of, as
+    /// the next garbage collection asserts that the AVM2 stack is empty.
+    #[test]
+    #[should_panic(expected = "assertion `left == right` failed")]
+    fn panic_in_native_call_disposes_stack_frame() {
+        let movie =
+            SwfMovieData::from_data(FSCOMMAND_SWF, "file:///test.swf".to_string(), None, None)
+                .expect("The SWF should be valid");
+        let player = PlayerBuilder::new()
+            .with_movie(movie)
+            .with_fs_commands(Box::new(PanickingFsCommands))
+            .build();
+        let mut locked = player.lock().unwrap();
+
+        let result = panic::catch_unwind(AssertUnwindSafe(|| {
+            locked.preload(&mut ExecutionLimit::none());
+            locked.run_frame();
+        }));
+
+        let payload = result.expect_err("The fscommand call should panic");
+        assert_eq!(
+            payload.downcast_ref::<String>().map(String::as_str),
+            Some("Panic in a native call")
+        );
+
+        let collection = panic::catch_unwind(AssertUnwindSafe(|| {
+            locked.gc_arena.borrow_mut().finish_cycle();
+        }));
+
+        if let Err(payload) = collection {
+            // Dropping the player after a failed collection panics again,
+            // which aborts the whole test binary.
+            mem::forget(locked);
+            mem::forget(player);
+            panic::resume_unwind(payload);
+        }
+    }
+}
