@@ -1,0 +1,14 @@
+var x = new XML('<?xml version="1.0"?><!DOCTYPE a><a id="foo"/>');
+trace(x.xmlDecl);
+trace(x.docTypeDecl);
+trace(x.idMap.foo.nodeName);
+x.parseXML('<b/>');
+trace(x.xmlDecl);
+trace(x.docTypeDecl);
+trace(x.firstChild.nodeName);
+trace(x.idMap.foo.nodeName);
+var y = new XML('<?xml version="1.0" encoding="utf-8"?><a/>');
+trace(y.xmlDecl);
+y.parseXML('<c/>');
+trace(y.xmlDecl);
+trace(y.firstChild.nodeName);

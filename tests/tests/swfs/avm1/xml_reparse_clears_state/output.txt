@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE a>
+a
+undefined
+undefined
+b
+a
+<?xml version="1.0" encoding="utf-8"?>
+undefined
+c

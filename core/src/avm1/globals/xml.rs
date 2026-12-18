@@ -152,6 +152,16 @@ impl<'gc> Xml<'gc> {
 
         self.0.status.set(XmlStatus::NoError);
 
+        // A new parse replaces the document, so declarations from a
+        // previous parse must not leak into this one: Flash sets
+        // `xmlDecl` and `docTypeDecl` to `undefined` when the new
+        // document does not contain them.
+        // Note that `idMap` is deliberately not cleared here: the
+        // Flash-verified `xml_idmap` test shows entries from earlier
+        // parses are retained across `parseXML`.
+        unlock!(Gc::write(activation.gc(), self.0), XmlData, xml_decl).set(None);
+        unlock!(Gc::write(activation.gc(), self.0), XmlData, doctype).set(None);
+
         loop {
             let event = text_coalescer.read_event(|| parser.read_event());
             let event = event.map_err(|error| {
