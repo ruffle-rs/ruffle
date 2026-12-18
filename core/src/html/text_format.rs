@@ -814,7 +814,7 @@ impl FormatSpans {
 
                     let format = format_stack.last().unwrap().clone();
 
-                    if let Some(TextDisplay::None) = format.display {
+                    if format.display == Some(TextDisplay::None) {
                         continue;
                     }
 

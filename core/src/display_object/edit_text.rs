@@ -3063,7 +3063,7 @@ impl<'gc> TInteractiveObject<'gc> for EditText<'gc> {
             return ClipEventResult::Handled;
         }
 
-        if let ClipEvent::MouseMove = event {
+        if event == ClipEvent::MouseMove {
             // If a mouse has moved and this EditTest is pressed, we need to update the selection.
             if InteractiveObject::option_ptr_eq(context.mouse_data.pressed, Some(self.into()))
                 && let Some(position) = self.screen_position_to_index(*context.mouse_position)

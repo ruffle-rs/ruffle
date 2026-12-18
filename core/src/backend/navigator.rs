@@ -27,7 +27,7 @@ use url::{ParseError, Url};
 /// If the relative URL is actually absolute, then the base will not be used.
 pub fn url_from_relative_url(base: &str, relative: &str) -> Result<Url, ParseError> {
     let parsed = Url::parse(relative);
-    if let Err(ParseError::RelativeUrlWithoutBase) = parsed {
+    if parsed == Err(ParseError::RelativeUrlWithoutBase) {
         let base = Url::parse(base)?;
         return base.join(relative);
     }

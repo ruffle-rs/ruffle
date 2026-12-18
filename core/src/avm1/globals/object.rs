@@ -136,7 +136,7 @@ pub fn add_property<'gc>(
                         Some(set),
                         Attribute::empty(),
                     );
-                } else if let Value::Null = setter {
+                } else if matches!(setter, Value::Null) {
                     this.add_property_with_case(activation, name, get, None, Attribute::READ_ONLY);
                 } else {
                     return Ok(false.into());

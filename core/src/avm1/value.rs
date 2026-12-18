@@ -259,7 +259,7 @@ impl<'gc> Value<'gc> {
                     activation,
                     ExecutionReason::Special,
                 )?;
-                if let Value::Undefined = res {
+                if res == Value::Undefined {
                     self.coerce_to_string(activation)?.into()
                 } else {
                     self

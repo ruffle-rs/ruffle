@@ -151,18 +151,18 @@ manual_string_new = "warn"
 trivially_copy_pass_by_ref = "deny"
 uninlined_format_args = "warn"
 unused_async = "deny"
+#used_underscore_binding = "deny" TODO Enable when false positives get fixed.
 used_underscore_items = "deny"
 
 ## Nursery
 branches_sharing_code = "warn"
+equatable_if_let = "warn"
 needless_pass_by_ref_mut = "warn"
 redundant_clone = "deny"
 set_contains_or_insert = "warn"
 
 ## Restriction
 dbg_macro = "warn"
-
-# TODO Enable used_underscore_binding when false positives get fixed.
 
 # LONG-TERM: These lints are unhelpful.
 manual_map = "allow"             # Less readable: Suggests `opt.map(..)` instead of `if let Some(opt) { .. }`

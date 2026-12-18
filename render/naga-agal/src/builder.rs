@@ -125,7 +125,7 @@ enum BlockStackEntry {
 
 impl VertexAttributeFormat {
     fn to_naga_type(self, module: &mut Module) -> Handle<Type> {
-        if let VertexAttributeFormat::Float1 = self {
+        if self == VertexAttributeFormat::Float1 {
             return module.types.insert(
                 Type {
                     name: None,
@@ -310,7 +310,7 @@ impl<'a> NagaBuilder<'a> {
             let dest = DestField::parse(u32::from_le_bytes(token[4..8].try_into().unwrap()))?;
             let source1 = SourceField::parse(u64::from_le_bytes(token[8..16].try_into().unwrap()))?;
 
-            let source2 = if let Opcode::Tex = opcode {
+            let source2 = if matches!(opcode, Opcode::Tex) {
                 Source2::Sampler(SamplerField::parse(u64::from_le_bytes(
                     token[16..24].try_into().unwrap(),
                 ))?)

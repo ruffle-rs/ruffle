@@ -213,7 +213,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             self.height,
             wgpu::TextureFormat::Rgba8Unorm,
         );
-        let target_layer = if let RenderBlendMode::Builtin(BlendMode::Layer) = &blend_mode {
+        let target_layer = if matches!(&blend_mode, RenderBlendMode::Builtin(BlendMode::Layer)) {
             LayerRef::Current
         } else {
             self.nearest_layer

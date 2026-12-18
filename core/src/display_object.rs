@@ -1170,7 +1170,7 @@ pub fn render_base<'gc>(
         let sub_commands = std::mem::replace(&mut context.commands, original_commands);
         // If there's nothing to draw, throw away the blend entirely.
         if !sub_commands.is_empty() {
-            let render_blend_mode = if let ExtendedBlendMode::Shader = blend_mode {
+            let render_blend_mode = if blend_mode == ExtendedBlendMode::Shader {
                 // Note - Flash appears to let you set blend mode to shader
                 // without having blend shader set.  In this case, Flash seems
                 // to fall back to a normal blend.

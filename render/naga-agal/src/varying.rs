@@ -118,7 +118,7 @@ impl NagaBuilder<'_> {
 
         // If the vertex shader wrote to any varying registers, we need to
         // return them as well.
-        if let ShaderType::Vertex = self.shader_config.shader_type {
+        if matches!(self.shader_config.shader_type, ShaderType::Vertex) {
             for i in 0..self.varying_registers.varying_pointers.len() {
                 if let Some(register) = self.varying_registers.varying_pointers[i] {
                     let component_index = register
