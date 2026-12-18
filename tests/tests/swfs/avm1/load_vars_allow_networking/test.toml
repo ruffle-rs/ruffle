@@ -1,7 +1,6 @@
 num_ticks = 1
 log_fetch = true
 log_warnings = false
-known_failure = true
 
 [[compilers]]
 type = "Rascal"
@@ -16,12 +15,14 @@ output_path = "output.all.txt"
 allow_networking = "all"
 
 [subtests.internal]
+known_failure = true
 output_path = "output.internal.txt"
 
 [subtests.internal.player_options]
 allow_networking = "internal"
 
 [subtests.none]
+known_failure = true
 output_path = "output.none.txt"
 
 [subtests.none.player_options]
