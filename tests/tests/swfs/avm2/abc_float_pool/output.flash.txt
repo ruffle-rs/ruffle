@@ -1,0 +1,2 @@
+VerifyError: Error #1042: Not an ABC file.  major_version=47 minor_version=16.
+ReferenceError: Error #1065: Variable Test is not defined.
