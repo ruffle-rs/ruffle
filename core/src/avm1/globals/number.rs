@@ -107,14 +107,18 @@ fn to_string<'gc>(
         let number = number.clamp_to_i32();
 
         use std::cmp::Ordering;
+        // Work with the magnitude as `u32`: `i32::MIN` has no positive `i32`
+        // counterpart, so negating it would leave it negative and produce
+        // negative remainders below.
         let (mut number, is_negative) = match number.cmp(&0) {
-            Ordering::Less => (number.wrapping_neg(), true),
-            Ordering::Greater => (number, false),
+            Ordering::Less => (number.unsigned_abs(), true),
+            Ordering::Greater => (number as u32, false),
             Ordering::Equal => {
                 // Bail out immediately if we're 0.
                 return Ok(istr!("0").into());
             }
         };
+        let radix = radix as u32;
 
         // Max 32 digits in base 2 + negative sign.
         let mut digits = [0; 33];
@@ -125,9 +129,9 @@ fn to_string<'gc>(
 
             i -= 1;
             digits[i] = if digit < 10 {
-                i32::from(b'0') + digit
+                i32::from(b'0') + digit as i32
             } else {
-                i32::from(b'a') + digit - 10
+                i32::from(b'a') + digit as i32 - 10
             } as u8;
         }
         if is_negative {

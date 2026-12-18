@@ -1,0 +1,16 @@
+// (new Number(-2147483648)).toString(16)
+-80000000
+// (new Number(-2147483648)).toString(2)
+-10000000000000000000000000000000
+// (new Number(-2147483648)).toString(8)
+-20000000000
+// (new Number(-2147483648)).toString(36)
+-zik0zk
+// (new Number(-3000000000)).toString(16)
+-80000000
+// (new Number(2147483647)).toString(16)
+7fffffff
+// (new Number(-255)).toString(16)
+-ff
+// (new Number(0)).toString(16)
+0
