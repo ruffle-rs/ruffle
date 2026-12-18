@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Kör i huvudtråden"
     },
+    "settings_bfcache_behavior": {
+        "message": "Beteende för cachelagring vid bakåt- och framåtnavigering"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Visa ett meddelande när sidan återställs"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Fortsätt där du slutade"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Ladda om innehållet"
+    },
     "settings_preferred_renderer": {
         "message": "Föredragen renderare"
     },
