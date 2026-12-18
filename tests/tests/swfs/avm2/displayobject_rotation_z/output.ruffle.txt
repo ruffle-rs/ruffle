@@ -1,0 +1,9 @@
+// rotationZ
+0.1 -> matrix 65535,29,-29,65535, matrix3D null, rotation 0.1, rotationZ 0.1
+1.2599334716796875 -> matrix 65515,1432,-1432,65515, matrix3D null, rotation 1.2599334716796875, rotationZ 1.2599334716796875
+90 -> matrix 0,65536,-65536,0, matrix3D null, rotation 90, rotationZ 90
+// rotationZ after rotation
+0.1 -> rotationZ 0.1
+1.2599334716796875 -> rotationZ 1.2599334716796875
+90 -> rotationZ 90
+// Done
