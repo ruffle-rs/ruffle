@@ -127,11 +127,14 @@ impl<'a> VideoData<'a> {
             (FrameType::CommandFrame, _) => VideoPacket::CommandFrame(CommandFrame::try_from(
                 *data.first().ok_or(Error::ShortVideoBlock)?,
             )?),
-            (_, CodecId::On2Vp6 | CodecId::On2Vp6Alpha) => VideoPacket::Vp6Data {
-                hadjust: data[0] & 0x0F,
-                vadjust: (data[0] & 0xF0) >> 4,
-                data: &data[1..],
-            },
+            (_, CodecId::On2Vp6 | CodecId::On2Vp6Alpha) => {
+                let adjust = *data.first().ok_or(Error::ShortVideoBlock)?;
+                VideoPacket::Vp6Data {
+                    hadjust: adjust & 0x0F,
+                    vadjust: (adjust & 0xF0) >> 4,
+                    data: &data[1..],
+                }
+            }
             (_, CodecId::Avc) => {
                 let bytes = data.get(1..4).ok_or(Error::ShortVideoBlock)?;
                 let is_negative = bytes[0] & 0x80 != 0;
@@ -245,6 +248,28 @@ mod tests {
                     data: &[0x12, 0x34, 0x56, 0x78]
                 }
             })
+        );
+    }
+
+    #[test]
+    fn read_videodata_vp6_short_len() {
+        let data = [0x14];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(
+            VideoData::parse(&mut reader, data.len() as u32),
+            Err(Error::ShortVideoBlock)
+        );
+    }
+
+    #[test]
+    fn read_videodata_vp6alpha_short_len() {
+        let data = [0x15];
+        let mut reader = FlvReader::from_source(&data);
+
+        assert_eq!(
+            VideoData::parse(&mut reader, data.len() as u32),
+            Err(Error::ShortVideoBlock)
         );
     }
 
