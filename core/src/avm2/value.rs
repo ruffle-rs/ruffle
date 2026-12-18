@@ -393,11 +393,24 @@ pub fn string_to_f64(mut s: &WStr, swf_version: u8, strict: bool) -> Option<f64>
             exponent -= decimal_digits;
         }
 
-        if exponent > 0 {
+        if exponent > 0 && exponent <= 18 {
+            // `i64::pow(10, 18)` is the largest power of ten that fits in an
+            // `i64`, so scaling the `BigInt` here stays exact.
             result *= i64::pow(10, exponent as u32);
+            result.to_f64().unwrap_or(f64::NAN)
+        } else if exponent > 0 {
+            // Scaling in `i64` would overflow; scale in `f64` instead, like
+            // the <=15-digit path below. A zero mantissa must stay zero even
+            // when the power of ten overflows to infinity.
+            let result = result.to_f64().unwrap_or(f64::NAN);
+            if result == 0.0 {
+                0.0
+            } else {
+                result * f64::powi(10.0, exponent)
+            }
+        } else {
+            result.to_f64().unwrap_or(f64::NAN)
         }
-
-        result.to_f64().unwrap_or(f64::NAN)
     } else {
         let mut result = 0.0;
         let mut decimal_digits = -1;
@@ -2010,6 +2023,51 @@ mod tests {
         assert_eq!(
             string_to_f64(WStr::from_units(b"350000000000000000000"), 0, true),
             Some(3.5e20)
+        );
+    }
+
+    #[test]
+    fn test_string_to_f64_long_digits_large_exponent() {
+        // More than 15 digits with a positive exponent takes the `BigInt`
+        // path; scaling it by `i64::pow(10, exponent)` overflowed for
+        // exponents >= 19, panicking in debug builds and wrapping in
+        // release builds.
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"1111111111111111e30"), 0, true),
+            Some(1.111111111111111e45)
+        );
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"-1111111111111111e30"), 0, true),
+            Some(-1.111111111111111e45)
+        );
+        // 10^18 is the largest power of ten that fits in an `i64` (exact
+        // path); 10^19 is the first overflowing one (`f64` scaling path).
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"1000000000000000e18"), 0, true),
+            Some(1e33)
+        );
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"1000000000000000e19"), 0, true),
+            Some(1e34)
+        );
+        // Past the `f64` range the result is infinity, not a wrapped value.
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"1111111111111111e310"), 0, true),
+            Some(f64::INFINITY)
+        );
+        // A zero mantissa stays zero even when the power of ten overflows.
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"0000000000000000e400"), 0, true),
+            Some(0.0)
+        );
+        // Long digits with a negative exponent and with no exponent at all.
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"1111111111111111e-30"), 0, true),
+            Some(1.111111111111111e-15)
+        );
+        assert_eq!(
+            string_to_f64(WStr::from_units(b"12345678901234567890"), 0, true),
+            Some(1.2345678901234567e19)
         );
     }
 }
