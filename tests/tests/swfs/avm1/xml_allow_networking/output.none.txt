@@ -1,0 +1,31 @@
+#load
+toString: url
+source.loaded = false
+source._bytesLoaded = 0
+source._bytesTotal = undefined
+true
+#send
+toString: url
+toString: window
+serialize
+contentType
+true
+#sendAndLoad
+toString: url
+serialize
+contentType
+target.loaded = false
+target._bytesLoaded = 0
+target._bytesTotal = undefined
+true
+#invalid target
+toString: url
+serialize
+false
+#missing URL
+false
+serialize
+false
+serialize
+false
+END

@@ -1,0 +1,44 @@
+#load
+toString: url
+source.loaded = false
+source._bytesLoaded = 0
+source._bytesTotal = undefined
+true
+#send
+toString: url
+toString: window
+serialize
+contentType
+Navigator::navigate_to_url:
+  URL: send.txt
+  Target: _blank
+  Method: POST
+  Body: <custom/>
+true
+#sendAndLoad
+toString: url
+serialize
+contentType
+target.loaded = false
+target._bytesLoaded = 0
+target._bytesTotal = undefined
+true
+#invalid target
+toString: url
+serialize
+false
+#missing URL
+false
+serialize
+false
+serialize
+false
+END
+Navigator::fetch:
+  URL: load.txt
+  Method: GET
+Navigator::fetch:
+  URL: send-and-load.txt
+  Method: POST
+  Mime-Type: text/xml
+  Body: [3C, 63, 75, 73, 74, 6F, 6D, 2F, 3E]
