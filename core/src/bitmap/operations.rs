@@ -1894,6 +1894,7 @@ pub fn draw<'gc>(
         commands.blend(
             render_context.commands,
             RenderBlendMode::Builtin(blend_mode),
+            Default::default(),
         );
         commands
     };
