@@ -42,6 +42,27 @@ pub enum PixelBenderParsingError {
     #[error("Missing output parameter")]
     MissingOutputParameter,
 
+    #[error("Unknown opcode: {0}")]
+    UnknownOpcode(u8),
+
+    #[error("Unexpected meta type: {0}")]
+    UnexpectedMetaType(u8),
+
+    #[error("Unexpected param type: {0}")]
+    UnexpectedParamType(u8),
+
+    #[error("Non-zero padding")]
+    NonZeroPadding,
+
+    #[error("Invalid mask: {0}")]
+    InvalidMask(u8),
+
+    #[error("Invalid matrix operand")]
+    InvalidMatrixOperand,
+
+    #[error("Tried to apply metadata to a texture parameter")]
+    MetadataOnTextureParameter,
+
     #[error("IO error: {0}")]
     IoError(#[from] std::io::Error),
 
@@ -367,7 +388,7 @@ pub fn parse_shader(mut data: &[u8], validate: bool) -> Result<PixelBenderShader
         read_op(data, validate, &mut shader, &mut metadata)?;
     }
     // Any metadata left in the vec is associated with our final parameter.
-    apply_metadata(&mut shader, &mut metadata);
+    apply_metadata(&mut shader, &mut metadata)?;
 
     if validate && shader.output_channels().is_none() {
         return Err(PixelBenderParsingError::MissingOutputParameter);
@@ -451,11 +472,12 @@ fn read_op<R: Read>(
     metadata: &mut Vec<PixelBenderMetadata>,
 ) -> Result<()> {
     let raw = data.read_u8()?;
-    let opcode = Opcode::from_u8(raw).expect("Unknown opcode");
+    let opcode = Opcode::from_u8(raw).ok_or(PixelBenderParsingError::UnknownOpcode(raw))?;
     match opcode {
         Opcode::Nop => {
-            assert_eq!(data.read_u32::<LittleEndian>()?, 0);
-            assert_eq!(data.read_u16::<LittleEndian>()?, 0);
+            if data.read_u32::<LittleEndian>()? != 0 || data.read_u16::<LittleEndian>()? != 0 {
+                return Err(PixelBenderParsingError::NonZeroPadding);
+            }
             shader.operations.push(Operation::Nop);
         }
         Opcode::PBJMeta1 | Opcode::PBJMeta2 => {
@@ -464,7 +486,7 @@ fn read_op<R: Read>(
             let meta_value = read_value(
                 data,
                 PixelBenderTypeOpcode::from_u8(meta_type)
-                    .unwrap_or_else(|| panic!("Unexpected meta type {meta_type}")),
+                    .ok_or(PixelBenderParsingError::UnexpectedMetaType(meta_type))?,
             )?;
             metadata.push(PixelBenderMetadata {
                 key: meta_key,
@@ -479,16 +501,17 @@ fn read_op<R: Read>(
             let mask = data.read_u8()?;
             let name = read_string(data)?;
 
-            let param_type = PixelBenderTypeOpcode::from_u8(param_type).unwrap_or_else(|| {
-                panic!("Unexpected param type {param_type}");
-            });
+            let param_type = PixelBenderTypeOpcode::from_u8(param_type)
+                .ok_or(PixelBenderParsingError::UnexpectedParamType(param_type))?;
 
-            // Note - we deviate from Haxe's parser code here. We assert that the provided mask value
+            // Note - we deviate from Haxe's parser code here. We check that the provided mask value
             // is as expected, but we then construct a Matrix channel register as the dest reg,
             // which helps our naga-pixelbender backend.
             let dst_reg = match param_type {
                 PixelBenderTypeOpcode::TFloat2x2 => {
-                    assert_eq!(mask, 2);
+                    if mask != 2 {
+                        return Err(PixelBenderParsingError::InvalidMask(mask));
+                    }
                     PixelBenderReg {
                         index: reg as u32,
                         channels: vec![PixelBenderRegChannel::M2x2],
@@ -496,7 +519,9 @@ fn read_op<R: Read>(
                     }
                 }
                 PixelBenderTypeOpcode::TFloat3x3 => {
-                    assert_eq!(mask, 3);
+                    if mask != 3 {
+                        return Err(PixelBenderParsingError::InvalidMask(mask));
+                    }
                     PixelBenderReg {
                         index: reg as u32,
                         channels: vec![PixelBenderRegChannel::M3x3],
@@ -504,7 +529,9 @@ fn read_op<R: Read>(
                     }
                 }
                 PixelBenderTypeOpcode::TFloat4x4 => {
-                    assert_eq!(mask, 4);
+                    if mask != 4 {
+                        return Err(PixelBenderParsingError::InvalidMask(mask));
+                    }
                     PixelBenderReg {
                         index: reg as u32,
                         channels: vec![PixelBenderRegChannel::M4x4],
@@ -512,13 +539,15 @@ fn read_op<R: Read>(
                     }
                 }
                 _ => {
-                    assert_eq!(mask >> 4, 0);
+                    if mask >> 4 != 0 {
+                        return Err(PixelBenderParsingError::InvalidMask(mask));
+                    }
                     read_dst_reg(reg, mask)
                 }
             };
 
             let qualifier = PixelBenderParamQualifier::from_u8(qualifier);
-            apply_metadata(shader, metadata);
+            apply_metadata(shader, metadata)?;
 
             shader.params.push(PixelBenderParam::Normal {
                 qualifier,
@@ -532,7 +561,7 @@ fn read_op<R: Read>(
             let index = data.read_u8()?;
             let channels = data.read_u8()?;
             let name = read_string(data)?;
-            apply_metadata(shader, metadata);
+            apply_metadata(shader, metadata)?;
 
             shader.params.push(PixelBenderParam::Texture {
                 index,
@@ -572,7 +601,9 @@ fn read_op<R: Read>(
         Opcode::LoadIntOrFloat => {
             let dst = data.read_u16::<LittleEndian>()?;
             let mask = data.read_u8()?;
-            assert_eq!(mask & 0xF, 0);
+            if mask & 0xF != 0 {
+                return Err(PixelBenderParsingError::InvalidMask(mask));
+            }
             let dst_reg = read_dst_reg(dst, mask >> 4);
             match dst_reg.kind {
                 PixelBenderRegKind::Float => {
@@ -615,7 +646,9 @@ fn read_op<R: Read>(
         Opcode::Select => {
             let dst = data.read_u16::<LittleEndian>()?;
             let mask = data.read_u8()?;
-            assert_eq!(mask & 0xF, 0);
+            if mask & 0xF != 0 {
+                return Err(PixelBenderParsingError::InvalidMask(mask));
+            }
             let dst_reg = read_dst_reg(dst, mask >> 4);
 
             let condition = data.read_u24::<LittleEndian>()?;
@@ -658,8 +691,9 @@ fn read_op<R: Read>(
             mask >>= 4;
 
             let op = if matrix != 0 {
-                assert_eq!(src >> 16, 0);
-                assert_eq!(size, 1);
+                if src >> 16 != 0 || size != 1 {
+                    return Err(PixelBenderParsingError::InvalidMatrixOperand);
+                }
                 let dst = if mask == 0 {
                     read_matrix_reg(dst, matrix)
                 } else {
@@ -815,20 +849,24 @@ fn skip_padding<R: Read>(data: &mut R, byte_count: u64) -> Result<()> {
 // that come after it and before the next parameter opcode. The metadata opcodes
 // that come before all params are associated with the overall program.
 
-fn apply_metadata(shader: &mut PixelBenderShader, metadata: &mut Vec<PixelBenderMetadata>) {
+fn apply_metadata(
+    shader: &mut PixelBenderShader,
+    metadata: &mut Vec<PixelBenderMetadata>,
+) -> Result<()> {
     // Reset the accumulated metadata Vec - we will start accumulating metadata for the next param
     let metadata = std::mem::take(metadata);
     match shader.params.last_mut() {
         Some(PixelBenderParam::Normal { metadata: meta, .. }) => {
             *meta = metadata;
         }
-        Some(param) => {
+        Some(_) => {
             if !metadata.is_empty() {
-                panic!("Tried to apply metadata to texture parameter {param:?}")
+                return Err(PixelBenderParsingError::MetadataOnTextureParameter);
             }
         }
         None => {
             shader.metadata = metadata;
         }
     }
+    Ok(())
 }

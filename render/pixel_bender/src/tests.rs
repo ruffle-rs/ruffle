@@ -1,7 +1,7 @@
 use crate::parser::{
     Opcode, Operation, PixelBenderMetadata, PixelBenderParam, PixelBenderParamQualifier,
-    PixelBenderReg, PixelBenderRegChannel, PixelBenderRegKind, PixelBenderShader, PixelBenderType,
-    PixelBenderTypeOpcode,
+    PixelBenderParsingError, PixelBenderReg, PixelBenderRegChannel, PixelBenderRegKind,
+    PixelBenderShader, PixelBenderType, PixelBenderTypeOpcode,
 };
 
 use super::parser::parse_shader;
@@ -354,4 +354,124 @@ fn simple_shader() {
 
     let shader = parse_shader(shader, false).expect("Failed to parse shader");
     assert_eq!(shader, expected, "Shader parsed incorrectly!");
+}
+
+// Malformed PBJ inputs must return `Err` instead of panicking: the bytecode
+// comes from an arbitrary ActionScript `ByteArray` (`ShaderData._setByteCode`),
+// and the release profile is panic=abort, so a panic here crashes the player.
+
+#[test]
+fn unknown_opcode_returns_error() {
+    // The smallest malformed PBJ: a single byte that is not a known opcode.
+    assert!(matches!(
+        parse_shader(&[0xFF], true),
+        Err(PixelBenderParsingError::UnknownOpcode(0xFF))
+    ));
+}
+
+#[test]
+fn nop_with_nonzero_padding_returns_error() {
+    // Nop (0x00) followed by 6 padding bytes; either field being non-zero
+    // is malformed.
+    for shader in [&[0x00, 1, 0, 0, 0, 0, 0][..], &[0x00, 0, 0, 0, 0, 1, 0][..]] {
+        assert!(
+            matches!(
+                parse_shader(shader, false),
+                Err(PixelBenderParsingError::NonZeroPadding)
+            ),
+            "expected NonZeroPadding for {shader:?}"
+        );
+    }
+}
+
+#[test]
+fn meta_with_unknown_type_returns_error() {
+    // PBJMeta1 (0xA0), meta type 0xFF, key "k".
+    let shader = &[0xA0, 0xFF, b'k', 0];
+    assert!(matches!(
+        parse_shader(shader, false),
+        Err(PixelBenderParsingError::UnexpectedMetaType(0xFF))
+    ));
+}
+
+#[test]
+fn param_with_unknown_type_returns_error() {
+    // PBJParam (0xA1), qualifier 1, param type 0xFF, reg 0, mask 0, name "p".
+    let shader = &[0xA1, 1, 0xFF, 0, 0, 0, b'p', 0];
+    assert!(matches!(
+        parse_shader(shader, false),
+        Err(PixelBenderParsingError::UnexpectedParamType(0xFF))
+    ));
+}
+
+#[test]
+fn param_with_invalid_mask_returns_error() {
+    // Matrix params require mask 2/3/4 for float2x2/3x3/4x4 respectively;
+    // other params require the high mask nibble to be zero.
+    for (param_type, mask) in [(0x05, 3), (0x06, 2), (0x07, 2), (0x01, 0x10)] {
+        // PBJParam (0xA1), qualifier 1, reg 0, name "p".
+        let shader = &[0xA1, 1, param_type, 0, 0, mask, b'p', 0];
+        assert!(
+            matches!(
+                parse_shader(shader, false),
+                Err(PixelBenderParsingError::InvalidMask(m)) if m == mask
+            ),
+            "expected InvalidMask for param type {param_type:#x} mask {mask:#x}"
+        );
+    }
+}
+
+#[test]
+fn load_with_invalid_mask_returns_error() {
+    // LoadIntOrFloat (0x32), dst 0, mask with a non-zero low nibble.
+    let shader = &[0x32, 0, 0, 0x01];
+    assert!(matches!(
+        parse_shader(shader, false),
+        Err(PixelBenderParsingError::InvalidMask(0x01))
+    ));
+}
+
+#[test]
+fn select_with_invalid_mask_returns_error() {
+    // Select (0x33), dst 0, mask with a non-zero low nibble.
+    let shader = &[0x33, 0, 0, 0x01];
+    assert!(matches!(
+        parse_shader(shader, false),
+        Err(PixelBenderParsingError::InvalidMask(0x01))
+    ));
+}
+
+#[test]
+fn matrix_op_with_invalid_operand_returns_error() {
+    // Add (0x01) with the matrix flag set: the source register must have no
+    // bits above bit 16, and the size must be 1.
+    for shader in [
+        // mask 0x04: matrix 1, size 1; src 0x010000 has src >> 16 == 1.
+        &[0x01, 0, 0, 0x04, 0x00, 0x00, 0x01, 0][..],
+        // mask 0x09: matrix 1, size 2; src 0.
+        &[0x01, 0, 0, 0x09, 0x00, 0x00, 0x00, 0][..],
+    ] {
+        assert!(
+            matches!(
+                parse_shader(shader, false),
+                Err(PixelBenderParsingError::InvalidMatrixOperand)
+            ),
+            "expected InvalidMatrixOperand for {shader:?}"
+        );
+    }
+}
+
+#[test]
+fn metadata_on_texture_param_returns_error() {
+    // PBJParamTexture (0xA3) "s", then a PBJMeta1 (0xA0) string metadata
+    // "k" = "v". Applying that pending metadata to the texture parameter
+    // at the end of the shader is malformed.
+    let shader = &[
+        0xA3, 0, 4, b's', 0, // texture param
+        0xA0, 0x0C, b'k', 0, b'v', 0, // meta1, type string
+    ];
+    assert!(matches!(
+        parse_shader(shader, false),
+        Err(PixelBenderParsingError::MetadataOnTextureParameter)
+    ));
 }
