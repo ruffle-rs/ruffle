@@ -1,0 +1,18 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 15
+
+# Flash Player for Linux and macOS's results, which Ruffle matches on every
+# host.
+[subtests.unix]
+output_path = "output.unix.txt"
+
+# Flash Player for Windows' results, which Ruffle matches on every host.
+[subtests.windows]
+output_path = "output.windows.txt"
+player_options.platform = "windows"
