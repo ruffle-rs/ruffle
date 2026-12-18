@@ -1211,6 +1211,8 @@ pub fn make_error_2187<'gc>(
 make_error_fn!(make_error_3669, 3669, error);
 make_error_fn!(make_error_3670, 3670, argument_error);
 make_error_fn!(make_error_3671, 3671, argument_error);
+make_error_fn!(make_error_3681, 3681, argument_error);
+make_error_fn!(make_error_3682, 3682, argument_error);
 make_error_fn!(make_error_3692, 3692, error);
 make_error_fn!(make_error_3699, 3699, error);
 
@@ -1233,6 +1235,8 @@ make_error_fn!(
 );
 
 make_error_fn!(make_error_3732, 3732, illegal_operation_error);
+make_error_fn!(make_error_3745, 3745, argument_error);
+make_error_fn!(make_error_3762, 3762, argument_error);
 make_error_fn!(make_error_3771, 3771, argument_error);
 make_error_fn!(make_error_3772, 3772, argument_error);
 make_error_fn!(make_error_3773, 3773, argument_error);

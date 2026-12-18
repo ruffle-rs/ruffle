@@ -3,8 +3,9 @@ use crate::avm2::Error;
 use crate::avm2::TObject as _;
 use crate::avm2::Value;
 use crate::avm2::error::{
-    make_error_2008, make_error_3669, make_error_3670, make_error_3671, make_error_3692,
-    make_error_3771, make_error_3772, make_error_3773, make_error_3780, make_error_3781,
+    make_error_2008, make_error_3669, make_error_3670, make_error_3671, make_error_3681,
+    make_error_3682, make_error_3692, make_error_3745, make_error_3762, make_error_3771,
+    make_error_3772, make_error_3773, make_error_3780, make_error_3781,
 };
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::slots::flash_geom_rectangle as rectangle_slots;
@@ -12,7 +13,7 @@ use crate::avm2::parameters::ParametersExt;
 use crate::avm2_stub_method;
 use ruffle_macros::istr;
 use ruffle_render::backend::BufferUsage;
-use ruffle_render::backend::{Context3DProfile, Context3DTextureFilter};
+use ruffle_render::backend::{Context3DProfile, Context3DTextureFilter, Context3DTextureFormat};
 use ruffle_render::bitmap::{PixelRegion, PixelSnapping};
 use ruffle_render::commands::{CommandHandler, CommandList};
 use ruffle_render::quality::StageQuality;
@@ -495,14 +496,16 @@ pub fn create_texture<'gc>(
 
     if let Some(context) = this.as_context_3d() {
         // This is a native method, so all of the arguments have been checked and coerced for us
-        let width = args.get_i32(0) as u32;
-        let height = args.get_i32(1) as u32;
+        let width = args.get_i32(0);
+        let height = args.get_i32(1);
         let format = args
             .get_string_non_null(activation, 2, "textureFormat")?
             .parse()
             .map_err(|_| make_error_2008(activation, "textureFormat"))?;
         let optimize_for_render_to_texture = args.get_bool(3);
         let streaming_levels = args.get_i32(4) as u32;
+
+        let (width, height) = check_texture_size(activation, format, width, height)?;
 
         let class = activation.avm2().classes().texture;
 
@@ -528,13 +531,15 @@ pub fn create_rectangle_texture<'gc>(
 
     if let Some(context) = this.as_context_3d() {
         // This is a native method, so all of the arguments have been checked and coerced for us
-        let width = args.get_i32(0) as u32;
-        let height = args.get_i32(1) as u32;
+        let width = args.get_i32(0);
+        let height = args.get_i32(1);
         let format = args
             .get_string_non_null(activation, 2, "textureFormat")?
             .parse()
             .map_err(|_| make_error_2008(activation, "textureFormat"))?;
         let optimize_for_render_to_texture = args.get_bool(3);
+
+        let (width, height) = check_rectangle_texture_size(activation, format, width, height)?;
 
         let class = activation.avm2().classes().rectangletexture;
 
@@ -560,13 +565,15 @@ pub fn create_cube_texture<'gc>(
 
     if let Some(context) = this.as_context_3d() {
         // This is a native method, so all of the arguments have been checked and coerced for us
-        let size = args.get_i32(0) as u32;
+        let size = args.get_i32(0);
         let format = args
             .get_string_non_null(activation, 1, "textureFormat")?
             .parse()
             .map_err(|_| make_error_2008(activation, "textureFormat"))?;
         let optimize_for_render_to_texture = args.get_bool(2);
         let streaming_levels = args.get_i32(3) as u32;
+
+        let (size, _) = check_texture_size(activation, format, size, size)?;
 
         return context.create_cube_texture(
             size,
@@ -577,6 +584,52 @@ pub fn create_cube_texture<'gc>(
         );
     }
     Ok(Value::Undefined)
+}
+
+fn check_texture_size<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    format: Context3DTextureFormat,
+    width: i32,
+    height: i32,
+) -> Result<(u32, u32), Error<'gc>> {
+    let (width, height) = positive_texture_size(activation, width, height)?;
+
+    if !width.is_power_of_two() || !height.is_power_of_two() {
+        return Err(make_error_3682(activation));
+    }
+
+    if format.is_compressed() && (width < 4 || height < 4) {
+        return Err(make_error_3745(activation));
+    }
+
+    Ok((width, height))
+}
+
+fn check_rectangle_texture_size<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    format: Context3DTextureFormat,
+    width: i32,
+    height: i32,
+) -> Result<(u32, u32), Error<'gc>> {
+    let (width, height) = positive_texture_size(activation, width, height)?;
+
+    if format.is_compressed() {
+        return Err(make_error_3762(activation));
+    }
+
+    Ok((width, height))
+}
+
+fn positive_texture_size<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    width: i32,
+    height: i32,
+) -> Result<(u32, u32), Error<'gc>> {
+    let (Ok(width @ 1..), Ok(height @ 1..)) = (u32::try_from(width), u32::try_from(height)) else {
+        return Err(make_error_3681(activation));
+    };
+
+    Ok((width, height))
 }
 
 pub fn set_texture_at<'gc>(
