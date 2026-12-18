@@ -47,6 +47,27 @@ impl<'gc> MovieClipPath<'gc> {
     }
 }
 
+/// Handle the logic of swfv5 DisplayObjects, where paths resolve to
+/// the first MovieClip parent if the target isn't a MovieClip.
+pub fn process_swf5_references(
+    swf_version: u8,
+    mut display_object: DisplayObject,
+) -> Option<DisplayObject> {
+    if swf_version <= 5 {
+        while display_object.as_movie_clip().is_none() {
+            #[allow(clippy::question_mark)]
+            if let Some(p) = display_object.avm1_parent() {
+                display_object = p;
+            } else {
+                // Somehow we have gotten an object that has no MovieClip up the chain
+                return None;
+            }
+        }
+    }
+
+    Some(display_object)
+}
+
 /// Represents a reference to a movie clip in AVM1
 /// This consists of a string path which will be resolved to a target value when used
 /// This also handles caching to maintain performance
@@ -76,7 +97,7 @@ impl<'gc> MovieClipReference<'gc> {
         let (path, cached) = if let DisplayObject::MovieClip(mc) = display_object {
             (mc.path(), display_object.object1()?)
         } else if activation.swf_version() <= 5 {
-            let display_object = Self::process_swf5_references(activation, display_object)?;
+            let display_object = process_swf5_references(activation.swf_version(), display_object)?;
 
             (display_object.path(), display_object.object1()?)
         } else {
@@ -98,27 +119,6 @@ impl<'gc> MovieClipReference<'gc> {
         Self(Gc::new(gc, mc_ref))
     }
 
-    /// Handle the logic of swfv5 DisplayObjects
-    fn process_swf5_references(
-        activation: &mut Activation<'_, 'gc>,
-        mut display_object: DisplayObject<'gc>,
-    ) -> Option<DisplayObject<'gc>> {
-        // In swfv5 paths resolve to the first MovieClip parent if the target isn't a movieclip
-        if activation.swf_version() <= 5 {
-            while display_object.as_movie_clip().is_none() {
-                #[allow(clippy::question_mark)]
-                if let Some(p) = display_object.avm1_parent() {
-                    display_object = p;
-                } else {
-                    // Somehow we have gotten an object that has no MovieClip up the chain
-                    return None;
-                }
-            }
-        }
-
-        Some(display_object)
-    }
-
     /// Resolve this reference to an object
     /// First tuple param indicates if this path came from the cache or not
     pub fn resolve_reference(
@@ -135,7 +135,8 @@ impl<'gc> MovieClipReference<'gc> {
         {
             // We have to fallback to manual path-walking if the object is removed
             if !display_object.avm1_removed() {
-                let display_object = Self::process_swf5_references(activation, display_object)?;
+                let display_object =
+                    process_swf5_references(activation.swf_version(), display_object)?;
 
                 // Note that there is a bug here but this *is* how it works in Flash:
                 // If we are using the cached DisplayObject, we return it's path, which can be changed by modifying `_name`
@@ -171,7 +172,7 @@ impl<'gc> MovieClipReference<'gc> {
         }
 
         if let Some(start) = start {
-            let display_object = Self::process_swf5_references(activation, start)?;
+            let display_object = process_swf5_references(activation.swf_version(), start)?;
 
             Some((
                 false,
