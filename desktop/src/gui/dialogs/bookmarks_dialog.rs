@@ -26,8 +26,9 @@ impl BookmarkAddDialog {
             name: content_descriptor
                 .as_ref()
                 .map(|desc| &desc.url)
-                .map(|url| ruffle_frontend_utils::url_to_readable_name(url).into_owned())
-                .unwrap_or_default(),
+                .map_or_default(|url| {
+                    ruffle_frontend_utils::url_to_readable_name(url).into_owned()
+                }),
             // TODO: Hint.
             url: PathOrUrlField::new(
                 content_descriptor,

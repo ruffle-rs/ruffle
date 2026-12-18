@@ -196,7 +196,7 @@ pub fn get_focus_rect<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(obj) = this.as_display_object().and_then(|o| o.as_interactive()) {
-        Ok(obj.focus_rect().map(Value::Bool).unwrap_or(Value::Null))
+        Ok(obj.focus_rect().map_or(Value::Null, Value::Bool))
     } else {
         Ok(Value::Null)
     }

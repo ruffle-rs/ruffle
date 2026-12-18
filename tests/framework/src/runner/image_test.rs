@@ -142,11 +142,7 @@ fn test(
     let mut any_check_executed = false;
     for (i, check) in checks.iter().enumerate() {
         let check_name = format!("Image '{name}' check {i}");
-        let filter_passed = check
-            .filter
-            .as_ref()
-            .map(|f| f.evaluate())
-            .unwrap_or(Ok(true))?;
+        let filter_passed = check.filter.as_ref().map_or(Ok(true), |f| f.evaluate())?;
         if !filter_passed {
             println!("{check_name} skipped: Filtered out.");
             continue;

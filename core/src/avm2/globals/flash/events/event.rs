@@ -76,7 +76,7 @@ pub fn get_target<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(evt) = this.as_event() {
-        return Ok(evt.target().map(|o| o.into()).unwrap_or(Value::Null));
+        return Ok(evt.target().map_or(Value::Null, |o| o.into()));
     }
 
     Ok(Value::Undefined)
@@ -91,10 +91,7 @@ pub fn get_current_target<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(evt) = this.as_event() {
-        return Ok(evt
-            .current_target()
-            .map(|o| o.into())
-            .unwrap_or(Value::Null));
+        return Ok(evt.current_target().map_or(Value::Null, |o| o.into()));
     }
 
     Ok(Value::Undefined)

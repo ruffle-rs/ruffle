@@ -198,11 +198,9 @@ impl<'gc> FocusTracker<'gc> {
                     istr!(context, "onSetFocus"),
                     &[
                         old.map(|o| o.as_displayobject())
-                            .map(|v| v.object1_or_null())
-                            .unwrap_or(Value::Null),
+                            .map_or(Value::Null, |v| v.object1_or_null()),
                         new.map(|o| o.as_displayobject())
-                            .map(|v| v.object1_or_null())
-                            .unwrap_or(Value::Null),
+                            .map_or(Value::Null, |v| v.object1_or_null()),
                     ],
                     context,
                 );
@@ -277,7 +275,7 @@ impl<'gc> FocusTracker<'gc> {
         };
 
         let mut activation = Activation::from_nothing(context);
-        let key_code = key_code.map(|k| k.value()).unwrap_or_default();
+        let key_code = key_code.map_or_default(|k| k.value());
         let event =
             EventObject::focus_event(&mut activation, event_type, true, related_object, key_code);
         Avm2::dispatch_event(activation.context, event, target.into());

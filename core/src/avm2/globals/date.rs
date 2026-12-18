@@ -136,8 +136,7 @@ impl<'builder, 'activation_a, 'gc, T: TimeZone> DateAdjustment<'builder, 'activa
         let month_rem = self
             .month
             .flatten()
-            .map(|v| v as i64)
-            .unwrap_or_default()
+            .map_or_default(|v| v as i64)
             .div_euclid(12);
         let month = self.check_mapped_value(self.month, |v| v.rem_euclid(12), current.month0())?;
         let year = self

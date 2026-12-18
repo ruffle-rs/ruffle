@@ -212,8 +212,7 @@ impl<'gc> LoaderInfoObject<'gc> {
             let (should_complete, from_bytes) = match self.0.loaded_stream.get() {
                 LoaderStream::Swf(movie, root) => (
                     root.as_movie_clip()
-                        .map(|mc| mc.loaded_bytes() as i32 >= mc.total_bytes())
-                        .unwrap_or(true),
+                        .is_none_or(|mc| mc.loaded_bytes() as i32 >= mc.total_bytes()),
                     movie.is_from_bytes(),
                 ),
                 _ => (false, false),
