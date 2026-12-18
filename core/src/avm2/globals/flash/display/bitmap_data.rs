@@ -949,7 +949,7 @@ pub fn draw<'gc>(
             Err(BitmapDataDrawError::Unimplemented) => {
                 return Err("Render backend does not support BitmapData.draw".into());
             }
-        };
+        }
     }
     Ok(Value::Undefined)
 }
@@ -1025,7 +1025,7 @@ pub fn draw_with_quality<'gc>(
             Err(BitmapDataDrawError::Unimplemented) => {
                 return Err("Render backend does not support BitmapData.draw".into());
             }
-        };
+        }
     }
     Ok(Value::Undefined)
 }

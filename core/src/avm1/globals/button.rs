@@ -181,7 +181,7 @@ fn set_scale_9_grid<'gc>(
         }
     } else {
         this.set_scaling_grid(Default::default());
-    };
+    }
     Ok(())
 }
 

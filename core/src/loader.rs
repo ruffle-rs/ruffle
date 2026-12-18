@@ -1750,7 +1750,7 @@ impl<'gc> MovieLoader<'gc> {
                 *old = Some(movie)
             }
             _ => unreachable!(),
-        };
+        }
 
         if let MovieLoaderVMData::Avm2 { loader_info, .. } = vm_data {
             loader_info.set_content_type(sniffed_type);
@@ -1869,7 +1869,7 @@ impl<'gc> MovieLoader<'gc> {
                         status,
                         redirected,
                     )?;
-                };
+                }
 
                 return Ok(());
             }
@@ -2372,7 +2372,7 @@ impl<'gc> MovieLoader<'gc> {
             && url.scheme() == "file"
         {
             swf_url = mc.movie().url().to_string();
-        };
+        }
 
         let error_movie = SwfMovie::new(uc.gc(), SwfMovieData::error_movie(swf_url));
         // This also sets total_frames correctly

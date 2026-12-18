@@ -944,7 +944,7 @@ fn set_restrict<'gc>(
                 this.set_restrict(Some(&text));
             }
         }
-    };
+    }
     Ok(())
 }
 

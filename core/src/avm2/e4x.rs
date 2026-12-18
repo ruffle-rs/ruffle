@@ -1770,7 +1770,7 @@ pub fn name_to_multiname<'gc>(
     let mut multiname = string_to_multiname(activation, name);
     if force_attribute {
         multiname.set_is_attribute(true);
-    };
+    }
     Ok(multiname)
 }
 
