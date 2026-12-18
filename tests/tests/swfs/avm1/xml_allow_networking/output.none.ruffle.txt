@@ -1,26 +1,33 @@
 #load
 toString: url
+source.loaded = false
 source._bytesLoaded = 0
 source._bytesTotal = undefined
-source.loaded = false
 true
 #send
+toString: url
+toString: window
+serialize
+contentType
 true
 #sendAndLoad
 toString: url
-source._bytesLoaded = 0
-source._bytesTotal = undefined
-source.loaded = false
-undefined
+serialize
+contentType
+target.loaded = false
+target._bytesLoaded = 0
+target._bytesTotal = undefined
+true
 #invalid target
-undefined
+toString: url
+serialize
+false
 #missing URL
-source._bytesLoaded = 0
-source._bytesTotal = undefined
-source.loaded = false
-true
-true
-undefined
+false
+serialize
+false
+serialize
+false
 END
 Navigator::fetch:
   URL: load.txt
@@ -28,8 +35,5 @@ Navigator::fetch:
 Navigator::fetch:
   URL: send-and-load.txt
   Method: POST
-  Mime-Type: application/x-www-form-urlencoded
-  Body: <probe />
-Navigator::fetch:
-  URL: undefined
-  Method: GET
+  Mime-Type: text/xml
+  Body: [3C, 63, 75, 73, 74, 6F, 6D, 2F, 3E]

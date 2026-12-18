@@ -124,6 +124,7 @@ ruffle_macros::define_common_strings! {
     "comment",
     "common",
     "complete",
+    "contentType",
     "constructor",
     "ConvolutionFilter",
     "customItems",
