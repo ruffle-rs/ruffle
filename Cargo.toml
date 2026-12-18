@@ -137,25 +137,30 @@ unknown_lints = "allow"
 unused_lifetimes = "warn"
 
 [workspace.lints.clippy]
+## Pedantic
+elidable_lifetime_names = "warn"
+enum_glob_use = "deny"
+manual_is_variant_and = "warn"
+manual_let_else = "warn"
+manual_string_new = "warn"
 # Notice: this is an important lint in Ruffle as we have a lot of trivially
 # copyable objects (e.g. Gc pointers). It may produce false positives depending
 # on platform.
 # In case it happens, add `#[allow(clippy::trivially_copy_pass_by_ref)]` and
 # add a comment explaining why.
 trivially_copy_pass_by_ref = "deny"
-redundant_clone = "deny"
+uninlined_format_args = "warn"
 unused_async = "deny"
 used_underscore_items = "deny"
-dbg_macro = "warn"
-enum_glob_use = "deny"
+
+## Nursery
 branches_sharing_code = "warn"
 needless_pass_by_ref_mut = "warn"
-elidable_lifetime_names = "warn"
-manual_is_variant_and = "warn"
-manual_let_else = "warn"
-manual_string_new = "warn"
-uninlined_format_args = "warn"
+redundant_clone = "deny"
 set_contains_or_insert = "warn"
+
+## Restriction
+dbg_macro = "warn"
 
 # TODO Enable used_underscore_binding when false positives get fixed.
 
