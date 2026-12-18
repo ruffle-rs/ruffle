@@ -623,11 +623,10 @@ impl<'gc> Stage<'gc> {
     /// in FP by checking which stuff can be rendered using `BitmapData.draw`.
     pub fn render_viewport(self, context: &mut RenderContext<'_, 'gc>) {
         context.transform_stack.push(&Transform {
-            matrix: self.0.viewport_matrix.get(),
+            matrix: self.0.viewport_matrix.get().into(),
             color_transform: Default::default(),
             // TODO: Verify perspective_projection when its rendering is implemented.
             perspective_projection: self.as_displayobject().base().perspective_projection(),
-            tz: 0.0,
         });
 
         // All of our Stage3D instances get rendered *underneath* the main stage.
