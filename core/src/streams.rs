@@ -770,8 +770,7 @@ impl<'gc> NetStream<'gc> {
 
         if substream
             .last_chunk()
-            .map(|lc| lc.end() > data.start())
-            .unwrap_or(false)
+            .is_some_and(|lc| lc.end() > data.start())
         {
             // Reject repeats of existing tags.
             // We need to do this because of lookahead - we will
@@ -791,9 +790,7 @@ impl<'gc> NetStream<'gc> {
         context: &mut UpdateContext<'gc>,
         sound: Option<SoundInstanceHandle>,
     ) -> bool {
-        sound
-            .map(|si| context.audio.is_sound_playing(si))
-            .unwrap_or(false)
+        sound.is_some_and(|si| context.audio.is_sound_playing(si))
     }
 
     /// Clean up after a sound instance that has finished playing.

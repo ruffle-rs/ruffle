@@ -105,8 +105,7 @@ fn clone_node<'gc>(
     if let (Some(xmlnode), deep) = (
         this.as_xml_node(),
         args.get(0)
-            .map(|v| v.as_bool(activation.swf_version()))
-            .unwrap_or(false),
+            .is_some_and(|v| v.as_bool(activation.swf_version())),
     ) {
         let clone_node = xmlnode.duplicate(activation.gc(), deep);
         return Ok(clone_node.script_object(activation).into());

@@ -248,12 +248,12 @@ impl TextFormat {
             bold: if et.is_html() {
                 Some(false)
             } else {
-                Some(font.map(|font| font.descriptor().bold()).unwrap_or(false))
+                Some(font.is_some_and(|font| font.descriptor().bold()))
             },
             italic: if et.is_html() {
                 Some(false)
             } else {
-                Some(font.map(|font| font.descriptor().italic()).unwrap_or(false))
+                Some(font.is_some_and(|font| font.descriptor().italic()))
             },
             underline: Some(false),
             display: Some(TextDisplay::Block),
@@ -1465,12 +1465,7 @@ impl FormatSpans {
         // the loop below cannot cope with the situation where the first span
         // is null-length, so we ensure it always gets a span with valid
         // length.
-        while self
-            .spans
-            .get(0)
-            .map(|span| span.span_length == 0)
-            .unwrap_or(false)
-        {
+        while self.spans.get(0).is_some_and(|span| span.span_length == 0) {
             self.spans.remove(0);
         }
 
@@ -1748,12 +1743,7 @@ impl<'a> FormatState<'a> {
                 // Tag already opened.
                 return;
             }
-            if self
-                .open_tags
-                .last()
-                .map(|last| *last > tag)
-                .unwrap_or(false)
-            {
+            if self.open_tags.last().is_some_and(|last| *last > tag) {
                 // A child tag is already opened.
                 // Order of tags must be ensured.
                 return;
