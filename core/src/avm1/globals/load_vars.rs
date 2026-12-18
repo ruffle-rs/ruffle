@@ -95,7 +95,11 @@ fn load<'gc>(
         None => return Ok(false.into()),
     };
 
-    spawn_load_var_fetch(activation, this, url, None)?;
+    spawn_load_var_fetch(
+        activation,
+        this,
+        Request::get(url.to_utf8_lossy().into_owned()),
+    )?;
 
     Ok(true.into())
 }
@@ -145,10 +149,10 @@ fn send<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     // `send` navigates the browser to a URL with the given query parameter.
-    let url = match args.get(0) {
-        Some(url) => url.coerce_to_string(activation)?,
-        None => return Ok(false.into()),
-    };
+    let url = args
+        .get(0)
+        .map(|url| url.coerce_to_string(activation))
+        .transpose()?;
 
     let window = match args.get(1) {
         Some(window) => window.coerce_to_string(activation)?,
@@ -161,23 +165,10 @@ fn send<'gc>(
         .coerce_to_string(activation)?;
     let method = NavigationMethod::from_method_str(&method_name).unwrap_or(NavigationMethod::Post);
 
-    use indexmap::IndexMap;
-
-    let mut form_values = IndexMap::new();
-    let keys = this.get_keys(activation, false);
-
-    for k in keys {
-        let v = this.get(k, activation);
-
-        form_values.insert(
-            k.to_string(),
-            v.ok()
-                .unwrap_or(Value::Undefined)
-                .coerce_to_string(activation)
-                .unwrap_or_else(|_| istr!("undefined"))
-                .to_string(),
-        );
-    }
+    let form_values = activation.object_into_form_values(this);
+    let Some(url) = url else {
+        return Ok(false.into());
+    };
 
     activation.context.navigator.navigate_to_url(
         &url.to_utf8_lossy(),
@@ -195,17 +186,18 @@ fn send_and_load<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let url_val = args.get(0).cloned().unwrap_or(Value::Undefined);
     let url = url_val.coerce_to_string(activation)?;
-    let Some(target) = args.get(1).and_then(|v| v.as_object_ignoring_clip()) else {
-        return Ok(false.into());
-    };
-
     let method_name = args
         .get(2)
         .unwrap_or(&Value::Undefined)
         .coerce_to_string(activation)?;
     let method = NavigationMethod::from_method_str(&method_name).unwrap_or(NavigationMethod::Post);
 
-    spawn_load_var_fetch(activation, target, url, Some((this, method)))?;
+    let request = activation.object_into_request(this, url, Some(method));
+    let Some(target) = args.get(1).and_then(|v| v.as_object_ignoring_clip()) else {
+        return Ok(false.into());
+    };
+
+    spawn_load_var_fetch(activation, target, request)?;
 
     Ok(true.into())
 }
@@ -250,22 +242,22 @@ fn to_string<'gc>(
 fn spawn_load_var_fetch<'gc>(
     activation: &mut Activation<'_, 'gc>,
     loader_object: Object<'gc>,
-    url: AvmString<'gc>,
-    send_object: Option<(Object<'gc>, NavigationMethod)>,
-) -> Result<Value<'gc>, Error<'gc>> {
-    let request = if let Some((send_object, method)) = send_object {
-        // Send properties from `send_object`.
-        activation.object_into_request(send_object, url, Some(method))
-    } else {
-        // Not sending any parameters.
-        Request::get(url.to_utf8_lossy().into_owned())
-    };
-
-    let future =
-        crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
-    activation.context.navigator.spawn_future(future);
-
+    request: Request,
+) -> Result<(), Error<'gc>> {
     // Create hidden properties on object.
+    let loaded_string = istr!("loaded");
+
+    if !loader_object.has_property(activation, loaded_string) {
+        loader_object.define_value(
+            activation.gc(),
+            loaded_string,
+            false.into(),
+            Attribute::DONT_DELETE | Attribute::DONT_ENUM,
+        );
+    } else {
+        loader_object.set(loaded_string, false, activation)?;
+    }
+
     let bytes_loaded_string = istr!("_bytesLoaded");
 
     if !loader_object.has_property(activation, bytes_loaded_string) {
@@ -292,18 +284,9 @@ fn spawn_load_var_fetch<'gc>(
         loader_object.set(bytes_total_string, Value::Undefined, activation)?;
     }
 
-    let loaded_string = istr!("loaded");
+    let future =
+        crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
+    activation.context.navigator.spawn_future(future);
 
-    if !loader_object.has_property(activation, loaded_string) {
-        loader_object.define_value(
-            activation.gc(),
-            loaded_string,
-            false.into(),
-            Attribute::DONT_DELETE | Attribute::DONT_ENUM,
-        );
-    } else {
-        loader_object.set(loaded_string, false, activation)?;
-    }
-
-    Ok(true.into())
+    Ok(())
 }

@@ -1,8 +1,8 @@
 LoadVars.load
 toString: url
+set: loaded = false
 set: _bytesLoaded = 0
 set: _bytesTotal = undefined
-set: loaded = false
 true
 LoadVars.send
 toString: url
@@ -21,16 +21,21 @@ toString: url
 toString: method
 get: probe
 toString: probe
+set: loaded = false
 set: _bytesLoaded = 0
 set: _bytesTotal = undefined
-set: loaded = false
 true
 LoadVars.sendAndLoad with invalid target
 toString: url
+toString: method
+get: probe
+toString: probe
 false
 LoadVars.load without arguments
 false
 LoadVars.send without arguments
+get: probe
+toString: probe
 false
 END
 Navigator::fetch:
