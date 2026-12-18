@@ -752,11 +752,8 @@ fn sort_internal<'gc>(
 
     if options.contains(SortOptions::UNIQUE_SORT) {
         // Check for uniqueness. Return 0 if there is a duplicated value.
-        let compare_fn = if is_sort_on {
-            compare_fn
-        } else {
-            Box::new(sort_compare)
-        };
+        // The check must use the same comparator the elements were sorted
+        // with, including a custom compare function passed to `Array.sort`.
         for pair in elements.windows(2) {
             let (_, a) = pair[0];
             let (_, b) = pair[1];

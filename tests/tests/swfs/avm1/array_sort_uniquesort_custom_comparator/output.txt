@@ -1,0 +1,12 @@
+// ["aa", "bb", "c"].sort(byLen, Array.UNIQUESORT)
+0
+aa,bb,c
+
+// ["aa", "c", "bb"].sort(byLen, Array.UNIQUESORT)
+0
+aa,c,bb
+
+// ["ccc", "a", "bb"].sort(byLen, Array.UNIQUESORT)
+a,bb,ccc
+a,bb,ccc
+
