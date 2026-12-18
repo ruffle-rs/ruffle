@@ -242,7 +242,13 @@ impl<'gc> MovieLibrary<'gc> {
         match character {
             Character::Bitmap(bitmap) => {
                 let avm2_class = bitmap.avm2_class();
-                let bitmap = bitmap.compressed().decode().unwrap();
+                let bitmap = match bitmap.compressed().decode() {
+                    Ok(bitmap) => bitmap,
+                    Err(e) => {
+                        tracing::error!("Failed to decode bitmap character {id}: {e}");
+                        return None;
+                    }
+                };
                 let bitmap = Bitmap::new(mc, id, bitmap, self.swf);
                 bitmap.set_avm2_bitmapdata_class(mc, avm2_class);
                 Some(bitmap.instantiate(mc).into())
