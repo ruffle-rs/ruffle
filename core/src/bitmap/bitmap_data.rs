@@ -191,7 +191,7 @@ impl From<Color> for u32 {
 
 impl From<u32> for Color {
     fn from(i: u32) -> Self {
-        Color::bgra_u32(i)
+        Self::bgra_u32(i)
     }
 }
 
@@ -256,11 +256,7 @@ impl<'gc> BitmapData<'gc> {
         Self(BitmapRawDataWrapper::dummy(mc))
     }
 
-    pub fn clone_data(
-        &self,
-        mc: &Mutation<'gc>,
-        renderer: &mut dyn RenderBackend,
-    ) -> BitmapData<'gc> {
+    pub fn clone_data(&self, mc: &Mutation<'gc>, renderer: &mut dyn RenderBackend) -> Self {
         let data = self.0.clone_data(renderer);
         let data = BitmapRawDataWrapper::new(Gc::new(mc, data.into()));
         Self(data)
@@ -358,7 +354,7 @@ impl<'gc> BitmapData<'gc> {
         self.0.is_point_in_bounds(x, y)
     }
 
-    pub fn ptr_eq(&self, other: BitmapData<'gc>) -> bool {
+    pub fn ptr_eq(&self, other: Self) -> bool {
         self.0.ptr_eq(other.0)
     }
 }
@@ -708,7 +704,7 @@ mod wrapper {
             x >= 0 && x < self.width() as i32 && y >= 0 && y < self.height() as i32
         }
 
-        pub fn ptr_eq(&self, other: BitmapRawDataWrapper<'gc>) -> bool {
+        pub fn ptr_eq(&self, other: Self) -> bool {
             Gc::ptr_eq(self.0, other.0)
         }
     }
@@ -1032,12 +1028,12 @@ impl ThresholdOperation {
 
     pub fn matches(&self, value: u32, masked_threshold: u32) -> bool {
         match self {
-            ThresholdOperation::Equals => value == masked_threshold,
-            ThresholdOperation::NotEquals => value != masked_threshold,
-            ThresholdOperation::LessThan => value < masked_threshold,
-            ThresholdOperation::LessThanOrEquals => value <= masked_threshold,
-            ThresholdOperation::GreaterThan => value > masked_threshold,
-            ThresholdOperation::GreaterThanOrEquals => value >= masked_threshold,
+            Self::Equals => value == masked_threshold,
+            Self::NotEquals => value != masked_threshold,
+            Self::LessThan => value < masked_threshold,
+            Self::LessThanOrEquals => value <= masked_threshold,
+            Self::GreaterThan => value > masked_threshold,
+            Self::GreaterThanOrEquals => value >= masked_threshold,
         }
     }
 }

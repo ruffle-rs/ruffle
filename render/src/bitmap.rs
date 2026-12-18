@@ -58,7 +58,7 @@ pub type RgbaBufRead<'a> = Box<dyn FnOnce(&[u8], u32) + 'a>;
 pub trait SyncHandle: Any + Debug {}
 
 impl Clone for Box<dyn SyncHandle> {
-    fn clone(&self) -> Box<dyn SyncHandle> {
+    fn clone(&self) -> Self {
         panic!("SyncHandle should have been consumed before clone() is called!")
     }
 }
@@ -81,11 +81,11 @@ impl FromWStr for PixelSnapping {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s == b"always" {
-            Ok(PixelSnapping::Always)
+            Ok(Self::Always)
         } else if s == b"auto" {
-            Ok(PixelSnapping::Auto)
+            Ok(Self::Auto)
         } else if s == b"never" {
-            Ok(PixelSnapping::Never)
+            Ok(Self::Never)
         } else {
             Err(())
         }
@@ -95,11 +95,11 @@ impl FromWStr for PixelSnapping {
 impl PixelSnapping {
     pub fn apply(&self, matrix: &mut Matrix) {
         match self {
-            PixelSnapping::Always => {
+            Self::Always => {
                 matrix.tx = Twips::from_pixels(matrix.tx.to_pixels().round());
                 matrix.ty = Twips::from_pixels(matrix.ty.to_pixels().round());
             }
-            PixelSnapping::Auto => {
+            Self::Auto => {
                 if (matrix.a >= 0.999 && matrix.a <= 1.001)
                     && (matrix.d >= 0.999 && matrix.d <= 1.001)
                     && matrix.b == 0.0
@@ -111,7 +111,7 @@ impl PixelSnapping {
                     matrix.ty = Twips::from_pixels(matrix.ty.to_pixels().round());
                 }
             }
-            PixelSnapping::Never => {}
+            Self::Never => {}
         }
     }
 }
@@ -402,32 +402,30 @@ impl BitmapFormat {
     #[inline]
     pub fn length_for_size(self, width: usize, height: usize) -> usize {
         match self {
-            BitmapFormat::Rgb => width * height * 3,
-            BitmapFormat::Rgba => width * height * 4,
-            BitmapFormat::Yuv420p => width * height + width.div_ceil(2) * height.div_ceil(2) * 2,
-            BitmapFormat::Yuva420p => {
-                width * height * 2 + width.div_ceil(2) * height.div_ceil(2) * 2
-            }
+            Self::Rgb => width * height * 3,
+            Self::Rgba => width * height * 4,
+            Self::Yuv420p => width * height + width.div_ceil(2) * height.div_ceil(2) * 2,
+            Self::Yuva420p => width * height * 2 + width.div_ceil(2) * height.div_ceil(2) * 2,
         }
     }
 
     pub fn supports_transparency(self) -> bool {
         match self {
-            BitmapFormat::Rgb => false,
-            BitmapFormat::Rgba => true,
-            BitmapFormat::Yuv420p => false,
-            BitmapFormat::Yuva420p => true,
+            Self::Rgb => false,
+            Self::Rgba => true,
+            Self::Yuv420p => false,
+            Self::Yuva420p => true,
         }
     }
 
     pub fn bytes_per_pixel(self) -> Option<NonZeroUsize> {
         match self {
             #[allow(clippy::unwrap_used)]
-            BitmapFormat::Rgb => Some(NonZero::new(3).unwrap()),
+            Self::Rgb => Some(NonZero::new(3).unwrap()),
             #[allow(clippy::unwrap_used)]
-            BitmapFormat::Rgba => Some(NonZero::new(4).unwrap()),
-            BitmapFormat::Yuv420p => None,
-            BitmapFormat::Yuva420p => None,
+            Self::Rgba => Some(NonZero::new(4).unwrap()),
+            Self::Yuv420p => None,
+            Self::Yuva420p => None,
         }
     }
 }
@@ -563,7 +561,7 @@ impl PixelRegion {
         self.y_max = self.y_max.min(height);
     }
 
-    pub fn union(&mut self, other: PixelRegion) {
+    pub fn union(&mut self, other: Self) {
         self.x_min = self.x_min.min(other.x_min);
         self.y_min = self.y_min.min(other.y_min);
         self.x_max = self.x_max.max(other.x_max);
@@ -577,7 +575,7 @@ impl PixelRegion {
         self.y_max = self.y_max.max(y + 1);
     }
 
-    pub fn intersects(&self, other: PixelRegion) -> bool {
+    pub fn intersects(&self, other: Self) -> bool {
         // An empty region contains no pixels, and so never intersects anything,
         // even another region it's positioned inside of.
         if self.is_empty() || other.is_empty() {
@@ -621,7 +619,7 @@ impl PixelRegion {
         self_point: (i32, i32),
         other_point: (i32, i32),
         size: (i32, i32),
-        other: &mut PixelRegion,
+        other: &mut Self,
     ) {
         // Translate both regions to same coordinate system.
 

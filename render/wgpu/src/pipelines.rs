@@ -76,7 +76,7 @@ impl ShapePipeline {
         stencilless: wgpu::RenderPipeline,
         f: impl FnMut(MaskMode) -> wgpu::RenderPipeline,
     ) -> Self {
-        ShapePipeline {
+        Self {
             pipelines: EnumMap::from_fn(f),
             stencilless,
         }

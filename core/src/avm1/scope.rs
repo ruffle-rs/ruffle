@@ -33,7 +33,7 @@ pub enum ScopeClass {
 #[derive(Clone, Collect)]
 #[collect(no_drop)]
 pub struct Scope<'gc> {
-    parent: Option<Gc<'gc, Scope<'gc>>>,
+    parent: Option<Gc<'gc, Self>>,
     #[collect(require_static)]
     class: ScopeClass,
     values: Object<'gc>,
@@ -108,12 +108,12 @@ impl<'gc> Scope<'gc> {
     }
 
     /// Returns a reference to the parent scope object.
-    pub fn parent(&self) -> Option<Gc<'gc, Scope<'gc>>> {
+    pub fn parent(&self) -> Option<Gc<'gc, Self>> {
         self.parent
     }
 
     /// Produces first the scope itself, then its ancestors
-    pub fn ancestors(scope: Gc<'gc, Scope<'gc>>) -> impl Iterator<Item = Gc<'gc, Scope<'gc>>> {
+    pub fn ancestors(scope: Gc<'gc, Self>) -> impl Iterator<Item = Gc<'gc, Scope<'gc>>> {
         core::iter::successors(Some(scope), |scope| scope.parent)
     }
 

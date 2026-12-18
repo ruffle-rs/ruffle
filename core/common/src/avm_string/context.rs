@@ -111,7 +111,7 @@ pub trait HasStringContext<'gc> {
 
 impl<'gc> HasStringContext<'gc> for StringContext<'gc> {
     #[inline(always)]
-    fn strings_ref(&self) -> &StringContext<'gc> {
+    fn strings_ref(&self) -> &Self {
         self
     }
 }

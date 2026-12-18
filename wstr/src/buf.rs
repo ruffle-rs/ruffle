@@ -296,7 +296,7 @@ impl WString {
         // `from_buf` panics.
         let mut buffer = mem::take(self).into_buf();
         let result = f(&mut buffer);
-        *self = WString::from_buf(buffer);
+        *self = Self::from_buf(buffer);
 
         result
     }

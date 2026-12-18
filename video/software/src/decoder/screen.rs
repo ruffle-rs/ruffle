@@ -28,7 +28,7 @@ pub enum ScreenError {
 
 impl From<ScreenError> for Error {
     fn from(error: ScreenError) -> Self {
-        Error::DecoderError(Box::new(error))
+        Self::DecoderError(Box::new(error))
     }
 }
 

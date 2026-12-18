@@ -27,8 +27,8 @@ pub enum Error {
 }
 
 impl From<swf::error::UnexpectedEof> for Error {
-    fn from(_: swf::error::UnexpectedEof) -> Error {
-        Error::IOError(std::io::ErrorKind::UnexpectedEof.into())
+    fn from(_: swf::error::UnexpectedEof) -> Self {
+        Self::IOError(std::io::ErrorKind::UnexpectedEof.into())
     }
 }
 

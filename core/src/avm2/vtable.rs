@@ -602,7 +602,7 @@ pub enum VTableInitError {
 impl VTableInitError {
     pub fn into_avm<'gc>(self, activation: &mut Activation<'_, 'gc>) -> Error<'gc> {
         match self {
-            VTableInitError::SlotConflict => make_error_1107(activation),
+            Self::SlotConflict => make_error_1107(activation),
         }
     }
 }

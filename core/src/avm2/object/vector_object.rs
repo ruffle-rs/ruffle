@@ -67,10 +67,7 @@ pub struct VectorObjectData<'gc> {
 
 impl<'gc> VectorObject<'gc> {
     /// Wrap an existing vector in an object.
-    pub fn from_vector(
-        vector: VectorStorage<'gc>,
-        activation: &mut Activation<'_, 'gc>,
-    ) -> VectorObject<'gc> {
+    pub fn from_vector(vector: VectorStorage<'gc>, activation: &mut Activation<'_, 'gc>) -> Self {
         let value_type = vector.value_type();
         let vector_class = activation.avm2().classes().generic_vector;
 

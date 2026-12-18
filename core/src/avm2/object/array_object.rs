@@ -63,17 +63,14 @@ pub struct ArrayObjectData<'gc> {
 
 impl<'gc> ArrayObject<'gc> {
     /// Construct an empty array.
-    pub fn empty(context: &mut UpdateContext<'gc>) -> ArrayObject<'gc> {
+    pub fn empty(context: &mut UpdateContext<'gc>) -> Self {
         Self::from_storage(context, ArrayStorage::new(0))
     }
 
     /// Build an array object from storage.
     ///
     /// This will produce an instance of the system `Array` class.
-    pub fn from_storage(
-        context: &mut UpdateContext<'gc>,
-        array: ArrayStorage<'gc>,
-    ) -> ArrayObject<'gc> {
+    pub fn from_storage(context: &mut UpdateContext<'gc>, array: ArrayStorage<'gc>) -> Self {
         let class = context.avm2.classes().array;
         let base = ScriptObjectData::new(class);
 

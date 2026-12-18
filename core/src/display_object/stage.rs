@@ -154,7 +154,7 @@ pub struct StageData<'gc> {
 }
 
 impl<'gc> Stage<'gc> {
-    pub fn empty(gc_context: &Mutation<'gc>, fullscreen: bool, movie: SwfMovie<'gc>) -> Stage<'gc> {
+    pub fn empty(gc_context: &Mutation<'gc>, fullscreen: bool, movie: SwfMovie<'gc>) -> Self {
         let stage = Self(Gc::new(
             gc_context,
             StageData {
@@ -977,10 +977,10 @@ pub enum StageScaleMode {
 impl Display for StageScaleMode {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         let s = match *self {
-            StageScaleMode::ExactFit => "exact_fit",
-            StageScaleMode::NoBorder => "no_border",
-            StageScaleMode::NoScale => "no_scale",
-            StageScaleMode::ShowAll => "show_all",
+            Self::ExactFit => "exact_fit",
+            Self::NoBorder => "no_border",
+            Self::NoScale => "no_scale",
+            Self::ShowAll => "show_all",
         };
         f.write_str(s)
     }
@@ -991,10 +991,10 @@ impl FromStr for StageScaleMode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let scale_mode = match s {
-            "exact_fit" => StageScaleMode::ExactFit,
-            "no_border" => StageScaleMode::NoBorder,
-            "no_scale" => StageScaleMode::NoScale,
-            "show_all" => StageScaleMode::ShowAll,
+            "exact_fit" => Self::ExactFit,
+            "no_border" => Self::NoBorder,
+            "no_scale" => Self::NoScale,
+            "show_all" => Self::ShowAll,
             _ => return Err(ParseEnumError),
         };
         Ok(scale_mode)
@@ -1006,13 +1006,13 @@ impl FromWStr for StageScaleMode {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s.eq_ignore_case(WStr::from_units(b"exactfit")) {
-            Ok(StageScaleMode::ExactFit)
+            Ok(Self::ExactFit)
         } else if s.eq_ignore_case(WStr::from_units(b"noborder")) {
-            Ok(StageScaleMode::NoBorder)
+            Ok(Self::NoBorder)
         } else if s.eq_ignore_case(WStr::from_units(b"noscale")) {
-            Ok(StageScaleMode::NoScale)
+            Ok(Self::NoScale)
         } else if s.eq_ignore_case(WStr::from_units(b"showall")) {
-            Ok(StageScaleMode::ShowAll)
+            Ok(Self::ShowAll)
         } else {
             Err(ParseEnumError)
         }
@@ -1051,9 +1051,9 @@ impl Display for StageDisplayState {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         // Match string values returned by AS.
         let s = match *self {
-            StageDisplayState::FullScreen => "fullScreen",
-            StageDisplayState::FullScreenInteractive => "fullScreenInteractive",
-            StageDisplayState::Normal => "normal",
+            Self::FullScreen => "fullScreen",
+            Self::FullScreenInteractive => "fullScreenInteractive",
+            Self::Normal => "normal",
         };
         f.write_str(s)
     }
@@ -1064,9 +1064,9 @@ impl FromStr for StageDisplayState {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let display_state = match s.to_ascii_lowercase().as_str() {
-            "fullscreen" => StageDisplayState::FullScreen,
-            "fullscreeninteractive" => StageDisplayState::FullScreenInteractive,
-            "normal" => StageDisplayState::Normal,
+            "fullscreen" => Self::FullScreen,
+            "fullscreeninteractive" => Self::FullScreenInteractive,
+            "normal" => Self::Normal,
             _ => return Err(ParseEnumError),
         };
         Ok(display_state)
@@ -1078,11 +1078,11 @@ impl FromWStr for StageDisplayState {
 
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         if s.eq_ignore_case(WStr::from_units(b"fullscreen")) {
-            Ok(StageDisplayState::FullScreen)
+            Ok(Self::FullScreen)
         } else if s.eq_ignore_case(WStr::from_units(b"fullscreeninteractive")) {
-            Ok(StageDisplayState::FullScreenInteractive)
+            Ok(Self::FullScreenInteractive)
         } else if s.eq_ignore_case(WStr::from_units(b"normal")) {
-            Ok(StageDisplayState::Normal)
+            Ok(Self::Normal)
         } else {
             Err(ParseEnumError)
         }
@@ -1117,15 +1117,15 @@ impl FromStr for StageAlign {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let align = match s {
-            "bottom" => StageAlign::BOTTOM,
-            "bottom_left" => StageAlign::BOTTOM | StageAlign::LEFT,
-            "bottom_right" => StageAlign::BOTTOM | StageAlign::RIGHT,
-            "left" => StageAlign::LEFT,
-            "right" => StageAlign::RIGHT,
-            "top" => StageAlign::TOP,
-            "top_left" => StageAlign::TOP | StageAlign::LEFT,
-            "top_right" => StageAlign::TOP | StageAlign::RIGHT,
-            "center" => StageAlign::empty(),
+            "bottom" => Self::BOTTOM,
+            "bottom_left" => Self::BOTTOM | Self::LEFT,
+            "bottom_right" => Self::BOTTOM | Self::RIGHT,
+            "left" => Self::LEFT,
+            "right" => Self::RIGHT,
+            "top" => Self::TOP,
+            "top_left" => Self::TOP | Self::LEFT,
+            "top_right" => Self::TOP | Self::RIGHT,
+            "center" => Self::empty(),
             _ => return Err(ParseEnumError),
         };
         Ok(align)
@@ -1135,21 +1135,21 @@ impl FromStr for StageAlign {
 impl Display for StageAlign {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         f.write_str(match *self {
-            StageAlign::BOTTOM => "bottom",
-            StageAlign::LEFT => "left",
-            StageAlign::RIGHT => "right",
-            StageAlign::TOP => "top",
+            Self::BOTTOM => "bottom",
+            Self::LEFT => "left",
+            Self::RIGHT => "right",
+            Self::TOP => "top",
             _ => {
-                if self.contains(StageAlign::BOTTOM) {
-                    match self.difference(StageAlign::BOTTOM) {
-                        StageAlign::LEFT => "bottom_left",
-                        StageAlign::RIGHT => "bottom_right",
+                if self.contains(Self::BOTTOM) {
+                    match self.difference(Self::BOTTOM) {
+                        Self::LEFT => "bottom_left",
+                        Self::RIGHT => "bottom_right",
                         _ => "center",
                     }
-                } else if self.contains(StageAlign::TOP) {
-                    match self.difference(StageAlign::TOP) {
-                        StageAlign::LEFT => "top_left",
-                        StageAlign::RIGHT => "top_right",
+                } else if self.contains(Self::TOP) {
+                    match self.difference(Self::TOP) {
+                        Self::LEFT => "top_left",
+                        Self::RIGHT => "top_right",
                         _ => "center",
                     }
                 } else {
@@ -1166,13 +1166,13 @@ impl FromWStr for StageAlign {
     fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
         // Chars get converted into flags.
         // This means "tbbtlbltblbrllrbltlrtbl" is valid, resulting in "TBLR".
-        let mut align = StageAlign::default();
+        let mut align = Self::default();
         for c in s.iter() {
             match u8::try_from(c).map(|c| c.to_ascii_uppercase()) {
-                Ok(b'T') => align.insert(StageAlign::TOP),
-                Ok(b'B') => align.insert(StageAlign::BOTTOM),
-                Ok(b'L') => align.insert(StageAlign::LEFT),
-                Ok(b'R') => align.insert(StageAlign::RIGHT),
+                Ok(b'T') => align.insert(Self::TOP),
+                Ok(b'B') => align.insert(Self::BOTTOM),
+                Ok(b'L') => align.insert(Self::LEFT),
+                Ok(b'R') => align.insert(Self::RIGHT),
                 _ => (),
             }
         }
@@ -1218,11 +1218,11 @@ pub enum WindowMode {
 impl Display for WindowMode {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         let s = match *self {
-            WindowMode::Window => "window",
-            WindowMode::Opaque => "opaque",
-            WindowMode::Transparent => "transparent",
-            WindowMode::Direct => "direct",
-            WindowMode::Gpu => "gpu",
+            Self::Window => "window",
+            Self::Opaque => "opaque",
+            Self::Transparent => "transparent",
+            Self::Direct => "direct",
+            Self::Gpu => "gpu",
         };
         f.write_str(s)
     }
@@ -1233,11 +1233,11 @@ impl FromStr for WindowMode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let window_mode = match s.to_ascii_lowercase().as_str() {
-            "window" => WindowMode::Window,
-            "opaque" => WindowMode::Opaque,
-            "transparent" => WindowMode::Transparent,
-            "direct" => WindowMode::Direct,
-            "gpu" => WindowMode::Gpu,
+            "window" => Self::Window,
+            "opaque" => Self::Opaque,
+            "transparent" => Self::Transparent,
+            "direct" => Self::Direct,
+            "gpu" => Self::Gpu,
             _ => return Err(ParseEnumError),
         };
         Ok(window_mode)

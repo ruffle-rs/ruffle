@@ -181,7 +181,7 @@ impl QueueSyncHandle {
         frame: &mut ActiveFrame,
     ) -> R {
         match self {
-            QueueSyncHandle::AlreadyCopied {
+            Self::AlreadyCopied {
                 index,
                 buffer,
                 copy_dimensions,
@@ -193,7 +193,7 @@ impl QueueSyncHandle {
                 index,
                 with_rgba,
             ),
-            QueueSyncHandle::NotCopied {
+            Self::NotCopied {
                 handle,
                 copy_area,
                 descriptors,

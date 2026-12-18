@@ -713,7 +713,7 @@ pub struct OptimizerSettings {
 
 impl OptimizerSettings {
     pub fn enable_all() -> Self {
-        OptimizerSettings {
+        Self {
             early_binding_enabled: true,
             dse_enabled: true,
         }

@@ -51,7 +51,7 @@ impl ShaderObject for ObjectWrapper {
     }
 
     fn equals(&self, other: &dyn ShaderObject) -> bool {
-        if let Some(other_wrapper) = <dyn Any>::downcast_ref::<ObjectWrapper>(other) {
+        if let Some(other_wrapper) = <dyn Any>::downcast_ref::<Self>(other) {
             std::ptr::eq(self.root.as_ptr(), other_wrapper.root.as_ptr())
         } else {
             false
@@ -141,7 +141,7 @@ impl FilterAvm2Ext for Filter {
             .gradientbevelfilter
             .inner_class_definition();
         if object.is_of_type(gradient_bevel_filter) {
-            return Ok(Filter::GradientBevelFilter(avm2_to_gradient_filter(
+            return Ok(Self::GradientBevelFilter(avm2_to_gradient_filter(
                 activation, object,
             )?));
         }
@@ -152,7 +152,7 @@ impl FilterAvm2Ext for Filter {
             .gradientglowfilter
             .inner_class_definition();
         if object.is_of_type(gradient_glow_filter) {
-            return Ok(Filter::GradientGlowFilter(avm2_to_gradient_filter(
+            return Ok(Self::GradientGlowFilter(avm2_to_gradient_filter(
                 activation, object,
             )?));
         }
@@ -163,7 +163,7 @@ impl FilterAvm2Ext for Filter {
             .shaderfilter
             .inner_class_definition();
         if object.is_of_type(shader_filter) {
-            return Ok(Filter::ShaderFilter(avm2_to_shader_filter(
+            return Ok(Self::ShaderFilter(avm2_to_shader_filter(
                 activation, object,
             )?));
         }
@@ -176,24 +176,24 @@ impl FilterAvm2Ext for Filter {
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         match self {
-            Filter::BevelFilter(filter) => bevel_filter_to_avm2(activation, filter),
-            Filter::BlurFilter(filter) => blur_filter_to_avm2(activation, filter),
-            Filter::ColorMatrixFilter(filter) => color_matrix_filter_to_avm2(activation, filter),
-            Filter::ConvolutionFilter(filter) => convolution_filter_to_avm2(activation, filter),
-            Filter::DisplacementMapFilter(filter) => {
+            Self::BevelFilter(filter) => bevel_filter_to_avm2(activation, filter),
+            Self::BlurFilter(filter) => blur_filter_to_avm2(activation, filter),
+            Self::ColorMatrixFilter(filter) => color_matrix_filter_to_avm2(activation, filter),
+            Self::ConvolutionFilter(filter) => convolution_filter_to_avm2(activation, filter),
+            Self::DisplacementMapFilter(filter) => {
                 displacement_map_filter_to_avm2(activation, filter)
             }
-            Filter::DropShadowFilter(filter) => drop_shadow_filter_to_avm2(activation, filter),
-            Filter::GlowFilter(filter) => glow_filter_to_avm2(activation, filter),
-            Filter::GradientBevelFilter(filter) => {
+            Self::DropShadowFilter(filter) => drop_shadow_filter_to_avm2(activation, filter),
+            Self::GlowFilter(filter) => glow_filter_to_avm2(activation, filter),
+            Self::GradientBevelFilter(filter) => {
                 let gradientbevelfilter = activation.avm2().classes().gradientbevelfilter;
                 gradient_filter_to_avm2(activation, filter, gradientbevelfilter)
             }
-            Filter::GradientGlowFilter(filter) => {
+            Self::GradientGlowFilter(filter) => {
                 let gradientglowfilter = activation.avm2().classes().gradientglowfilter;
                 gradient_filter_to_avm2(activation, filter, gradientglowfilter)
             }
-            Filter::ShaderFilter(filter) => shader_filter_to_avm2(activation, filter),
+            Self::ShaderFilter(filter) => shader_filter_to_avm2(activation, filter),
         }
     }
 }

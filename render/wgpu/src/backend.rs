@@ -1259,9 +1259,9 @@ pub enum RenderTargetMode {
 impl RenderTargetMode {
     pub fn color(&self) -> Option<wgpu::Color> {
         match self {
-            RenderTargetMode::FreshWithColor(color) => Some(*color),
-            RenderTargetMode::FreshWithTexture(_) => None,
-            RenderTargetMode::ExistingWithColor(_, color) => Some(*color),
+            Self::FreshWithColor(color) => Some(*color),
+            Self::FreshWithTexture(_) => None,
+            Self::ExistingWithColor(_, color) => Some(*color),
         }
     }
 }

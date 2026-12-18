@@ -14,8 +14,8 @@ impl FromStr for FilenamePattern {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "single_file" => Ok(FilenamePattern::SingleFile),
-            "with_timestamp" => Ok(FilenamePattern::WithTimestamp),
+            "single_file" => Ok(Self::SingleFile),
+            "with_timestamp" => Ok(Self::WithTimestamp),
             _ => Err(()),
         }
     }
@@ -24,8 +24,8 @@ impl FromStr for FilenamePattern {
 impl FilenamePattern {
     pub fn create_path(self, directory: &Path) -> PathBuf {
         match self {
-            FilenamePattern::SingleFile => directory.join("ruffle.log"),
-            FilenamePattern::WithTimestamp => {
+            Self::SingleFile => directory.join("ruffle.log"),
+            Self::WithTimestamp => {
                 directory.join(Utc::now().format("ruffle_%F_%H-%M-%S.log").to_string())
             }
         }
@@ -33,8 +33,8 @@ impl FilenamePattern {
 
     pub fn as_str(self) -> &'static str {
         match self {
-            FilenamePattern::SingleFile => "single_file",
-            FilenamePattern::WithTimestamp => "with_timestamp",
+            Self::SingleFile => "single_file",
+            Self::WithTimestamp => "with_timestamp",
         }
     }
 }
