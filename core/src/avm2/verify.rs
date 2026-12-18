@@ -63,9 +63,14 @@ pub fn verify_method<'gc>(
     method: Method<'gc>,
 ) -> Result<VerifiedMethodInfo<'gc>, Error<'gc>> {
     let mc = activation.gc();
-    let body = method
-        .body()
-        .expect("Cannot verify non-native method without body!");
+    let Some(body) = method.body() else {
+        // Method::from_method_index creates a bytecode method for any
+        // non-native method, even one whose method_info has no body in
+        // the ABC. Compilers never emit that, but a crafted or corrupt
+        // SWF can; Flash Player rejects it with a VerifyError instead
+        // of crashing.
+        return Err(make_error_1107(activation));
+    };
 
     let param_count = method.method().params.len();
     let max_locals = body.num_locals;
@@ -347,8 +352,11 @@ pub fn verify_method<'gc>(
             let namespaces = pooled_variable_name.namespace_set();
 
             if namespaces.is_empty() {
-                // NOTE: avmplus segfaults here
-                panic!("Should have at least one namespace for QName in exception variable name");
+                // NOTE: avmplus segfaults here. The ABC reader accepts a
+                // namespace set with a count of zero, so a crafted SWF can
+                // reach this; reject it like the lazy-component case above
+                // instead of panicking.
+                return Err(make_error_1107(activation));
             }
 
             let name = pooled_variable_name.local_name().expect("Just checked");
@@ -525,9 +533,12 @@ fn create_activation_class<'gc>(
 ) -> Result<Option<Class<'gc>>, Error<'gc>> {
     let translation_unit = method.translation_unit();
     let abc_method = method.method();
-    let body = method
-        .body()
-        .expect("Cannot verify non-native method without body!");
+    // verify_method has already rejected a bytecode method without a
+    // body before calling us; keep the same error here instead of an
+    // expect so this helper can never panic on its own.
+    let Some(body) = method.body() else {
+        return Err(make_error_1107(activation));
+    };
 
     if abc_method.flags.contains(AbcMethodFlags::NEED_ACTIVATION) {
         let activation_class =
