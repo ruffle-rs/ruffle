@@ -452,6 +452,12 @@ impl<'a> NagaBuilder<'a> {
                     mipmap: sampler_field.mipmap,
                 };
                 let index = sampler_field.reg_num as usize;
+                if index >= MAX_TEXTURES {
+                    return Err(AgalError::RegisterOutOfRange {
+                        index: index as u32,
+                        limit: MAX_TEXTURES as u32,
+                    });
+                }
                 if sampler_configs[index].is_none() {
                     sampler_configs[index] = Some(sampler_config);
                 } else if sampler_configs[index] != Some(sampler_config) {
@@ -738,6 +744,13 @@ impl<'a> NagaBuilder<'a> {
 
     fn get_vertex_input(&mut self, index: u16) -> Result<Handle<Expression>> {
         let index = index as usize;
+        if index >= MAX_VERTEX_ATTRIBUTES {
+            return Err(AgalError::RegisterOutOfRange {
+                index: index as u32,
+                limit: MAX_VERTEX_ATTRIBUTES as u32,
+            }
+            .into());
+        }
         if index >= self.vertex_input_expressions.len() {
             self.vertex_input_expressions.resize(index + 1, None);
         }
@@ -776,8 +789,15 @@ impl<'a> NagaBuilder<'a> {
         Ok(self.vertex_input_expressions[index].unwrap())
     }
 
-    fn get_temporary_register(&mut self, index: u16) -> Handle<Expression> {
+    fn get_temporary_register(&mut self, index: u16) -> Result<Handle<Expression>> {
         let index = index as usize;
+        if index >= self.temporary_registers.len() {
+            return Err(AgalError::RegisterOutOfRange {
+                index: index as u32,
+                limit: self.temporary_registers.len() as u32,
+            }
+            .into());
+        }
         if self.temporary_registers[index].is_none() {
             let local = self.func.local_variables.append(
                 LocalVariable {
@@ -794,7 +814,7 @@ impl<'a> NagaBuilder<'a> {
                 .append(Expression::LocalVariable(local), Span::UNDEFINED);
             self.temporary_registers[index] = Some(expr);
         }
-        self.temporary_registers[index].unwrap()
+        Ok(self.temporary_registers[index].unwrap())
     }
 
     fn emit_const_register_load(&mut self, index: u16) -> Handle<Expression> {
@@ -828,19 +848,30 @@ impl<'a> NagaBuilder<'a> {
         })
     }
 
-    pub(crate) fn emit_varying_load(&mut self, index: u16) -> Handle<Expression> {
+    pub(crate) fn emit_varying_load(&mut self, index: u16) -> Result<Handle<Expression>> {
         // A LocalVariable evaluates to a pointer, so we need to load it
-        let varying_expr = self.get_varying_pointer(index);
-        match self.shader_config.shader_type {
+        let varying_expr = self.get_varying_pointer(index)?;
+        Ok(match self.shader_config.shader_type {
             ShaderType::Vertex => self.evaluate_expr(Expression::Load {
                 pointer: varying_expr,
             }),
             ShaderType::Fragment => varying_expr,
-        }
+        })
     }
 
-    fn emit_texture_load(&mut self, index: u16, dimension: Dimension) -> TextureBindingData {
+    fn emit_texture_load(
+        &mut self,
+        index: u16,
+        dimension: Dimension,
+    ) -> Result<TextureBindingData> {
         let index = index as usize;
+        if index >= self.texture_bindings.len() {
+            return Err(AgalError::RegisterOutOfRange {
+                index: index as u32,
+                limit: self.texture_bindings.len() as u32,
+            }
+            .into());
+        }
         if self.texture_bindings[index].is_none() {
             let global_var = self.module.global_variables.append(
                 GlobalVariable {
@@ -895,7 +926,7 @@ impl<'a> NagaBuilder<'a> {
             });
         }
         let data = self.texture_bindings[index].as_ref().unwrap();
-        *data
+        Ok(*data)
     }
 
     fn emit_source_field_load(
@@ -922,7 +953,7 @@ impl<'a> NagaBuilder<'a> {
                         .ok_or(Error::MissingVertexAttributeData)?,
                 )),
                 RegisterType::Varying => Ok((
-                    self.emit_varying_load(reg_num),
+                    self.emit_varying_load(reg_num)?,
                     VertexAttributeFormat::Float4,
                 )),
                 RegisterType::Constant => Ok((
@@ -931,7 +962,7 @@ impl<'a> NagaBuilder<'a> {
                     VertexAttributeFormat::Float4,
                 )),
                 RegisterType::Temporary => Ok({
-                    let temp = self.get_temporary_register(reg_num);
+                    let temp = self.get_temporary_register(reg_num)?;
                     (
                         self.evaluate_expr(Expression::Load { pointer: temp }),
                         VertexAttributeFormat::Float4,
@@ -1064,8 +1095,8 @@ impl<'a> NagaBuilder<'a> {
     fn emit_dest_store(&mut self, dest: &DestField, expr: Handle<Expression>) -> Result<()> {
         let base_expr = match dest.register_type {
             RegisterType::Output => self.dest,
-            RegisterType::Varying => self.get_varying_pointer(dest.reg_num),
-            RegisterType::Temporary => self.get_temporary_register(dest.reg_num),
+            RegisterType::Varying => self.get_varying_pointer(dest.reg_num)?,
+            RegisterType::Temporary => self.get_temporary_register(dest.reg_num)?,
             _ => {
                 return Err(Error::Unimplemented(format!(
                     "Unimplemented dest reg type: {dest:?}",
@@ -1270,7 +1301,7 @@ impl<'a> NagaBuilder<'a> {
 
                 let texture_id = sampler_field.reg_num;
                 if sampler_field.reg_type != RegisterType::Sampler {
-                    panic!("Invalid sample register type {sampler_field:?}");
+                    return Err(AgalError::InvalidSampleRegisterType.into());
                 }
 
                 let coord = self.emit_source_field_load(source1, false)?;
@@ -1303,7 +1334,8 @@ impl<'a> NagaBuilder<'a> {
                     }
                 };
 
-                let texture_binding = self.emit_texture_load(texture_id, sampler_field.dimension);
+                let texture_binding =
+                    self.emit_texture_load(texture_id, sampler_field.dimension)?;
                 let tex = self.evaluate_expr(Expression::ImageSample {
                     image: texture_binding.texture_global_var,
                     sampler: texture_binding.sampler_global_var,
@@ -1496,24 +1528,19 @@ impl<'a> NagaBuilder<'a> {
                     condition: all_match,
                 })
             }
-            Opcode::Els => {
-                if let BlockStackEntry::IfElse {
-                    after_if: _,
-                    after_else: _,
-                    in_after_if,
-                    condition: _,
-                } = self.blocks.last_mut().unwrap()
-                {
+            Opcode::Els => match self.blocks.last_mut() {
+                Some(BlockStackEntry::IfElse { in_after_if, .. }) => {
                     if !*in_after_if {
-                        panic!("Multiple' els' opcodes for single 'if' opcode");
+                        return Err(AgalError::DuplicateElse.into());
                     }
                     *in_after_if = false;
-                } else {
-                    unreachable!()
                 }
-            }
+                _ => return Err(AgalError::ElseWithoutMatchingIf.into()),
+            },
             Opcode::Eif => {
-                let block = self.blocks.pop().unwrap();
+                let Some(block) = self.blocks.pop() else {
+                    return Err(AgalError::EifWithoutMatchingIf.into());
+                };
 
                 match block {
                     BlockStackEntry::IfElse {
@@ -1532,8 +1559,8 @@ impl<'a> NagaBuilder<'a> {
                             reject: after_else,
                         });
                     }
-                    BlockStackEntry::Normal(block) => {
-                        panic!("Eif opcode without matching 'if': {block:?}")
+                    BlockStackEntry::Normal(_) => {
+                        return Err(AgalError::EifWithoutMatchingIf.into());
                     }
                 }
             }
@@ -1765,18 +1792,21 @@ impl<'a> NagaBuilder<'a> {
             binding: None,
         });
 
-        let return_expr = self.build_output_expr(return_ty);
+        let return_expr = self.build_output_expr(return_ty)?;
         self.push_statement(Statement::Return {
             value: Some(return_expr),
         });
 
-        let block = match self.blocks.pop().unwrap() {
-            BlockStackEntry::Normal(block) => block,
-            block => panic!("Unfinished if statement: {block:?}"),
+        let block = match self.blocks.pop() {
+            Some(BlockStackEntry::Normal(block)) => block,
+            Some(BlockStackEntry::IfElse { .. }) => {
+                return Err(AgalError::UnfinishedIfStatement.into());
+            }
+            None => return Err(AgalError::UnbalancedBlocks.into()),
         };
 
         if !self.blocks.is_empty() {
-            panic!("Unbalanced blocks: {:?}", self.blocks);
+            return Err(AgalError::UnbalancedBlocks.into());
         }
         if !self.func.body.is_empty() {
             panic!("Incorrectly wrote to function body: {:?}", self.func.body);

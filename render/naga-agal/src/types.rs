@@ -74,7 +74,11 @@ impl DestField {
     pub fn parse(val: u32) -> Result<DestField, AgalError> {
         let reg_num = (val & 0xFFFF) as u16;
         let write_mask = Mask::from_bits(((val >> 16) & 0xF) as u8).unwrap();
-        let reg_type = RegisterType::from_u16(((val >> 24) & 0xF) as u16).unwrap();
+        let reg_type = RegisterType::from_u16(((val >> 24) & 0xF) as u16).ok_or(
+            AgalError::InvalidRegisterType {
+                value: (val >> 24) & 0xF,
+            },
+        )?;
         Ok(DestField {
             register_type: reg_type,
             write_mask,
@@ -110,8 +114,16 @@ impl SourceField {
         let reg_num = (val & 0xFFFF) as u16;
         let indirect_offset = ((val >> 16) & 0xFF) as u8;
         let swizzle = ((val >> 24) & 0xFF) as u8;
-        let register_type = RegisterType::from_u16(((val >> 32) & 0xF) as u16).unwrap();
-        let index_type = RegisterType::from_u16(((val >> 40) & 0xF) as u16).unwrap();
+        let register_type = RegisterType::from_u16(((val >> 32) & 0xF) as u16).ok_or(
+            AgalError::InvalidRegisterType {
+                value: ((val >> 32) & 0xF) as u32,
+            },
+        )?;
+        let index_type = RegisterType::from_u16(((val >> 40) & 0xF) as u16).ok_or(
+            AgalError::InvalidRegisterType {
+                value: ((val >> 40) & 0xF) as u32,
+            },
+        )?;
         let index_select = ((val >> 48) & 0x3) as u8;
         let direct_mode = DirectMode::from_u16(((val >> 63) & 0x1) as u16).unwrap();
         Ok(SourceField {
@@ -205,12 +217,27 @@ impl SamplerField {
     pub fn parse(val: u64) -> Result<SamplerField, AgalError> {
         let reg_num = (val & 0xFFFF) as u16;
         let load_bias = ((val >> 16) & 0xFF) as i8;
-        let reg_type = RegisterType::from_u64((val >> 32) & 0xF).unwrap();
-        let dimension = Dimension::from_u64((val >> 44) & 0xF).unwrap();
-        let special = Special::parse(((val >> 48) & 0xF) as u8).unwrap();
-        let wrapping = Wrapping::from_u64((val >> 52) & 0xF).unwrap();
-        let mipmap = Mipmap::from_u64((val >> 56) & 0xF).unwrap();
-        let filter = Filter::from_u64((val >> 60) & 0xF).unwrap();
+        let reg_type =
+            RegisterType::from_u64((val >> 32) & 0xF).ok_or(AgalError::InvalidRegisterType {
+                value: ((val >> 32) & 0xF) as u32,
+            })?;
+        let dimension =
+            Dimension::from_u64((val >> 44) & 0xF).ok_or(AgalError::InvalidSamplerDimension {
+                value: ((val >> 44) & 0xF) as u32,
+            })?;
+        let special = Special::parse(((val >> 48) & 0xF) as u8)?;
+        let wrapping =
+            Wrapping::from_u64((val >> 52) & 0xF).ok_or(AgalError::InvalidSamplerWrapping {
+                value: ((val >> 52) & 0xF) as u32,
+            })?;
+        let mipmap =
+            Mipmap::from_u64((val >> 56) & 0xF).ok_or(AgalError::InvalidSamplerMipmap {
+                value: ((val >> 56) & 0xF) as u32,
+            })?;
+        let filter =
+            Filter::from_u64((val >> 60) & 0xF).ok_or(AgalError::InvalidSamplerFilter {
+                value: ((val >> 60) & 0xF) as u32,
+            })?;
 
         Ok(SamplerField {
             filter,
@@ -222,6 +249,102 @@ impl SamplerField {
             reg_num,
             reg_type,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dest_field_invalid_register_type() {
+        // Register type nibble 7 is not a valid `RegisterType`.
+        let val = 7 << 24;
+        assert!(matches!(
+            DestField::parse(val),
+            Err(AgalError::InvalidRegisterType { value: 7 })
+        ));
+    }
+
+    #[test]
+    fn dest_field_valid() {
+        let field = DestField::parse((2 << 24) | (0xF << 16) | 3).unwrap();
+        assert!(matches!(field.register_type, RegisterType::Temporary));
+        assert_eq!(field.reg_num, 3);
+    }
+
+    #[test]
+    fn source_field_invalid_register_type() {
+        let val = 7u64 << 32;
+        assert!(matches!(
+            SourceField::parse(val),
+            Err(AgalError::InvalidRegisterType { value: 7 })
+        ));
+    }
+
+    #[test]
+    fn source_field_invalid_index_type() {
+        // The index register type nibble is validated even for
+        // direct-mode operands, which never use it.
+        let val = (1u64 << 32) | (9u64 << 40);
+        assert!(matches!(
+            SourceField::parse(val),
+            Err(AgalError::InvalidRegisterType { value: 9 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_invalid_register_type() {
+        let val = 7u64 << 32;
+        assert!(matches!(
+            SamplerField::parse(val),
+            Err(AgalError::InvalidRegisterType { value: 7 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_invalid_dimension() {
+        // Sampler register type (5), dimension nibble 2 (only 0-1 defined).
+        let val = (5u64 << 32) | (2u64 << 44);
+        assert!(matches!(
+            SamplerField::parse(val),
+            Err(AgalError::InvalidSamplerDimension { value: 2 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_invalid_wrapping() {
+        let val = (5u64 << 32) | (4u64 << 52);
+        assert!(matches!(
+            SamplerField::parse(val),
+            Err(AgalError::InvalidSamplerWrapping { value: 4 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_invalid_mipmap() {
+        let val = (5u64 << 32) | (3u64 << 56);
+        assert!(matches!(
+            SamplerField::parse(val),
+            Err(AgalError::InvalidSamplerMipmap { value: 3 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_invalid_filter() {
+        let val = (5u64 << 32) | (6u64 << 60);
+        assert!(matches!(
+            SamplerField::parse(val),
+            Err(AgalError::InvalidSamplerFilter { value: 6 })
+        ));
+    }
+
+    #[test]
+    fn sampler_field_valid() {
+        let val = (5u64 << 32) | (1u64 << 44) | (1u64 << 52) | (2u64 << 56) | (1u64 << 60);
+        let field = SamplerField::parse(val).unwrap();
+        assert!(matches!(field.reg_type, RegisterType::Sampler));
+        assert!(matches!(field.dimension, Dimension::Cube));
     }
 }
 

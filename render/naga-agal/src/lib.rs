@@ -12,6 +12,7 @@ pub const SHADER_ENTRY_POINT: &str = "main";
 
 pub const MAX_VERTEX_ATTRIBUTES: usize = 8;
 pub const MAX_TEXTURES: usize = 8;
+pub const MAX_VARYINGS: usize = 8;
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Hash)]
 pub enum VertexAttributeFormat {
@@ -24,6 +25,9 @@ pub enum VertexAttributeFormat {
 
 #[derive(Debug)]
 pub enum AgalError {
+    DuplicateElse,
+    EifWithoutMatchingIf,
+    ElseWithoutMatchingIf,
     EmptyProgram,
     FragmentRegisterAsSource {
         operand: u8,
@@ -41,6 +45,22 @@ pub enum AgalError {
         shader_type: ShaderType,
     },
     InvalidHeader,
+    InvalidRegisterType {
+        value: u32,
+    },
+    InvalidSampleRegisterType,
+    InvalidSamplerDimension {
+        value: u32,
+    },
+    InvalidSamplerFilter {
+        value: u32,
+    },
+    InvalidSamplerMipmap {
+        value: u32,
+    },
+    InvalidSamplerWrapping {
+        value: u32,
+    },
     InvalidOpcode {
         value: u32,
         token: usize,
@@ -49,6 +69,12 @@ pub enum AgalError {
     InvalidShaderType,
     InvalidVersion,
     ReadError,
+    RegisterOutOfRange {
+        index: u32,
+        limit: u32,
+    },
+    UnbalancedBlocks,
+    UnfinishedIfStatement,
     ReadOutputRegister {
         operand: u8,
         token: usize,

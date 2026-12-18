@@ -1365,6 +1365,29 @@ pub fn make_agal_upload_error<'gc>(
             error_message!(3696, shader_type, "", token),
             3696
         ),
+        // The variants below carry no token or shader type, so the Flash
+        // errors dedicated to their cases (which are all phrased in terms of
+        // a token and a program type) cannot be constructed for them. Fall
+        // back to the context-free errors already used above for failures at
+        // the same stage: field decoding failures behave like the other
+        // program reading failures, and builder validation failures like
+        // the other program validation failures.
+        AgalError::InvalidRegisterType { .. }
+        | AgalError::InvalidSamplerDimension { .. }
+        | AgalError::InvalidSamplerWrapping { .. }
+        | AgalError::InvalidSamplerMipmap { .. }
+        | AgalError::InvalidSamplerFilter { .. }
+        | AgalError::InvalidSampleRegisterType => {
+            argument_error(activation, error_message!(3612), 3612)
+        }
+        AgalError::RegisterOutOfRange { .. }
+        | AgalError::DuplicateElse
+        | AgalError::ElseWithoutMatchingIf
+        | AgalError::EifWithoutMatchingIf
+        | AgalError::UnfinishedIfStatement
+        | AgalError::UnbalancedBlocks => {
+            error(activation, error_message!(3615, ""), 3615)
+        }
     })
 }
 
