@@ -600,7 +600,7 @@ impl PreferencesDialog {
             }
         });
 
-        ui.end_row()
+        ui.end_row();
     }
 
     fn save(&self) {

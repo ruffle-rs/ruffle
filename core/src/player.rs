@@ -109,7 +109,7 @@ impl StaticCallstack {
                 if !callstack.is_empty() {
                     f(&callstack);
                 }
-            })
+            });
         }
     }
 }
@@ -689,7 +689,7 @@ impl Player {
     ///
     /// The volume should be linear and not adapted for logarithmic hearing.
     pub fn set_volume(&mut self, volume: f32) {
-        self.audio.set_volume(volume)
+        self.audio.set_volume(volume);
     }
 
     pub fn prepare_context_menu(&mut self) -> Vec<ContextMenuItem> {
@@ -772,7 +772,7 @@ impl Player {
             if let Some(menu) = menu {
                 match menu.callback(index) {
                     ContextMenuCallback::Avm1 { item, callback } => {
-                        Self::run_context_menu_custom_callback(*item, *callback, context)
+                        Self::run_context_menu_custom_callback(*item, *callback, context);
                     }
                     ContextMenuCallback::Play => Self::toggle_play_root_movie(context),
                     ContextMenuCallback::Forward => Self::forward_root_movie(context),
@@ -810,16 +810,16 @@ impl Player {
                         }
                     }
                     ContextMenuCallback::QualityLow => {
-                        context.stage.set_quality(context, StageQuality::Low)
+                        context.stage.set_quality(context, StageQuality::Low);
                     }
                     ContextMenuCallback::QualityMedium => {
-                        context.stage.set_quality(context, StageQuality::Medium)
+                        context.stage.set_quality(context, StageQuality::Medium);
                     }
                     ContextMenuCallback::QualityHigh => {
-                        context.stage.set_quality(context, StageQuality::High)
+                        context.stage.set_quality(context, StageQuality::High);
                     }
                     ContextMenuCallback::TextControl { code, text } => {
-                        text.text_control_input(*code, context)
+                        text.text_control_input(*code, context);
                     }
                     _ => {}
                 }
@@ -979,7 +979,7 @@ impl Player {
     }
 
     pub fn set_background_color(&mut self, color: Option<Color>) {
-        self.mutate_with_update_context(|context| context.stage.set_background_color(color))
+        self.mutate_with_update_context(|context| context.stage.set_background_color(color));
     }
 
     pub fn letterbox(&mut self) -> Letterbox {
@@ -987,7 +987,7 @@ impl Player {
     }
 
     pub fn set_letterbox(&mut self, letterbox: Letterbox) {
-        self.mutate_with_update_context(|context| context.stage.set_letterbox(letterbox))
+        self.mutate_with_update_context(|context| context.stage.set_letterbox(letterbox));
     }
 
     pub fn movie_width(&mut self) -> u32 {
@@ -1017,7 +1017,7 @@ impl Player {
         self.mutate_with_update_context(|context| {
             let stage = context.stage;
             stage.set_show_menu(show_menu);
-        })
+        });
     }
 
     /// Set whether the Stage's display state can be changed.
@@ -1025,7 +1025,7 @@ impl Player {
         self.mutate_with_update_context(|context| {
             let stage = context.stage;
             stage.set_allow_fullscreen(allow_fullscreen);
-        })
+        });
     }
 
     pub fn quality(&mut self) -> StageQuality {
@@ -1035,7 +1035,7 @@ impl Player {
     pub fn set_quality(&mut self, quality: StageQuality) {
         self.mutate_with_update_context(|context| {
             context.stage.set_quality(context, quality);
-        })
+        });
     }
 
     pub fn set_window_mode(&mut self, window_mode: &str) {
@@ -1044,7 +1044,7 @@ impl Player {
             if let Ok(window_mode) = WindowMode::from_str(window_mode) {
                 stage.set_window_mode(window_mode);
             }
-        })
+        });
     }
 
     pub fn scale_mode(&mut self) -> StageScaleMode {
@@ -1054,7 +1054,7 @@ impl Player {
     pub fn set_scale_mode(&mut self, scale_mode: StageScaleMode) {
         self.mutate_with_update_context(|context| {
             context.stage.set_scale_mode(context, scale_mode, false);
-        })
+        });
     }
 
     pub fn forced_scale_mode(&mut self) -> bool {
@@ -1064,7 +1064,7 @@ impl Player {
     pub fn set_forced_scale_mode(&mut self, force: bool) {
         self.mutate_with_update_context(|context| {
             context.stage.set_forced_scale_mode(force);
-        })
+        });
     }
 
     /// Handle an event sent into the player from the external windowing system
@@ -1888,7 +1888,7 @@ impl Player {
         // Update mouse cursor if it has changed.
         if new_cursor != self.mouse_cursor {
             self.mouse_cursor = new_cursor;
-            self.ui.set_mouse_cursor(new_cursor)
+            self.ui.set_mouse_cursor(new_cursor);
         }
         self.mouse_cursor_needs_check = mouse_cursor_needs_check;
 
@@ -2467,7 +2467,7 @@ impl Player {
     pub fn update_sockets(&mut self) {
         self.mutate_with_update_context(|context| {
             Sockets::update_sockets(context);
-        })
+        });
     }
 
     /// Apply worker state changes and dispatch their `workerState` events.
@@ -2481,7 +2481,7 @@ impl Player {
     pub fn update_net_connections(&mut self) {
         self.mutate_with_update_context(|context| {
             NetConnections::update_connections(context);
-        })
+        });
     }
 
     /// Returns whether this player consumes mouse wheel events.
@@ -2495,7 +2495,7 @@ impl Player {
         provider: Option<Box<dyn ExternalInterfaceProvider>>,
     ) {
         self.mutate_with_update_context(|context| {
-            context.external_interface.set_provider(provider)
+            context.external_interface.set_provider(provider);
         });
     }
 
@@ -2531,7 +2531,7 @@ impl Player {
     }
 
     pub fn set_max_execution_duration(&mut self, max_execution_duration: Duration) {
-        self.max_execution_duration = max_execution_duration
+        self.max_execution_duration = max_execution_duration;
     }
 
     pub fn callstack(&self) -> StaticCallstack {

@@ -76,7 +76,7 @@ pub fn set_timeout<'gc>(
 
     if let Some(socket) = this.as_socket() {
         let new_timeout = args.get_u32(0);
-        socket.set_timeout(new_timeout)
+        socket.set_timeout(new_timeout);
     }
 
     Ok(Value::Undefined)
@@ -99,7 +99,7 @@ pub fn close<'gc>(
 
         let UpdateContext { sockets, .. } = activation.context;
 
-        sockets.close(handle)
+        sockets.close(handle);
     }
 
     Ok(Value::Undefined)
@@ -224,7 +224,7 @@ pub fn flush<'gc>(
         let len = buffer.len();
         let data = buffer.drain(..len).collect::<Vec<_>>();
 
-        sockets.send(handle, data)
+        sockets.send(handle, data);
     }
 
     Ok(Value::Undefined)

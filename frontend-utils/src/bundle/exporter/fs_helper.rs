@@ -175,7 +175,7 @@ mod tests {
     fn new_tmp_file(dir: &tempfile::TempDir, name: &str, content: &str) -> PathBuf {
         let path = dir.path().join(name);
         if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent).expect("Cannot create dirs for a tmp file")
+            std::fs::create_dir_all(parent).expect("Cannot create dirs for a tmp file");
         }
         std::fs::write(&path, content).expect("Cannot write a tmp file");
         path

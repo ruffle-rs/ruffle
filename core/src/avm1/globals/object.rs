@@ -401,7 +401,7 @@ pub fn as_set_prop_flags<'gc>(
 
     match args.get(1) {
         Some(&Value::Null) => {
-            object.set_attributes(activation.gc(), None, set_attributes, clear_attributes)
+            object.set_attributes(activation.gc(), None, set_attributes, clear_attributes);
         }
         Some(v) => {
             let props = v.coerce_to_string(activation)?;
@@ -413,7 +413,7 @@ pub fn as_set_prop_flags<'gc>(
                         Some(prop_name),
                         set_attributes,
                         clear_attributes,
-                    )
+                    );
                 }
             } else {
                 object.set_attributes(
@@ -421,7 +421,7 @@ pub fn as_set_prop_flags<'gc>(
                     Some(props),
                     set_attributes,
                     clear_attributes,
-                )
+                );
             }
         }
         None => {

@@ -176,7 +176,7 @@ impl<T> FsTestsRunner<T> {
                     .to_string_lossy()
                     .replace('\\', "/");
                 if is_candidate(&name, self.filter.as_deref(), self.exact, &self.skip) {
-                    self.load_test(file.path(), &name, &mut tests)
+                    self.load_test(file.path(), &name, &mut tests);
                 }
             }
         };
@@ -216,7 +216,7 @@ impl<T> FsTestsRunner<T> {
         }
 
         if path.is_file() {
-            self.load_test(&path, &name, out)
+            self.load_test(&path, &name, out);
         }
         Ok(())
     }

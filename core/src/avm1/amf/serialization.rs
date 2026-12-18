@@ -141,7 +141,7 @@ fn serialize_array_to_writer<'gc>(
                         &mut array_writer,
                         serialization_context,
                         deferred_error,
-                    )
+                    );
                 },
             );
             array_writer.commit(name);
@@ -170,7 +170,7 @@ fn serialize_array_to_writer<'gc>(
                         &mut array_writer,
                         serialization_context,
                         deferred_error,
-                    )
+                    );
                 },
             );
             array_writer.set_length(array_info.length as u32);
@@ -358,7 +358,7 @@ fn serialize_array_element_to_writer<'gc>(
             writer,
             serialization_context,
             deferred_error,
-        )
+        );
     }
 }
 
@@ -385,7 +385,7 @@ fn serialize_value_to_writer<'gc>(
         writer,
         serialization_context,
         deferred_error,
-    )
+    );
 }
 
 /// Write one AVM1 value with the AMF0 representation Flash Player uses for

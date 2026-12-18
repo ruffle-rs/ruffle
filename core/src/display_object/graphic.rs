@@ -260,7 +260,7 @@ impl<'gc> TDisplayObject<'gc> for Graphic<'gc> {
 
             let handle = self.get_or_retessellate_handle(context, current_scale);
 
-            context.commands.render_shape(handle, transform)
+            context.commands.render_shape(handle, transform);
         }
     }
 

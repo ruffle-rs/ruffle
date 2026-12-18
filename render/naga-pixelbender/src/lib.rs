@@ -1437,7 +1437,7 @@ impl ShaderBuilder<'_> {
                         after_else: Block::new(),
                         in_after_if: true,
                         condition: is_true,
-                    })
+                    });
                 }
                 Operation::Else => {
                     if let BlockStackEntry::IfElse {
@@ -1722,7 +1722,7 @@ impl ShaderBuilder<'_> {
                 self.push_statement(Statement::Store {
                     pointer: dst_register,
                     value: combined_vec,
-                })
+                });
             } else {
                 // If we're writing to a 3x3 or 4x4 matrix, load each column from the matrix,
                 // and store it in a float registers. Matrices are stored in column-major order.
@@ -1796,7 +1796,7 @@ impl ShaderBuilder<'_> {
     /// Pushes a statement, taking into account our current 'if' block.
     /// Use this instead of `self.func.body.push`
     fn push_statement(&mut self, stmt: Statement) {
-        push_statement(&mut self.blocks, stmt)
+        push_statement(&mut self.blocks, stmt);
     }
 
     // Loads a Matrix with a size determined by `channel`. Each column of the matrix

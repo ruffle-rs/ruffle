@@ -37,7 +37,7 @@ pub fn dispatch_removed_from_stage_event<'gc>(
 
     if let Some(child_container) = child.as_container() {
         for grandchild in child_container.iter_render_list() {
-            dispatch_removed_from_stage_event(grandchild, context)
+            dispatch_removed_from_stage_event(grandchild, context);
         }
     }
 }
@@ -50,7 +50,7 @@ pub fn dispatch_removed_event<'gc>(child: DisplayObject<'gc>, context: &mut Upda
         Avm2::dispatch_event(context, removed_evt, object.into());
 
         if child.is_on_stage(context) {
-            dispatch_removed_from_stage_event(child, context)
+            dispatch_removed_from_stage_event(child, context);
         }
     }
 }
@@ -76,7 +76,7 @@ pub fn dispatch_added_to_stage_event<'gc>(
 
     if let Some(child_container) = child.as_container() {
         for grandchild in child_container.iter_render_list() {
-            dispatch_added_to_stage_event(grandchild, context)
+            dispatch_added_to_stage_event(grandchild, context);
         }
     }
     if let Some(button) = child.as_avm2_button()
@@ -943,11 +943,11 @@ impl<'gc> ChildContainer<'gc> {
         {
             match old_id.cmp(&id) {
                 Ordering::Less if id < self.render_list.len() => {
-                    self.render_list_mut()[old_id..=id].rotate_left(1)
+                    self.render_list_mut()[old_id..=id].rotate_left(1);
                 }
                 Ordering::Less => self.render_list_mut()[old_id..id].rotate_left(1),
                 Ordering::Greater if old_id < self.render_list.len() => {
-                    self.render_list_mut()[id..=old_id].rotate_right(1)
+                    self.render_list_mut()[id..=old_id].rotate_right(1);
                 }
                 Ordering::Greater => self.render_list_mut()[id..old_id].rotate_right(1),
                 Ordering::Equal => {}

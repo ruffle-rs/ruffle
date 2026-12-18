@@ -346,7 +346,7 @@ impl WStr {
     /// Converts this string to its ASCII lower case equivalent in-place.
     #[inline]
     pub fn make_ascii_lowercase(&mut self) {
-        super::ops::str_make_ascii_lowercase(self)
+        super::ops::str_make_ascii_lowercase(self);
     }
 
     /// Returns a new string with all ASCII characters mapped to their uppercase equivalent.
@@ -358,7 +358,7 @@ impl WStr {
     /// Converts this string to its ASCII uppercase equivalent in-place.
     #[inline]
     pub fn make_ascii_uppercase(&mut self) {
-        super::ops::str_make_ascii_uppercase(self)
+        super::ops::str_make_ascii_uppercase(self);
     }
 
     /// Analogue of [`str::replace`].
@@ -562,7 +562,7 @@ impl core::cmp::PartialOrd for WStr {
 impl core::hash::Hash for WStr {
     #[inline]
     fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        super::ops::str_hash(self, state)
+        super::ops::str_hash(self, state);
     }
 }
 

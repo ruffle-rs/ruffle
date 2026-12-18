@@ -99,7 +99,7 @@ impl<F: FutureSpawner<Error>, I: NavigatorInterface> ExternalNavigatorBackend<F,
             let cookie_jar = cookie::Jar::default();
             cookie_jar.add_cookie_str(&cookie, &base_url);
             let cookie_store = std::sync::Arc::new(cookie_jar);
-            builder = builder.cookie_provider(cookie_store)
+            builder = builder.cookie_provider(cookie_store);
         }
 
         if let Some(proxy) = proxy {
@@ -108,7 +108,7 @@ impl<F: FutureSpawner<Error>, I: NavigatorInterface> ExternalNavigatorBackend<F,
                     builder = builder.proxy(proxy);
                 }
                 Err(e) => {
-                    tracing::error!("Couldn't configure proxy {proxy}: {e}")
+                    tracing::error!("Couldn't configure proxy {proxy}: {e}");
                 }
             }
         }

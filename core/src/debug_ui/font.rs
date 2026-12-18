@@ -170,10 +170,10 @@ impl FontWindow {
                     ..
                 } => self.show_glyph_source_memory(ui, glyphs, kerning_pairs),
                 GlyphSource::FontFace { face, .. } => {
-                    self.show_glyph_source_font_face(ui, font, face, messages)
+                    self.show_glyph_source_font_face(ui, font, face, messages);
                 }
                 GlyphSource::ExternalRenderer(glyph_source) => {
-                    self.show_glyph_source_external_renderer(ui, glyph_source)
+                    self.show_glyph_source_external_renderer(ui, glyph_source);
                 }
                 GlyphSource::Empty => {
                     ui.weak("This font has no glyphs.");

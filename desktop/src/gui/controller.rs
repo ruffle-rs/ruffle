@@ -529,7 +529,7 @@ impl GuiController {
     }
 
     pub fn show_open_dialog(&mut self) {
-        self.gui.dialogs.open_file_advanced()
+        self.gui.dialogs.open_file_advanced();
     }
 
     pub fn open_dialog(&mut self, dialog_event: DialogDescriptor) {

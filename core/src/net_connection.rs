@@ -421,7 +421,7 @@ impl NetConnection<'_> {
         match &mut self.protocol {
             NetConnectionProtocol::Local => {}
             NetConnectionProtocol::FlashRemoting(remoting) => {
-                remoting.send(command, responder_handle, message)
+                remoting.send(command, responder_handle, message);
             }
         }
     }

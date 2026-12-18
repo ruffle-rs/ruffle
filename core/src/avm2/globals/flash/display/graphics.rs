@@ -163,7 +163,7 @@ pub fn begin_gradient_fill<'gc>(
                         spread,
                         interpolation,
                         records,
-                    })))
+                    })));
                 }
                 GradientType::Radial if focal_point == 0.0 => {
                     draw.set_fill_style(Some(FillStyle::RadialGradient(Gradient {
@@ -171,7 +171,7 @@ pub fn begin_gradient_fill<'gc>(
                         spread,
                         interpolation,
                         records,
-                    })))
+                    })));
                 }
                 _ => draw.set_fill_style(Some(FillStyle::FocalGradient {
                     gradient: Gradient {
@@ -235,7 +235,7 @@ fn build_gradient_records<'gc>(
         records.push(GradientRecord {
             ratio,
             color: Color::from_rgb(color, (alpha * 255.0) as u8),
-        })
+        });
     }
     Ok(records)
 }
@@ -282,7 +282,7 @@ pub fn clear<'gc>(
     if let Some(this) = this.as_display_object()
         && let Some(mut draw) = this.as_drawing()
     {
-        draw.clear()
+        draw.clear();
     }
 
     Ok(Value::Undefined)
@@ -893,7 +893,7 @@ pub fn draw_ellipse<'gc>(
                 height / 2.0,
                 width / 2.0,
                 height / 2.0,
-            )
+            );
         }
     }
 
@@ -941,7 +941,7 @@ pub fn line_gradient_style<'gc>(
                         spread,
                         interpolation,
                         records,
-                    }))
+                    }));
                 }
                 GradientType::Radial if focal_point == 0.0 => {
                     draw.set_line_fill_style(FillStyle::RadialGradient(Gradient {
@@ -949,7 +949,7 @@ pub fn line_gradient_style<'gc>(
                         spread,
                         interpolation,
                         records,
-                    }))
+                    }));
                 }
                 _ => draw.set_line_fill_style(FillStyle::FocalGradient {
                     gradient: Gradient {
