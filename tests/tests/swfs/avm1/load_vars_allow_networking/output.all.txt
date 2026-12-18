@@ -1,0 +1,48 @@
+LoadVars.load
+toString: url
+set: loaded = false
+set: _bytesLoaded = 0
+set: _bytesTotal = undefined
+true
+LoadVars.send
+toString: url
+toString: window
+toString: method
+get: probe
+toString: probe
+Navigator::navigate_to_url:
+  URL: send.txt
+  Target: _blank
+  Method: POST
+  Param: probe=value
+true
+LoadVars.sendAndLoad
+toString: url
+toString: method
+get: probe
+toString: probe
+set: loaded = false
+set: _bytesLoaded = 0
+set: _bytesTotal = undefined
+true
+LoadVars.sendAndLoad with invalid target
+toString: url
+toString: method
+get: probe
+toString: probe
+false
+LoadVars.load without arguments
+false
+LoadVars.send without arguments
+get: probe
+toString: probe
+false
+END
+Navigator::fetch:
+  URL: load.txt
+  Method: GET
+Navigator::fetch:
+  URL: send-and-load.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: probe=value
