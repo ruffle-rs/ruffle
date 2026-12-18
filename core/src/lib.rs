@@ -49,6 +49,7 @@ pub mod timer;
 mod types;
 mod vminterface;
 
+pub mod air;
 pub mod backend;
 pub mod compatibility_rules;
 pub mod config;
@@ -62,7 +63,9 @@ pub use context_menu::ContextMenuItem;
 pub use events::PlayerEvent;
 pub use indexmap;
 pub use loader::LoadBehavior;
-pub use player::{Player, PlayerBuilder, PlayerMode, PlayerRuntime, StaticCallstack, TickMode};
+pub use player::{
+    Player, PlayerBuilder, PlayerMode, PlayerRuntime, Runtime, StaticCallstack, TickMode,
+};
 pub use ruffle_common::duration::FloatDuration;
 pub use ruffle_render::backend::ViewportDimensions;
 pub use swf;
