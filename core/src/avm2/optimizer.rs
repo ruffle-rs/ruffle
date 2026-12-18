@@ -5,11 +5,12 @@ mod nop_remover;
 mod peephole;
 mod type_aware;
 
+use crate::PlayerMode;
 use crate::avm2::activation::Activation;
 use crate::avm2::error::Error;
 use crate::avm2::method::{Method, ResolvedParamConfig};
 use crate::avm2::op::Op;
-use crate::avm2::verify::Exception;
+use crate::avm2::verify::{DebugLineEntry, Exception};
 
 use std::cell::Cell;
 use std::collections::HashSet;
@@ -25,7 +26,7 @@ pub fn optimize<'gc>(
     method_exceptions: &mut [Exception<'gc>],
     resolved_parameters: &[ResolvedParamConfig<'gc>],
     mut jump_targets: HashSet<usize>,
-) -> Result<(), Error<'gc>> {
+) -> Result<Vec<DebugLineEntry<'gc>>, Error<'gc>> {
     let code_slice = Cell::from_mut(code.as_mut_slice());
     let code_slice = code_slice.as_slice_of_cells();
 
@@ -61,9 +62,12 @@ pub fn optimize<'gc>(
 
     dce::eliminate_dead_code(code_slice, &jump_targets);
 
-    nop_remover::remove_nops(code, method_exceptions);
+    // Only the debugger version of Flash Player shows source locations in
+    // stack traces, so only build the line table in debug mode.
+    let record_debug_lines = activation.context.player_mode == PlayerMode::Debug;
+    let debug_lines = nop_remover::remove_nops(code, method_exceptions, record_debug_lines);
 
-    Ok(())
+    Ok(debug_lines)
 }
 
 fn determine_sets_local_0(ops: &[Cell<Op>]) -> bool {

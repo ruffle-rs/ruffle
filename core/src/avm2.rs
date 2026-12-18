@@ -120,6 +120,12 @@ pub struct Avm2<'gc> {
     /// The current call stack of the player.
     call_stack: GcRefLock<'gc, CallStack<'gc>>,
 
+    /// Index of the op currently executing in each frame of `call_stack`
+    /// (parallel to it). Only updated for methods with debug information,
+    /// so stack traces can show `[File.as:line]`.
+    #[collect(require_static)]
+    call_stack_ips: Vec<usize>,
+
     /// This domain is used exclusively for classes from playerglobals
     playerglobals_domain: Domain<'gc>,
 
@@ -214,6 +220,7 @@ impl<'gc> Avm2<'gc> {
             stack: Stack::new(mc),
             scope_stack: Vec::new(),
             call_stack: GcRefLock::new(mc, CallStack::new().into()),
+            call_stack_ips: Vec::new(),
             playerglobals_domain,
             stage_domain,
             system_classes: None,
@@ -639,13 +646,23 @@ impl<'gc> Avm2<'gc> {
     }
 
     /// Pushes an executable on the call stack
-    pub fn push_call(&self, mc: &Mutation<'gc>, method: Method<'gc>) {
-        self.call_stack.borrow_mut(mc).push(method)
+    pub fn push_call(&mut self, mc: &Mutation<'gc>, method: Method<'gc>) {
+        self.call_stack.borrow_mut(mc).push(method);
+        self.call_stack_ips.push(0);
     }
 
     /// Pops an executable off the call stack
-    pub fn pop_call(&self, mc: &Mutation<'gc>) {
+    pub fn pop_call(&mut self, mc: &Mutation<'gc>) {
         self.call_stack.borrow_mut(mc).pop();
+        self.call_stack_ips.pop();
+    }
+
+    /// Records the index of the op being executed by the innermost frame.
+    #[inline(always)]
+    pub fn set_current_ip(&mut self, ip: usize) {
+        if let Some(last) = self.call_stack_ips.last_mut() {
+            *last = ip;
+        }
     }
 
     pub fn call_stack(&self) -> GcRefLock<'gc, CallStack<'gc>> {
@@ -653,7 +670,7 @@ impl<'gc> Avm2<'gc> {
     }
 
     pub fn capture_call_stack(&self) -> CallStack<'gc> {
-        self.call_stack.borrow().capture()
+        self.call_stack.borrow().capture(&self.call_stack_ips)
     }
 
     fn push_scope(&mut self, scope: Scope<'gc>) {

@@ -125,4 +125,4 @@ SomeHeader: MyVal4
 
 Test 5
 TypeError: Error #1034: Type Coercion failed: cannot convert Object@00000000000 to flash.net.URLRequest.
-	at Test/onFrame()
+	at Test/onFrame()[Z:\tests\tests\swfs\avm2\loader_load\Test.as:63]
