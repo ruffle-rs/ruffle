@@ -236,7 +236,7 @@ impl<'gc> LoadManager<'gc> {
     /// valid for as long as the load operation.
     ///
     /// After the load finishes, the loader should be removed (and the handle
-    /// invalidated). This can be done with remove_loader.
+    /// invalidated). This can be done with `remove_loader`.
     /// Movie loaders are removed automatically after the loader status is set
     /// accordingly.
     pub fn add_loader(&mut self, loader: MovieLoader<'gc>) -> LoaderHandle {
@@ -428,7 +428,7 @@ impl<'gc> LoadManager<'gc> {
         MovieLoader::movie_loader_bytes(handle, context, loader_url, bytes)
     }
 
-    /// Fires the `onLoad` listener event for every MovieClip that has been
+    /// Fires the `onLoad` listener event for every `MovieClip` that has been
     /// initialized (ran its first frame).
     ///
     /// This also removes all movie loaders that have completed.
@@ -1157,7 +1157,7 @@ pub fn load_form_into_load_vars<'gc>(
     })
 }
 
-/// Kick off an AVM1 StyleSheet load.
+/// Kick off an AVM1 `StyleSheet` load.
 ///
 /// Returns the loader's async process, which you will need to spawn.
 pub fn load_stylesheet<'gc>(
@@ -1554,7 +1554,7 @@ pub fn load_sound_avm2<'gc>(
     })
 }
 
-/// Buffer video or audio into a NetStream.
+/// Buffer video or audio into a `NetStream`.
 pub fn load_netstream<'gc>(
     uc: &UpdateContext<'gc>,
     stream: NetStream<'gc>,
@@ -2321,7 +2321,7 @@ impl<'gc> MovieLoader<'gc> {
         Ok(())
     }
 
-    /// This makes the MovieClip enter the initial loading state in which some
+    /// This makes the `MovieClip` enter the initial loading state in which some
     /// attributes have certain initial loading values to signal that the file is
     /// currently being loaded and neither an error has occurred nor the first frame
     /// has been successfully loaded yet.
@@ -2355,7 +2355,7 @@ impl<'gc> MovieLoader<'gc> {
         }
     }
 
-    /// This makes the MovieClip enter the error state in which some attributes have
+    /// This makes the `MovieClip` enter the error state in which some attributes have
     /// certain error values to signal that no valid file could be loaded.
     /// An error state movie stub which provides the correct values is created and
     /// loaded.
@@ -2363,7 +2363,7 @@ impl<'gc> MovieLoader<'gc> {
     /// This happens if no file could be loaded or if the loaded content is no valid
     /// supported content.
     ///
-    /// swf_url is always the final URL obtained after any redirects.
+    /// `swf_url` is always the final URL obtained after any redirects.
     fn load_error_swf(mc: MovieClip<'gc>, uc: &mut UpdateContext<'gc>, mut swf_url: String) {
         // If a local URL is fetched using the flash plugin, the _url property
         // won't be changed => It keeps being the parent SWF URL.

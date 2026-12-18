@@ -775,8 +775,8 @@ pub fn init_vector_class_defs(activation: &mut Activation<'_, '_>) {
     class_defs_mut.object_vector = object_vector;
 }
 
-/// Set up a builtin vector's ClassObject. This marks it as a specialization of
-/// Vector. This function returns the vector ClassObject.
+/// Set up a builtin vector's `ClassObject`. This marks it as a specialization of
+/// Vector. This function returns the vector `ClassObject`.
 fn setup_vector_class_object<'gc>(
     activation: &mut Activation<'_, 'gc>,
     vector_name: &'static str,

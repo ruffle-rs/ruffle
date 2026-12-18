@@ -110,7 +110,7 @@ impl<'a> Value<'a> {
     }
 }
 
-/// An individual object in a ScriptData tag.
+/// An individual object in a `ScriptData` tag.
 ///
 /// This corresponds to both the `SCRIPTDATAOBJECT` and `SCRIPTDATAVARIABLE`
 /// structures as defined in the FLV specification. These structures are

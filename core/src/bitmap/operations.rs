@@ -27,8 +27,8 @@ use swf::{BlendMode, ColorTransform, Fixed8, Fixed16, Rectangle, Twips};
 
 mod copy_on_cpu;
 
-/// AVM1 and AVM2 have a shared set of operations they can perform on BitmapDatas.
-/// Instead of directly manipulating the BitmapData in each place, they should call
+/// AVM1 and AVM2 have a shared set of operations they can perform on `BitmapDatas`.
+/// Instead of directly manipulating the `BitmapData` in each place, they should call
 /// a shared method here which will do it.
 ///
 /// This will allow us to be able to optimise the implementations and share the
@@ -748,7 +748,7 @@ pub fn palette_map<'gc>(
     write.set_cpu_dirty(mc, dest_region);
 }
 
-/// Compare two BitmapData objects.
+/// Compare two `BitmapData` objects.
 /// Returns `None` if the bitmaps are equivalent.
 pub fn compare<'gc>(
     mc: &Mutation<'gc>,
@@ -1241,7 +1241,7 @@ pub fn copy_pixels_with_alpha_source<'gc>(
 const NO_OVERLAP_POSITION: i32 = (1 << 27) - 1;
 
 /// How much a blur of size 1 grows a rectangle by in total, for each quality.
-/// These values were found by Dinnerbone and MrCheeze, and have to be f32s to
+/// These values were found by Dinnerbone and `MrCheeze`, and have to be f32s to
 /// match Flash Player.
 const BLUR_GROWTH_PER_QUALITY: [f32; 16] = [
     0.0, 1.0, 2.1, 2.7, 3.1, 3.5, 3.8, 4.0, 4.2, 4.4, 4.6, 5.0, 6.0, 6.0, 7.0, 7.0,
@@ -2096,7 +2096,7 @@ pub fn pixel_dissolve<'gc>(
     ///
     /// # Arguments
     ///
-    /// * `raw_permutation_index` - Must obey '0 <= permutation_raw_index < permutation_length`.
+    /// * `raw_permutation_index` - Must obey `0 <= raw_permutation_index < permutation_length`.
     /// * `feistel_block_size` - See `get_feistel_block_size()`.
     fn pixel_dissolve_raw_to_feistel_index(
         raw_permutation_index: u32,

@@ -77,7 +77,7 @@ impl Date {
         (self.0 / f64::from(Self::MS_PER_DAY)).floor()
     }
 
-    /// ECMA-262 TimeWithinDay - Get milliseconds within day.
+    /// ECMA-262 `TimeWithinDay` - Get milliseconds within day.
     fn time_within_day(self, swf_version: u8) -> f64 {
         if swf_version > 7 {
             self.0.rem_euclid(Self::MS_PER_DAY.into())
@@ -86,19 +86,19 @@ impl Date {
         }
     }
 
-    /// ECMA-262 DayFromYear - Return days passed since epoch to January 1st of `year`.
+    /// ECMA-262 `DayFromYear` - Return days passed since epoch to January 1st of `year`.
     fn day_from_year(year: f64) -> f64 {
         (365.0 * (year - 1970.0)) + ((year - 1969.0) / 4.0).floor()
             - ((year - 1901.0) / 100.0).floor()
             + ((year - 1601.0) / 400.0).floor()
     }
 
-    /// ECMA-262 TimeFromYear - Return January 1st of `year`.
+    /// ECMA-262 `TimeFromYear` - Return January 1st of `year`.
     fn from_year(year: i32) -> Self {
         Self(f64::from(Self::MS_PER_DAY) * Self::day_from_year(year.into()))
     }
 
-    /// ECMA-262 YearFromTime - Get year.
+    /// ECMA-262 `YearFromTime` - Get year.
     fn year(self) -> i32 {
         let day = self.day();
         // Perform binary search to find the largest `year: i32` such that `Self::from_year(year) <= *self`.
@@ -126,12 +126,12 @@ impl Date {
         year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
     }
 
-    /// ECMA-262 InLeapYear
+    /// ECMA-262 `InLeapYear`
     fn in_leap_year(self) -> bool {
         Self::is_leap_year(self.year())
     }
 
-    /// ECMA-262 MonthFromTime - Get month (0-11).
+    /// ECMA-262 `MonthFromTime` - Get month (0-11).
     fn month(self) -> i32 {
         let day = self.day_within_year();
         let in_leap_year = self.in_leap_year();
@@ -143,30 +143,30 @@ impl Date {
         11
     }
 
-    /// ECMA-262 DayWithinYear - Get days within year (0-365).
+    /// ECMA-262 `DayWithinYear` - Get days within year (0-365).
     fn day_within_year(self) -> i32 {
         (self.day() - Self::day_from_year(self.year().into())).clamp_to_i32()
     }
 
-    /// ECMA-262 DateFromTime - Get days within month (1-31).
+    /// ECMA-262 `DateFromTime` - Get days within month (1-31).
     fn date(self) -> i32 {
         let month = self.month();
         let month_offset = Self::MONTH_OFFSETS[usize::from(self.in_leap_year())][month as usize];
         self.day_within_year() - i32::from(month_offset) + 1
     }
 
-    /// ECMA-262 WeekDay - Get days within week (0-6).
+    /// ECMA-262 `WeekDay` - Get days within week (0-6).
     fn week_day(self) -> i32 {
         rem_euclid_i32(self.day() + 4.0, 7)
     }
 
-    /// ECMA-262 LocalTZA - Get local timezone adjustment in milliseconds.
+    /// ECMA-262 `LocalTZA` - Get local timezone adjustment in milliseconds.
     fn local_tza(self, _is_utc: bool, locale: &dyn LocaleBackend) -> i32 {
         // TODO: Honor `is_utc` flag.
         locale.get_timezone().local_minus_utc() * Self::MS_PER_SECOND
     }
 
-    /// ECMA-262 LocalTime - Convert from UTC to local timezone.
+    /// ECMA-262 `LocalTime` - Convert from UTC to local timezone.
     fn local(self, locale: &dyn LocaleBackend) -> Self {
         Self(self.0 + f64::from(self.local_tza(true, locale)))
     }
@@ -181,7 +181,7 @@ impl Date {
         (self.0 - self.local(locale).0) / f64::from(Self::MS_PER_MINUTE)
     }
 
-    /// ECMA-262 HourFromTime - Get hours (0-23).
+    /// ECMA-262 `HourFromTime` - Get hours (0-23).
     fn hours(self) -> i32 {
         rem_euclid_i32(
             ((self.0 + 0.5) / f64::from(Self::MS_PER_HOUR)).floor(),
@@ -189,7 +189,7 @@ impl Date {
         )
     }
 
-    /// ECMA-262 MinFromTime - Get minutes (0-59).
+    /// ECMA-262 `MinFromTime` - Get minutes (0-59).
     fn minutes(self) -> i32 {
         rem_euclid_i32(
             (self.0 / f64::from(Self::MS_PER_MINUTE)).floor(),
@@ -197,7 +197,7 @@ impl Date {
         )
     }
 
-    /// ECMA-262 SecFromTime - Get seconds (0-59).
+    /// ECMA-262 `SecFromTime` - Get seconds (0-59).
     fn seconds(self) -> i32 {
         rem_euclid_i32(
             (self.0 / f64::from(Self::MS_PER_SECOND)).floor(),
@@ -210,7 +210,7 @@ impl Date {
         rem_euclid_i32(self.0, Self::MS_PER_SECOND)
     }
 
-    /// ECMA-262 MakeTime
+    /// ECMA-262 `MakeTime`
     fn make_time(hours: f64, minutes: f64, seconds: f64, milliseconds: f64) -> f64 {
         let hours = hours.floor(); // TODO: Round towards zero.
         let minutes = minutes.floor(); // TODO: Round towards zero.
@@ -234,7 +234,7 @@ impl Date {
         Self::day_from_year(year.into()) + f64::from(month_offset)
     }
 
-    /// ECMA-262 MakeDay
+    /// ECMA-262 `MakeDay`
     fn make_day(year: f64, month: f64, date: f64) -> f64 {
         let mut year = year.floor(); // TODO: Round towards zero.
         let month = month.floor(); // TODO: Round towards zero.
@@ -246,12 +246,12 @@ impl Date {
         Self::day_from_month(year, month) + date - 1.0
     }
 
-    /// ECMA-262 MakeDate - Create from days since epoch and milliseconds within day.
+    /// ECMA-262 `MakeDate` - Create from days since epoch and milliseconds within day.
     fn make_date(day: f64, time: f64) -> Self {
         Self(day * f64::from(Self::MS_PER_DAY) + time)
     }
 
-    /// ECMA-262 TimeClip
+    /// ECMA-262 `TimeClip`
     fn clip(self) -> Self {
         const LIMIT: f64 = 100_000_000.0 * Date::MS_PER_DAY as f64;
         if !self.is_valid() || self.0.abs() > LIMIT {
@@ -359,8 +359,8 @@ fn construct_amf0_date<'gc>(
 
 /// Instantiate an AMF0 Date using a previously resolved native Date constructor.
 ///
-/// SharedObject resolves the global Date binding once before deserializing its
-/// contents. Script-defined constructors cause the SharedObject load to fail
+/// `SharedObject` resolves the global Date binding once before deserializing its
+/// contents. Script-defined constructors cause the `SharedObject` load to fail
 /// before deserialization; missing and non-callable bindings produce undefined.
 pub(crate) fn from_amf0_with_native_constructor<'gc>(
     activation: &mut Activation<'_, 'gc>,

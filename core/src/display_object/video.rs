@@ -108,7 +108,7 @@ pub enum VideoSource<'gc> {
     /// This warning does not apply to `NetStream` or `Unconnected` videos,
     /// which are never aliased.
     Swf(Gc<'gc, SwfVideoSource>),
-    /// An attached NetStream.
+    /// An attached `NetStream`.
     NetStream {
         /// The stream the video is downloaded from.
         stream: NetStream<'gc>,
@@ -218,7 +218,7 @@ impl<'gc> Video<'gc> {
         bitmap.map_or((0, 0), |b| (b.width, b.height))
     }
 
-    /// Convert this Video into a NetStream sourced video.
+    /// Convert this Video into a `NetStream` sourced video.
     ///
     /// Existing video state related to the old video stream will be dropped.
     pub fn attach_netstream(self, context: &mut UpdateContext<'gc>, stream: NetStream<'gc>) {

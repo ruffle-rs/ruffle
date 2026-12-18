@@ -15,12 +15,12 @@ const MAX_DENSE_LENGTH: usize = 1 << 28;
 #[derive(Clone, Collect)]
 #[collect(no_drop)]
 pub enum ArrayStorage<'gc> {
-    /// Dense arrays store a vector of values and a count of non-holes in the vector (m_denseUsed in avmplus).
+    /// Dense arrays store a vector of values and a count of non-holes in the vector (`m_denseUsed` in avmplus).
     Dense {
         storage: Vec<Option<Value<'gc>>>,
         occupied_count: usize,
     },
-    /// Sparse arrays store a BTreeMap of values and an explicit ECMAScript "Array.length".
+    /// Sparse arrays store a `BTreeMap` of values and an explicit ECMAScript "Array.length".
     Sparse {
         storage: BTreeMap<usize, Value<'gc>>,
         length: usize,

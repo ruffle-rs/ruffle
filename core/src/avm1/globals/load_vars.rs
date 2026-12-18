@@ -1,4 +1,4 @@
-//! AVM1 LoadVars object
+//! AVM1 `LoadVars` object
 //! TODO: bytesLoaded, bytesTotal, contentType, addRequestHeader
 
 use crate::avm1::activation::Activation;

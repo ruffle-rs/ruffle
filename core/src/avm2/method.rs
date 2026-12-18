@@ -264,7 +264,7 @@ impl<'gc> Method<'gc> {
         &self.0.abc.methods[self.0.abc_method as usize]
     }
 
-    /// Get a reference to the SwfMovie this method came from.
+    /// Get a reference to the `SwfMovie` this method came from.
     pub fn owner_movie(self) -> SwfMovie<'gc> {
         self.0.txunit.movie()
     }
@@ -449,7 +449,7 @@ impl<'gc> Method<'gc> {
     }
 
     /// Check that this method has been associated as bound to a class. If it
-    /// isn't, return a VerifyError.
+    /// isn't, return a `VerifyError`.
     pub fn check_classbound(self, activation: &mut Activation<'_, 'gc>) -> Result<(), Error<'gc>> {
         let has_bound_class = self
             .0
@@ -504,7 +504,7 @@ pub enum MethodKind<'gc> {
 /// whether the method should be run in interpreter mode. The association is
 /// used to ensure that, for example, a SWF cannot use `newfunction` to create
 /// a freestanding function for a method that is also class-bound, as this would
-/// break the verifier/optimizer. TODO: Add the ScopeChain to this struct
+/// break the verifier/optimizer. TODO: Add the `ScopeChain` to this struct
 #[derive(Clone, Collect, Copy)]
 #[collect(no_drop)]
 pub struct MethodAssociation<'gc> {
@@ -513,11 +513,11 @@ pub struct MethodAssociation<'gc> {
     /// this class.
     bound_class: Option<Class<'gc>>,
 
-    /// The superclass of the first ClassObject that this method was used in.
-    /// One method can be used in multiple ClassObjects, as long as they are all
+    /// The superclass of the first `ClassObject` that this method was used in.
+    /// One method can be used in multiple `ClassObjects`, as long as they are all
     /// derived from the same Class. Using the `callstatic` op on such a method
     /// will call the method using the superclass object of the first
-    /// ClassObject that this method was used in.
+    /// `ClassObject` that this method was used in.
     ///
     /// NOTE: This field is specifically for supporting the `callstatic` op. All
     /// other ways to call this method will use the "correct" superclass object,

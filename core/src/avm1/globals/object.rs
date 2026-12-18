@@ -368,7 +368,7 @@ pub fn broadcast_internal<'gc>(
 
 /// Implements `ASSetPropFlags`.
 ///
-/// This is an undocumented function that allows ActionScript 2.0 classes to
+/// This is an undocumented function that allows `ActionScript` 2.0 classes to
 /// declare the property flags of a given property. It's not part of
 /// `Object.prototype`, and I suspect that's a deliberate omission.
 pub fn as_set_prop_flags<'gc>(

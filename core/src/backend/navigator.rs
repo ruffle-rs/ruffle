@@ -66,7 +66,7 @@ pub enum FetchReason {
 }
 
 impl NavigationMethod {
-    /// Convert an SWF method enum into a NavigationMethod.
+    /// Convert an SWF method enum into a `NavigationMethod`.
     pub fn from_send_vars_method(s: SendVarsMethod) -> Option<Self> {
         match s {
             SendVarsMethod::None => None,
@@ -132,9 +132,9 @@ pub struct Request {
     /// The body consists of data and a mime type.
     body: Option<(Vec<u8>, String)>,
 
-    /// The headers for the request, as (header_name, header_value) pairs.
+    /// The headers for the request, as (`header_name`, `header_value`) pairs.
     /// Flash appears to iterate over an internal hash table to determine
-    /// the order of headers sent over the network. We just use an IndexMap
+    /// the order of headers sent over the network. We just use an `IndexMap`
     /// to give us a consistent order - hopefully, no servers depend on
     /// the order of headers.
     headers: IndexMap<String, String>,
@@ -334,11 +334,11 @@ pub trait NavigatorBackend: Any {
 
     /// Handle any Socket connection request
     ///
-    /// Use [SocketAction::Connect] to notify AVM that the connection failed or succeeded.
+    /// Use [`SocketAction::Connect`] to notify AVM that the connection failed or succeeded.
     ///
-    /// Use [SocketAction::Close] to close the connection on AVM side.
+    /// Use [`SocketAction::Close`] to close the connection on AVM side.
     ///
-    /// Use [SocketAction::Data] to send data to AVM side.
+    /// Use [`SocketAction::Data`] to send data to AVM side.
     ///
     /// When the Sender of the Receiver is dropped then this task should end.
     fn connect_socket(
@@ -423,7 +423,7 @@ impl NullSpawner {
 
 /// A null implementation for platforms that do not live in a web browser.
 ///
-/// The NullNavigatorBackend includes a trivial executor that holds owned
+/// The `NullNavigatorBackend` includes a trivial executor that holds owned
 /// futures and runs them to completion, blockingly.
 pub struct NullNavigatorBackend {
     spawner: NullSpawner,
@@ -499,21 +499,21 @@ impl NavigatorBackend for NullNavigatorBackend {
 // NavigatorBackend implementations.
 // To avoid duplicated code, they are placed here as public functions.
 
-/// Converts a given result into an OwnedFuture and returns it.
+/// Converts a given result into an `OwnedFuture` and returns it.
 pub fn async_return<SuccessType: 'static, ErrorType: 'static>(
     return_value: Result<SuccessType, ErrorType>,
 ) -> OwnedFuture<SuccessType, ErrorType> {
     Box::pin(async move { return_value })
 }
 
-/// This creates and returns the generic ErrorResponse for an invalid URL
-/// used in the NavigatorBackend fetch methods.
+/// This creates and returns the generic `ErrorResponse` for an invalid URL
+/// used in the `NavigatorBackend` fetch methods.
 pub fn create_fetch_error<ErrorType: Display>(url: &str, error: ErrorType) -> ErrorResponse {
     create_specific_fetch_error("Invalid URL", url, error)
 }
 
-/// This creates and returns a specific ErrorResponse with a given reason
-/// used in the NavigatorBackend fetch methods.
+/// This creates and returns a specific `ErrorResponse` with a given reason
+/// used in the `NavigatorBackend` fetch methods.
 pub fn create_specific_fetch_error<ErrorType: Display>(
     reason: &str,
     url: &str,
@@ -534,8 +534,8 @@ pub fn create_specific_fetch_error<ErrorType: Display>(
 // The following functions are implementations used in multiple places.
 // To avoid duplicated code, they are placed here as public functions.
 
-/// This is the resolve implementation for the TestNavigatorBackend and the
-/// NullNavigatorBackend.
+/// This is the resolve implementation for the `TestNavigatorBackend` and the
+/// `NullNavigatorBackend`.
 ///
 /// It resolves the given URL with the given relative base path.
 pub fn resolve_url_with_relative_base_path<NavigatorType: NavigatorBackend>(
@@ -569,10 +569,10 @@ pub fn resolve_url_with_relative_base_path<NavigatorType: NavigatorBackend>(
     }
 }
 
-/// This is the fetch implementation for NullNavigatorBackend.
+/// This is the fetch implementation for `NullNavigatorBackend`.
 ///
 /// It tries to fetch the given URL as a local path and read and return
-/// its content. It returns an ErrorResponse if the URL is not valid, not
+/// its content. It returns an `ErrorResponse` if the URL is not valid, not
 /// local or a local path that can't be read.
 pub fn fetch_path<NavigatorType: NavigatorBackend>(
     navigator: &NavigatorType,

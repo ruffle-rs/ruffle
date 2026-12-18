@@ -210,8 +210,8 @@ impl<'gc> AvmSerializer<'gc> {
         Ok(JsonValue::Object(js_obj))
     }
 
-    /// Serializes any object that can be iterated using an ArrayIter (like Array, Vector, etc).
-    /// Note that this doesn't actually check if the object passed can be iterated using ArrayIter, it just assumes it can.
+    /// Serializes any object that can be iterated using an `ArrayIter` (like Array, Vector, etc).
+    /// Note that this doesn't actually check if the object passed can be iterated using `ArrayIter`, it just assumes it can.
     fn serialize_iterable(
         &mut self,
         activation: &mut Activation<'_, 'gc>,
@@ -260,7 +260,7 @@ impl<'gc> AvmSerializer<'gc> {
         })
     }
 
-    /// Same thing as serialize_value, but maps the value before calling it.
+    /// Same thing as `serialize_value`, but maps the value before calling it.
     fn serialize(
         &mut self,
         activation: &mut Activation<'_, 'gc>,

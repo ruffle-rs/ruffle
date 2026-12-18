@@ -1,5 +1,5 @@
 //! Security Sandbox implementation, see
-//! https://help.adobe.com/en_US/as3/dev/WS5b3ccc516d4fbf351e63e3d118a9b90204-7e3f.html
+//! <https://help.adobe.com/en_US/as3/dev/WS5b3ccc516d4fbf351e63e3d118a9b90204-7e3f.html>
 
 use swf::HeaderExt;
 use url::Url;

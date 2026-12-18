@@ -289,9 +289,9 @@ pub enum DeclFunctionKind {
     Native,
     /// A 'pure builtin' function, which has no `__proto__` and no `prototype`.
     Bare,
-    /// A function implemented in ActionScript inside FP's `playerglobal`.
+    /// A function implemented in `ActionScript` inside FP's `playerglobal`.
     ///
-    /// These are 'full' `Function` instances, with a fresh `prototype`.`
+    /// These are 'full' `Function` instances, with a fresh `prototype`.
     As2,
 }
 

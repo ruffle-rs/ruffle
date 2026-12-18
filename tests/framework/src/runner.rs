@@ -187,7 +187,7 @@ impl TestRunner {
     }
 
     /// Ticks this test forward: runs actionscript, progresses the timeline by one,
-    /// executes custom FsCommands and performs scheduled tests.
+    /// executes custom `FsCommands` and performs scheduled tests.
     pub fn tick(&mut self) -> Result<TestStatus> {
         use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 

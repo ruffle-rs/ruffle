@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use crate::avm1::Value;
 use flash_lso::types::Reference;
 
-/// Reference slots that LocalConnection tracks separately from its ordinary
+/// Reference slots that `LocalConnection` tracks separately from its ordinary
 /// receive cache. XML values occupy wire slots without entering that cache,
 /// and Date references reconstruct distinct instances from their timestamps.
 #[derive(Default)]
@@ -15,7 +15,7 @@ pub(super) struct LocalConnectionReferenceState<'gc> {
 }
 
 impl<'gc> LocalConnectionReferenceState<'gc> {
-    /// Keep the timestamp vector aligned with every LocalConnection wire slot.
+    /// Keep the timestamp vector aligned with every `LocalConnection` wire slot.
     pub(super) fn add_wire_reference_slot(&mut self) {
         self.date_times.push(None);
     }

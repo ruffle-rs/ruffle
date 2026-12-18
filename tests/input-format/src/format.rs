@@ -109,10 +109,10 @@ pub enum AutomatedKey {
     Unknown,
 }
 
-/// All automated event types supported by FlashTAS.
+/// All automated event types supported by `FlashTAS`.
 ///
-/// A FlashTAS input file consists of a string of `AutomatedEvent`s which are
-/// played back by FlashTAS.
+/// A `FlashTAS` input file consists of a string of `AutomatedEvent`s which are
+/// played back by `FlashTAS`.
 #[derive(Serialize, Deserialize, Debug)]
 #[serde(tag = "type")]
 pub enum AutomatedEvent {

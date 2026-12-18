@@ -1,4 +1,4 @@
-//! Object representation for SharedObjects
+//! Object representation for `SharedObjects`
 
 use crate::avm2::activation::Activation;
 use crate::avm2::object::script_object::ScriptObjectData;
@@ -24,10 +24,10 @@ pub struct SharedObjectObjectData<'gc> {
     /// Base script object
     base: ScriptObjectData<'gc>,
 
-    /// The SharedObject data that this SharedObjectObject holds.
+    /// The `SharedObject` data that this `SharedObjectObject` holds.
     data: Lock<Object<'gc>>,
 
-    /// The name of this SharedObject.
+    /// The name of this `SharedObject`.
     name: String,
 }
 

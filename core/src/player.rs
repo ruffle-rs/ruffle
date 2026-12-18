@@ -212,7 +212,7 @@ struct GcRootData<'gc> {
 
     current_context_menu: Option<ContextMenuState<'gc>>,
 
-    /// External interface for (for example) JavaScript <-> ActionScript interaction
+    /// External interface for (for example) JavaScript <-> `ActionScript` interaction
     external_interface: ExternalInterface<'gc>,
 
     /// Manager of active sound instances.
@@ -223,7 +223,7 @@ struct GcRootData<'gc> {
 
     sockets: Sockets<'gc>,
 
-    /// List of active NetConnection objects.
+    /// List of active `NetConnection` objects.
     net_connections: NetConnections<'gc>,
 
     local_connections: LocalConnections<'gc>,
@@ -320,7 +320,7 @@ pub struct Player {
     ///
     /// This serves a few purposes, primarily for compatibility:
     ///
-    /// * ActionScript can query the player version, ostensibly for graceful
+    /// * `ActionScript` can query the player version, ostensibly for graceful
     ///   degradation on older platforms. Certain SWF files broke with the
     ///   release of Flash Player 10 because the version string contains two
     ///   digits. This allows the user to play those old files.
@@ -366,7 +366,7 @@ pub struct Player {
     /// A time budget for executing frames.
     /// Gained by passage of time between host frames, spent by executing SWF frames.
     /// This is how we support custom SWF framerates
-    /// and compensate for small lags by "catching up" (up to MAX_FRAMES_PER_TICK).
+    /// and compensate for small lags by "catching up" (up to `MAX_FRAMES_PER_TICK`).
     frame_accumulator: FloatDuration,
     recent_run_frame_timings: VecDeque<f64>,
 
@@ -413,7 +413,7 @@ pub struct Player {
     /// How Ruffle should load movies.
     load_behavior: LoadBehavior,
 
-    /// The root SWF URL provided to ActionScript. If None,
+    /// The root SWF URL provided to `ActionScript`. If None,
     /// the actual loaded url will be used
     spoofed_url: Option<String>,
 
@@ -488,7 +488,7 @@ impl Player {
     /// This should not be called if a root movie fetch has already been kicked
     /// off.
     ///
-    /// `parameters` are *extra* parameters to set on the LoaderInfo -
+    /// `parameters` are *extra* parameters to set on the `LoaderInfo` -
     /// parameters from `movie_url` query parameters will be automatically added.
     pub fn fetch_root_movie(
         &mut self,
@@ -513,11 +513,11 @@ impl Player {
     /// For example, if the game runs at 60FPS, but the host runs at 30FPS
     /// Or if for some reason the we miss a couple of frames.
     /// However, if the code is simply slow, this is the opposite of what we want;
-    /// If run_frame() consistently takes say 100ms, we don't want `tick` to try to "catch up",
+    /// If `run_frame()` consistently takes say 100ms, we don't want `tick` to try to "catch up",
     /// as this will only make it worse.
     ///
-    /// This rough heuristic manages this job; for example if average run_frame()
-    /// takes more than 1/3 of frame_time, we shouldn't run it more than twice in a row.
+    /// This rough heuristic manages this job; for example if average `run_frame()`
+    /// takes more than 1/3 of `frame_time`, we shouldn't run it more than twice in a row.
     /// This logic is far from perfect, as it doesn't take into account
     /// that things like rendering also take time. But for now it's good enough.
     fn max_frames_per_tick(&self) -> u32 {
@@ -2477,7 +2477,7 @@ impl Player {
         });
     }
 
-    /// Update connected NetConnections.
+    /// Update connected `NetConnections`.
     pub fn update_net_connections(&mut self) {
         self.mutate_with_update_context(|context| {
             NetConnections::update_connections(context);
@@ -2541,7 +2541,7 @@ impl Player {
     }
 
     /// Eagerly load any device fonts.
-    /// It's preferable to use [UiBackend::load_device_font] for lazy font loading,
+    /// It's preferable to use [`UiBackend::load_device_font`] for lazy font loading,
     /// but this is for situations where you don't know the names of the fonts you're going to register.
     pub fn register_device_font(&mut self, definition: FontDefinition<'_>) {
         self.mutate_with_update_context(|context| {
@@ -2828,7 +2828,7 @@ impl PlayerBuilder {
         self
     }
 
-    /// Sets the maximum execution time of ActionScript code.
+    /// Sets the maximum execution time of `ActionScript` code.
     #[inline]
     pub fn with_max_execution_duration(mut self, duration: Duration) -> Self {
         self.max_execution_duration = duration;
@@ -2875,7 +2875,7 @@ impl PlayerBuilder {
         self
     }
 
-    /// Sets the root SWF URL provided to ActionScript.
+    /// Sets the root SWF URL provided to `ActionScript`.
     pub fn with_spoofed_url(mut self, url: Option<String>) -> Self {
         self.spoofed_url = url;
         self
@@ -2934,7 +2934,7 @@ impl PlayerBuilder {
         self
     }
 
-    /// Adds an FSCommand implementation for movies to communicate with
+    /// Adds an `FSCommand` implementation for movies to communicate with
     pub fn with_fs_commands(mut self, provider: Box<dyn FsCommandProvider>) -> Self {
         self.fs_command_provider = provider;
         self

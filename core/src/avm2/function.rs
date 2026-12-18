@@ -230,7 +230,7 @@ impl DoubleEndedIterator for FunctionArgsIter<'_, '_> {
 /// declared on the function.
 ///
 /// It is the caller's responsibility to ensure that the `receiver` passed
-/// to this method is not Value::Null or Value::Undefined.
+/// to this method is not `Value::Null` or `Value::Undefined`.
 pub fn exec<'gc>(
     method: Method<'gc>,
     scope: ScopeChain<'gc>,

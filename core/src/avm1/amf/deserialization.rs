@@ -13,7 +13,7 @@ use flash_lso::types::{Element, Reference, Value as AmfValue};
 
 pub(super) const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 
-/// Tracks ordinary AMF0 reference values and LocalConnection XML wire slots.
+/// Tracks ordinary AMF0 reference values and `LocalConnection` XML wire slots.
 #[derive(Default)]
 pub(crate) struct Amf0ReferenceCache<'gc> {
     pub(super) values: Vec<Value<'gc>>,
@@ -58,7 +58,7 @@ impl<'gc> Amf0ReferenceCache<'gc> {
         }
     }
 
-    /// Register a Date so LocalConnection can instantiate a distinct Date object
+    /// Register a Date so `LocalConnection` can instantiate a distinct Date object
     /// when a later property references this wire slot.
     fn insert_date(
         &mut self,
@@ -77,7 +77,7 @@ impl<'gc> Amf0ReferenceCache<'gc> {
         }
     }
 
-    /// Track a LocalConnection XML value's wire-reference slot separately
+    /// Track a `LocalConnection` XML value's wire-reference slot separately
     /// from the ordinary receive cache.
     fn insert_local_connection_xml(
         &mut self,
@@ -110,12 +110,12 @@ impl<'gc> Amf0ReferenceCache<'gc> {
 /// Selects the Flash-specific behavior used when deserializing an AMF0 value.
 #[derive(Clone, Copy)]
 pub(crate) enum DeserializationContext {
-    /// NetConnection remoting: XML values participate in the reference table.
+    /// `NetConnection` remoting: XML values participate in the reference table.
     NetConnection,
-    /// LocalConnection: Date references create distinct instances. XML wire
+    /// `LocalConnection`: Date references create distinct instances. XML wire
     /// slots are tracked separately from the ordinary receive cache.
     LocalConnection,
-    /// SharedObject LSO: XML values do not participate in the reference table.
+    /// `SharedObject` LSO: XML values do not participate in the reference table.
     SharedObject,
 }
 
