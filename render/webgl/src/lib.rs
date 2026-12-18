@@ -266,7 +266,7 @@ impl WebGlRenderBackend {
                 .and_then(|_| gl.get_parameter(WebglDebugRendererInfo::UNMASKED_RENDERER_WEBGL))
                 .ok()
                 .and_then(|val| val.as_string())
-                .unwrap_or_else(|| "<unknown>".to_string());
+                .unwrap_or("<unknown>".to_string());
             log::info!("WebGL graphics driver: {driver_info}");
         }
 
@@ -1180,7 +1180,7 @@ impl RenderBackend for WebGlRenderBackend {
                 "{name}: {}",
                 val.ok()
                     .and_then(|val| val.as_string())
-                    .unwrap_or_else(|| "<unknown>".to_string())
+                    .unwrap_or("<unknown>".to_string())
             ))
         };
 

@@ -1585,9 +1585,7 @@ impl DisplayObjectWindow {
         let mut clear = false;
         ui.horizontal(|ui| {
             if ui.button("Render").clicked() {
-                let quality = self
-                    .preview_quality
-                    .unwrap_or_else(|| context.stage.quality());
+                let quality = self.preview_quality.unwrap_or(context.stage.quality());
                 self.preview = RenderedPreview::render(
                     context,
                     object,

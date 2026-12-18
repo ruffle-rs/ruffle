@@ -35,7 +35,7 @@ fn constructor<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    Ok(args.get(0).copied().unwrap_or_else(|| this.into()))
+    Ok(args.get(0).copied().unwrap_or(this.into()))
 }
 
 /// Implements `Function()`
@@ -44,7 +44,7 @@ fn function<'gc>(
     _this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    Ok(args.get(0).copied().unwrap_or_else(|| {
+    Ok(args.get(0).copied().unwrap_or({
         // Calling `Function()` seems to give a prototypeless bare object.
         Object::new_without_proto(activation.gc()).into()
     }))
@@ -58,7 +58,7 @@ pub fn call<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = myargs
         .try_get_object(activation, 0)?
-        .unwrap_or_else(|| activation.global_object());
+        .unwrap_or(activation.global_object());
 
     let empty = [];
     let args = match myargs.len() {
@@ -90,7 +90,7 @@ pub fn apply<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = myargs
         .try_get_object(activation, 0)?
-        .unwrap_or_else(|| activation.global_object());
+        .unwrap_or(activation.global_object());
 
     let args_object = myargs.get(1).cloned().unwrap_or(Value::Undefined);
     let length = match args_object.as_object_ignoring_clip() {

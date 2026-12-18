@@ -102,6 +102,6 @@ pub trait ReadSwfExt<'a> {
         let len = self.read_u8()?;
         let bytes = &self.read_slice(len.into())?;
         // TODO: Maybe just strip the possible trailing null char instead of looping here.
-        Ok(SwfStr::from_bytes_null_terminated(bytes).unwrap_or_else(|| SwfStr::from_bytes(bytes)))
+        Ok(SwfStr::from_bytes_null_terminated(bytes).unwrap_or(SwfStr::from_bytes(bytes)))
     }
 }

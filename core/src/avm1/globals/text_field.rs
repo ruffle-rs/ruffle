@@ -299,7 +299,7 @@ fn replace_sel<'gc>(
     // Verify the exact behavior.
     let selection = text_field
         .selection()
-        .unwrap_or_else(|| TextSelection::for_position(0));
+        .unwrap_or(TextSelection::for_position(0));
     text_field.replace_text(
         selection.start(),
         selection.end(),

@@ -1028,7 +1028,7 @@ impl<'gc> ChildContainer<'gc> {
                     .iter()
                     .position(|x| DisplayObject::ptr_eq(*x, *below_child))
                     .map(|pos| pos + 1)
-                    .unwrap_or_else(|| {
+                    .unwrap_or({
                         tracing::error!(
                             "ChildContainer::swap_at_depth: below_child is missing in the render list"
                         );

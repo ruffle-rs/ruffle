@@ -121,7 +121,7 @@ impl<'gc> TObject<'gc> for ProxyObject<'gc> {
         Ok(self_val
             .call_method(
                 proxy_methods::HAS_PROPERTY,
-                &[name.local_name().unwrap_or_else(|| istr!("*")).into()],
+                &[name.local_name().unwrap_or(istr!("*")).into()],
                 activation,
             )?
             .coerce_to_boolean())

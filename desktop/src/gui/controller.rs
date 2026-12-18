@@ -88,7 +88,7 @@ impl GuiController {
             .iter()
             .find(|format| supported_formats.contains(format))
             .copied()
-            .unwrap_or_else(|| {
+            .unwrap_or({
                 supported_formats
                     .first()
                     .copied()

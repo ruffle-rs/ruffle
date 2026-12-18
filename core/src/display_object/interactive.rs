@@ -81,7 +81,7 @@ fn dispatch_roll_events<'gc>(
         object,
         related
             .map(|r| r.as_displayobject())
-            .unwrap_or_else(|| activation.context.stage.into()),
+            .unwrap_or(activation.context.stage.into()),
     );
 
     let mut handled = false;
@@ -668,7 +668,7 @@ pub trait TInteractiveObject<'gc>:
     fn is_highlight_enabled(self, context: &mut UpdateContext<'gc>) -> bool {
         if self.as_displayobject().movie().version() >= 6 {
             self.focus_rect()
-                .unwrap_or_else(|| context.stage.stage_focus_rect())
+                .unwrap_or(context.stage.stage_focus_rect())
         } else {
             context.stage.stage_focus_rect()
         }
@@ -694,7 +694,7 @@ pub trait TInteractiveObject<'gc>:
             self.raw_interactive()
                 .tab_enabled
                 .get()
-                .unwrap_or_else(|| self.tab_enabled_default(context))
+                .unwrap_or(self.tab_enabled_default(context))
         } else {
             self.as_displayobject().get_avm1_boolean_property(
                 istr!(context, "tabEnabled"),

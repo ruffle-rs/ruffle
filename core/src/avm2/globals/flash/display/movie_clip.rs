@@ -168,7 +168,7 @@ pub fn get_current_labels<'gc>(
         .as_display_object()
         .and_then(|dobj| dobj.as_movie_clip())
     {
-        let scene = mc.current_scene().unwrap_or_else(|| Scene {
+        let scene = mc.current_scene().unwrap_or(Scene {
             name: WString::default(),
             start: 1,
             length: mc.header_frames(),
@@ -191,7 +191,7 @@ pub fn get_current_scene<'gc>(
         .as_display_object()
         .and_then(|dobj| dobj.as_movie_clip())
     {
-        let scene = mc.current_scene().unwrap_or_else(|| Scene {
+        let scene = mc.current_scene().unwrap_or(Scene {
             name: WString::default(),
             start: 1,
             length: mc.header_frames(),

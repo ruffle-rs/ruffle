@@ -1193,11 +1193,11 @@ impl<'gc> EditText<'gc> {
         let x_start = line
             .char_x_bounds(local_start)
             .map(|b| b.0)
-            .unwrap_or_else(|| line_bounds.offset_x());
+            .unwrap_or(line_bounds.offset_x());
         let x_end = line
             .char_x_bounds(local_end - 1)
             .map(|b| b.1)
-            .unwrap_or_else(|| line_bounds.extent_x());
+            .unwrap_or(line_bounds.extent_x());
 
         let width = x_end - x_start;
         let height = line_bounds.height() + leading;
@@ -1876,8 +1876,8 @@ impl<'gc> EditText<'gc> {
                 let cursor = cursor_utf8.map(|(from, to)| {
                     let to_utf8 = WStrToUtf8::new(&text);
                     (
-                        to_utf8.utf16_index(from).unwrap_or_else(|| text.len()),
-                        to_utf8.utf16_index(to).unwrap_or_else(|| text.len()),
+                        to_utf8.utf16_index(from).unwrap_or(text.len()),
+                        to_utf8.utf16_index(to).unwrap_or(text.len()),
                     )
                 });
 
@@ -1909,9 +1909,9 @@ impl<'gc> EditText<'gc> {
             return ime_data;
         }
 
-        let selection = self.selection().unwrap_or_else(|| {
-            TextSelection::for_position(self.0.text_spans.borrow().text().len())
-        });
+        let selection = self
+            .selection()
+            .unwrap_or({ TextSelection::for_position(self.0.text_spans.borrow().text().len()) });
         self.replace_text(selection.start(), selection.end(), WStr::empty(), context);
 
         let ime_data = ImeData {
@@ -2022,7 +2022,7 @@ impl<'gc> EditText<'gc> {
             .map(|p| p.0)
             .and_then(|utf8_index| to_utf8.utf16_index(utf8_index))
             .map(|utf16_index| pos + utf16_index)
-            .unwrap_or_else(|| self.text().len())
+            .unwrap_or(self.text().len())
     }
 
     /// Find the nearest line boundary before or at `pos`.
@@ -2204,7 +2204,7 @@ impl<'gc> EditText<'gc> {
             .0
             .class
             .get()
-            .unwrap_or_else(|| context.avm2.classes().textfield);
+            .unwrap_or(context.avm2.classes().textfield);
 
         let mut activation = Avm2Activation::from_nothing(context);
 

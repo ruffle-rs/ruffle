@@ -300,7 +300,7 @@ impl Filters {
             }
         };
 
-        let target = target.unwrap_or_else(|| {
+        let target = target.unwrap_or({
             // Apply a default color matrix - it's essentially a blit
             // TODO: Not need to do this.
             descriptors.filters.color_matrix.apply(

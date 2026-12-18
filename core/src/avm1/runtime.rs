@@ -374,7 +374,7 @@ impl<'gc> Avm1<'gc> {
     }
 
     pub fn pop(&mut self) -> Value<'gc> {
-        self.stack.pop().unwrap_or_else(|| {
+        self.stack.pop().unwrap_or({
             tracing::warn!("Avm1::pop: Stack underflow");
             Value::Undefined
         })

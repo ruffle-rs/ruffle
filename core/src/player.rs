@@ -1181,7 +1181,7 @@ impl Player {
                     .focus_tracker
                     .get()
                     .map(|o| o.as_displayobject())
-                    .unwrap_or_else(|| activation.context.stage.into());
+                    .unwrap_or(activation.context.stage.into());
 
                 if target_object.movie().is_action_script_3() {
                     let target = target_object
@@ -1536,7 +1536,7 @@ impl Player {
 
             if is_mouse_moved {
                 events.push((
-                    new_over_object.unwrap_or_else(|| context.stage.into()),
+                    new_over_object.unwrap_or(context.stage.into()),
                     ClipEvent::MouseMoveInside,
                 ));
             }
@@ -3042,14 +3042,12 @@ impl PlayerBuilder {
         use ruffle_video::null;
         let audio = self
             .audio
-            .unwrap_or_else(|| Box::new(audio::NullAudioBackend::new()));
-        let log = self
-            .log
-            .unwrap_or_else(|| Box::new(log::NullLogBackend::new()));
+            .unwrap_or(Box::new(audio::NullAudioBackend::new()));
+        let log = self.log.unwrap_or(Box::new(log::NullLogBackend::new()));
         let navigator = self
             .navigator
-            .unwrap_or_else(|| Box::new(navigator::NullNavigatorBackend::new()));
-        let renderer = self.renderer.unwrap_or_else(|| {
+            .unwrap_or(Box::new(navigator::NullNavigatorBackend::new()));
+        let renderer = self.renderer.unwrap_or({
             Box::new(NullRenderer::new(ViewportDimensions {
                 width: self.viewport_width,
                 height: self.viewport_height,
@@ -3058,16 +3056,14 @@ impl PlayerBuilder {
         });
         let storage = self
             .storage
-            .unwrap_or_else(|| Box::new(storage::MemoryStorageBackend::new()));
-        let ui = self
-            .ui
-            .unwrap_or_else(|| Box::new(ui::NullUiBackend::new()));
+            .unwrap_or(Box::new(storage::MemoryStorageBackend::new()));
+        let ui = self.ui.unwrap_or(Box::new(ui::NullUiBackend::new()));
         let video = self
             .video
-            .unwrap_or_else(|| Box::new(null::NullVideoBackend::new()));
+            .unwrap_or(Box::new(null::NullVideoBackend::new()));
         let locale = self
             .locale
-            .unwrap_or_else(|| Box::new(locale::DefaultLocaleBackend::new()));
+            .unwrap_or(Box::new(locale::DefaultLocaleBackend::new()));
 
         let player_version = self.player_version.unwrap_or(DEFAULT_PLAYER_VERSION);
         let language = ui.language();

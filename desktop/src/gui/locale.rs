@@ -12,13 +12,10 @@ static_loader! {
 }
 
 pub fn text<'a>(locale: &LanguageIdentifier, id: &'a str) -> Cow<'a, str> {
-    let text = TEXTS
-        .try_lookup(locale, id)
-        .map(Cow::Owned)
-        .unwrap_or_else(|| {
-            tracing::error!("Unknown desktop text id '{id}'");
-            Cow::Owned(id.to_string())
-        });
+    let text = TEXTS.try_lookup(locale, id).map(Cow::Owned).unwrap_or({
+        tracing::error!("Unknown desktop text id '{id}'");
+        Cow::Owned(id.to_string())
+    });
     reorder_bidi(locale, text)
 }
 
@@ -44,7 +41,7 @@ pub fn text_with_args(
     let text = TEXTS
         .try_lookup_with_args(locale, id, args)
         .map(Cow::Owned)
-        .unwrap_or_else(|| {
+        .unwrap_or({
             tracing::error!("Unknown desktop text id '{id}'");
             Cow::Borrowed(id)
         });

@@ -57,7 +57,7 @@ impl<'gc> QNameObject<'gc> {
     pub fn local_name(self, context: &mut StringContext<'gc>) -> AvmString<'gc> {
         let name = self.name();
 
-        name.local_name().unwrap_or_else(|| istr!(context, "*"))
+        name.local_name().unwrap_or(istr!(context, "*"))
     }
 
     pub fn uri(self, context: &mut StringContext<'gc>) -> Option<AvmString<'gc>> {
@@ -101,10 +101,7 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
         Ok(match index {
             1 => self.local_name(activation.strings()).into(),
-            2 => self
-                .uri(activation.strings())
-                .unwrap_or_else(|| istr!(""))
-                .into(),
+            2 => self.uri(activation.strings()).unwrap_or(istr!("")).into(),
             _ => Value::Undefined,
         })
     }

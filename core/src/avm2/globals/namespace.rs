@@ -53,7 +53,7 @@ pub fn namespace_constructor<'gc>(
 
             let namespace_uri =
                 if let Some(qname) = uri.as_object().and_then(|o| o.as_qname_object()) {
-                    qname.uri(activation.strings()).unwrap_or_else(|| istr!(""))
+                    qname.uri(activation.strings()).unwrap_or(istr!(""))
                 } else {
                     uri.coerce_to_string(activation)?
                 };

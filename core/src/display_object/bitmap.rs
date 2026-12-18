@@ -335,10 +335,10 @@ impl<'gc> TDisplayObject<'gc> for Bitmap<'gc> {
             if !instantiated_by.is_avm() {
                 let bitmap_cls = self
                     .avm2_bitmap_class()
-                    .unwrap_or_else(|| context.avm2.classes().bitmap);
+                    .unwrap_or(context.avm2.classes().bitmap);
                 let bitmapdata_cls = self
                     .avm2_bitmapdata_class()
-                    .unwrap_or_else(|| context.avm2.classes().bitmapdata);
+                    .unwrap_or(context.avm2.classes().bitmapdata);
 
                 let mut activation = Avm2Activation::from_nothing(context);
 

@@ -223,10 +223,7 @@ impl ActivePlayer {
         let readable_name = content.name();
         let initial_allow_list = PathAllowList::new(content_descriptor);
         let navigator = ExternalNavigatorBackend::new(
-            opt.player
-                .base
-                .to_owned()
-                .unwrap_or_else(|| movie_url.clone()),
+            opt.player.base.to_owned().unwrap_or(movie_url.clone()),
             opt.player.referer.clone(),
             opt.player.cookie.clone(),
             future_spawner,

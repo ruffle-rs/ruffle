@@ -17,7 +17,7 @@ pub fn url_to_readable_name(url: &Url) -> Cow<'_, str> {
     let name = url
         .path_segments()
         .and_then(|mut segments| segments.next_back())
-        .unwrap_or_else(|| url.as_str());
+        .unwrap_or(url.as_str());
 
     urlencoding::decode(name).unwrap_or(Cow::Borrowed(name))
 }

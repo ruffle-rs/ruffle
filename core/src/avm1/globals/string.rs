@@ -102,7 +102,7 @@ fn char_at<'gc>(
         .and_then(|i| string.get(i))
         .map(WString::from_unit)
         .map(|ret| AvmString::new(activation.gc(), ret))
-        .unwrap_or_else(|| istr!(""));
+        .unwrap_or(istr!(""));
 
     Ok(ret.into())
 }
@@ -183,7 +183,7 @@ fn index_of<'gc>(
         .map(|i| i + start_index)
         .map(Value::from_usize_lossy)
         .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Out of range or not found
+        .unwrap_or(Ok((-1).into())) // Out of range or not found
 }
 
 fn last_index_of<'gc>(
@@ -210,7 +210,7 @@ fn last_index_of<'gc>(
         .rfind(&pattern)
         .map(Value::from_usize_lossy)
         .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Not found
+        .unwrap_or(Ok((-1).into())) // Not found
 }
 
 fn slice<'gc>(

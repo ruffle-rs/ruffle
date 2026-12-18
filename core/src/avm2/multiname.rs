@@ -508,16 +508,12 @@ impl<'gc> Multiname<'gc> {
 
         if ns.is_empty() {
             // Special-case this to avoid allocating.
-            self.name.unwrap_or_else(|| istr!(context, "*"))
+            self.name.unwrap_or(istr!(context, "*"))
         } else {
             let mut uri = WString::new();
             uri.push_str(ns);
             uri.push_str(WStr::from_units(b"::"));
-            uri.push_str(
-                self.name
-                    .as_deref()
-                    .unwrap_or_else(|| WStr::from_units(b"*")),
-            );
+            uri.push_str(self.name.as_deref().unwrap_or(WStr::from_units(b"*")));
             AvmString::new(context.gc(), uri)
         }
     }

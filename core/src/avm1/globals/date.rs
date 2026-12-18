@@ -680,12 +680,12 @@ pub fn method<'gc>(
                     year
                 },
             );
-            let mut month = arg(SET_MONTH).unwrap_or_else(|| date.month().into());
+            let mut month = arg(SET_MONTH).unwrap_or(date.month().into());
             if index == SET_MONTH && month.is_nan() {
                 // `setMonth()` special case.
                 month = 0.0;
             }
-            let new_date = arg(SET_DATE).unwrap_or_else(|| {
+            let new_date = arg(SET_DATE).unwrap_or({
                 let new_date = date.date().into();
                 if index == SET_MONTH && activation.swf_version() > 6 {
                     // TODO: `setMonth()` special case.
@@ -700,11 +700,10 @@ pub fn method<'gc>(
             .into()
         }
         SET_HOURS..=SET_MILLISECONDS => {
-            let hours = arg(SET_HOURS).unwrap_or_else(|| date.hours().into());
-            let mut minutes = arg(SET_MINUTES).unwrap_or_else(|| date.minutes().into());
-            let mut seconds = arg(SET_SECONDS).unwrap_or_else(|| date.seconds().into());
-            let mut milliseconds =
-                arg(SET_MILLISECONDS).unwrap_or_else(|| date.milliseconds().into());
+            let hours = arg(SET_HOURS).unwrap_or(date.hours().into());
+            let mut minutes = arg(SET_MINUTES).unwrap_or(date.minutes().into());
+            let mut seconds = arg(SET_SECONDS).unwrap_or(date.seconds().into());
+            let mut milliseconds = arg(SET_MILLISECONDS).unwrap_or(date.milliseconds().into());
             if index == SET_MINUTES {
                 // `setMinutes()` special case.
                 minutes = minutes.clamp_to_i32().into();

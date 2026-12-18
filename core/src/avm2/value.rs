@@ -692,7 +692,7 @@ impl<'gc> Value<'gc> {
         hint: Option<Hint>,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        let hint = hint.unwrap_or_else(|| match self {
+        let hint = hint.unwrap_or(match self {
             Value::Object(o) => o.default_hint(),
             _ => Hint::Number,
         });
@@ -768,7 +768,7 @@ impl<'gc> Value<'gc> {
                 Value::Integer(_) | Value::Number(_) => unreachable!("Handled by fast path"),
                 Value::String(s) => {
                     let swf_version = activation.context.root_swf.version();
-                    string_to_f64(s, swf_version, true).unwrap_or_else(|| string_to_int(s, 0, true))
+                    string_to_f64(s, swf_version, true).unwrap_or(string_to_int(s, 0, true))
                 }
                 Value::Object(_) => value
                     .coerce_to_primitive(Some(Hint::Number), activation)?

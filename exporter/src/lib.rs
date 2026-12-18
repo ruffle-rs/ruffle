@@ -87,7 +87,7 @@ fn find_files(root: &Path, with_progress: bool) -> Vec<DirEntry> {
 
 fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
     let is_single_frame = opt.frames.is_single_frame();
-    let output = opt.output_path.clone().unwrap_or_else(|| {
+    let output = opt.output_path.clone().unwrap_or({
         let mut result = PathBuf::new();
         result.set_file_name(opt.swf.file_stem().unwrap());
         if is_single_frame {

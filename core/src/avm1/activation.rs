@@ -977,7 +977,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             self.scope(),
             constant_pool,
             // `base_clip` is usually a living `MovieClip`, so this can't fail most of the time.
-            MovieClipReference::try_from_stage_object(self, bc).unwrap_or_else(|| {
+            MovieClipReference::try_from_stage_object(self, bc).unwrap_or({
                 // TODO: Can the base clip ever be something else besides the root
                 // when `scope.class()` is `Global`? If not, then we can just fall
                 // back to `base_clip.path()` for both of these cases.
@@ -1761,7 +1761,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let end = len
             .and_then(|l| start.checked_add(l))
             .filter(|l| *l <= s.len())
-            .unwrap_or_else(|| s.len());
+            .unwrap_or(s.len());
 
         let result = &s[start.min(end)..end];
         self.context
@@ -2210,7 +2210,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let end = len
             .and_then(|l| start.checked_add(l))
             .filter(|l| *l <= s.len())
-            .unwrap_or_else(|| s.len());
+            .unwrap_or(s.len());
 
         let result = &s[start.min(end)..end];
         self.context
@@ -3017,14 +3017,13 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     ///
     /// The `root` is determined relative to the base clip that defined the
     pub fn target_clip_or_root(&self) -> DisplayObject<'gc> {
-        self.target_clip()
-            .unwrap_or_else(|| self.base_clip().avm1_root())
+        self.target_clip().unwrap_or(self.base_clip().avm1_root())
     }
 
     /// The current target clip of the executing code.
     /// Actions that affect the base clip after an invalid `tellTarget` will use this.
     pub fn target_clip_or_base_clip(&self) -> DisplayObject<'gc> {
-        self.target_clip().unwrap_or_else(|| self.base_clip())
+        self.target_clip().unwrap_or(self.base_clip())
     }
 
     /// Returns whether property keys should be case sensitive based on the current SWF version.

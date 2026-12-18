@@ -67,7 +67,7 @@ fn format_signature(params: &[ParamConfig], is_variadic: bool) -> Vec<ParamInfo>
                 .param_type_name
                 .and_then(|m| m.local_name())
                 .map(|n| n.to_string())
-                .unwrap_or_else(|| "*".to_string()),
+                .unwrap_or("*".to_string()),
             value: param.default_value.and_then(|v| format_value(&v)),
             variadic: false,
         });
@@ -161,7 +161,7 @@ impl FunctionInfo {
                 .return_type()
                 .and_then(|m| m.local_name())
                 .map(|n| n.to_string())
-                .unwrap_or_else(|| "void".to_string()),
+                .unwrap_or("void".to_string()),
             args: format_signature(method.signature(), method.is_variadic()),
             stubbed,
         }
@@ -173,7 +173,7 @@ impl FunctionInfo {
                 .return_type()
                 .and_then(|m| m.local_name())
                 .map(|n| n.to_string())
-                .unwrap_or_else(|| "void".to_string()),
+                .unwrap_or("void".to_string()),
             args: format_signature(executable.signature(), executable.is_variadic()),
             stubbed,
         }
@@ -434,7 +434,7 @@ impl Definition {
                                     .return_type()
                                     .and_then(|m| m.local_name())
                                     .map(|n| n.to_string())
-                                    .unwrap_or_else(|| "*".to_string()),
+                                    .unwrap_or("*".to_string()),
                             ),
                             value: None,
                             stubbed,
@@ -453,7 +453,7 @@ impl Definition {
                                     .and_then(|p| p.param_type_name)
                                     .and_then(|m| m.local_name())
                                     .map(|t| t.to_string())
-                                    .unwrap_or_else(|| "*".to_string()),
+                                    .unwrap_or("*".to_string()),
                             ),
                             value: None,
                             stubbed,

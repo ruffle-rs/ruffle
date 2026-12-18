@@ -726,7 +726,7 @@ fn set_transform<'gc>(
         // Check first if we have our own sound transform.
         // If we don't, then see if we currently have a valid owner.
         // If not, then use the global sound transform.
-        let mut transform = sound.external().map(|e| e.transform()).unwrap_or_else(|| {
+        let mut transform = sound.external().map(|e| e.transform()).unwrap_or({
             owner.map_or_else(
                 || *activation.context.global_sound_transform(),
                 |owner| owner.base().sound_transform(),

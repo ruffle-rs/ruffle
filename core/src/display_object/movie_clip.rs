@@ -380,7 +380,7 @@ impl<'gc> MovieClip<'gc> {
     ) {
         let write = Gc::write(context.gc(), self.0);
 
-        let movie = movie.unwrap_or_else(|| {
+        let movie = movie.unwrap_or({
             let movie_data = SwfMovieData::empty(write.movie().version(), None);
             SwfMovie::new(context.gc(), movie_data)
         });
@@ -1030,7 +1030,7 @@ impl<'gc> MovieClip<'gc> {
                      length: _,
                  }| start,
             )
-            .unwrap_or_else(|| self.current_frame());
+            .unwrap_or(self.current_frame());
 
         self.filter_scenes(
             |best,
@@ -2120,7 +2120,7 @@ impl<'gc> MovieClip<'gc> {
         display_object: DisplayObject<'gc>,
     ) {
         let class_object = self.0.shared.get().avm2_class.get();
-        let class_object = class_object.unwrap_or_else(|| context.avm2.classes().movieclip);
+        let class_object = class_object.unwrap_or(context.avm2.classes().movieclip);
 
         let object =
             Avm2StageObject::for_display_object(context.gc(), display_object, class_object);
@@ -2136,7 +2136,7 @@ impl<'gc> MovieClip<'gc> {
     #[inline(never)]
     fn construct_as_avm2_object(self, context: &mut UpdateContext<'gc>) {
         let class_object = self.0.shared.get().avm2_class.get();
-        let class_object = class_object.unwrap_or_else(|| context.avm2.classes().movieclip);
+        let class_object = class_object.unwrap_or(context.avm2.classes().movieclip);
 
         if let Some(object) = self.0.object2.get() {
             let mut activation = Avm2Activation::from_nothing(context);
@@ -4134,7 +4134,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
                 .scenes
                 .get(i + 1)
                 .map(|fld| fld.frame_num as u16 + 1)
-                .unwrap_or_else(|| self.header_frames + 1);
+                .unwrap_or(self.header_frames + 1);
 
             let scene = Scene {
                 name: label.decode(reader.encoding()).into_owned(),

@@ -278,7 +278,7 @@ impl<'gc> Namespace<'gc> {
     ///
     /// TODO: Is this *actually* the namespace URI?
     pub fn as_uri(self, context: &mut StringContext<'gc>) -> AvmString<'gc> {
-        self.as_uri_opt().unwrap_or_else(|| context.empty())
+        self.as_uri_opt().unwrap_or(context.empty())
     }
 
     /// Compares two namespaces, requiring that their versions match exactly.

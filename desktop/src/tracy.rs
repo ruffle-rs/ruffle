@@ -328,7 +328,7 @@ struct VertexOutput {
         let buffer = self
             .available_buffers
             .pop()
-            .unwrap_or_else(|| PooledBuffer::new(device, target));
+            .unwrap_or(PooledBuffer::new(device, target));
 
         // Copy the frame to the texture
         let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {

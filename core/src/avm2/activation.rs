@@ -514,10 +514,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// when this function is called.
     pub fn global_scope(&self) -> Value<'gc> {
         let outer_scope = self.outer;
-        outer_scope
-            .get(0)
-            .unwrap_or_else(|| self.scope_frame()[0])
-            .values()
+        outer_scope.get(0).unwrap_or(self.scope_frame()[0]).values()
     }
 
     pub fn avm2(&mut self) -> &mut Avm2<'gc> {
@@ -1607,7 +1604,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let multiname = multiname.fill_with_runtime_params(self)?;
         let result = self
             .find_definition(&multiname)?
-            .unwrap_or_else(|| self.global_scope());
+            .unwrap_or(self.global_scope());
 
         self.push_stack(result);
 

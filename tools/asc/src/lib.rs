@@ -47,7 +47,7 @@ pub fn run_asc(config: AscConfig) -> anyhow::Result<()> {
         jar_path().to_string_lossy().into_owned(),
         config
             .custom_main_class
-            .unwrap_or_else(|| "macromedia.asc.embedding.Main".to_string()),
+            .unwrap_or("macromedia.asc.embedding.Main".to_string()),
     ];
 
     cli_args.extend(config.args);

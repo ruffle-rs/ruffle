@@ -245,7 +245,7 @@ impl SwfMovieData {
         // a child SWF with different sandboxing.
         let sandbox_type = load_bytes_info
             .map(|i| i.loader_sandbox_type)
-            .unwrap_or_else(|| SandboxType::infer(url.as_str(), &swf_buf.header));
+            .unwrap_or(SandboxType::infer(url.as_str(), &swf_buf.header));
 
         let mut movie = Self {
             data: Arc::new((swf_buf.data, swf_buf.header.version())),

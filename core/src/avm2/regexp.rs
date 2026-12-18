@@ -451,16 +451,14 @@ impl<'gc> CachedText<'gc> {
     }
 
     fn utf8(&self) -> &str {
-        self.utf8
-            .as_deref()
-            .unwrap_or_else(|| match self.text.units() {
-                // SAFETY: because `self.utf8` is None, we know `text` contains
-                // a valid UTF8 string.
-                Units::Bytes(s) => unsafe { std::str::from_utf8_unchecked(s) },
-                // NOTES: The only case where a wide string could be valid UTF8 is if it's empty.
-                Units::Wide([]) => "",
-                _ => unreachable!(),
-            })
+        self.utf8.as_deref().unwrap_or(match self.text.units() {
+            // SAFETY: because `self.utf8` is None, we know `text` contains
+            // a valid UTF8 string.
+            Units::Bytes(s) => unsafe { std::str::from_utf8_unchecked(s) },
+            // NOTES: The only case where a wide string could be valid UTF8 is if it's empty.
+            Units::Wide([]) => "",
+            _ => unreachable!(),
+        })
     }
 
     fn reset(&mut self) {

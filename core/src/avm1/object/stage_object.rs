@@ -514,7 +514,7 @@ fn frames_loaded<'gc>(
 }
 
 fn name<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    this.name().unwrap_or_else(|| istr!("")).into()
+    this.name().unwrap_or(istr!("")).into()
 }
 
 fn set_name<'gc>(

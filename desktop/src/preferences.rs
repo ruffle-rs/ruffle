@@ -103,7 +103,7 @@ impl GlobalPreferences {
     }
 
     pub fn graphics_backends(&self) -> GraphicsBackend {
-        self.cli.graphics.unwrap_or_else(|| {
+        self.cli.graphics.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Preferences is not reentrant")
@@ -112,7 +112,7 @@ impl GlobalPreferences {
     }
 
     pub fn graphics_power_preference(&self) -> PowerPreference {
-        self.cli.power.unwrap_or_else(|| {
+        self.cli.power.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Preferences is not reentrant")
@@ -121,7 +121,7 @@ impl GlobalPreferences {
     }
 
     pub fn gamemode_preference(&self) -> GameModePreference {
-        self.cli.gamemode.unwrap_or_else(|| {
+        self.cli.gamemode.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Non-poisoned preferences")
@@ -153,7 +153,7 @@ impl GlobalPreferences {
     }
 
     pub fn preferred_volume(&self) -> f32 {
-        self.cli.volume.unwrap_or_else(|| {
+        self.cli.volume.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Preferences is not reentrant")
@@ -187,7 +187,7 @@ impl GlobalPreferences {
     }
 
     pub fn storage_backend(&self) -> storage::StorageBackend {
-        self.cli.storage.unwrap_or_else(|| {
+        self.cli.storage.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Preferences is not reentrant")
@@ -215,7 +215,7 @@ impl GlobalPreferences {
     }
 
     pub fn open_url_mode(&self) -> OpenUrlMode {
-        self.cli.open_url_mode.unwrap_or_else(|| {
+        self.cli.open_url_mode.unwrap_or({
             self.preferences
                 .lock()
                 .expect("Non-poisoned preferences")
@@ -303,7 +303,7 @@ impl Default for SavedGlobalPreferences {
         let preferred_locale = get_locale();
         let locale = preferred_locale
             .and_then(|l| l.parse().ok())
-            .unwrap_or_else(|| US_ENGLISH.clone());
+            .unwrap_or(US_ENGLISH.clone());
 
         Self {
             graphics_backend: Default::default(),

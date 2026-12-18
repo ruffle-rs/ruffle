@@ -293,7 +293,7 @@ impl UiBackend for WebUiBackend {
             Err(jsval) => Err(jsval
                 .as_string()
                 .map(Cow::Owned)
-                .unwrap_or_else(|| Cow::Borrowed("Failed to change full screen state"))),
+                .unwrap_or(Cow::Borrowed("Failed to change full screen state"))),
         }
     }
 
@@ -322,7 +322,7 @@ impl UiBackend for WebUiBackend {
             .navigator()
             .language()
             .and_then(|l| l.parse().ok())
-            .unwrap_or_else(|| US_ENGLISH.clone())
+            .unwrap_or(US_ENGLISH.clone())
     }
 
     fn display_unsupported_video(&self, url: Url) {

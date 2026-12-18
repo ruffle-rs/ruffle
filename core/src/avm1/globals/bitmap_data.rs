@@ -221,7 +221,7 @@ fn get_rectangle<'gc>(
             bitmap_data.height().into(),
         ],
     )?;
-    Ok(rect.unwrap_or_else(|| (-1).into()))
+    Ok(rect.unwrap_or((-1).into()))
 }
 
 fn get_pixel<'gc>(
@@ -703,7 +703,7 @@ fn generate_filter_rect<'gc>(
         ],
     )?;
 
-    Ok(rect.unwrap_or_else(|| (-1).into()))
+    Ok(rect.unwrap_or((-1).into()))
 }
 
 /// Reads the source rectangle of `BitmapData.generateFilterRect` in whole
@@ -811,7 +811,7 @@ fn get_color_bounds_rect<'gc>(
         [istr!("flash"), istr!("geom"), istr!("Rectangle")],
         &[x.into(), y.into(), w.into(), h.into()],
     )?;
-    Ok(rect.unwrap_or_else(|| (-1).into()))
+    Ok(rect.unwrap_or((-1).into()))
 }
 
 fn perlin_noise<'gc>(

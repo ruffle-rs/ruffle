@@ -81,7 +81,7 @@ pub fn concat<'gc>(
     let mut base_array = this
         .as_array_storage()
         .map(|a| a.clone())
-        .unwrap_or_else(|| ArrayStorage::new(0));
+        .unwrap_or(ArrayStorage::new(0));
 
     for arg in args {
         if let Some(other_array) = arg
@@ -531,8 +531,7 @@ pub fn reverse<'gc>(
 
         let mut new_array = ArrayStorage::new(0);
 
-        for i in (0..last_non_hole_index.unwrap_or_else(|| array.length().saturating_sub(1))).rev()
-        {
+        for i in (0..last_non_hole_index.unwrap_or(array.length().saturating_sub(1))).rev() {
             if let Some(value) = array.get(i) {
                 new_array.push(value)
             } else {
@@ -653,7 +652,7 @@ pub fn splice<'gc>(
     let actual_start = resolve_index(activation, start, array_length)?;
     let delete_count = args
         .get_optional(1)
-        .unwrap_or_else(|| Value::from_usize_lossy(array_length))
+        .unwrap_or(Value::from_usize_lossy(array_length))
         .coerce_to_i32(activation)?
         .max(0);
 
@@ -1123,7 +1122,7 @@ fn extract_maybe_array_values<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<Vec<Value<'gc>>, Error<'gc>> {
-    Ok(extract_array_values(activation, value)?.unwrap_or_else(|| vec![value]))
+    Ok(extract_array_values(activation, value)?.unwrap_or(vec![value]))
 }
 
 /// If called with sortOn(Array), yields vec of stringified elements.

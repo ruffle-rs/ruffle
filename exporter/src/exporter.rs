@@ -62,14 +62,14 @@ impl Exporter {
             .size
             .width
             .map(f64::from)
-            .unwrap_or_else(|| movie.width().to_pixels());
+            .unwrap_or(movie.width().to_pixels());
         let width = (width * self.size.scale).round() as u32;
 
         let height = self
             .size
             .height
             .map(f64::from)
-            .unwrap_or_else(|| movie.height().to_pixels());
+            .unwrap_or(movie.height().to_pixels());
         let height = (height * self.size.scale).round() as u32;
 
         let target = TextureTarget::new(&self.descriptors.device, (width, height))

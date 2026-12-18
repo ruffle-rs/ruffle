@@ -137,7 +137,7 @@ pub trait ParametersExt<'gc> {
     /// Like `try_get_string`, but returns "null" for null values instead
     /// of returning `None`.
     fn get_string(&self, activation: &mut Activation<'_, 'gc>, index: usize) -> AvmString<'gc> {
-        self.try_get_string(index).unwrap_or_else(|| istr!("null"))
+        self.try_get_string(index).unwrap_or(istr!("null"))
     }
 
     /// Like `try_get_string`, but throws TypeError 2007 for null values instead

@@ -55,7 +55,7 @@ impl TestOptions {
         self.input_dir
             .as_ref()
             .map(|d| test_dir.join(d))
-            .unwrap_or_else(|| test_dir.join("input"))
+            .unwrap_or(test_dir.join("input"))
             .context("Failed to get input directory")
     }
 
@@ -63,7 +63,7 @@ impl TestOptions {
         self.output_dir
             .as_ref()
             .map(|d| test_dir.join(d))
-            .unwrap_or_else(|| test_dir.join("output"))
+            .unwrap_or(test_dir.join("output"))
             .context("Failed to get output directory")
     }
 

@@ -800,7 +800,7 @@ pub fn lower_from_text_spans<'gc>(
     params: LayoutParams<'gc>,
     requested_width: Option<Twips>,
 ) -> Layout<'gc> {
-    let requested_width = requested_width.unwrap_or_else(|| {
+    let requested_width = requested_width.unwrap_or({
         // When we don't know the width of the text field, we have to lay out
         // text two times: the first time to calculate the proper width, and
         // the second time to lay out text knowing the proper width.

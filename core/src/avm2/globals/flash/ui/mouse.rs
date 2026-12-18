@@ -31,7 +31,7 @@ pub fn get_cursor<'gc>(
     let cursor = activation.context.mouse_data.forced_cursor;
     Ok(cursor
         .map(|cursor| cursor.as_avm2_str(activation))
-        .unwrap_or_else(|| istr!("auto"))
+        .unwrap_or(istr!("auto"))
         .into())
 }
 

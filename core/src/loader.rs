@@ -1702,7 +1702,7 @@ impl<'gc> MovieLoader<'gc> {
                 .map(|o| o.get_slot(loader_context_slots::APPLICATION_DOMAIN))
                 .and_then(|v| v.as_object())
                 .and_then(|o| o.as_application_domain())
-                .unwrap_or_else(|| {
+                .unwrap_or({
                     let parent_domain = default_domain;
                     Avm2Domain::movie_domain(uc, parent_domain)
                 })

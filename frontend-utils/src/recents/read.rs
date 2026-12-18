@@ -32,7 +32,7 @@ pub fn read_recents(input: &str) -> ParseDetails<Recents> {
 
             let name = recent
                 .parse_from_str(cx, "name")
-                .unwrap_or_else(|| crate::url_to_readable_name(&url).into_owned());
+                .unwrap_or(crate::url_to_readable_name(&url).into_owned());
 
             let content_descriptor = ContentDescriptor {
                 url,

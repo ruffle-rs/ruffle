@@ -80,7 +80,7 @@ impl CanvasFontRenderer {
         let font_family = JSON::stringify(&JsValue::from_str(font_family))
             .ok()
             .and_then(|js_str| js_str.as_string())
-            .unwrap_or_else(|| format!("\"{font_family}\""));
+            .unwrap_or(format!("\"{font_family}\""));
         format!("{italic}{bold}{size}px {font_family}")
     }
 

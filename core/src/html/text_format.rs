@@ -210,7 +210,7 @@ impl TextFormat {
             .font_class()
             .map(|s| s.decode(encoding).into_owned())
             .or_else(|| font.map(|font| WString::from_utf8(font.descriptor().name())))
-            .unwrap_or_else(|| WString::from_utf8("Times New Roman"));
+            .unwrap_or(WString::from_utf8("Times New Roman"));
         let align = if et.is_html() && (swf_version < 8 || et.initial_text().is_none()) {
             // For some reason, when HTML is enabled in the SWF tag, align is
             // always left, unless there's initial text and the SWF version is 8+.
@@ -242,7 +242,7 @@ impl TextFormat {
             color: Some(
                 et.color()
                     .map(|color| swf::Color::from_rgb(color.to_rgb(), 0))
-                    .unwrap_or_else(|| swf::Color::TRANSPARENT),
+                    .unwrap_or(swf::Color::TRANSPARENT),
             ),
             align: Some(align),
             bold: if et.is_html() {
@@ -1356,7 +1356,7 @@ impl FormatSpans {
         let end_pos = min(
             self.resolve_position_as_span(to.saturating_sub(1))
                 .map(|(pos, i)| (pos.saturating_add(1), i))
-                .unwrap_or_else(|| (self.spans.len(), 0))
+                .unwrap_or((self.spans.len(), 0))
                 .0,
             self.spans.len(),
         );

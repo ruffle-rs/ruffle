@@ -2633,8 +2633,7 @@ pub trait TDisplayObject<'gc>:
     /// are incorrect,
     #[no_dynamic]
     fn object1_or_bare(self, mc: &Mutation<'gc>) -> Avm1Object<'gc> {
-        self.object1()
-            .unwrap_or_else(|| Avm1Object::new_without_proto(mc))
+        self.object1().unwrap_or(Avm1Object::new_without_proto(mc))
     }
 
     fn object2(self) -> Option<Avm2StageObject<'gc>>;

@@ -578,7 +578,7 @@ impl SuccessResponse for WebResponseWrapper {
         self.rewritten_url
             .as_ref()
             .map(|url| Cow::<'_, str>::Borrowed(url))
-            .unwrap_or_else(|| Cow::Owned(self.response.url()))
+            .unwrap_or(Cow::Owned(self.response.url()))
     }
 
     fn set_url(&mut self, url: String) {

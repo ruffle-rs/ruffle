@@ -686,14 +686,14 @@ impl fmt::Debug for XmlNode<'_> {
                     .script_object
                     .get()
                     .map(|p| format!("{:p}", p.as_ptr()))
-                    .unwrap_or_else(|| "None".to_string()),
+                    .unwrap_or("None".to_string()),
             )
             .field(
                 "parent",
                 &self
                     .parent()
                     .map(|p| format!("{:p}", Gc::as_ptr(p.0)))
-                    .unwrap_or_else(|| "None".to_string()),
+                    .unwrap_or("None".to_string()),
             )
             .field("node_value", &self.0.node_value.get())
             .field("attributes", &self.0.attributes)

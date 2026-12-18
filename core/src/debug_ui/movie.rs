@@ -352,7 +352,7 @@ fn save_swf(movie: SwfMovie, messages: &mut Vec<Message>) {
         tracing::error!("Couldn't write swf: {e}");
     } else {
         messages.push(Message::SaveFile(ItemToSave {
-            suggested_name: suggested_name.unwrap_or_else(|| format!("{:p}.swf", movie.as_ptr())),
+            suggested_name: suggested_name.unwrap_or(format!("{:p}.swf", movie.as_ptr())),
             data,
         }));
     }

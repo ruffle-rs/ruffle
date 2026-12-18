@@ -146,7 +146,7 @@ pub fn index_of<'gc>(
         .map(|i| i + start_index)
         .map(Value::from_usize_lossy)
         .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Out of range or not found
+        .unwrap_or(Ok((-1).into())) // Out of range or not found
 }
 
 /// Implements `String.lastIndexOf`
@@ -176,7 +176,7 @@ pub fn last_index_of<'gc>(
         .rfind(&pattern)
         .map(Value::from_usize_lossy)
         .map(Ok)
-        .unwrap_or_else(|| Ok((-1).into())) // Not found
+        .unwrap_or(Ok((-1).into())) // Not found
 }
 
 /// Implements String.localeCompare

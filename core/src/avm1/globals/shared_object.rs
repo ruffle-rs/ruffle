@@ -170,7 +170,7 @@ fn new_lso<'gc>(
             .split('/')
             .next_back()
             .map(|e| e.to_string())
-            .unwrap_or_else(|| "<unknown>".to_string()),
+            .unwrap_or("<unknown>".to_string()),
     );
 
     (lso, deferred_error)

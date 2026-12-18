@@ -807,9 +807,7 @@ pub fn replace_selected_text<'gc>(
         .and_then(|this| this.as_edit_text())
     {
         let value = args.get_string_non_null(activation, 0, "text")?;
-        let selection = this
-            .selection()
-            .unwrap_or_else(|| TextSelection::for_position(0));
+        let selection = this.selection().unwrap_or(TextSelection::for_position(0));
 
         this.replace_text(
             selection.start(),
@@ -1518,9 +1516,7 @@ pub fn get_selected_text<'gc>(
         .and_then(|this| this.as_edit_text())
     {
         let text = this.text();
-        let mut selection = this
-            .selection()
-            .unwrap_or_else(|| TextSelection::for_position(0));
+        let mut selection = this.selection().unwrap_or(TextSelection::for_position(0));
         selection.clamp(text.len());
 
         let start_index = selection.start();

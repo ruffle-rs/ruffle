@@ -91,12 +91,11 @@ impl PlayerOptions {
     }
 
     pub fn viewport_dimensions(&self, movie: &SwfMovieData) -> ViewportDimensions {
-        self.viewport_dimensions
-            .unwrap_or_else(|| ViewportDimensions {
-                width: movie.width().to_pixels() as u32,
-                height: movie.height().to_pixels() as u32,
-                scale_factor: 1.0,
-            })
+        self.viewport_dimensions.unwrap_or(ViewportDimensions {
+            width: movie.width().to_pixels() as u32,
+            height: movie.height().to_pixels() as u32,
+            scale_factor: 1.0,
+        })
     }
 
     pub fn create_renderer(

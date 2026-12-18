@@ -248,7 +248,7 @@ fn node_type<'gc>(
     Ok(this
         .as_xml_node()
         .map(|n| n.node_type().into())
-        .unwrap_or_else(|| Value::Undefined))
+        .unwrap_or(Value::Undefined))
 }
 
 fn node_value<'gc>(
@@ -260,7 +260,7 @@ fn node_value<'gc>(
         .as_xml_node()
         .and_then(|n| n.node_value())
         .map(|v| v.into())
-        .unwrap_or_else(|| Value::Null))
+        .unwrap_or(Value::Null))
 }
 
 fn prefix<'gc>(
@@ -296,7 +296,7 @@ fn first_child<'gc>(
             .children()
             .next()
             .map(|child| child.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .unwrap_or(Value::Null));
     }
 
     Ok(Value::Undefined)
@@ -312,7 +312,7 @@ fn last_child<'gc>(
             .children()
             .next_back()
             .map(|child| child.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .unwrap_or(Value::Null));
     }
 
     Ok(Value::Undefined)
@@ -327,7 +327,7 @@ fn parent_node<'gc>(
         return Ok(node
             .parent()
             .map(|parent| parent.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .unwrap_or(Value::Null));
     }
 
     Ok(Value::Undefined)
@@ -342,7 +342,7 @@ fn previous_sibling<'gc>(
         return Ok(node
             .prev_sibling()
             .map(|prev| prev.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .unwrap_or(Value::Null));
     }
 
     Ok(Value::Undefined)
@@ -357,7 +357,7 @@ fn next_sibling<'gc>(
         return Ok(node
             .next_sibling()
             .map(|next| next.script_object(activation).into())
-            .unwrap_or_else(|| Value::Null));
+            .unwrap_or(Value::Null));
     }
 
     Ok(Value::Undefined)
@@ -384,7 +384,7 @@ fn namespace_uri<'gc>(
         if let Some(prefix) = node.prefix(activation.strings()) {
             return Ok(node
                 .lookup_namespace_uri(&prefix)
-                .unwrap_or_else(|| istr!("").into()));
+                .unwrap_or(istr!("").into()));
         }
 
         return Ok(Value::Null);
