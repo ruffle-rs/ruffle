@@ -22,7 +22,6 @@ output_path = "output.internal.txt"
 allow_networking = "internal"
 
 [subtests.none]
-known_failure = true
 output_path = "output.none.txt"
 
 [subtests.none.player_options]

@@ -83,6 +83,11 @@ TEST: SharedObject.getRemote
 return: [object Object]
 END
 TEST: XML.send
+Navigator::navigate_to_url:
+  URL: http://example.com/xml-send
+  Target: _blank
+  Method: POST
+  Body: <probe />
 return: true
 END
 TEST: XML.sendAndLoad

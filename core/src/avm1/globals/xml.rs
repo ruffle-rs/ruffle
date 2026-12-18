@@ -9,6 +9,7 @@ use crate::avm1::property_decl::{
 use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode};
 use crate::avm1::{Activation, Error, NativeObject, Object, Value};
 use crate::backend::navigator::Request;
+use crate::config::NetworkingAccessMode;
 use crate::string::{AvmString, StringContext, WStr, WString};
 use crate::{avm_warn, avm1_stub};
 use gc_arena::barrier::unlock;
@@ -461,6 +462,10 @@ fn send<'gc>(
         return Ok(false.into());
     }
     this.get(istr!("contentType"), activation)?;
+    if activation.context.allow_networking != NetworkingAccessMode::All {
+        tracing::warn!("Blocked XML.send because allowNetworking disallows browser navigation");
+        return Ok(true.into());
+    }
     // Browser navigation currently accepts form fields, not a raw XML POST body.
     avm1_stub!(activation, "XML", "send");
     Ok(true.into())
@@ -641,6 +646,10 @@ fn spawn_xml_fetch<'gc>(
     request: Request,
 ) -> Result<(), Error<'gc>> {
     super::load_vars::initialize_load_target(activation, target)?;
+    if activation.context.allow_networking == NetworkingAccessMode::None {
+        tracing::warn!("Blocked XML fetch because allowNetworking is set to none");
+        return Ok(());
+    }
     let future = crate::loader::load_form_into_load_vars(activation.context, target, request);
     activation.context.navigator.spawn_future(future);
     Ok(())
