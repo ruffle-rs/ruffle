@@ -458,7 +458,7 @@ fn send_and_load<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let url_val = args.get(0).cloned().unwrap_or(Value::Undefined);
 
-    if let Value::Null = url_val {
+    if url_val == Value::Null {
         return Ok(Value::Undefined);
     }
 
@@ -480,7 +480,7 @@ fn load<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let url_val = args.get(0).cloned().unwrap_or(Value::Undefined);
 
-    if let Value::Null = url_val {
+    if url_val == Value::Null {
         return Ok(false.into());
     }
 
@@ -501,7 +501,7 @@ fn on_data<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let src = args.get(0).cloned().unwrap_or(Value::Undefined);
 
-    if let Value::Undefined = src {
+    if src == Value::Undefined {
         this.call_method(
             istr!("onLoad"),
             &[false.into()],
