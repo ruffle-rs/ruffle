@@ -530,6 +530,8 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
 
                 if has_movie_clip_state && self.movie().version() > 9 {
                     self.0.weird_framescript_order.set(true);
+                    // The next run of frame scripts has to see this.
+                    context.pending_frame_scripts.mark();
 
                     let stage = context.stage;
                     stage.construct_frame(context);
@@ -562,6 +564,11 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
                 self.fire_added_events(context);
             }
         }
+    }
+
+    fn needs_frame_construction(self) -> bool {
+        // This isn't kept track of here: `construct_frame` always visits the children.
+        true
     }
 
     fn run_frame_scripts(self, context: &mut UpdateContext<'gc>) {

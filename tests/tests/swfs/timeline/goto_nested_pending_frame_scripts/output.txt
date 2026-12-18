@@ -1,0 +1,23 @@
+a1 frame1
+a2 frame1
+a3 frame1
+enterFrame 2
+a1 frame2 start
+a2 frame2 start
+a2 frame2 end
+a3 frame2 start
+a3 frame2 end
+a1 is back from other.gotoAndStop(1)
+a1 frame2 end
+Main is back from other.gotoAndStop(2)
+enterFrame 3
+a1 frame3 start
+a1 frame3 end
+a2 frame3 start
+a3 frame3 start
+a3 frame3 end
+a2 is back from other.gotoAndStop(2)
+a2 frame3 end
+enterFrame 4
+enterFrame 5
+done

@@ -109,6 +109,10 @@ impl<'gc> TDisplayObject<'gc> for MorphShape<'gc> {
         }
     }
 
+    fn needs_frame_construction(self) -> bool {
+        self.movie().is_action_script_3() && self.object2().is_none()
+    }
+
     fn render_self(self, context: &mut RenderContext<'_, 'gc>) {
         let ratio = self.ratio();
         let shared = self.0.shared.get();

@@ -25,7 +25,7 @@ use crate::display_object::{
 use crate::events::PlayerNotification;
 use crate::external::ExternalInterface;
 use crate::focus_tracker::FocusTracker;
-use crate::frame_lifecycle::FramePhase;
+use crate::frame_lifecycle::{FramePhase, PendingFrameScripts};
 use crate::input::InputManager;
 use crate::library::Library;
 use crate::loader::LoadManager;
@@ -222,6 +222,9 @@ pub struct UpdateContext<'gc> {
     ///
     /// If we are not doing frame processing, then this is `FramePhase::Enter`.
     pub frame_phase: &'gc mut FramePhase,
+
+    /// Whether a goto has frame scripts to run.
+    pub pending_frame_scripts: &'gc mut PendingFrameScripts,
 
     /// Manager of in-progress media streams.
     pub stream_manager: &'gc mut StreamManager<'gc>,

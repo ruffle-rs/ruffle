@@ -1,0 +1,26 @@
+// `a1`, `a2` and `a3` each have a frame script to run on every frame. While
+// some of them have not run yet, another clip is made to go to a frame: from
+// an event handler, from a frame script that runs inside that goto, and from
+// a frame script of a regular frame. Which scripts run inside each goto?
+Swf(
+    version: 16,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineSprite(id: 1, tags: [ShowFrame, ShowFrame, ShowFrame]),
+        DefineSprite(id: 2, tags: [ShowFrame, ShowFrame]),
+        DoAbc(Asc(file: "Main.as", scripts: ["A.as", "B.as"])),
+        SymbolClass([
+            (character: 0, name: "Main"),
+            (character: 1, name: "A"),
+            (character: 2, name: "B"),
+        ]),
+        PlaceObject2(depth: 1, character: 1, name: "a1"),
+        PlaceObject2(depth: 2, character: 1, name: "a2"),
+        PlaceObject2(depth: 3, character: 1, name: "a3"),
+        PlaceObject2(depth: 4, character: 2, name: "other"),
+        ShowFrame,
+        End,
+    ],
+)
