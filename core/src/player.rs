@@ -1102,19 +1102,17 @@ impl Player {
     /// concerns that need to resolve with specific priority.
     ///
     /// 0. Transform gamepad button events into key events.
-    /// 1. If the incoming event is text input or key input that could be
-    ///    related to text input (e.g. pressing a letter key), we dispatch a
-    ///    key press event onto the stage.
-    /// 2. If the event from step 3 was not handled, we check if an `EditText`
-    ///    object is in focus and dispatch a text-control event to said object.
-    /// 3. If the incoming event is text input, and neither step 3 nor step 4
-    ///    resulted in an event being handled, we dispatch a text input event
-    ///    to the currently focused `EditText` (if present).
-    /// 4. Regardless of all prior event handling, we dispatch the event
-    ///    through the stage normally.
-    /// 5. Then, we dispatch the event through AVM1 global listener objects.
-    /// 6. The AVM1 action queue is drained.
-    /// 7. Mouse state is updated. This triggers button rollovers, which are a
+    /// 1. Key events are dispatched to AVM2 as `KeyboardEvent`s on the focused
+    ///    object (or the stage).
+    /// 2. The event is dispatched through the stage as a clip event, and the
+    ///    AVM1 global listener objects are queued.
+    /// 3. If the event has a `keyPress` code, the AVM1 action queue is drained
+    ///    and the `keyPress` event is dispatched through the stage.
+    /// 4. If no `keyPress` handler handled it, the event goes to the focused
+    ///    `EditText` as text input, text control or IME input, and then to Tab
+    ///    focus cycling and keyboard navigation.
+    /// 5. The AVM1 action queue is drained.
+    /// 6. Mouse state is updated. This triggers button rollovers, which are a
     ///    second wave of event processing.
     fn handle_input_event(&mut self, event: PlayerEvent) -> bool {
         let mut player_event_handled = false;
@@ -1281,9 +1279,11 @@ impl Player {
             }
 
             // Propagate button events.
-            // It has to be done after propagating the clip event,
-            // so that KeyPress is always fired after KeyDown.
+            // The KeyDown handlers run first, so that the KeyPress dispatch and the focus
+            // handling below see the buttons they place or remove and the focus they set.
             let key_press_handled = if let Some(button_event) = button_event {
+                Self::run_actions(context);
+
                 context.stage.handle_clip_event(context, button_event) == ClipEventResult::Handled
             } else {
                 false
