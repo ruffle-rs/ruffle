@@ -1,0 +1,11 @@
+num_ticks = 60
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+[player_options]
+with_renderer = { optional = true, quality = "low" }
+with_video = true

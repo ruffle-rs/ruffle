@@ -1,0 +1,11 @@
+Playing VP6 video
+NetStream.Play.Start
+NetStream.Buffer.Full
+NetStream.Buffer.Flush
+NetStream.Play.Stop
+Playing VP6 alpha video
+NetStream.Play.Start
+NetStream.Buffer.Full
+NetStream.Buffer.Flush
+NetStream.Play.Stop
+NetStream.Buffer.Empty
