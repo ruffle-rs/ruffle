@@ -1,0 +1,10 @@
+// tellTarget("holder.child")
+inside tellTarget
+survived throwing getter
+
+// tellTarget("deep.missing")
+inside tellTarget
+survived deep prototype chain
+
+// tellTarget("mc")
+mc

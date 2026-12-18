@@ -2775,7 +2775,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                             .map_or(Value::Undefined, Value::from)
                     } else {
                         let name = AvmString::new(self.gc(), name);
-                        object.get(name, self).unwrap()
+                        // A property access can fail, e.g. a virtual property
+                        // whose getter throws, or a prototype chain that hits
+                        // the recursion limit. Treat this as the path not
+                        // resolving, like the other failed lookups in this
+                        // function, instead of panicking.
+                        object.get(name, self).unwrap_or(Value::Undefined)
                     }
                 }
             };
