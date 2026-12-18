@@ -725,8 +725,7 @@ impl<'gc> MovieLoader<'gc> {
                 replacing_root_movie = uc
                     .stage
                     .root_clip()
-                    .map(|root| DisplayObject::ptr_eq(clip, root))
-                    .unwrap_or(false);
+                    .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
 
                 if let Some(mc) = clip.as_movie_clip() {
                     if !mc.movie().is_action_script_3() {

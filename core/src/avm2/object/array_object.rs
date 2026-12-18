@@ -267,8 +267,7 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
 
     fn property_is_enumerable(&self, name: AvmString<'gc>) -> bool {
         ArrayIndex::from_wstr(&name)
-            .map(|index| index.as_usize() < self.0.array.borrow().length())
-            .unwrap_or(false)
+            .is_some_and(|index| index.as_usize() < self.0.array.borrow().length())
             || self.base().property_is_enumerable(name)
     }
 }
