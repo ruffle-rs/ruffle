@@ -174,7 +174,11 @@ package {
         // mode 0: toExponential
         // mode 1: toFixed
         // mode 2: toPrecision
-        private static native function _convert(n:Number, digits:int, mode:int):String;
+        // The value parameter is deliberately untyped: typing it as Number
+        // would coerce an int/uint receiver to a plain Number before the
+        // native code can see it, and _convert needs to know the receiver
+        // was an integer for toExponential (see number.rs).
+        private static native function _convert(n:*, digits:int, mode:int):String;
 
         AS3 function toExponential(digits:* = 0):String {
             return Number._convert(this, int(digits), 0);
@@ -184,7 +188,16 @@ package {
             return Number._convert(this, int(digits), 1);
         }
 
-        AS3 function toPrecision(digits:* = 0):String {
+        AS3 function toPrecision(digits:* = null):String {
+            // Flash returns the plain string form of the number when no
+            // precision is given (including an explicit null), rather than
+            // treating it as a precision of 0, which would throw #1002.
+            // This has to be checked here: _convert only sees the coerced
+            // int, where undefined/null are indistinguishable from 0.
+            if (digits == undefined) {
+                return this.AS3::toString();
+            }
+
             return Number._convert(this, int(digits), 2);
         }
 
