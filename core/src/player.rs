@@ -1088,7 +1088,7 @@ impl Player {
     }
 
     fn handle_focus_event(&mut self, event: PlayerEvent) -> bool {
-        if let PlayerEvent::FocusLost = event {
+        if matches!(event, PlayerEvent::FocusLost) {
             self.mutate_with_update_context(|context| {
                 let focus_tracker = context.focus_tracker;
                 focus_tracker.reset_focus(context);
@@ -1400,7 +1400,7 @@ impl Player {
             });
         }
 
-        if let InputEvent::MouseLeave = event
+        if matches!(event, InputEvent::MouseLeave)
             && self.update_mouse_state(changed_mouse_buttons, true, &mut player_event_handled)
         {
             self.needs_render = true;
