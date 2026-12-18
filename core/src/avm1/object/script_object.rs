@@ -742,10 +742,28 @@ impl<'gc> Object<'gc> {
 
     /// Checks if the object has a given named property.
     pub fn has_property(self, activation: &mut Activation<'_, 'gc>, name: AvmString<'gc>) -> bool {
+        self.has_property_at_depth(activation, name, 0)
+    }
+
+    /// Recursive implementation of `has_property`, tracking the prototype
+    /// depth walked so far.
+    ///
+    /// The walk is capped at the same depth of 255 at which `get_stored`
+    /// and `search_prototype` raise `Error::PrototypeRecursionLimit`;
+    /// without a cap, a cyclic `__proto__` chain (e.g. `a.__proto__ = a`)
+    /// would recurse until the native stack overflowed. This API cannot
+    /// fail, so reaching the cap ends the walk and the property is
+    /// reported as absent.
+    fn has_property_at_depth(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        name: AvmString<'gc>,
+        depth: u8,
+    ) -> bool {
         let dobj = match self.native_no_super() {
             // `super` forwards property membership tests to its underlying object.
             NativeObject::Super(zuper) => {
-                return zuper.this().has_property(activation, name);
+                return zuper.this().has_property_at_depth(activation, name, depth);
             }
             native => native.as_display_object(),
         };
@@ -754,8 +772,9 @@ impl<'gc> Object<'gc> {
         if dobj.is_none_or(|o| !o.avm1_removed()) {
             if self.has_own_property(activation, name) {
                 return true;
-            } else if let Value::Object(proto) = self.proto(activation)
-                && proto.has_property(activation, name)
+            } else if depth < 255
+                && let Value::Object(proto) = self.proto(activation)
+                && proto.has_property_at_depth(activation, name, depth + 1)
             {
                 return true;
             }
@@ -846,13 +865,33 @@ impl<'gc> Object<'gc> {
         activation: &mut Activation<'_, 'gc>,
         include_hidden: bool,
     ) -> Vec<AvmString<'gc>> {
+        self.get_keys_at_depth(activation, include_hidden, 0)
+    }
+
+    /// Recursive implementation of `get_keys`, tracking the prototype
+    /// depth walked so far.
+    ///
+    /// The walk is capped at the same depth of 255 at which `get_stored`
+    /// and `search_prototype` raise `Error::PrototypeRecursionLimit`;
+    /// without a cap, enumerating an object with a cyclic `__proto__`
+    /// chain (e.g. `a.__proto__ = a`) would recurse until the native
+    /// stack overflowed. This API cannot fail, so reaching the cap ends
+    /// the walk: the deepest object contributes only its own keys.
+    fn get_keys_at_depth(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        include_hidden: bool,
+        depth: u8,
+    ) -> Vec<AvmString<'gc>> {
         // TODO(moulins): can this special case be removed?
         if self.as_super_object().is_some() {
             return vec![];
         }
 
-        let proto_keys = if let Value::Object(proto) = self.proto(activation) {
-            proto.get_keys(activation, include_hidden)
+        let proto_keys = if depth < 255
+            && let Value::Object(proto) = self.proto(activation)
+        {
+            proto.get_keys_at_depth(activation, include_hidden, depth + 1)
         } else {
             Vec::new()
         };
