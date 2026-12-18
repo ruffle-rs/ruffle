@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Uruchom w wątku głównym"
     },
+    "settings_bfcache_behavior": {
+        "message": "Działanie pamięci podręcznej „wstecz/dalej”"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Wyświetl komunikat po przywróceniu"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Kontynuuj od miejsca, w którym przerwano"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Wczytaj ponownie zawartość"
+    },
     "settings_preferred_renderer": {
         "message": "Preferowany renderer"
     },

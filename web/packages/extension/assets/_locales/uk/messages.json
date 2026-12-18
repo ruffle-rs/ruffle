@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Виконати в головному потоці"
     },
+    "settings_bfcache_behavior": {
+        "message": "Поведінка кешу «Назад/Вперед»"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Показати повідомлення після відновлення"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Продовжуйте з того місця, де ви зупинилися"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Оновити вміст"
+    },
     "settings_preferred_renderer": {
         "message": "Бажаний візуалізатор"
     },
