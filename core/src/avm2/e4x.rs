@@ -463,6 +463,22 @@ impl<'gc> E4XNode<'gc> {
         children.insert(index, node);
     }
 
+    pub(crate) fn dispose(self, gc_context: &Mutation<'gc>) {
+        let mut descendants = match &*self.kind() {
+            E4XNodeKind::Element { children, .. } => children.clone(),
+            _ => return,
+        };
+
+        // Flash keeps the selected element's child list and the descendants'
+        // attributes, but disconnects descendants from their parents and children.
+        while let Some(node) = descendants.pop() {
+            node.set_parent(None, gc_context);
+            if let E4XNodeKind::Element { children, .. } = &mut *node.kind_mut(gc_context) {
+                descendants.append(children);
+            }
+        }
+    }
+
     pub fn remove_all_children(&self, gc_context: &Mutation<'gc>) {
         let mut this_kind = self.kind_mut(gc_context);
         if let E4XNodeKind::Element { children, .. } = &mut *this_kind {
