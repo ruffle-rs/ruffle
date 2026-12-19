@@ -12,9 +12,7 @@ package flash.system {
 
         public static native function setClipboard(string:String):void;
 
-        public static function disposeXML(node:XML):void {
-            stub_method("flash.system.System", "disposeXML");
-        }
+        public static native function disposeXML(node:XML):void;
 
         public static native function exit(code:uint):void;
 

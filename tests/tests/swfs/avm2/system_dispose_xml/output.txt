@@ -1,0 +1,13 @@
+dispose null: ok
+after disposing child:
+doc children: 1
+child parent: undefined
+child children: 0
+child attrs: 0
+grandchild parent: undefined
+after disposing attr:
+doc attrs: 0
+attr parent: undefined
+after disposing root:
+doc children: 0
+sibling parent: undefined
