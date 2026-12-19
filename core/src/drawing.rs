@@ -50,6 +50,54 @@ impl Drawing {
         }
     }
 
+    pub fn from_swf_shape(shape: &swf::Shape) -> Self {
+        let mut this = Self {
+            render_handle: OnceCell::new(),
+            shape_bounds: shape.shape_bounds,
+            edge_bounds: shape.edge_bounds,
+            paths: Vec::new(),
+            bitmaps: Vec::new(),
+            current_fill: None,
+            current_line: None,
+            pending_lines: Vec::new(),
+            cursor: Point::ZERO,
+            fill_start: Point::ZERO,
+            default_winding_rule: FillRule::from_flags(shape.flags),
+            is_empty: true,
+        };
+
+        let shape = DistilledShape::from(shape);
+        for path in shape.paths {
+            match path {
+                DrawPath::Stroke {
+                    style,
+                    commands,
+                    is_closed,
+                } => {
+                    this.paths.push(DrawingPath::Line(DrawingLine {
+                        style: style.into_owned(),
+                        commands,
+                        is_closed,
+                    }));
+                }
+                DrawPath::Fill {
+                    style,
+                    commands,
+                    winding_rule,
+                } => {
+                    this.paths.push(DrawingPath::Fill(DrawingFill {
+                        style: style.into_owned(),
+                        rule: winding_rule,
+                        commands,
+                    }));
+                }
+            }
+        }
+        this.is_empty = this.paths.is_empty();
+
+        this
+    }
+
     fn mark_dirty(&mut self) {
         self.is_empty = false;
         self.render_handle.take();
@@ -185,20 +233,8 @@ impl Drawing {
         id
     }
 
-    /// Obtain a `ShapeHandle` that represents this `Drawing`, or `None` if it is empty.
-    pub fn register_or_replace(&self, renderer: &mut dyn RenderBackend) -> Option<ShapeHandle> {
-        if self.is_empty {
-            return None;
-        }
-
-        let handle = self
-            .render_handle
-            .get_or_init(|| renderer.register_shape(self.distill(), self));
-
-        Some(handle.clone())
-    }
-
-    fn distill(&self) -> DistilledShape<'_> {
+    /// The paths of this drawing, fills and strokes, in the order they are rendered.
+    pub fn draw_paths(&self) -> Vec<DrawPath<'_>> {
         let mut paths = Vec::with_capacity(self.paths.len());
 
         for path in &self.paths {
@@ -258,12 +294,29 @@ impl Drawing {
             })
         }
 
+        paths
+    }
+
+    fn distill(&self) -> DistilledShape<'_> {
         DistilledShape {
-            paths,
+            paths: self.draw_paths(),
             shape_bounds: self.shape_bounds,
             edge_bounds: self.edge_bounds,
             id: 0,
         }
+    }
+
+    /// Obtain a `ShapeHandle` that represents this `Drawing`, or `None` if it is empty.
+    pub fn register_or_replace(&self, renderer: &mut dyn RenderBackend) -> Option<ShapeHandle> {
+        if self.is_empty {
+            return None;
+        }
+
+        let handle = self
+            .render_handle
+            .get_or_init(|| renderer.register_shape(self.distill(), self));
+
+        Some(handle.clone())
     }
 
     pub fn render(&self, context: &mut RenderContext) {

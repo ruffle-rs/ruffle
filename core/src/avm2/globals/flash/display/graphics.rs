@@ -3,25 +3,25 @@
 use crate::avm2::activation::Activation;
 use crate::avm2::error::{Error2004Type, make_error_2004, make_error_2007, make_error_2008};
 use crate::avm2::function::FunctionArgs;
-use crate::avm2::globals::flash::geom::transform::object_to_matrix;
+use crate::avm2::globals::flash::geom::transform::{matrix_to_object, object_to_matrix};
 use crate::avm2::globals::slots::flash_display_graphics_bitmap_fill as graphics_bitmap_fill_slots;
 use crate::avm2::globals::slots::flash_display_graphics_gradient_fill as graphics_gradient_fill_slots;
 use crate::avm2::globals::slots::flash_display_graphics_path as graphics_path_slots;
 use crate::avm2::globals::slots::flash_display_graphics_solid_fill as graphics_solid_fill_slots;
 use crate::avm2::globals::slots::flash_display_graphics_stroke as graphics_stroke_slots;
 use crate::avm2::globals::slots::flash_display_graphics_triangle_path as graphics_triangle_path_slots;
-use crate::avm2::object::{Object, TObject as _, VectorObject};
+use crate::avm2::object::{ArrayObject, Object, TObject as _, VectorObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2::vector::VectorStorage;
 use crate::avm2::{ArrayStorage, Avm2StrRepresentable, Error};
 use crate::avm2_stub_method;
-use crate::display_object::TDisplayObject;
+use crate::display_object::{DisplayObject, TDisplayObject, TDisplayObjectContainer};
 use crate::drawing::Drawing;
 use crate::string::{AvmString, WStr};
 use either::Either;
 use ruffle_macros::Avm2Enum;
-use ruffle_render::shape_utils::{DrawCommand, FillRule, GradientType};
+use ruffle_render::shape_utils::{DrawCommand, DrawPath, FillRule, GradientType};
 use std::f64::consts::FRAC_1_SQRT_2;
 use swf::{
     Color, FillStyle, Fixed8, Gradient, GradientInterpolation, GradientRecord, GradientSpread,
@@ -1365,15 +1365,421 @@ pub fn line_bitmap_style<'gc>(
 }
 
 /// Implements `Graphics.readGraphicsData`
+///
+/// Every fill comes out as its fill object, a `GraphicsPath` and a `GraphicsEndFill`; every
+/// stroke as a `GraphicsStroke`, a `GraphicsPath` and a `GraphicsStroke` without thickness that
+/// ends it -- so drawing the result with `drawGraphicsData` draws the same picture, and code that
+/// walks it (collision outlines, recolouring) finds each path right after its style.
+///
+/// With `recurse`, the children follow in render order, transformed into this object's space.
 pub fn read_graphics_data<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    _this: Value<'gc>,
-    _args: FunctionArgs<'_, 'gc>,
+    this: Value<'gc>,
+    args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    avm2_stub_method!(activation, "flash.display.Graphics", "readGraphicsData");
+    let this = this.as_object().unwrap();
+    let recurse = args.get_bool(0);
+
+    let mut result = Vec::new();
+    if let Some(display_object) = this.as_display_object() {
+        read_display_object_graphics(
+            activation,
+            display_object,
+            Matrix::IDENTITY,
+            recurse,
+            &mut result,
+        )?;
+    }
+
     let value_type = activation.avm2().class_defs().igraphicsdata;
-    let new_storage = VectorStorage::new(0, false, Some(value_type));
-    Ok(VectorObject::from_vector(new_storage, activation).into())
+    let storage = VectorStorage::from_values(result, false, Some(value_type));
+    Ok(VectorObject::from_vector(storage, activation).into())
+}
+
+fn read_display_object_graphics<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    display_object: DisplayObject<'gc>,
+    matrix: Matrix,
+    recurse: bool,
+    result: &mut Vec<Value<'gc>>,
+) -> Result<(), Error<'gc>> {
+    let drawing = match display_object {
+        // A timeline shape keeps its SWF shape until script draws on it; reading must not
+        // create a drawing, or the shape would render that (empty) drawing from then on.
+        DisplayObject::Graphic(graphic) => Some(graphic.read_drawing()),
+        _ => display_object.as_drawing().map(|drawing| drawing.clone()),
+    };
+    if let Some(drawing) = drawing {
+        for path in drawing.draw_paths() {
+            push_draw_path(activation, &path, matrix, result)?;
+        }
+    }
+
+    if recurse && let Some(container) = display_object.as_container() {
+        for index in 0..container.num_children() {
+            if let Some(child) = container.child_by_index(index) {
+                let child_matrix = matrix * Matrix::from(child.base().matrix());
+                read_display_object_graphics(activation, child, child_matrix, true, result)?;
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn push_draw_path<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    path: &DrawPath<'_>,
+    matrix: Matrix,
+    result: &mut Vec<Value<'gc>>,
+) -> Result<(), Error<'gc>> {
+    match path {
+        DrawPath::Fill {
+            style,
+            commands,
+            winding_rule,
+        } => {
+            if let Some(fill) = fill_style_to_object(activation, style, matrix)? {
+                result.push(fill);
+            }
+            result.push(graphics_path_object(
+                activation,
+                commands,
+                matrix,
+                *winding_rule,
+                false,
+            )?);
+            let end_fill = activation.avm2().class_defs().graphicsendfill;
+            result.push(construct_class(activation, end_fill, &[])?);
+        }
+        DrawPath::Stroke {
+            style,
+            commands,
+            is_closed,
+        } => {
+            result.push(line_style_to_object(activation, style, matrix)?);
+            result.push(graphics_path_object(
+                activation,
+                commands,
+                matrix,
+                FillRule::NonZero,
+                *is_closed,
+            )?);
+            let stroke = activation.avm2().class_defs().graphicsstroke;
+            result.push(construct_class(activation, stroke, &[f64::NAN.into()])?);
+            let end_fill = activation.avm2().class_defs().graphicsendfill;
+            result.push(construct_class(activation, end_fill, &[])?);
+        }
+    }
+    Ok(())
+}
+
+fn construct_class<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    class: crate::avm2::Class<'gc>,
+    args: &[Value<'gc>],
+) -> Result<Value<'gc>, Error<'gc>> {
+    let class_object = class
+        .class_object()
+        .expect("flash.display graphics data classes have a class object");
+    class_object.construct(activation, args)
+}
+
+fn fill_style_to_object<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    style: &FillStyle,
+    matrix: Matrix,
+) -> Result<Option<Value<'gc>>, Error<'gc>> {
+    let (gradient_type, gradient, focal_point) = match style {
+        FillStyle::Color(color) => {
+            let solid_fill = activation.avm2().class_defs().graphicssolidfill;
+            let args = [
+                f64::from(color.to_rgb()).into(),
+                (f64::from(color.a) / 255.0).into(),
+            ];
+            return construct_class(activation, solid_fill, &args).map(Some);
+        }
+        FillStyle::LinearGradient(gradient) => ("linear", gradient, 0.0),
+        FillStyle::RadialGradient(gradient) => ("radial", gradient, 0.0),
+        FillStyle::FocalGradient {
+            gradient,
+            focal_point,
+        } => ("radial", gradient, focal_point.to_f64()),
+        FillStyle::Bitmap { .. } => {
+            avm2_stub_method!(
+                activation,
+                "flash.display.Graphics",
+                "readGraphicsData",
+                "with bitmap fills"
+            );
+            return Ok(None);
+        }
+    };
+
+    let mut colors = Vec::with_capacity(gradient.records.len());
+    let mut alphas = Vec::with_capacity(gradient.records.len());
+    let mut ratios = Vec::with_capacity(gradient.records.len());
+    for record in &gradient.records {
+        colors.push(Some(f64::from(record.color.to_rgba()).into()));
+        alphas.push(Some((f64::from(record.color.a) / 255.0).into()));
+        ratios.push(Some(f64::from(record.ratio).into()));
+    }
+    let colors = ArrayObject::from_storage(activation.context, ArrayStorage::from_storage(colors));
+    let alphas = ArrayObject::from_storage(activation.context, ArrayStorage::from_storage(alphas));
+    let ratios = ArrayObject::from_storage(activation.context, ArrayStorage::from_storage(ratios));
+    let gradient_matrix = matrix_to_object((matrix * gradient.matrix).into(), activation)?;
+    let spread_method = match gradient.spread {
+        GradientSpread::Pad => "pad",
+        GradientSpread::Reflect => "reflect",
+        GradientSpread::Repeat => "repeat",
+    };
+    let interpolation_method = match gradient.interpolation {
+        GradientInterpolation::Rgb => "rgb",
+        GradientInterpolation::LinearRgb => "linearRGB",
+    };
+
+    let args = [
+        AvmString::new_utf8(activation.gc(), gradient_type).into(),
+        colors.into(),
+        alphas.into(),
+        ratios.into(),
+        gradient_matrix,
+        AvmString::new_utf8(activation.gc(), spread_method).into(),
+        AvmString::new_utf8(activation.gc(), interpolation_method).into(),
+        ((focal_point * 255.0).round() / 255.0).into(),
+    ];
+    let gradient_fill = activation.avm2().class_defs().graphicsgradientfill;
+    construct_class(activation, gradient_fill, &args).map(Some)
+}
+
+fn line_style_to_object<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    style: &LineStyle,
+    matrix: Matrix,
+) -> Result<Value<'gc>, Error<'gc>> {
+    // Flash preserves the width and fill when reading a stroke, but reports the other
+    // stroke properties with their default values.
+    let fill = fill_style_to_object(activation, style.fill_style(), matrix)?.unwrap_or(Value::Null);
+
+    // Use the same average scale as normal stroke rendering. The serialized width is
+    // quantized back to twips, matching Flash's twentieth-of-a-pixel output steps.
+    let scale_x = f32::abs(matrix.a.to_f32() + matrix.c.to_f32());
+    let scale_y = f32::abs(matrix.b.to_f32() + matrix.d.to_f32());
+    let scale = f64::from(((scale_x * scale_x + scale_y * scale_y) / 2.0).sqrt());
+    let width = style.width().to_pixels() * scale;
+    let width = Twips::new((width * Twips::TWIPS_PER_PIXEL as f64).round() as i32).to_pixels();
+
+    let args = [
+        width.into(),
+        false.into(),
+        AvmString::new_utf8(activation.gc(), "normal").into(),
+        AvmString::new_utf8(activation.gc(), "none").into(),
+        AvmString::new_utf8(activation.gc(), "round").into(),
+        3.0.into(),
+        fill,
+    ];
+    let stroke = activation.avm2().class_defs().graphicsstroke;
+    construct_class(activation, stroke, &args)
+}
+
+fn rotate_closed_commands(commands: &mut Vec<DrawCommand>) {
+    if commands.len() < 3
+        || !matches!(commands.first(), Some(DrawCommand::MoveTo(_)))
+        || commands[1..]
+            .iter()
+            .any(|command| matches!(command, DrawCommand::MoveTo(_)))
+    {
+        return;
+    }
+
+    let first_segment = commands.remove(1);
+    let endpoint = match first_segment {
+        DrawCommand::LineTo(point) => point,
+        DrawCommand::QuadraticCurveTo { anchor, .. } => anchor,
+        DrawCommand::CubicCurveTo { anchor, .. } => anchor,
+        DrawCommand::MoveTo(_) => unreachable!(),
+    };
+    commands[0] = DrawCommand::MoveTo(endpoint);
+    commands.push(first_segment);
+}
+
+fn normalize_commands(commands: &[DrawCommand]) -> Vec<DrawCommand> {
+    let mut normalized = Vec::with_capacity(commands.len());
+    let mut cursor = Point::ZERO;
+    for command in commands {
+        match *command {
+            DrawCommand::MoveTo(point) => {
+                if matches!(normalized.last(), Some(DrawCommand::MoveTo(_))) {
+                    normalized.pop();
+                }
+                normalized.push(command.clone());
+                cursor = point;
+            }
+            DrawCommand::LineTo(point) => {
+                normalized.push(command.clone());
+                cursor = point;
+            }
+            DrawCommand::QuadraticCurveTo { anchor, .. } => {
+                normalized.push(command.clone());
+                cursor = anchor;
+            }
+            DrawCommand::CubicCurveTo {
+                control_a,
+                control_b,
+                anchor,
+            } => {
+                for (control, anchor) in cubic_to_quadratics(cursor, control_a, control_b, anchor) {
+                    normalized.push(DrawCommand::QuadraticCurveTo { control, anchor });
+                }
+                cursor = anchor;
+            }
+        }
+    }
+    normalized
+}
+
+fn cubic_to_quadratics(
+    start: Point<Twips>,
+    control_a: Point<Twips>,
+    control_b: Point<Twips>,
+    anchor: Point<Twips>,
+) -> Vec<(Point<Twips>, Point<Twips>)> {
+    fn pixels(point: Point<Twips>) -> [f64; 2] {
+        [point.x.to_pixels(), point.y.to_pixels()]
+    }
+    fn point(point: [f64; 2]) -> Point<Twips> {
+        Point::new(
+            Twips::new((point[0] * Twips::TWIPS_PER_PIXEL as f64).round() as i32),
+            Twips::new((point[1] * Twips::TWIPS_PER_PIXEL as f64).round() as i32),
+        )
+    }
+    fn eval(p: &[[f64; 2]; 4], t: f64) -> [f64; 2] {
+        let mt = 1.0 - t;
+        [
+            mt * mt * mt * p[0][0]
+                + 3.0 * mt * mt * t * p[1][0]
+                + 3.0 * mt * t * t * p[2][0]
+                + t * t * t * p[3][0],
+            mt * mt * mt * p[0][1]
+                + 3.0 * mt * mt * t * p[1][1]
+                + 3.0 * mt * t * t * p[2][1]
+                + t * t * t * p[3][1],
+        ]
+    }
+    fn split_once(p: &[[f64; 2]; 4], t: f64) -> ([[f64; 2]; 4], [[f64; 2]; 4]) {
+        let lerp = |a: [f64; 2], b: [f64; 2]| [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        let q0 = lerp(p[0], p[1]);
+        let q1 = lerp(p[1], p[2]);
+        let q2 = lerp(p[2], p[3]);
+        let r0 = lerp(q0, q1);
+        let r1 = lerp(q1, q2);
+        let s = lerp(r0, r1);
+        ([p[0], q0, r0, s], [s, r1, q2, p[3]])
+    }
+    fn split_range(p: &[[f64; 2]; 4], t0: f64, t1: f64) -> [[f64; 2]; 4] {
+        if t0 == 0.0 {
+            return split_once(p, t1).0;
+        }
+        let (_, right) = split_once(p, t0);
+        split_once(&right, (t1 - t0) / (1.0 - t0)).0
+    }
+    fn quadratic_control(p: &[[f64; 2]; 4]) -> [f64; 2] {
+        [
+            (3.0 * p[1][0] - p[0][0] + 3.0 * p[2][0] - p[3][0]) / 4.0,
+            (3.0 * p[1][1] - p[0][1] + 3.0 * p[2][1] - p[3][1]) / 4.0,
+        ]
+    }
+
+    let p = [
+        pixels(start),
+        pixels(control_a),
+        pixels(control_b),
+        pixels(anchor),
+    ];
+    let x = p[0][0] - 3.0 * p[1][0] + 3.0 * p[2][0] - p[3][0];
+    let y = p[0][1] - 3.0 * p[1][1] + 3.0 * p[2][1] - p[3][1];
+    let error = x * x + y * y;
+    // Flash approximates cubics to within a tenth of a pixel, recursively halving them,
+    // so the segment count is always a power of two. The 576 constant is empirical.
+    let segments = (error / (576.0 * 0.1 * 0.1)).powf(1.0 / 6.0).ceil() as usize;
+    let count = segments.next_power_of_two().max(1);
+
+    let mut result = Vec::with_capacity(count);
+    for index in 0..count {
+        let t0 = index as f64 / count as f64;
+        let t1 = if index + 1 == count {
+            1.0
+        } else {
+            (index + 1) as f64 / count as f64
+        };
+        let part = split_range(&p, t0, t1);
+        result.push((point(quadratic_control(&part)), point(eval(&p, t1))));
+    }
+    result
+}
+
+fn graphics_path_object<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    commands: &[DrawCommand],
+    matrix: Matrix,
+    winding_rule: FillRule,
+    is_closed: bool,
+) -> Result<Value<'gc>, Error<'gc>> {
+    // flash.display.GraphicsPathCommand
+    const MOVE_TO: i32 = 1;
+    const LINE_TO: i32 = 2;
+    const CURVE_TO: i32 = 3;
+
+    let mut commands = normalize_commands(commands);
+    if is_closed {
+        rotate_closed_commands(&mut commands);
+    }
+    let mut path_commands = Vec::with_capacity(commands.len());
+    let mut path_data = Vec::with_capacity(commands.len() * 2);
+    let mut push_point = |point: Point<Twips>| {
+        let point = matrix * point;
+        path_data.push(point.x.to_pixels().into());
+        path_data.push(point.y.to_pixels().into());
+    };
+    for command in &commands {
+        match *command {
+            DrawCommand::MoveTo(point) => {
+                path_commands.push(MOVE_TO.into());
+                push_point(point);
+            }
+            DrawCommand::LineTo(point) => {
+                path_commands.push(LINE_TO.into());
+                push_point(point);
+            }
+            DrawCommand::QuadraticCurveTo { control, anchor } => {
+                path_commands.push(CURVE_TO.into());
+                push_point(control);
+                push_point(anchor);
+            }
+            DrawCommand::CubicCurveTo { .. } => {
+                unreachable!("cubic curves are split into quadratic curves")
+            }
+        }
+    }
+
+    let int_class = activation.avm2().class_defs().int;
+    let commands = VectorStorage::from_values(path_commands, false, Some(int_class));
+    let commands = VectorObject::from_vector(commands, activation);
+    let number_class = activation.avm2().class_defs().number;
+    let data = VectorStorage::from_values(path_data, false, Some(number_class));
+    let data = VectorObject::from_vector(data, activation);
+    let winding = match winding_rule {
+        FillRule::EvenOdd => "evenOdd",
+        FillRule::NonZero => "nonZero",
+    };
+
+    let args = [
+        commands.into(),
+        data.into(),
+        AvmString::new_utf8(activation.gc(), winding).into(),
+    ];
+    let graphics_path = activation.avm2().class_defs().graphicspath;
+    construct_class(activation, graphics_path, &args)
 }
 
 fn read_point<'gc>(

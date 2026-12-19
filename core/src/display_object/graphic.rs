@@ -111,6 +111,17 @@ impl<'gc> Graphic<'gc> {
         Self(Gc::new(mc, (*self.0).clone()))
     }
 
+    /// A copy of what this shape draws, for `Graphics.readGraphicsData`: what script drew on it
+    /// if it has, otherwise the shape from the SWF. Unlike `drawing_mut`, this leaves the
+    /// shape as it is -- a `Graphic` whose drawing has been created renders that drawing
+    /// instead of its SWF shape.
+    pub fn read_drawing(self) -> Drawing {
+        match self.0.drawing.get() {
+            Some(drawing) => drawing.borrow().clone(),
+            None => Drawing::from_swf_shape(&self.0.shared.get().shape),
+        }
+    }
+
     pub fn drawing_mut(&self) -> RefMut<'_, Drawing> {
         self.0.drawing.get_or_init(Default::default).borrow_mut()
     }

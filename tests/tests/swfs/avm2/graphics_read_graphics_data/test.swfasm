@@ -1,0 +1,32 @@
+Swf(
+    version: 43,
+    stage: (width: 200, height: 200),
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineShape(
+            id: 1,
+            bounds: (width: 20, height: 10),
+            shape: (
+                fill_styles: [Solid("#336699")],
+                  line_styles: [(width: 2, color: "#00ff00")],
+                records: [
+                    StyleChange(fill_style_1: 1, line_style: 1),
+                    StraightEdge(dx: 20),
+                    StraightEdge(dy: 10),
+                    StraightEdge(dx: -20),
+                    StraightEdge(dy: -10),
+                ],
+            ),
+        ),
+        DoAbc(Asc(file: "Test.as", scripts: ["Test.as"])),
+        SymbolClass([(character: 0, name: "Test")]),
+        PlaceObject2(
+            depth: 1,
+            character: 1,
+            name: "timelineShape",
+            matrix: (translate_x: 7, translate_y: 9),
+        ),
+        ShowFrame,
+        End,
+    ],
+)
