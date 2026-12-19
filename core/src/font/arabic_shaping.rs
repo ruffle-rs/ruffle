@@ -8,8 +8,12 @@
 //!
 //! Scope: display only. Indices handed back are always indices into the *logical* text, so caret,
 //! selection and hit testing keep working on logical positions; only the drawing order changes.
-//! Not handled: explicit bidi controls (LRE/RLE/...), mark positioning, and line breaking in
-//! visual order (the caller lays out one line at a time).
+//! Each line is resolved at one embedding level: weak types (W1-W7), paired brackets (N0), neutral
+//! runs (N1-N2), implicit levels (I1-I2), trailing whitespace (L1), mirrored glyphs (L4) and visual
+//! reordering (L2).
+//! Not handled: explicit bidi controls (LRE/RLE/PDF and the isolates), bracket pairs other than
+//! `()`, `[]`, `{}` and `«»`, mark positioning, and line breaking in visual order (the caller lays
+//! out one line at a time).
 
 /// Isolated, final, initial, medial forms of dual-joining letters, sorted by code point.
 const DUAL: &[(u32, [u32; 4])] = &[
@@ -232,6 +236,110 @@ fn join_kind(text: &[char], c: &Cluster) -> Join {
     }
 }
 
+/// Paired brackets that take part in N0, as (opening, closing).
+///
+/// `<` and `>` are deliberately absent: Unicode does not give them a `Bidi_Paired_Bracket` (they
+/// are mirrored by `Bidi_Mirroring_Glyph`, not paired), so they keep the N1/N2 behaviour.
+/// Brackets outside this table are not paired either.
+const BRACKET_PAIRS: &[(char, char)] = &[('(', ')'), ('[', ']'), ('{', '}'), ('\u{ab}', '\u{bb}')];
+
+/// For a bracket character: whether it opens a pair, and the bracket it pairs with.
+fn bracket_partner(c: char) -> Option<(bool, char)> {
+    BRACKET_PAIRS.iter().find_map(|&(open, close)| {
+        if c == open {
+            Some((true, close))
+        } else if c == close {
+            Some((false, open))
+        } else {
+            None
+        }
+    })
+}
+
+/// BD16: the bracket pairs of a line as (opening, closing) cluster indices, in the logical order of
+/// their opening brackets.
+fn bracket_pairs(text: &[char], clusters: &[Cluster]) -> Vec<(usize, usize)> {
+    // BD16 stops pairing once the stack is 63 deep.
+    const MAX_DEPTH: usize = 63;
+    // (cluster index, the closing bracket that opening bracket is waiting for)
+    let mut stack: Vec<(usize, char)> = Vec::new();
+    let mut pairs = Vec::new();
+    for (k, cluster) in clusters.iter().enumerate() {
+        let c = text[cluster.idx[0]];
+        let Some((is_open, partner)) = bracket_partner(c) else {
+            continue;
+        };
+        if is_open {
+            if stack.len() == MAX_DEPTH {
+                break;
+            }
+            stack.push((k, partner));
+        } else if let Some(pos) = stack.iter().rposition(|&(_, wanted)| wanted == c) {
+            // A closing bracket pairs with the nearest unmatched opening bracket of its own kind;
+            // anything opened after that one stays unmatched.
+            pairs.push((stack[pos].0, k));
+            stack.truncate(pos);
+        }
+    }
+    pairs.sort_unstable();
+    pairs
+}
+
+/// The strong direction a resolved type carries for N0: L and R are themselves, and EN and AN
+/// count as R, as N0 requires. Everything else is not strong.
+fn strong_direction(b: Bidi) -> Option<Bidi> {
+    match b {
+        Bidi::L => Some(Bidi::L),
+        Bidi::R | Bidi::EN | Bidi::AN => Some(Bidi::R),
+        _ => None,
+    }
+}
+
+/// UAX #9 N0: both brackets of a pair take one direction, so they mirror and reorder together
+/// instead of being resolved as two independent neutrals.
+///
+/// `embedding` is the embedding direction. This module resolves a line at a single level, so the
+/// paragraph direction doubles as the embedding direction. A mark that follows a bracket shares its
+/// cluster, so it takes the bracket's resolved direction with it (N0's NSM rule).
+fn resolve_bracket_pairs(text: &[char], clusters: &[Cluster], embedding: Bidi, t: &mut [Bidi]) {
+    for (open, close) in bracket_pairs(text, clusters) {
+        let mut matching_inside = false;
+        let mut opposite_inside = false;
+        for &b in &t[open + 1..close] {
+            match strong_direction(b) {
+                Some(d) if d == embedding => matching_inside = true,
+                Some(_) => opposite_inside = true,
+                None => {}
+            }
+        }
+        let resolved = if matching_inside {
+            // N0 1: a strong type matching the embedding direction settles the pair.
+            Some(embedding)
+        } else if opposite_inside {
+            // N0 2: everything strong inside is opposite the embedding direction, so the pair
+            // follows the established context: the first strong type before the opening bracket,
+            // sos if there is none. That context is one of the two directions, and N0 sets the
+            // pair to it either way (to the context itself when it is opposite, and to the
+            // embedding direction when it is not), so it is simply the context.
+            Some(
+                t[..open]
+                    .iter()
+                    .rev()
+                    .find_map(|&b| strong_direction(b))
+                    .unwrap_or(embedding),
+            )
+        } else {
+            // N0 3: nothing strong inside. Leave the pair to N1 and N2, which resolve both
+            // brackets to the same level anyway.
+            None
+        };
+        if let Some(direction) = resolved {
+            t[open] = direction;
+            t[close] = direction;
+        }
+    }
+}
+
 fn shape_paragraph(
     text: &[char],
     start: usize,
@@ -389,6 +497,8 @@ fn shape_paragraph(
             _ => {}
         }
     }
+    // N0
+    resolve_bracket_pairs(text, &clusters, sos, &mut t);
     // N1, N2
     let strongish = |b: Bidi| match b {
         Bidi::R | Bidi::EN | Bidi::AN => Some(Bidi::R),
@@ -424,7 +534,7 @@ fn shape_paragraph(
         }
     }
     // I1, I2
-    let levels: Vec<u8> = t
+    let mut levels: Vec<u8> = t
         .iter()
         .map(|&b| {
             if !base_rtl {
@@ -440,6 +550,18 @@ fn shape_paragraph(
             }
         })
         .collect();
+    // L1: trailing whitespace sits at the paragraph level, so it stays at the visual end of the line
+    // instead of being pulled into the last run. The original types are used here, not the resolved
+    // ones; `\t` is classified as whitespace above, which is where L1 puts segment separators too.
+    // At a single embedding level, N1 and N2 already resolve a trailing whitespace run to the
+    // embedding direction, so this reset reproduces their result instead of changing it. It is kept
+    // explicit so the guarantee does not depend on that coincidence.
+    let paragraph_level = if base_rtl { 1 } else { 0 };
+    let mut end = n;
+    while end > 0 && bidi_class(text[clusters[end - 1].idx[0]]) == Bidi::WS {
+        end -= 1;
+    }
+    levels[end..].fill(paragraph_level);
     // L4: mirrored characters at odd levels.
     for (k, c) in clusters.iter().enumerate() {
         if levels[k] % 2 == 1 {
@@ -683,6 +805,83 @@ mod tests {
             "already shaped is left alone",
             "\u{fee3}\u{feae}",
             "\u{fee3}\u{feae}",
+        ),
+        (
+            // N0: the enclosed Latin is opposite the embedding direction and the context before
+            // the bracket is the embedding direction, so the pair takes the embedding direction,
+            // mirrors, and the two reversals leave the Latin reading order intact.
+            "brackets around latin in an rtl line",
+            "\u{5d0}\u{5d1}\u{5d2} (Hello)",
+            "(Hello) \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            // N0: the established context before the bracket is Latin, so the pair takes Latin and
+            // the whole parenthetical stays in visual order.
+            "brackets follow a latin context",
+            "\u{5d0}\u{5d1}\u{5d2} book (s)",
+            "book (s) \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            // N0: strong text matching the embedding direction inside settles the pair.
+            "brackets around rtl text",
+            "\u{5d0}\u{5d1}\u{5d2} [\u{5d3}\u{5d4}] \u{5d6}\u{5d7}",
+            "\u{5d7}\u{5d6} [\u{5d4}\u{5d3}] \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            // N0: EN inside counts as R, which matches the embedding direction here.
+            "brackets around digits",
+            "\u{5d0}\u{5d1}\u{5d2} (123)",
+            "(123) \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "nested brackets",
+            "\u{5d0}\u{5d1}\u{5d2} ([Hello])",
+            "([Hello]) \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            // Unpaired brackets are left to N1 and N2, exactly as before N0 existed.
+            // The space and the lone bracket form one neutral run, which takes the embedding
+            // direction; after reordering the bracket sits directly after the Latin.
+            "unmatched opening bracket",
+            "\u{5d0}\u{5d1}\u{5d2} (Hello",
+            "Hello) \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "unmatched closing bracket",
+            "\u{5d0}\u{5d1}\u{5d2} Hello)",
+            "(Hello \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "arabic word with latin in brackets",
+            "\u{645}\u{631}\u{62d}\u{628}\u{627} (Hello)",
+            "(Hello) \u{fe8e}\u{fe92}\u{fea3}\u{feae}\u{fee3}",
+        ),
+        (
+            // L1: trailing whitespace stays at the visual end of the line, which for an RTL line is
+            // the left.
+            "trailing space in an rtl line",
+            "\u{5d0}\u{5d1}\u{5d2} ",
+            " \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "trailing tab in an rtl line",
+            "\u{5d0}\u{5d1}\u{5d2}\t",
+            "\t\u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "trailing spaces in an rtl line",
+            "\u{5d0}\u{5d1}\u{5d2}  ",
+            "  \u{5d2}\u{5d1}\u{5d0}",
+        ),
+        (
+            "trailing space in an ltr line",
+            "Hello \u{5d0}\u{5d1}\u{5d2} ",
+            "Hello \u{5d2}\u{5d1}\u{5d0} ",
+        ),
+        (
+            "trailing space before a newline",
+            "\u{5d0}\u{5d1}\u{5d2} \nHello",
+            " \u{5d2}\u{5d1}\u{5d0}\nHello",
         ),
     ];
 
