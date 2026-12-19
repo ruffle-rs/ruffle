@@ -522,11 +522,7 @@ fn set_name<'gc>(
     this: DisplayObject<'gc>,
     val: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
-    let val = match val {
-        Value::Number(n) if n.is_nan() && activation.swf_version() >= 7 => 0.into(),
-        other => other,
-    };
-    let name = val.coerce_to_string(activation)?;
+    let name = val.coerce_to_property_name(activation)?;
     this.set_name(activation.gc(), name);
     Ok(())
 }
