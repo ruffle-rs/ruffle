@@ -9,4 +9,5 @@ space=false
 shift=false
 control=false
 b=true
+checkpoint a=false arrowLeft=false space=false shift=false control=false
 b=false
