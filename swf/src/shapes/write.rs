@@ -767,7 +767,14 @@ impl<W: Write> Writer<W> {
     ) -> Result<()> {
         self.write_font_code(kerning.left_code, has_wide_codes)?;
         self.write_font_code(kerning.right_code, has_wide_codes)?;
-        self.write_i16(kerning.adjustment.get() as i16)?; // TODO(Herschel): Handle overflow
+        self.write_kerning_adjustment(kerning.adjustment)?;
+        Ok(())
+    }
+
+    fn write_kerning_adjustment(&mut self, adjustment: Twips) -> Result<()> {
+        let adjustment = i16::try_from(adjustment.get())
+            .map_err(|_| Error::invalid_data("Kerning adjustment doesn't fit in 16 bits"))?;
+        self.write_i16(adjustment)?;
         Ok(())
     }
 }

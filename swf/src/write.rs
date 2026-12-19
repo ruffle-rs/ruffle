@@ -2036,6 +2036,37 @@ mod tests {
     }
 
     #[test]
+    fn write_kerning_adjustment_out_of_range() {
+        use crate::error::Error;
+
+        let write = |adjustment: i32| {
+            let mut font = font_with_glyphs(FontFlag::HAS_LAYOUT, 2);
+            font.layout.as_mut().unwrap().kerning[0].adjustment = Twips::new(adjustment);
+            let tag = Tag::DefineFont2(Box::new(font));
+            let mut buf = Vec::new();
+            super::write_tag(&tag, 10, &mut buf)
+        };
+
+        // Kerning adjustments are signed 16-bit values, so larger and smaller ones were
+        // silently truncated.
+        for adjustment in [i32::from(i16::MAX) + 1, i32::from(i16::MIN) - 1] {
+            let err = write(adjustment).unwrap_err();
+            match err {
+                Error::InvalidData(message) => assert_eq!(
+                    message, "Kerning adjustment doesn't fit in 16 bits",
+                    "adjustment {adjustment}"
+                ),
+                err => panic!("unexpected error for {adjustment}: {err:?}"),
+            }
+        }
+
+        // The boundary values are representable.
+        for adjustment in [i32::from(i16::MIN), i32::from(i16::MAX)] {
+            write(adjustment).unwrap();
+        }
+    }
+
+    #[test]
     fn write_tags() {
         for (swf_version, tag, expected_tag_bytes) in test_data::tag_tests() {
             let mut written_tag_bytes = Vec::new();
