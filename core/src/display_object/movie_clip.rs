@@ -200,6 +200,13 @@ pub struct MovieClipData<'gc> {
 
     // Unlike most other DisplayObjects, a MovieClip can have an AVM1
     // side and an AVM2 side simultaneously.
+    // TODO(danielhjacobs): Investigate storing one canonical cached MovieClipReference
+    // per MovieClip in MovieClipData. Its cached target could identify whether a script
+    // object is still the MovieClip's current AVM1 object, potentially removing the
+    // per-object validity state from ScriptObject/NativeObject. Reusing it when
+    // converting a MovieClip into an AVM1 reference could also avoid allocating a
+    // fresh MovieClipReference each time. Preserve individual MovieClipReference
+    // path semantics for cache-miss fallback resolution.
     object1: Lock<Option<Avm1Object<'gc>>>,
     object2: Lock<Option<Avm2StageObject<'gc>>>,
 
