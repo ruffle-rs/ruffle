@@ -6,7 +6,11 @@ use ruffle_core::impl_audio_mixer_backend;
 
 pub struct BufferAudioBackend {
     mixer: AudioMixer,
-    pub buffer: Vec<f32>,
+    buffer: Vec<f32>,
+
+    samples_per_frame: f64,
+    adjustment: f64,
+    len: usize,
 }
 
 impl BufferAudioBackend {
@@ -23,7 +27,14 @@ impl BufferAudioBackend {
         BufferAudioBackend {
             mixer: AudioMixer::new(Self::NUM_CHANNELS, Self::SAMPLE_RATE),
             buffer: vec![],
+            samples_per_frame: 0.0,
+            adjustment: 0.0,
+            len: 0,
         }
+    }
+
+    pub fn buffer(&self) -> &[f32] {
+        &self.buffer[0..self.len]
     }
 }
 
@@ -34,13 +45,18 @@ impl AudioBackend for BufferAudioBackend {
     fn pause(&mut self) {}
 
     fn set_frame_rate(&mut self, frame_rate: f64) {
-        let new_buffer_size =
-            ((Self::NUM_CHANNELS as u32 * Self::SAMPLE_RATE) as f64 / frame_rate).round() as usize;
-        self.buffer.resize(new_buffer_size, 0.0);
+        self.samples_per_frame = Self::SAMPLE_RATE as f64 / frame_rate;
+        self.buffer.resize(
+            Self::NUM_CHANNELS as usize * (self.samples_per_frame.ceil() as usize),
+            0.0,
+        );
     }
 
     fn tick(&mut self) {
+        let rounded = (self.samples_per_frame + self.adjustment).round();
+        self.adjustment = self.samples_per_frame - rounded;
+        self.len = Self::NUM_CHANNELS as usize * rounded as usize;
         debug_assert!(!self.buffer.is_empty());
-        self.mixer.mix::<f32>(self.buffer.as_mut());
+        self.mixer.mix::<f32>(&mut self.buffer[0..self.len]);
     }
 }
