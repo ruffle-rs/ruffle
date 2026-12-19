@@ -120,7 +120,7 @@ impl<'gc> ScopeChain<'gc> {
     }
 
     pub fn get(&self, index: usize) -> Option<Scope<'gc>> {
-        self.scopes.and_then(|scopes| scopes.get(index).copied())
+        self.scopes?.get(index).copied()
     }
 
     /// Like `get`, but panics if the scopes doesn't exist or

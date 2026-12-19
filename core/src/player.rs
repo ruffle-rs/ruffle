@@ -3269,27 +3269,26 @@ fn run_mouse_pick<'gc>(
     require_button_mode: bool,
 ) -> Option<InteractiveObject<'gc>> {
     context.stage.iter_render_list().rev().find_map(|level| {
-        level.as_interactive().and_then(|l| {
-            if l.as_displayobject().movie().is_action_script_3() {
-                let pick = l
-                    .mouse_pick_avm2(context, *context.mouse_position, require_button_mode)
-                    .combine_with_parent(context.stage.into());
+        let l = level.as_interactive()?;
+        if !l.as_displayobject().movie().is_action_script_3() {
+            return l.mouse_pick_avm1(context, *context.mouse_position, require_button_mode);
+        }
 
-                if let Avm2MousePick::Hit(target) = pick {
-                    if target == context.stage.into() {
-                        // The caller does not expect the stage to be the target, instead return
-                        // None. We can end up here because the root objects of stages and
-                        // loaders do not accept hit events. (handled by combine_with_parent)
-                        return None;
-                    }
-                    Some(target)
-                } else {
-                    None
-                }
-            } else {
-                l.mouse_pick_avm1(context, *context.mouse_position, require_button_mode)
+        let pick = l
+            .mouse_pick_avm2(context, *context.mouse_position, require_button_mode)
+            .combine_with_parent(context.stage.into());
+
+        if let Avm2MousePick::Hit(target) = pick {
+            if target == context.stage.into() {
+                // The caller does not expect the stage to be the target, instead return
+                // None. We can end up here because the root objects of stages and
+                // loaders do not accept hit events. (handled by combine_with_parent)
+                return None;
             }
-        })
+            Some(target)
+        } else {
+            None
+        }
     })
 }
 

@@ -2597,11 +2597,11 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
     }
 
     fn object1(self) -> Option<Avm1Object<'gc>> {
-        self.0.object.get().and_then(|o| o.as_avm1_object())
+        self.0.object.get()?.as_avm1_object()
     }
 
     fn object2(self) -> Option<Avm2StageObject<'gc>> {
-        self.0.object.get().and_then(|o| o.as_avm2_object())
+        self.0.object.get()?.as_avm2_object()
     }
 
     fn set_object2(self, context: &mut UpdateContext<'gc>, to: Avm2StageObject<'gc>) {

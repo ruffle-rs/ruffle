@@ -876,7 +876,7 @@ impl<'gc> Object<'gc> {
 
     /// Unwrap this object as a font.
     pub fn as_font(&self) -> Option<Font<'gc>> {
-        self.as_font_object().and_then(|o| o.font())
+        self.as_font_object()?.font()
     }
 
     /// Unwrap this object as a regexp.

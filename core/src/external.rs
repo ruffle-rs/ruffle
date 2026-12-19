@@ -417,7 +417,7 @@ impl<'gc> ExternalInterface<'gc> {
     }
 
     pub fn get_id(&self) -> Option<String> {
-        self.provider.as_ref().and_then(|p| p.get_id())
+        self.provider.as_ref()?.get_id()
     }
 
     pub fn invoke_fs_command(&self, command: &str, args: &str) -> bool {

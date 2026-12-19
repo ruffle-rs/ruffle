@@ -2305,8 +2305,8 @@ impl<'gc> MovieClip<'gc> {
         );
         let value = object.get(istr!("hitArea"), &mut activation).ok()?;
         value
-            .as_object_resolving_clip(&mut activation)
-            .and_then(|o| o.as_display_object())
+            .as_object_resolving_clip(&mut activation)?
+            .as_display_object()
     }
 
     pub fn tag_stream_len(self) -> usize {
