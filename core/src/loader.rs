@@ -2149,7 +2149,12 @@ impl<'gc> MovieLoader<'gc> {
             }
         }
 
-        if let MovieLoaderVMData::Avm2 { loader_info, .. } = vm_data {
+        if let MovieLoaderVMData::Avm2 {
+            loader_info,
+            context,
+            ..
+        } = vm_data
+        {
             let dobj = dobj.unwrap();
 
             let mut loader = loader_info
@@ -2180,17 +2185,36 @@ impl<'gc> MovieLoader<'gc> {
 
                 loader_info.set_expose_content();
 
-                // Note that we do *not* use the 'addChild' method here:
-                // Per the flash docs, our implementation always throws
-                // an 'unsupported' error. Also, the AVM2 side of our movie
-                // clip does not yet exist. Any children added inside the movie
-                // frame constructor will see an 'added' event immediately, and
-                // an 'addedToStage' event *after* the constructor finishes
-                // when we add the movie as a child of the loader.
-                loader.insert_at_index(uc, dobj, 0);
+                use crate::avm2::globals::slots::flash_system_loader_context as loader_context_slots;
+                let requested_parent = context
+                    .map(|o| o.get_slot(loader_context_slots::REQUESTED_CONTENT_PARENT))
+                    .and_then(|v| v.as_object())
+                    .and_then(|o| o.as_display_object())
+                    .filter(|d| !matches!(d, DisplayObject::LoaderDisplay(_)))
+                    .and_then(|d| d.as_container());
+
+                let mut target_parent = if let Some(mut parent) = requested_parent {
+                    let index = parent.num_children();
+                    parent.insert_at_index(uc, dobj, index);
+                    parent
+                } else {
+                    // Note that we do *not* use the 'addChild' method here:
+                    // Per the flash docs, our implementation always throws
+                    // an 'unsupported' error. Also, the AVM2 side of our movie
+                    // clip does not yet exist. Any children added inside the movie
+                    // frame constructor will see an 'added' event immediately, and
+                    // an 'addedToStage' event *after* the constructor finishes
+                    // when we add the movie as a child of the loader.
+                    loader.insert_at_index(uc, dobj, 0);
+                    loader
+                };
 
                 if !movie.unwrap().is_action_script_3() {
-                    loader.insert_child_into_depth_list(uc, LOADER_INSERTED_AVM1_DEPTH, dobj);
+                    target_parent.insert_child_into_depth_list(
+                        uc,
+                        LOADER_INSERTED_AVM1_DEPTH,
+                        dobj,
+                    );
                 }
             }
         } else if let Some(dobj) = dobj {

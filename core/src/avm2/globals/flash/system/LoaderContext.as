@@ -13,6 +13,7 @@ package flash.system {
         [API("670")]
         public var parameters:Object; // unset by default
         [API("670")]
+        [Ruffle(NativeAccessible)]
         public var requestedContentParent:DisplayObjectContainer; // unset by default
         public var securityDomain:SecurityDomain;
 
