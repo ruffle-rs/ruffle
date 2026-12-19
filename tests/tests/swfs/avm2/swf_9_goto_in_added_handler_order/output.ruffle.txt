@@ -9,6 +9,7 @@ Named constructor otherKid (parent other)
 Named constructor later (parent root1)
 -- frameConstructed
 Test frame2
+targetBefore frame2, currentFrame = 2, kid = null
 adder frame2
 targetAfter frame2, currentFrame = 2, kid = [object Kid]
 other frame2
@@ -16,6 +17,5 @@ other frame2
 -- enterFrame 1
 Kid constructor (parent targetBefore)
 -- frameConstructed
-targetBefore frame2, currentFrame = 2, kid = [object Kid]
 -- exitFrame
 Done
