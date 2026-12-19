@@ -131,7 +131,9 @@ fn constructor<'gc>(
     this: Object<'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    property_decl::define_lazy_proto_properties_of(activation, this, LAZY_PROTO_DECLS);
+    if let Some(Value::Object(proto)) = this.get_data(istr!("__proto__"), activation) {
+        property_decl::define_lazy_proto_properties(activation, proto, LAZY_PROTO_DECLS);
+    }
 
     // The object listens to itself, so its own handlers run before those of
     // other listeners.

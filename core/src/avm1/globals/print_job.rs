@@ -7,6 +7,7 @@ use crate::avm1::property_decl::{
 };
 use crate::avm1::{Object, Value};
 use crate::avm1_stub;
+use ruffle_macros::istr;
 
 const PROTO_DECLS: StaticDeclarations = declare_static_properties! {
     "start" => method(start; DONT_ENUM | DONT_DELETE | VERSION_7);
@@ -43,7 +44,9 @@ fn constructor<'gc>(
     this: Object<'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    property_decl::define_lazy_proto_properties_of(activation, this, LAZY_PROTO_DECLS);
+    if let Some(Value::Object(proto)) = this.get_data(istr!("__proto__"), activation) {
+        property_decl::define_lazy_proto_properties(activation, proto, LAZY_PROTO_DECLS);
+    }
     Ok(this.into())
 }
 
