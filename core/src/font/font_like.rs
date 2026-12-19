@@ -1,3 +1,4 @@
+use crate::font::arabic_shaping;
 use crate::font::glyph::GlyphRef;
 use crate::font::{Font, FontMetrics, FontType, Glyph};
 use crate::html::TextSpan;
@@ -99,61 +100,107 @@ pub trait FontLike<'gc> {
 
         let baseline = self.metrics().ascent(params.height);
 
-        // TODO [KJ] I'm not sure whether we should iterate over characters here or over code units.
-        //   I suspect Flash Player does not support full UTF-16 when displaying and laying out text.
-        let mut char_indices = text
-            .char_indices()
-            .map(|(pos, c)| (pos, c.unwrap_or(char::REPLACEMENT_CHARACTER)))
-            .peekable();
-
         let kerning_enabled =
             self.has_kerning_info() && (self.font_type().is_device() || params.kerning);
 
         let mut x = Twips::ZERO;
-        while let Some((pos, c)) = char_indices.next() {
-            if let Some(resolution) = self.resolve_glyph(c) {
-                let glyph = resolution.glyph;
-                let scale = params.height.get() as f32 / resolution.font.scale();
-                let mut advance = glyph.advance();
-                if kerning_enabled {
-                    let next_char = char_indices.peek().map(|(_, ch)| *ch);
-                    let kerning = next_char
-                        .map(|ch| self.get_kerning_offset(c, ch))
-                        .unwrap_or_default();
-                    advance += kerning;
-                }
-                let twips_advance = if self.font_type() == FontType::Device {
-                    let unspaced_advance =
-                        round_to_pixel(Twips::new((advance.get() as f32 * scale) as i32));
-                    let spaced_advance =
-                        unspaced_advance + params.letter_spacing.round_to_pixel_ties_even();
-                    if spaced_advance > Twips::ZERO {
-                        spaced_advance
-                    } else {
-                        unspaced_advance
+
+        // Draws (or measures) one character at the current position.
+        //  - `pos` is the logical position in `text`, reported to `glyph_func`.
+        //  - `c` is the character to draw: normally the text's own character, or its contextual
+        //    presentation form when Arabic text is shaped for display.
+        //  - `original` is the text's own character, used if the font has no glyph for `c`.
+        //  - `absorbed` marks a character merged into its neighbour (lam-alef ligature): it takes no
+        //    space and draws nothing.
+        let mut step =
+            |pos: usize, c: char, original: char, next_char: Option<char>, absorbed: bool| {
+                let resolution = if absorbed {
+                    None
+                } else {
+                    self.resolve_glyph(c)
+                        .or_else(|| self.resolve_glyph(original))
+                };
+                if let Some(resolution) = resolution {
+                    let glyph = resolution.glyph;
+                    let scale = params.height.get() as f32 / resolution.font.scale();
+                    let mut advance = glyph.advance();
+                    if kerning_enabled {
+                        let kerning = next_char
+                            .map(|ch| self.get_kerning_offset(c, ch))
+                            .unwrap_or_default();
+                        advance += kerning;
                     }
+                    let twips_advance = if self.font_type() == FontType::Device {
+                        let unspaced_advance =
+                            round_to_pixel(Twips::new((advance.get() as f32 * scale) as i32));
+                        let spaced_advance =
+                            unspaced_advance + params.letter_spacing.round_to_pixel_ties_even();
+                        if spaced_advance > Twips::ZERO {
+                            spaced_advance
+                        } else {
+                            unspaced_advance
+                        }
+                    } else {
+                        Twips::new((advance.get() as f32 * scale) as i32) + params.letter_spacing
+                    };
+
+                    transform.matrix.a = scale;
+                    transform.matrix.d = scale;
+                    transform.matrix.ty = if glyph.rendered_at_baseline() {
+                        baseline
+                    } else {
+                        Twips::ZERO
+                    };
+
+                    glyph_func(pos, &transform, glyph, twips_advance, x);
+
+                    // Step horizontally.
+                    transform.matrix.tx += twips_advance;
+                    x += twips_advance;
                 } else {
-                    Twips::new((advance.get() as f32 * scale) as i32) + params.letter_spacing
-                };
+                    // No glyph, zero advance.  This makes it possible to use this method for purposes
+                    // other than rendering the font, e.g. measurement, iterating over characters.
+                    glyph_func(
+                        pos,
+                        &transform,
+                        Glyph::empty(original).as_ref(),
+                        Twips::ZERO,
+                        x,
+                    );
+                }
+            };
 
-                transform.matrix.a = scale;
-                transform.matrix.d = scale;
-                transform.matrix.ty = if glyph.rendered_at_baseline() {
-                    baseline
-                } else {
-                    Twips::ZERO
-                };
+        // TODO [KJ] I'm not sure whether we should iterate over characters here or over code units.
+        //   I suspect Flash Player does not support full UTF-16 when displaying and laying out text.
+        let chars = || {
+            text.char_indices()
+                .map(|(pos, c)| (pos, c.unwrap_or(char::REPLACEMENT_CHARACTER)))
+        };
 
-                glyph_func(pos, &transform, glyph, twips_advance, x);
-
-                // Step horizontally.
-                transform.matrix.tx += twips_advance;
-                x += twips_advance;
-            } else {
-                // No glyph, zero advance.  This makes it possible to use this method for purposes
-                // other than rendering the font, e.g. measurement, iterating over characters.
-                glyph_func(pos, &transform, Glyph::empty(c).as_ref(), Twips::ZERO, x);
+        // Device text containing Arabic or Hebrew is shaped and reordered for display: the glyph
+        // pipeline below only knows how to draw one character after another, left to right.
+        // Positions reported to `glyph_func` stay logical.
+        if self.font_type().is_device() && chars().any(|(_, c)| arabic_shaping::is_rtl_letter(c)) {
+            let logical: Vec<(usize, char)> = chars().collect();
+            let text_chars: Vec<char> = logical.iter().map(|&(_, c)| c).collect();
+            if let Some(display) = arabic_shaping::shape_for_display(&text_chars) {
+                let order = &display.visual_order;
+                for (k, &i) in order.iter().enumerate() {
+                    let (pos, original) = logical[i];
+                    let next_char = order.get(k + 1).and_then(|&j| display.glyph_chars[j]);
+                    match display.glyph_chars[i] {
+                        Some(c) => step(pos, c, original, next_char, false),
+                        None => step(pos, original, original, None, true),
+                    }
+                }
+                return;
             }
+        }
+
+        let mut char_indices = chars().peekable();
+        while let Some((pos, c)) = char_indices.next() {
+            let next_char = char_indices.peek().map(|(_, ch)| *ch);
+            step(pos, c, c, next_char, false);
         }
     }
 

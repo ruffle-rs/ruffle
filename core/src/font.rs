@@ -1,3 +1,4 @@
+mod arabic_shaping;
 mod atlas;
 mod font_descriptor;
 mod font_face;
