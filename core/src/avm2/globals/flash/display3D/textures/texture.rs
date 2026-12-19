@@ -3,6 +3,7 @@ use ruffle_render::backend::Context3DTextureFormat;
 use super::atf_jpegxr::do_compressed_upload;
 use crate::avm2::Activation;
 use crate::avm2::Value;
+use crate::avm2::error::make_error_3694;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::TextureObject;
 use crate::avm2::parameters::ParametersExt;
@@ -29,12 +30,16 @@ pub fn do_copy<'gc>(
         return Ok(());
     }
 
+    let Some(handle) = texture.handle() else {
+        return Err(make_error_3694(activation));
+    };
+
     // FIXME - see if we can avoid this intermediate BitmapData, and copy
     // directly from a buffer to the target GPU texture
     let bitmap_data = match texture.original_format() {
         Context3DTextureFormat::Bgra => {
-            let width = texture.handle().width();
-            let height = texture.handle().height();
+            let width = handle.width();
+            let height = handle.height();
 
             let bytearray = data.as_bytearray().unwrap();
 
@@ -62,7 +67,7 @@ pub fn do_copy<'gc>(
     };
     texture.context3d().copy_bitmapdata_to_texture(
         &bitmap_data.sync(activation.context.renderer).borrow(),
-        texture.handle(),
+        handle,
         side,
     );
     Ok(())
@@ -126,9 +131,12 @@ pub fn upload_from_bitmap_data<'gc>(
         if let Some(source) = source_obj.as_bitmap_data() {
             let mip_level = args.get_u32(1);
             if mip_level == 0 {
+                let Some(handle) = texture.handle() else {
+                    return Err(make_error_3694(activation));
+                };
                 texture.context3d().copy_bitmapdata_to_texture(
                     &source.sync(activation.context.renderer).borrow(),
-                    texture.handle(),
+                    handle,
                     0,
                 );
             } else {

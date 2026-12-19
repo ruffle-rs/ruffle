@@ -1,6 +1,7 @@
 use crate::avm2::Activation;
 use crate::avm2::Error;
 use crate::avm2::Value;
+use crate::avm2::error::make_error_3694;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 
@@ -32,9 +33,12 @@ pub fn upload_from_bitmap_data<'gc>(
         let source_obj = args.get_object(activation, 0, "source")?;
 
         if let Some(source) = source_obj.as_bitmap_data() {
+            let Some(handle) = texture.handle() else {
+                return Err(make_error_3694(activation));
+            };
             texture.context3d().copy_bitmapdata_to_texture(
                 &source.sync(activation.context.renderer).borrow(),
-                texture.handle(),
+                handle,
                 0,
             );
         } else {

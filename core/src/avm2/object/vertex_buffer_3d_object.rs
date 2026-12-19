@@ -6,6 +6,7 @@ use crate::avm2::object::{Object, TObject};
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_render::backend::VertexBuffer;
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use super::Context3DObject;
@@ -32,15 +33,19 @@ impl<'gc> VertexBuffer3DObject<'gc> {
             VertexBuffer3DObjectData {
                 base: ScriptObjectData::new(class),
                 context3d,
-                handle,
+                handle: RefCell::new(Some(handle)),
                 data32_per_vertex,
             },
         ))
         .into()
     }
 
-    pub fn handle(self) -> Rc<dyn VertexBuffer> {
-        self.0.handle.clone()
+    pub fn handle(self) -> Option<Rc<dyn VertexBuffer>> {
+        self.0.handle.borrow().clone()
+    }
+
+    pub fn dispose(self) {
+        self.0.handle.borrow_mut().take();
     }
 
     pub fn context3d(self) -> Context3DObject<'gc> {
@@ -62,7 +67,7 @@ pub struct VertexBuffer3DObjectData<'gc> {
     context3d: Context3DObject<'gc>,
 
     #[collect(require_static)]
-    handle: Rc<dyn VertexBuffer>,
+    handle: RefCell<Option<Rc<dyn VertexBuffer>>>,
 
     /// The 'data32PerVertex' value that this object was created with.
     /// This is the number of 32-bit values associated with each vertex,

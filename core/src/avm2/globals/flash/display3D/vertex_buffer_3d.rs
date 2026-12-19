@@ -1,6 +1,7 @@
 use crate::avm2::Error;
 use crate::avm2::Value;
 use crate::avm2::activation::Activation;
+use crate::avm2::error::make_error_3694;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 
@@ -12,6 +13,10 @@ pub fn upload_from_byte_array<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(vertex_buffer) = this.as_vertex_buffer() {
+        if vertex_buffer.handle().is_none() {
+            return Err(make_error_3694(activation));
+        }
+
         let byte_array = args.get_object(activation, 0, "data")?;
 
         let byte_array = byte_array
@@ -47,6 +52,10 @@ pub fn upload_from_vector<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(vertex_buffer) = this.as_vertex_buffer() {
+        if vertex_buffer.handle().is_none() {
+            return Err(make_error_3694(activation));
+        }
+
         let vector = args.get_object(activation, 0, "data")?;
 
         let vector = vector
@@ -70,6 +79,17 @@ pub fn upload_from_vector<'gc>(
             start_vertex as usize,
             vertex_buffer.data32_per_vertex(),
         );
+    }
+    Ok(Value::Undefined)
+}
+
+pub fn dispose<'gc>(
+    _activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    if let Some(vertex_buffer) = this.as_object().and_then(|o| o.as_vertex_buffer()) {
+        vertex_buffer.dispose();
     }
     Ok(Value::Undefined)
 }

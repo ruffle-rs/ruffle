@@ -31,7 +31,7 @@ impl<'gc> IndexBuffer3DObject<'gc> {
             IndexBuffer3DObjectData {
                 base: ScriptObjectData::new(class),
                 context3d,
-                handle: RefCell::new(handle),
+                handle: RefCell::new(Some(handle)),
                 count: Cell::new(0),
             },
         ))
@@ -46,8 +46,13 @@ impl<'gc> IndexBuffer3DObject<'gc> {
         self.0.count.set(val);
     }
 
-    pub fn handle(&self) -> RefMut<'_, dyn IndexBuffer> {
-        RefMut::map(self.0.handle.borrow_mut(), |h| h.as_mut())
+    pub fn handle(&self) -> Option<RefMut<'_, dyn IndexBuffer>> {
+        RefMut::filter_map(self.0.handle.borrow_mut(), |h| h.as_deref_mut()).ok()
+    }
+
+    pub fn dispose(self) {
+        self.0.handle.borrow_mut().take();
+        self.0.count.set(0);
     }
 
     pub fn context3d(self) -> Context3DObject<'gc> {
@@ -62,7 +67,7 @@ pub struct IndexBuffer3DObjectData<'gc> {
     /// Base script object
     base: ScriptObjectData<'gc>,
 
-    handle: RefCell<Box<dyn IndexBuffer>>,
+    handle: RefCell<Option<Box<dyn IndexBuffer>>>,
 
     count: Cell<usize>,
 

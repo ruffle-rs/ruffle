@@ -600,7 +600,7 @@ pub fn set_texture_at<'gc>(
                     .inner_class_definition(),
             );
 
-            Some(texture_object.as_texture().unwrap().handle())
+            texture_object.as_texture().and_then(|t| t.handle())
         } else {
             None
         };
@@ -723,12 +723,14 @@ pub fn set_render_to_texture<'gc>(
         );
     }
 
-    context.set_render_to_texture(
-        texture.handle(),
-        enable_depth_and_stencil,
-        anti_alias,
-        surface_selector,
-    );
+    if let Some(handle) = texture.handle() {
+        context.set_render_to_texture(
+            handle,
+            enable_depth_and_stencil,
+            anti_alias,
+            surface_selector,
+        );
+    }
     Ok(Value::Undefined)
 }
 
