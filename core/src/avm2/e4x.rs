@@ -489,6 +489,41 @@ impl<'gc> E4XNode<'gc> {
         attribute.set_parent(None, gc_context);
     }
 
+    /// Disposes this XML node and all of its descendants by severing parent,
+    /// child, attribute, namespace, and notification references so they can
+    /// be reclaimed by the garbage collector.
+    pub fn dispose(self, mc: &Mutation<'gc>) {
+        if let Some(parent) = self.parent() {
+            if self.is_attribute() {
+                parent.remove_attribute(mc, self);
+            } else {
+                parent.remove_child(mc, self);
+            }
+        }
+
+        let mut stack = vec![self];
+        while let Some(node) = stack.pop() {
+            node.set_parent(None, mc);
+            node.set_notification(None, mc);
+
+            let mut kind = node.kind_mut(mc);
+            if let E4XNodeKind::Element {
+                attributes,
+                children,
+                namespaces,
+            } = &mut *kind
+            {
+                let taken_attributes = std::mem::take(attributes);
+                let taken_children = std::mem::take(children);
+                let _ = std::mem::take(namespaces);
+                drop(kind);
+
+                stack.extend(taken_attributes);
+                stack.extend(taken_children);
+            }
+        }
+    }
+
     /// Append a child to this node, which must be an Element node. This is an
     /// internal function used only during building an XML tree during parsing.
     fn append_child(&self, gc_context: &Mutation<'gc>, child: Self) {
