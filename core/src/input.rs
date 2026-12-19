@@ -300,6 +300,14 @@ impl InputManager {
         index
     }
 
+    /// Forgets every key held down, as Flash Player does when it loses focus: the key-up of a
+    /// key released elsewhere never arrives, and the key would otherwise stay held -- a modifier
+    /// for every later click (`MouseEvent.ctrlKey`), or a movement key for every later frame.
+    pub fn release_all_keys(&mut self) {
+        self.keys_down_phys_loc.clear();
+        self.keys_down.clear();
+    }
+
     pub fn is_key_down(&self, key: KeyCode) -> bool {
         self.keys_down.contains(&key)
     }

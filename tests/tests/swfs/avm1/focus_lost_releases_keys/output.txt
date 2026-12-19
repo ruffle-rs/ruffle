@@ -1,0 +1,5 @@
+frame 1 a=true b=false
+frame 2 a=false b=false
+frame 3 a=false b=false
+frame 4 a=false b=true
+frame 5 a=false b=false

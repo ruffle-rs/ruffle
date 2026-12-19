@@ -1,0 +1,12 @@
+[
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "Wait" },
+  { "type": "FocusLost" },
+  { "type": "Wait" },
+  { "type": "FocusGained" },
+  { "type": "Wait" },
+  { "type": "KeyDown", "key": { "Char": "b" } },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "b" } },
+  { "type": "Wait" }
+]

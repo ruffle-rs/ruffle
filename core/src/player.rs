@@ -1089,6 +1089,7 @@ impl Player {
 
     fn handle_focus_event(&mut self, event: PlayerEvent) -> bool {
         if let PlayerEvent::FocusLost = event {
+            self.input.release_all_keys();
             self.mutate_with_update_context(|context| {
                 let focus_tracker = context.focus_tracker;
                 focus_tracker.reset_focus(context);
