@@ -45,28 +45,29 @@ pub fn compare_trace_output(
                 Ok(())
             }
         }
-        KnownFailure::TraceOutput { ruffle_check: true } => {
-            if result.is_ok() {
-                return Err(anyhow!(
-                    "Trace output check was known to be failing, but now passes successfully. \
+        KnownFailure::TraceOutput { ruffle_check: true } => match result {
+            Ok(_) => Err(anyhow!(
+                "Trace output check was known to be failing, but now passes successfully. \
                     Please update the test, and remove `known_failure = true` and `{}`!",
-                    ruffle_expected_path.as_str(),
-                ));
+                ruffle_expected_path.as_str(),
+            )),
+            Err(error) => {
+                let expected_trace = if ruffle_expected_path.exists()? {
+                    ruffle_expected_path.read_to_string()?.replace("\r\n", "\n")
+                } else {
+                    ruffle_expected_path
+                        .create_file()?
+                        .write_all(actual_trace.as_bytes())?;
+                    return Err(anyhow!(
+                        "No trace to compare to! Saved actual trace as Ruffle-expected.\n\
+                        Error: {}",
+                        error
+                    ));
+                };
+
+                test("ruffle_expected", approx, &expected_trace, &actual_trace)
             }
-
-            let expected_trace = if ruffle_expected_path.exists()? {
-                ruffle_expected_path.read_to_string()?.replace("\r\n", "\n")
-            } else {
-                ruffle_expected_path
-                    .create_file()?
-                    .write_all(actual_trace.as_bytes())?;
-                return Err(anyhow!(
-                    "No trace to compare to! Saved actual trace as Ruffle-expected."
-                ));
-            };
-
-            test("ruffle_expected", approx, &expected_trace, &actual_trace)
-        }
+        },
     }
 }
 
