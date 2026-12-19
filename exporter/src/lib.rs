@@ -1,3 +1,4 @@
+mod audio;
 pub mod cli;
 mod exporter;
 mod player_ext;
@@ -12,6 +13,7 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use walkdir::{DirEntry, WalkDir};
 
+use crate::audio::BufferAudioBackend;
 use crate::cli::{FrameSelection, Opt};
 use crate::exporter::Exporter;
 use crate::progress::ExporterProgress;
@@ -23,7 +25,7 @@ fn take_screenshot(
     frames: FrameSelection, // TODO Figure out a way to get framecount before calling take_screenshot, so that we can have accurate progress bars when using --frames all
     skipframes: u32,
     progress: &ExporterProgress,
-) -> Result<Vec<RgbaImage>> {
+) -> Result<Vec<(RgbaImage, Vec<f32>)>> {
     let movie_export = exporter.start_exporting_movie(swf_path)?;
 
     let mut result = Vec::new();
@@ -39,7 +41,7 @@ fn take_screenshot(
 
         if i >= skipframes {
             match movie_export.capture_frame() {
-                Ok(image) => result.push(image),
+                Ok(frame) => result.push(frame),
                 Err(e) => {
                     return Err(anyhow!(
                         "Unable to capture frame {i} of {swf_path:?}: {e:?}"
@@ -107,7 +109,7 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
     progress.set_message(opt.swf.file_stem().unwrap().to_string_lossy().into_owned());
 
     if is_single_frame {
-        let image = frames.first().unwrap();
+        let (image, _) = frames.first().unwrap();
         if opt.output_path == Some(PathBuf::from("-")) {
             let mut bytes: Vec<u8> = Vec::new();
             image
@@ -120,11 +122,21 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
             image.save(&output)?;
         }
     } else {
+        let mut wav = opt
+            .audio
+            .as_ref()
+            .map(|file| hound::WavWriter::create(output.join(file), BufferAudioBackend::WAV_SPEC))
+            .transpose()?;
         let digits = frames.len().to_string().len();
-        for (frame, image) in frames.iter().enumerate() {
+        for (frame, (image, audio)) in frames.iter().enumerate() {
             let mut path: PathBuf = (&output).into();
             path.push(format!("{frame:0digits$}.png"));
             image.save(&path)?;
+            if let Some(ref mut wav) = wav {
+                for sample in audio {
+                    wav.write_sample(*sample)?;
+                }
+            }
         }
     }
 
@@ -184,17 +196,29 @@ fn capture_multiple_swfs(exporter: &Exporter, opt: &Opt) -> Result<()> {
                 if let Some(parent) = destination.parent() {
                     let _ = create_dir_all(parent);
                 }
-                frames.first().unwrap().save(&destination)?;
+                frames.first().unwrap().0.save(&destination)?;
             } else {
                 let mut parent: PathBuf = (&output).into();
                 relative_path.set_extension("");
                 parent.push(&relative_path);
                 let _ = create_dir_all(&parent);
+                let mut wav = opt
+                    .audio
+                    .as_ref()
+                    .map(|file| {
+                        hound::WavWriter::create(parent.join(file), BufferAudioBackend::WAV_SPEC)
+                    })
+                    .transpose()?;
                 let digits = frames.len().to_string().len();
-                for (frame, image) in frames.iter().enumerate() {
+                for (frame, (image, audio)) in frames.iter().enumerate() {
                     let mut destination = parent.clone();
                     destination.push(format!("{frame:0digits$}.png"));
                     image.save(&destination)?;
+                    if let Some(ref mut wav) = wav {
+                        for sample in audio {
+                            wav.write_sample(*sample)?;
+                        }
+                    }
                 }
             }
         }
