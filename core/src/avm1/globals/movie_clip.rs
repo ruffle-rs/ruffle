@@ -788,7 +788,7 @@ fn attach_movie<'gc>(
     if let Some(new_clip) = activation
         .context
         .library
-        .library_for_movie(movie_clip.movie())
+        .library_for_movie(movie_clip.avm1_library_movie())
         .and_then(|l| l.instantiate_by_export_name(&export_name, activation.gc()))
     {
         new_clip.set_placed_by_avm1_script(true);
@@ -797,6 +797,9 @@ fn attach_movie<'gc>(
         movie_clip.replace_at_depth(activation.context, new_clip, depth);
         let init_object = init_object.and_then(|v| v.as_object_ignoring_clip());
         new_clip.post_instantiation(activation.context, init_object, Instantiator::Avm1, true);
+        if let Some(clip) = new_clip.as_movie_clip() {
+            clip.call_on_construct_handler(activation.context);
+        }
 
         Ok(new_clip.object1_or_undef())
     } else {
@@ -965,15 +968,14 @@ pub fn clone_sprite<'gc>(
     }
 
     let movie = parent.movie();
+    let library_movie = parent.avm1_library_movie();
     #[allow(clippy::question_mark)]
     let cloned_sprite = if sprite.id() != 0 {
-        // Clip from SWF; instantiate a new copy.
-        let library = context.library.library_for_movie(movie).unwrap();
-        library
-            .instantiate_by_id(sprite.id(), context.gc())
-            .unwrap()
+        // Clip from SWF; instantiate a new copy from the parent's movie library.
+        let library = context.library.library_for_movie(library_movie)?;
+        library.instantiate_by_id(sprite.id(), context.gc())?
     } else if sprite.as_movie_clip().is_some() {
-        // Dynamically created MovieClip; create a new empty movie clip.
+        // Dynamically created MovieClip; keep the parent's movie as its owner.
         MovieClip::new(movie, context.gc()).as_displayobject()
     } else if let Some(et) = sprite.as_edit_text() {
         // Dynamically created TextField; create a new text field.
@@ -1022,6 +1024,9 @@ pub fn clone_sprite<'gc>(
     // Definitely not Object properties.
 
     cloned_sprite.post_instantiation(context, init_object, Instantiator::Avm1, true);
+    if let Some(clip) = cloned_sprite.as_movie_clip() {
+        clip.call_on_construct_handler(context);
+    }
 
     Some(cloned_sprite)
 }

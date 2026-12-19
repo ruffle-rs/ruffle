@@ -325,6 +325,13 @@ impl<'gc> LoadManager<'gc> {
             }
         }
 
+        if matches!(vm_data, MovieLoaderVMData::Avm1 { .. })
+            && let Some(mc) = target_clip.as_movie_clip()
+        {
+            // Loading new content into this clip supersedes a pending unloadMovie.
+            mc.cancel_avm1_unload_movie();
+        }
+
         let loader = MovieLoader {
             self_handle: None,
             target_clip,
@@ -729,7 +736,7 @@ impl<'gc> MovieLoader<'gc> {
 
                 if let Some(mc) = clip.as_movie_clip() {
                     if !mc.movie().is_action_script_3() {
-                        mc.avm1_unload(uc);
+                        mc.avm1_unload(uc, true);
 
                         // Clear deletable properties on the target before loading.
                         // Properties written during the subsequent onLoad events will persist.
@@ -903,7 +910,7 @@ impl<'gc> MovieLoader<'gc> {
 
         if let Some(mc) = clip.as_movie_clip() {
             if !mc.movie().is_action_script_3() {
-                mc.avm1_unload(uc);
+                mc.avm1_unload(uc, true);
             }
             mc.replace_with_movie(uc, None, false, None);
         }
@@ -1639,6 +1646,7 @@ impl<'gc> MovieLoader<'gc> {
                         broadcaster,
                         istr!(uc, "broadcastMessage"),
                         &[istr!(uc, "onLoadStart").into(), clip.object1_or_undef()],
+                        false,
                         uc,
                     );
                 }
@@ -2059,6 +2067,7 @@ impl<'gc> MovieLoader<'gc> {
                             Value::from_usize_lossy(cur_len),
                             Value::from_usize_lossy(total_len),
                         ],
+                        false,
                         uc,
                     );
                 }
@@ -2221,6 +2230,7 @@ impl<'gc> MovieLoader<'gc> {
                             target_clip.object1_or_undef(),
                             status.into(),
                         ],
+                        false,
                         uc,
                     );
                 }
@@ -2295,6 +2305,7 @@ impl<'gc> MovieLoader<'gc> {
                             clip.object1_or_undef(),
                             error_message.into(),
                         ],
+                        false,
                         uc,
                     );
                 }

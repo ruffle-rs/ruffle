@@ -646,7 +646,14 @@ pub trait TInteractiveObject<'gc>:
                 istr!(context, "onKillFocus")
             };
 
-            Avm1::run_stack_frame_for_method(self_do, object, method_name, &[other], context);
+            Avm1::run_stack_frame_for_method(
+                self_do,
+                object,
+                method_name,
+                &[other],
+                false,
+                context,
+            );
         } else if let Some(object) = self_do.object2() {
             let mut activation = Avm2Activation::from_nothing(context);
             let event_name = if focused { "focusIn" } else { "focusOut" };
