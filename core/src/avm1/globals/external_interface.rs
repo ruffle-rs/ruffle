@@ -53,10 +53,15 @@ pub fn add_callback<'gc>(
     }
 
     let name = args.get(0).unwrap().coerce_to_string(activation)?;
-    let this = args.get(1).unwrap().to_owned();
+    let this = *args.get(1).unwrap();
+    // TODO: Find out whether Flash Player resolves a clip reference in `this`,
+    // and whether it accepts a clip as `method`.
+    let this = this
+        .as_object_resolving_clip(activation)
+        .map_or(this, Value::from);
     let method = args.get(2).unwrap();
 
-    if let Some(method) = method.as_object_ignoring_clip() {
+    if let Some(method) = method.as_object_resolving_clip(activation) {
         activation
             .context
             .external_interface

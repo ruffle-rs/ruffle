@@ -131,6 +131,7 @@ impl Value {
             Avm1Value::Bool(value) => value.into(),
             Avm1Value::Number(value) => value.into(),
             Avm1Value::String(value) => Value::String(value.to_string()),
+            // TODO: Find out what Flash Player sends for a clip reference.
             Avm1Value::MovieClip(_) => Value::Null,
             Avm1Value::Object(object) if object.is_native_array() => {
                 let length = object.length(activation)?;

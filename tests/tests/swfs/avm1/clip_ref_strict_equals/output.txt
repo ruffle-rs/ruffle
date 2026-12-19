@@ -1,0 +1,64 @@
+// Renamed clip
+r == b: true
+r === b: true
+r !== b: false
+same(r, b): true
+ident(r) === b: true
+r === r: true
+same(r, r): true
+s === b: true
+r === s: true
+same(r, s): true
+r === _level0.b: true
+r === "_level0.b": false
+switch (r): case s
+// Different clips
+r === c: false
+r == c: false
+same(r, c): false
+// this
+b.getThis() === r: true
+r === b.getThis(): true
+b.isThis(r): true
+b.isThis(s): true
+b.isThis(c): false
+this === _root: true
+this === _level0: true
+// Removed clip
+typeof d1: movieclip
+d1 == undefined: false
+d1 === undefined: false
+d1 == null: false
+d1 === null: false
+d1 == d1: true
+d1 === d1: true
+same(d1, d1): true
+d1 == d2: true
+d1 === d2: true
+same(d1, d2): true
+d1 == b: false
+d1 === b: false
+same(d1, b): false
+d1 === {}: false
+// Two removed clips
+d1 == e1: true
+d1 === e1: true
+same(d1, e1): true
+// Removed and recreated clip
+f1 == f2: true
+f1 === f2: true
+same(f1, f2): true
+f1 === f: true
+// Renamed clip and a new clip at its old path
+h1 == h2: false
+h1 === h2: false
+same(h1, h2): false
+h1 === h_moved: true
+h2 === h: true
+// Two clips with the same name
+g1._x: 1
+g2._x: 2
+g1 == g2: true
+g1 === g2: true
+same(g1, g2): true
+Done
