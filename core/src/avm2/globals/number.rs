@@ -6,6 +6,8 @@ use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2::{AvmString, Error};
+use crate::string::WString;
+use num_traits::ToPrimitive;
 use ruffle_macros::istr;
 
 pub fn number_constructor<'gc>(
@@ -141,34 +143,42 @@ pub fn print_with_radix<'gc>(
         }
     }
 
-    let mut digits = vec![];
-    let sign = number.signum();
+    let negative = number < 0.0;
     number = number.abs();
 
-    loop {
-        let digit = number % radix as f64;
-        number /= radix as f64;
-
-        const DIGIT_CHARS: [char; 36] = [
-            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g',
-            'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x',
-            'y', 'z',
-        ];
-
-        digits.push(*DIGIT_CHARS.get(digit as usize).unwrap());
-
-        if number < 1.0 {
-            break;
-        }
+    if number < 1.0 {
+        return Ok(istr!("0"));
     }
 
-    if sign < 0.0 {
-        digits.push('-');
+    // Like Flash Player, compute each digit with doubles and truncate it to a
+    // byte. Above 2^53 this gives digits outside the radix, and even
+    // characters that aren't digits.
+    // See https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/MathUtils.cpp#L815-L861
+    let radix = radix as f64;
+    let mut value = number.floor();
+    let mut digits = Vec::new();
+
+    while value != 0.0 {
+        let mut digit = value;
+        value = (value / radix).floor();
+        digit -= value * radix;
+
+        // The `(int32_t)` cast in avmplus gives `i32::MIN` for out-of-range
+        // values on x86.
+        let digit_int = digit.to_i32().unwrap_or(i32::MIN);
+
+        let offset = if digit < 10.0 { b'0' } else { b'a' - 10 };
+
+        digits.push((digit_int as u8).wrapping_add(offset));
     }
 
-    let formatted: String = digits.into_iter().rev().collect();
+    if negative {
+        digits.push(b'-');
+    }
 
-    Ok(AvmString::new_utf8(activation.gc(), formatted))
+    digits.reverse();
+
+    Ok(AvmString::new(activation.gc(), WString::from_buf(digits)))
 }
 
 /// Implements `Number.prototype.toString`
