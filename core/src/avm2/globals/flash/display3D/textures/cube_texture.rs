@@ -3,6 +3,7 @@ use ruffle_render::backend::Context3DTextureFormat;
 use crate::avm2::Activation;
 use crate::avm2::Error;
 use crate::avm2::Value;
+use crate::avm2::error::make_error_3694;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::flash::display3D::textures::atf_jpegxr::do_compressed_upload;
 use crate::avm2::parameters::ParametersExt;
@@ -95,9 +96,12 @@ pub fn upload_from_bitmap_data<'gc>(
             let side = args.get_u32(1);
             let mip_level = args.get_u32(2);
             if mip_level == 0 {
+                let Some(handle) = texture.handle() else {
+                    return Err(make_error_3694(activation));
+                };
                 texture.context3d().copy_bitmapdata_to_texture(
                     &source.sync(activation.context.renderer).borrow(),
-                    texture.handle(),
+                    handle,
                     // FIXME - is this right?
                     side,
                 );
