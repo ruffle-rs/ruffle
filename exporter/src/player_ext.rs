@@ -30,7 +30,7 @@ impl PlayerExporterExt for Arc<Mutex<Player>> {
     fn capture_audio(&self) -> Vec<f32> {
         let player = self.lock().unwrap();
         let audio = <dyn Any>::downcast_ref::<BufferAudioBackend>(player.audio()).unwrap();
-        audio.buffer.clone()
+        audio.buffer().to_vec()
     }
 
     fn header_frames(&self) -> u16 {
