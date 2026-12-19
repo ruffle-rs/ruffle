@@ -363,17 +363,7 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
                 image::RgbaImage::from_raw(bitmap.width(), bitmap.height(), bitmap.data().to_vec())
                     .expect("Width and height of bitmap must match bitmap data");
 
-            let ratio = bitmap.width() as f32 / bitmap.height() as f32;
-            let mut width = bitmap.width();
-            let mut height = bitmap.height();
-            if width > max_size {
-                width = max_size;
-                height = (max_size as f32 / ratio) as u32;
-            }
-            if height > max_size {
-                height = max_size;
-                width = (max_size as f32 * ratio) as u32;
-            }
+            let (width, height) = clamp_dimensions(bitmap.width(), bitmap.height(), max_size);
             let resized = image::imageops::resize(&image, width, height, FilterType::CatmullRom);
             *bitmap = Bitmap::new(width, height, BitmapFormat::Rgba, resized.into_raw());
             true
@@ -683,10 +673,24 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
 
         self.clamp_bitmap(&mut bitmap);
 
-        let extent = wgpu::Extent3d {
+        let mut extent = wgpu::Extent3d {
             width: bitmap.width(),
             height: bitmap.height(),
             depth_or_array_layers: 1,
+        };
+
+        // wgpu panics on a zero-sized texture, which would take the whole player down. A
+        // BitmapData can reach us with a zero side: a disposed bitmap has width and height 0,
+        // and a bitmap can be created empty. Returning an error is not enough here, because
+        // every caller in core unwraps it (`BitmapData::bitmap_handle`), so give the degenerate
+        // bitmap a single transparent pixel and let the player carry on.
+        let placeholder = [0u8; 4];
+        let data = if extent.width == 0 || extent.height == 0 {
+            extent.width = 1;
+            extent.height = 1;
+            &placeholder[..]
+        } else {
+            bitmap.data()
         };
 
         let texture_label = create_debug_label!("Bitmap");
@@ -714,7 +718,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                 origin: Default::default(),
                 aspect: wgpu::TextureAspect::All,
             },
-            bitmap.data(),
+            data,
             wgpu::TexelCopyBufferLayout {
                 offset: 0,
                 bytes_per_row: Some(4 * extent.width),
@@ -1333,5 +1337,92 @@ impl ActiveFrame {
         if self.draws_since_flush > Self::MAX_DRAWS_PER_FLUSH {
             self.submit_direct(descriptors);
         }
+    }
+}
+
+/// Fit a bitmap's dimensions inside `max_size`, preserving the aspect ratio.
+///
+/// Both results are at least 1. A very wide (or very tall) bitmap would
+/// otherwise round its short side down to zero, and wgpu rejects a texture
+/// with a zero dimension by panicking, which kills the whole player.
+fn clamp_dimensions(width: u32, height: u32, max_size: u32) -> (u32, u32) {
+    if width == 0 || height == 0 {
+        // A zero side is raised to 1, but the other side still has to fit: a bitmap of
+        // 0 x 1,076,669 would otherwise keep a height the device cannot allocate.
+        return (width.clamp(1, max_size), height.clamp(1, max_size));
+    }
+    if width <= max_size && height <= max_size {
+        return (width, height);
+    }
+
+    let ratio = width as f32 / height as f32;
+    let mut width = width;
+    let mut height = height;
+    if width > max_size {
+        width = max_size;
+        height = ((max_size as f32 / ratio) as u32).max(1);
+    }
+    if height > max_size {
+        height = max_size;
+        width = ((max_size as f32 * ratio) as u32).max(1);
+    }
+    (width, height)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::clamp_dimensions;
+
+    const MAX: u32 = 16384;
+
+    /// The exact shape that crashed the game client: a 1,076,669 x 22 bitmap. Before the fix the
+    /// width was clamped to MAX and the height rounded to 0, and creating a zero-height texture
+    /// panicked. Regression test for that case and its neighbours.
+    #[test]
+    fn huge_wide_bitmap_never_loses_its_second_dimension() {
+        assert_eq!(clamp_dimensions(1_076_669, 22, MAX), (MAX, 1));
+        assert_eq!(clamp_dimensions(22, 1_076_669, MAX), (1, MAX));
+        assert_eq!(clamp_dimensions(u32::MAX, 1, MAX), (MAX, 1));
+        assert_eq!(clamp_dimensions(1, u32::MAX, MAX), (1, MAX));
+    }
+
+    #[test]
+    fn zero_on_either_side_becomes_one() {
+        assert_eq!(clamp_dimensions(0, 0, MAX), (1, 1));
+        assert_eq!(clamp_dimensions(0, 600, MAX), (1, 600));
+        assert_eq!(clamp_dimensions(800, 0, MAX), (800, 1));
+        assert_eq!(clamp_dimensions(0, 1_076_669, MAX), (1, MAX));
+        assert_eq!(clamp_dimensions(1_076_669, 0, MAX), (MAX, 1));
+    }
+
+    #[test]
+    fn leaves_bitmaps_that_fit_alone() {
+        assert_eq!(clamp_dimensions(800, 600, MAX), (800, 600));
+        assert_eq!(clamp_dimensions(MAX, MAX, MAX), (MAX, MAX));
+    }
+
+    #[test]
+    fn shrinks_wide_bitmaps_preserving_ratio() {
+        assert_eq!(clamp_dimensions(40000, 20000, MAX), (MAX, MAX / 2));
+    }
+
+    #[test]
+    fn shrinks_tall_bitmaps_preserving_ratio() {
+        assert_eq!(clamp_dimensions(20000, 40000, MAX), (MAX / 2, MAX));
+    }
+
+    #[test]
+    fn never_produces_a_zero_dimension() {
+        // The shape that used to panic with "Dimension Y is zero": an
+        // extremely wide bitmap whose short side rounds down to nothing.
+        assert_eq!(clamp_dimensions(1_000_000, 30, MAX), (MAX, 1));
+        assert_eq!(clamp_dimensions(30, 1_000_000, MAX), (1, MAX));
+        assert_eq!(clamp_dimensions(u32::MAX, 1, MAX), (MAX, 1));
+        assert_eq!(clamp_dimensions(1, u32::MAX, MAX), (1, MAX));
+    }
+
+    #[test]
+    fn empty_bitmaps_stay_nonzero() {
+        assert_eq!(clamp_dimensions(0, 10, MAX), (1, 10));
     }
 }
