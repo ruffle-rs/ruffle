@@ -44,13 +44,13 @@ memmap2 = { workspace = true }
 os_info = { version = "3", default-features = false }
 rand = { workspace = true, default-features = true }
 rfd = { workspace = true }
-ruffle_common = { path = "../core/common" }
-ruffle_core = { path = "../core", features = ["audio", "clap", "mp3", "aac", "nellymoser", "default_compatibility_rules", "egui"] }
-ruffle_frontend_utils = { path = "../frontend-utils", features = ["cpal", "fs", "navigator"] }
-ruffle_render = { path = "../render", features = ["clap"] }
-ruffle_render_wgpu = { path = "../render/wgpu", features = ["clap"] }
-ruffle_video_external = { path = "../video/external", features = ["openh264"], optional = true }
-ruffle_video_software = { path = "../video/software", optional = true }
+ruffle_common = { workspace = true }
+ruffle_core = { workspace = true, features = ["audio", "clap", "mp3", "aac", "nellymoser", "default_compatibility_rules", "egui"] }
+ruffle_frontend_utils = { workspace = true, features = ["cpal", "fs", "navigator"] }
+ruffle_render = { workspace = true, features = ["clap"] }
+ruffle_render_wgpu = { workspace = true, features = ["clap"] }
+ruffle_video_external = { workspace = true, features = ["openh264"], optional = true }
+ruffle_video_software = { workspace = true, optional = true }
 sys-locale = "0.3.2"
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "fs"] }

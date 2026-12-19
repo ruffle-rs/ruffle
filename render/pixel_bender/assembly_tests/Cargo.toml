@@ -15,8 +15,8 @@ workspace = true
 anyhow = { workspace = true }
 clap = { workspace = true }
 libtest-mimic = { workspace = true }
-pixel_bender = { path = "..", features = ["assembly"]}
-ruffle_fs_tests_runner = { path = "../../../tests/fs-tests-runner" }
+pixel_bender = { workspace = true, features = ["assembly"] }
+ruffle_fs_tests_runner = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 toml = { workspace = true }
 vfs = { workspace = true }

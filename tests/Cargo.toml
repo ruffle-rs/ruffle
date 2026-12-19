@@ -14,9 +14,9 @@ workspace = true
 [dependencies]
 anyhow = { workspace = true }
 clap = { workspace = true }
-ruffle_core = { path = "../core" }
-ruffle_fs_tests_runner = { path = "fs-tests-runner" }
-ruffle_render_wgpu = { path = "../render/wgpu", optional = true }
+ruffle_core = { workspace = true }
+ruffle_fs_tests_runner = { workspace = true }
+ruffle_render_wgpu = { workspace = true, optional = true }
 ruffle_test_framework = { path = "framework", features = ["clap"] }
 serde = { workspace = true }
 temp-dir = "0.2.0"
@@ -27,7 +27,7 @@ env_logger = "0.11.10"
 futures = { workspace = true }
 image = { workspace = true, features = ["png"] }
 libtest-mimic = { workspace = true }
-ruffle_core = { path = "../core", features = ["timeline_debug", "avm2_debug", "audio", "mp3", "aac", "default_font"] }
+ruffle_core = { workspace = true, features = ["timeline_debug", "avm2_debug", "audio", "mp3", "aac", "default_font"] }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 

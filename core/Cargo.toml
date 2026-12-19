@@ -41,7 +41,7 @@ itertools = "0.15.0"
 linkme = { version = "0.3", optional = true }
 lzma-rs = { workspace = true, optional = true }
 memchr = "2.8.3"
-naga-agal = { path = "../render/naga-agal" }
+naga-agal = { workspace = true }
 nellymoser-rs = { git = "https://github.com/ruffle-rs/nellymoser", rev = "073eb48d907201f46dea0c8feb4e8d9a1d92208c", optional = true }
 num-bigint = "0.4"
 num-derive = { workspace = true }
@@ -52,17 +52,17 @@ quick-xml = { workspace = true }
 rand = { workspace = true, features = ["std", "sys_rng"] }
 realfft = "3.5.0"
 regress = { workspace = true }
-ruffle_common = { path = "common" }
-ruffle_macros = { path = "macros" }
-ruffle_render = { path = "../render", features = ["tessellator"] }
-ruffle_video = { path = "../video" }
-ruffle_wstr = { path = "../wstr" }
+ruffle_common = { workspace = true }
+ruffle_macros = { workspace = true }
+ruffle_render = { workspace = true, features = ["tessellator"] }
+ruffle_video = { workspace = true }
+ruffle_wstr = { workspace = true }
 scopeguard = "1.2.0"
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["preserve_order"] }
 slotmap = { workspace = true }
 smallvec = { workspace = true }
-swf = { path = "../swf" }
+swf = { workspace = true }
 symphonia = { version = "0.5.5", default-features = false, optional = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
@@ -76,7 +76,7 @@ web-time = "1.1.0"
 workspace = true
 
 [target.'cfg(target_family = "wasm")'.dependencies.wasm-bindgen-futures]
-version = "0.4.70"
+workspace = true
 
 [build-dependencies]
 build_playerglobal = { path = "build_playerglobal" }

@@ -14,10 +14,10 @@ workspace = true
 [dependencies]
 flate2 = { workspace = true }
 log = { workspace = true }
-ruffle_render = { path = "../../render" }
-ruffle_video = { path = ".." }
+ruffle_render = { workspace = true }
+ruffle_video = { workspace = true }
 slotmap = { workspace = true }
-swf = { path = "../../swf" }
+swf = { workspace = true }
 thiserror = { workspace = true }
 
 h263-rs = { git = "https://github.com/ruffle-rs/h263-rs", rev = "8215bc7a716f0aa7e0a9bbe97af76c97ac0bfb82", optional = true }

@@ -19,8 +19,8 @@ indicatif = { workspace = true }
 log = { workspace = true }
 path-slash = "0.2.1"
 rayon = { workspace = true }
-ruffle_core = { path = "../core" }
+ruffle_core = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 sha2 = { workspace = true }
-swf = { path = "../swf" }
+swf = { workspace = true }
 walkdir = { workspace = true }

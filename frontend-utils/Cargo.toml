@@ -26,9 +26,9 @@ reqwest = { workspace = true, features = [
     "http2",
     "system-proxy",
 ] }
-ruffle_common = { path = "../core/common" }
-ruffle_core = { path = "../core", default-features = false }
-ruffle_render = { path = "../render", default-features = false }
+ruffle_common = { workspace = true }
+ruffle_core = { workspace = true, default-features = false }
+ruffle_render = { workspace = true, default-features = false }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["net", "macros"], optional = true }
 toml_edit = { workspace = true, features = ["parse"] }

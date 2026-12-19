@@ -14,9 +14,9 @@ workspace = true
 [dependencies]
 js-sys = { workspace = true }
 log = { workspace = true }
-ruffle_render = { path = "..", features = ["web"] }
-ruffle_web_common = { path = "../../web/common" }
-swf = { path = "../../swf" }
+ruffle_render = { workspace = true, features = ["web"] }
+ruffle_web_common = { workspace = true }
+swf = { workspace = true }
 wasm-bindgen = { workspace = true }
 
 [dependencies.web-sys]

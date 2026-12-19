@@ -26,12 +26,12 @@ image = { workspace = true }
 indexmap = { workspace = true }
 lru = "0.18.2"
 naga = { workspace = true }
-naga-agal = { path = "../naga-agal" }
+naga-agal = { workspace = true }
 naga-pixelbender = { path = "../naga-pixelbender" }
 profiling = { version = "1.0", default-features = false, optional = true }
-ruffle_render = { path = "..", features = ["tessellator", "wgpu"] }
+ruffle_render = { workspace = true, features = ["tessellator", "wgpu"] }
 smallvec = { workspace = true }
-swf = { path = "../../swf" }
+swf = { workspace = true }
 tracing = { workspace = true }
 wgpu = { workspace = true, features = ["naga-ir"] }
 wgpu-profiler = { workspace = true }

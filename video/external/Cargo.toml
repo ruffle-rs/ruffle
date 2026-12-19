@@ -12,11 +12,11 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-ruffle_render = { path = "../../render" }
-ruffle_video = { path = ".." }
-ruffle_video_software = { path = "../software" }
+ruffle_render = { workspace = true }
+ruffle_video = { workspace = true }
+ruffle_video_software = { workspace = true }
 slotmap = { workspace = true }
-swf = { path = "../../swf" }
+swf = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 

@@ -14,7 +14,7 @@ workspace = true
 [dependencies]
 anyhow = { workspace = true }
 approx = { workspace = true }
-asc = { path = "../../tools/asc" }
+asc = { workspace = true }
 async-channel = { workspace = true }
 cfg-expr = "0.20.8"
 chrono = { workspace = true }
@@ -25,12 +25,12 @@ percent-encoding = { workspace = true }
 pretty_assertions = "1.4.1"
 rascal = { workspace = true }
 regex = { workspace = true }
-ruffle_core = { path = "../../core", features = ["timeline_debug", "avm2_debug", "audio", "mp3", "aac", "default_font", "serde"] }
+ruffle_core = { workspace = true, features = ["timeline_debug", "avm2_debug", "audio", "mp3", "aac", "default_font", "serde"] }
 ruffle_input_format = { path = "../input-format" }
-ruffle_render = { path = "../../render", features = ["serde"] }
-ruffle_socket_format = { path = "../socket-format" }
-ruffle_video_external = { path = "../../video/external", features = ["openh264"], optional = true }
-ruffle_video_software = { path = "../../video/software", optional = true }
+ruffle_render = { workspace = true, features = ["serde"] }
+ruffle_socket_format = { workspace = true }
+ruffle_video_external = { workspace = true, features = ["openh264"], optional = true }
+ruffle_video_software = { workspace = true, optional = true }
 serde = { workspace = true }
 sha2 = { workspace = true }
 swfasm = { workspace = true }
@@ -40,7 +40,7 @@ url = { workspace = true }
 vfs = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-ruffle_frontend_utils = { path = "../../frontend-utils", default-features = false, features = [
+ruffle_frontend_utils = { workspace = true, default-features = false, features = [
     "freetype",
 ], optional = true }
 

@@ -17,7 +17,7 @@ clap = { workspace = true }
 exporter = { path = ".." }
 image = { workspace = true }
 libtest-mimic = { workspace = true }
-ruffle_fs_tests_runner = { path = "../../tests/fs-tests-runner" }
+ruffle_fs_tests_runner = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 toml = { workspace = true }
 vfs = { workspace = true }

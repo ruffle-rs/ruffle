@@ -18,8 +18,8 @@ futures = { workspace = true }
 image = { workspace = true, features = ["png"] }
 indicatif = { workspace = true }
 rayon = { workspace = true }
-ruffle_core = { path = "../core", features = ["default_font"] }
-ruffle_render_wgpu = { path = "../render/wgpu", features = ["clap"] }
+ruffle_core = { workspace = true, features = ["default_font"] }
+ruffle_render_wgpu = { workspace = true, features = ["clap"] }
 walkdir = { workspace = true }
 
 [features]

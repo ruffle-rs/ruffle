@@ -57,6 +57,7 @@ version = "0.8.0"
 [workspace.dependencies]
 anyhow = "1.0"
 approx = "0.5.1"
+asc = { path = "tools/asc" }
 async-channel = "2.5.0"
 bitflags = "2.12.1"
 bitstream-io = "4.10.0"
@@ -89,9 +90,11 @@ log = "0.4"
 lzma-rs = "0.3.0"
 memmap2 = "0.9.10"
 naga = { version = "30.0.2", features = ["wgsl-out"] }
+naga-agal = { path = "render/naga-agal" }
 num-derive = "0.4.2"
 num-traits = "0.2.19"
 percent-encoding = "2.3.2"
+pixel_bender = { path = "render/pixel_bender" }
 png = "0.18.1"
 proc-macro2 = "1.0.106"
 quick-xml = "0.41.0"
@@ -103,11 +106,25 @@ regex = "1.12.3"
 regress = { git = "https://github.com/ruffle-rs/regras3", rev = "5ef4f51c97e1a8b36bf8877588edbe3ae64b50ec" }
 reqwest = { version = "0.13.5", default-features = false }
 rfd = { version = "0.18.0", default-features = false, features = ["wayland", "xdg-portal"] }
+ruffle_common = { path = "core/common" }
+ruffle_core = { path = "core" }
+ruffle_frontend_utils = { path = "frontend-utils" }
+ruffle_fs_tests_runner = { path = "tests/fs-tests-runner" }
+ruffle_macros = { path = "core/macros" }
+ruffle_render = { path = "render" }
+ruffle_render_wgpu = { path = "render/wgpu" }
+ruffle_socket_format = { path = "tests/socket-format" }
+ruffle_video = { path = "video" }
+ruffle_video_external = { path = "video/external" }
+ruffle_video_software = { path = "video/software" }
+ruffle_web_common = { path = "web/common" }
+ruffle_wstr = { path = "wstr" }
 serde = "1.0.228"
 serde_json = "1.0.150"
 sha2 = "0.11.3"
 slotmap = "1.1.1"
 smallvec = { version = "1.15.1", features = ["const_new", "union"] }
+swf = { path = "swf" }
 swfasm = "0.3.0"
 tempfile = "3.27.0"
 thiserror = "2.0.18"
@@ -122,6 +139,7 @@ vfs = "0.13.0"
 walkdir = "2.5.0"
 # Make sure to match wasm-bindgen-cli version to this everywhere.
 wasm-bindgen = "=0.2.127"
+wasm-bindgen-futures = "0.4.77"
 web-sys = "0.3.97"
 wgpu = "30.0.2"
 wgpu-profiler = "0.28.0"

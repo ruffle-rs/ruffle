@@ -14,4 +14,4 @@ workspace = true
 [dependencies]
 anyhow = { workspace = true }
 naga = { workspace = true, features = ["wgsl-in"] }
-ruffle_render = { path = "../" }
+ruffle_render = { workspace = true }

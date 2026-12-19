@@ -17,9 +17,9 @@ gc-arena = { workspace = true }
 hashbrown = { workspace = true }
 quick-xml = { workspace = true }
 regress = { workspace = true }
-ruffle_macros = { path = "../macros" }
-ruffle_wstr = { path = "../../wstr" }
-swf = { path = "../../swf" }
+ruffle_macros = { workspace = true }
+ruffle_wstr = { workspace = true }
+swf = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 url = { workspace = true }
