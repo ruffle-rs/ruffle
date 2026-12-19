@@ -1,0 +1,21 @@
+Swf(
+	version: 10,
+	stage: (width: 100, height: 100),
+	num_frames: 24,
+	tags: [
+		FileAttributes(),
+		DefineSound(
+			id: 1,
+			format: UncompressedLittleEndian,
+			rate: Khz5_5,
+			size: Bits8,
+			type: Mono,
+			sample_count: 5512,
+			data: File("sound.bin"),
+		),
+		StartSound(sound: 1),
+		ShowFrame,
+		End,
+	],
+)
+
