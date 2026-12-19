@@ -2100,6 +2100,63 @@ pub trait TDisplayObject<'gc>:
         self.base().scaling_grid.set(rect);
     }
 
+    /// The bounds a scaling grid has to lie inside: the object's own and its direct children's,
+    /// without strokes or text.
+    #[no_dynamic]
+    fn scale9_bounds(self) -> Rectangle<Twips> {
+        let own_bounds = |object: DisplayObject<'gc>| match object {
+            DisplayObject::EditText(_) | DisplayObject::Text(_) | DisplayObject::TextLine(_) => {
+                Rectangle::INVALID
+            }
+            // TODO: MorphShape bounds are untested here and need checking against Flash Player.
+            _ => object.self_bounds(BoundsMode::ScriptWithoutStrokes),
+        };
+        let ignores_matrix = |child: DisplayObject<'gc>| {
+            if child.base().has_matrix3d_stub() {
+                return true;
+            }
+            let made_by_code = !child.instantiated_by_timeline();
+            if child.as_bitmap().is_some() && made_by_code {
+                return false;
+            }
+            // A shape counts as part of its parent's movie, even when made by code.
+            let movie = match child {
+                DisplayObject::Graphic(_) => self.movie(),
+                _ => child.movie(),
+            };
+            movie.version() < 12
+        };
+
+        let mut bounds = own_bounds(self);
+
+        if let Some(container) = self.as_container() {
+            for child in container.iter_render_list() {
+                let mut child_bounds = own_bounds(child);
+                if !ignores_matrix(child) {
+                    child_bounds = child.base().matrix() * child_bounds;
+                }
+                bounds = bounds.union(&child_bounds);
+            }
+        }
+
+        // A button without a hit state has no bounds.
+        if let Some(button) = self.as_avm2_button()
+            && button.get_state_child(swf::ButtonState::HIT_TEST).is_some()
+        {
+            for state in [
+                swf::ButtonState::UP,
+                swf::ButtonState::OVER,
+                swf::ButtonState::DOWN,
+            ] {
+                if let Some(child) = button.get_state_child(state) {
+                    bounds = bounds.union(&own_bounds(child));
+                }
+            }
+        }
+
+        bounds
+    }
+
     #[no_dynamic]
     /// Whether this object has been removed. Only applies to AVM1.
     fn avm1_removed(self) -> bool {

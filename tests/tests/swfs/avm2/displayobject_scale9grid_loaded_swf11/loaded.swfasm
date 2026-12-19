@@ -1,0 +1,9 @@
+Swf(
+    version: 11,
+    stage: (x: 0, y: 0, width: 100, height: 100),
+    frame_rate: 24,
+    tags: [
+        FileAttributes(action_script_3: true),
+        ShowFrame,
+    ],
+)
