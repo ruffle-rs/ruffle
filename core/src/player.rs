@@ -2215,7 +2215,12 @@ impl Player {
                         ActivationIdentifier::root("[Construct]"),
                         action.clip,
                     );
-                    activation.set_unload_target(action.is_unload.then_some(action.clip));
+                    let previous_unload_target = action.is_unload.then(|| {
+                        activation
+                            .context
+                            .avm1
+                            .replace_unload_target(Some(action.clip))
+                    });
                     // TODO(moulins): should this use `Object::prototype`?
                     if let Ok(prototype) = constructor.get(istr!("prototype"), &mut activation)
                         && let Some(object) = action.clip.object1()
@@ -2235,6 +2240,12 @@ impl Player {
                         }
 
                         let _ = constructor.construct_on_existing(&mut activation, object, &[]);
+                    }
+                    if let Some(previous_unload_target) = previous_unload_target {
+                        activation
+                            .context
+                            .avm1
+                            .replace_unload_target(previous_unload_target);
                     }
                 }
                 // Run constructor events without changing the prototype.

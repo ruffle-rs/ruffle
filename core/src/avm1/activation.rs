@@ -211,10 +211,6 @@ pub struct Activation<'a, 'gc: 'a> {
     /// in the code it is (for example, a with{} block).
     pub id: ActivationIdentifier<'a>,
 
-    /// The display object whose AVM1 onUnload handler is currently executing.
-    /// Nested ActionScript activations inherit this target.
-    unload_target: Option<DisplayObject<'gc>>,
-
     #[cfg(feature = "tracy_avm")]
     _tracy_span: tracy_client::Span,
 }
@@ -227,17 +223,8 @@ impl<'gc> HasStringContext<'gc> for Activation<'_, 'gc> {
 }
 
 impl<'a, 'gc> Activation<'a, 'gc> {
-    pub(crate) fn unload_target(&self) -> Option<DisplayObject<'gc>> {
-        self.unload_target
-    }
-
     pub(crate) fn is_unload_target(&self, display_object: DisplayObject<'gc>) -> bool {
-        self.unload_target
-            .is_some_and(|target| DisplayObject::ptr_eq(target, display_object))
-    }
-
-    pub(crate) fn set_unload_target(&mut self, target: Option<DisplayObject<'gc>>) {
-        self.unload_target = target;
+        self.context.avm1.is_unload_target(display_object)
     }
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
@@ -353,7 +340,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             this,
             callee,
             local_registers,
-            unload_target: None,
         }
     }
 
@@ -386,7 +372,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             this: self.this,
             callee: self.callee,
             local_registers: self.local_registers,
-            unload_target: self.unload_target,
         }
     }
 
@@ -426,7 +411,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             callee: None,
             local_registers: &[],
             context,
-            unload_target: None,
         }
     }
 
@@ -478,7 +462,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         );
         let constant_pool = self.context.avm1.constant_pool();
         let child_name = self.id.child(name);
-        let unload_target = self.unload_target;
         let mut child_activation = Activation::from_action(
             self.context,
             child_name,
@@ -490,7 +473,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             None,
             &[],
         );
-        child_activation.set_unload_target(unload_target);
         child_activation.run_actions(code)
     }
 
@@ -517,7 +499,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             ),
         );
         let constant_pool = self.context.avm1.constant_pool();
-        let unload_target = self.unload_target;
         let mut activation = Activation::from_action(
             self.context,
             self.id.child(name),
@@ -529,7 +510,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             None,
             &[],
         );
-        activation.set_unload_target(unload_target);
         function(&mut activation)
     }
 
@@ -2371,7 +2351,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             && let Err(Error::ThrownValue(value)) = &result
         {
             self.context.avm1.truncate_stack(original_stack_size);
-            let unload_target = self.unload_target;
             let mut activation = Activation::from_action(
                 self.context,
                 self.id.child("[Catch]"),
@@ -2385,7 +2364,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             );
 
             activation.local_registers = self.local_registers;
-            activation.set_unload_target(unload_target);
 
             match catch_vars {
                 CatchVar::Var(name) => {
