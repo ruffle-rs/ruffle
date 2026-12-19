@@ -91,6 +91,8 @@ pub enum NativeObject<'gc> {
     Function(Gc<'gc, FunctionObject<'gc>>),
 
     MovieClip(MovieClip<'gc>),
+    /// A MovieClip whose script object is no longer a valid cached reference target.
+    InvalidMovieClipReferenceTarget(MovieClip<'gc>),
     Button(Avm1Button<'gc>),
     EditText(EditText<'gc>),
     Video(Video<'gc>),
@@ -159,7 +161,9 @@ impl<'gc> BoxedF64<'gc> {
 impl<'gc> NativeObject<'gc> {
     pub fn as_display_object(self) -> Option<DisplayObject<'gc>> {
         match self {
-            Self::MovieClip(dobj) => Some(DisplayObject::MovieClip(dobj)),
+            Self::MovieClip(dobj) | Self::InvalidMovieClipReferenceTarget(dobj) => {
+                Some(DisplayObject::MovieClip(dobj))
+            }
             Self::Button(dobj) => Some(DisplayObject::Avm1Button(dobj)),
             Self::EditText(dobj) => Some(DisplayObject::EditText(dobj)),
             Self::Video(dobj) => Some(DisplayObject::Video(dobj)),

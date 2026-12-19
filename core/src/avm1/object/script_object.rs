@@ -95,8 +95,6 @@ impl ObjectHandle {
 #[collect(no_drop)]
 struct ObjectData<'gc> {
     native: NativeObject<'gc>,
-    /// Whether a cached MovieClip reference may still resolve to this object.
-    valid_movie_clip_reference_target: bool,
     properties: PropertyMap<'gc, Property<'gc>>,
     interfaces: Option<Vec<Object<'gc>>>,
     watchers: PropertyMap<'gc, Watcher<'gc>>,
@@ -112,13 +110,16 @@ impl fmt::Debug for Object<'_> {
 
 impl<'gc> Object<'gc> {
     pub(crate) fn is_valid_movie_clip_reference_target(self) -> bool {
-        self.0.borrow().valid_movie_clip_reference_target
+        matches!(self.0.borrow().native, NativeObject::MovieClip(_))
     }
 
     /// Stop cached MovieClip references from using replaced script state,
     /// even if another object keeps that state alive.
     pub(crate) fn invalidate_movie_clip_reference_target(self, mc: &Mutation<'gc>) {
-        self.0.borrow_mut(mc).valid_movie_clip_reference_target = false;
+        let mut data = self.0.borrow_mut(mc);
+        if let NativeObject::MovieClip(movie_clip) = data.native {
+            data.native = NativeObject::InvalidMovieClipReferenceTarget(movie_clip);
+        }
     }
 
     pub fn as_weak(self) -> ObjectWeak<'gc> {
@@ -146,7 +147,6 @@ impl<'gc> Object<'gc> {
             context.gc(),
             RefLock::new(ObjectData {
                 native,
-                valid_movie_clip_reference_target: true,
                 properties: PropertyMap::new(),
                 interfaces: None,
                 watchers: PropertyMap::new(),
@@ -169,7 +169,6 @@ impl<'gc> Object<'gc> {
             gc_context,
             RefLock::new(ObjectData {
                 native: NativeObject::None,
-                valid_movie_clip_reference_target: true,
                 properties: PropertyMap::new(),
                 interfaces: None,
                 watchers: PropertyMap::new(),
@@ -925,6 +924,9 @@ impl<'gc> Object<'gc> {
         match self.0.borrow().native {
             // TODO(moulins): can `super` point to another `super`?
             NativeObject::Super(zuper) => zuper.this().native(),
+            NativeObject::InvalidMovieClipReferenceTarget(movie_clip) => {
+                NativeObject::MovieClip(movie_clip)
+            }
             native => native,
         }
     }
@@ -943,6 +945,12 @@ impl<'gc> Object<'gc> {
             NativeObject::None => {
                 self.0.borrow_mut(mc).native = native;
                 true
+            }
+            // An invalidated MovieClip is still the same native type.
+            NativeObject::InvalidMovieClipReferenceTarget(_)
+                if matches!(native, NativeObject::MovieClip(_)) =>
+            {
+                false
             }
             // Trying to construct the same object twice (e.g. with `super()`) does nothing.
             _ if mem::discriminant(&old_native) == mem::discriminant(&native) => false,
