@@ -1,5 +1,9 @@
 [
   { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "KeyDown", "key": "ArrowLeft" },
+  { "type": "KeyDown", "key": "Space" },
+  { "type": "KeyDown", "key": "LeftShift" },
+  { "type": "KeyDown", "key": "LeftControl" },
   { "type": "Wait" },
   { "type": "FocusLost" },
   { "type": "Wait" },
