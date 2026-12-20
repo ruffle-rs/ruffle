@@ -1130,7 +1130,7 @@ fn winding_number_curve(
     winding
 }
 
-const COEFFICIENT_EPSILON: f64 = 0.0000001;
+const COEFFICIENT_EPSILON: f64 = 0.000_000_1;
 
 /// Returns the roots of the quadratic ax^2 + bx + c = 0.
 /// The roots may not be unique. NAN is returned for invalid roots. The first root will be where

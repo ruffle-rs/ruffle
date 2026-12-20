@@ -8,6 +8,7 @@
 #[allow(nonstandard_style)]
 #[allow(dead_code)]
 #[allow(unsafe_op_in_unsafe_fn)]
+#[allow(clippy::unreadable_literal)]
 mod openh264_sys;
 
 #[cfg(feature = "openh264")]

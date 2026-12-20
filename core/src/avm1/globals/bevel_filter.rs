@@ -119,7 +119,7 @@ impl Default for BevelFilterData {
     fn default() -> Self {
         Self {
             distance: Cell::new(4.0),
-            angle: Cell::new(0.785398163), // ~45 degrees
+            angle: Cell::new(0.785_398_163), // ~45 degrees
             highlight: Cell::new(Color::WHITE),
             shadow: Cell::new(Color::BLACK),
             quality: Cell::new(1),

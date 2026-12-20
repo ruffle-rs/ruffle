@@ -646,7 +646,7 @@ fn f64_to_string<'gc>(activation: &mut Activation<'_, 'gc>, mut n: f64) -> AvmSt
         istr!("-Infinity")
     } else if n == 0.0 {
         istr!("0")
-    } else if n >= -2147483648.0 && n <= 2147483647.0 && n.fract() == 0.0 {
+    } else if n >= -2_147_483_648.0 && n <= 2_147_483_647.0 && n.fract() == 0.0 {
         // Fast path for integers.
         let n = n as i32;
 
@@ -679,14 +679,14 @@ fn f64_to_string<'gc>(activation: &mut Activation<'_, 'gc>, mut n: f64) -> AvmSt
 
         if exp_base2 == -EXPONENT_BIAS {
             // Subnormal float; scale back into normal range and retry getting the exponent.
-            const NORMAL_SCALE: f64 = 1.801439850948198e16; // 2^54
+            const NORMAL_SCALE: f64 = 1.801_439_850_948_198e16; // 2^54
             let n = n * NORMAL_SCALE;
             exp_base2 =
                 ((n.to_bits() >> MANTISSA_BITS) & EXPONENT_MASK) as i32 - EXPONENT_BIAS - 54;
         }
 
         // Convert to base-10 exponent.
-        const LOG10_2: f64 = 0.301029995663981; // log_10(2) value (less precise than Rust's f64::LOG10_2).
+        const LOG10_2: f64 = 0.301_029_995_663_981; // log_10(2) value (less precise than Rust's f64::LOG10_2).
         let mut exp = f64::round(f64::from(exp_base2) * LOG10_2) as i32;
 
         // Shift the decimal value so that it's in the range of [0.0, 10.0).

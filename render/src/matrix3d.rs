@@ -134,7 +134,7 @@ impl Matrix3D {
 
     pub fn invert(&self) -> Option<Self> {
         let d = self.determinant();
-        let invertible = d.abs() > 0.00000000001;
+        let invertible = d.abs() > 0.000_000_000_01;
 
         if !invertible {
             return None;

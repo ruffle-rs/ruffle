@@ -1010,11 +1010,11 @@ mod tests {
         assert_eq!(round_to_i32(f32::NAN), 0);
         assert_eq!(round_to_i32(f32::INFINITY), 0);
         assert_eq!(round_to_i32(f32::NEG_INFINITY), 0);
-        assert_eq!(round_to_i32(-2147483520f32), -2147483520);
-        assert_eq!(round_to_i32(-2147483648f32), i32::MIN);
-        assert_eq!(round_to_i32(-2147483904f32), i32::MIN);
-        assert_eq!(round_to_i32(2147483520f32), 2147483520);
-        assert_eq!(round_to_i32(2147483648f32), i32::MIN);
-        assert_eq!(round_to_i32(2147483904f32), i32::MIN);
+        assert_eq!(round_to_i32(-2_147_483_520_f32), -2_147_483_520);
+        assert_eq!(round_to_i32(-2_147_483_648_f32), i32::MIN);
+        assert_eq!(round_to_i32(-2_147_483_904_f32), i32::MIN);
+        assert_eq!(round_to_i32(2_147_483_520_f32), 2_147_483_520);
+        assert_eq!(round_to_i32(2_147_483_648_f32), i32::MIN);
+        assert_eq!(round_to_i32(2_147_483_904_f32), i32::MIN);
     }
 }

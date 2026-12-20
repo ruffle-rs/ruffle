@@ -150,6 +150,7 @@ manual_string_new = "warn"
 # add a comment explaining why.
 trivially_copy_pass_by_ref = "deny"
 uninlined_format_args = "warn"
+unreadable_literal = "warn"
 unused_async = "deny"
 used_underscore_binding = "deny"
 used_underscore_items = "deny"

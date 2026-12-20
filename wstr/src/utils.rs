@@ -207,7 +207,7 @@ impl Iterator for DecodeAvmUtf8<'_> {
                     Some(first as u32)
                 } else {
                     self.index += mb_count as usize;
-                    debug_assert!(ch <= 0x10FFFF);
+                    debug_assert!(ch <= 0x0010_FFFF);
                     Some(ch)
                 }
             }

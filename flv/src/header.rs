@@ -30,7 +30,7 @@ impl Header {
 
         let ret = (|| {
             let signature = reader.read_u24()?;
-            if signature != 0x464C56 {
+            if signature != 0x0046_4C56 {
                 return Err(Error::WrongMagic);
             }
 
@@ -73,7 +73,7 @@ mod tests {
             Ok(Header {
                 version: 1,
                 type_flags: TypeFlags::HAS_AUDIO | TypeFlags::HAS_VIDEO,
-                data_offset: 0x12345678
+                data_offset: 0x1234_5678
             })
         );
     }

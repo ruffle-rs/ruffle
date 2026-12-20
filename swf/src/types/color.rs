@@ -31,14 +31,14 @@ impl Debug for Color {
 impl Color {
     pub const TRANSPARENT: Self = Self::from_rgb(0, 0);
     pub const BLACK: Self = Self::from_rgb(0, 255);
-    pub const GRAY: Self = Self::from_rgb(0x555555, 255);
-    pub const WHITE: Self = Self::from_rgb(0xFFFFFF, 255);
-    pub const RED: Self = Self::from_rgb(0xFF0000, 255);
-    pub const GREEN: Self = Self::from_rgb(0x00FF00, 255);
-    pub const BLUE: Self = Self::from_rgb(0x0000FF, 255);
-    pub const YELLOW: Self = Self::from_rgb(0xFFFF00, 255);
-    pub const CYAN: Self = Self::from_rgb(0x00FFFF, 255);
-    pub const MAGENTA: Self = Self::from_rgb(0xFF00FF, 255);
+    pub const GRAY: Self = Self::from_rgb(0x0055_5555, 255);
+    pub const WHITE: Self = Self::from_rgb(0x00FF_FFFF, 255);
+    pub const RED: Self = Self::from_rgb(0x00FF_0000, 255);
+    pub const GREEN: Self = Self::from_rgb(0x0000_FF00, 255);
+    pub const BLUE: Self = Self::from_rgb(0x0000_00FF, 255);
+    pub const YELLOW: Self = Self::from_rgb(0x00FF_FF00, 255);
+    pub const CYAN: Self = Self::from_rgb(0x0000_FFFF, 255);
+    pub const MAGENTA: Self = Self::from_rgb(0x00FF_00FF, 255);
 
     /// Creates a `Color` from a 32-bit `rgb` value and an `alpha` value.
     ///

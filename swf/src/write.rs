@@ -263,10 +263,10 @@ impl<W: Write> Writer<W> {
 
     fn write_encoded_u32(&mut self, mut n: u32) -> Result<()> {
         loop {
-            let mut byte = (n & 0b01111111) as u8;
+            let mut byte = (n & 0b0111_1111) as u8;
             n >>= 7;
             if n != 0 {
-                byte |= 0b10000000;
+                byte |= 0b1000_0000;
             }
             self.write_u8(byte)?;
             if n == 0 {
@@ -1451,7 +1451,7 @@ impl<W: Write> Writer<W> {
             writer.write_u8(num_advance_bits as u8)?;
 
             for record in &text.records {
-                let flags = 0b10000000
+                let flags = 0b1000_0000
                     | if record.font_id.is_some() { 0b1000 } else { 0 }
                     | if record.color.is_some() { 0b100 } else { 0 }
                     | if record.y_offset.is_some() { 0b10 } else { 0 }
@@ -1591,11 +1591,11 @@ impl<W: Write> Writer<W> {
         let length = u32::try_from(length)
             .map_err(|_| Error::invalid_data("Tag length doesn't fit in 32 bits"))?;
         let mut tag_code_and_length = tag_code << 6;
-        if length < 0b111111 {
+        if length < 0b11_1111 {
             tag_code_and_length |= length as u16;
             self.write_u16(tag_code_and_length)?;
         } else {
-            tag_code_and_length |= 0b111111;
+            tag_code_and_length |= 0b11_1111;
             self.write_u16(tag_code_and_length)?;
             self.write_u32(length)?;
         }
@@ -1691,8 +1691,14 @@ mod tests {
         assert_eq!(
             buf,
             [
-                0b00000000, 0b00000000, 0b00000000, 0b00000001, 0b10000000, 0b00000110, 0b01000000,
-                0b11101011
+                0b0000_0000,
+                0b0000_0000,
+                0b0000_0000,
+                0b0000_0001,
+                0b1000_0000,
+                0b0000_0110,
+                0b0100_0000,
+                0b1110_1011
             ]
         );
     }
@@ -1712,7 +1718,7 @@ mod tests {
         assert_eq!(write_to_buf(2), [2]);
         assert_eq!(write_to_buf(129), [0b1_0000001, 0b0_0000001]);
         assert_eq!(
-            write_to_buf(0b1100111_0000001_0000001),
+            write_to_buf(0b1_1001_1100_0000_1000_0001),
             [0b1_0000001, 0b1_0000001, 0b0_1100111]
         );
         assert_eq!(
@@ -1741,7 +1747,7 @@ mod tests {
                 bits.write_bit(*b).unwrap();
             }
         }
-        assert_eq!(buf, [0b01010101, 0b00100101]);
+        assert_eq!(buf, [0b0101_0101, 0b0010_0101]);
     }
 
     #[test]
@@ -1756,7 +1762,7 @@ mod tests {
                 bits.write_ubits_ct::<NUM_BITS>(*n).unwrap();
             }
         }
-        assert_eq!(buf, [0b01010101, 0b00100101]);
+        assert_eq!(buf, [0b0101_0101, 0b0010_0101]);
     }
 
     #[test]
@@ -1771,7 +1777,7 @@ mod tests {
                 bits.write_ubits(num_bits, *n).unwrap();
             }
         }
-        assert_eq!(buf, [0b01010101, 0b00100101]);
+        assert_eq!(buf, [0b0101_0101, 0b0010_0101]);
     }
 
     #[test]
@@ -1786,7 +1792,7 @@ mod tests {
                 bits.write_sbits(num_bits, *n).unwrap();
             }
         }
-        assert_eq!(buf, [0b01010101, 0b00100101]);
+        assert_eq!(buf, [0b0101_0101, 0b0010_0101]);
     }
 
     #[test]
@@ -1805,9 +1811,9 @@ mod tests {
             buf,
             [
                 0b01_000000,
-                0b00000000,
+                0b0000_0000,
                 0b00_11_0000,
-                0b00000000,
+                0b0000_0000,
                 0b0000_0000
             ]
         );
@@ -2287,7 +2293,7 @@ mod tests {
     fn write_tag_without_end() {
         let mut buf = Vec::new();
         super::write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
-        assert_eq!(buf, [0b01_000000, 0b00000000]);
+        assert_eq!(buf, [0b01_000000, 0b0000_0000]);
 
         let mut buf = Vec::new();
         super::write_tag(&Tag::End, 1, &mut buf).unwrap();
@@ -2336,7 +2342,7 @@ mod tests {
             data: &[0; 100],
         };
         super::write_tag(&tag, 1, &mut buf).unwrap();
-        let mut expected = vec![0b00_111111, 0b10000000, 100, 0, 0, 0];
+        let mut expected = vec![0b00_111111, 0b1000_0000, 100, 0, 0, 0];
         expected.extend_from_slice(&[0; 100]);
         assert_eq!(buf, expected);
     }
@@ -2356,8 +2362,8 @@ mod tests {
         .unwrap();
         super::write_tag(&Tag::End, 1, &mut buf).unwrap();
 
-        let mut expected = vec![0b01_000000, 0b00000000];
-        expected.extend_from_slice(&[0b00_111111, 0b10000000, 100, 0, 0, 0]);
+        let mut expected = vec![0b01_000000, 0b0000_0000];
+        expected.extend_from_slice(&[0b00_111111, 0b1000_0000, 100, 0, 0, 0]);
         expected.extend_from_slice(&[0; 100]);
         expected.extend_from_slice(&[0, 0]);
         assert_eq!(buf, expected);
@@ -2426,7 +2432,7 @@ mod tests {
                 let mut writer = Writer::new(&mut buf, 1);
                 writer.write_tag_list(&[Tag::ShowFrame]).unwrap();
             }
-            assert_eq!(buf, [0b01_000000, 0b00000000, 0, 0]);
+            assert_eq!(buf, [0b01_000000, 0b0000_0000, 0, 0]);
         }
         {
             let mut buf = Vec::new();
@@ -2442,9 +2448,9 @@ mod tests {
                     ])
                     .unwrap();
             }
-            let mut expected = vec![0b00_111111, 0b10000000, 100, 0, 0, 0];
+            let mut expected = vec![0b00_111111, 0b1000_0000, 100, 0, 0, 0];
             expected.extend_from_slice(&[0; 100]);
-            expected.extend_from_slice(&[0b01_000000, 0b00000000, 0, 0]);
+            expected.extend_from_slice(&[0b01_000000, 0b0000_0000, 0, 0]);
             assert_eq!(buf, expected);
         }
     }
@@ -3205,7 +3211,7 @@ mod tests {
             buf,
             [
                 0b10_001101,
-                0b00010110, // DefineBitsJPEG4, 13 bytes
+                0b0001_0110, // DefineBitsJPEG4, 13 bytes
                 1,
                 0, // ID
                 3,

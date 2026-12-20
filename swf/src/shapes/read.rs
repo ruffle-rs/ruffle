@@ -825,7 +825,7 @@ pub mod tests {
         // DefineShape1 and 2 read RGB colors.
         let line_style = LineStyle::new()
             .with_width(Twips::ZERO)
-            .with_color(Color::from_rgba(0xffff0000));
+            .with_color(Color::from_rgba(0xffff_0000));
         assert_eq!(
             reader(&[0, 0, 255, 0, 0]).read_line_style(2).unwrap(),
             line_style

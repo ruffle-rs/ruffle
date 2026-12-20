@@ -1207,8 +1207,8 @@ impl<'gc> EditText<'gc> {
         let color = match (context.player_runtime, self.has_focus()) {
             (PlayerRuntime::FlashPlayer, true) => Color::BLACK,
             (PlayerRuntime::FlashPlayer, false) => Color::GRAY,
-            (PlayerRuntime::AIR, true) => Color::from_rgb(0xB5D5FF, 255),
-            (PlayerRuntime::AIR, false) => Color::from_rgb(0xD4D4D4, 255),
+            (PlayerRuntime::AIR, true) => Color::from_rgb(0x00B5_D5FF, 255),
+            (PlayerRuntime::AIR, false) => Color::from_rgb(0x00D4_D4D4, 255),
         };
 
         let transform = context.transform_stack.transform();
@@ -1601,7 +1601,7 @@ impl<'gc> EditText<'gc> {
     ) -> bool {
         // derived experimentally. Not exact: overflows somewhere above 767100486418432.9
         // Checked in SWF 6, AVM1. Same in AVM2.
-        const SCROLL_OVERFLOW_LIMIT: f64 = 767100486418433.0;
+        const SCROLL_OVERFLOW_LIMIT: f64 = 767_100_486_418_433.0;
         let scroll_lines = if scroll.is_nan() || scroll < 0.0 || scroll >= SCROLL_OVERFLOW_LIMIT {
             1
         } else {

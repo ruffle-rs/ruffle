@@ -471,7 +471,7 @@ fn f64_to_string_finite_nonzero(n: f64) -> String {
         ("", n)
     };
 
-    if n >= 0.000001 && n < 1e+21 {
+    if n >= 0.000_001 && n < 1e+21 {
         // No exponent.
         return format!("{sign}{n}");
     }
@@ -485,7 +485,7 @@ fn f64_to_string_finite_nonzero(n: f64) -> String {
     let exp: i32 = exp.parse().unwrap();
 
     if exp > 0 {
-        if [0x7fe0000000000000u64, 0x7fd0000000000000u64].contains(&n.to_bits()) {
+        if [0x7fe0_0000_0000_0000_u64, 0x7fd0_0000_0000_0000_u64].contains(&n.to_bits()) {
             // These two values look like a weird bug in Flash,
             // values around them are fine.
             return format!("{sign}1e+308");

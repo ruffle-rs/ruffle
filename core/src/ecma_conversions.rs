@@ -82,7 +82,7 @@ mod test {
         assert_eq!(f64_to_wrapping_u16(123.1), 123);
         assert_eq!(f64_to_wrapping_u16(66535.9), 999);
         assert_eq!(f64_to_wrapping_u16(-9980.7), 55556);
-        assert_eq!(f64_to_wrapping_u16(-196608.0), 0);
+        assert_eq!(f64_to_wrapping_u16(-196_608.0), 0);
         assert_eq!(f64_to_wrapping_u16(f64::NAN), 0);
         assert_eq!(f64_to_wrapping_u16(f64::INFINITY), 0);
         assert_eq!(f64_to_wrapping_u16(f64::NEG_INFINITY), 0);
@@ -98,7 +98,7 @@ mod test {
         assert_eq!(f64_to_wrapping_i16(32768.9), -32768);
         assert_eq!(f64_to_wrapping_i16(-32769.9), 32767);
         assert_eq!(f64_to_wrapping_i16(-33268.1), 32268);
-        assert_eq!(f64_to_wrapping_i16(-196608.0), 0);
+        assert_eq!(f64_to_wrapping_i16(-196_608.0), 0);
         assert_eq!(f64_to_wrapping_i16(f64::NAN), 0);
         assert_eq!(f64_to_wrapping_i16(f64::INFINITY), 0);
         assert_eq!(f64_to_wrapping_i16(f64::NEG_INFINITY), 0);
@@ -109,11 +109,11 @@ mod test {
         use super::f64_to_wrapping_u32;
         assert_eq!(f64_to_wrapping_u32(0.0), 0);
         assert_eq!(f64_to_wrapping_u32(1.0), 1);
-        assert_eq!(f64_to_wrapping_u32(-1.0), 4294967295);
+        assert_eq!(f64_to_wrapping_u32(-1.0), 4_294_967_295);
         assert_eq!(f64_to_wrapping_u32(123.1), 123);
-        assert_eq!(f64_to_wrapping_u32(4294968295.9), 999);
-        assert_eq!(f64_to_wrapping_u32(-4289411740.3), 5555556);
-        assert_eq!(f64_to_wrapping_u32(-12884901888.0), 0);
+        assert_eq!(f64_to_wrapping_u32(4_294_968_295.9), 999);
+        assert_eq!(f64_to_wrapping_u32(-4_289_411_740.3), 5_555_556);
+        assert_eq!(f64_to_wrapping_u32(-12_884_901_888.0), 0);
         assert_eq!(f64_to_wrapping_u32(f64::NAN), 0);
         assert_eq!(f64_to_wrapping_u32(f64::INFINITY), 0);
         assert_eq!(f64_to_wrapping_u32(f64::NEG_INFINITY), 0);
@@ -126,10 +126,10 @@ mod test {
         assert_eq!(f64_to_wrapping_i32(1.0), 1);
         assert_eq!(f64_to_wrapping_i32(-1.0), -1);
         assert_eq!(f64_to_wrapping_i32(123.1), 123);
-        assert_eq!(f64_to_wrapping_i32(4294968295.9), 999);
-        assert_eq!(f64_to_wrapping_i32(2147484648.3), -2147482648);
-        assert_eq!(f64_to_wrapping_i32(-8589934591.2), 1);
-        assert_eq!(f64_to_wrapping_i32(4294966896.1), -400);
+        assert_eq!(f64_to_wrapping_i32(4_294_968_295.9), 999);
+        assert_eq!(f64_to_wrapping_i32(2_147_484_648.3), -2_147_482_648);
+        assert_eq!(f64_to_wrapping_i32(-8_589_934_591.2), 1);
+        assert_eq!(f64_to_wrapping_i32(4_294_966_896.1), -400);
         assert_eq!(f64_to_wrapping_i32(f64::NAN), 0);
         assert_eq!(f64_to_wrapping_i32(f64::INFINITY), 0);
         assert_eq!(f64_to_wrapping_i32(f64::NEG_INFINITY), 0);
@@ -160,9 +160,9 @@ mod test {
         assert_eq!(round_to_even(f64::NAN), i32::MIN);
         assert_eq!(round_to_even(f64::INFINITY), i32::MIN);
         assert_eq!(round_to_even(f64::NEG_INFINITY), i32::MIN);
-        assert_eq!(round_to_even(-2147483648f64), i32::MIN);
-        assert_eq!(round_to_even(-2247483648f64), i32::MIN);
-        assert_eq!(round_to_even(2147483647f64), i32::MAX);
-        assert_eq!(round_to_even(2247483647f64), i32::MIN);
+        assert_eq!(round_to_even(-2_147_483_648_f64), i32::MIN);
+        assert_eq!(round_to_even(-2_247_483_648_f64), i32::MIN);
+        assert_eq!(round_to_even(2_147_483_647_f64), i32::MAX);
+        assert_eq!(round_to_even(2_247_483_647_f64), i32::MIN);
     }
 }

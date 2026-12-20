@@ -82,7 +82,7 @@ impl Default for GradientFilterData {
     fn default() -> Self {
         Self {
             distance: Cell::new(4.0),
-            angle: Cell::new(0.785398163), // ~45 degrees
+            angle: Cell::new(0.785_398_163), // ~45 degrees
             colors: Default::default(),
             num_colors: Cell::new(0),
             blur_x: Cell::new(4.0),

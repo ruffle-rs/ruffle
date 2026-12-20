@@ -1310,7 +1310,7 @@ fn threshold<'gc>(
     let colour = args.get_u32(activation, 5)?;
     let mask = args
         .try_get_u32(activation, 6, UndefinedAs::Some)?
-        .unwrap_or(0xFFFFFFFF);
+        .unwrap_or(0xFFFF_FFFF);
     let copy_source = args.get_bool(activation, 7);
 
     let modified_count = operations::threshold(

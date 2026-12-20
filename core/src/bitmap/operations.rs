@@ -456,13 +456,13 @@ pub fn copy_channel<'gc>(
 
             let result_color: u32 = match dest_channel {
                 // red
-                1 => (original_color & 0xFF00FFFF) | (source_part << 16),
+                1 => (original_color & 0xFF00_FFFF) | (source_part << 16),
                 // green
-                2 => (original_color & 0xFFFF00FF) | (source_part << 8),
+                2 => (original_color & 0xFFFF_00FF) | (source_part << 8),
                 // blue
-                4 => (original_color & 0xFFFFFF00) | source_part,
+                4 => (original_color & 0xFFFF_FF00) | source_part,
                 // alpha
-                8 => (original_color & 0x00FFFFFF) | (source_part << 24),
+                8 => (original_color & 0x00FF_FFFF) | (source_part << 24),
                 _ => original_color,
             };
 
@@ -927,7 +927,7 @@ pub fn color_bounds_rect(
     // For transparent ones, we kinda get this for free. If they specified alpha, they need to add alpha to the mask.
     // If they didn't specify alpha, it'll premult down to 0, and match everything (in FP too)
     if !target.transparency() {
-        mask |= 0xFF000000;
+        mask |= 0xFF00_0000;
     }
     color = Color::bgra_u32(color)
         .to_premultiplied_alpha(target.transparency())

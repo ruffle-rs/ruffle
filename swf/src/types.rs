@@ -1137,7 +1137,7 @@ bitflags! {
         const OUT_DOWN_TO_IDLE      = 1 << 6;
         const IDLE_TO_OVER_DOWN     = 1 << 7;
         const OVER_DOWN_TO_IDLE     = 1 << 8;
-        const KEY_PRESS             = 0b1111111 << 9;
+        const KEY_PRESS             = 0b111_1111 << 9;
     }
 }
 

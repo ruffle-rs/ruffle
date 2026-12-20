@@ -1470,10 +1470,10 @@ fn get_bounds<'gc>(
                 && target_bounds == Rectangle::default()
             {
                 Rectangle {
-                    x_min: Twips::new(0x8000000),
-                    x_max: Twips::new(0x8000000),
-                    y_min: Twips::new(0x8000000),
-                    y_max: Twips::new(0x8000000),
+                    x_min: Twips::new(0x0800_0000),
+                    x_max: Twips::new(0x0800_0000),
+                    y_min: Twips::new(0x0800_0000),
+                    y_max: Twips::new(0x0800_0000),
                 }
             } else {
                 target_bounds

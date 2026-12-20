@@ -162,7 +162,7 @@ impl BitmapCache {
         }
         let acceptable_size = if swf_version > 9 {
             let total = actual_width * actual_height;
-            actual_width < 8191 && actual_height < 8191 && total < 16777215
+            actual_width < 8191 && actual_height < 8191 && total < 16_777_215
         } else {
             actual_width < 2880 && actual_height < 2880
         };
