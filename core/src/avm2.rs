@@ -28,6 +28,7 @@ use fnv::FnvHashMap;
 use gc_arena::lock::GcRefLock;
 use gc_arena::{Collect, Gc, Mutation};
 use ruffle_wstr::WStr;
+use smallvec::SmallVec;
 use swf::DoAbc2Flag;
 use swf::avm2::read::Reader;
 use swf::error::AbcParseError;
@@ -408,6 +409,26 @@ impl<'gc> Avm2<'gc> {
         bucket.push(object.downgrade());
     }
 
+    /// Remove an object from the broadcast list.
+    ///
+    /// Call this once the object has no event handlers left for that event, so
+    /// that if it registers again it is broadcast to after the objects that
+    /// registered in the meantime, as in Flash Player. Unregistering for a
+    /// non-broadcast event, or an object that isn't in the list, does nothing.
+    pub fn unregister_broadcast_listener(
+        context: &mut UpdateContext<'gc>,
+        object: Object<'gc>,
+        event_name: AvmString<'gc>,
+    ) {
+        if !BROADCAST_WHITELIST.iter().any(|x| *x == &event_name) {
+            return;
+        }
+
+        if let Some(bucket) = context.avm2.broadcast_list.get_mut(&event_name) {
+            bucket.retain(|entry| !std::ptr::eq(entry.as_ptr(), object.as_ptr()));
+        }
+    }
+
     /// Applies pending worker state changes and dispatches their
     /// `workerState` events. Workers queued by those event handlers are left
     /// for the next call.
@@ -439,23 +460,16 @@ impl<'gc> Avm2<'gc> {
             return;
         }
 
-        let el_length = context
-            .avm2
-            .broadcast_list
-            .entry(event_name)
-            .or_default()
-            .len();
+        // Iterate over a snapshot of the list, since handlers may add or
+        // remove broadcast listeners. Objects added during the broadcast don't
+        // receive this event, and objects removed during it have no listeners
+        // left to call. Most lists are short, so the snapshot usually stays
+        // on the stack.
+        let objects: SmallVec<[WeakObject<'gc>; 16]> =
+            SmallVec::from_slice(context.avm2.broadcast_list.entry(event_name).or_default());
 
-        for i in 0..el_length {
-            let object = context
-                .avm2
-                .broadcast_list
-                .get(&event_name)
-                .unwrap()
-                .get(i)
-                .copied();
-
-            if let Some(object) = object.and_then(|obj| obj.upgrade(context.gc()))
+        for object in objects {
+            if let Some(object) = object.upgrade(context.gc())
                 && object.is_of_type(on_type.inner_class_definition())
             {
                 let mut activation = Activation::from_nothing(context);
