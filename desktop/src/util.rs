@@ -317,11 +317,9 @@ fn map_logical_key(event: &KeyEvent) -> LogicalKey {
 
 fn alpha_to_logical(ch: &str) -> LogicalKey {
     // TODO What if we get multiple chars?
-    if let Some(ch) = ch.chars().last() {
-        LogicalKey::Character(ch)
-    } else {
-        LogicalKey::Unknown
-    }
+    ch.chars()
+        .last()
+        .map_or(LogicalKey::Unknown, LogicalKey::Character)
 }
 
 fn map_key_location(event: &KeyEvent) -> KeyLocation {

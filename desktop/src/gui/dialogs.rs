@@ -234,33 +234,30 @@ impl Dialogs {
     }
 
     fn show_preferences_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.preferences_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .preferences_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.preferences_dialog = None;
         }
     }
 
     fn show_bookmarks_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.bookmarks_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .bookmarks_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.bookmarks_dialog = None;
         }
     }
 
     fn show_bookmark_add_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.bookmark_add_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .bookmark_add_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.bookmark_add_dialog = None;
         }
@@ -288,22 +285,20 @@ impl Dialogs {
     }
 
     fn show_open_url_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.open_url_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .open_url_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.open_url_dialog = None;
         }
     }
 
     fn show_message_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.message_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .message_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.message_dialog = None;
         }
@@ -314,11 +309,10 @@ impl Dialogs {
         locale: &LanguageIdentifier,
         egui_ctx: &egui::Context,
     ) {
-        let keep_open = if let Some(dialog) = &mut self.network_access_dialog_queue.front_mut() {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .network_access_dialog_queue
+            .front_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.network_access_dialog_queue.pop_front();
         }
@@ -329,11 +323,10 @@ impl Dialogs {
         locale: &LanguageIdentifier,
         egui_ctx: &egui::Context,
     ) {
-        let keep_open = if let Some(dialog) = &mut self.filesystem_access_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .filesystem_access_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.filesystem_access_dialog = None;
         }
@@ -347,22 +340,20 @@ impl Dialogs {
     }
 
     fn show_export_bundle_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.export_bundle_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .export_bundle_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.export_bundle_dialog = None;
         }
     }
 
     fn show_pick_path_dialog(&mut self, locale: &LanguageIdentifier, egui_ctx: &egui::Context) {
-        let keep_open = if let Some(dialog) = &mut self.pick_path_dialog {
-            dialog.show(locale, egui_ctx)
-        } else {
-            true
-        };
+        let keep_open = self
+            .pick_path_dialog
+            .as_mut()
+            .is_none_or(|dialog| dialog.show(locale, egui_ctx));
         if !keep_open {
             self.pick_path_dialog = None;
         }

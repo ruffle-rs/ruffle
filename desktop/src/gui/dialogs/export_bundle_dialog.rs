@@ -44,11 +44,10 @@ impl LocalFileToExport {
     }
 
     fn to_displayed_path(path: &Path, base: Option<&Path>) -> String {
-        let relative_path = if let Some(base) = base {
-            path.strip_prefix(base).ok().unwrap_or(path)
-        } else {
-            path.file_name().map(Path::new).unwrap_or(path)
-        };
+        let relative_path = base.map_or_else(
+            || path.file_name().map(Path::new).unwrap_or(path),
+            |base| path.strip_prefix(base).ok().unwrap_or(path),
+        );
 
         relative_path.to_string_lossy().to_string()
     }

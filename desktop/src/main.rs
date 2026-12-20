@@ -1,4 +1,5 @@
 #![deny(clippy::unwrap_used)]
+#![warn(clippy::option_if_let_else)]
 // By default, Windows creates an additional console window for our program.
 //
 //

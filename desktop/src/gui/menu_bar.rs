@@ -387,11 +387,9 @@ impl MenuBar {
                     }
                 });
 
-                let original_letterbox = if let Some(player) = player {
-                    player.letterbox() == Letterbox::On
-                } else {
-                    false
-                };
+                let original_letterbox = player
+                    .as_mut()
+                    .is_some_and(|player| player.letterbox() == Letterbox::On);
                 let mut letterbox = original_letterbox;
                 ui.checkbox(&mut letterbox, text(locale, "letterbox"));
                 if let Some(player) = player

@@ -451,14 +451,12 @@ impl GuiController {
             player.render();
         }
 
-        let movie_view = if let Some(player) = player.as_deref_mut() {
+        let movie_view = player.as_deref_mut().map(|player| {
             let renderer =
                 <dyn Any>::downcast_ref::<WgpuRenderBackend<MovieView>>(player.renderer_mut())
                     .expect("Renderer must be correct type");
-            Some(renderer.target())
-        } else {
-            None
-        };
+            renderer.target()
+        });
 
         {
             let surface_view = surface_texture.texture.create_view(&Default::default());

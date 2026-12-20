@@ -17,11 +17,10 @@ impl PathOrUrlFieldValue {
     fn new(value: ContentDescriptor) -> Self {
         let url = &value.url;
         Self {
-            representation: if let Some(path) = url.to_local_file_path() {
-                path.to_string_lossy().to_string()
-            } else {
-                url.to_string()
-            },
+            representation: url.to_local_file_path().map_or_else(
+                || url.to_string(),
+                |path| path.to_string_lossy().to_string(),
+            ),
             content_descriptor: Some(value),
         }
     }
@@ -55,11 +54,10 @@ impl PathOrUrlFieldValue {
     }
 
     fn path_to_representation(path: &Path) -> String {
-        if let Some(name) = path.file_name() {
-            name.to_string_lossy().into_owned()
-        } else {
-            path.to_string_lossy().into_owned()
-        }
+        path.file_name().map_or_else(
+            || path.to_string_lossy().into_owned(),
+            |name| name.to_string_lossy().into_owned(),
+        )
     }
 }
 

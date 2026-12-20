@@ -492,16 +492,13 @@ impl PlayerController {
     }
 
     pub fn get(&self) -> Option<MutexGuard<'_, Player>> {
-        match &self.player {
-            None => None,
-            // We don't want to return None when the lock fails to grab as that's a fatal error, not a lack of player
-            Some(player) => Some(
-                player
-                    .player
-                    .try_lock()
-                    .expect("Player lock must be available"),
-            ),
-        }
+        // We don't want to return None when the lock fails to grab as that's a fatal error, not a lack of player
+        self.player.as_ref().map(|player| {
+            player
+                .player
+                .try_lock()
+                .expect("Player lock must be available")
+        })
     }
 
     pub fn handle_event(&self, event: PlayerEvent) -> bool {
