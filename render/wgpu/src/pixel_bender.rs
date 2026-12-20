@@ -268,7 +268,7 @@ impl PixelBenderWgpuShader {
 /// texture. We handle this by manually inserting padding to keep the pixels
 /// at the correct positions. This isn't ideal, but allows us to keep the naga code generation
 /// simple.
-pub(super) fn temporary_texture_format_for_channels(channels: u32) -> wgpu::TextureFormat {
+pub fn temporary_texture_format_for_channels(channels: u32) -> wgpu::TextureFormat {
     match channels {
         1 => wgpu::TextureFormat::R32Float,
         2 => wgpu::TextureFormat::Rg32Float,
@@ -350,7 +350,7 @@ pub enum ShaderMode {
 }
 
 #[expect(clippy::too_many_arguments)]
-pub(super) fn run_pixelbender_shader_impl(
+pub fn run_pixelbender_shader_impl(
     descriptors: &Descriptors,
     shader: PixelBenderShaderHandle,
     mode: ShaderMode,

@@ -11,7 +11,7 @@ const RETESSELLATION_SCALE_THRESHOLD_INVERSE: f32 = 1.0 / RETESSELLATION_SCALE_T
 const RETESSELLATION_CACHE_SIZE: usize = 4;
 
 #[derive(Clone, Debug)]
-pub(crate) struct TessellationCache {
+pub struct TessellationCache {
     entries: [Option<(f32, ShapeHandle)>; RETESSELLATION_CACHE_SIZE],
     len: usize,
 }

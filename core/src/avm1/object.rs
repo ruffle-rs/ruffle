@@ -43,7 +43,7 @@ pub mod super_object;
 pub use script_object::{Object, ObjectHandle, ObjectWeak};
 
 /// Parse a canonical nonnegative AVM1 array index.
-pub(crate) fn parse_canonical_array_index(name: &WStr) -> Option<i32> {
+pub fn parse_canonical_array_index(name: &WStr) -> Option<i32> {
     let Ok(index) = name.parse::<i32>() else {
         return None;
     };

@@ -42,7 +42,7 @@ struct TextureBindingData {
     sampler_global_var: Handle<Expression>,
 }
 
-pub(crate) struct NagaBuilder<'a> {
+pub struct NagaBuilder<'a> {
     pub(crate) module: Module,
     pub(crate) func: Function,
 

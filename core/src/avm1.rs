@@ -16,7 +16,7 @@ mod clamp;
 mod error;
 mod flv;
 mod fscommand;
-pub(crate) mod globals;
+pub mod globals;
 mod object;
 mod object_reference;
 mod parameters;

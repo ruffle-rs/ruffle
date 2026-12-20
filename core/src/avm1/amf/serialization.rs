@@ -43,7 +43,7 @@ fn object_class_name<'gc>(
 
 /// Serialize one value, retaining XML attribute conversion errors so the
 /// caller can queue the completed message or request before propagating them.
-pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
+pub fn serialize_with_context_and_deferred_errors<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
     serialization_context: SerializationContext,
@@ -69,7 +69,7 @@ pub(crate) fn serialize_with_context_and_deferred_errors<'gc>(
 
 /// Serialize all LocalConnection arguments with one AMF0 reference table.
 /// Flash writes the arguments last-to-first and shares references between them.
-pub(crate) fn serialize_arguments_with_shared_references<'gc>(
+pub fn serialize_arguments_with_shared_references<'gc>(
     activation: &mut Activation<'_, 'gc>,
     values: &[Value<'gc>],
     serialization_context: SerializationContext,
@@ -217,7 +217,7 @@ fn array_element_for_serialization<'gc>(
 ///
 /// The context determines both array representation and XML reference handling.
 #[derive(Clone, Copy)]
-pub(crate) enum SerializationContext {
+pub enum SerializationContext {
     /// SharedObject LSO serialization.
     SharedObject,
     /// LocalConnection message serialization.
@@ -513,7 +513,7 @@ fn write_value<'gc>(
 }
 
 /// Serialize the enumerable properties of a SharedObject.data object.
-pub(crate) fn serialize_shared_object_properties<'gc>(
+pub fn serialize_shared_object_properties<'gc>(
     activation: &mut Activation<'_, 'gc>,
     obj: Object<'gc>,
     writer: &mut dyn ObjWriter<'_>,

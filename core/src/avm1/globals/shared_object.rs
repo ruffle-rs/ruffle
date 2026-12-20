@@ -297,7 +297,7 @@ fn connect<'gc>(
     Ok(Value::Undefined)
 }
 
-pub(crate) fn flush<'gc>(
+pub fn flush<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Object<'gc>,
     _args: &[Value<'gc>],

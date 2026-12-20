@@ -15,7 +15,7 @@ pub(super) const MAX_AMF0_REFERENCES: usize = u16::MAX as usize + 1;
 
 /// Tracks ordinary AMF0 reference values and LocalConnection XML wire slots.
 #[derive(Default)]
-pub(crate) struct Amf0ReferenceCache<'gc> {
+pub struct Amf0ReferenceCache<'gc> {
     pub(super) values: Vec<Value<'gc>>,
     /// LocalConnection-specific slots that aren't represented by the ordinary receive cache.
     local_connection: LocalConnectionReferenceState<'gc>,
@@ -109,7 +109,7 @@ impl<'gc> Amf0ReferenceCache<'gc> {
 
 /// Selects the Flash-specific behavior used when deserializing an AMF0 value.
 #[derive(Clone, Copy)]
-pub(crate) enum DeserializationContext {
+pub enum DeserializationContext {
     /// NetConnection remoting: XML values participate in the reference table.
     NetConnection,
     /// LocalConnection: Date references create distinct instances. XML wire
@@ -120,7 +120,7 @@ pub(crate) enum DeserializationContext {
 }
 
 /// Deserialize an AMF0 value using the transport's reference-table semantics.
-pub(crate) fn deserialize_value<'gc>(
+pub fn deserialize_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
     val: &AmfValue,
     reference_cache: &mut Amf0ReferenceCache<'gc>,

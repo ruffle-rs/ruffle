@@ -159,7 +159,7 @@ mod renderer {
         .map(|(adapter, device, queue)| (instance, adapter, device, queue))
     }
 
-    pub(super) fn build_wgpu_descriptors() -> Option<Arc<Descriptors>> {
+    pub fn build_wgpu_descriptors() -> Option<Arc<Descriptors>> {
         let (instance, adapter, device, queue) = create_wgpu_device()?;
 
         Some(Arc::new(Descriptors::new(instance, adapter, device, queue)))

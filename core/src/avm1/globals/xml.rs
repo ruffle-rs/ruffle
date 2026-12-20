@@ -328,7 +328,7 @@ pub fn create_class<'gc>(
 }
 
 /// Instantiate an AMF0 XML value without invoking the script-visible constructor.
-pub(crate) fn from_amf0<'gc>(activation: &mut Activation<'_, 'gc>, content: &str) -> Value<'gc> {
+pub fn from_amf0<'gc>(activation: &mut Activation<'_, 'gc>, content: &str) -> Value<'gc> {
     // Flash uses the current XML prototype, but bypasses a monkey-patched
     // constructor (and any accessor installed on the constructor's prototype).
     let resolved_prototype = activation.resolve_prototype([istr!("XML")]);

@@ -362,7 +362,7 @@ fn construct_amf0_date<'gc>(
 /// SharedObject resolves the global Date binding once before deserializing its
 /// contents. Script-defined constructors cause the SharedObject load to fail
 /// before deserialization; missing and non-callable bindings produce undefined.
-pub(crate) fn from_amf0_with_native_constructor<'gc>(
+pub fn from_amf0_with_native_constructor<'gc>(
     activation: &mut Activation<'_, 'gc>,
     constructor: Option<Object<'gc>>,
     time: f64,
@@ -375,7 +375,7 @@ pub(crate) fn from_amf0_with_native_constructor<'gc>(
 }
 
 /// A script-defined Date construction deferred until after the receiving callback.
-pub(crate) struct DeferredDateConstruction<'gc> {
+pub struct DeferredDateConstruction<'gc> {
     constructor: Object<'gc>,
     object: Object<'gc>,
 }
@@ -391,7 +391,7 @@ impl<'gc> DeferredDateConstruction<'gc> {
 }
 
 /// Create a Date value from AMF0, deferring a script-defined constructor until after the callback.
-pub(crate) fn from_deferred_amf0<'gc>(
+pub fn from_deferred_amf0<'gc>(
     activation: &mut Activation<'_, 'gc>,
     time: f64,
     deferred_dates: &mut Vec<DeferredDateConstruction<'gc>>,

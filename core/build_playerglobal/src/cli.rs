@@ -1,12 +1,12 @@
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-pub(crate) struct Cli {
+pub struct Cli {
     #[clap(subcommand)]
     pub command: Commands,
 }
 
 #[derive(Subcommand)]
-pub(crate) enum Commands {
+pub enum Commands {
     Compile { out_dir: String },
 }
