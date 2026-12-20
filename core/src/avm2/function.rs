@@ -299,7 +299,7 @@ pub fn exec<'gc>(
                 let span = tracy_client::Client::running()
                     .expect("tracy_client should be running")
                     .span_alloc(None, &name.to_utf8_lossy(), "rust", 0, 0);
-                span.emit_color(0x2c4980);
+                span.emit_color(0x002c_4980);
                 span
             };
 
@@ -351,7 +351,7 @@ pub fn exec<'gc>(
                     line!(),
                     0,
                 );
-                span.emit_color(0x425fa1);
+                span.emit_color(0x0042_5fa1);
                 span
             };
 

@@ -721,10 +721,10 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         matrix: Matrix {
                             tx: Twips::from_pixels(40.0),
                             ty: Twips::from_pixels(40.0),
-                            a: Fixed16::from_f32(0.024429321),
-                            d: Fixed16::from_f32(0.024429321),
-                            b: Fixed16::from_f32(0.024429321),
-                            c: Fixed16::from_f32(-0.024429321),
+                            a: Fixed16::from_f32(0.024_429_321),
+                            d: Fixed16::from_f32(0.024_429_321),
+                            b: Fixed16::from_f32(0.024_429_321),
+                            c: Fixed16::from_f32(-0.024_429_321),
                         },
                         spread: GradientSpread::Pad,
                         interpolation: GradientInterpolation::Rgb,
@@ -752,7 +752,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::from_pixels(10.0))
-                            .with_color(Color::from_rgba(0xff00ff00)),
+                            .with_color(Color::from_rgba(0xff00_ff00)),
                     ],
                     shape: vec![
                         ShapeRecord::StyleChange(Box::new(StyleChangeData {
@@ -812,8 +812,8 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         matrix: Matrix {
                             tx: Twips::from_pixels(48.4),
                             ty: Twips::from_pixels(34.65),
-                            a: Fixed16::from_f32(0.0058898926),
-                            d: Fixed16::from_f32(0.030914307),
+                            a: Fixed16::from_f32(0.005_889_892_6),
+                            d: Fixed16::from_f32(0.030_914_307),
                             b: Fixed16::from_f32(0.0),
                             c: Fixed16::from_f32(0.0),
                         },
@@ -843,7 +843,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::from_pixels(2.0))
-                            .with_color(Color::from_rgba(0xffffff00)),
+                            .with_color(Color::from_rgba(0xffff_ff00)),
                     ],
                     shape: vec![
                         ShapeRecord::StyleChange(Box::new(StyleChangeData {
@@ -913,8 +913,8 @@ pub fn tag_tests() -> Vec<TagTestData> {
                             matrix: Matrix {
                                 tx: Twips::from_pixels(116.05),
                                 ty: Twips::from_pixels(135.05),
-                                a: Fixed16::from_f32(0.11468506),
-                                d: Fixed16::from_f32(0.18927002),
+                                a: Fixed16::from_f32(0.114_685_06),
+                                d: Fixed16::from_f32(0.189_270_02),
                                 b: Fixed16::ZERO,
                                 c: Fixed16::ZERO,
                             },
@@ -950,12 +950,12 @@ pub fn tag_tests() -> Vec<TagTestData> {
                                 },
                             ],
                         },
-                        focal_point: Fixed8::from_f64(0.97265625),
+                        focal_point: Fixed8::from_f64(0.972_656_25),
                     }],
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::from_pixels(10.0))
-                            .with_color(Color::from_rgba(0xff00ff00)),
+                            .with_color(Color::from_rgba(0xff00_ff00)),
                     ],
                     shape: vec![
                         ShapeRecord::StyleChange(Box::new(StyleChangeData {
@@ -1016,10 +1016,10 @@ pub fn tag_tests() -> Vec<TagTestData> {
                             matrix: Matrix {
                                 tx: Twips::from_pixels(164.0),
                                 ty: Twips::from_pixels(150.05),
-                                a: Fixed16::from_f32(0.036087036),
-                                d: Fixed16::from_f32(0.041992188),
-                                b: Fixed16::from_f32(0.1347351),
-                                c: Fixed16::from_f32(-0.15675354),
+                                a: Fixed16::from_f32(0.036_087_036),
+                                d: Fixed16::from_f32(0.041_992_188),
+                                b: Fixed16::from_f32(0.134_735_1),
+                                c: Fixed16::from_f32(-0.156_753_54),
                             },
                             spread: GradientSpread::Pad,
                             interpolation: GradientInterpolation::Rgb,
@@ -1053,12 +1053,12 @@ pub fn tag_tests() -> Vec<TagTestData> {
                                 },
                             ],
                         },
-                        focal_point: Fixed8::from_f64(-0.9921875),
+                        focal_point: Fixed8::from_f64(-0.992_187_5),
                     }],
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::from_pixels(2.0))
-                            .with_color(Color::from_rgba(0xffffff00)),
+                            .with_color(Color::from_rgba(0xffff_ff00)),
                     ],
                     shape: vec![
                         ShapeRecord::StyleChange(Box::new(StyleChangeData {
@@ -1127,8 +1127,8 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         matrix: Matrix {
                             tx: Twips::from_pixels(100.00),
                             ty: Twips::from_pixels(100.00),
-                            a: Fixed16::from_f32(0.1725769),
-                            d: Fixed16::from_f32(0.1725769),
+                            a: Fixed16::from_f32(0.172_576_9),
+                            d: Fixed16::from_f32(0.172_576_9),
                             b: Fixed16::ZERO,
                             c: Fixed16::ZERO,
                         },
@@ -1158,7 +1158,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::ZERO)
-                            .with_color(Color::from_rgba(0x00000000)),
+                            .with_color(Color::from_rgba(0x0000_0000)),
                     ],
                     shape: vec![
                         ShapeRecord::StyleChange(Box::new(StyleChangeData {
@@ -1199,10 +1199,10 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         matrix: Matrix {
                             tx: Twips::from_pixels(100.00),
                             ty: Twips::from_pixels(100.00),
-                            a: Fixed16::from_f32(0.000015258789),
-                            d: Fixed16::from_f32(0.000015258789),
-                            b: Fixed16::from_f32(0.084503174),
-                            c: Fixed16::from_f32(-0.084503174),
+                            a: Fixed16::from_f32(0.000_015_258_789),
+                            d: Fixed16::from_f32(0.000_015_258_789),
+                            b: Fixed16::from_f32(0.084_503_174),
+                            c: Fixed16::from_f32(-0.084_503_174),
                         },
                         spread: GradientSpread::Reflect,
                         interpolation: GradientInterpolation::LinearRgb,
@@ -1230,7 +1230,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                     line_styles: vec![
                         LineStyle::new()
                             .with_width(Twips::ZERO)
-                            .with_color(Color::from_rgba(0x00000000)),
+                            .with_color(Color::from_rgba(0x0000_0000)),
                     ],
                     shape: vec![
                         ShapeRecord::StraightEdge {
@@ -1384,8 +1384,8 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         matrix: Matrix {
                             tx: Twips::from_pixels(24.95),
                             ty: Twips::from_pixels(24.95),
-                            a: Fixed16::from_f32(0.030731201),
-                            d: Fixed16::from_f32(0.030731201),
+                            a: Fixed16::from_f32(0.030_731_201),
+                            d: Fixed16::from_f32(0.030_731_201),
                             b: Fixed16::ZERO,
                             c: Fixed16::ZERO,
                         },
@@ -1489,10 +1489,10 @@ pub fn tag_tests() -> Vec<TagTestData> {
                                 matrix: Matrix {
                                     tx: Twips::from_pixels(49.55),
                                     ty: Twips::from_pixels(46.55),
-                                    a: Fixed16::from_f32(0.06199646),
+                                    a: Fixed16::from_f32(0.061_996_46),
                                     b: Fixed16::ZERO,
                                     c: Fixed16::ZERO,
-                                    d: Fixed16::from_f32(0.06199646),
+                                    d: Fixed16::from_f32(0.061_996_46),
                                 },
                                 spread: GradientSpread::Pad,
                                 interpolation: GradientInterpolation::LinearRgb,
@@ -1517,7 +1517,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                                     },
                                 ],
                             },
-                            focal_point: Fixed8::from_f64(0.56640625),
+                            focal_point: Fixed8::from_f64(0.566_406_25),
                         },
                     ],
                     line_styles: vec![
@@ -1541,8 +1541,8 @@ pub fn tag_tests() -> Vec<TagTestData> {
                                 matrix: Matrix {
                                     tx: Twips::from_pixels(50.0),
                                     ty: Twips::from_pixels(50.0),
-                                    a: Fixed16::from_f32(0.07324219),
-                                    d: Fixed16::from_f32(0.07324219),
+                                    a: Fixed16::from_f32(0.073_242_19),
+                                    d: Fixed16::from_f32(0.073_242_19),
                                     b: Fixed16::ZERO,
                                     c: Fixed16::ZERO,
                                 },
@@ -1761,17 +1761,17 @@ pub fn tag_tests() -> Vec<TagTestData> {
         (
             5,
             Tag::EnableDebugger("pw".into()),
-            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+            vec![0b10_000011, 0b0000_1110, b'p', b'w', 0],
         ),
         (
             6,
             Tag::EnableDebugger("pw".into()),
-            vec![0b10_000011, 0b00001110, b'p', b'w', 0],
+            vec![0b10_000011, 0b0000_1110, b'p', b'w', 0],
         ),
         (
             5,
             Tag::EnableDebugger2("pw".into()),
-            vec![0b00_000101, 0b00010000, 0, 0, b'p', b'w', 0],
+            vec![0b00_000101, 0b0001_0000, 0, 0, b'p', b'w', 0],
         ),
         (
             6,
@@ -1817,7 +1817,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
         (
             8,
             Tag::FileAttributes(FileAttributes::USE_GPU | FileAttributes::IS_ACTION_SCRIPT_3),
-            vec![0b01_000100, 0b00010001, 0b00101000, 0, 0, 0],
+            vec![0b01_000100, 0b0001_0001, 0b0010_1000, 0, 0, 0],
         ),
         (
             3,
@@ -2256,7 +2256,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         ],
                         blur_x: Fixed16::from_f32(5.0),
                         blur_y: Fixed16::from_f32(5.0),
-                        angle: Fixed16::from_f64(0.7853851318359375),
+                        angle: Fixed16::from_f64(0.785_385_131_835_937_5),
                         distance: Fixed16::from_f32(5.0),
                         strength: Fixed8::ONE,
                         flags: GradientFilterFlags::INNER_SHADOW
@@ -2287,9 +2287,9 @@ pub fn tag_tests() -> Vec<TagTestData> {
                         ],
                         blur_x: Fixed16::from_f32(30.0),
                         blur_y: Fixed16::from_f32(30.0),
-                        angle: Fixed16::from_f64(0.174530029296875),
+                        angle: Fixed16::from_f64(0.174_530_029_296_875),
                         distance: Fixed16::from_f32(5.0),
-                        strength: Fixed8::from_f64(0.19921875),
+                        strength: Fixed8::from_f64(0.199_218_75),
                         flags: GradientFilterFlags::COMPOSITE_SOURCE
                             | GradientFilterFlags::ON_TOP
                             | GradientFilterFlags::from_passes(1),
@@ -2389,7 +2389,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 b: 255,
                 a: 255,
             }),
-            vec![0b01_000011, 0b00000010, 64, 150, 255],
+            vec![0b01_000011, 0b0000_0010, 64, 150, 255],
         ),
         (
             7,
@@ -2489,7 +2489,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 tag_code: 512,
                 data: &[],
             },
-            vec![0b00_000000, 0b10000000],
+            vec![0b00_000000, 0b1000_0000],
         ),
         (
             1,
@@ -2497,7 +2497,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
                 tag_code: 513,
                 data: &[1, 2],
             },
-            vec![0b01_000010, 0b10000000, 1, 2],
+            vec![0b01_000010, 0b1000_0000, 1, 2],
         ),
         (
             1,
@@ -2507,7 +2507,7 @@ pub fn tag_tests() -> Vec<TagTestData> {
             },
             vec![
                 0b01_111111,
-                0b10000000,
+                0b1000_0000,
                 64,
                 0,
                 0,

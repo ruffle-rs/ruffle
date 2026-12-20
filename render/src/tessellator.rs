@@ -20,7 +20,7 @@ pub struct ShapeTessellator {
     is_stroke: bool,
 }
 
-const TESSELLATION_EPSILON: f32 = 0.0000001;
+const TESSELLATION_EPSILON: f32 = 0.000_000_1;
 
 impl ShapeTessellator {
     pub fn new() -> Self {

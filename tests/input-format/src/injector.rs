@@ -14,9 +14,9 @@ bitflags! {
     /// button being held or released.
     #[derive(Clone, Copy)]
     pub struct MouseButtons: u8 {
-        const LEFT = 0b00000001;
-        const MIDDLE = 0b00000010;
-        const RIGHT = 0b00000100;
+        const LEFT = 0b0000_0001;
+        const MIDDLE = 0b0000_0010;
+        const RIGHT = 0b0000_0100;
     }
 }
 

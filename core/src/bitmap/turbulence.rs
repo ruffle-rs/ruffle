@@ -15,9 +15,9 @@ See [Park & Miller], CACM vol. 31 no. 10 p. 1195, Oct. 1988
 To test: the algorithm should produce the result 1043618065
 as the 10,000th generated number if the original seed is 1.
 */
-const RAND_M: i64 = 2147483647; // 2**31 - 1
+const RAND_M: i64 = 2_147_483_647; // 2**31 - 1
 const RAND_A: i64 = 16807; // 7**5; primitive root of m
-const RAND_Q: i64 = 127773; // m / a
+const RAND_Q: i64 = 127_773; // m / a
 const RAND_R: i64 = 2836; // m % a
 fn setup_seed(mut seed: i64) -> i64 {
     if seed <= 0 {

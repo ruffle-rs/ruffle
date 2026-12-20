@@ -321,7 +321,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             let span = tracy_client::Client::running()
                 .expect("tracy_client should be running")
                 .span_alloc(None, id.name, base_clip.movie().url(), 0, 0);
-            span.emit_color(0x49802c);
+            span.emit_color(0x0049_802c);
             span
         };
         Self {
@@ -353,7 +353,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             let span = tracy_client::Client::running()
                 .expect("tracy_client should be running")
                 .span_alloc(None, name, self.base_clip.movie().url(), 0, 0);
-            span.emit_color(0x49802c);
+            span.emit_color(0x0049_802c);
             span
         };
         Activation {
@@ -392,7 +392,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             let span = tracy_client::Client::running()
                 .expect("tracy_client should be running")
                 .span_alloc(None, id.name, "rust", 0, 0);
-            span.emit_color(0x49802c);
+            span.emit_color(0x0049_802c);
             span
         };
         Self {

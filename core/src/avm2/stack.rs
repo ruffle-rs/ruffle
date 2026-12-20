@@ -7,7 +7,7 @@ use gc_arena::collect::Trace;
 use gc_arena::{Collect, Gc, Mutation};
 use std::cell::Cell;
 
-const PREALLOCATED_STACK_SIZE: usize = 200000;
+const PREALLOCATED_STACK_SIZE: usize = 200_000;
 
 /// The global, preallocated value stack. This has little use directly due to
 /// the way AVM2 works; to do anything with it, an StackFrame must be
