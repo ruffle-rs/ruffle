@@ -628,8 +628,13 @@ fn load_system_fonts(
     let is_ja = lang == "ja";
     let is_ko = lang == "ko";
     let is_zh = lang == "zh";
-    let is_sc = is_zh && locale.to_string().as_str() == "zh-CN";
-    let is_tc = is_zh && !is_sc;
+    let is_tc = is_zh
+        && (locale.script.as_ref().is_some_and(|s| s.as_str() == "Hant")
+            || locale
+                .region
+                .as_ref()
+                .is_some_and(|r| matches!(r.as_str(), "TW" | "HK" | "MO")));
+    let is_sc = is_zh && !is_tc;
 
     let mut queries: PrioritizedQueries = Vec::new();
 
@@ -643,7 +648,10 @@ fn load_system_fonts(
             Family::Name("Noto Sans CJK"),     // Open font
             Family::Name("Source Han Sans"),   // Open font, same as Noto Sans CJK
             Family::Name("WenQuanYi Zen Hei"), // Open font
-            Family::Name("Arial Unicode MS"),  // MacOS
+            Family::Name("Hiragino Sans GB"),  // macOS
+            Family::Name("PingFang SC"),       // macOS
+            Family::Name("STHeiti"),           // macOS
+            Family::Name("Arial Unicode MS"),  // macOS fallback
         ],
     ));
 
@@ -651,8 +659,9 @@ fn load_system_fonts(
     queries.push((
         3 + if is_ko { 0 } else { 1 },
         vec![
-            Family::Name("Noto Sans CJK KR"), // Open font
-            Family::Name("Malgun Gothic"),    // Windows
+            Family::Name("Noto Sans CJK KR"),    // Open font
+            Family::Name("Malgun Gothic"),       // Windows
+            Family::Name("Apple SD Gothic Neo"), // macOS
         ],
     ));
 
@@ -662,6 +671,7 @@ fn load_system_fonts(
         vec![
             Family::Name("Noto Sans CJK JP"), // Open font
             Family::Name("MS UI Gothic"),     // Windows
+            Family::Name("Hiragino Sans"),    // macOS
         ],
     ));
 
@@ -669,6 +679,10 @@ fn load_system_fonts(
     queries.push((
         3 + if is_sc { 0 } else { 1 },
         vec![
+            Family::Name("PingFang SC"),      // macOS
+            Family::Name("Hiragino Sans GB"), // macOS
+            Family::Name("STHeiti"),          // macOS
+            Family::Name("Heiti SC"),         // macOS
             Family::Name("Noto Sans CJK SC"), // Open font
             Family::Name("Microsoft YaHei"),  // Windows
         ],
@@ -678,6 +692,10 @@ fn load_system_fonts(
     queries.push((
         3 + if is_tc { 0 } else { 1 },
         vec![
+            Family::Name("PingFang TC"),        // macOS
+            Family::Name("Heiti TC"),           // macOS
+            Family::Name("Hiragino Sans GB"),   // macOS fallback
+            Family::Name("STHeiti"),            // macOS fallback
             Family::Name("Noto Sans CJK TC"),   // Open font
             Family::Name("Microsoft JhengHei"), // Windows
         ],
@@ -751,8 +769,11 @@ fn register_family_font(
 
     tracing::debug!("Registering font {name} as {family}");
 
-    fd.font_data.insert(name.clone(), fontdata.into());
-    fd.families.entry(family).or_default().push(name);
+    let family_list = fd.families.entry(family).or_default();
+    if !family_list.contains(&name) {
+        fd.font_data.insert(name.clone(), fontdata.into());
+        family_list.push(name);
+    }
 }
 
 fn load_system_font(

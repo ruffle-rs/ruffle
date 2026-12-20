@@ -176,7 +176,7 @@ impl PreferencesDialog {
                     if self.restart_required() {
                         ui.colored_label(
                             ui.style().visuals.error_fg_color,
-                            "A restart is required to apply the selected changes",
+                            text(locale, "restart-required"),
                         );
                     }
 

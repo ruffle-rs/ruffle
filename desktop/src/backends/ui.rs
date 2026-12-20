@@ -290,10 +290,14 @@ impl UiBackend for DesktopUiBackend {
 
         let open_url_mode = self.preferences.open_url_mode();
         if open_url_mode == OpenUrlMode::Confirm {
-            let message = format!("The SWF file wants to open the website {url}");
+            let locale = self.preferences.language();
+            let message = format!(
+                "{}\n{url}",
+                crate::gui::text(&locale, "open-url-dialog-message")
+            );
             // TODO: Add a checkbox with a GUI toolkit
             let confirm = MessageDialog::new()
-                .set_title("Open website?")
+                .set_title(crate::gui::text(&locale, "open-url-dialog-title"))
                 .set_level(MessageLevel::Info)
                 .set_description(message)
                 .set_buttons(MessageButtons::OkCancel)

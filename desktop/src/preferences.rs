@@ -19,7 +19,7 @@ use std::sync::{Arc, Mutex};
 use sys_locale::get_locale;
 use tokio::sync::broadcast;
 use tokio::sync::broadcast::{Receiver, Sender};
-use unic_langid::LanguageIdentifier;
+use unic_langid::{LanguageIdentifier, langid};
 
 /// The preferences that relate to the application itself.
 ///
@@ -298,12 +298,33 @@ pub struct SavedGlobalPreferences {
     pub device_font_renderer: Option<DeviceFontRenderer>,
 }
 
+/// Normalizes Chinese locale tags reported by OS APIs (e.g. `zh-Hans`, `zh-Hant`,
+/// `zh-Hans-CN`, `zh-SG`, `zh-HK`) to the bundled Fluent locale identifiers
+/// (`zh-CN` / `zh-TW`). Non-Chinese, missing, or unparseable tags fall back to `en-US`.
+fn normalize_locale(raw: Option<String>) -> LanguageIdentifier {
+    let parsed: LanguageIdentifier = match raw.and_then(|l| l.parse().ok()) {
+        Some(locale) => locale,
+        None => return US_ENGLISH.clone(),
+    };
+    if parsed.language.as_str() == "zh" {
+        let is_traditional = parsed.script.as_ref().is_some_and(|s| s.as_str() == "Hant")
+            || parsed
+                .region
+                .as_ref()
+                .is_some_and(|r| matches!(r.as_str(), "TW" | "HK" | "MO"));
+        if is_traditional {
+            langid!("zh-TW")
+        } else {
+            langid!("zh-CN")
+        }
+    } else {
+        parsed
+    }
+}
+
 impl Default for SavedGlobalPreferences {
     fn default() -> Self {
-        let preferred_locale = get_locale();
-        let locale = preferred_locale
-            .and_then(|l| l.parse().ok())
-            .unwrap_or_else(|| US_ENGLISH.clone());
+        let locale = normalize_locale(get_locale());
 
         Self {
             graphics_backend: Default::default(),
@@ -345,5 +366,34 @@ impl Default for GlobalPreferencesWatchers {
         Self {
             theme_preference_watcher: Arc::new(broadcast::channel(1).0),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_locale;
+    use unic_langid::langid;
+
+    #[test]
+    fn normalizes_chinese_locale_variants() {
+        assert_eq!(normalize_locale(Some("zh-Hans".into())), langid!("zh-CN"));
+        assert_eq!(
+            normalize_locale(Some("zh-Hans-CN".into())),
+            langid!("zh-CN")
+        );
+        assert_eq!(normalize_locale(Some("zh-SG".into())), langid!("zh-CN"));
+        assert_eq!(normalize_locale(Some("zh".into())), langid!("zh-CN"));
+        assert_eq!(normalize_locale(Some("zh-Hant".into())), langid!("zh-TW"));
+        assert_eq!(normalize_locale(Some("zh-HK".into())), langid!("zh-TW"));
+        assert_eq!(normalize_locale(Some("zh-MO".into())), langid!("zh-TW"));
+        assert_eq!(normalize_locale(Some("zh-TW".into())), langid!("zh-TW"));
+    }
+
+    #[test]
+    fn preserves_non_chinese_and_defaults_to_en_us() {
+        assert_eq!(normalize_locale(Some("ja-JP".into())), langid!("ja-JP"));
+        assert_eq!(normalize_locale(Some("en-GB".into())), langid!("en-GB"));
+        assert_eq!(normalize_locale(None), langid!("en-US"));
+        assert_eq!(normalize_locale(Some("???".into())), langid!("en-US"));
     }
 }

@@ -53,3 +53,4 @@ device-font-renderer-tooltip = Selects the backend used to render device fonts.
 device-font-renderer-default = Default
 device-font-renderer-embedded = Embedded
 device-font-renderer-freetype = FreeType
+restart-required = A restart is required to apply the selected changes
