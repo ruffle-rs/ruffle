@@ -7,6 +7,7 @@ VERSION=$(date +%Y_%m_%d)
 export ARCH VERSION
 
 SHARUN="https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/refs/heads/main/useful-tools/quick-sharun.sh"
+DEBLOATED_PKGS="https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/refs/heads/main/useful-tools/get-debloated-pkgs.sh"
 
 export OUTPATH=./dist
 export OUTNAME="ruffle-nightly-${VERSION}-linux-${ARCH}.AppImage"
@@ -23,8 +24,12 @@ rm -rf AppDir dist
 
 # ADD LIBRARIES
 wget --retry-connrefused --tries=30 "$SHARUN" -O ./quick-sharun
+wget --retry-connrefused --tries=30 "$DEBLOATED_PKGS" -O ./get-debloated-pkgs
 
-chmod +x ./quick-sharun
+chmod +x ./quick-sharun ./get-debloated-pkgs
+
+# Debloated pkgs
+./get-debloated-pkgs --add-common --prefer-nano
 
 # Deploy dependencies
 ./quick-sharun \
