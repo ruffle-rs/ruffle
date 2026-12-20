@@ -1176,34 +1176,34 @@ fn abstract_interpret_ops<'gc>(
                 let type_c_class = stack.pop(activation)?;
                 stack.pop(activation)?;
 
-                let mut new_value = OptValue::any();
-
-                if let Some(class) = type_c_class.class.and_then(|c| c.i_class())
+                let new_value = if let Some(class) = type_c_class.class.and_then(|c| c.i_class())
                     && !class.is_builtin_non_null()
                 {
                     // If the type on the stack was a c_class with a non-primitive
                     // i_class, we can use the type
-                    new_value = OptValue::of_type(class);
-                }
+                    OptValue::of_type(class)
+                } else {
+                    OptValue::any()
+                };
 
                 stack.push(activation, new_value)?;
             }
             Op::AsType { class } => {
                 let stack_value = stack.pop(activation)?;
 
-                let mut new_value = OptValue::any();
-                if !class.is_builtin_non_null() {
-                    // if T is not non-nullable, we can assume the result is typed T
-                    new_value = OptValue::of_type(class);
-                }
-                if let Some(stack_class) = stack_value.class
+                let mut new_value = if let Some(stack_class) = stack_value.class
                     && class == stack_class
                 {
                     // If type check is guaranteed, preserve original type
                     // TODO: there are more cases when this can succeed,
                     // like inheritance and numbers (`x: Number = 1; x as int;`)
-                    new_value = stack_value;
-                }
+                    stack_value
+                } else if !class.is_builtin_non_null() {
+                    // if T is not non-nullable, we can assume the result is typed T
+                    OptValue::of_type(class)
+                } else {
+                    OptValue::any()
+                };
                 if stack_value.is_null() {
                     // null always turns into null
                     optimize_op_to!(Op::Nop);

@@ -1574,11 +1574,11 @@ impl Player {
                 && pressed.as_displayobject().avm1_removed()
             {
                 context.mouse_data.pressed = None;
-                let mut display_object = None;
-                if let Some(root_clip) = context.stage.root_clip() {
-                    display_object =
-                        Self::find_first_character_instance(root_clip, pressed.as_displayobject());
-                }
+                let display_object = if let Some(root_clip) = context.stage.root_clip() {
+                    Self::find_first_character_instance(root_clip, pressed.as_displayobject())
+                } else {
+                    None
+                };
 
                 if let Some(new_down_object) = display_object {
                     if let Some(state) = pressed.as_displayobject().state() {

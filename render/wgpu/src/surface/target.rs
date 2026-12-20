@@ -342,12 +342,13 @@ impl CommandTarget {
     }
 
     pub fn color_attachments(&self) -> Option<wgpu::RenderPassColorAttachment<'_>> {
-        let mut load = wgpu::LoadOp::Load;
-        if self.color_needs_clear.set(false).is_ok()
+        let load = if self.color_needs_clear.set(false).is_ok()
             && let Some(clear_color) = self.render_target_mode.color()
         {
-            load = wgpu::LoadOp::Clear(clear_color);
-        }
+            wgpu::LoadOp::Clear(clear_color)
+        } else {
+            wgpu::LoadOp::Load
+        };
         Some(wgpu::RenderPassColorAttachment {
             view: self.frame_buffer.view(),
             resolve_target: self.resolve_buffer.as_ref().map(|b| b.view()),
