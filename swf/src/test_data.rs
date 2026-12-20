@@ -393,6 +393,25 @@ pub fn tag_tests() -> Vec<TagTestData> {
             read_tag_bytes_from_file("tests/swfs/DefineEditText-MX.swf", TagCode::DefineEditText),
         ),
         (
+            9,
+            Tag::DefineEditText(Box::new(
+                EditText::new()
+                    .with_id(3)
+                    .with_bounds(Rectangle::ZERO)
+                    .with_font_id_and_class(1, "Foo".into(), Twips::from_pixels(12.0)),
+            )),
+            vec![
+                0x4E, 0x09, // header
+                3, 0, // character ID
+                0, // bounds
+                0x01, 0x80, // flags (has font, has font class)
+                1, 0, // font ID
+                b'F', b'o', b'o', 0, // font class
+                0xF0, 0, // font height
+                0, // variable name
+            ],
+        ),
+        (
             1,
             Tag::DefineFont(Font1 {
                 id: 1,
