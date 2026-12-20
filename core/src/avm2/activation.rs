@@ -352,10 +352,6 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
         let num_locals = body.num_locals as usize;
 
-        if let Some(bound_class) = method.bound_class() {
-            assert!(this.is_of_type(bound_class));
-        }
-
         self.outer = outer;
         self.caller_domain = Some(outer.domain());
         self.caller_movie = Some(method.owner_movie());
@@ -363,6 +359,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         self.stack = stack_frame;
         self.scope_depth = self.context.avm2.scope_stack.len();
         self.is_interpreter = method.is_interpreted();
+
+        // Checked after storing the stack frame, so that it's disposed of if
+        // this panics.
+        if let Some(bound_class) = method.bound_class() {
+            assert!(this.is_of_type(bound_class));
+        }
 
         // Resolve parameters and return type
         method.resolve_info(self)?;
@@ -578,8 +580,9 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     /// Cleans up after this Activation. This removes stack and local entries,
     /// and clears the scope stack. This method must be called after an Activation
-    /// created with `Activation::init_from_activation` or `Activation::from_script`
-    /// is finished executing.
+    /// initialized with `Activation::init_from_method` or
+    /// `Activation::init_from_builtin` is finished executing. Call it through a
+    /// `DropGuard`, so that it also runs when a panic unwinds.
     ///
     /// This function should take `mut self` instead of `&mut self`, but that
     /// results in worse codegen (the entire Activation is moved).

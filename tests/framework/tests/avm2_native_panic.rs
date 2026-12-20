@@ -34,7 +34,6 @@ impl ExternalInterfaceProvider for PanickingExternalInterface {
 /// The runner catches that panic, but dropping the player then runs a garbage
 /// collection, which asserts that the AVM2 stack is empty.
 #[test]
-#[should_panic(expected = "assertion `left == right` failed")]
 fn avm2_native_panic() {
     let test_dir = VfsPath::new(PhysicalFS::new("tests/avm2_native_panic/"));
     let test_toml = test_dir.join("test.toml").unwrap();
@@ -52,6 +51,4 @@ fn avm2_native_panic() {
 
     // Only finishes if the panic has the message from `known_failure.panic`.
     while runner.tick().unwrap() != TestStatus::Finished {}
-
-    drop(runner);
 }
