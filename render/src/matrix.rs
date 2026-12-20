@@ -152,6 +152,13 @@ impl Matrix {
         self.a * self.d - self.b * self.c
     }
 
+    /// How much this matrix scales the width of a line that scales on both axes.
+    #[inline]
+    pub fn line_scale(&self) -> f32 {
+        let (x, y) = (self.a + self.c, self.b + self.d);
+        ((x * x + y * y) / 2.0).sqrt()
+    }
+
     #[inline]
     pub fn inverse(&self) -> Option<Self> {
         let (tx, ty) = (self.tx.get() as f32, self.ty.get() as f32);
