@@ -1,0 +1,33 @@
+(0, 0)
+  ffff0000 00000000
+  00000000 00000000
+(1, 0)
+  00000000 ffff0000
+  00000000 ffff0000
+(0, 1)
+  00000000 00000000
+  ffff0000 ffff0000
+(1, 1)
+  00000000 ffff0000
+  ffff0000 00000000
+only x
+  ffff0000 00000000
+  00000000 00000000
+only y
+  ffff0000 00000000
+  00000000 00000000
+NaN
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
+null
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
+non-numeric strings
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
+inherited
+  ffff0000 00000000
+  00000000 00000000
+getters
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
