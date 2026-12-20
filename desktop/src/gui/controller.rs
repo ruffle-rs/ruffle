@@ -163,6 +163,10 @@ impl GuiController {
         let system_fonts = load_system_fonts(font_database, preferences.language());
         egui_winit.egui_ctx().set_fonts(system_fonts);
 
+        // Default to disabling IME until a Flash EditText requests it (and the user allows IME),
+        // preventing CJK input methods from hijacking game keys.
+        window.set_ime_allowed(false);
+
         egui_extras::install_image_loaders(egui_winit.egui_ctx());
 
         #[cfg(feature = "tracy_images")]
@@ -257,11 +261,33 @@ impl GuiController {
             return false;
         }
 
+        let is_keyboard = matches!(event, WindowEvent::KeyboardInput { .. });
         let response = self.egui_winit.on_window_event(&self.window, event);
         if response.repaint {
             self.window.request_redraw();
         }
+        if is_keyboard
+            && !self.gui.is_context_menu_visible()
+            && !self.egui_winit.egui_ctx().egui_wants_keyboard_input()
+        {
+            // Keep game keys flowing to the Flash player unless egui is actively editing text
+            // or a context menu is open. Shortcuts are still observed by egui above.
+            return false;
+        }
         response.consumed
+    }
+
+    pub fn focus_movie_canvas(&self, ime_enabled_pref: bool) {
+        let ctx = self.egui_winit.egui_ctx();
+        ctx.memory_mut(|memory| {
+            if let Some(id) = memory.focused() {
+                memory.surrender_focus(id);
+            }
+        });
+        if !ime_enabled_pref {
+            self.window.set_ime_allowed(false);
+        }
+        self.window.focus_window();
     }
 
     pub fn close_movie(&mut self, player: &mut PlayerController) {

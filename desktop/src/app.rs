@@ -141,6 +141,13 @@ impl MainWindow {
                 if self.gui.is_context_menu_visible() {
                     return;
                 }
+                if state == ElementState::Pressed {
+                    // Clicking inside the movie canvas should return keyboard focus
+                    // to the player and keep IME disabled unless explicitly enabled.
+                    self.gui
+                        .focus_movie_canvas(self.preferences.ime_enabled().unwrap_or(false));
+                    activate_window(self.gui.window());
+                }
 
                 use ruffle_core::events::MouseButton as RuffleMouseButton;
                 use winit::event::MouseButton;
@@ -348,6 +355,7 @@ impl MainWindow {
             None
         });
         self.gui.window().set_visible(true);
+        activate_window(self.gui.window());
 
         let viewport_scale_factor = self.gui.window().scale_factor();
         if let Some(mut player) = self.player.get() {
@@ -569,6 +577,7 @@ impl ApplicationHandler<RuffleEvent> for App {
             if movie_url.is_none() {
                 // No SWF provided on command line; show window with dummy movie immediately.
                 window.set_visible(true);
+                activate_window(&window);
                 loaded = LoadingState::Loaded;
             }
 
@@ -755,4 +764,42 @@ enum LoadingState {
     Loading,
     WaitingForResize,
     Loaded,
+}
+
+/// Ensures the OS activates the app and promotes the window to key window
+/// (important on macOS when launched from CLI or shown after `with_visible(false)`).
+fn activate_window(window: &winit::window::Window) {
+    window.focus_window();
+
+    #[cfg(target_os = "macos")]
+    {
+        use objc2::MainThreadMarker;
+        use objc2_app_kit::{
+            NSApplication, NSApplicationActivationOptions, NSApplicationActivationPolicy,
+            NSRunningApplication, NSView,
+        };
+        use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+
+        if let Some(mtm) = MainThreadMarker::new() {
+            let app = NSApplication::sharedApplication(mtm);
+            let _ = app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
+            #[allow(deprecated)]
+            let options = NSApplicationActivationOptions::ActivateAllWindows
+                | NSApplicationActivationOptions::ActivateIgnoringOtherApps;
+            let _ = NSRunningApplication::currentApplication().activateWithOptions(options);
+            app.activate();
+
+            if let Ok(handle) = window.window_handle()
+                && let RawWindowHandle::AppKit(appkit) = handle.as_raw()
+            {
+                let view_ptr = appkit.ns_view.as_ptr().cast::<NSView>();
+                // Safety: winit keeps the NSView alive for the lifetime of `window` on the main thread.
+                if let Some(ns_view) = unsafe { view_ptr.as_ref() }
+                    && let Some(ns_window) = ns_view.window()
+                {
+                    ns_window.makeKeyAndOrderFront(None);
+                }
+            }
+        }
+    }
 }
