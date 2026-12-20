@@ -1,0 +1,8 @@
+result: 0
+Infinity
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
+result: 0
+-Infinity
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff

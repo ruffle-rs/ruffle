@@ -1,0 +1,8 @@
+num_ticks = 1
+known_failure.panic = "attempt to add with overflow"
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
