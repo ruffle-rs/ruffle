@@ -1,0 +1,85 @@
+name: Release (AppImage)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (example: 1.0.0)"
+        required: false
+        type: string
+
+      prerelease:
+        description: "Mark as prerelease"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: archlinux:latest
+
+    steps:
+      - name: Install base dependencies
+        run: |
+          pacman -Syu --noconfirm archlinux-keyring
+          pacman -Syu --noconfirm pkg-config \
+          base-devel \
+          sudo \
+          wget \
+          patchelf \
+          xorg-server-xvfb
+
+      - name: Create build user
+        run: |
+          useradd -m builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Fix permissions
+        run: chown -R builder:builder .
+
+      - name: Build
+        run: |
+          sudo -u builder sh <<'EOF'
+          set -e
+          cd desktop/packages/linux/aur/ruffle-git
+          makepkg PKGBUILD -fs --noconfirm
+          EOF
+          ls -lh
+          cd desktop/packages/linux/aur/ruffle-git
+          pacman --noconfirm -U ./*.pkg.tar.zst
+          cd ../../AppImage
+          chmod +x ./*.sh
+          ./AppImage.sh
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: AppImage
+          path: "desktop/packages/linux/AppImage/dist/*.AppImage"
+          archive: false
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag != '')
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          name: ${{ github.event.inputs.release_tag || github.ref_name }}
+          files: "desktop/packages/linux/AppImage/dist/*.AppImage"
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
