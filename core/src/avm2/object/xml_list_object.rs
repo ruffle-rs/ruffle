@@ -1007,9 +1007,9 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<i32, Error<'gc>> {
         if (last_index as usize) < self.0.children.borrow().len() {
             return Ok(last_index + 1);
         }
@@ -1019,9 +1019,12 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index is always positive
+        let index = index as u32;
+
         let mut children = self.children_mut(activation.gc());
         let children_len = children.len() as u32;
 
@@ -1043,15 +1046,15 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        let children_len = self.0.children.borrow().len() as u32;
+        // The index is always positive
+
+        let children_len = self.0.children.borrow().len() as i32;
         if children_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            // The index is always greater than zero, so this is okay
+            Ok((index - 1).into())
         } else {
             Ok(self
                 .base()

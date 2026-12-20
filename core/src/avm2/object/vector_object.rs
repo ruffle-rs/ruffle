@@ -297,10 +297,10 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
-        if last_index < self.0.vector.borrow().length() as u32 {
+    ) -> Result<i32, Error<'gc>> {
+        if last_index < self.0.vector.borrow().length() as i32 {
             Ok(last_index.saturating_add(1))
         } else {
             Ok(0)
@@ -309,14 +309,14 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        if self.0.vector.borrow().length() as u32 >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+        // The index is always positive
+
+        if self.0.vector.borrow().length() as i32 >= index {
+            // The index is always greater than zero, so this is okay
+            Ok((index - 1).into())
         } else {
             Ok(Value::Null)
         }

@@ -2434,7 +2434,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         };
 
         if let Some(object) = object {
-            let next_index = object.get_next_enumerant(cur_index as u32, self)?;
+            let next_index = object.get_next_enumerant(cur_index, self)?;
 
             self.push_stack(next_index);
         } else {
@@ -2448,15 +2448,13 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         object_register: u32,
         index_register: u32,
     ) -> Result<(), Error<'gc>> {
-        let cur_index = self.local_register(index_register).coerce_to_i32(self)?;
+        let mut cur_index = self.local_register(index_register).coerce_to_i32(self)?;
 
         if cur_index < 0 {
             self.push_stack(false);
 
             return Ok(());
         }
-
-        let mut cur_index = cur_index as u32;
 
         let object_reg = self.local_register(object_register);
         let mut result_value = object_reg;
@@ -2514,7 +2512,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 .expect("Primitives always have a prototype"),
         };
 
-        let name = object.get_enumerant_name(cur_index as u32, self)?;
+        let name = object.get_enumerant_name(cur_index, self)?;
         self.push_stack(name);
 
         Ok(())
@@ -2537,7 +2535,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 .expect("Primitives always have a prototype"),
         };
 
-        let value = object.get_enumerant_value(cur_index as u32, self)?;
+        let value = object.get_enumerant_value(cur_index, self)?;
         self.push_stack(value);
 
         Ok(())

@@ -87,15 +87,15 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<i32, Error<'gc>> {
         Ok(if last_index < 2 { last_index + 1 } else { 0 })
     }
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
@@ -111,7 +111,7 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.

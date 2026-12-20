@@ -666,15 +666,15 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<i32, Error<'gc>> {
         Ok(if last_index == 0 { 1 } else { 0 })
     }
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         if index == 1 {
@@ -686,7 +686,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         if index == 1 {
