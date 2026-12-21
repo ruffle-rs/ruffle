@@ -1,0 +1,1311 @@
+// writeBytes: offset x length
+writeBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=1
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 4) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=4
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=7
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 04 05 06 07 08 07 08] position=6
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 1) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 02 03 04 05 06 07 08] position=1
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 4) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 04 05 06 05 06 07 08] position=4
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 5) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 04 05 06 07 06 07 08] position=5
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 6) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 04 05 06 07 08 07 08] position=6
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [04 05 06 07 08 06 07 08] position=5
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 1) on [01 02 03 04 05 06 07 08] position=0
+  this: [04 02 03 04 05 06 07 08] position=1
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 4) on [01 02 03 04 05 06 07 08] position=0
+  this: [04 05 06 07 05 06 07 08] position=4
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 5) on [01 02 03 04 05 06 07 08] position=0
+  this: [04 05 06 07 08 06 07 08] position=5
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 3, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 1) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 4) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 5) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 8, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 1) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 4) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 5) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 0) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 1) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 4) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 5) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 2147483647, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 0) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 1) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 4) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 5) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 7) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 8) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 4294967295, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+// writeBytes: position x range
+writeBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+writeBytes(same, 3, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [04 05 06 07 08 06 07 08] position=5
+writeBytes(same, 0, 3) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=3
+writeBytes(same, 2, 4) on [01 02 03 04 05 06 07 08] position=0
+  this: [03 04 05 06 05 06 07 08] position=4
+writeBytes(same, 0, 8) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+writeBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 02 03 04 05 06 07 08] position=11
+writeBytes(same, 3, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+writeBytes(same, 0, 3) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 02 03 07 08] position=6
+writeBytes(same, 2, 4) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 03 04 05 06 08] position=7
+writeBytes(same, 0, 8) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 02 03 04 05 06 07 08] position=11
+writeBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08 01 02 03 04 05 06 07 08] position=16
+writeBytes(same, 3, 0) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08 04 05 06 07 08] position=13
+writeBytes(same, 0, 3) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08 01 02 03] position=11
+writeBytes(same, 2, 4) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08 03 04 05 06] position=12
+writeBytes(same, 0, 8) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08 01 02 03 04 05 06 07 08] position=16
+writeBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00 01 02 03 04 05 06 07 08] position=18
+writeBytes(same, 3, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00 04 05 06 07 08] position=15
+writeBytes(same, 0, 3) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00 01 02 03] position=13
+writeBytes(same, 2, 4) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00 03 04 05 06] position=14
+writeBytes(same, 0, 8) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00 01 02 03 04 05 06 07 08] position=18
+// writeBytes: argument
+writeBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 02 03 04 05 06 07 08] position=11
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 02 03 04 05 06 07 08] position=11
+writeBytes(empty, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [] position=0
+writeBytes(other, 2, 4) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 03 04 05 06 08] position=7
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(same, 2, 4) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 03 04 05 06 08] position=7
+writeBytes(empty, 2, 4) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [] position=0
+writeBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 05 06 07 08] position=4
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(same, 0, 1) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 01 05 06 07 08] position=4
+writeBytes(empty, 0, 1) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [] position=0
+// writeBytes: position of an error
+writeBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=8
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 05 06 07 08] position=5
+writeBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=10
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04 05 06 07 08] position=5
+// readBytes: position x length
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 05 06 07 08] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=1
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 03 04 05] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04 05 06] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=7
+  argument: [01 02 03 04 05 06 07] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=0
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 05 06 07 08] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=2
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [03 04 05 06 07 08] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=2
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [03 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=2
+  this: [01 02 03 04 05 06 07 08] position=7
+  argument: [03 04 05 06 07] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=2
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [03 04 05 06 07 08] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=2
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=2
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=2
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=2
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [04 05 06 07 08] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=4
+  argument: [04 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [04 05 06 07 08] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=6
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [07 08 03 04] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=6
+  this: [01 02 03 04 05 06 07 08] position=7
+  argument: [07 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=6
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=6
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=8
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=8
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 1) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 5) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 6) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 7) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 8) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967294) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(other, 0, 4294967295) on [01 02 03 04 05 06 07 08] position=10
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+// readBytes: position x offset x argument
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [04 05 06 07 08] position=1
+readBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [04 05 06 07 08 06 07 08] position=8
+readBytes(empty, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [04 05 06 07 08] position=0
+readBytes(other, 2, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 04 05 06 07 08] position=1
+readBytes(same, 2, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 04 05 06 07 08 08] position=8
+readBytes(empty, 2, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [00 00 04 05 06 07 08] position=0
+readBytes(other, 4, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 04 05 06 07 08] position=1
+readBytes(same, 4, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 04 05 06 07 08] position=8
+readBytes(empty, 4, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [00 00 00 00 04 05 06 07 08] position=0
+readBytes(other, 6, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 00 00 04 05 06 07 08] position=1
+readBytes(same, 6, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 04 05 06 07 08] position=8
+readBytes(empty, 6, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [00 00 00 00 00 00 04 05 06 07 08] position=0
+readBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 00 00 00 00 00 04 05 06 07 08] position=1
+readBytes(same, 9, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08 00 04 05 06 07 08] position=8
+readBytes(empty, 9, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [00 00 00 00 00 00 00 00 00 04 05 06 07 08] position=0
+readBytes(other, 10, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [01 02 03 04 00 00 00 00 00 00 04 05 06 07 08] position=1
+readBytes(same, 10, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08 00 00 04 05 06 07 08] position=8
+readBytes(empty, 10, 0) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=8
+  argument: [00 00 00 00 00 00 00 00 00 00 04 05 06 07 08] position=0
+readBytes(other, 0, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(same, 0, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+readBytes(empty, 0, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [] position=0
+readBytes(other, 2, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(same, 2, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+readBytes(empty, 2, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [00 00] position=0
+readBytes(other, 4, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04] position=1
+readBytes(same, 4, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+readBytes(empty, 4, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [00 00 00 00] position=0
+readBytes(other, 6, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04 00 00] position=1
+readBytes(same, 6, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+readBytes(empty, 6, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [00 00 00 00 00 00] position=0
+readBytes(other, 9, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04 00 00 00 00 00] position=1
+readBytes(same, 9, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00] position=9
+readBytes(empty, 9, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [00 00 00 00 00 00 00 00 00] position=0
+readBytes(other, 10, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [01 02 03 04 00 00 00 00 00 00] position=1
+readBytes(same, 10, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08 00 00] position=10
+readBytes(empty, 10, 0) on [01 02 03 04 05 06 07 08] position=10
+  this: [01 02 03 04 05 06 07 08] position=10
+  argument: [00 00 00 00 00 00 00 00 00 00] position=0
+readBytes(other, 0, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [04 05 03 04] position=1
+readBytes(same, 0, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [04 05 03 04 05 06 07 08] position=5
+readBytes(empty, 0, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [04 05] position=0
+readBytes(other, 2, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 04 05] position=1
+readBytes(same, 2, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 04 05 05 06 07 08] position=5
+readBytes(empty, 2, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [00 00 04 05] position=0
+readBytes(other, 4, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 03 04 04 05] position=1
+readBytes(same, 4, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 04 05 07 08] position=5
+readBytes(empty, 4, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [00 00 00 00 04 05] position=0
+readBytes(other, 6, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 03 04 00 00 04 05] position=1
+readBytes(same, 6, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 04 05] position=5
+readBytes(empty, 6, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [00 00 00 00 00 00 04 05] position=0
+readBytes(other, 10, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [01 02 03 04 00 00 00 00 00 00 04 05] position=1
+readBytes(same, 10, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08 00 00 04 05] position=5
+readBytes(empty, 10, 2) on [01 02 03 04 05 06 07 08] position=3
+  this: [01 02 03 04 05 06 07 08] position=5
+  argument: [00 00 00 00 00 00 00 00 00 00 04 05] position=0
+// readBytes: offset wrapping around
+readBytes(other, 4294967295, 0) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 1) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 2) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 5) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 6) on [01 02 03 04 05 06 07 08] position=0
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=0
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 0) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 1) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 2) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 5) on [01 02 03 04 05 06 07 08] position=3
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+readBytes(other, 4294967295, 6) on [01 02 03 04 05 06 07 08] position=3
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+  argument: [01 02 03 04] position=1
+// readBytes: empty this
+readBytes(other, 0, 0) on [] position=0
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 0, 0) on [] position=0
+  this: [] position=0
+readBytes(empty, 0, 0) on [] position=0
+  this: [] position=0
+  argument: [] position=0
+readBytes(other, 0, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 0, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+readBytes(empty, 0, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [] position=0
+readBytes(other, 1, 0) on [] position=0
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 1, 0) on [] position=0
+  this: [00] position=0
+readBytes(empty, 1, 0) on [] position=0
+  this: [] position=0
+  argument: [00] position=0
+readBytes(other, 1, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 1, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+readBytes(empty, 1, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [] position=0
+readBytes(other, 2, 0) on [] position=0
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 2, 0) on [] position=0
+  this: [00 00] position=0
+readBytes(empty, 2, 0) on [] position=0
+  this: [] position=0
+  argument: [00 00] position=0
+readBytes(other, 2, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 2, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+readBytes(empty, 2, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [] position=0
+readBytes(other, 3, 0) on [] position=0
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 3, 0) on [] position=0
+  this: [00 00 00] position=0
+readBytes(empty, 3, 0) on [] position=0
+  this: [] position=0
+  argument: [00 00 00] position=0
+readBytes(other, 3, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [01 02 03 04] position=1
+readBytes(same, 3, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+readBytes(empty, 3, 1) on [] position=0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=0
+  argument: [] position=0
+readBytes(other, 0, 0) on [] position=2
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 0, 0) on [] position=2
+  this: [] position=0
+readBytes(empty, 0, 0) on [] position=2
+  this: [] position=2
+  argument: [] position=0
+readBytes(other, 0, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 0, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+readBytes(empty, 0, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [] position=0
+readBytes(other, 1, 0) on [] position=2
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 1, 0) on [] position=2
+  this: [00] position=1
+readBytes(empty, 1, 0) on [] position=2
+  this: [] position=2
+  argument: [00] position=0
+readBytes(other, 1, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 1, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+readBytes(empty, 1, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [] position=0
+readBytes(other, 2, 0) on [] position=2
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 2, 0) on [] position=2
+  this: [00 00] position=2
+readBytes(empty, 2, 0) on [] position=2
+  this: [] position=2
+  argument: [00 00] position=0
+readBytes(other, 2, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 2, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+readBytes(empty, 2, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [] position=0
+readBytes(other, 3, 0) on [] position=2
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 3, 0) on [] position=2
+  this: [00 00 00] position=2
+readBytes(empty, 3, 0) on [] position=2
+  this: [] position=2
+  argument: [00 00 00] position=0
+readBytes(other, 3, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [01 02 03 04] position=1
+readBytes(same, 3, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+readBytes(empty, 3, 1) on [] position=2
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [] position=2
+  argument: [] position=0
+// null
+writeBytes(null, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  [class TypeError]
+  TypeError: Error #2007: Parameter bytes must be non-null.
+	at flash.utils::ByteArray/writeBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
+readBytes(null, 0, 0) on [01 02 03 04 05 06 07 08] position=3
+  [class TypeError]
+  TypeError: Error #2007: Parameter bytes must be non-null.
+	at flash.utils::ByteArray/readBytes()
+	at Test$/run()
+	at Test()
+  this: [01 02 03 04 05 06 07 08] position=3
