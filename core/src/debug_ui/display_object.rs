@@ -1073,10 +1073,7 @@ impl DisplayObjectWindow {
                     ui.vertical(|ui| {
                         ui.checkbox(&mut object.initialized(), "Initialized");
                         ui.checkbox(&mut object.playing(), "Playing");
-                        ui.checkbox(
-                            &mut object.programmatically_played(),
-                            "Programmatically Played",
-                        );
+                        ui.checkbox(&mut object.avm2_is_playing(), "AVM2 isPlaying");
                     });
                 });
                 ui.end_row();
