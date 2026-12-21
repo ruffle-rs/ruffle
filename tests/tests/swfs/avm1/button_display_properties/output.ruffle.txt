@@ -4,20 +4,20 @@ typeof: string object boolean undefined
 blendMode=normal filters=[] cacheAsBitmap=false scale9Grid=undefined
 
 // blendMode = 0..17
-0:normal 1:normal 2:layer 3:multiply 4:screen 5:lighten 6:darken 7:difference 8:add 9:subtract 10:invert 11:alpha 12:erase 13:overlay 14:hardlight 15:invert 16:invert 17:invert
+0:invert 1:normal 2:layer 3:multiply 4:screen 5:lighten 6:darken 7:difference 8:add 9:subtract 10:invert 11:alpha 12:erase 13:overlay 14:hardlight 15: 16:invert 17:invert
 
 // blendMode = value
 true: invert
 false: invert
 null: normal
 undefined: normal
-0: normal
+0: invert
 1: normal
 -1: invert
 3.5: multiply
 259: multiply
-NaN: normal
-Infinity: normal
+NaN: invert
+Infinity: invert
 "": invert
 "0": invert
 "3": invert

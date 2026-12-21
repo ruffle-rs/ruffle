@@ -1949,6 +1949,7 @@ fn blend_mode_name(mode: ExtendedBlendMode) -> &'static str {
         ExtendedBlendMode::Overlay => "Overlay",
         ExtendedBlendMode::HardLight => "HardLight",
         ExtendedBlendMode::Shader => "Shader",
+        ExtendedBlendMode::Unknown(_) => "Unknown",
     }
 }
 

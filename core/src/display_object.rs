@@ -968,7 +968,11 @@ pub fn render_base<'gc>(
     }
 
     let blend_mode = this.blend_mode();
-    let original_commands = if blend_mode != ExtendedBlendMode::Normal {
+    // Unknown blend modes are drawn as normal.
+    let original_commands = if !matches!(
+        blend_mode,
+        ExtendedBlendMode::Normal | ExtendedBlendMode::Unknown(_)
+    ) {
         Some(std::mem::take(&mut context.commands))
     } else {
         None
