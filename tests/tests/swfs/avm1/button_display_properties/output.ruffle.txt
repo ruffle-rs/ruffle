@@ -41,7 +41,7 @@ after modifying the returned array: [blur] blurX=2
 []: []
 [blur,{},"x",null,undefined,5,glow]: [blur,glow]
 [[glow]]: []
-withExtraKey: [blur,glow]
+withExtraKey: [blur]
 withHole: [glow]
 arrayLike: [glow]
 blur: []
