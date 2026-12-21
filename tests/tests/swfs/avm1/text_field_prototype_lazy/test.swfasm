@@ -8,8 +8,7 @@ Swf(
 
         // Frame 1
         DoAction(Rascal(file: "test.as")),
-        // DefineEditText: character 1, empty bounds, no flags, no variable.
-        Raw(code: 37, data: InlineBytes(["0100", "00", "0000", "00"])),
+        DefineEditText(id: 1, bounds: (width: 0, height: 0)),
         ShowFrame,
 
         // Frame 2

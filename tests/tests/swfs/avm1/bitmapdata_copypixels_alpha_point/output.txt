@@ -1,0 +1,145 @@
+dest transparent: true, source transparent: true
+no alphaBitmap
+  ffff0000 ffff0000
+  00000000 80ffffff
+alphaPoint omitted
+  ffff0000 ffff0000
+  00000000 80ffffff
+alphaPoint undefined, mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+alphaPoint undefined, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+alphaPoint null, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint (0, 0), mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+
+dest transparent: true, source transparent: false
+no alphaBitmap
+  ffff0000 ffff0000
+  ff000000 ffffffff
+alphaPoint omitted
+  ffff0000 ffff0000
+  ff000000 ffffffff
+alphaPoint undefined, mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+alphaPoint undefined, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+alphaPoint null, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint (0, 0), mergeAlpha false
+  ffff0000 00000000
+  00000000 00000000
+
+dest transparent: false, source transparent: true
+no alphaBitmap
+  ffff0000 ffff0000
+  ff0000ff ff8080ff
+alphaPoint omitted
+  ffff0000 ffff0000
+  ff0000ff ff8080ff
+alphaPoint undefined
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint undefined, mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint undefined, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint (0, 0), mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+
+dest transparent: false, source transparent: false
+no alphaBitmap
+  ffff0000 ffff0000
+  ff000000 ffffffff
+alphaPoint omitted
+  ffff0000 ffff0000
+  ff000000 ffffffff
+alphaPoint undefined
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint undefined, mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint undefined, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint null, mergeAlpha true
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+alphaPoint (0, 0), mergeAlpha false
+  ffff0000 ff0000ff
+  ff0000ff ff0000ff
+
+result: 0
+(1, 1)
+  00000000 ffff0000
+  ffff0000 00000000
+result: 0
+strings
+  00000000 ffff0000
+  ffff0000 00000000
+result: 0
+fractions
+  00000000 ffff0000
+  ffff0000 00000000
+result: 0
+booleans
+  00000000 ffff0000
+  ffff0000 00000000
+result: 0
+zero
+  ffff0000 00000000
+  00000000 00000000
+result: 0
+negative zero
+  ffff0000 00000000
+  00000000 00000000
+x.valueOf
+y.valueOf
+result: 0
+valueOf
+  00000000 ffff0000
+  ffff0000 00000000
+x.valueOf
+caught: error from x
+x throws
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff
+x.valueOf
+y.valueOf
+caught: error from y
+y throws
+  ff0000ff ff0000ff
+  ff0000ff ff0000ff

@@ -5843,24 +5843,6 @@ dependencies = [
 
 [[package]]
 name = "swf"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f7bad150e1155d312085627285ff1586e03efe746ac1aaae05a6b969f8abb50"
-dependencies = [
- "bitflags 2.13.2",
- "bitstream-io",
- "encoding_rs",
- "enum-map 2.7.3",
- "flate2",
- "log",
- "lzma-rs",
- "num-derive",
- "num-traits",
- "simple_asn1",
-]
-
-[[package]]
-name = "swf"
 version = "0.5.0"
 dependencies = [
  "bitflags 2.13.2",
@@ -5876,16 +5858,35 @@ dependencies = [
 ]
 
 [[package]]
-name = "swfasm"
-version = "0.3.0"
+name = "swf"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b6843a7761e904e16c32acd2e6071ebb2466ba9efb51a68068dc8fecbef6d9d"
+checksum = "367c65633c5f7e54042493c363bd0b36391acf69334599157c3071cb9cc56174"
+dependencies = [
+ "bitflags 2.13.2",
+ "bitter",
+ "encoding_rs",
+ "enum-map 2.7.3",
+ "flate2",
+ "log",
+ "lzma-rs",
+ "num-derive",
+ "num-traits",
+ "simple_asn1",
+]
+
+[[package]]
+name = "swfasm"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4dbdd761791816c207fbf2879cece284843b0672f6d316887d98b13ff80d242a"
 dependencies = [
  "anyhow",
+ "half",
  "rascal",
  "ron",
  "serde",
- "swf 0.4.0",
+ "swf 0.5.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "tempfile",
 ]
 

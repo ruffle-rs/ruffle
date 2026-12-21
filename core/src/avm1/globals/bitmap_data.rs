@@ -1019,7 +1019,10 @@ fn copy_pixels<'gc>(
 
     // TODO: This needs testing, the method seems to do _something_ with a disposed BMD
     // It doesn't error out, but it's also not taking the regular `copy_pixels` path...
-    if let BitmapDataResult::Valid(alpha_bitmap) = get_bitmap_data(args.get_object(activation, 3)?)
+    // The alpha bitmap is ignored when `alphaPoint` is omitted.
+    if args.len() >= 5
+        && let BitmapDataResult::Valid(alpha_bitmap) =
+            get_bitmap_data(args.get_object(activation, 3)?)
     {
         let alpha_point = args.get_object(activation, 4)?;
 
