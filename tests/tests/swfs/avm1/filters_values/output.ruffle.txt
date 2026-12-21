@@ -1,0 +1,88 @@
+  get length
+  get 0
+noisy.length: 2, noisy[0]: blur
+
+// MovieClip.filters = value
+[blur,glow,shadow]: [blur,glow,shadow]
+withExtraKey: [blur,glow]
+withHole: [glow]
+outOfOrder: [glow,blur]
+shortened: [blur]
+hiddenElement: [blur]
+arrayLike(1, glow): [glow]
+arrayLike(3, glow, undefined, blur): [glow,blur]
+arrayLike(1, glow, blur): [glow,blur]
+arrayLike("2", glow, blur): [glow,blur]
+arrayLike(1.5, glow, blur): [glow,blur]
+arrayLike(-1, glow): [glow]
+arrayLike(NaN, glow): [glow]
+hugeLength: [glow]
+sparse: [glow,blur,shadow,shadow]
+noLength: [glow]
+blur: []
+  get length
+  get 0
+  get 1
+noisy: [blur,glow]
+  get length
+noisyLength: [glow]
+  get 0
+noisyElement: [glow]
+inherited: [glow]
+
+// Button.filters = value
+[blur,glow,shadow]: [blur,glow,shadow]
+withExtraKey: [blur,glow]
+withHole: [glow]
+outOfOrder: [glow,blur]
+shortened: [blur]
+hiddenElement: [blur]
+arrayLike(1, glow): [glow]
+arrayLike(3, glow, undefined, blur): [glow,blur]
+arrayLike(1, glow, blur): [glow,blur]
+arrayLike("2", glow, blur): [glow,blur]
+arrayLike(1.5, glow, blur): [glow,blur]
+arrayLike(-1, glow): [glow]
+arrayLike(NaN, glow): [glow]
+hugeLength: [glow]
+sparse: [glow,blur,shadow,shadow]
+noLength: [glow]
+blur: []
+  get length
+  get 0
+  get 1
+noisy: [blur,glow]
+  get length
+noisyLength: [glow]
+  get 0
+noisyElement: [glow]
+inherited: [glow]
+
+// TextField.filters = value
+[blur,glow,shadow]: [blur,glow,shadow]
+withExtraKey: [blur,glow]
+withHole: [glow]
+outOfOrder: [glow,blur]
+shortened: [blur]
+hiddenElement: [blur]
+arrayLike(1, glow): [glow]
+arrayLike(3, glow, undefined, blur): [glow,blur]
+arrayLike(1, glow, blur): [glow,blur]
+arrayLike("2", glow, blur): [glow,blur]
+arrayLike(1.5, glow, blur): [glow,blur]
+arrayLike(-1, glow): [glow]
+arrayLike(NaN, glow): [glow]
+hugeLength: [glow]
+sparse: [glow,blur,shadow,shadow]
+noLength: [glow]
+blur: []
+  get length
+  get 0
+  get 1
+noisy: [blur,glow]
+  get length
+noisyLength: [glow]
+  get 0
+noisyElement: [glow]
+inherited: [glow]
+
