@@ -1,0 +1,465 @@
+// argument shapes
+setMilliseconds(250) on valid date
+  1999 0 1 1 1 1 250
+setMilliseconds() on valid date
+  1999 0 1 1 1 1 1
+setMilliseconds(250) on valid date
+  1999 0 1 1 1 1 250
+setMilliseconds(NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMilliseconds(250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMilliseconds() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMilliseconds(250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMilliseconds(NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(17, 250) on valid date
+  1999 0 1 1 1 17 250
+setSeconds() on valid date
+  1999 0 1 1 1 1 1
+setSeconds(17) on valid date
+  1999 0 1 1 1 17 1
+setSeconds(NaN, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(17) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(NaN, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(30, 17, 250) on valid date
+  1999 0 1 1 30 17 250
+setMinutes() on valid date
+  1999 0 1 1 1 1 1
+setMinutes(30) on valid date
+  1999 0 1 1 30 1 1
+setMinutes(NaN, 17, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(30, 17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(30) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(NaN, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(30, 17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(15, 30, 17, 250) on valid date
+  1999 0 1 15 30 17 250
+setHours() on valid date
+  1999 0 1 1 1 1 1
+setHours(15) on valid date
+  1999 0 1 15 1 1 1
+setHours(NaN, 30, 17, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(15, 30, 17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(15, 30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(15) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(NaN, 30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(15, 30, 17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setDate(12) on valid date
+  1999 0 12 1 1 1 1
+setDate() on valid date
+  1999 0 1 1 1 1 1
+setDate(12) on valid date
+  1999 0 12 1 1 1 1
+setDate(NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setDate(12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setDate() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setDate(12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setDate(NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(3, 12) on valid date
+  1999 3 12 1 1 1 1
+setMonth() on valid date
+  1999 0 1 1 1 1 1
+setMonth(3) on valid date
+  1999 3 1 1 1 1 1
+setMonth(NaN, 12) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(3, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(3, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(3) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(NaN, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(3, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(2006, 3, 12) on valid date
+  2006 3 12 1 1 1 1
+setFullYear() on valid date
+  1999 0 1 1 1 1 1
+setFullYear(2006) on valid date
+  2006 0 1 1 1 1 1
+setFullYear(NaN, 3, 12) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(2006, 3, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(2006, 3, 12) on invalid date
+  2006 3 12 0 0 0 0
+setFullYear() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(2006) on invalid date
+  2006 0 1 0 0 0 0
+setFullYear(NaN, 3, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(2006, 3, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN
+setUTCMilliseconds(250) on valid date
+  1999 0 1 1 1 1 250 UTC
+setUTCMilliseconds() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCMilliseconds(250) on valid date
+  1999 0 1 1 1 1 250 UTC
+setUTCMilliseconds(NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(17, 250) on valid date
+  1999 0 1 1 1 17 250 UTC
+setUTCSeconds() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCSeconds(17) on valid date
+  1999 0 1 1 1 17 1 UTC
+setUTCSeconds(NaN, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(17) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(NaN, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(30, 17, 250) on valid date
+  1999 0 1 1 30 17 250 UTC
+setUTCMinutes() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCMinutes(30) on valid date
+  1999 0 1 1 30 1 1 UTC
+setUTCMinutes(NaN, 17, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(30, 17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(30) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(NaN, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(30, 17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(15, 30, 17, 250) on valid date
+  1999 0 1 15 30 17 250 UTC
+setUTCHours() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCHours(15) on valid date
+  1999 0 1 15 1 1 1 UTC
+setUTCHours(NaN, 30, 17, 250) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(15, 30, 17, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(15, 30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(15) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(NaN, 30, 17, 250) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(15, 30, 17, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate(12) on valid date
+  1999 0 12 1 1 1 1 UTC
+setUTCDate() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCDate(12) on valid date
+  1999 0 12 1 1 1 1 UTC
+setUTCDate(NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate(12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate(12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate(NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(3, 12) on valid date
+  1999 3 12 1 1 1 1 UTC
+setUTCMonth() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCMonth(3) on valid date
+  1999 3 1 1 1 1 1 UTC
+setUTCMonth(NaN, 12) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(3, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(3, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(3) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(NaN, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(3, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(2006, 3, 12) on valid date
+  2006 3 12 1 1 1 1 UTC
+setUTCFullYear() on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCFullYear(2006) on valid date
+  2006 0 1 1 1 1 1 UTC
+setUTCFullYear(NaN, 3, 12) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(2006, 3, NaN) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(2006, 3, 12) on invalid date
+  2006 3 12 0 0 0 0 UTC
+setUTCFullYear() on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(2006) on invalid date
+  2006 0 1 0 0 0 0 UTC
+setUTCFullYear(NaN, 3, 12) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(2006, 3, NaN) on invalid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+// coercion
+setMilliseconds(arg0) on valid date
+  arg0.valueOf()
+  1999 0 1 1 1 1 250
+setMilliseconds(arg0) on invalid date
+  arg0.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setSeconds(arg0, arg1) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  1999 0 1 1 1 17 250
+setSeconds(arg0, arg1) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setMinutes(arg0, arg1, arg2) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  1999 0 1 1 30 17 250
+setMinutes(arg0, arg1, arg2) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setHours(arg0, arg1, arg2, arg3) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  arg3.valueOf()
+  1999 0 1 15 30 17 250
+setHours(arg0, arg1, arg2, arg3) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  arg3.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setDate(arg0) on valid date
+  arg0.valueOf()
+  1999 0 12 1 1 1 1
+setDate(arg0) on invalid date
+  arg0.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setMonth(arg0, arg1) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  1999 3 12 1 1 1 1
+setMonth(arg0, arg1) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN
+setFullYear(arg0, arg1, arg2) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  2006 3 12 1 1 1 1
+setFullYear(arg0, arg1, arg2) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  2006 3 12 0 0 0 0
+setUTCMilliseconds(arg0) on valid date
+  arg0.valueOf()
+  1999 0 1 1 1 1 250 UTC
+setUTCMilliseconds(arg0) on invalid date
+  arg0.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCSeconds(arg0, arg1) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  1999 0 1 1 1 17 250 UTC
+setUTCSeconds(arg0, arg1) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMinutes(arg0, arg1, arg2) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  1999 0 1 1 30 17 250 UTC
+setUTCMinutes(arg0, arg1, arg2) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(arg0, arg1, arg2, arg3) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  arg3.valueOf()
+  1999 0 1 15 30 17 250 UTC
+setUTCHours(arg0, arg1, arg2, arg3) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  arg3.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCDate(arg0) on valid date
+  arg0.valueOf()
+  1999 0 12 1 1 1 1 UTC
+setUTCDate(arg0) on invalid date
+  arg0.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMonth(arg0, arg1) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  1999 3 12 1 1 1 1 UTC
+setUTCMonth(arg0, arg1) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCFullYear(arg0, arg1, arg2) on valid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  2006 3 12 1 1 1 1 UTC
+setUTCFullYear(arg0, arg1, arg2) on invalid date
+  arg0.valueOf()
+  arg1.valueOf()
+  arg2.valueOf()
+  2006 3 12 0 0 0 0 UTC
+setUTCHours(hour, min, sec, ms) on valid date
+  hour.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(hour, min, sec, ms) on valid date
+  hour.valueOf()
+  min.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCHours(hour, min, sec, ms) on invalid date
+  hour.valueOf()
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setFullYear(year, month, day) on valid date
+  year.valueOf()
+  month.valueOf()
+  [class Error]
+  Error: month
+	at Function/<anonymous>()
+	at Date/_setFullYear()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Date/http://adobe.com/AS3/2006/builtin::setFullYear()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test$/call()
+	at Test()
+  1999 0 1 1 1 1 1
+// argument values
+setUTCMilliseconds(1.9) on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCMilliseconds(-1.9) on valid date
+  1999 0 1 1 1 0 999 UTC
+setUTCMilliseconds(-1) on valid date
+  1999 0 1 1 1 0 999 UTC
+setUTCMilliseconds(-0) on valid date
+  1999 0 1 1 1 1 0 UTC
+setUTCMilliseconds(100000000000000000000) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(Infinity) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(-Infinity) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds("5") on valid date
+  1999 0 1 1 1 1 5 UTC
+setUTCMilliseconds(" 5") on valid date
+  1999 0 1 1 1 1 5 UTC
+setUTCMilliseconds("0x10") on valid date
+  1999 0 1 1 1 1 16 UTC
+setUTCMilliseconds("1e3") on valid date
+  1999 0 1 1 1 2 0 UTC
+setUTCMilliseconds("") on valid date
+  1999 0 1 1 1 1 0 UTC
+setUTCMilliseconds("x") on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(null) on valid date
+  1999 0 1 1 1 1 0 UTC
+setUTCMilliseconds(undefined) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds(true) on valid date
+  1999 0 1 1 1 1 1 UTC
+setUTCMilliseconds(false) on valid date
+  1999 0 1 1 1 1 0 UTC
+setUTCMilliseconds([object Object]) on valid date
+  NaN NaN NaN NaN NaN NaN NaN UTC
+setUTCMilliseconds([]) on valid date
+  1999 0 1 1 1 1 0 UTC
+setUTCMilliseconds([7]) on valid date
+  1999 0 1 1 1 1 7 UTC
+setUTCFullYear(99) on valid date
+  99 0 1 1 1 1 1 UTC
+// strings and getters of an invalid date
+toString(): Invalid Date
+toDateString(): Invalid Date
+toTimeString(): Invalid Date
+toLocaleString(): Invalid Date
+toLocaleDateString(): Invalid Date
+toLocaleTimeString(): Invalid Date
+toUTCString(): Invalid Date
+valueOf(): NaN
+getTimezoneOffset(): NaN
+getDay(): NaN
+getUTCDay(): NaN
+String(): Invalid Date
