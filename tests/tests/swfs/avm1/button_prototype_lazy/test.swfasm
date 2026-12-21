@@ -8,8 +8,7 @@ Swf(
 
         // Frame 1
         DoAction(Rascal(file: "test.as")),
-        // DefineButton2: character 1, no records, no actions.
-        Raw(code: 34, data: InlineBytes(["0100", "00", "0000", "00"])),
+        DefineButton2(id: 1, records: []),
         ShowFrame,
 
         // Frame 2
