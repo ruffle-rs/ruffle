@@ -1,0 +1,132 @@
+avm2: init: content: [object AVM1Movie]
+avm2: init: blendMode: "normal"
+avm2: init: after blendMode = "multiply": "multiply"
+avm1: initial: string "multiply"
+avm1: after blendMode = 15: undefined "undefined"
+avm1: blendMode = number "0": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "1": string "normal"
+avm2: blendMode: "normal"
+avm1: blendMode = number "2": string "layer"
+avm2: blendMode: "layer"
+avm1: blendMode = number "3": string "multiply"
+avm2: blendMode: "multiply"
+avm1: blendMode = number "4": string "screen"
+avm2: blendMode: "screen"
+avm1: blendMode = number "5": string "lighten"
+avm2: blendMode: "lighten"
+avm1: blendMode = number "6": string "darken"
+avm2: blendMode: "darken"
+avm1: blendMode = number "7": string "difference"
+avm2: blendMode: "difference"
+avm1: blendMode = number "8": string "add"
+avm2: blendMode: "add"
+avm1: blendMode = number "9": string "subtract"
+avm2: blendMode: "subtract"
+avm1: blendMode = number "10": string "invert"
+avm2: blendMode: "invert"
+avm1: blendMode = number "11": string "alpha"
+avm2: blendMode: "alpha"
+avm1: blendMode = number "12": string "erase"
+avm2: blendMode: "erase"
+avm1: blendMode = number "13": string "overlay"
+avm2: blendMode: "overlay"
+avm1: blendMode = number "14": string "hardlight"
+avm2: blendMode: "hardlight"
+avm1: blendMode = number "15": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "16": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "17": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "255": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "15.5": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "258": string "layer"
+avm2: blendMode: "layer"
+avm1: blendMode = number "271": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = number "-241": undefined "undefined"
+avm2: blendMode: null
+avm1: blendMode = string "darken": string "darken"
+avm2: blendMode: "darken"
+avm1: blendMode = string "shader": string "invert"
+avm2: blendMode: "invert"
+avm1: blendMode = string "foo": string "invert"
+avm2: blendMode: "invert"
+avm1: blendMode = string "": string "invert"
+avm2: blendMode: "invert"
+avm1: blendMode = undefined "undefined": string "normal"
+avm2: blendMode: "normal"
+avm1: blendMode = null "null": string "normal"
+avm2: blendMode: "normal"
+avm2: blendMode = "normal": "normal"
+avm1: blendMode: string "normal"
+avm2: blendMode = "layer": "layer"
+avm1: blendMode: string "layer"
+avm2: blendMode = "multiply": "multiply"
+avm1: blendMode: string "multiply"
+avm2: blendMode = "screen": "screen"
+avm1: blendMode: string "screen"
+avm2: blendMode = "lighten": "lighten"
+avm1: blendMode: string "lighten"
+avm2: blendMode = "darken": "darken"
+avm1: blendMode: string "darken"
+avm2: blendMode = "difference": "difference"
+avm1: blendMode: string "difference"
+avm2: blendMode = "add": "add"
+avm1: blendMode: string "add"
+avm2: blendMode = "subtract": "subtract"
+avm1: blendMode: string "subtract"
+avm2: blendMode = "invert": "invert"
+avm1: blendMode: string "invert"
+avm2: blendMode = "alpha": "alpha"
+avm1: blendMode: string "alpha"
+avm2: blendMode = "erase": "erase"
+avm1: blendMode: string "erase"
+avm2: blendMode = "overlay": "overlay"
+avm1: blendMode: string "overlay"
+avm2: blendMode = "hardlight": "hardlight"
+avm1: blendMode: string "hardlight"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "shader": "invert"
+avm1: blendMode: string "invert"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "Normal": "invert"
+avm1: blendMode: string "invert"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "foo": "invert"
+avm1: blendMode: string "invert"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "": "invert"
+avm1: blendMode: string "invert"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "15": "invert"
+avm1: blendMode: string "invert"
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = 3: "invert"
+avm1: blendMode: string "invert"
+avm2: [class TypeError] TypeError: Error #2007: Parameter blendMode must be non-null.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = null: "invert"
+avm1: blendMode: string "invert"
+avm2: [class TypeError] TypeError: Error #2007: Parameter blendMode must be non-null.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = undefined: "invert"
+avm1: blendMode: string "invert"
+avm1: done
