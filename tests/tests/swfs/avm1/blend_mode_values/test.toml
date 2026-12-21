@@ -1,0 +1,27 @@
+num_ticks = 1
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
+
+[subtests.fp9]
+output_path = "output.fp9.windows.txt"
+player_options.version = 9
+
+[subtests.fp10]
+output_path = "output.fp10.windows.txt"
+player_options.version = 10
+
+# Outputs from Linux Flash Player, where numbers out of the i32 range don't
+# wrap. Ruffle emulates Windows Flash Player.
+[subtests.fp9_linux]
+output_path = "output.fp9.linux.txt"
+player_options.version = 9
+known_failure = true
+
+[subtests.fp10_linux]
+output_path = "output.fp10.linux.txt"
+player_options.version = 10
+known_failure = true
