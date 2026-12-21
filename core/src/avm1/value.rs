@@ -3,7 +3,7 @@ use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::avm1::function::ExecutionReason;
 use crate::avm1::object::NativeObject;
-use crate::display_object::TDisplayObject;
+use crate::display_object::{ExtendedBlendMode, TDisplayObject};
 use crate::ecma_conversions::{
     f64_to_wrapping_i16, f64_to_wrapping_i32, f64_to_wrapping_u8, f64_to_wrapping_u16,
     f64_to_wrapping_u32,
@@ -450,12 +450,34 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    pub fn as_blend_mode(&self) -> Option<swf::BlendMode> {
+    pub fn as_blend_mode(&self, player_version: u8) -> Option<ExtendedBlendMode> {
         match *self {
-            Value::Undefined | Value::Null => Some(swf::BlendMode::Normal),
-            Value::Number(n) => swf::BlendMode::from_u8(f64_to_wrapping_u8(n)),
+            Value::Undefined | Value::Null => Some(ExtendedBlendMode::Normal),
+            // The low byte of the number is used (e.g. 257 is 1). This is
+            // Windows Flash Player's behavior, Linux Flash Player doesn't wrap
+            // numbers out of the i32 range (e.g. 2^32 + 15 isn't 15).
+            Value::Number(n) => {
+                let n = f64_to_wrapping_u8(n);
+                let mode = match n {
+                    0 => None,
+                    // From Flash Player 10, 15 is accepted, but reads back as
+                    // "" in AVM1. When AVM1 sets it on an AVM1Movie, AVM2 reads
+                    // "shader", and "shader" set from AVM2 reads back as "" in
+                    // AVM1, so it's most likely the shader blend mode (see
+                    // mixed_avm/avm2_loads_avm1_blend_mode).
+                    15 if player_version >= 10 => Some(ExtendedBlendMode::Shader),
+                    n => swf::BlendMode::from_u8(n).map(Into::into),
+                };
+                if player_version <= 9 {
+                    // Flash Player 9 keeps any other number too, and reads it
+                    // back as undefined.
+                    Some(mode.unwrap_or(ExtendedBlendMode::Unknown(n)))
+                } else {
+                    mode
+                }
+            }
             // Note that strings like `"5"` *are not* coerced.
-            Value::String(s) => s.to_string().parse().ok(),
+            Value::String(s) => ExtendedBlendMode::from_avm1_str(&s),
             // Anything else is not coerced either.
             Value::Bool(_) | Value::Object(_) | Value::MovieClip(_) => None,
         }

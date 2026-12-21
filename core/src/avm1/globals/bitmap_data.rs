@@ -518,7 +518,10 @@ fn draw<'gc>(
 
     let mut blend_mode = BlendMode::Normal;
     if let Some(value) = args.get(3) {
-        if let Some(mode) = value.as_blend_mode() {
+        if let Some(mode) = value
+            .as_blend_mode(activation.context.player_version)
+            .and_then(|mode| mode.try_into().ok())
+        {
             blend_mode = mode;
         } else {
             tracing::error!("Unknown blend mode {value:?}");
