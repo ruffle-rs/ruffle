@@ -80,6 +80,24 @@ impl<T: PointCoordinate + Ord> Rectangle<T> {
     }
 }
 
+impl Rectangle<Twips> {
+    /// Like [`Self::width`], but wraps around if the result doesn't fit in
+    /// an `i32`.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_width(&self) -> Twips {
+        self.x_max.wrapping_sub(self.x_min)
+    }
+
+    /// Like [`Self::height`], but wraps around if the result doesn't fit in
+    /// an `i32`.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_height(&self) -> Twips {
+        self.y_max.wrapping_sub(self.y_min)
+    }
+}
+
 impl<T: Coordinate> Rectangle<T> {
     pub const INVALID: Self = Self {
         x_min: T::INVALID,
