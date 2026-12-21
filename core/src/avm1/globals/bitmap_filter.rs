@@ -96,6 +96,38 @@ pub fn avm1_to_filter<'gc>(
     }
 }
 
+/// Converts the value assigned to the `filters` property of a display object.
+///
+/// Only the own data properties of the array (or array-like object) are used,
+/// i.e. `length` and the elements in `0..length`, ignoring virtual properties
+/// and the prototype.
+pub fn value_to_filters<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    value: Value<'gc>,
+) -> Result<Box<[Filter]>, Error<'gc>> {
+    let mut filters = vec![];
+    if let Value::Object(array) = value {
+        let length = array.length(activation)?;
+        // Flash Player checks every index below `length`, which takes very
+        // long for a large `length`. Missing elements are skipped anyway, so
+        // check only the existing ones when there are fewer properties.
+        let indices: Vec<i32> =
+            if usize::try_from(length).unwrap_or(0) <= array.own_property_count() {
+                (0..length).collect()
+            } else {
+                array.own_element_indices(length)
+            };
+        for index in indices {
+            if let Value::Object(object) = array.get_element(activation, index)
+                && let Some(filter) = avm1_to_filter(object, activation.context)
+            {
+                filters.push(filter);
+            }
+        }
+    }
+    Ok(filters.into_boxed_slice())
+}
+
 pub fn filter_to_avm1<'gc>(activation: &mut Activation<'_, 'gc>, filter: Filter) -> Value<'gc> {
     let (native, class_name) = match filter {
         Filter::BevelFilter(filter) => (

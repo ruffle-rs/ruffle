@@ -124,18 +124,7 @@ fn set_filters<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
-    let mut filters = vec![];
-    if let Value::Object(value) = value {
-        for index in value.get_keys(activation, false).into_iter().rev() {
-            let filter_object = value
-                .get(index, activation)?
-                .coerce_to_object_or_bare(activation)?;
-            if let Some(filter) = bitmap_filter::avm1_to_filter(filter_object, activation.context) {
-                filters.push(filter);
-            }
-        }
-    }
-    this.set_filters(filters.into_boxed_slice());
+    this.set_filters(bitmap_filter::value_to_filters(activation, value)?);
     Ok(())
 }
 
