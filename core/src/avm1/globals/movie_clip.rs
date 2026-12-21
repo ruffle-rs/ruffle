@@ -141,8 +141,8 @@ pub fn new_rectangle<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let x = rectangle.x_min.to_pixels();
     let y = rectangle.y_min.to_pixels();
-    let width = rectangle.width().to_pixels();
-    let height = rectangle.height().to_pixels();
+    let width = rectangle.wrapping_width().to_pixels();
+    let height = rectangle.wrapping_height().to_pixels();
 
     activation.instantiate_class_as_script(
         [istr!("flash"), istr!("geom"), istr!("Rectangle")],
@@ -165,10 +165,10 @@ pub fn object_to_rectangle<'gc>(
     }
     let [x, y, width, height] = values;
     Ok(Some(Rectangle {
-        x_min: Twips::from_pixels_i32(x),
-        x_max: Twips::from_pixels_i32(x + width),
-        y_min: Twips::from_pixels_i32(y),
-        y_max: Twips::from_pixels_i32(y + height),
+        x_min: Twips::from_pixels_i32_wrapping(x),
+        x_max: Twips::from_pixels_i32_wrapping(x.wrapping_add(width)),
+        y_min: Twips::from_pixels_i32_wrapping(y),
+        y_max: Twips::from_pixels_i32_wrapping(y.wrapping_add(height)),
     }))
 }
 

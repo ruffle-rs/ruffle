@@ -109,6 +109,21 @@ impl Twips {
         Self(pixels * Self::TWIPS_PER_PIXEL)
     }
 
+    /// Converts the given number of `pixels` into twips, wrapping around if
+    /// the result doesn't fit in an `i32`.
+    #[inline]
+    pub const fn from_pixels_i32_wrapping(pixels: i32) -> Self {
+        Self(pixels.wrapping_mul(Self::TWIPS_PER_PIXEL))
+    }
+
+    /// Subtracts `other` from this twips value, wrapping around if the result
+    /// doesn't fit in an `i32`.
+    #[inline]
+    #[must_use]
+    pub const fn wrapping_sub(self, other: Self) -> Self {
+        Self(self.0.wrapping_sub(other.0))
+    }
+
     /// Converts this twips value into pixel units.
     ///
     /// This is a lossless operation.

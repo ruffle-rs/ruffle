@@ -1,5 +1,5 @@
 num_ticks = 3
-known_failure.panic = "attempt to multiply with overflow"
+known_failure = true
 
 [[compilers]]
 type = "Swfasm"
