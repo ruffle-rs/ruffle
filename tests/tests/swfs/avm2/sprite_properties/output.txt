@@ -1,0 +1,72 @@
+// defaults
+  sprite: buttonMode=false useHandCursor=true hitArea=null
+  clip: buttonMode=false useHandCursor=true hitArea=null
+  root: buttonMode=false useHandCursor=true hitArea=null
+HitSprite before super(): buttonMode=false useHandCursor=true hitArea=null
+HitSprite after super(): buttonMode=false useHandCursor=true hitArea=null
+// changed before super()
+HitSprite before super(): buttonMode=false useHandCursor=true hitArea=null
+HitSprite changed before super(): buttonMode=true useHandCursor=false hitArea=hitBeforeSuper
+HitSprite after super(): buttonMode=true useHandCursor=false hitArea=hitBeforeSuper
+// toggling
+sprite.buttonMode = true
+  sprite: buttonMode=true useHandCursor=true hitArea=null
+sprite.buttonMode = false
+  sprite: buttonMode=false useHandCursor=true hitArea=null
+sprite.useHandCursor = false
+  sprite: buttonMode=false useHandCursor=false hitArea=null
+sprite.useHandCursor = true
+  sprite: buttonMode=false useHandCursor=true hitArea=null
+clip.buttonMode = true
+  clip: buttonMode=true useHandCursor=true hitArea=null
+clip.buttonMode = false
+  clip: buttonMode=false useHandCursor=true hitArea=null
+clip.useHandCursor = false
+  clip: buttonMode=false useHandCursor=false hitArea=null
+clip.useHandCursor = true
+  clip: buttonMode=false useHandCursor=true hitArea=null
+// hitArea
+initial
+  a: hitArea=null
+  b: hitArea=null
+  hit: hitArea=null
+a.hitArea = hit
+  a: hitArea=hit
+  b: hitArea=null
+  hit: hitArea=null
+b.hitArea = hit
+  a: hitArea=hit
+  b: hitArea=hit
+  hit: hitArea=null
+a.hitArea = hitClip
+  a: hitArea=hitClip
+  b: hitArea=hit
+  hit: hitArea=null
+  hitClip: hitArea=null
+a.hitArea = a
+  a: hitArea=a
+  b: hitArea=hit
+  hit: hitArea=null
+  hitClip: hitArea=null
+hit.hitArea = a
+  a: hitArea=a
+  b: hitArea=hit
+  hit: hitArea=a
+a.hitArea = hitSprite
+  a: hitArea=hitSprite
+  hitSprite: hitArea=null
+a.hitArea = root
+  a: hitArea=root
+  root: hitArea=null
+a.hitArea = b.hitArea = null
+  a: hitArea=null
+  b: hitArea=null
+  hit: hitArea=a
+  hitClip: hitArea=null
+// hitArea of an object on the display list
+after removing a
+  a: hitArea=hit
+  hit: hitArea=a
+after removing hit
+  a: hitArea=hit
+  hit: hitArea=a
