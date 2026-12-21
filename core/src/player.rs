@@ -335,6 +335,9 @@ pub struct Player {
     /// Whether we're emulating the release or the debug build.
     player_mode: PlayerMode,
 
+    /// The platform of the Flash Player whose behavior we're matching.
+    platform: EmulatedPlatform,
+
     tick_mode: TickMode,
 
     run_state: RunState,
@@ -2301,6 +2304,7 @@ impl Player {
             let mut update_context = UpdateContext {
                 player_version: this.player_version,
                 player_mode: this.player_mode,
+                platform: this.platform,
                 allow_networking: this.allow_networking,
                 root_swf,
                 library,
@@ -2647,6 +2651,7 @@ pub struct PlayerBuilder {
     player_version: Option<u8>,
     player_runtime: PlayerRuntime,
     player_mode: PlayerMode,
+    platform: EmulatedPlatform,
     tick_mode: TickMode,
     quality: StageQuality,
     page_url: Option<String>,
@@ -2707,6 +2712,7 @@ impl PlayerBuilder {
             player_version: None,
             player_runtime: PlayerRuntime::default(),
             player_mode: PlayerMode::default(),
+            platform: EmulatedPlatform::default(),
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
             page_url: None,
@@ -2907,6 +2913,13 @@ impl PlayerBuilder {
     /// Configures the player mode (default is `PlayerMode::Release`)
     pub fn with_player_mode(mut self, mode: PlayerMode) -> Self {
         self.player_mode = mode;
+        self
+    }
+
+    /// Configures the platform of the Flash Player whose behavior to match
+    /// where it differs between platforms (default is [`EmulatedPlatform::default`]).
+    pub fn with_platform(mut self, platform: EmulatedPlatform) -> Self {
+        self.platform = platform;
         self
     }
 
@@ -3120,6 +3133,7 @@ impl PlayerBuilder {
                 player_version,
                 player_runtime: self.player_runtime,
                 player_mode: self.player_mode,
+                platform: self.platform,
                 tick_mode: self.tick_mode,
                 run_state: if self.autoplay {
                     RunState::Playing
@@ -3335,6 +3349,23 @@ pub enum PlayerMode {
 
     /// Represents the debug version of Flash Player, i.e. flashplayerdebugger.
     Debug,
+}
+
+/// The platform of the Flash Player whose behavior to match where it
+/// differs between platforms.
+///
+/// It lets Ruffle emulate the Flash Player of other platforms. It's not meant
+/// to make Ruffle depend on the platform it runs on, so it should virtually
+/// never be set from the host OS or the build target.
+#[derive(Default, Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum EmulatedPlatform {
+    /// The default, as most content was made for Flash Player for Windows.
+    #[default]
+    Windows,
+    Linux,
+    Macos,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
