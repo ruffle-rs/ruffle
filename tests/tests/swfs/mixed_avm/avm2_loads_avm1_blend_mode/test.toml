@@ -1,0 +1,24 @@
+num_ticks = 150
+known_failure = true
+log_warnings = false
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Rascal"
+target = "avm1_child.swf"
+scripts = ["avm1_child.as"]
+swf_version = 8
+
+[subtests.fp9]
+output_path = "output.fp9.txt"
+player_options.version = 9
+
+[subtests.fp10]
+output_path = "output.fp10.txt"
+player_options.version = 10
