@@ -3,17 +3,11 @@ Swf(
     tags: [
         // DefineFont + DefineFontInfo2, then DefineFont2 with the same name.
         DefineFont(id: 1, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 1
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "01 00",                   // Font ID
-                "08",                      // Name length
-                "54 65 73 74 46 6f 6e 74", // Name "TestFont"
-                "01",                      // Flags: wide codes
-                "01",                      // Language code
-                "30 00 31 00 32 00 33 00", // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 1,
+            name: "TestFont",
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont2 2
         Raw(
@@ -57,46 +51,29 @@ Swf(
             ]),
         ),
         DefineFont(id: 4, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 4
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "04 00",                      // Font ID
-                "09",                         // Name length
-                "54 65 73 74 46 6f 6e 74 32", // Name "TestFont2"
-                "01",                         // Flags: wide codes
-                "01",                         // Language code
-                "30 00 31 00 32 00 33 00",    // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 4,
+            name: "TestFont2",
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // Only DefineFont + DefineFontInfo2.
         DefineFont(id: 5, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 5
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "05 00",                   // Font ID
-                "08",                      // Name length
-                "49 6e 66 6f 4f 6e 6c 79", // Name "InfoOnly"
-                "01",                      // Flags: wide codes
-                "01",                      // Language code
-                "30 00 31 00 32 00 33 00", // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 5,
+            name: "InfoOnly",
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont + DefineFontInfo(2) with style flags, then a regular
         // DefineFont2 with the same name.
         DefineFont(id: 6, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 6
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "06 00",                   // Font ID
-                "07",                      // Name length
-                "49 74 61 6c 69 63 32",    // Name "Italic2"
-                "05",                      // Flags: wide codes, italic
-                "01",                      // Language code
-                "30 00 31 00 32 00 33 00", // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 6,
+            name: "Italic2",
+            italic: true,
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont2 7
         Raw(
@@ -119,17 +96,12 @@ Swf(
             ]),
         ),
         DefineFont(id: 8, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 8
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "08 00",                   // Font ID
-                "05",                      // Name length
-                "42 6f 6c 64 32",          // Name "Bold2"
-                "03",                      // Flags: wide codes, bold
-                "01",                      // Language code
-                "30 00 31 00 32 00 33 00", // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 8,
+            name: "Bold2",
+            bold: true,
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont2 9
         Raw(
@@ -152,17 +124,13 @@ Swf(
             ]),
         ),
         DefineFont(id: 10, glyphs: [(), (), (), ()]),
-        // DefineFontInfo2 for font 10
-        Raw(
-            code: 62,
-            data: InlineBytes([
-                "0a 00",                            // Font ID
-                "0b",                               // Name length
-                "42 6f 6c 64 49 74 61 6c 69 63 32", // Name "BoldItalic2"
-                "07",                               // Flags: wide codes, bold, italic
-                "01",                               // Language code
-                "30 00 31 00 32 00 33 00",          // Code table "0123"
-            ]),
+        DefineFontInfo2(
+            font: 10,
+            name: "BoldItalic2",
+            italic: true,
+            bold: true,
+            language: Latin,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont2 11
         Raw(
@@ -185,16 +153,11 @@ Swf(
             ]),
         ),
         DefineFont(id: 12, glyphs: [(), (), (), ()]),
-        // DefineFontInfo for font 12
-        Raw(
-            code: 13,
-            data: InlineBytes([
-                "0c 00",                   // Font ID
-                "07",                      // Name length
-                "49 74 61 6c 69 63 31",    // Name "Italic1"
-                "05",                      // Flags: wide codes, italic
-                "30 00 31 00 32 00 33 00", // Code table "0123"
-            ]),
+        DefineFontInfo(
+            font: 12,
+            name: "Italic1",
+            italic: true,
+            codes: [48, 49, 50, 51], // "0123"
         ),
         // DefineFont2 13
         Raw(

@@ -56,34 +56,26 @@ def define_font(font_id):
 
 def define_font_info(font_id, name, info, style):
     is_bold, is_italic = STYLES[style]
-    flags = 0x01
-    flag_names = ["wide codes"]
-
-    if is_bold:
-        flags |= 0x02
-        flag_names.append("bold")
+    lines = [
+        f"        {INFO_VERSIONS[info]}(",
+        f"            font: {font_id},",
+        f'            name: "{name}",',
+    ]
 
     if is_italic:
-        flags |= 0x04
-        flag_names.append("italic")
+        lines.append("            italic: true,")
 
-    rows = [
-        (hex_bytes(u16(font_id)), "Font ID"),
-        (f"{len(name):02x}", "Name length"),
-        (hex_bytes(name.encode("ascii")), f'Name "{name}"'),
-        (f"{flags:02x}", f"Flags: {style_comment(flag_names)}"),
-    ]
+    if is_bold:
+        lines.append("            bold: true,")
 
     if info == "I2":
-        rows.append(("01", "Language code"))
+        lines.append("            language: Latin,")
 
-    rows.append(("30 00 31 00 32 00 33 00", 'Code table "0123"'))
-
-    code = 13 if info == "I1" else 62
-    return [
-        f"        // {INFO_VERSIONS[info]} for font {font_id}",
-        *raw_tag(code, rows),
+    lines += [
+        '            codes: [48, 49, 50, 51], // "0123"',
+        "        ),",
     ]
+    return lines
 
 
 def define_font_2(font_id, name, style):
