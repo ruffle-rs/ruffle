@@ -1,10 +1,13 @@
+use crate::avm1::Value;
+use crate::string::{AvmString, HasStringContext, WStr};
+use ruffle_macros::istr;
 use std::{
     fmt::{self, Display, Formatter},
     str::FromStr,
 };
 
 /// Like `swf::BlendMode`, but contains variants that cannot be read from
-/// a SWF (currently, just `Shader`).
+/// a SWF (`Shader` and `Unknown`).
 #[derive(Default, Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ExtendedBlendMode {
     #[default]
@@ -23,6 +26,10 @@ pub enum ExtendedBlendMode {
     Overlay,
     HardLight,
     Shader,
+
+    /// A blend mode without a name, which AVM1 in Flash Player 9 keeps when
+    /// it's set by number.
+    Unknown(u8),
 }
 
 impl FromStr for ExtendedBlendMode {
@@ -69,6 +76,7 @@ impl Display for ExtendedBlendMode {
             ExtendedBlendMode::Overlay => "overlay",
             ExtendedBlendMode::HardLight => "hardlight",
             ExtendedBlendMode::Shader => "shader",
+            ExtendedBlendMode::Unknown(_) => "",
         };
         f.write_str(s)
     }
@@ -113,7 +121,27 @@ impl TryInto<swf::BlendMode> for ExtendedBlendMode {
             ExtendedBlendMode::Erase => Ok(swf::BlendMode::Erase),
             ExtendedBlendMode::Overlay => Ok(swf::BlendMode::Overlay),
             ExtendedBlendMode::HardLight => Ok(swf::BlendMode::HardLight),
-            ExtendedBlendMode::Shader => Err(()),
+            ExtendedBlendMode::Shader | ExtendedBlendMode::Unknown(_) => Err(()),
+        }
+    }
+}
+
+impl ExtendedBlendMode {
+    /// Parses a blend mode name assigned to the AVM1 `blendMode` property.
+    pub fn from_avm1_str(s: &WStr) -> Option<Self> {
+        match s.to_utf8_lossy().parse() {
+            // The shader blend mode has no name, it's only reachable by number.
+            Ok(ExtendedBlendMode::Shader) | Err(()) => None,
+            Ok(mode) => Some(mode),
+        }
+    }
+
+    /// Gets the value of the AVM1 `blendMode` property for this blend mode.
+    pub fn to_avm1_value<'gc>(self, context: &impl HasStringContext<'gc>) -> Value<'gc> {
+        match self {
+            ExtendedBlendMode::Shader => istr!(context, "").into(),
+            ExtendedBlendMode::Unknown(_) => Value::Undefined,
+            mode => AvmString::new_utf8(context.strings_ref().gc(), mode.to_string()).into(),
         }
     }
 }

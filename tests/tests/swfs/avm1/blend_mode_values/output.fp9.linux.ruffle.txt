@@ -1,24 +1,24 @@
 // MovieClip.blendMode = 0..17
-0:"normal" 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:"invert" 16:"invert" 17:"invert"
+0:undefined 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:undefined 16:undefined 17:undefined
 // MovieClip.blendMode = value
--1: "invert"
--0.5: "normal"
+-1: undefined
+-0.5: undefined
 1.9: "normal"
 14.9: "hardlight"
-15.5: "invert"
-255: "invert"
-256: "normal"
+15.5: undefined
+255: undefined
+256: undefined
 257: "normal"
-271: "invert"
--241: "invert"
-2147483663: "invert"
+271: undefined
+-241: undefined
+2147483663: undefined
 -2147483903: "normal"
-4294967311: "invert"
-4294967295: "invert"
+4294967311: undefined
+4294967295: undefined
 -4294967295: "normal"
-NaN: "normal"
-Infinity: "normal"
--Infinity: "normal"
+NaN: undefined
+Infinity: undefined
+-Infinity: undefined
 "shader": "invert"
 "Shader": "invert"
 "": "invert"
@@ -28,31 +28,31 @@ null: "normal"
 undefined: "normal"
 true: "invert"
 // MovieClip.blendMode = 15, then read back
-read back: "invert"
-after assigning it back: "invert"
-after invert, assigning it again: "invert"
+read back: undefined
+after assigning it back: "normal"
+after invert, assigning it again: "normal"
 
 // Button.blendMode = 0..17
-0:"normal" 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:"invert" 16:"invert" 17:"invert"
+0:undefined 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:undefined 16:undefined 17:undefined
 // Button.blendMode = value
--1: "invert"
--0.5: "normal"
+-1: undefined
+-0.5: undefined
 1.9: "normal"
 14.9: "hardlight"
-15.5: "invert"
-255: "invert"
-256: "normal"
+15.5: undefined
+255: undefined
+256: undefined
 257: "normal"
-271: "invert"
--241: "invert"
-2147483663: "invert"
+271: undefined
+-241: undefined
+2147483663: undefined
 -2147483903: "normal"
-4294967311: "invert"
-4294967295: "invert"
+4294967311: undefined
+4294967295: undefined
 -4294967295: "normal"
-NaN: "normal"
-Infinity: "normal"
--Infinity: "normal"
+NaN: undefined
+Infinity: undefined
+-Infinity: undefined
 "shader": "invert"
 "Shader": "invert"
 "": "invert"
@@ -62,7 +62,7 @@ null: "normal"
 undefined: "normal"
 true: "invert"
 // Button.blendMode = 15, then read back
-read back: "invert"
-after assigning it back: "invert"
-after invert, assigning it again: "invert"
+read back: undefined
+after assigning it back: "normal"
+after invert, assigning it again: "normal"
 

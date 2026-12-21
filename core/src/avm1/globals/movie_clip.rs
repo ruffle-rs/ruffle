@@ -1700,18 +1700,17 @@ fn blend_mode<'gc>(
     this: MovieClip<'gc>,
     activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let mode = AvmString::new_utf8(activation.gc(), this.blend_mode().to_string());
-    Ok(mode.into())
+    Ok(this.blend_mode().to_avm1_value(activation))
 }
 
 fn set_blend_mode<'gc>(
     this: MovieClip<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     // No-op if value is not a valid blend mode.
-    if let Some(mode) = value.as_blend_mode() {
-        this.set_blend_mode(mode.into());
+    if let Some(mode) = value.as_blend_mode(activation.context.player_version) {
+        this.set_blend_mode(mode);
     } else {
         tracing::error!("Unknown blend mode {value:?}");
     }
