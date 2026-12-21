@@ -33,7 +33,7 @@ use crate::local_connection::LocalConnections;
 use crate::net_connection::NetConnections;
 use crate::orphan_manager::OrphanManager;
 use crate::player::PostFrameCallback;
-use crate::player::{MouseData, Player, PlayerRuntime};
+use crate::player::{EmulatedPlatform, MouseData, Player, PlayerRuntime};
 use crate::socket::Sockets;
 use crate::streams::StreamManager;
 use crate::string::HasStringContext;
@@ -91,6 +91,9 @@ pub struct UpdateContext<'gc> {
     pub player_version: u8,
 
     pub player_mode: PlayerMode,
+
+    /// The platform of the Flash Player whose behavior we're matching.
+    pub platform: EmulatedPlatform,
 
     /// The value of the `allowNetworking` parameter.
     pub allow_networking: NetworkingAccessMode,
