@@ -1,0 +1,116 @@
+// align
+align=""
+align="T" -> align="T"
+align="B" -> align="B"
+align="L" -> align="L"
+align="R" -> align="R"
+align="TL" -> align="TL"
+align="TR" -> align="TR"
+align="BL" -> align="BL"
+align="BR" -> align="BR"
+align="LT" -> align="TL"
+align="RB" -> align="BR"
+align="tl" -> align="TL"
+align="Tr" -> align="TR"
+align="TB" -> align="TB"
+align="LR" -> align="LR"
+align="TBLR" -> align="TBLR"
+align="tbbtlbltblbrllrbltlrtbl" -> align="TBLR"
+align="top" -> align="T"
+align="bottom" -> align="TB"
+align="left" -> align="TL"
+align="right" -> align="TR"
+align="center" -> align="TR"
+align="X" -> align=""
+align="T%20X" -> align="T"
+align="%u0154" -> align=""
+align="%u0142" -> align=""
+align="" -> align=""
+align=null -> align="L"
+align=undefined -> align="L"
+// scaleMode
+scaleMode="showAll"
+scaleMode="noScale" -> scaleMode="noScale"
+scaleMode="exactFit" -> scaleMode="exactFit"
+scaleMode="noBorder" -> scaleMode="noBorder"
+scaleMode="showAll" -> scaleMode="showAll"
+scaleMode="NOSCALE" -> scaleMode="noScale"
+scaleMode="noscale" -> scaleMode="noScale"
+scaleMode="NoBorder" -> scaleMode="noBorder"
+scaleMode="%20noScale" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode="noScale%20" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode="no_scale" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode="no%20scale" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode="invalid" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode="" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode=null -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+scaleMode=undefined -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::Stage/set scaleMode()
+	at Test/assign()
+	at Test()
+// displayState
+displayState="normal"
+displayState="normal" -> displayState="normal"
+displayState="NORMAL" -> displayState="normal"
+displayState="Normal" -> displayState="normal"
+displayState="%20normal" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+	at flash.display::Stage/set displayState()
+	at Test/assign()
+	at Test()
+displayState="invalid" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+	at flash.display::Stage/set displayState()
+	at Test/assign()
+	at Test()
+displayState="" -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+	at flash.display::Stage/set displayState()
+	at Test/assign()
+	at Test()
+displayState=null -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+	at flash.display::Stage/set displayState()
+	at Test/assign()
+	at Test()
+displayState=undefined -> [class ArgumentError]
+ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+	at flash.display::Stage/set displayState()
+	at Test/assign()
+	at Test()
+// showDefaultContextMenu
+showDefaultContextMenu=true
+showDefaultContextMenu=false -> showDefaultContextMenu=false
+showDefaultContextMenu=true -> showDefaultContextMenu=true
+// stageWidth and stageHeight
+stageWidth=100 -> stageWidth=550
+stageHeight=50 -> stageHeight=400
