@@ -7,8 +7,8 @@ These tests check how the fill and line style counts of `DefineShape` and
 `swf1/` and `swf2/` contain the same test in SWF 1 (before `DefineShape2`
 existed) and SWF 2.
 
-There are no scripts. Shape tags with the tested counts are written as raw
-bytes.
+There are no scripts. `DefineShape` tags with the tested counts are written
+with extended style counts. `DefineShape2` tags are written as raw bytes.
 
 ## Shapes
 
