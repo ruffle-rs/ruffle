@@ -1,0 +1,94 @@
+// See Test.as.
+Swf(
+    version: 10,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+
+        // 20x20 rectangle
+        DefineShape(
+            id: 1,
+            bounds: (width: 20, height: 20),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 20),
+                    StraightEdge(dy: 20),
+                    StraightEdge(dx: -20),
+                    StraightEdge(dy: -20),
+                ],
+            ),
+        ),
+
+        DefineButton2(
+            id: 2,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+        ),
+        DefineButton2(
+            id: 3,
+            track_as_menu: true,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+        ),
+        // DefineButton has no TrackAsMenu flag.
+        DefineButton(
+            id: 4,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+            actions: InlineBytes("00"),
+        ),
+
+        DoAbc(Asc(
+            file: "Test.as",
+            scripts: [
+                "TracingButton.as",
+                "PushButton.as",
+                "MenuButton.as",
+                "OldButton.as",
+            ],
+        )),
+        SymbolClass([
+            (character: 0, name: "Test"),
+            (character: 2, name: "PushButton"),
+            (character: 3, name: "MenuButton"),
+            (character: 4, name: "OldButton"),
+        ]),
+
+        // Frame 1
+        PlaceObject2(depth: 1, character: 2, name: "timelinePush"),
+        PlaceObject2(
+            depth: 2,
+            character: 3,
+            name: "timelineMenu",
+            matrix: (translate_x: 40),
+        ),
+        PlaceObject2(
+            depth: 3,
+            character: 4,
+            name: "timelineOld",
+            matrix: (translate_x: 80),
+        ),
+        ShowFrame,
+
+        // Frame 2
+        RemoveObject2(depth: 2),
+        ShowFrame,
+
+        // Frame 3: timelineMenu is placed again, timelinePush is moved.
+        PlaceObject2(
+            depth: 2,
+            character: 3,
+            name: "timelineMenu",
+            matrix: (translate_x: 40),
+        ),
+        PlaceObject2(depth: 1, move: true, matrix: (translate_y: 40)),
+        ShowFrame,
+        End,
+    ],
+)

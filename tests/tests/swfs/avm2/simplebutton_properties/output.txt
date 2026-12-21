@@ -1,0 +1,59 @@
+PushButton before super(): enabled=true useHandCursor=true trackAsMenu=false
+PushButton after super(): enabled=true useHandCursor=true trackAsMenu=false
+MenuButton before super(): enabled=true useHandCursor=true trackAsMenu=true
+MenuButton after super(): enabled=true useHandCursor=true trackAsMenu=true
+OldButton before super(): enabled=true useHandCursor=true trackAsMenu=false
+OldButton after super(): enabled=true useHandCursor=true trackAsMenu=false
+// linked class instances
+PushButton before super(): enabled=true useHandCursor=true trackAsMenu=false
+PushButton after super(): enabled=true useHandCursor=true trackAsMenu=false
+MenuButton before super(): enabled=true useHandCursor=true trackAsMenu=true
+MenuButton after super(): enabled=true useHandCursor=true trackAsMenu=true
+OldButton before super(): enabled=true useHandCursor=true trackAsMenu=false
+OldButton after super(): enabled=true useHandCursor=true trackAsMenu=false
+// changed before super()
+PushButton before super(): enabled=true useHandCursor=true trackAsMenu=false
+PushButton changed before super(): enabled=false useHandCursor=false trackAsMenu=true
+PushButton after super(): enabled=false useHandCursor=false trackAsMenu=true
+MenuButton before super(): enabled=true useHandCursor=true trackAsMenu=true
+MenuButton changed before super(): enabled=false useHandCursor=false trackAsMenu=false
+MenuButton after super(): enabled=false useHandCursor=false trackAsMenu=false
+// timeline instances
+timelinePush: enabled=true useHandCursor=true trackAsMenu=false
+timelineMenu: enabled=true useHandCursor=true trackAsMenu=true
+timelineOld: enabled=true useHandCursor=true trackAsMenu=false
+// constructor
+new SimpleButton(): enabled=true useHandCursor=true trackAsMenu=false
+// toggling
+new SimpleButton().enabled = false: enabled=false useHandCursor=true trackAsMenu=false
+new SimpleButton().enabled = true: enabled=true useHandCursor=true trackAsMenu=false
+new SimpleButton().useHandCursor = false: enabled=true useHandCursor=false trackAsMenu=false
+new SimpleButton().useHandCursor = true: enabled=true useHandCursor=true trackAsMenu=false
+new SimpleButton().trackAsMenu = true: enabled=true useHandCursor=true trackAsMenu=true
+new SimpleButton().trackAsMenu = false: enabled=true useHandCursor=true trackAsMenu=false
+timelineMenu.enabled = false: enabled=false useHandCursor=true trackAsMenu=true
+timelineMenu.enabled = true: enabled=true useHandCursor=true trackAsMenu=true
+timelineMenu.useHandCursor = false: enabled=true useHandCursor=false trackAsMenu=true
+timelineMenu.useHandCursor = true: enabled=true useHandCursor=true trackAsMenu=true
+timelineMenu.trackAsMenu = false: enabled=true useHandCursor=true trackAsMenu=false
+timelineMenu.trackAsMenu = true: enabled=true useHandCursor=true trackAsMenu=true
+// a changed instance vs a new instance of the same symbol
+changed MenuButton: enabled=false useHandCursor=false trackAsMenu=false
+new MenuButton(): enabled=true useHandCursor=true trackAsMenu=true
+timelineMenu: enabled=true useHandCursor=true trackAsMenu=true
+// after adding to and removing from the display list
+changed PushButton: enabled=false useHandCursor=false trackAsMenu=true
+// changing timeline instances
+timelinePush: enabled=false useHandCursor=false trackAsMenu=true
+timelineMenu: enabled=false useHandCursor=false trackAsMenu=false
+// exitFrame 1
+timelinePush (same instance): enabled=false useHandCursor=false trackAsMenu=true
+timelineMenu (same instance): enabled=false useHandCursor=false trackAsMenu=false
+// exitFrame 2
+timelinePush (same instance): enabled=false useHandCursor=false trackAsMenu=true
+timelineMenu: absent
+MenuButton before super(): enabled=true useHandCursor=true trackAsMenu=true
+MenuButton after super(): enabled=true useHandCursor=true trackAsMenu=true
+// exitFrame 3
+timelinePush (same instance): enabled=false useHandCursor=false trackAsMenu=true
+timelineMenu (new instance): enabled=true useHandCursor=true trackAsMenu=true
