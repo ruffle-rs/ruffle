@@ -1,8 +1,8 @@
 mod preview;
 mod search;
 
+use crate::display_object::ExtendedBlendMode;
 use preview::RenderedPreview;
-use ruffle_render::blend::ExtendedBlendMode;
 use ruffle_render::quality::StageQuality;
 pub use search::DisplayObjectSearchWindow;
 
