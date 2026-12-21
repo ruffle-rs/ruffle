@@ -1,0 +1,131 @@
+// Initial values
+b instanceof Button: true
+typeof: string object boolean undefined
+blendMode=normal filters=[] cacheAsBitmap=false scale9Grid=undefined
+
+// blendMode = 0..17
+0:invert 1:normal 2:layer 3:multiply 4:screen 5:lighten 6:darken 7:difference 8:add 9:subtract 10:invert 11:alpha 12:erase 13:overlay 14:hardlight 15: 16:invert 17:invert
+
+// blendMode = value
+true: invert
+false: invert
+null: normal
+undefined: normal
+0: invert
+1: normal
+-1: invert
+3.5: multiply
+259: multiply
+NaN: invert
+Infinity: invert
+"": invert
+"0": invert
+"3": invert
+"false": invert
+"layer": layer
+"lAyEr": invert
+{}: invert
+noisy: invert
+b: invert
+
+// filters, copies and references
+[blur]: [blur] blurX=2
+b.filters == b.filters: false
+b.filters[0] == b.filters[0]: false
+b.filters[0] == blur: false
+after blur.blurX = 7: blurX=2
+after modifying the returned array: [blur] blurX=2
+
+// filters = value
+[blur,glow,shadow]: [blur,glow,shadow]
+[]: []
+[blur,{},"x",null,undefined,5,glow]: [blur,glow]
+[[glow]]: []
+withExtraKey: [blur]
+withHole: [glow]
+arrayLike: [glow]
+blur: []
+null: []
+undefined: []
+"x": []
+5: []
+
+// cacheAsBitmap = value, after false and after true
+true: true true
+false: false false
+null: false false
+undefined: false false
+0: false false
+1: true true
+-1: true true
+3.5: true true
+259: true true
+NaN: false false
+Infinity: true true
+"": false false
+"0": true true
+"3": true true
+"false": true true
+"layer": true true
+"lAyEr": true true
+{}: true true
+noisy: true true
+b: true true
+
+// cacheAsBitmap with filters
+filters = [blur]: true
+cacheAsBitmap = false: true
+filters = []: false
+cacheAsBitmap = true, filters = [blur], filters = []: true
+
+// scale9Grid, copies and references
+grid: Rectangle(10,20,30,40)
+b.scale9Grid == b.scale9Grid: false
+b.scale9Grid == grid: false
+after grid.x = 5: Rectangle(10,20,30,40)
+after b.scale9Grid.y = 6: Rectangle(10,20,30,40)
+
+// scale9Grid = value
+Rectangle(1,2,3,4): Rectangle(1,2,3,4)
+Rectangle(1.5,2.5,3.5,4.5): Rectangle(1,2,3,4)
+Rectangle(-10,-20,30,40): Rectangle(-10,-20,30,40)
+Rectangle(10,20,-30,-40): undefined
+Rectangle(10,20,0,0): Rectangle(10,20,0,0)
+Rectangle(0,0,1000,1000): Rectangle(0,0,1000,1000)
+Rectangle(-1.5,-2.7,3.7,4.2): Rectangle(-1,-2,3,4)
+Rectangle(0.9,0.9,0.9,0.9): Rectangle(0,0,0,0)
+Rectangle(0.04,0.06,0.04,0.06): Rectangle(0,0,0,0)
+Rectangle(NaN,0,30,40): Rectangle(0,0,30,40)
+Rectangle(1,2,NaN,NaN): undefined
+Rectangle(0,0,2e8,2e8): undefined
+Rectangle(-2e8,0,30,40): Rectangle(14748364,0,30,40)
+Rectangle(1e8,0,1e8,40): undefined
+Rectangle(-1e8,0,2e8,40): Rectangle(-100000000,0,-14748364,40)
+Rectangle(3e9,0,30,40): Rectangle(0,0,30,40)
+Rectangle(-3e9,0,30,40): Rectangle(0,0,30,40)
+Rectangle(0,0,5e9,40): Rectangle(0,0,0,40)
+Rectangle(): Rectangle(0,0,0,0)
+{x:1,y:2,width:3,height:4}: Rectangle(1,2,3,4)
+{x:1,y:2}: undefined
+{}: undefined
+null: undefined
+undefined: undefined
+5: undefined
+"x": undefined
+
+// Button properties on other objects
+MovieClip: blendMode=undefined filters=undefined cacheAsBitmap=undefined scale9Grid=undefined
+MovieClip, after setting: blendMode=normal filters=[] cacheAsBitmap=false scale9Grid=undefined
+Object: blendMode=undefined filters=undefined cacheAsBitmap=undefined scale9Grid=undefined
+Object, after setting: blendMode=undefined filters=undefined cacheAsBitmap=undefined scale9Grid=undefined own=false
+new Button(): blendMode=undefined filters=undefined cacheAsBitmap=undefined scale9Grid=undefined
+
+// MovieClip properties on a Button
+Button: blendMode=layer filters=[blur] cacheAsBitmap=true scale9Grid=Rectangle(1,2,3,4)
+Button, after setting: blendMode=invert filters=[glow] cacheAsBitmap=true scale9Grid=Rectangle(5,20,30,40)
+
+// cacheAsBitmap on the next frames
+cacheAsBitmap = true: true
+frame 1: true
+cacheAsBitmap = false: false
+frame 2: false
