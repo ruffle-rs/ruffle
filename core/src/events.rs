@@ -63,9 +63,16 @@ impl MouseWheelDelta {
     /// Returns the number of lines that this delta represents.
     pub fn lines(self) -> f64 {
         // TODO: Should we always return an integer here?
-        match self {
+        let lines = match self {
             Self::Lines(delta) => delta,
             Self::Pixels(delta) => delta / Self::MOUSE_WHEEL_SCALE,
+        };
+        if lines == 0.0 {
+            0.0
+        } else if lines > 0.0 {
+            3.0
+        } else {
+            -3.0
         }
     }
 }
