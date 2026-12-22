@@ -118,7 +118,7 @@ pub fn decompress_swf<'a, R: Read + 'a>(mut input: R) -> Result<SwfBuf> {
     // never accesses data beyond it. Match that behavior by capping reads here.
     let mut data = Vec::with_capacity(body_len.min(MAX_DATA_CAPACITY) as usize);
     if let Err(e) = decompress_stream
-        .take(body_len as u64)
+        .take(u64::from(body_len))
         .read_to_end(&mut data)
     {
         log::error!("Error decompressing SWF: {e}");
@@ -130,7 +130,7 @@ pub fn decompress_swf<'a, R: Read + 'a>(mut input: R) -> Result<SwfBuf> {
     // through the stream.
     // We'll still try to parse what we get if the full decompression fails.
     // (+ 8 for header size)
-    if data.len() as u64 + 8 != uncompressed_len as u64 {
+    if data.len() as u64 + 8 != u64::from(uncompressed_len) {
         log::warn!("SWF length doesn't match header, may be corrupt");
     }
 
@@ -1463,7 +1463,7 @@ impl<'a> Reader<'a> {
         let num_matrix_rows = self.read_u8()?;
         let divisor = self.read_f32()?;
         let bias = self.read_f32()?;
-        let num_entries = num_matrix_cols as u16 * num_matrix_rows as u16;
+        let num_entries = u16::from(num_matrix_cols) * u16::from(num_matrix_rows);
         let mut matrix = Vec::with_capacity(num_entries as usize);
         for _ in 0..num_entries {
             matrix.push(self.read_f32()?);
@@ -1585,7 +1585,7 @@ impl<'a> Reader<'a> {
         let num_glyph_bits = self.read_u8()?;
         let num_advance_bits = self.read_u8()?;
 
-        if num_glyph_bits as u32 > u32::BITS || num_advance_bits as u32 > i32::BITS {
+        if u32::from(num_glyph_bits) > u32::BITS || u32::from(num_advance_bits) > i32::BITS {
             return Err(Error::invalid_data("invalid glyph/advance bit width"));
         }
 

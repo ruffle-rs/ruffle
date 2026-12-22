@@ -141,9 +141,9 @@ impl<R: Read> Iterator for AdpcmDecoder<R> {
             let delta = (self.decoder)(step, magnitude);
 
             channel.sample = if (data & sign_mask) != 0 {
-                (channel.sample as i32 - delta as i32).max(i16::MIN.into())
+                (i32::from(channel.sample) - i32::from(delta)).max(i16::MIN.into())
             } else {
-                (channel.sample as i32 + delta as i32).min(i16::MAX.into())
+                (i32::from(channel.sample) + i32::from(delta)).min(i16::MAX.into())
             } as i16;
 
             channel.step_index += INDEX_TABLE[self.bits_per_sample - 2][magnitude as usize];

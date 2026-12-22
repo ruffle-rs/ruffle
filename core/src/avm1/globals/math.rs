@@ -118,7 +118,7 @@ pub fn method<'gc>(
                 .context
                 .rng
                 .generate_random_number(activation.context.locale);
-            (rand as f64) / (MAX_VAL as f64 + 1f64)
+            f64::from(rand) / (f64::from(MAX_VAL) + 1f64)
         }
         FLOOR => x.floor(),
         CEIL => x.ceil(),

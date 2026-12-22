@@ -314,7 +314,7 @@ impl<'gc> ScriptObjectWrapper<'gc> {
         self.values().key_at(index as usize).map(|key| match key {
             DynamicKey::String(name) => Value::String(*name),
             DynamicKey::Object(obj) => Value::Object(*obj),
-            DynamicKey::Uint(val) => Value::Number(*val as f64),
+            DynamicKey::Uint(val) => Value::Number(f64::from(*val)),
         })
     }
 

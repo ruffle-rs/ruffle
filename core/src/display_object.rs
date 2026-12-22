@@ -971,7 +971,7 @@ pub fn render_base<'gc>(
         if let Some(cache) = &mut *this.base().bitmap_cache_mut() {
             let width = bounds.width().to_pixels().ceil().max(0.0);
             let height = bounds.height().to_pixels().ceil().max(0.0);
-            if width <= u16::MAX as f64 && height <= u16::MAX as f64 {
+            if width <= f64::from(u16::MAX) && height <= f64::from(u16::MAX) {
                 let width = width as u32;
                 let height = height as u32;
                 let mut filter_rect = Rectangle {
@@ -3214,11 +3214,11 @@ impl SoundTransform {
             .as_sound_transform()
             .unwrap();
 
-        as3_st.set_left_to_left(self.left_to_left as f64 / 100.0);
-        as3_st.set_left_to_right(self.left_to_right as f64 / 100.0);
-        as3_st.set_right_to_left(self.right_to_left as f64 / 100.0);
-        as3_st.set_right_to_right(self.right_to_right as f64 / 100.0);
-        as3_st.set_volume(self.volume as f64 / 100.0);
+        as3_st.set_left_to_left(f64::from(self.left_to_left) / 100.0);
+        as3_st.set_left_to_right(f64::from(self.left_to_right) / 100.0);
+        as3_st.set_right_to_left(f64::from(self.right_to_left) / 100.0);
+        as3_st.set_right_to_right(f64::from(self.right_to_right) / 100.0);
+        as3_st.set_volume(f64::from(self.volume) / 100.0);
 
         Ok(as3_st.into())
     }

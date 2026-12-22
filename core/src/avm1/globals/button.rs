@@ -193,7 +193,7 @@ fn tab_index<'gc>(
     _activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(index) = this.tab_index() {
-        Ok(Value::Number(index as f64))
+        Ok(Value::Number(f64::from(index)))
     } else {
         Ok(Value::Undefined)
     }

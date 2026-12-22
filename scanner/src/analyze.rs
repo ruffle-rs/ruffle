@@ -31,7 +31,7 @@ pub fn analyze(results: impl Iterator<Item = FileResults>) {
 
     let digits = [start, read, decompress, parse, execute, complete]
         .iter()
-        .map(|x| (*x as f64).log10().ceil() as usize)
+        .map(|x| f64::from(*x).log10().ceil() as usize)
         .max()
         .unwrap()
         + 4;

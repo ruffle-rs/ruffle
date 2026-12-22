@@ -279,7 +279,7 @@ fn draw_debug_rect(
     bounds: Rectangle<Twips>,
     thickness: f32,
 ) {
-    let thickness = Twips::from_pixels(thickness as f64);
+    let thickness = Twips::from_pixels(f64::from(thickness));
     let bounds = bounds.grow(thickness);
     context.draw_rect_outline(color, bounds, thickness);
 }

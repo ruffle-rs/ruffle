@@ -117,7 +117,7 @@ pub fn escape<'gc>(
         if not_converted.contains(x) {
             output.push(x);
         } else {
-            let encode = if x <= u8::MAX as u16 {
+            let encode = if x <= u16::from(u8::MAX) {
                 format!("%{x:02X}")
             } else {
                 format!("%u{x:04X}")
@@ -140,7 +140,7 @@ pub fn unescape<'gc>(
     let mut index = 0;
     while let Some(byte) = value.get(index) {
         index += 1;
-        if byte != b'%' as u16 {
+        if byte != u16::from(b'%') {
             output.push(byte);
             continue;
         }
@@ -165,7 +165,7 @@ pub fn unescape<'gc>(
             output.push(x as u16);
             index += len;
         } else {
-            output.push(b'%' as u16);
+            output.push(u16::from(b'%'));
             index = prev_index;
         }
     }

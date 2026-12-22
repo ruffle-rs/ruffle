@@ -532,7 +532,7 @@ impl CurrentPipeline {
                 // call setVertexBufferAt once to bind the first 4 floats per vertex.
                 // However, the total size of the bindings can be at most the total
                 // amount of data per vertex. Verify that here
-                let data_bytes_per_vertex = (data.buffer.data_32_per_vertex * 4) as u64;
+                let data_bytes_per_vertex = u64::from(data.buffer.data_32_per_vertex * 4);
                 if data.total_size > data_bytes_per_vertex as usize {
                     panic!("Total size of bound vertex attributes {:?} exceeds data_bytes_per_vertex {:?}", data.total_size,
                     data_bytes_per_vertex);

@@ -507,11 +507,11 @@ impl<'gc> Stage<'gc> {
 
         // Create view matrix to scale stage into viewport area.
         let (movie_width, movie_height) = self.0.movie_size.get();
-        let movie_width = movie_width as f64;
-        let movie_height = movie_height as f64;
+        let movie_width = f64::from(movie_width);
+        let movie_height = f64::from(movie_height);
 
-        let viewport_width = viewport_size.width as f64;
-        let viewport_height = viewport_size.height as f64;
+        let viewport_width = f64::from(viewport_size.width);
+        let viewport_height = f64::from(viewport_size.height);
 
         let movie_aspect = movie_width / movie_height;
         let viewport_aspect = viewport_width / viewport_height;
@@ -695,7 +695,7 @@ impl<'gc> Stage<'gc> {
                         viewport_width,
                         margin_bottom,
                         Twips::default(),
-                        Twips::from_pixels((viewport_height - margin_bottom) as f64),
+                        Twips::from_pixels(f64::from(viewport_height - margin_bottom)),
                     ),
                 );
             }
@@ -718,7 +718,7 @@ impl<'gc> Stage<'gc> {
                     Matrix::create_box(
                         margin_right,
                         viewport_height,
-                        Twips::from_pixels((viewport_width - margin_right) as f64),
+                        Twips::from_pixels(f64::from(viewport_width - margin_right)),
                         Twips::default(),
                     ),
                 );

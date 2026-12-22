@@ -377,7 +377,7 @@ impl Context3D for WgpuContext3D {
         let size = align_copy_buffer_size(num_indices as usize * std::mem::size_of::<u16>()) as u32;
         let buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
             label: None,
-            size: size as u64,
+            size: u64::from(size),
             usage: BufferUsages::INDEX | BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
@@ -396,7 +396,7 @@ impl Context3D for WgpuContext3D {
         let buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
             label: None,
             // Each data value is 4 bytes
-            size: num_vertices as u64 * data_32_per_vertex as u64 * 4,
+            size: u64::from(num_vertices) * u64::from(data_32_per_vertex) * 4,
             usage: BufferUsages::VERTEX | BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
@@ -957,7 +957,7 @@ impl Context3D for WgpuContext3D {
 
                     Some(VertexAttributeInfo {
                         buffer,
-                        offset_in_32bit_units: buffer_offset as u64,
+                        offset_in_32bit_units: u64::from(buffer_offset),
                         format,
                     })
                 } else {
@@ -987,7 +987,7 @@ impl Context3D for WgpuContext3D {
                     ProgramType::Fragment => &self.current_pipeline.fragment_shader_uniforms,
                 };
 
-                let offset = first_register as u64
+                let offset = u64::from(first_register)
                     * AGAL_FLOATS_PER_REGISTER
                     * std::mem::size_of::<f32>() as u64;
 
@@ -1034,7 +1034,7 @@ impl Context3D for WgpuContext3D {
                     } else {
                         src_bytes_per_row
                     };
-                let dest_size = dest_bytes_per_row as u64 * rows_per_image as u64;
+                let dest_size = u64::from(dest_bytes_per_row) * u64::from(rows_per_image);
                 assert!(
                     dest_bytes_per_row >= src_bytes_per_row && dest_size >= source.len() as u64
                 );

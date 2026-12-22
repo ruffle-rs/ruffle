@@ -36,7 +36,7 @@ impl ArrayIndex {
         // All `f64`s that can be losslessly represented by a `u32` work, except
         // `u32::MAX`.
 
-        if value == (value as u32 as f64) {
+        if value == f64::from(value as u32) {
             Self::from_u32(value as u32)
         } else {
             None
@@ -66,7 +66,7 @@ pub fn parse_u32_index(name: &WStr, highest_permitted: u32) -> Option<u32> {
     }
 
     // Leading zeroes aren't allowed
-    if name.at(0) == (b'0' as u16) && name.len() > 1 {
+    if name.at(0) == u16::from(b'0') && name.len() > 1 {
         return None;
     }
 
@@ -78,7 +78,7 @@ pub fn parse_u32_index(name: &WStr, highest_permitted: u32) -> Option<u32> {
             .filter(|u| *u >= b'0' && *u <= b'9')?;
 
         result = result.checked_mul(10)?;
-        result = result.checked_add((unit - b'0') as u32)?;
+        result = result.checked_add(u32::from(unit - b'0'))?;
     }
 
     if result > highest_permitted {

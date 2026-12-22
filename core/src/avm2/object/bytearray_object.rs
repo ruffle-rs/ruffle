@@ -148,7 +148,7 @@ impl<'gc> TObject<'gc> for ByteArrayObject<'gc> {
                 .storage
                 .borrow()
                 .get(index.as_usize())
-                .map_or(Value::Undefined, |val| Value::Integer(val as i32)),
+                .map_or(Value::Undefined, |val| Value::Integer(i32::from(val))),
         )
     }
 

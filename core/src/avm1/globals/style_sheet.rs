@@ -286,7 +286,7 @@ fn transform<'gc>(
         if let Some(size) = get_style(style_object, "fontSize", activation) {
             let size = parse_suffixed_number_i32(activation, &size)?;
             if size > 0 {
-                text_format.size = Some(size as f64);
+                text_format.size = Some(f64::from(size));
             }
         }
 
@@ -320,7 +320,7 @@ fn transform<'gc>(
             && leading.as_bool(activation.swf_version())
         {
             let leading = parse_suffixed_number_i32(activation, &leading)?;
-            text_format.leading = Some(leading as f64);
+            text_format.leading = Some(f64::from(leading));
         }
 
         if let Some(letter_spacing) = get_style(style_object, "letterSpacing", activation)
@@ -334,14 +334,14 @@ fn transform<'gc>(
             && left_margin.as_bool(activation.swf_version())
         {
             let left_margin = parse_suffixed_number_i32(activation, &left_margin)?;
-            text_format.left_margin = Some(left_margin.max(0) as f64);
+            text_format.left_margin = Some(f64::from(left_margin.max(0)));
         }
 
         if let Some(right_margin) = get_style(style_object, "marginRight", activation)
             && right_margin.as_bool(activation.swf_version())
         {
             let right_margin = parse_suffixed_number_i32(activation, &right_margin)?;
-            text_format.right_margin = Some(right_margin.max(0) as f64);
+            text_format.right_margin = Some(f64::from(right_margin.max(0)));
         }
 
         if let Some(align) = get_style(style_object, "textAlign", activation) {
@@ -370,7 +370,7 @@ fn transform<'gc>(
             && indent.as_bool(activation.swf_version())
         {
             let indent = parse_suffixed_number_i32(activation, &indent)?;
-            text_format.indent = Some(indent as f64);
+            text_format.indent = Some(f64::from(indent));
         }
     }
 

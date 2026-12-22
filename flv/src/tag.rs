@@ -59,9 +59,9 @@ impl<'a> Tag<'a> {
             let timestamp_extended = reader.read_u8()?;
             let stream_id = reader.read_u24()?;
 
-            let timestamp = (((timestamp_extended as u32) << 24) | timestamp) as i32;
+            let timestamp = ((u32::from(timestamp_extended) << 24) | timestamp) as i32;
             let data_position = reader.stream_position()?;
-            let new_position = data_position + data_size as u64;
+            let new_position = data_position + u64::from(data_size);
 
             Ok((
                 match tag_type {
@@ -134,7 +134,7 @@ impl<'a> Tag<'a> {
             // read, which gets us to the start of the next tag. Then we need
             // to skip back another 4 bytes for the prior tag's back tag so
             // that we're in a valid position for another `parse`/`skip_back`.
-            reader.seek(SeekFrom::Current(-(previous_tag_size as i64) - 8))?;
+            reader.seek(SeekFrom::Current(-i64::from(previous_tag_size) - 8))?;
             Ok(())
         }
     }

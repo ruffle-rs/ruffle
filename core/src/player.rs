@@ -594,7 +594,7 @@ impl Player {
             // Then we need to actually pass this time, by decreasing frame_accumulator
             // to delay the future frame.
             if self.time_offset > 0 {
-                self.frame_accumulator -= FloatDuration::from_millis(self.time_offset as f64);
+                self.frame_accumulator -= FloatDuration::from_millis(f64::from(self.time_offset));
             }
 
             // If we are stepping a single frame, immediately suspend ourselves.

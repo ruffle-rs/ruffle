@@ -35,8 +35,9 @@ impl AudioBackend for TestAudioBackend {
     fn pause(&mut self) {}
 
     fn set_frame_rate(&mut self, frame_rate: f64) {
-        let new_buffer_size =
-            ((Self::NUM_CHANNELS as u32 * Self::SAMPLE_RATE) as f64 / frame_rate).round() as usize;
+        let new_buffer_size = (f64::from(u32::from(Self::NUM_CHANNELS) * Self::SAMPLE_RATE)
+            / frame_rate)
+            .round() as usize;
         self.buffer.resize(new_buffer_size, 0.0);
     }
     fn tick(&mut self) {

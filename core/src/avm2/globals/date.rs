@@ -312,7 +312,7 @@ pub fn get_milliseconds<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.timestamp_subsec_millis() as f64).into())
+        Ok(f64::from(date.timestamp_subsec_millis()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -349,7 +349,7 @@ pub fn get_seconds<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.second() as f64).into())
+        Ok(f64::from(date.second()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -387,7 +387,7 @@ pub fn get_minutes<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.minute() as f64).into())
+        Ok(f64::from(date.minute()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -426,7 +426,7 @@ pub fn get_hours<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.hour() as f64).into())
+        Ok(f64::from(date.hour()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -466,7 +466,7 @@ pub fn get_date<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.day() as f64).into())
+        Ok(f64::from(date.day()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -503,7 +503,7 @@ pub fn get_month<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.month0() as f64).into())
+        Ok(f64::from(date.month0()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -541,7 +541,7 @@ pub fn get_full_year<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.year() as f64).into())
+        Ok(f64::from(date.year()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -589,7 +589,7 @@ pub fn get_day<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        Ok((date.weekday().num_days_from_sunday() as f64).into())
+        Ok(f64::from(date.weekday().num_days_from_sunday()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -606,7 +606,7 @@ pub fn get_utc_milliseconds<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.timestamp_subsec_millis() as f64).into())
+        Ok(f64::from(date.timestamp_subsec_millis()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -639,7 +639,7 @@ pub fn get_utc_seconds<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.second() as f64).into())
+        Ok(f64::from(date.second()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -673,7 +673,7 @@ pub fn get_utc_minutes<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.minute() as f64).into())
+        Ok(f64::from(date.minute()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -708,7 +708,7 @@ pub fn get_utc_hours<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.hour() as f64).into())
+        Ok(f64::from(date.hour()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -744,7 +744,7 @@ pub fn get_utc_date<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.day() as f64).into())
+        Ok(f64::from(date.day()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -777,7 +777,7 @@ pub fn get_utc_month<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.month0() as f64).into())
+        Ok(f64::from(date.month0()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -811,7 +811,7 @@ pub fn get_utc_full_year<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.year() as f64).into())
+        Ok(f64::from(date.year()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -853,7 +853,7 @@ pub fn get_utc_day<'gc>(
     let this = this.as_date_object().unwrap();
 
     if let Some(date) = this.date_time() {
-        Ok((date.weekday().num_days_from_sunday() as f64).into())
+        Ok(f64::from(date.weekday().num_days_from_sunday()).into())
     } else {
         Ok(f64::NAN.into())
     }
@@ -873,7 +873,7 @@ pub fn get_timezone_offset<'gc>(
         .date_time()
         .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
     {
-        let offset = date.offset().utc_minus_local() as f64;
+        let offset = f64::from(date.offset().utc_minus_local());
         Ok((offset / 60.0).into())
     } else {
         Ok(f64::NAN.into())
@@ -1167,9 +1167,9 @@ pub fn parse_full_date<'gc>(
             if final_time.year.is_some() || final_time.month.is_some() || final_time.day.is_some() {
                 return None;
             }
-            final_time.year = Some(Some(year as f64));
-            final_time.month = Some(Some(month as f64));
-            final_time.day = Some(Some(day as f64));
+            final_time.year = Some(Some(f64::from(year)));
+            final_time.month = Some(Some(f64::from(month)));
+            final_time.day = Some(Some(f64::from(day)));
         } else if let Some((hours, minutes, seconds)) = parse_hms(item) {
             // Parse HH:MM:SS
 
@@ -1179,9 +1179,9 @@ pub fn parse_full_date<'gc>(
             {
                 return None;
             }
-            final_time.hour = Some(Some(hours as f64));
-            final_time.minute = Some(Some(minutes as f64));
-            final_time.second = Some(Some(seconds as f64));
+            final_time.hour = Some(Some(f64::from(hours)));
+            final_time.minute = Some(Some(f64::from(minutes)));
+            final_time.second = Some(Some(f64::from(seconds)));
         } else if DAYS.iter().any(|&d| d == item) {
             // Parse abbreviated weekname (Sun, Mon, etc...)
             // DO NOTHING
@@ -1211,9 +1211,9 @@ pub fn parse_full_date<'gc>(
                 let sign = other.at(3);
                 // NOTE: In real flash, invalid (out of bounds) timezones were allowed, but there isn't a way to construct these using FixedOffset.
                 // Since it is insanely rare to ever parse a date with an invalid timezone, for now we just return an error.
-                new_timezone = Some(if sign == b'-' as u16 {
+                new_timezone = Some(if sign == u16::from(b'-') {
                     FixedOffset::west_opt(((hours * 60 * 60) + minutes * 60) as i32)?
-                } else if sign == b'+' as u16 {
+                } else if sign == u16::from(b'+') {
                     FixedOffset::east_opt(((hours * 60 * 60) + minutes * 60) as i32)?
                 } else {
                     return None;
@@ -1233,13 +1233,13 @@ pub fn parse_full_date<'gc>(
                 if num < 100 {
                     num += 1900;
                 }
-                final_time.year = Some(Some(num as f64));
+                final_time.year = Some(Some(f64::from(num)));
             // Otherwise, lets parse as a day
             } else {
                 if final_time.day.is_some() {
                     return None;
                 }
-                final_time.day = Some(Some(num as f64))
+                final_time.day = Some(Some(f64::from(num)))
             }
         } else {
             return None;

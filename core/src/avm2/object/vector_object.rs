@@ -190,7 +190,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
+            if f64::from(u32_index) == index {
                 return self.0.vector.borrow().get(u32_index as usize, activation);
             } else if let Some(error) = self.fail_read_error(activation, name, index) {
                 return Err(error);
@@ -249,7 +249,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
+            if f64::from(u32_index) == index {
                 return self.set_element(activation, u32_index as usize, value);
             } else {
                 return Err(self.fail_write_error(activation, name, index));
@@ -282,7 +282,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         {
             let u32_index = index as u32;
 
-            if u32_index as f64 == index {
+            if f64::from(u32_index) == index {
                 return self.0.vector.borrow().is_in_range(u32_index as usize);
             } else {
                 // FIXME SWFv10 has different behavior; implementing it

@@ -405,7 +405,7 @@ pub fn method<'gc>(
             this.set_color(activation, args.get(0))?;
             Value::Undefined
         }
-        GET_ALPHA => (this.color().a as f64 / 255.0).into(),
+        GET_ALPHA => (f64::from(this.color().a) / 255.0).into(),
         SET_ALPHA => {
             this.set_alpha(activation, args.get(0))?;
             Value::Undefined

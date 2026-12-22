@@ -349,7 +349,7 @@ impl Iterator for StreamTagReader {
                 // FIXME: The next condition should logically end with `<= 0`.
                 // It was changed as a quick HACK to fix #7524 by not detecting an
                 // underrun too soon. We are still not yet sure what exactly to do here.
-                || self.mp3_samples_buffered <= -(self.mp3_samples_per_block as i32)
+                || self.mp3_samples_buffered <= -i32::from(self.mp3_samples_per_block)
                 || reader.get_ref().is_empty()
             {
                 break None;

@@ -107,8 +107,8 @@ fn copy_on_cpu_self(
     // here and in certain situations can overwrite the data being copied...
     // When directions match between axes, the order is properly reversed,
     // but when they differ, Flash Player will read overwritten data.
-    let dx = dest_region.x_min as i64 - source_region.x_min as i64;
-    let dy = dest_region.y_min as i64 - source_region.y_min as i64;
+    let dx = i64::from(dest_region.x_min) - i64::from(source_region.x_min);
+    let dy = i64::from(dest_region.y_min) - i64::from(source_region.y_min);
     let reverse = dy >= 0 && dx >= 0;
 
     if blend {

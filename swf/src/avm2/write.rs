@@ -623,7 +623,7 @@ impl<W: Write> Writer<W> {
                 extra,
             } => {
                 self.write_opcode(OpCode::Debug)?;
-                self.write_u8(is_local_register as u8)?;
+                self.write_u8(u8::from(is_local_register))?;
                 self.write_index(register_name)?;
                 self.write_u8(register)?;
                 self.write_u30(extra)?;

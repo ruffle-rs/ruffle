@@ -162,7 +162,7 @@ pub fn get_tab_index<'gc>(
         .as_display_object()
         .and_then(|this| this.as_interactive())
     {
-        Ok(Value::Number(obj.tab_index().unwrap_or(-1) as f64))
+        Ok(Value::Number(f64::from(obj.tab_index().unwrap_or(-1))))
     } else {
         Ok(Value::Undefined)
     }

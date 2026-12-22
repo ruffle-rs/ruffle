@@ -718,7 +718,7 @@ pub fn set_hscroll<'gc>(
     value: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     // SWF v8 and earlier has the simple clamping behaviour below. SWF v9+ is much more complicated. See #4634.
-    let hscroll_pixels = value.coerce_to_i32(activation)? as f64;
+    let hscroll_pixels = f64::from(value.coerce_to_i32(activation)?);
     let clamped = hscroll_pixels.clamp(0.0, this.maxhscroll());
     this.set_hscroll(clamped);
     Ok(())
@@ -955,7 +955,7 @@ pub fn tab_index<'gc>(
     _activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(index) = this.tab_index() {
-        Ok(Value::Number(index as u32 as f64))
+        Ok(Value::Number(f64::from(index as u32)))
     } else {
         Ok(Value::Undefined)
     }

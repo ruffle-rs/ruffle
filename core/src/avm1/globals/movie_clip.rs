@@ -855,26 +855,30 @@ fn create_text_field<'gc>(
         .coerce_to_f64(activation)?;
 
     // x, y, width, and height are integers here
-    let x = args
-        .get(2)
-        .cloned()
-        .unwrap_or(Value::Undefined)
-        .coerce_to_i32(activation)? as f64;
-    let y = args
-        .get(3)
-        .cloned()
-        .unwrap_or(Value::Undefined)
-        .coerce_to_i32(activation)? as f64;
-    let width = args
-        .get(4)
-        .cloned()
-        .unwrap_or(Value::Undefined)
-        .coerce_to_i32(activation)? as f64;
-    let height = args
-        .get(5)
-        .cloned()
-        .unwrap_or(Value::Undefined)
-        .coerce_to_i32(activation)? as f64;
+    let x = f64::from(
+        args.get(2)
+            .cloned()
+            .unwrap_or(Value::Undefined)
+            .coerce_to_i32(activation)?,
+    );
+    let y = f64::from(
+        args.get(3)
+            .cloned()
+            .unwrap_or(Value::Undefined)
+            .coerce_to_i32(activation)?,
+    );
+    let width = f64::from(
+        args.get(4)
+            .cloned()
+            .unwrap_or(Value::Undefined)
+            .coerce_to_i32(activation)?,
+    );
+    let height = f64::from(
+        args.get(5)
+            .cloned()
+            .unwrap_or(Value::Undefined)
+            .coerce_to_i32(activation)?,
+    );
 
     let text_field: DisplayObject<'gc> =
         EditText::new(activation.context, movie, x, y, width, height).into();
@@ -1135,7 +1139,7 @@ pub fn goto_frame<'gc>(
                     call_frame = Some((clip, frame));
                 } else if let Some(frame) = clip.frame_label_to_number(frame, activation.context) {
                     // Otherwise, it's a frame label.
-                    call_frame = Some((clip, frame as i32));
+                    call_frame = Some((clip, i32::from(frame)));
                 }
             }
         }
@@ -1798,7 +1802,7 @@ fn tab_index<'gc>(
     _activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(index) = this.tab_index() {
-        Ok(Value::Number(index as f64))
+        Ok(Value::Number(f64::from(index)))
     } else {
         Ok(Value::Undefined)
     }

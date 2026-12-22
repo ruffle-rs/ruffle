@@ -59,7 +59,7 @@ impl RenderedPreview {
             return None;
         }
 
-        let scale = (scale as f64).min(max_dimension as f64 / width_px.max(height_px));
+        let scale = f64::from(scale).min(f64::from(max_dimension) / width_px.max(height_px));
         let out_width = ((width_px * scale).ceil() as u32).clamp(1, max_dimension);
         let out_height = ((height_px * scale).ceil() as u32).clamp(1, max_dimension);
 

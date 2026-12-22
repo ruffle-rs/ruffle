@@ -93,7 +93,7 @@ impl DisplayObjectSearchWindow {
             );
             let inverse_view_matrix = context.stage.inverse_view_matrix();
             let pos = inverse_view_matrix
-                * Point::from_pixels(pointer.x as f64, pointer.y as f64 - movie_offset);
+                * Point::from_pixels(f64::from(pointer.x), f64::from(pointer.y) - movie_offset);
 
             let mut results = vec![];
             for child in context.stage.iter_render_list() {

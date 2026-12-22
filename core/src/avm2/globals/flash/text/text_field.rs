@@ -1372,7 +1372,7 @@ pub fn set_scroll_v<'gc>(
         .and_then(|this| this.as_edit_text())
     {
         let input = args.get_i32(0);
-        this.set_scroll(input as f64, true, activation.context);
+        this.set_scroll(f64::from(input), true, activation.context);
     }
 
     Ok(Value::Undefined)
@@ -1411,7 +1411,7 @@ pub fn set_scroll_h<'gc>(
         // be present in v9 SWFs.
         let input = args.get_i32(0);
         let clamped = input.abs().min(this.maxhscroll() as i32);
-        this.set_hscroll(clamped as f64);
+        this.set_hscroll(f64::from(clamped));
     }
 
     Ok(Value::Undefined)

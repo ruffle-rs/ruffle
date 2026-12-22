@@ -1119,9 +1119,9 @@ pub fn apply_filter<'gc>(
         if matches!(filter, Filter::ShaderFilter(_)) {
             let source_bitmap_rect = Rectangle {
                 x_min: Twips::ZERO,
-                x_max: Twips::from_pixels(source_bitmap.width() as f64),
+                x_max: Twips::from_pixels(f64::from(source_bitmap.width())),
                 y_min: Twips::ZERO,
-                y_max: Twips::from_pixels(source_bitmap.height() as f64),
+                y_max: Twips::from_pixels(f64::from(source_bitmap.height())),
             };
             // Flash performs an odd translation/cropping behavior when sourceRect
             // has a non-zero x or y starting value, which I haven't yet managed to reproduce.
@@ -1373,7 +1373,7 @@ pub fn perlin_noise<'gc>(
         let base_x = args.get_f64(0);
         let base_y = args.get_f64(1);
         let num_octaves = args.get_u32(2) as usize;
-        let seed = args.get_i32(3) as i64;
+        let seed = i64::from(args.get_i32(3));
         let stitch = args.get_bool(4);
         let fractal_noise = args.get_bool(5);
         let channel_options = ChannelOptions::from_bits_truncate(args.get_i32(6) as u8);

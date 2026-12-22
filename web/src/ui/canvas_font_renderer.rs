@@ -129,8 +129,8 @@ impl CanvasFontRenderer {
         self.ctx.clear_rect(
             0.0,
             0.0,
-            self.canvas.width() as f64,
-            self.canvas.height() as f64,
+            f64::from(self.canvas.width()),
+            f64::from(self.canvas.height()),
         );
         self.ctx.fill_text(text, -bitmap_tx, -bitmap_ty)?;
 

@@ -298,7 +298,7 @@ impl FontMetrics {
     #[must_use]
     pub fn leading(&self, height: Twips) -> Twips {
         let scale = height.get() as f32 / self.scale;
-        Twips::new((self.leading as f32 * scale) as i32)
+        Twips::new((f32::from(self.leading) * scale) as i32)
     }
 }
 
@@ -409,7 +409,11 @@ impl<'gc> Font<'gc> {
 
         let descriptor = FontDescriptor::from_font2_tag(&tag, encoding);
         let (ascent, descent, leading) = if let Some(layout) = &tag.layout {
-            (layout.ascent as i32, layout.descent as i32, layout.leading)
+            (
+                i32::from(layout.ascent),
+                i32::from(layout.descent),
+                layout.leading,
+            )
         } else {
             (0, 0, 0)
         };
@@ -422,7 +426,8 @@ impl<'gc> Font<'gc> {
                 let code = swf_glyph.code;
                 // TODO: Flash doesn't care whether it's a surrogate code point or not.
                 //   We should probably rethink using Rust's char for Flash characters.
-                let character = char::from_u32(code as u32).unwrap_or(char::REPLACEMENT_CHARACTER);
+                let character =
+                    char::from_u32(u32::from(code)).unwrap_or(char::REPLACEMENT_CHARACTER);
                 code_point_to_glyph.insert(code, index);
 
                 let glyph = Glyph::from_swf(character, swf_glyph);

@@ -300,7 +300,7 @@ impl GuiController {
         if self.window.fullscreen().is_some() || self.no_gui {
             0.0
         } else {
-            MENU_HEIGHT as f64 * self.window.scale_factor()
+            f64::from(MENU_HEIGHT) * self.window.scale_factor()
         }
     }
 
@@ -377,7 +377,7 @@ impl GuiController {
                 show_menu,
                 player.as_deref_mut(),
                 if show_menu {
-                    MENU_HEIGHT as f64 * self.window.scale_factor()
+                    f64::from(MENU_HEIGHT) * self.window.scale_factor()
                 } else {
                     0.0
                 },

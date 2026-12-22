@@ -350,7 +350,7 @@ impl<'gc> EditText<'gc> {
                 render_settings: Default::default(),
                 hscroll: Cell::new(0.0),
                 scroll: Cell::new(1),
-                max_chars: Cell::new(swf_tag.max_length().unwrap_or_default() as i32),
+                max_chars: Cell::new(i32::from(swf_tag.max_length().unwrap_or_default())),
                 mouse_wheel_enabled: Cell::new(true),
                 is_fte: Cell::new(false),
                 restrict: RefCell::new(EditTextRestrict::allow_all()),
@@ -832,7 +832,7 @@ impl<'gc> EditText<'gc> {
 
     fn local_width_to_layout_width(self, width: Twips) -> Twips {
         if self.font_type() == FontType::Device {
-            let scale_x = self.device_font_scale_x() as f64;
+            let scale_x = f64::from(self.device_font_scale_x());
             Twips::from_pixels(width.to_pixels() / scale_x)
         } else {
             width
@@ -841,7 +841,7 @@ impl<'gc> EditText<'gc> {
 
     fn layout_width_to_local_width(self, width: Twips) -> Twips {
         if self.font_type() == FontType::Device {
-            let scale_x = self.device_font_scale_x() as f64;
+            let scale_x = f64::from(self.device_font_scale_x());
             Twips::from_pixels(width.to_pixels() * scale_x)
         } else {
             width

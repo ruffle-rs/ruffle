@@ -100,7 +100,7 @@ impl Twips {
     /// ```
     #[inline]
     pub fn from_pixels(pixels: f64) -> Self {
-        Self((pixels * Self::TWIPS_PER_PIXEL as f64) as i32)
+        Self((pixels * f64::from(Self::TWIPS_PER_PIXEL)) as i32)
     }
 
     /// Converts the given number of `pixels` into twips.
@@ -128,7 +128,7 @@ impl Twips {
     /// ```
     #[inline]
     pub fn to_pixels(self) -> f64 {
-        f64::from(self.0) / Self::TWIPS_PER_PIXEL as f64
+        f64::from(self.0) / f64::from(Self::TWIPS_PER_PIXEL)
     }
 
     /// Truncates this twips to a pixel.

@@ -71,7 +71,7 @@ macro_rules! define_fixed {
             /// fit in the underlying type's range. `NaN` returns `0.0`.
             #[inline]
             pub fn from_f64(n: f64) -> Self {
-                Self((n * (1 << Self::FRACTIONAL_BITS) as f64) as $underlying_type)
+                Self((n * f64::from(1 << Self::FRACTIONAL_BITS)) as $underlying_type)
             }
 
             /// Converts this fixed-point value to `f32` floating-point.
@@ -82,7 +82,7 @@ macro_rules! define_fixed {
             /// Use `From` to ensure that the conversion is lossless at compile-time.
             #[inline]
             pub fn to_f32(self) -> f32 {
-                self.0 as f32 / (1 << Self::FRACTIONAL_BITS) as f32
+                f64::from(self.0) as f32 / (1 << Self::FRACTIONAL_BITS) as f32
             }
 
             /// Converts this fixed-point value to `f64` floating-point.
@@ -93,7 +93,7 @@ macro_rules! define_fixed {
             /// Use `From` to ensure that the conversion is lossless at compile-time.
             #[inline]
             pub fn to_f64(self) -> f64 {
-                self.0 as f64 / (1 << Self::FRACTIONAL_BITS) as f64
+                f64::from(self.0) / f64::from(1 << Self::FRACTIONAL_BITS)
             }
 
             /// Returns `true` if this is equal to `0.0`.
@@ -348,7 +348,8 @@ macro_rules! define_fixed {
             impl From<$type_name> for $into_type {
                 #[inline]
                 fn from(n: $type_name) -> $into_type {
-                    n.0 as $into_type / (1 << <$type_name>::FRACTIONAL_BITS) as $into_type
+                    <$into_type>::from(n.0)
+                        / (f64::from(1 << <$type_name>::FRACTIONAL_BITS) as $into_type)
                 }
             }
         )*

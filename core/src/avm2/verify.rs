@@ -691,7 +691,7 @@ fn translate_op<'gc>(
 
     let op = match op {
         AbcOp::PushByte { value } => Op::PushInt {
-            value: value as i8 as i32,
+            value: i32::from(value as i8),
         },
         AbcOp::PushDouble { value } => {
             let value = translation_unit.pool_double_or_err(activation, value)?;
@@ -712,7 +712,7 @@ fn translate_op<'gc>(
         AbcOp::PushNaN => Op::PushDouble { value: f64::NAN },
         AbcOp::PushNull => Op::PushNull,
         AbcOp::PushShort { value } => Op::PushInt {
-            value: value as i32,
+            value: i32::from(value),
         },
         AbcOp::PushString { value } => {
             let string = translation_unit.pool_string_or_err(value, activation)?;

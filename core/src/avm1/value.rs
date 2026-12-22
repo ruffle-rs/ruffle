@@ -559,7 +559,7 @@ impl<'gc> Value<'gc> {
 
             // Bool-to-value-comparison: Coerce bool to 0/1 and compare.
             (Value::Bool(bool), val) | (val, Value::Bool(bool)) => {
-                val.abstract_eq(Value::Number(bool as i64 as f64), activation)?
+                val.abstract_eq(Value::Number(i64::from(bool) as f64), activation)?
             }
 
             // Number-to-value comparison: Coerce value to f64 and compare.
@@ -915,7 +915,7 @@ pub fn parse_float_impl(mut s: &WStr, strict: bool) -> f64 {
         {
             result += decimal_shift(digit.into(), exp);
             exp = exp.wrapping_sub(1);
-        } else if c == b'.' as u16 {
+        } else if c == u16::from(b'.') {
             // Allow multiple dots.
         } else {
             break;
@@ -948,7 +948,9 @@ fn guess_radix(s: &WStr) -> u32 {
             return 16;
         }
 
-        if s.iter().all(|c| c >= b'0' as u16 && c <= b'7' as u16) {
+        if s.iter()
+            .all(|c| c >= u16::from(b'0') && c <= u16::from(b'7'))
+        {
             // Octal.
             return 8;
         }

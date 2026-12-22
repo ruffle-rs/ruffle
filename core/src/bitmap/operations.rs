@@ -282,8 +282,8 @@ pub fn perlin_noise<'gc>(
 
     for y in 0..write.height() {
         for x in 0..write.width() {
-            let px = x as f64;
-            let py = y as f64;
+            let px = f64::from(x);
+            let py = f64::from(y);
 
             let mut noise = [0.0; 4];
 
@@ -297,7 +297,7 @@ pub fn perlin_noise<'gc>(
                     fractal_noise,
                     stitch,
                     (0.0, 0.0),
-                    (write.width() as f64, write.height() as f64),
+                    (f64::from(write.width()), f64::from(write.height())),
                     &offsets,
                 );
 
@@ -313,7 +313,7 @@ pub fn perlin_noise<'gc>(
                         fractal_noise,
                         stitch,
                         (0.0, 0.0),
-                        (write.width() as f64, write.height() as f64),
+                        (f64::from(write.width()), f64::from(write.height())),
                         &offsets,
                     )
                 } else {
@@ -342,7 +342,7 @@ pub fn perlin_noise<'gc>(
                             fractal_noise,
                             stitch,
                             (0.0, 0.0),
-                            (write.width() as f64, write.height() as f64),
+                            (f64::from(write.width()), f64::from(write.height())),
                             &offsets,
                         );
                         channel += 1;
@@ -1023,17 +1023,17 @@ pub fn merge<'gc>(
             let blue_mult = rgba_mult.2.clamp(0, 256) as u16;
             let alpha_mult = rgba_mult.3.clamp(0, 256) as u16;
 
-            let red = (source_color.red() as u16 * red_mult
-                + dest_color.red() as u16 * (256 - red_mult))
+            let red = (u16::from(source_color.red()) * red_mult
+                + u16::from(dest_color.red()) * (256 - red_mult))
                 / 256;
-            let green = (source_color.green() as u16 * green_mult
-                + dest_color.green() as u16 * (256 - green_mult))
+            let green = (u16::from(source_color.green()) * green_mult
+                + u16::from(dest_color.green()) * (256 - green_mult))
                 / 256;
-            let blue = (source_color.blue() as u16 * blue_mult
-                + dest_color.blue() as u16 * (256 - blue_mult))
+            let blue = (u16::from(source_color.blue()) * blue_mult
+                + u16::from(dest_color.blue()) * (256 - blue_mult))
                 / 256;
-            let alpha = (source_color.alpha() as u16 * alpha_mult
-                + dest_color.alpha() as u16 * (256 - alpha_mult))
+            let alpha = (u16::from(source_color.alpha()) * alpha_mult
+                + u16::from(dest_color.alpha()) * (256 - alpha_mult))
                 / 256;
 
             let mix_color = Color::rgba(red as u8, green as u8, blue as u8, alpha as u8);
@@ -1201,7 +1201,7 @@ pub fn copy_pixels_with_alpha_source<'gc>(
                     if a == 255 {
                         source_color.alpha()
                     } else {
-                        ((a as u16 * source_color.alpha() as u16) >> 8) as u8
+                        ((u16::from(a) * u16::from(source_color.alpha())) >> 8) as u8
                     }
                 } else {
                     a
@@ -1215,10 +1215,10 @@ pub fn copy_pixels_with_alpha_source<'gc>(
             // there could be a faster or more accurate way to do this,
             // (without converting to floats and back, twice),
             // but for now this should suffice
-            let a = source_color.alpha() as f64 / 255.0;
-            let r = (source_color.red() as f64 / a).round() as u8;
-            let g = (source_color.green() as f64 / a).round() as u8;
-            let b = (source_color.blue() as f64 / a).round() as u8;
+            let a = f64::from(source_color.alpha()) / 255.0;
+            let r = (f64::from(source_color.red()) / a).round() as u8;
+            let g = (f64::from(source_color.green()) / a).round() as u8;
+            let b = (f64::from(source_color.blue()) / a).round() as u8;
             let intermediate_color = Color::rgba(r, g, b, source_color.alpha())
                 .with_alpha(final_alpha)
                 .to_premultiplied_alpha(true);

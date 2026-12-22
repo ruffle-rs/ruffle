@@ -40,7 +40,7 @@ impl FrameSelection {
     pub fn total_frames(self, player: &Arc<Mutex<Player>>, skipframes: u32) -> u32 {
         match self {
             // TODO Getting frame count from the header won't always work.
-            FrameSelection::All => player.header_frames() as u32,
+            FrameSelection::All => u32::from(player.header_frames()),
             FrameSelection::Count(n) => n.get() + skipframes,
         }
     }

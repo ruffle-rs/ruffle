@@ -163,7 +163,7 @@ pub fn get_shader_args<'gc>(
                         .get_slot(shader_input_slots::_CHANNELS)
                         .as_u32();
 
-                    assert_eq!(*channels as u32, input_channels);
+                    assert_eq!(u32::from(*channels), input_channels);
 
                     let texture = if let Some(input) = input.as_object() {
                         let input_texture = if let Some(bitmap) = input.as_bitmap_data() {
@@ -352,7 +352,7 @@ pub fn start<'gc>(
             } else if let Some(mut vector) = target.as_vector_storage_mut(activation.gc()) {
                 let new_values = bytemuck::cast_slice::<u8, f32>(&pixels)
                     .iter()
-                    .map(|p| Value::from(*p as f64));
+                    .map(|p| Value::from(f64::from(*p)));
                 vector.replace_storage_with_iter(new_values);
             } else {
                 return Err(make_error_2004(activation, Error2004Type::ArgumentError));

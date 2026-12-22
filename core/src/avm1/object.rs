@@ -53,7 +53,7 @@ pub(crate) fn parse_canonical_array_index(name: &WStr) -> Option<i32> {
         0 => name.len() == 1,
         1.. => name
             .get(0)
-            .is_some_and(|first| (b'1' as u16..=b'9' as u16).contains(&first)),
+            .is_some_and(|first| (u16::from(b'1')..=u16::from(b'9')).contains(&first)),
         _ => false,
     };
 

@@ -807,7 +807,7 @@ impl DisplayObjectWindow {
                             {
                                 for i in 0..text.len() {
                                     let code = text.at(i);
-                                    let ch = char::from_u32(code as u32).unwrap_or_default();
+                                    let ch = char::from_u32(u32::from(code)).unwrap_or_default();
                                     ui.label(format!("{}", line.start() + i));
                                     ui.label(
                                         egui::RichText::new(format!("{code:#x}"))

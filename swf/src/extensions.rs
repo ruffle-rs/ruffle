@@ -72,7 +72,7 @@ pub trait ReadSwfExt<'a> {
     fn read_encoded_u32(&mut self) -> Result<u32> {
         let mut val: u32 = 0;
         for i in (0..35).step_by(7) {
-            let byte = self.read_u8()? as u32;
+            let byte = u32::from(self.read_u8()?);
             val |= (byte & 0b0111_1111) << i;
             if byte & 0b1000_0000 == 0 {
                 break;

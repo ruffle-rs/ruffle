@@ -201,8 +201,8 @@ impl ATFTexture {
 }
 
 fn read_uint24<R: Read>(data: &mut R) -> Result<u32, Box<dyn std::error::Error>> {
-    let ch1 = data.read_u8()? as u32;
-    let ch2 = data.read_u8()? as u32;
-    let ch3 = data.read_u8()? as u32;
+    let ch1 = u32::from(data.read_u8()?);
+    let ch2 = u32::from(data.read_u8()?);
+    let ch3 = u32::from(data.read_u8()?);
     Ok(ch3 | (ch2 << 8) | (ch1 << 16))
 }

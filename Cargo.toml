@@ -138,6 +138,7 @@ unused_lifetimes = "warn"
 
 [workspace.lints.clippy]
 ## Pedantic
+cast_lossless = "warn"
 elidable_lifetime_names = "warn"
 enum_glob_use = "deny"
 manual_is_variant_and = "warn"

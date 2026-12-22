@@ -90,13 +90,13 @@ impl FreetypeFontRenderer {
             return Ok(Glyph::whitespace(character, advance));
         }
 
-        let tx = Twips::from_pixels(glyph.bitmap_left() as f64);
+        let tx = Twips::from_pixels(f64::from(glyph.bitmap_left()));
 
         // `bitmap_top` is the distance from the baseline up to the top of
         // the bitmap. Glyph bitmaps are positioned relative to the top of
         // the line, not the baseline, so convert it into a downward offset
         // from the top of the line.
-        let bitmap_top = Twips::from_pixels(glyph.bitmap_top() as f64);
+        let bitmap_top = Twips::from_pixels(f64::from(glyph.bitmap_top()));
         let ty = self.ascent() - bitmap_top;
 
         let bitmap = Bitmap::new(
