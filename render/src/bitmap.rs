@@ -434,9 +434,9 @@ impl BitmapFormat {
 
 #[inline]
 fn intersection_same_coordinate_system(
-    (r1_x_min, r1_y_min, r1_x_max, r1_y_max): (i32, i32, i32, i32),
-    (r2_x_min, r2_y_min, r2_x_max, r2_y_max): (i32, i32, i32, i32),
-) -> (i32, i32, i32, i32) {
+    (r1_x_min, r1_y_min, r1_x_max, r1_y_max): (i64, i64, i64, i64),
+    (r2_x_min, r2_y_min, r2_x_max, r2_y_max): (i64, i64, i64, i64),
+) -> (i64, i64, i64, i64) {
     // To guard against 'min' being larger than 'max'.
     let r1_x_min = r1_x_min.min(r1_x_max);
     let r1_y_min = r1_y_min.min(r1_y_max);
@@ -458,9 +458,9 @@ fn intersection_same_coordinate_system(
 
 #[inline]
 fn translate_region(
-    (r_x_min, r_y_min, r_x_max, r_y_max): (i32, i32, i32, i32),
-    (trans_x, trans_y): (i32, i32),
-) -> (i32, i32, i32, i32) {
+    (r_x_min, r_y_min, r_x_max, r_y_max): (i64, i64, i64, i64),
+    (trans_x, trans_y): (i64, i64),
+) -> (i64, i64, i64, i64) {
     (
         r_x_min + trans_x,
         r_y_min + trans_y,
@@ -623,19 +623,25 @@ impl PixelRegion {
         size: (i32, i32),
         other: &mut PixelRegion,
     ) {
+        // Use i64, so that the points and the size can be any i32 without
+        // overflowing.
+        let self_point = (self_point.0 as i64, self_point.1 as i64);
+        let other_point = (other_point.0 as i64, other_point.1 as i64);
+        let size = (size.0 as i64, size.1 as i64);
+
         // Translate both regions to same coordinate system.
 
         let r1 = (
-            self.x_min as i32,
-            self.y_min as i32,
-            self.x_max as i32,
-            self.y_max as i32,
+            self.x_min as i64,
+            self.y_min as i64,
+            self.x_max as i64,
+            self.y_max as i64,
         );
         let r2 = (
-            other.x_min as i32,
-            other.y_min as i32,
-            other.x_max as i32,
-            other.y_max as i32,
+            other.x_min as i64,
+            other.y_min as i64,
+            other.x_max as i64,
+            other.y_max as i64,
         );
 
         let r1_trans = translate_region(r1, (-self_point.0, -self_point.1));
