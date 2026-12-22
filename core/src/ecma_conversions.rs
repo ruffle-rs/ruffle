@@ -89,7 +89,6 @@ mod test {
     }
 
     #[test]
-
     fn wrapping_i16() {
         use super::f64_to_wrapping_i16;
         assert_eq!(f64_to_wrapping_i16(0.0), 0);
