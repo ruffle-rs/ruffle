@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>Embed - page with broken TextDecoder and TextEncoder</title>
+        <script>
+            // Some pages replace TextDecoder with an implementation lacking the standard methods (#6304).
+            window.brokenTextDecoder = function TextDecoder() {};
+            window.TextDecoder = window.brokenTextDecoder;
+            window.brokenTextEncoder = function TextEncoder() {};
+            window.TextEncoder = window.brokenTextEncoder;
+        </script>
+    </head>
+
+    <body>
+        <!-- TextEncoder is only used for strings that aren't ASCII. -->
+        <div id="test-container">
+            <embed
+                type="application/x-shockwave-flash"
+                src="/test_assets/example.swf"
+                flashvars="text=žluťoučký"
+                width="550"
+                height="400"
+            />
+        </div>
+    </body>
+</html>
