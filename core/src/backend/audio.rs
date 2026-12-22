@@ -380,7 +380,7 @@ impl<'gc> AudioManager<'gc> {
     pub fn new() -> Self {
         Self {
             sounds: Vec::with_capacity(Self::MAX_SOUNDS),
-            global_sound_transform: Default::default(),
+            global_sound_transform: display_object::SoundTransform::default(),
             stream_buffer_time: Self::DEFAULT_STREAM_BUFFER_TIME,
             transforms_dirty: false,
         }

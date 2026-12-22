@@ -231,7 +231,7 @@ impl std::ops::Mul<Rectangle<Twips>> for Matrix {
 
     fn mul(self, rhs: Rectangle<Twips>) -> Self::Output {
         if !rhs.is_valid() {
-            return Default::default();
+            return Rectangle::default();
         }
 
         let p0 = self * Point::new(rhs.x_min, rhs.y_min);

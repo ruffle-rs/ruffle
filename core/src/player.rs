@@ -72,6 +72,7 @@ use ruffle_render::matrix::Matrix;
 use ruffle_render::quality::StageQuality;
 use ruffle_render::transform::TransformStack;
 use ruffle_video::backend::VideoBackend;
+use smallvec::SmallVec;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt;
@@ -1535,7 +1536,7 @@ impl Player {
                 None
             };
             let mut events: smallvec::SmallVec<[(InteractiveObject<'_>, ClipEvent); 2]> =
-                Default::default();
+                SmallVec::default();
 
             if is_mouse_moved {
                 events.push((
@@ -3106,7 +3107,7 @@ impl PlayerBuilder {
                 // Timing
                 frame_rate,
                 forced_frame_rate,
-                frame_phase: Default::default(),
+                frame_phase: FramePhase::default(),
                 frame_accumulator: FloatDuration::ZERO,
                 recent_run_frame_timings: VecDeque::with_capacity(10),
                 start_time: Instant::now(),
@@ -3149,7 +3150,7 @@ impl PlayerBuilder {
                 stub_tracker: StubCollection::new(),
                 notification_sender: self.notification_sender,
                 #[cfg(feature = "egui")]
-                debug_ui: Default::default(),
+                debug_ui: Rc::default(),
 
                 // GC data
                 gc_arena: Rc::new(RefCell::new(GcArena::new(|gc_context| {

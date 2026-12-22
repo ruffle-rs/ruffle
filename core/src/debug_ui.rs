@@ -123,42 +123,46 @@ impl DebugUi {
                     self.track_display_object(object);
                 }
                 Message::TrackDomain(domain) => {
-                    self.domains.insert(domain, Default::default());
+                    self.domains.insert(domain, DomainListWindow::default());
                 }
                 Message::TrackStage => {
                     self.track_display_object(DisplayObjectHandle::new(context, context.stage));
                 }
                 Message::TrackMovie(movie) => {
-                    self.movies.insert(movie, Default::default());
+                    self.movies.insert(movie, MovieWindow::default());
                 }
                 Message::TrackTopLevelMovie => {
                     let root_movie = *context.root_swf;
-                    self.movies
-                        .insert(MovieHandle::new(context, root_movie), Default::default());
+                    self.movies.insert(
+                        MovieHandle::new(context, root_movie),
+                        MovieWindow::default(),
+                    );
                 }
                 Message::TrackAVM1Object(object) => {
-                    self.avm1_objects.insert(object, Default::default());
+                    self.avm1_objects
+                        .insert(object, Avm1ObjectWindow::default());
                 }
                 Message::TrackAVM2Object(object) => {
-                    self.avm2_objects.insert(object, Default::default());
+                    self.avm2_objects
+                        .insert(object, Avm2ObjectWindow::default());
                 }
                 Message::TrackAVM2Class(class) => {
-                    self.avm2_classes.insert(class, Default::default());
+                    self.avm2_classes.insert(class, Avm2ClassWindow::default());
                 }
                 Message::TrackFont(font) => {
-                    self.fonts.insert(font, Default::default());
+                    self.fonts.insert(font, FontWindow::default());
                 }
                 Message::SaveFile(file) => {
                     self.items_to_save.push(file);
                 }
                 Message::ShowKnownMovies => {
-                    self.movie_list = Some(Default::default());
+                    self.movie_list = Some(MovieListWindow::default());
                 }
                 Message::ShowDomains => {
-                    self.domain_list = Some(Default::default());
+                    self.domain_list = Some(DomainListWindow::default());
                 }
                 Message::SearchForDisplayObject => {
-                    self.display_object_search = Some(Default::default());
+                    self.display_object_search = Some(DisplayObjectSearchWindow::default());
                 }
                 Message::TrackRootMovieClip => {
                     // Convenience action to quickly access the root movie clip
@@ -199,7 +203,8 @@ impl DebugUi {
     }
 
     pub fn track_display_object(&mut self, handle: DisplayObjectHandle) {
-        self.display_objects.insert(handle, Default::default());
+        self.display_objects
+            .insert(handle, DisplayObjectWindow::default());
     }
 
     pub fn draw_debug_rects<'gc>(

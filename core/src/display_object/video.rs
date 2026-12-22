@@ -148,7 +148,7 @@ impl<'gc> Video<'gc> {
         Video(Gc::new(
             mc,
             VideoData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 avm1_text_field_bindings: RefLock::new(Vec::new()),
                 source,
                 stream: Cell::new(VideoStream::Uninstantiated(0)),
@@ -171,7 +171,7 @@ impl<'gc> Video<'gc> {
         Video(Gc::new(
             mc,
             VideoData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 avm1_text_field_bindings: RefLock::new(Vec::new()),
                 source: Lock::new(VideoSource::Unconnected),
                 stream: Cell::new(VideoStream::Uninstantiated(0)),

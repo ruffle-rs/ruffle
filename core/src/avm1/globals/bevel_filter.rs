@@ -150,7 +150,7 @@ pub struct BevelFilter<'gc>(Gc<'gc, BevelFilterData>);
 
 impl<'gc> BevelFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let bevel_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let bevel_filter = Self(Gc::new(activation.gc(), BevelFilterData::default()));
         bevel_filter.set_distance(activation, args.get(0))?;
         bevel_filter.set_angle(activation, args.get(1))?;
         bevel_filter.set_highlight_color(activation, args.get(2))?;

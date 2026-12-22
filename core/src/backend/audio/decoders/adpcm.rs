@@ -106,7 +106,7 @@ impl<R: Read> AdpcmDecoder<R> {
             sample_rate,
             bits_per_sample,
             sample_num: 0,
-            channels: vec![Default::default(); num_channels],
+            channels: vec![Channel::default(); num_channels],
             decoder: SAMPLE_DELTA_CALCULATOR[bits_per_sample - 2],
         })
     }
@@ -174,7 +174,7 @@ impl<R: AsRef<[u8]> + Default + Send + Sync> SeekableDecoder for AdpcmDecoder<Cu
         // TODO: This is funky.
         // I want to reset the `BitStream` and `Cursor` to their initial positions,
         // but have to work around the borrowing rules of Rust.
-        let bit_stream = std::mem::replace(&mut self.inner, BitReader::new(Default::default()));
+        let bit_stream = std::mem::replace(&mut self.inner, BitReader::new(Cursor::default()));
         let mut cursor = bit_stream.into_reader();
         cursor.set_position(0);
         *self = AdpcmDecoder::new(cursor, self.num_channels() == 2, self.sample_rate())

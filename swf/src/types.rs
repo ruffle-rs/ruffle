@@ -78,7 +78,7 @@ impl Header {
         Self {
             compression: Compression::None,
             version,
-            stage_size: Default::default(),
+            stage_size: Rectangle::default(),
             frame_rate: Fixed8::ONE,
             num_frames: 0,
         }
@@ -107,7 +107,7 @@ impl HeaderExt {
     pub fn default_with_swf_version(version: u8) -> Self {
         Self {
             header: Header::default_with_swf_version(version),
-            file_attributes: Default::default(),
+            file_attributes: FileAttributes::default(),
             background_color: None,
             uncompressed_len: 0,
         }
@@ -118,7 +118,7 @@ impl HeaderExt {
     pub fn default_error_header() -> Self {
         Self {
             header: Header::default_with_swf_version(0),
-            file_attributes: Default::default(),
+            file_attributes: FileAttributes::default(),
             background_color: None,
             uncompressed_len: -1,
         }
@@ -135,7 +135,7 @@ impl HeaderExt {
         };
         Self {
             header,
-            file_attributes: Default::default(),
+            file_attributes: FileAttributes::default(),
             background_color: None,
             uncompressed_len: length,
         }
@@ -834,7 +834,7 @@ pub struct LineStyle {
 impl LineStyle {
     #[inline]
     pub fn new() -> LineStyle {
-        Default::default()
+        LineStyle::default()
     }
 
     #[inline]
@@ -970,8 +970,8 @@ impl Default for LineStyle {
         Self {
             width: Twips::ZERO,
             fill_style: FillStyle::Color(Color::BLACK),
-            flags: Default::default(),
-            miter_limit: Default::default(),
+            flags: LineStyleFlag::default(),
+            miter_limit: Fixed8::default(),
         }
     }
 }
@@ -1320,7 +1320,7 @@ pub struct EditText<'a> {
 impl<'a> EditText<'a> {
     #[inline]
     pub fn new() -> Self {
-        Default::default()
+        EditText::default()
     }
 
     #[inline]
@@ -1594,7 +1594,7 @@ impl Default for EditText<'_> {
     fn default() -> Self {
         Self {
             id: Default::default(),
-            bounds: Default::default(),
+            bounds: Rectangle::default(),
             font_id: Default::default(),
             font_class: Default::default(),
             height: Twips::ZERO,

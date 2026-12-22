@@ -49,7 +49,7 @@ use ruffle_render::transform::Transform;
 use ruffle_wstr::WStrToUtf8;
 use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::collections::VecDeque;
-use swf::{CharacterId, Color, ColorTransform, Point, Rectangle, Twips};
+use swf::{CharacterId, Color, ColorTransform, Point, Rectangle, TextLayout, Twips};
 use unicode_segmentation::UnicodeSegmentation;
 
 use super::interactive::Avm2MousePick;
@@ -323,7 +323,7 @@ impl<'gc> EditText<'gc> {
         let et = EditText(Gc::new(
             context.gc(),
             EditTextData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 text_spans: RefCell::new(text_spans),
                 shared: Gc::new(
                     context.gc(),
@@ -339,7 +339,7 @@ impl<'gc> EditText<'gc> {
                 background_color: Cell::new(Color::WHITE),
                 border_color: Cell::new(Color::BLACK),
                 object: Lock::new(None),
-                layout: RefLock::new(Default::default()),
+                layout: RefLock::new(Layout::default()),
                 bounds: Cell::new(*swf_tag.bounds()),
                 autosize_lazy_bounds: Cell::new(None),
                 autosize: Cell::new(autosize),
@@ -347,7 +347,7 @@ impl<'gc> EditText<'gc> {
                 bound_display_object: Lock::new(None),
                 class: Lock::new(None),
                 selection: Cell::new(selection),
-                render_settings: Default::default(),
+                render_settings: Cell::default(),
                 hscroll: Cell::new(0.0),
                 scroll: Cell::new(1),
                 max_chars: Cell::new(swf_tag.max_length().unwrap_or_default() as i32),
@@ -384,7 +384,7 @@ impl<'gc> EditText<'gc> {
                 y_min: Twips::ZERO,
                 y_max: Twips::from_pixels(height),
             })
-            .with_layout(Some(Default::default()))
+            .with_layout(Some(TextLayout::default()))
             .with_is_read_only(true)
             .with_is_selectable(true);
         let text_field = Self::from_swf_tag(context, swf_movie, swf_tag);
@@ -532,7 +532,7 @@ impl<'gc> EditText<'gc> {
 
     pub fn text_format(self, from: usize, to: usize) -> TextFormat {
         if from == to {
-            return Default::default();
+            return TextFormat::default();
         }
 
         // TODO: Convert to byte indices
@@ -2763,7 +2763,7 @@ impl<'gc> TDisplayObject<'gc> for EditText<'gc> {
             ..Default::default()
         });
 
-        let mut render_state = Default::default();
+        let mut render_state = EditTextRenderState::default();
         self.render_text(context, &mut render_state);
 
         self.render_debug_boxes(

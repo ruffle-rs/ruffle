@@ -12,6 +12,7 @@ use ruffle_render::filters::{
 };
 use std::sync::OnceLock;
 use wgpu::util::StagingBelt;
+use wgpu::{PipelineCompilationOptions, TextureViewDescriptor};
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Pod, Zeroable, PartialEq)]
@@ -114,7 +115,7 @@ impl DisplacementMapFilter {
         });
 
         Self {
-            pipelines: Default::default(),
+            pipelines: SampleCountMap::default(),
             pipeline_layout,
             vertex_buffer,
             uniform_buffer,
@@ -136,7 +137,7 @@ impl DisplacementMapFilter {
                         module: &descriptors.shaders.displacement_map_filter,
                         entry_point: Some("main_vertex"),
                         buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS,
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     },
                     primitive: wgpu::PrimitiveState {
                         topology: wgpu::PrimitiveTopology::TriangleList,
@@ -157,7 +158,7 @@ impl DisplacementMapFilter {
                         module: &descriptors.shaders.displacement_map_filter,
                         entry_point: Some("main_fragment"),
                         targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     }),
                     multiview_mask: None,
                     cache: None,
@@ -191,10 +192,14 @@ impl DisplacementMapFilter {
             RenderTargetMode::FreshWithColor(wgpu::Color::TRANSPARENT),
             draw_encoder,
         );
-        let source_view = source.texture.create_view(&Default::default());
+        let source_view = source
+            .texture
+            .create_view(&TextureViewDescriptor::default());
         let map_handle = filter.map_bitmap.clone()?;
         let map_texture = as_texture(&map_handle);
-        let map_view = map_texture.texture.create_view(&Default::default());
+        let map_view = map_texture
+            .texture
+            .create_view(&TextureViewDescriptor::default());
 
         let shader_component =
             |value| DisplacementMapFilterComponent::from_value(value).map_or(0, |c| c as u32);

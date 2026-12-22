@@ -112,7 +112,7 @@ impl<'gc> Avm2Button<'gc> {
         Avm2Button(Gc::new(
             context.gc(),
             Avm2ButtonData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 shared: Gc::new(
                     context.gc(),
                     ButtonShared {
@@ -579,7 +579,7 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
 
     fn self_bounds(self, _mode: BoundsMode) -> Rectangle<Twips> {
         // No inherent bounds; contains child DisplayObjects.
-        Default::default()
+        Rectangle::default()
     }
 
     fn bounds_with_transform(self, matrix: &Matrix, mode: BoundsMode) -> Rectangle<Twips> {

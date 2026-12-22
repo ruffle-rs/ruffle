@@ -11,6 +11,7 @@ use bytemuck::{Pod, Zeroable};
 use std::sync::OnceLock;
 use swf::GlowFilter as GlowFilterArgs;
 use wgpu::util::StagingBelt;
+use wgpu::{PipelineCompilationOptions, TextureViewDescriptor};
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Pod, Zeroable, PartialEq)]
@@ -99,7 +100,7 @@ impl GlowFilter {
         });
 
         Self {
-            pipeline: Default::default(),
+            pipeline: SampleCountMap::default(),
             pipeline_layout,
             vertex_buffer,
             uniform_buffer,
@@ -121,7 +122,7 @@ impl GlowFilter {
                         module: &descriptors.shaders.glow_filter,
                         entry_point: Some("main_vertex"),
                         buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_BLUR,
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     },
                     primitive: wgpu::PrimitiveState {
                         topology: wgpu::PrimitiveTopology::TriangleList,
@@ -142,7 +143,7 @@ impl GlowFilter {
                         module: &descriptors.shaders.glow_filter,
                         entry_point: Some("main_fragment"),
                         targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     }),
                     multiview_mask: None,
                     cache: None,
@@ -179,8 +180,10 @@ impl GlowFilter {
         } else {
             source.texture
         };
-        let source_view = source.texture.create_view(&Default::default());
-        let blurred_view = blurred_texture.create_view(&Default::default());
+        let source_view = source
+            .texture
+            .create_view(&TextureViewDescriptor::default());
+        let blurred_view = blurred_texture.create_view(&TextureViewDescriptor::default());
 
         let target = CommandTarget::new(
             descriptors,

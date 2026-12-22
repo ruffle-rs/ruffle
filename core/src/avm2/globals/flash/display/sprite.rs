@@ -220,7 +220,7 @@ pub fn start_drag<'gc>(
             }
         } else {
             // No constraints.
-            Default::default()
+            Rectangle::default()
         };
 
         let drag_object = crate::player::DragObject {

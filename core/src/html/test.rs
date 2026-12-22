@@ -336,7 +336,7 @@ fn formatspans_set_default() {
 
 #[test]
 fn formatspans_resolve_position() {
-    let tf = Default::default();
+    let tf = TextFormat::default();
     let fs = FormatSpans::from_str_and_spans(
         WStr::from_units(b"abcdefghi"),
         &[
@@ -362,7 +362,7 @@ fn formatspans_resolve_position() {
 
 #[test]
 fn formatspans_ensure_span_break() {
-    let tf = Default::default();
+    let tf = TextFormat::default();
     let mut fs = FormatSpans::from_str_and_spans(
         WStr::from_units(b"abcdefghi"),
         &[
@@ -391,7 +391,7 @@ fn formatspans_ensure_span_break() {
 
 #[test]
 fn formatspans_ensure_span_break_redundant() {
-    let tf = &Default::default();
+    let tf = &TextFormat::default();
     let mut fs = FormatSpans::from_str_and_spans(
         WStr::from_units(b"abcdefghi"),
         &[
@@ -420,7 +420,7 @@ fn formatspans_ensure_span_break_redundant() {
 
 #[test]
 fn formatspans_span_boundaries() {
-    let tf = &Default::default();
+    let tf = &TextFormat::default();
     let fs = FormatSpans::from_str_and_spans(
         WStr::from_units(b"abcdefghi"),
         &[

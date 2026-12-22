@@ -83,7 +83,7 @@ mod renderer {
     };
     use ruffle_render_wgpu::descriptors::Descriptors;
     use ruffle_render_wgpu::target::TextureTarget;
-    use ruffle_render_wgpu::wgpu;
+    use ruffle_render_wgpu::wgpu::{self, PowerPreference};
     use ruffle_test_framework::environment::{RenderBackend, RenderInterface};
     use std::any::Any;
     use std::sync::Arc;
@@ -153,7 +153,7 @@ mod renderer {
             wgpu::Backends::all(),
             &instance,
             None,
-            Default::default(),
+            PowerPreference::default(),
         ))
         .ok()
         .map(|(adapter, device, queue)| (instance, adapter, device, queue))

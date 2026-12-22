@@ -4,6 +4,7 @@ use fnv::FnvHashMap;
 use std::fmt::{Debug, Formatter};
 use std::ops::Deref;
 use std::sync::{Arc, Mutex, Weak};
+use wgpu::TextureViewDescriptor;
 
 type PoolInner<T> = Mutex<Vec<T>>;
 type Constructor<Type, Description> = Box<dyn Fn(&Descriptors, &Description) -> Type>;
@@ -16,7 +17,7 @@ pub struct TexturePool {
 
 impl TexturePool {
     pub fn new() -> Self {
-        Default::default()
+        TexturePool::default()
     }
 
     pub fn get_texture(
@@ -53,7 +54,7 @@ impl TexturePool {
                     view_formats: &[format],
                     usage,
                 });
-                let view = texture.create_view(&Default::default());
+                let view = texture.create_view(&TextureViewDescriptor::default());
                 (texture, view)
             }))
         });

@@ -23,7 +23,7 @@ pub struct FileReferenceObject<'gc>(Gc<'gc, FileReferenceData<'gc>>);
 
 impl<'gc> FileReferenceObject<'gc> {
     pub fn new(mc: &gc_arena::Mutation<'gc>) -> Self {
-        Self(Gc::new(mc, Default::default()))
+        Self(Gc::new(mc, FileReferenceData::default()))
     }
 
     pub fn post_data(self) -> Option<AvmString<'gc>> {

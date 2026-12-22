@@ -75,6 +75,7 @@ mod tests {
     use crate::bundle::source::BundleSourceError;
     use crate::bundle::{Bundle, BundleError};
     use crate::parse::ParseWarning;
+    use crate::player_options::PlayerOptions;
     use tempfile::tempdir;
     use url::Url;
 
@@ -153,7 +154,7 @@ mod tests {
             BundleInformation {
                 name: "Cool Game!".to_string(),
                 url: Url::parse("file:///game.swf").unwrap(),
-                player: Default::default(),
+                player: PlayerOptions::default(),
             },
             result.information
         );

@@ -52,7 +52,10 @@ pub struct DisplacementMapFilter<'gc>(Gc<'gc, DisplacementMapFilterData<'gc>>);
 
 impl<'gc> DisplacementMapFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let displacement_map_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let displacement_map_filter = Self(Gc::new(
+            activation.gc(),
+            DisplacementMapFilterData::default(),
+        ));
         displacement_map_filter.set_map_bitmap(activation, args.get(0))?;
         displacement_map_filter.set_map_point(activation, args.get(1))?;
         displacement_map_filter.set_component_x(activation, args.get(2))?;
@@ -149,7 +152,7 @@ impl<'gc> DisplacementMapFilter<'gc> {
                 y?;
             }
         } else {
-            self.0.map_point.set(Default::default());
+            self.0.map_point.set(Point::default());
         }
 
         Ok(())

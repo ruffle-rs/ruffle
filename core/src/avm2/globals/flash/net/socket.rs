@@ -12,6 +12,7 @@ use encoding_rs::UTF_8;
 use flash_lso::amf0::read::AMF0Decoder;
 use flash_lso::amf3::read::AMF3Decoder;
 use flash_lso::types::{AMFVersion, Element};
+use std::collections::HashMap;
 
 macro_rules! assert_socket_open {
     ($activation:expr, $socket:expr) => {
@@ -714,7 +715,7 @@ pub fn write_object<'gc>(
             activation,
             obj,
             amf_version,
-            &mut Default::default(),
+            &mut HashMap::default(),
         );
 
         let element = Element::new("", amf);

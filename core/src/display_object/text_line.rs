@@ -69,7 +69,7 @@ impl<'gc> TextLine<'gc> {
         TextLine(Gc::new(
             context.gc(),
             TextLineData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 avm2_object: Lock::new(None),
                 fallback,
                 movie,

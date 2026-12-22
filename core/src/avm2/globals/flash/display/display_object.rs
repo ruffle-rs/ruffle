@@ -303,7 +303,7 @@ pub fn set_filters<'gc>(
                 dobj.set_filters(filter_vec.into_boxed_slice());
             }
         } else {
-            dobj.set_filters(Default::default());
+            dobj.set_filters(Box::default());
         }
     }
 

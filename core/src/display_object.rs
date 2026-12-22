@@ -337,19 +337,19 @@ impl Default for DisplayObjectBase<'_> {
     fn default() -> Self {
         Self {
             cell: RefCell::new(DisplayObjectBaseMut {
-                filters: Default::default(),
+                filters: Box::default(),
                 blend_shader: None,
                 cache: None,
             }),
-            parent: Default::default(),
-            place_frame: Default::default(),
-            depth: Default::default(),
-            ratio: Default::default(),
+            parent: Lock::default(),
+            place_frame: Cell::default(),
+            depth: Cell::default(),
+            ratio: Cell::default(),
             name: Lock::new(None),
-            clip_depth: Default::default(),
-            matrix: Default::default(),
-            color_transform: Default::default(),
-            perspective_projection: Default::default(),
+            clip_depth: Cell::default(),
+            matrix: Cell::default(),
+            color_transform: Cell::default(),
+            perspective_projection: Cell::default(),
             tz: Cell::new(0.0),
             rotation: Cell::new(Degrees::from_radians(0.0)),
             scale_x: Cell::new(Percent::from_unit(1.0)),
@@ -358,13 +358,13 @@ impl Default for DisplayObjectBase<'_> {
             masker: Lock::new(None),
             maskee: Lock::new(None),
             meta_data: Lock::new(None),
-            sound_transform: Default::default(),
-            blend_mode: Default::default(),
-            opaque_background: Default::default(),
+            sound_transform: Cell::default(),
+            blend_mode: Cell::default(),
+            opaque_background: Cell::default(),
             flags: Cell::new(DisplayObjectFlags::VISIBLE),
             scroll_rect: Cell::new(None),
-            next_scroll_rect: Default::default(),
-            scaling_grid: Default::default(),
+            next_scroll_rect: Cell::default(),
+            scaling_grid: Cell::default(),
         }
     }
 }
@@ -1052,7 +1052,7 @@ pub fn render_base<'gc>(
         if cache_info.dirty {
             let mut transform_stack = TransformStack::new();
             transform_stack.push(&Transform {
-                color_transform: Default::default(),
+                color_transform: ColorTransform::default(),
                 matrix: Matrix {
                     tx: -offset_x,
                     ty: -offset_y,
@@ -1185,7 +1185,7 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
         // Translate everything that we render (including DisplayObject.mask)
         context.transform_stack.push(&Transform {
             matrix: Matrix::translate(-rect.x_min, -rect.y_min),
-            color_transform: Default::default(),
+            color_transform: ColorTransform::default(),
             perspective_projection: None,
             tz: 0.0,
         });
@@ -2480,7 +2480,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn render(self, context: &mut RenderContext<'_, 'gc>) {
-        self.render_with_options(context, Default::default())
+        self.render_with_options(context, RenderOptions::default())
     }
 
     fn render_with_options(self, context: &mut RenderContext<'_, 'gc>, options: RenderOptions) {

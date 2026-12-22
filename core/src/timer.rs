@@ -248,8 +248,8 @@ impl<'gc> Timers<'gc> {
     /// Creates a new `Timers` collection.
     pub fn new() -> Self {
         Self {
-            timers: Default::default(),
-            ids: Default::default(),
+            timers: BTreeMap::default(),
+            ids: BTreeMap::default(),
             last_id: 0,
             last_sequence: 0,
             current_time: TimerTimestamp::ZERO,

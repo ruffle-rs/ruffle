@@ -13,6 +13,7 @@ use crate::avm1_stub;
 use crate::display_object::{Avm1Button, TDisplayObject, TInteractiveObject};
 use crate::string::AvmString;
 use ruffle_macros::istr;
+use swf::Rectangle;
 
 macro_rules! button_getter {
     ($name:ident) => {
@@ -183,7 +184,7 @@ fn set_scale_9_grid<'gc>(
             this.set_scaling_grid(rectangle);
         }
     } else {
-        this.set_scaling_grid(Default::default());
+        this.set_scaling_grid(Rectangle::default());
     };
     Ok(())
 }

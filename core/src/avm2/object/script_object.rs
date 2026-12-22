@@ -160,7 +160,7 @@ impl<'gc> ScriptObjectData<'gc> {
             .collect::<Box<_>>();
 
         ScriptObjectData {
-            values: RefLock::new(Default::default()),
+            values: RefLock::new(DynamicMap::default()),
             slots,
             proto: Lock::new(proto),
             instance_class,
