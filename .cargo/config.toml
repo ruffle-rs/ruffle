@@ -18,6 +18,7 @@ RUST_MIN_STACK = "8388608"
 LOCAL_RUFFLE_TESTS_SWFS_DIR = { value = "tests/tests/swfs", relative = true }
 LOCAL_RUFFLE_FUZZ_WORKSPACE_DIR = { value = "fuzz", relative = true }
 FLASH_PLAYERS_TEST_CONFIG = { value = ".flash_players.toml", relative = true }
+FLASH_PLAYERS_WINE_PREFIX = { value = "target/flash-player-wine", relative = true }
 
 [alias]
 testutils = "run --package tests --"
