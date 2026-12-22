@@ -778,7 +778,8 @@ impl<'a> NagaBuilder<'a> {
 
     fn get_temporary_register(&mut self, index: u16) -> Handle<Expression> {
         let index = index as usize;
-        if self.temporary_registers[index].is_none() {
+
+        *self.temporary_registers[index].get_or_insert_with(|| {
             let local = self.func.local_variables.append(
                 LocalVariable {
                     name: Some(format!("temporary{index}")),
@@ -788,13 +789,10 @@ impl<'a> NagaBuilder<'a> {
                 Span::UNDEFINED,
             );
 
-            let expr = self
-                .func
+            self.func
                 .expressions
-                .append(Expression::LocalVariable(local), Span::UNDEFINED);
-            self.temporary_registers[index] = Some(expr);
-        }
-        self.temporary_registers[index].unwrap()
+                .append(Expression::LocalVariable(local), Span::UNDEFINED)
+        })
     }
 
     fn emit_const_register_load(&mut self, index: u16) -> Handle<Expression> {
@@ -841,7 +839,8 @@ impl<'a> NagaBuilder<'a> {
 
     fn emit_texture_load(&mut self, index: u16, dimension: Dimension) -> TextureBindingData {
         let index = index as usize;
-        if self.texture_bindings[index].is_none() {
+
+        *self.texture_bindings[index].get_or_insert_with(|| {
             let global_var = self.module.global_variables.append(
                 GlobalVariable {
                     name: Some(format!("texture{index}")),
@@ -883,7 +882,7 @@ impl<'a> NagaBuilder<'a> {
                 Span::UNDEFINED,
             );
 
-            self.texture_bindings[index] = Some(TextureBindingData {
+            TextureBindingData {
                 texture_global_var: self
                     .func
                     .expressions
@@ -892,10 +891,8 @@ impl<'a> NagaBuilder<'a> {
                     .func
                     .expressions
                     .append(Expression::GlobalVariable(sampler_var), Span::UNDEFINED),
-            });
-        }
-        let data = self.texture_bindings[index].as_ref().unwrap();
-        *data
+            }
+        })
     }
 
     fn emit_source_field_load(

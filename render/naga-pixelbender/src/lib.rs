@@ -1545,7 +1545,7 @@ impl ShaderBuilder<'_> {
             registers.resize(base_index + 1, None);
         }
 
-        if registers[base_index].is_none() {
+        *registers[base_index].get_or_insert_with(|| {
             let local = self.func.local_variables.append(
                 LocalVariable {
                     name: Some(format!("local_{register_kind_name}_reg_{base_index}")),
@@ -1555,14 +1555,10 @@ impl ShaderBuilder<'_> {
                 Span::UNDEFINED,
             );
 
-            let expr = self
-                .func
+            self.func
                 .expressions
-                .append(Expression::LocalVariable(local), Span::UNDEFINED);
-            registers[base_index] = Some(expr);
-        }
-
-        registers[base_index].unwrap()
+                .append(Expression::LocalVariable(local), Span::UNDEFINED)
+        })
     }
 
     fn load_src_register(&mut self, reg: &PixelBenderReg) -> Handle<Expression> {

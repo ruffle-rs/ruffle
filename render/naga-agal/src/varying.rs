@@ -29,7 +29,7 @@ impl NagaBuilder<'_> {
                 .resize(index + 1, None);
         }
 
-        if self.varying_registers.varying_pointers[index].is_none() {
+        let register = self.varying_registers.varying_pointers[index].get_or_insert_with(|| {
             match self.shader_config.shader_type {
                 ShaderType::Vertex => {
                     // We can write to varying variables in the vertex shader,
@@ -69,10 +69,10 @@ impl NagaBuilder<'_> {
                             unreachable!();
                         };
 
-                    self.varying_registers.varying_pointers[index] = Some(VaryingRegister {
+                    VaryingRegister {
                         expr_local_variable: expr,
                         output_struct_index: Some(output_struct_index),
-                    })
+                    }
                 }
                 ShaderType::Fragment => {
                     // Function arguments might not be in the same order as the
@@ -96,17 +96,16 @@ impl NagaBuilder<'_> {
                         Expression::FunctionArgument(arg_index as u32),
                         Span::UNDEFINED,
                     );
-                    self.varying_registers.varying_pointers[index] = Some(VaryingRegister {
+
+                    VaryingRegister {
                         expr_local_variable: expr,
                         output_struct_index: None,
-                    })
+                    }
                 }
-            };
-        };
+            }
+        });
 
-        self.varying_registers.varying_pointers[index]
-            .unwrap()
-            .expr_local_variable
+        register.expr_local_variable
     }
 
     /// Builds the final output struct expression, using the 'main' output (a position or color)
