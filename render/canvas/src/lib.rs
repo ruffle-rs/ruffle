@@ -1320,10 +1320,22 @@ fn create_bitmap_pattern(
             log::warn!("Unable to create bitmap pattern for bitmap ID {id}");
             return None;
         };
-        pattern.set_transform(matrix.to_dom_matrix().unchecked_ref());
+
+        let matrix = bitmap_source
+            .bitmap_fill_matrix(id)
+            .unwrap_or_else(|| matrix.into());
+
+        // Twips to pixels, in f64 to avoid extra rounding.
+        let pattern_matrix = matrix.to_dom_matrix();
+        pattern_matrix.set_a(pattern_matrix.a() / 20.0);
+        pattern_matrix.set_b(pattern_matrix.b() / 20.0);
+        pattern_matrix.set_c(pattern_matrix.c() / 20.0);
+        pattern_matrix.set_d(pattern_matrix.d() / 20.0);
+        pattern.set_transform(pattern_matrix.unchecked_ref());
+
         Some(CanvasBitmap {
             pattern,
-            matrix: matrix.into(),
+            matrix,
             smoothed: is_smoothed,
         })
     } else {

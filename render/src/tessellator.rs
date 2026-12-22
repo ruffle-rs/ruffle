@@ -129,10 +129,14 @@ impl ShapeTessellator {
                     is_repeating,
                 } => {
                     if let Some(bitmap) = bitmap_source.bitmap_size(*id) {
+                        let matrix = bitmap_source
+                            .bitmap_fill_matrix(*id)
+                            .unwrap_or_else(|| (*matrix).into());
+
                         (
                             DrawType::Bitmap(Bitmap {
                                 matrix: swf_bitmap_to_gl_matrix(
-                                    (*matrix).into(),
+                                    matrix,
                                     bitmap.width,
                                     bitmap.height,
                                 ),

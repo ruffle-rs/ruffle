@@ -2,6 +2,7 @@ use crate::context::RenderContext;
 use ruffle_render::backend::{RenderBackend, ShapeHandle};
 use ruffle_render::bitmap::{BitmapHandle, BitmapInfo, BitmapSize, BitmapSource};
 use ruffle_render::commands::CommandHandler;
+use ruffle_render::matrix::Matrix;
 use ruffle_render::shape_utils::{
     DistilledShape, DrawCommand, DrawPath, FillRule, cubic_curve_bounds, quadratic_curve_bounds,
 };
@@ -15,7 +16,7 @@ pub struct Drawing {
     shape_bounds: Rectangle<Twips>,
     edge_bounds: Rectangle<Twips>,
     paths: Vec<DrawingPath>,
-    bitmaps: Vec<BitmapInfo>,
+    bitmaps: Vec<(BitmapInfo, Matrix)>,
     current_fill: Option<DrawingFill>,
     current_line: Option<DrawingLine>,
     pending_lines: Vec<DrawingLine>,
@@ -179,9 +180,10 @@ impl Drawing {
         self.mark_dirty()
     }
 
-    pub fn add_bitmap(&mut self, bitmap: BitmapInfo) -> u16 {
+    /// Every fill needs its own ID, because its matrix is stored with the bitmap.
+    pub fn add_bitmap(&mut self, bitmap: BitmapInfo, fill_matrix: Matrix) -> u16 {
         let id = self.bitmaps.len() as u16;
-        self.bitmaps.push(bitmap);
+        self.bitmaps.push((bitmap, fill_matrix));
         id
     }
 
@@ -372,13 +374,18 @@ impl Drawing {
 
 impl BitmapSource for Drawing {
     fn bitmap_size(&self, id: u16) -> Option<BitmapSize> {
-        self.bitmaps.get(id as usize).map(|bm| BitmapSize {
+        self.bitmaps.get(id as usize).map(|(bm, _)| BitmapSize {
             width: bm.width,
             height: bm.height,
         })
     }
     fn bitmap_handle(&self, id: u16, _backend: &mut dyn RenderBackend) -> Option<BitmapHandle> {
-        self.bitmaps.get(id as usize).map(|bm| bm.handle.clone())
+        self.bitmaps
+            .get(id as usize)
+            .map(|(bm, _)| bm.handle.clone())
+    }
+    fn bitmap_fill_matrix(&self, id: u16) -> Option<Matrix> {
+        self.bitmaps.get(id as usize).map(|(_, matrix)| *matrix)
     }
 }
 
