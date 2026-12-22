@@ -1,0 +1,333 @@
+// entries
+after nothing: null, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: CustomData, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: CustomFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: GraphicsEndFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: solid, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after nothing: solid 0xFFFFFFFF, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: solid alpha 0, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after nothing: solid alpha NaN, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after nothing: stroke default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke 0, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke 0.5, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke -1, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke 255, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after nothing: stroke 256, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after nothing: stroke 300, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after nothing: stroke fill null, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke CustomFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke GraphicsEndFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: stroke gradient, square
+  bounds=(x=7, y=7, w=46, h=46) hit=false
+after nothing: stroke bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/lineBitmapStyle()
+	at flash.display::Graphics/beginStrokeObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after nothing: gradient default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter colors must be non-null.
+	at flash.display::Graphics/beginGradientFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after nothing: gradient, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after nothing: bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after nothing: bitmap, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after nothing: shader default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter shader must be non-null.
+	at flash.display::Graphics/beginShaderFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after nothing: path default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: path commands only, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: triangles default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after nothing: triangles, square
+  bounds=(x=0, y=0, w=60, h=60) hit=false
+after solid: null, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: CustomData, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: CustomFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: GraphicsEndFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after solid: solid, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: solid 0xFFFFFFFF, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after solid: solid alpha 0, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: solid alpha NaN, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke 0, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke 0.5, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke -1, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke 255, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=true
+after solid: stroke 256, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=true
+after solid: stroke 300, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=true
+after solid: stroke fill null, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke CustomFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke GraphicsEndFill, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: stroke gradient, square
+  bounds=(x=7, y=7, w=46, h=46) hit=true
+after solid: stroke bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/lineBitmapStyle()
+	at flash.display::Graphics/beginStrokeObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after solid: gradient default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter colors must be non-null.
+	at flash.display::Graphics/beginGradientFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after solid: gradient, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after solid: bitmap, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: shader default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter shader must be non-null.
+	at flash.display::Graphics/beginShaderFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after solid: path default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: path commands only, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: triangles default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+after solid: triangles, square
+  bounds=(x=0, y=0, w=60, h=60) hit=true
+after stroke 4: null, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: CustomData, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: CustomFill, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: GraphicsEndFill, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: solid, square
+  bounds=(x=8, y=8, w=44, h=44) hit=true
+after stroke 4: solid 0xFFFFFFFF, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: solid alpha 0, square
+  bounds=(x=8, y=8, w=44, h=44) hit=true
+after stroke 4: solid alpha NaN, square
+  bounds=(x=8, y=8, w=44, h=44) hit=true
+after stroke 4: stroke default, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after stroke 4: stroke 0, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after stroke 4: stroke 0.5, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after stroke 4: stroke -1, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after stroke 4: stroke 255, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after stroke 4: stroke 256, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after stroke 4: stroke 300, square
+  bounds=(x=-117.5, y=-117.5, w=295, h=295) hit=false
+after stroke 4: stroke fill null, square
+  bounds=(x=10, y=10, w=40, h=40) hit=false
+after stroke 4: stroke CustomFill, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: stroke GraphicsEndFill, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: stroke gradient, square
+  bounds=(x=7, y=7, w=46, h=46) hit=false
+after stroke 4: stroke bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/lineBitmapStyle()
+	at flash.display::Graphics/beginStrokeObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after stroke 4: gradient default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter colors must be non-null.
+	at flash.display::Graphics/beginGradientFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after stroke 4: gradient, square
+  bounds=(x=8, y=8, w=44, h=44) hit=true
+after stroke 4: bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after stroke 4: bitmap, square
+  bounds=(x=8, y=8, w=44, h=44) hit=true
+after stroke 4: shader default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter shader must be non-null.
+	at flash.display::Graphics/beginShaderFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after stroke 4: path default, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: path commands only, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: triangles default, square
+  bounds=(x=8, y=8, w=44, h=44) hit=false
+after stroke 4: triangles, square
+  bounds=(x=-2, y=-2, w=64, h=64) hit=true
+// errors
+solid, square, bitmap default
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+solid, square, bitmap default, square
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test/draw()
+	at Test()
+  bounds=(x=10, y=10, w=40, h=40) hit=true
+drawRect, then solid, square, bitmap default
+  [class TypeError]
+  TypeError: Error #2007: Parameter bitmap must be non-null.
+	at flash.display::Graphics/beginBitmapFill()
+	at flash.display::Graphics/beginFillObject()
+	at flash.display::Graphics/drawGraphicsData()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test()
+  bounds=(x=10, y=10, w=100, h=100) hit=true
+// vectors
+null
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+empty
+  bounds=(x=0, y=0, w=0, h=0) hit=false
+after changing the data of a drawn path: bounds=(x=10, y=10, w=40, h=40) hit=true
+// carrying over
+solid, then lineTo: bounds=(x=10, y=10, w=40, h=40) hit=true
+beginFill, then square: bounds=(x=10, y=10, w=40, h=40) hit=true
+// gradient coercion
+  color0.valueOf()
+  alpha0.valueOf()
+  ratio0.valueOf()
+  color1.valueOf()
+  alpha1.valueOf()
+  ratio1.valueOf()
+  bounds=(x=10, y=10, w=40, h=40) hit=true
