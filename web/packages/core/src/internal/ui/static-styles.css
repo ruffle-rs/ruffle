@@ -573,7 +573,8 @@ label[for="mute-checkbox"] {
     user-select: none;
 }
 
-#hardware-acceleration-modal .modal-area {
+#hardware-acceleration-modal .modal-area,
+#bfcache-message-modal .modal-area {
     text-align: center;
     padding: 16px 48px;
     width: 95%;
@@ -590,6 +591,7 @@ label[for="mute-checkbox"] {
     margin-right: 36px;
 }
 
+#bfcache-message-text p:last-child,
 #clipboard-modal p:last-child {
     margin-bottom: 2px;
 }
