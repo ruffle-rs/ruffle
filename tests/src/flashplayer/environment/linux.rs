@@ -13,33 +13,60 @@ pub struct PlayerEnvironment {
     player: PathBuf,
     log_file: PathBuf,
     display: Option<Xvfb>,
+    wine_prefix: Option<PathBuf>,
+    _wine_lock: Option<fs::File>,
 }
 
 impl PlayerEnvironment {
     pub fn new(log_warnings: bool, player: &FlashPlayerDefinition) -> Self {
-        let root = TempDir::new().unwrap();
-        let log_file = root.child(".macromedia/Flash_Player/Logs/flashlog.txt");
-
-        let mut config = "TraceOutputFileEnable=1\n".to_string();
+        let mut mm_cfg = "TraceOutputFileEnable=1\n".to_string();
         if log_warnings {
-            config.push_str("ErrorReportingEnable=1\n");
+            mm_cfg.push_str("ErrorReportingEnable=1\n");
         }
 
         // Automatically dismiss exception dialogs as they require user
         // interaction.
-        config.push_str("SuppressDebuggerExceptionDialogs=1\n");
+        mm_cfg.push_str("SuppressDebuggerExceptionDialogs=1\n");
 
-        fs::write(root.child("mm.cfg"), config).unwrap();
-        Self {
-            root,
+        let mut environment = Self {
+            root: TempDir::new().unwrap(),
             player: player.path.clone(),
-            log_file,
+            log_file: PathBuf::new(),
             display: player.xvfb.then(|| Xvfb::start().unwrap()),
-        }
+            wine_prefix: player.wine.then(|| player.wine_prefix.clone()),
+            _wine_lock: player
+                .wine
+                .then(|| lock_wine_prefix(&player.wine_prefix).unwrap()),
+        };
+
+        let (home, log_file) = if environment.wine_prefix.is_some() {
+            environment.init_wine_prefix().unwrap();
+            let profile = environment.wine_user_profile().unwrap();
+            let log_file =
+                profile.join("AppData/Roaming/Macromedia/Flash Player/Logs/flashlog.txt");
+            (profile, log_file)
+        } else {
+            let home = environment.root.path().to_owned();
+            let log_file = home.join(".macromedia/Flash_Player/Logs/flashlog.txt");
+            (home, log_file)
+        };
+        fs::write(home.join("mm.cfg"), mm_cfg).unwrap();
+
+        // The Wine prefix is reused, don't pick up the log of a previous run.
+        let _ = fs::remove_file(&log_file);
+
+        environment.log_file = log_file;
+        environment
     }
 
     pub fn read_log(&self) -> String {
-        fs::read_to_string(self.log_file.clone()).unwrap()
+        let log = fs::read_to_string(self.log_file.clone()).unwrap();
+        if self.wine_prefix.is_some() {
+            // Windows players end lines with CRLF.
+            log.replace("\r\n", "\n")
+        } else {
+            log
+        }
     }
 
     pub fn log_file_last_modified(&self) -> Option<SystemTime> {
@@ -48,8 +75,15 @@ impl PlayerEnvironment {
 
     /// Creates a command running the player with the given SWF.
     pub fn command(&self, swf: &Path) -> Command {
-        let mut command = Command::new(&self.player);
-        command.arg(swf);
+        let mut command = if self.wine_prefix.is_some() {
+            let mut command = Command::new("wine");
+            command.arg(&self.player).arg(windows_path(swf));
+            command
+        } else {
+            let mut command = Command::new(&self.player);
+            command.arg(swf);
+            command
+        };
         self.configure(&mut command);
         command
     }
@@ -64,6 +98,133 @@ impl PlayerEnvironment {
         // on displays without DRI3, such as Xvfb. Flash Player works fine
         // without VDPAU, so don't load any driver.
         command.env("VDPAU_DRIVER", "none");
+        if let Some(prefix) = &self.wine_prefix {
+            command.env("WINEPREFIX", prefix);
+            command.env("WINEDEBUG", "-all");
+            // Don't ask to install Mono and Gecko when creating the prefix,
+            // and don't create menu entries and file associations.
+            command.env("WINEDLLOVERRIDES", "mscoree,mshtml=;winemenubuilder.exe=d");
+        }
+    }
+
+    /// Creates the Wine prefix unless it already exists.
+    ///
+    /// Creating a prefix takes a while, so it has to finish before the player
+    /// starts. Otherwise, the test would time out.
+    fn init_wine_prefix(&self) -> anyhow::Result<()> {
+        let prefix = self.wine_prefix.as_ref().unwrap();
+        // Written once the prefix is fully created, as Wine's own files may
+        // exist after an interrupted attempt.
+        let marker = prefix.join(".ruffle.initialized");
+        if marker.is_file() {
+            return Ok(());
+        }
+        eprintln!("Creating the Wine prefix at {}", prefix.display());
+
+        let mut command = Command::new("wine");
+        command.args(["wineboot", "--init"]);
+        self.run_wine_tool(command)
+            .context("Failed to create the Wine prefix, is Wine installed?")?;
+
+        // wineboot may return before the prefix is fully set up.
+        let mut command = Command::new("wineserver");
+        command.arg("--wait");
+        self.run_wine_tool(command)
+            .context("Failed to wait for the Wine prefix")?;
+
+        fs::write(marker, "")?;
+        Ok(())
+    }
+
+    /// Runs a Wine tool to completion, showing its errors.
+    fn run_wine_tool(&self, mut command: Command) -> anyhow::Result<()> {
+        self.configure(&mut command);
+        let status = command
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .status()
+            .with_context(|| format!("Failed to run {}", command.get_program().display()))?;
+        if !status.success() {
+            return Err(anyhow!(
+                "{} failed ({status})",
+                command.get_program().display()
+            ));
+        }
+        Ok(())
+    }
+
+    /// Returns the Unix path of the Windows user profile inside the Wine
+    /// prefix, where Flash Player looks for `mm.cfg`.
+    ///
+    /// Wine names the profile after the Unix user, which isn't reliably
+    /// known from the environment, so look for the only profile of a user.
+    fn wine_user_profile(&self) -> anyhow::Result<PathBuf> {
+        let users = self.wine_prefix.as_ref().unwrap().join("drive_c/users");
+        let mut profiles = Vec::new();
+        for entry in fs::read_dir(&users)? {
+            let entry = entry?;
+            let name = entry.file_name();
+            if entry.file_type()?.is_dir() && name != "Default" && name != "Public" {
+                profiles.push(entry.path());
+            }
+        }
+        if profiles.len() != 1 {
+            return Err(anyhow!(
+                "Expected one Wine user profile in {}, found {}",
+                users.display(),
+                profiles.len()
+            ));
+        }
+        Ok(profiles.pop().unwrap())
+    }
+}
+
+impl Drop for PlayerEnvironment {
+    fn drop(&mut self) {
+        // Stop the processes Wine keeps running after the player exits, as
+        // the next run might use them otherwise, e.g. after the lock is
+        // released.
+        if self.wine_prefix.is_some() {
+            let mut command = Command::new("wineserver");
+            command.arg("--kill");
+            // Fails if the server has already stopped.
+            let _ = self.run_wine_tool(command);
+        }
+    }
+}
+
+/// Locks the Wine prefix until the returned file is dropped.
+///
+/// Runs in the same prefix share `mm.cfg` and the log file, as Wine doesn't
+/// let us change the user profile, so they can't run concurrently.
+///
+/// TODO: Support concurrent runs without waiting, e.g. using a separate
+///       prefix for each run.
+fn lock_wine_prefix(prefix: &Path) -> anyhow::Result<fs::File> {
+    fs::create_dir_all(prefix)?;
+    let file = fs::File::create(prefix.join(".ruffle.lock"))?;
+    match file.try_lock() {
+        Ok(()) => {}
+        Err(fs::TryLockError::WouldBlock) => {
+            eprintln!(
+                "Waiting for another run to stop using the Wine prefix at {}",
+                prefix.display()
+            );
+            file.lock()?;
+        }
+        Err(fs::TryLockError::Error(e)) => return Err(e.into()),
+    }
+    Ok(file)
+}
+
+/// Converts a Unix path to a Windows path, using Wine's default mapping of `/`
+/// to drive `Z:`. Relative paths stay relative.
+fn windows_path(path: &Path) -> String {
+    let windows_path = path.display().to_string().replace('/', "\\");
+    if path.is_absolute() {
+        format!("Z:{windows_path}")
+    } else {
+        windows_path
     }
 }
 

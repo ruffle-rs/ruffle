@@ -10,10 +10,27 @@ pub struct FlashPlayerDefinition {
     /// current one. Only used on Linux.
     #[serde(default = "default_xvfb")]
     pub xvfb: bool,
+
+    /// Whether to run the player using Wine, for Windows executables.
+    /// Only used on Linux.
+    #[serde(default)]
+    pub wine: bool,
+
+    /// The Wine prefix to run the player in, when using Wine.
+    #[serde(default = "default_wine_prefix")]
+    pub wine_prefix: PathBuf,
 }
 
 fn default_xvfb() -> bool {
     true
+}
+
+/// A dedicated prefix in the target directory, shared by all players. It's
+/// reused between runs, as creating a prefix takes a while.
+fn default_wine_prefix() -> PathBuf {
+    std::env::var_os("FLASH_PLAYERS_WINE_PREFIX")
+        .expect("FLASH_PLAYERS_WINE_PREFIX environment variable must be set")
+        .into()
 }
 
 #[derive(Deserialize, Debug, Default)]
@@ -31,6 +48,16 @@ static CONFIG_TEMPLATE: &str = r#"# To use `cargo testutils` to execute tests wi
 # On Linux, the player runs on a virtual display (Xvfb) by default.
 # Set this to false to use the current display instead.
 # xvfb = false
+
+# [[players]]
+# version = 32
+# path = "/path/to/flashplayer_sa_debug.exe"
+# On Linux, Windows players can be run using Wine.
+# wine = true
+# Windows players share a dedicated Wine prefix in the target directory by
+# default. Don't use a prefix that other Wine programs run in, as all Wine
+# processes in the prefix are stopped after each test.
+# wine_prefix = "/path/to/a/wine/prefix"
 
 # [[players]]
 # version = 15

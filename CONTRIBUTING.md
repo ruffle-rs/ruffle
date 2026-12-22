@@ -283,6 +283,10 @@ path = "/path/to/flashplayerdebugger"
 Flash Player runs on a virtual display, so `Xvfb` has to be installed.
 Set `xvfb = false` for a player to use the current display instead.
 
+Windows players can be run using Wine by setting `wine = true` for a player.
+They run in a dedicated Wine prefix, `target/flash-player-wine` by default, which can be changed with the `wine_prefix` option of a player.
+Don't use a prefix that other Wine programs run in, as all Wine processes in the prefix are stopped after each test.
+
 ### Flash authoring tool
 
 Create a new ActionScript project.
