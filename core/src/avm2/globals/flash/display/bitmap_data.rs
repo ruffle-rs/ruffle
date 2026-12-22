@@ -67,8 +67,8 @@ fn get_rectangle_x_y_width_height<'gc>(
     let x_int = round_to_even(x);
     let y_int = round_to_even(y);
 
-    let width_int = x_max - x_int;
-    let height_int = y_max - y_int;
+    let width_int = x_max.wrapping_sub(x_int);
+    let height_int = y_max.wrapping_sub(y_int);
 
     Ok((x_int, y_int, width_int, height_int))
 }
