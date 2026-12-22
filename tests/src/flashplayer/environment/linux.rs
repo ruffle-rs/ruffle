@@ -4,13 +4,14 @@ use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs;
 use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::SystemTime;
 use temp_dir::TempDir;
 
 #[derive(Debug)]
 pub struct PlayerEnvironment {
+    player: PathBuf,
     log_file: PathBuf,
     env: HashMap<&'static str, OsString>,
     _display: Option<Xvfb>,
@@ -46,6 +47,7 @@ impl PlayerEnvironment {
         fs::write(root.child("mm.cfg"), config).unwrap();
 
         Self {
+            player: player.path.clone(),
             log_file,
             env,
             _display: display,
@@ -61,8 +63,11 @@ impl PlayerEnvironment {
         self.log_file.metadata().and_then(|m| m.modified()).ok()
     }
 
-    pub fn configure(&self, command: &mut Command) {
-        command.envs(&self.env);
+    /// Creates a command running the player with the given SWF.
+    pub fn command(&self, swf: &Path) -> Command {
+        let mut command = Command::new(&self.player);
+        command.arg(swf).envs(&self.env);
+        command
     }
 }
 

@@ -77,13 +77,12 @@ pub fn main_execute(options: ExecuteOptions) {
         };
 
         let environment = PlayerEnvironment::new(test.options.log_warnings, definition);
-        let player = FlashPlayer::new(definition);
         test.compile(match options.compile {
             true => CompileMode::CompileSilently,
             false => CompileMode::UsePrecompiled,
         })
         .unwrap();
-        let output = player.run(
+        let output = FlashPlayer::run(
             &environment,
             &swf_path_real,
             Duration::from_secs_f32(options.max_duration),
