@@ -690,9 +690,12 @@ impl<'gc> Class<'gc> {
                                         ));
                                     }
                                 }
-                                (_, TraitKind::Getter { .. })
-                                | (_, TraitKind::Setter { .. })
-                                | (_, TraitKind::Method { .. }) => {
+                                (
+                                    _,
+                                    TraitKind::Getter { .. }
+                                    | TraitKind::Setter { .. }
+                                    | TraitKind::Method { .. },
+                                ) => {
                                     // Getters, setters, and methods cannot override
                                     // any other traits of a different type (except
                                     // slots, the logic for which is handled above)
@@ -765,9 +768,12 @@ impl<'gc> Class<'gc> {
                                 (TraitKind::Getter { .. }, TraitKind::Setter { .. }) => continue,
                                 (TraitKind::Setter { .. }, TraitKind::Getter { .. }) => continue,
 
-                                (_, TraitKind::Const { .. })
-                                | (_, TraitKind::Slot { .. })
-                                | (_, TraitKind::Class { .. }) => {
+                                (
+                                    _,
+                                    TraitKind::Const { .. }
+                                    | TraitKind::Slot { .. }
+                                    | TraitKind::Class { .. },
+                                ) => {
                                     found_match = true;
                                 }
                                 (TraitKind::Getter { .. }, TraitKind::Getter { .. })

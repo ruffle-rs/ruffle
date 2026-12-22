@@ -723,9 +723,12 @@ impl<'gc> NetStream<'gc> {
                         FlvSoundFormat::DeviceSpecific => return Err(NetstreamError::UnknownCodec),
                     },
                     sample_rate: match (audio_data.format, audio_data.rate) {
-                        (FlvSoundFormat::G711ALawPCM, _)
-                        | (FlvSoundFormat::G711MuLawPCM, _)
-                        | (FlvSoundFormat::MP38kHz, _) => 8_000,
+                        (
+                            FlvSoundFormat::G711ALawPCM
+                            | FlvSoundFormat::G711MuLawPCM
+                            | FlvSoundFormat::MP38kHz,
+                            _,
+                        ) => 8_000,
                         (_, FlvSoundRate::R5_500) => 5_500,
                         (_, FlvSoundRate::R11_000) => 11_000,
                         (_, FlvSoundRate::R22_000) => 22_000,

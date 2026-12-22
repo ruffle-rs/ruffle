@@ -538,18 +538,18 @@ pub(super) fn run_pixelbender_shader_impl(
                     &mut PixelBenderType::TFloat4(f1, f2, f3, f4) => {
                         FloatOrInt::Float(smallvec_inline![[f1, f2, f3, f4]])
                     }
-                    &mut PixelBenderType::TInt(i1) | &mut PixelBenderType::TBool(i1) => {
+                    &mut (PixelBenderType::TInt(i1) | PixelBenderType::TBool(i1)) => {
                         FloatOrInt::Int([i1 as i32, 0, 0, 0])
                     }
-                    &mut PixelBenderType::TInt2(i1, i2) | &mut PixelBenderType::TBool2(i1, i2) => {
+                    &mut (PixelBenderType::TInt2(i1, i2) | PixelBenderType::TBool2(i1, i2)) => {
                         FloatOrInt::Int([i1 as i32, i2 as i32, 0, 0])
                     }
-                    &mut PixelBenderType::TInt3(i1, i2, i3)
-                    | &mut PixelBenderType::TBool3(i1, i2, i3) => {
+                    &mut (PixelBenderType::TInt3(i1, i2, i3)
+                    | PixelBenderType::TBool3(i1, i2, i3)) => {
                         FloatOrInt::Int([i1 as i32, i2 as i32, i3 as i32, 0])
                     }
-                    &mut PixelBenderType::TInt4(i1, i2, i3, i4)
-                    | &mut PixelBenderType::TBool4(i1, i2, i3, i4) => {
+                    &mut (PixelBenderType::TInt4(i1, i2, i3, i4)
+                    | PixelBenderType::TBool4(i1, i2, i3, i4)) => {
                         FloatOrInt::Int([i1 as i32, i2 as i32, i3 as i32, i4 as i32])
                     }
                     // We treat the input as being in column-major order. Despite what the Flash docs claim,

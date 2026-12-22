@@ -61,7 +61,7 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
                     };
                     let numeric_parse_start = s[start_index..].trim();
                     let numeral_start_index = match s.get(start_index).map(u8::try_from) {
-                        Some(Ok(b'-')) | Some(Ok(b'+')) => 1,
+                        Some(Ok(b'-' | b'+')) => 1,
                         _ => 0,
                     };
                     let numeral_segment = &numeric_parse_start[numeral_start_index..];
