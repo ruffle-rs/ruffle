@@ -30,7 +30,10 @@ impl FlashPlayer {
                 last_log_time = log_time;
                 last_activity = Instant::now();
             }
-            if start.elapsed() > max_duration || last_activity.elapsed() > max_idle {
+            // Only count idle time once the player has started logging, as
+            // starting it may take a while (e.g. using Wine).
+            let idle = last_log_time.is_some() && last_activity.elapsed() > max_idle;
+            if start.elapsed() > max_duration || idle {
                 child.kill().unwrap();
                 child.wait().unwrap();
                 break;

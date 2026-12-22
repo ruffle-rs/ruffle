@@ -17,7 +17,8 @@ pub struct ExecuteOptions {
     #[arg(long, default_value_t = 3.0)]
     max_duration: f32,
 
-    /// Forcefully quit the test after the given amount of seconds of inactivity (no log output).
+    /// Forcefully quit the test after the given amount of seconds of inactivity (no log output),
+    /// counted from the player's first log output.
     #[arg(long, default_value_t = 0.5)]
     max_idle: f32,
 
