@@ -157,10 +157,9 @@ impl<'gc> Xml<'gc> {
             let event = event.map_err(|error| {
                 self.0.status.set(match error {
                     quick_xml::Error::Syntax(_)
-                    | quick_xml::Error::InvalidAttr(AttrError::ExpectedEq(_))
-                    | quick_xml::Error::InvalidAttr(AttrError::Duplicated(_, _)) => {
-                        XmlStatus::ElementMalformed
-                    }
+                    | quick_xml::Error::InvalidAttr(
+                        AttrError::ExpectedEq(_) | AttrError::Duplicated(_, _),
+                    ) => XmlStatus::ElementMalformed,
                     // Flash only treats the start-tag as unmatched when the end-tag
                     // closes the element directly above it, as in `<a><b>foo</a>`.
                     quick_xml::Error::IllFormed(IllFormedError::MismatchedEndTag {
