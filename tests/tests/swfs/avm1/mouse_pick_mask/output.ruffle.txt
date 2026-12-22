@@ -1,0 +1,13 @@
+Mask with an on(press) handler, inside the mask over the masked clip: the masked clip got the press
+Mask with an on(press) handler, on the masked clip outside the mask: the clip below got the press
+Mask with an on(press) handler, inside the mask with nothing masked under it: the clip below got the press
+Mask holding a button, on the button over the masked clip: the masked clip got the press
+Mask holding a button, beside the button over the masked clip: the masked clip got the press
+Mask holding a button, on the masked clip outside the mask: the clip below got the press
+Mask holding a button, on the button with nothing masked under it: the clip below got the press
+Invisible mask with an onPress handler, inside the mask over the masked clip: the clip below got the press
+Invisible mask with an onPress handler, on the masked clip outside the mask: the clip below got the press
+Invisible mask with an onPress handler, inside the mask with nothing masked under it: the clip below got the press
+Mask with an invisible child, on that child over the masked clip: the clip below got the press
+Mask holding an input text field, on the field over the masked clip: the masked clip got the press, focus is null
+Mask holding an input text field, on the field with nothing masked under it: the clip below got the press, focus is null
