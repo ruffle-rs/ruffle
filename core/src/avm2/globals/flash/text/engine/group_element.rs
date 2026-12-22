@@ -152,7 +152,7 @@ fn replace_elements_impl<'gc>(
         return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
-    let new_elements = new_elements.map(|o| o.storage());
+    let new_elements = new_elements.map(VectorObject::storage);
 
     let new_elements = if let Some(new_elements) = new_elements {
         // TODO perform more validation:
@@ -161,7 +161,7 @@ fn replace_elements_impl<'gc>(
         new_elements
             .iter()
             .map(|e| {
-                let content_element = e.as_object().and_then(|o| o.as_content_element_object());
+                let content_element = e.as_object().and_then(Object::as_content_element_object);
 
                 let Some(content_element) = content_element else {
                     // There was a `null` value in the vector

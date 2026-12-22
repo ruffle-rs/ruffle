@@ -128,7 +128,7 @@ impl<'a, 'gc> FunctionArgs<'a, 'gc> {
     pub fn to_slice(self) -> Cow<'a, [Value<'gc>]> {
         match self {
             FunctionArgs::AsCellArgs(arguments) => {
-                Cow::Owned(arguments.iter().map(|o| o.get()).collect::<Vec<_>>())
+                Cow::Owned(arguments.iter().map(Cell::get).collect::<Vec<_>>())
             }
             FunctionArgs::AsArgs(arguments) => Cow::Borrowed(arguments),
         }
@@ -137,7 +137,7 @@ impl<'a, 'gc> FunctionArgs<'a, 'gc> {
     pub fn to_vec(self) -> Vec<Value<'gc>> {
         match self {
             FunctionArgs::AsCellArgs(arguments) => {
-                arguments.iter().map(|o| o.get()).collect::<Vec<_>>()
+                arguments.iter().map(Cell::get).collect::<Vec<_>>()
             }
             FunctionArgs::AsArgs(arguments) => arguments.to_vec(),
         }
@@ -259,7 +259,7 @@ pub fn exec<'gc>(
 
             // Clean up the stack frame and scope stack on every exit, including
             // unwinding after a panic.
-            let mut activation = DropGuard::new(&mut activation, |activation| activation.cleanup());
+            let mut activation = DropGuard::new(&mut activation, Activation::cleanup);
             activation.init_from_builtin(
                 method,
                 scope,
@@ -322,7 +322,7 @@ pub fn exec<'gc>(
 
             // Clean up the stack frame and scope stack on every exit, including
             // unwinding after a panic.
-            let mut activation = DropGuard::new(&mut activation, |activation| activation.cleanup());
+            let mut activation = DropGuard::new(&mut activation, Activation::cleanup);
             activation.init_from_method(
                 method,
                 scope,

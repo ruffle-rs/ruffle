@@ -145,6 +145,7 @@ mod tests {
         );
     }
 
+    #[expect(clippy::redundant_closure_for_method_calls)]
     #[test]
     fn clear() {
         test(

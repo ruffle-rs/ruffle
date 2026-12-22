@@ -1,4 +1,6 @@
+use crate::avm2::object::Object;
 use crate::avm2::{Activation, Error, Value};
+use crate::display_object::DisplayObject;
 use crate::string::AvmString;
 
 use crate::avm2::function::FunctionArgs;
@@ -10,8 +12,8 @@ pub fn get_text<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(this) = this
         .as_object()
-        .and_then(|this| this.as_display_object())
-        .and_then(|this| this.as_text())
+        .and_then(Object::as_display_object)
+        .and_then(DisplayObject::as_text)
     {
         return if let Some(text) = this.text(activation.context) {
             Ok(AvmString::new(activation.gc(), text).into())

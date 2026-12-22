@@ -95,7 +95,7 @@ pub fn prepare_swf_tests_corpus() {
     for entry in walkdir::WalkDir::new(&swf_tests_dir)
         .follow_links(false)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(Result::ok)
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "swf"))
     {
         let relative = entry.path().strip_prefix(&swf_tests_dir).unwrap();
@@ -400,7 +400,7 @@ fn afl_stats(out_dir: &Path) -> RunStats {
     let mut hangs = 0;
     for entry in walkdir::WalkDir::new(out_dir)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(Result::ok)
         .filter(|e| e.file_type().is_dir())
     {
         match entry.file_name().to_str() {
@@ -417,7 +417,7 @@ fn libfuzzer_stats(artifacts_dir: &Path) -> RunStats {
     let mut hangs = 0;
     if let Ok(entries) = fs::read_dir(artifacts_dir) {
         for name in entries
-            .filter_map(|e| e.ok())
+            .filter_map(Result::ok)
             .map(|e| e.file_name())
             .filter_map(|n| n.into_string().ok())
         {

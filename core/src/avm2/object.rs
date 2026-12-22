@@ -810,12 +810,12 @@ impl<'gc> Object<'gc> {
 
     /// Unwrap this object's `Namespace`, if the object is a boxed namespace.
     pub fn as_namespace(self) -> Option<Namespace<'gc>> {
-        self.as_namespace_object().map(|o| o.namespace())
+        self.as_namespace_object().map(NamespaceObject::namespace)
     }
 
     /// Unwrap this object as array storage.
     pub fn as_array_storage(&self) -> Option<Ref<'_, ArrayStorage<'gc>>> {
-        self.as_array_object().map(|o| o.storage())
+        self.as_array_object().map(ArrayObject::storage)
     }
 
     /// Unwrap this object as mutable array storage.
@@ -828,17 +828,17 @@ impl<'gc> Object<'gc> {
 
     /// Unwrap this object as byte array storage.
     pub fn as_bytearray(&self) -> Option<Ref<'_, ByteArrayStorage>> {
-        self.as_bytearray_object().map(|o| o.storage())
+        self.as_bytearray_object().map(ByteArrayObject::storage)
     }
 
     /// Unwrap this object as mutable byte array storage.
     pub fn as_bytearray_mut(&self) -> Option<RefMut<'_, ByteArrayStorage>> {
-        self.as_bytearray_object().map(|o| o.storage_mut())
+        self.as_bytearray_object().map(ByteArrayObject::storage_mut)
     }
 
     /// Unwrap this object as vector storage.
     pub fn as_vector_storage(&self) -> Option<Ref<'_, VectorStorage<'gc>>> {
-        self.as_vector_object().map(|o| o.storage())
+        self.as_vector_object().map(VectorObject::storage)
     }
 
     /// Unwrap this object as mutable vector storage.
@@ -851,17 +851,17 @@ impl<'gc> Object<'gc> {
 
     /// Get this object's `DisplayObject`, if it has one.
     pub fn as_display_object(self) -> Option<DisplayObject<'gc>> {
-        self.as_stage_object().map(|o| o.display_object())
+        self.as_stage_object().map(StageObject::display_object)
     }
 
     /// Unwrap this object as an application domain.
     pub fn as_application_domain(self) -> Option<Domain<'gc>> {
-        self.as_domain_object().map(|o| o.domain())
+        self.as_domain_object().map(DomainObject::domain)
     }
 
     /// Unwrap this object as an event.
     pub fn as_event(&self) -> Option<Ref<'_, Event<'gc>>> {
-        self.as_event_object().map(|o| o.event())
+        self.as_event_object().map(EventObject::event)
     }
 
     /// Unwrap this object as a mutable event.
@@ -876,12 +876,12 @@ impl<'gc> Object<'gc> {
 
     /// Unwrap this object as a font.
     pub fn as_font(&self) -> Option<Font<'gc>> {
-        self.as_font_object().and_then(|o| o.font())
+        self.as_font_object().and_then(FontObject::font)
     }
 
     /// Unwrap this object as a regexp.
     pub fn as_regexp(&self) -> Option<Ref<'_, RegExp<'gc>>> {
-        self.as_regexp_object().map(|o| o.regexp())
+        self.as_regexp_object().map(RegExpObject::regexp)
     }
 
     /// Unwrap this object as a mutable regexp.
@@ -891,21 +891,24 @@ impl<'gc> Object<'gc> {
 
     /// Unwrap this object as a bitmap data.
     pub fn as_bitmap_data(&self) -> Option<BitmapData<'gc>> {
-        self.as_bitmap_data_object().map(|o| o.get_bitmap_data())
+        self.as_bitmap_data_object()
+            .map(BitmapDataObject::get_bitmap_data)
     }
 
     /// Unwrap this object as a text format.
     pub fn as_text_format(&self) -> Option<Ref<'_, TextFormat>> {
-        self.as_text_format_object().map(|o| o.text_format())
+        self.as_text_format_object()
+            .map(TextFormatObject::text_format)
     }
 
     /// Unwrap this object as a mutable text format.
     pub fn as_text_format_mut(&self) -> Option<RefMut<'_, TextFormat>> {
-        self.as_text_format_object().map(|o| o.text_format_mut())
+        self.as_text_format_object()
+            .map(TextFormatObject::text_format_mut)
     }
 
     pub fn as_netstream(self) -> Option<NetStream<'gc>> {
-        self.as_netstream_object().map(|o| o.netstream())
+        self.as_netstream_object().map(NetStreamObject::netstream)
     }
 }
 

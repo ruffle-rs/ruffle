@@ -9,6 +9,7 @@ use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2::{ArrayObject, Avm2StrRepresentable, Error};
 use crate::display_object::{AutoSizeMode, EditText, TextSelection};
+use crate::focus_tracker::DisplayObject;
 use crate::html::TextFormat;
 use crate::string::AvmString;
 use crate::{avm2_stub_getter, avm2_stub_setter};
@@ -35,7 +36,7 @@ pub fn get_always_show_selection<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -52,7 +53,7 @@ pub fn set_always_show_selection<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -72,7 +73,7 @@ pub fn get_auto_size<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.autosize().as_avm2_str(activation).into());
     }
@@ -89,7 +90,7 @@ pub fn set_auto_size<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let value = args.get_string_non_null(activation, 0, "autoSize")?;
         let Some(autosize) = AutoSizeMode::from_avm2_str(&value) else {
@@ -111,7 +112,7 @@ pub fn get_background<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok((this.has_background()).into());
     }
@@ -128,7 +129,7 @@ pub fn set_background<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let has_background = args.get_bool(0);
         this.set_has_background(has_background);
@@ -146,7 +147,7 @@ pub fn get_background_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.background_color().to_rgb().into());
     }
@@ -163,7 +164,7 @@ pub fn set_background_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let rgb = args.get_u32(0);
         let color = Color::from_rgb(rgb, 255);
@@ -182,7 +183,7 @@ pub fn get_border<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.has_border().into());
     }
@@ -199,7 +200,7 @@ pub fn set_border<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let border = args.get_bool(0);
         this.set_has_border(border);
@@ -217,7 +218,7 @@ pub fn get_border_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.border_color().to_rgb().into());
     }
@@ -234,7 +235,7 @@ pub fn set_border_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let rgb = args.get_u32(0);
         let color = Color::from_rgb(rgb, 255);
@@ -253,7 +254,7 @@ pub fn get_condense_white<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.condense_white().into());
     }
@@ -270,7 +271,7 @@ pub fn set_condense_white<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let value = args.get_bool(0);
         this.set_condense_white(value);
@@ -288,7 +289,7 @@ pub fn get_default_text_format<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(TextFormatObject::from_text_format(activation, this.new_text_format())?.into());
     }
@@ -305,7 +306,7 @@ pub fn set_default_text_format<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let new_text_format = args.get_object(activation, 0, "format")?;
         let new_text_format = new_text_format.as_text_format().unwrap();
@@ -326,7 +327,7 @@ pub fn get_display_as_password<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.is_password().into());
     }
@@ -343,7 +344,7 @@ pub fn set_display_as_password<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_password = args.get_bool(0);
 
@@ -362,7 +363,7 @@ pub fn get_embed_fonts<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok((!this.is_device_font()).into());
     }
@@ -379,7 +380,7 @@ pub fn set_embed_fonts<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_embed_fonts = args.get_bool(0);
 
@@ -398,7 +399,7 @@ pub fn get_html_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(AvmString::new(activation.gc(), this.html_text()).into());
     }
@@ -415,7 +416,7 @@ pub fn set_html_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let html_text = args.get_string(activation, 0);
 
@@ -435,7 +436,7 @@ pub fn get_length<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(Value::from_usize_lossy(this.text_length()));
     }
@@ -452,7 +453,7 @@ pub fn get_multiline<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.is_multiline().into());
     }
@@ -469,7 +470,7 @@ pub fn set_multiline<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_multiline = args.get_bool(0);
 
@@ -488,7 +489,7 @@ pub fn get_selectable<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.is_selectable().into());
     }
@@ -505,7 +506,7 @@ pub fn set_selectable<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_selectable = args.get_bool(0);
 
@@ -524,7 +525,7 @@ pub fn get_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(AvmString::new(activation.gc(), this.text()).into());
     }
@@ -541,7 +542,7 @@ pub fn set_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let text = args.get_string_non_null(activation, 0, "text")?;
 
@@ -560,7 +561,7 @@ pub fn get_text_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         if let Some(color) = this.new_text_format().color {
             return Ok(color.to_rgb().into());
@@ -581,11 +582,11 @@ pub fn set_text_color<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let text_color = args.get_u32(0);
         let desired_format = TextFormat {
-            color: Some(swf::Color::from_rgb(text_color, 0)),
+            color: Some(Color::from_rgb(text_color, 0)),
             ..TextFormat::default()
         };
 
@@ -610,7 +611,7 @@ pub fn get_text_height<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let metrics = this.measure_text(activation.context);
         return Ok(metrics.1.to_pixels().into());
@@ -628,7 +629,7 @@ pub fn get_text_width<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let metrics = this.measure_text(activation.context);
         return Ok(metrics.0.to_pixels().into());
@@ -646,7 +647,7 @@ pub fn get_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let type_ = match this.is_editable() {
             true => istr!("input"),
@@ -668,7 +669,7 @@ pub fn set_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_editable = args.get_string_non_null(activation, 0, "type")?;
 
@@ -693,7 +694,7 @@ pub fn get_word_wrap<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.is_word_wrap().into());
     }
@@ -710,7 +711,7 @@ pub fn set_word_wrap<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let is_word_wrap = args.get_bool(0);
 
@@ -729,7 +730,7 @@ pub fn append_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let new_text = args.get_string_non_null(activation, 0, "text")?;
         let existing_length = this.text_length();
@@ -754,7 +755,7 @@ pub fn get_text_format<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let mut begin_index = args.get_i32(0);
         let mut end_index = args.get_i32(1);
@@ -804,7 +805,7 @@ pub fn replace_selected_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let value = args.get_string_non_null(activation, 0, "text")?;
         let selection = this
@@ -831,7 +832,7 @@ pub fn replace_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         // FIXME what is the behavior for negative beginIndex and endIndex?
         let begin_index = args.get_i32(0);
@@ -858,7 +859,7 @@ pub fn get_caret_index<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return if let Some(selection) = this.selection() {
             Ok(Value::from_usize_lossy(selection.to()))
@@ -879,7 +880,7 @@ pub fn get_selection_begin_index<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return if let Some(selection) = this.selection() {
             Ok(Value::from_usize_lossy(selection.start()))
@@ -900,7 +901,7 @@ pub fn get_selection_end_index<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return if let Some(selection) = this.selection() {
             Ok(Value::from_usize_lossy(selection.end()))
@@ -921,7 +922,7 @@ pub fn set_selection<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         // FIXME what is the behavior for negative beginIndex and endIndex?
         let begin_index = args.get_i32(0);
@@ -945,7 +946,7 @@ pub fn set_text_format<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let tf = args.get_object(activation, 0, "format")?;
         let tf = tf.as_text_format().unwrap();
@@ -996,7 +997,7 @@ pub fn get_anti_alias_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let anti_alias_type = if this.render_settings().is_advanced() {
             istr!("advanced")
@@ -1019,7 +1020,7 @@ pub fn set_anti_alias_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let old_settings = this.render_settings();
         let new_type = args.get_string_non_null(activation, 0, "antiAliasType")?;
@@ -1042,7 +1043,7 @@ pub fn get_grid_fit_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let grid_fit_type = match this.render_settings().grid_fit() {
             swf::TextGridFit::None => istr!("none"),
@@ -1065,7 +1066,7 @@ pub fn set_grid_fit_type<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let old_settings = this.render_settings();
         let new_type = args.get_string_non_null(activation, 0, "gridFitType")?;
@@ -1091,7 +1092,7 @@ pub fn get_thickness<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.render_settings().thickness().into());
     }
@@ -1108,7 +1109,7 @@ pub fn set_thickness<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let old_settings = this.render_settings();
         let mut new_thickness = args.get_f64(0);
@@ -1131,7 +1132,7 @@ pub fn get_sharpness<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.render_settings().sharpness().into());
     }
@@ -1148,7 +1149,7 @@ pub fn set_sharpness<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let old_settings = this.render_settings();
         let mut new_sharpness = args.get_f64(0);
@@ -1171,7 +1172,7 @@ pub fn get_num_lines<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(Value::from_usize_lossy(this.layout_lines()));
     }
@@ -1188,7 +1189,7 @@ pub fn get_line_metrics<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1227,7 +1228,7 @@ pub fn get_line_length<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1253,7 +1254,7 @@ pub fn get_line_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let line_num = args.get_i32(0);
         return if let Some(text) = this.line_text(line_num as usize) {
@@ -1275,7 +1276,7 @@ pub fn get_line_offset<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1301,7 +1302,7 @@ pub fn get_bottom_scroll_v<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(Value::from_usize_lossy(this.bottom_scroll()));
     }
@@ -1318,7 +1319,7 @@ pub fn get_max_scroll_v<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(Value::from_usize_lossy(this.maxscroll()));
     }
@@ -1335,7 +1336,7 @@ pub fn get_max_scroll_h<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.maxhscroll().into());
     }
@@ -1352,7 +1353,7 @@ pub fn get_scroll_v<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(Value::from_usize_lossy(this.scroll()));
     }
@@ -1369,7 +1370,7 @@ pub fn set_scroll_v<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let input = args.get_i32(0);
         this.set_scroll(input as f64, true, activation.context);
@@ -1387,7 +1388,7 @@ pub fn get_scroll_h<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.hscroll().into());
     }
@@ -1404,7 +1405,7 @@ pub fn set_scroll_h<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         // NOTE: The clamping behavior here is identical to AVM1.
         // This is incorrect, SWFv9 uses more complex behavior and AS3 can only
@@ -1426,7 +1427,7 @@ pub fn get_max_chars<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return Ok(this.max_chars().into());
     }
@@ -1443,7 +1444,7 @@ pub fn set_max_chars<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let input = args.get_i32(0);
         this.set_max_chars(input);
@@ -1479,7 +1480,7 @@ pub fn get_restrict<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         return match this.restrict() {
             Some(value) => Ok(AvmString::new(activation.gc(), value).into()),
@@ -1499,7 +1500,7 @@ pub fn set_restrict<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         this.set_restrict(args.try_get_string(0).as_deref());
     }
@@ -1515,7 +1516,7 @@ pub fn get_selected_text<'gc>(
 
     if let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     {
         let text = this.text();
         let mut selection = this
@@ -1540,7 +1541,7 @@ pub fn get_text_runs<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1580,7 +1581,7 @@ pub fn get_line_index_of_char<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1607,7 +1608,7 @@ pub fn get_char_index_at_point<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1632,7 +1633,7 @@ pub fn get_line_index_at_point<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1657,7 +1658,7 @@ pub fn get_first_char_in_paragraph<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1683,7 +1684,7 @@ pub fn get_paragraph_length<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1709,7 +1710,7 @@ pub fn get_char_boundaries<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1749,7 +1750,7 @@ pub fn get_style_sheet<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
@@ -1769,12 +1770,12 @@ pub fn set_style_sheet<'gc>(
 
     let Some(this) = this
         .as_display_object()
-        .and_then(|this| this.as_edit_text())
+        .and_then(DisplayObject::as_edit_text)
     else {
         return Ok(Value::Undefined);
     };
 
-    let style_sheet = args.try_get_object(0).and_then(|o| o.as_style_sheet());
+    let style_sheet = args.try_get_object(0).and_then(Object::as_style_sheet);
 
     this.set_style_sheet_avm2(activation.context, style_sheet);
 

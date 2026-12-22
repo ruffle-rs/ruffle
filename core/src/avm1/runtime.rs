@@ -476,7 +476,7 @@ impl<'gc> Avm1<'gc> {
 
         for &child in &out {
             // Get the parent of this object
-            if let Some(parent_container) = child.parent().and_then(|p| p.as_container()) {
+            if let Some(parent_container) = child.parent().and_then(TDisplayObject::as_container) {
                 // Remove it
                 parent_container.remove_child_directly(context, child);
 

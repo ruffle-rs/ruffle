@@ -364,7 +364,7 @@ impl MainWindow {
         // moves, so that they can get coalesced properly.
         self.flush_mouse_move();
 
-        if let Some(Event { event, .. }) = gilrs.and_then(|gilrs| gilrs.next_event()) {
+        if let Some(Event { event, .. }) = gilrs.and_then(Gilrs::next_event) {
             match event {
                 EventType::ButtonPressed(button, _) => {
                     if let Some(button) = gilrs_button_to_gamepad_button(button) {

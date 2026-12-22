@@ -738,7 +738,7 @@ impl DisplayObjectWindow {
         let line_text = serde_json::to_string(
             &text
                 .slice(line.text_range())
-                .map(|s| s.to_string())
+                .map(ToString::to_string)
                 .unwrap_or_default(),
         )
         .expect("Serializing string shouldn't fail");
@@ -848,7 +848,7 @@ impl DisplayObjectWindow {
         let box_text = serde_json::to_string(
             &text
                 .slice(lbox.text_range())
-                .map(|s| s.to_string())
+                .map(ToString::to_string)
                 .unwrap_or_default(),
         )
         .expect("Serializing string shouldn't fail");
@@ -1252,7 +1252,7 @@ impl DisplayObjectWindow {
 
                 ui.label("Current Focus");
                 ui.vertical(|ui| {
-                    if let Some(focus) = focus.map(|o| o.as_displayobject()) {
+                    if let Some(focus) = focus.map(TInteractiveObject::as_displayobject) {
                         open_display_object_button(
                             ui,
                             context,

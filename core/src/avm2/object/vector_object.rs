@@ -313,10 +313,7 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         if self.0.vector.borrow().length() as u32 >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            Ok(index.checked_sub(1).map(Into::into).unwrap_or(Value::Null))
         } else {
             Ok(Value::Null)
         }

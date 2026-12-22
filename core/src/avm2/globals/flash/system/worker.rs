@@ -4,14 +4,14 @@ use crate::avm2::Avm2StrRepresentable;
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::function::FunctionArgs;
-use crate::avm2::object::{MessageChannelObject, WorkerObject};
+use crate::avm2::object::{MessageChannelObject, Object, WorkerObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2_stub_method;
 
 fn this_worker(this: Value) -> WorkerObject {
     this.as_object()
-        .and_then(|o| o.as_worker_object())
+        .and_then(Object::as_worker_object)
         .expect("Worker native called on non-Worker object")
 }
 

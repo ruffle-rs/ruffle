@@ -140,8 +140,8 @@ impl CompressedBitmap {
                 width: _,
                 height: _,
             } => {
-                let alpha = alpha.as_ref().map(|a| a.as_ref());
-                let jpeg_tables = jpeg_tables.as_ref().map(|t| t.as_ref());
+                let alpha = alpha.as_ref().map(AsRef::as_ref);
+                let jpeg_tables = jpeg_tables.as_ref().map(AsRef::as_ref);
                 ruffle_render::utils::decode_define_bits_jpeg(data.as_ref(), alpha, jpeg_tables)
             }
             CompressedBitmap::Lossless(define_bits_lossless) => {

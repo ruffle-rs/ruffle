@@ -226,7 +226,7 @@ impl TestOptions {
             TestSharedOptions::deserialize(shared.into_deserializer())?
         });
 
-        let subtests = match raw_subtests.map(|spanned| spanned.into_inner()) {
+        let subtests = match raw_subtests.map(Spanned::into_inner) {
             // This is a single test, parse and return it.
             None => {
                 let mut parsed = Self::deserialize(raw.into_deserializer())?;

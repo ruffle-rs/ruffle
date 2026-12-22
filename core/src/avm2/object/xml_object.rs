@@ -240,7 +240,7 @@ impl<'gc> XmlObject<'gc> {
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<bool, Error<'gc>> {
         // 1. If Type(V) is not XML, return false.
-        let Some(other) = other.as_object().and_then(|obj| obj.as_xml_object()) else {
+        let Some(other) = other.as_object().and_then(Object::as_xml_object) else {
             return Ok(false);
         };
 
@@ -389,7 +389,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
             // avmplus has this check, so we do it out of an abundance of caution.
             // Compare to the very similar case in XMLListObject::call_property_local
             let prop = self.get_property_local(multiname, activation)?;
-            if let Some(list) = prop.as_object().and_then(|obj| obj.as_xml_list_object())
+            if let Some(list) = prop.as_object().and_then(Object::as_xml_list_object)
                 && list.length() == 0
                 && self.node().has_simple_content()
             {
@@ -453,7 +453,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         // 3.a. Let c = ToString(V)
         // 4. Else
         // 4.a. Let c be the result of calling the [[DeepCopy]] method of V
-        let value = if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+        let value = if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
             // NOTE: avmplus contrary to specification doesn't consider CData here.
             if matches!(
                 *xml.node().kind(),
@@ -463,7 +463,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
             } else {
                 xml.deep_copy(activation).into()
             }
-        } else if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+        } else if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
             if list.length() == 1 {
                 let xml = list
                     .xml_object_child(0, activation)
@@ -488,7 +488,7 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         // 6. If Type(n) is AttributeName
         if name.is_attribute() {
             // 6.b. If Type(c) is XMLList
-            let value = if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+            let value = if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
                 let mut out = WString::new();
 
                 // 6.b.i. If c.[[Length]] == 0, let c be the empty string, NOTE: String is already empty, no case needed.

@@ -721,7 +721,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
     }
 
     fn last_box_end_position(&self) -> usize {
-        self.boxes.last().map(|b| b.end()).unwrap_or(0)
+        self.boxes.last().map(LayoutBox::end).unwrap_or(0)
     }
 
     /// Add a box to the current line of text.

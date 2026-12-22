@@ -30,6 +30,7 @@ use crate::context_menu::{
     BuiltInItemFlags, ContextMenuCallback, ContextMenuItem, ContextMenuState,
 };
 use crate::display_object::Avm2MousePick;
+use crate::display_object::MovieClip;
 use crate::display_object::{
     DisplayObject, EditText, GotoInfo, InteractiveObject, Stage, StageAlign, StageDisplayState,
     StageScaleMode, StopOrPlay, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
@@ -703,7 +704,7 @@ impl Player {
 
             let display_obj = Player::get_context_menu_display_object(context);
 
-            let menu = if let Some(obj) = display_obj.and_then(|obj| obj.object1()) {
+            let menu = if let Some(obj) = display_obj.and_then(TDisplayObject::object1) {
                 let mut activation =
                     Activation::from_stub(context, ActivationIdentifier::root("[ContextMenu]"));
                 let menu_object = if let Ok(Value::Object(menu)) =
@@ -720,13 +721,13 @@ impl Player {
                 };
 
                 crate::avm1::make_context_menu_state(menu_object, display_obj, &mut activation)
-            } else if let Some(hit_obj) = display_obj.and_then(|obj| obj.object2()) {
+            } else if let Some(hit_obj) = display_obj.and_then(TDisplayObject::object2) {
                 let mut activation = Avm2Activation::from_nothing(context);
 
                 let menu_object = display_obj
                     .expect("Root is confirmed to exist here")
                     .as_interactive()
-                    .map(|iobj| iobj.context_menu())
+                    .map(TInteractiveObject::context_menu)
                     .and_then(|v| v.as_object());
 
                 if let Some(menu_object) = menu_object {
@@ -788,7 +789,7 @@ impl Player {
 
                             let menu_obj = display_obj
                                 .as_interactive()
-                                .map(|iobj| iobj.context_menu())
+                                .map(TInteractiveObject::context_menu)
                                 .and_then(|v| v.as_object());
 
                             if menu_obj.is_some() {
@@ -861,7 +862,7 @@ impl Player {
         context: &mut UpdateContext<'gc>,
     ) -> Option<DisplayObject<'gc>> {
         let mut picked_obj =
-            run_mouse_pick(context, false).map(|picked_obj| picked_obj.as_displayobject());
+            run_mouse_pick(context, false).map(TInteractiveObject::as_displayobject);
 
         while let Some(display_obj) = picked_obj {
             if let Some(obj) = display_obj.object1() {
@@ -900,7 +901,7 @@ impl Player {
         if let Some(mc) = context
             .stage
             .root_clip()
-            .and_then(|root| root.as_movie_clip())
+            .and_then(DisplayObject::as_movie_clip)
         {
             if mc.playing() {
                 mc.stop(context);
@@ -913,7 +914,7 @@ impl Player {
         if let Some(mc) = context
             .stage
             .root_clip()
-            .and_then(|root| root.as_movie_clip())
+            .and_then(DisplayObject::as_movie_clip)
         {
             let goto_info = GotoInfo {
                 frame: 1,
@@ -927,7 +928,7 @@ impl Player {
         if let Some(mc) = context
             .stage
             .root_clip()
-            .and_then(|root| root.as_movie_clip())
+            .and_then(DisplayObject::as_movie_clip)
         {
             mc.next_frame(context);
         }
@@ -936,7 +937,7 @@ impl Player {
         if let Some(mc) = context
             .stage
             .root_clip()
-            .and_then(|root| root.as_movie_clip())
+            .and_then(DisplayObject::as_movie_clip)
         {
             mc.prev_frame(context);
         }
@@ -1183,7 +1184,7 @@ impl Player {
                     .context
                     .focus_tracker
                     .get()
-                    .map(|o| o.as_displayobject())
+                    .map(TInteractiveObject::as_displayobject)
                     .unwrap_or_else(|| activation.context.stage.into());
 
                 if target_object.movie().is_action_script_3() {
@@ -1502,7 +1503,7 @@ impl Player {
                 context.mouse_data.updating_drop_target = false;
                 movie_clip.set_drop_target(
                     context.gc(),
-                    drop_target_object.map(|d| d.as_displayobject()),
+                    drop_target_object.map(TInteractiveObject::as_displayobject),
                 );
                 display_object.set_visible(context, was_visible);
             }
@@ -1974,7 +1975,7 @@ impl Player {
             if let Some(root) = context
                 .stage
                 .root_clip()
-                .and_then(|root| root.as_movie_clip())
+                .and_then(DisplayObject::as_movie_clip)
             {
                 let was_root_movie_loaded = root.loaded_bytes() as i32 == root.total_bytes();
                 did_finish = root.preload(context, limit);
@@ -2376,8 +2377,8 @@ impl Player {
             this.current_frame = update_context
                 .stage
                 .root_clip()
-                .and_then(|root| root.as_movie_clip())
-                .map(|clip| clip.current_frame());
+                .and_then(DisplayObject::as_movie_clip)
+                .map(MovieClip::current_frame);
             ret
         })
     }

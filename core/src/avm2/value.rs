@@ -509,14 +509,10 @@ pub fn abc_default_value<'gc>(
     activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     match default {
-        AbcDefaultValue::Int(i) => translation_unit.pool_int(activation, i).map(|v| v.into()),
-        AbcDefaultValue::Uint(u) => translation_unit.pool_uint(activation, u).map(|v| v.into()),
-        AbcDefaultValue::Double(d) => translation_unit
-            .pool_double(activation, d)
-            .map(|v| v.into()),
-        AbcDefaultValue::String(s) => translation_unit
-            .pool_string(s, activation)
-            .map(|v| v.into()),
+        AbcDefaultValue::Int(i) => translation_unit.pool_int(activation, i).map(Into::into),
+        AbcDefaultValue::Uint(u) => translation_unit.pool_uint(activation, u).map(Into::into),
+        AbcDefaultValue::Double(d) => translation_unit.pool_double(activation, d).map(Into::into),
+        AbcDefaultValue::String(s) => translation_unit.pool_string(s, activation).map(Into::into),
         AbcDefaultValue::True => Ok(true.into()),
         AbcDefaultValue::False => Ok(false.into()),
         AbcDefaultValue::Null => Ok(Value::Null),
@@ -1755,8 +1751,8 @@ impl<'gc> Value<'gc> {
             (Value::Integer(a), Value::Integer(b)) => a == b,
             (Value::String(a), Value::String(b)) => a == b,
             (Value::Object(a), Value::Object(b)) => {
-                let self_xml = self.as_object().and_then(|obj| obj.as_xml_object());
-                let other_xml = other.as_object().and_then(|obj| obj.as_xml_object());
+                let self_xml = self.as_object().and_then(Object::as_xml_object);
+                let other_xml = other.as_object().and_then(Object::as_xml_object);
 
                 // Two `XML` objects are considered equal if they point to the
                 // same node.

@@ -311,7 +311,7 @@ impl WString {
                 // Convert into wide string if necessary.
                 if wide() {
                     let buf = mem::take(buf);
-                    *units = Units::Wide(buf.into_iter().map(|c| c.into()).collect());
+                    *units = Units::Wide(buf.into_iter().map(Into::into).collect());
                 }
             }
 

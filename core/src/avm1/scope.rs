@@ -175,7 +175,7 @@ impl<'gc> Scope<'gc> {
         let removed = self
             .values
             .as_display_object()
-            .is_some_and(|o| o.avm1_removed());
+            .is_some_and(TDisplayObject::avm1_removed);
 
         if !removed
             && (self.class == ScopeClass::Target || self.locals().has_property(activation, name))

@@ -96,7 +96,7 @@ impl PathOrUrlField {
                 .content_descriptor
                 .as_ref()
                 .map(|desc| &desc.url)
-                .and_then(|url| url.to_local_file_path())
+                .and_then(UrlExt::to_local_file_path)
                 .map(|mut path| {
                     path.pop();
                     path

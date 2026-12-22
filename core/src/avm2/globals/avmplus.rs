@@ -57,7 +57,7 @@ pub fn describe_type_json<'gc>(
         istr!("isStatic"),
         value
             .as_object()
-            .and_then(|o| o.as_class_object())
+            .and_then(Object::as_class_object)
             .is_some()
             .into(),
         activation.gc(),
@@ -153,7 +153,7 @@ fn describe_internal_body<'gc>(
     }
 
     let vtable = class_def.vtable();
-    let super_vtable = class_def.super_class().map(|c| c.vtable());
+    let super_vtable = class_def.super_class().map(Class::vtable);
 
     if flags.contains(DescribeTypeFlags::INCLUDE_INTERFACES) {
         for interface in class_def.all_interfaces() {
@@ -218,7 +218,7 @@ fn describe_internal_body<'gc>(
                 variable.set_dynamic_property(istr!(context, "access"), access.into(), mc);
                 variable.set_dynamic_property(
                     istr!(context, "uri"),
-                    uri.map_or(Value::Null, |u| u.into()),
+                    uri.map_or(Value::Null, Into::into),
                     mc,
                 );
 
@@ -285,7 +285,7 @@ fn describe_internal_body<'gc>(
 
                 method_obj.set_dynamic_property(
                     istr!(context, "uri"),
-                    uri.map_or(Value::Null, |u| u.into()),
+                    uri.map_or(Value::Null, Into::into),
                     mc,
                 );
 
@@ -366,7 +366,7 @@ fn describe_internal_body<'gc>(
                 );
                 accessor_obj.set_dynamic_property(
                     istr!(context, "uri"),
-                    uri.map_or(Value::Null, |u| u.into()),
+                    uri.map_or(Value::Null, Into::into),
                     mc,
                 );
 

@@ -474,7 +474,7 @@ impl<'gc> Class<'gc> {
         }
 
         let instance_allocator = instance_allocator
-            .or_else(|| super_class.map(|c| c.instance_allocator()))
+            .or_else(|| super_class.map(Class::instance_allocator))
             .unwrap_or(Allocator(scriptobject_allocator));
 
         let mut class = ClassData::empty(name);
@@ -859,7 +859,7 @@ impl<'gc> Class<'gc> {
             self,
             None,
             None,
-            self.0.super_class.map(|c| c.vtable()),
+            self.0.super_class.map(Class::vtable),
             context,
         )?);
 
@@ -873,7 +873,7 @@ impl<'gc> Class<'gc> {
         activation: &mut Activation<'_, 'gc>,
         association: MethodAssociation<'gc>,
     ) -> Result<(), Error<'gc>> {
-        let methods = self.traits().iter().filter_map(|t| t.as_method());
+        let methods = self.traits().iter().filter_map(Trait::as_method);
         for method in methods {
             method.associate(activation, association)?;
         }
@@ -1089,7 +1089,7 @@ impl<'gc> Class<'gc> {
     }
 
     pub fn translation_unit(self) -> Option<TranslationUnit<'gc>> {
-        self.instance_init().map(|m| m.translation_unit())
+        self.instance_init().map(Method::translation_unit)
     }
 
     /// Determine if this class is sealed (no dynamic properties)

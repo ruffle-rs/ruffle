@@ -5,7 +5,7 @@ use crate::avm2::error_messages::{assert_error_message_arg_count, try_error_mess
 use crate::avm2::function::display_function;
 use crate::avm2::method::Method;
 use crate::avm2::multiname::Multiname;
-use crate::avm2::object::{ClassObject, ErrorObject};
+use crate::avm2::object::{ClassObject, ErrorObject, Object};
 use crate::avm2::value::Value;
 use crate::config::NetworkingAccessMode;
 use crate::error_message;
@@ -51,7 +51,7 @@ impl<'gc> Error<'gc> {
         // If we're passed an `ErrorObject`, create an `ErrorData::AvmError`.
         // Otherwise, create an `ErrorData::AvmValue`.
 
-        if let Some(error) = error.as_object().and_then(|o| o.as_error_object()) {
+        if let Some(error) = error.as_object().and_then(Object::as_error_object) {
             Self::from_error_object(error)
         } else {
             let call_stack = activation.avm2().capture_call_stack();

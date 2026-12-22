@@ -50,7 +50,7 @@ pub(super) fn local_to_stage_x<'gc>(
 
         if local_x.is_nan() || local_y.is_nan() {
             return Ok(Value::Number(local_x));
-        } else if let Some(target) = evt.target().and_then(|t| t.as_display_object()) {
+        } else if let Some(target) = evt.target().and_then(Object::as_display_object) {
             let local = Point::from_pixels(local_x, local_y);
             // `local_to_global` does a matrix multiplication, which in general
             // depends on both the x and y coordinates.
@@ -76,7 +76,7 @@ pub(super) fn local_to_stage_y<'gc>(
 
         if local_x.is_nan() || local_y.is_nan() {
             return Ok(Value::Number(local_y));
-        } else if let Some(target) = evt.target().and_then(|t| t.as_display_object()) {
+        } else if let Some(target) = evt.target().and_then(Object::as_display_object) {
             let local = Point::from_pixels(local_x, local_y);
             // `local_to_global` does a matrix multiplication, which in general
             // depends on both the x and y coordinates.

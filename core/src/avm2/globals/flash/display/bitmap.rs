@@ -14,7 +14,7 @@ use crate::avm2::error::make_error_2008;
 use crate::avm2::parameters::ParametersExt;
 use crate::bitmap::bitmap_data::BitmapData;
 use crate::character::Character;
-use crate::display_object::Bitmap;
+use crate::display_object::{Bitmap, DisplayObject};
 
 pub fn bitmap_allocator<'gc>(
     class: ClassObject<'gc>,
@@ -90,7 +90,7 @@ pub fn init<'gc>(
 
     let smoothing = args.get_bool(2);
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         if let Some(bitmap_data) = bitmap_data {
             bitmap.set_bitmap_data(activation.context, bitmap_data);
         }
@@ -111,11 +111,11 @@ pub fn get_bitmap_data<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         let value = bitmap
             .bitmap_data()
             .object2()
-            .map(|o| o.into())
+            .map(Into::into)
             .unwrap_or(Value::Null);
 
         return Ok(value);
@@ -132,7 +132,7 @@ pub fn set_bitmap_data<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         let bitmap_data = args.try_get_object(0);
 
         let bitmap_data = if let Some(bitmap_data) = bitmap_data {
@@ -156,7 +156,7 @@ pub fn get_pixel_snapping<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         let pixel_snapping = match bitmap.pixel_snapping() {
             PixelSnapping::Always => istr!("always"),
             PixelSnapping::Auto => istr!("auto"),
@@ -176,7 +176,7 @@ pub fn set_pixel_snapping<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         let pixel_snapping = args
             .get_string(activation, 0)
             .parse()
@@ -195,7 +195,7 @@ pub fn get_smoothing<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         return Ok(bitmap.smoothing().into());
     }
 
@@ -210,7 +210,7 @@ pub fn set_smoothing<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(bitmap) = this.as_display_object().and_then(|dobj| dobj.as_bitmap()) {
+    if let Some(bitmap) = this.as_display_object().and_then(DisplayObject::as_bitmap) {
         let smoothing = args.get_bool(0);
         bitmap.set_smoothing(smoothing);
     }

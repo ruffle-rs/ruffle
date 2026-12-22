@@ -6,7 +6,7 @@ use crate::avm2::error::make_error_2027;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::display_object::TInteractiveObject;
+use crate::display_object::{DisplayObject, TInteractiveObject};
 
 /// Implements `InteractiveObject.mouseEnabled`'s getter.
 pub fn get_mouse_enabled<'gc>(
@@ -18,7 +18,7 @@ pub fn get_mouse_enabled<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         return Ok(int.mouse_enabled().into());
     }
@@ -36,7 +36,7 @@ pub fn set_mouse_enabled<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         let value = args.get_bool(0);
         int.set_mouse_enabled(value);
@@ -55,7 +55,7 @@ pub fn get_double_click_enabled<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         return Ok(int.double_click_enabled().into());
     }
@@ -73,7 +73,7 @@ pub fn set_double_click_enabled<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         let value = args.get_bool(0);
         int.set_double_click_enabled(value);
@@ -92,7 +92,7 @@ pub fn get_context_menu<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         return Ok(int.context_menu());
     }
@@ -110,7 +110,7 @@ pub fn set_context_menu<'gc>(
 
     if let Some(int) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         let value = args.get_value(0);
         int.set_context_menu(activation.gc(), value);
@@ -126,7 +126,10 @@ pub fn get_tab_enabled<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(obj) = this.as_display_object().and_then(|o| o.as_interactive()) {
+    if let Some(obj) = this
+        .as_display_object()
+        .and_then(DisplayObject::as_interactive)
+    {
         Ok(Value::Bool(obj.tab_enabled(activation.context)))
     } else {
         Ok(Value::Undefined)
@@ -142,7 +145,7 @@ pub fn set_tab_enabled<'gc>(
 
     if let Some(obj) = this
         .as_display_object()
-        .and_then(|this| this.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         let value = args.get_bool(0);
         obj.set_tab_enabled(activation.context, value);
@@ -160,7 +163,7 @@ pub fn get_tab_index<'gc>(
 
     if let Some(obj) = this
         .as_display_object()
-        .and_then(|this| this.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         Ok(Value::Number(obj.tab_index().unwrap_or(-1) as f64))
     } else {
@@ -175,7 +178,10 @@ pub fn set_tab_index<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(obj) = this.as_display_object().and_then(|o| o.as_interactive()) {
+    if let Some(obj) = this
+        .as_display_object()
+        .and_then(DisplayObject::as_interactive)
+    {
         let value = args.get_i32(0);
         // Despite throwing an error that tabIndex cannot be negative,
         // the value of -1 is allowed, and it means that tabIndex is unset.
@@ -195,7 +201,10 @@ pub fn get_focus_rect<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(obj) = this.as_display_object().and_then(|o| o.as_interactive()) {
+    if let Some(obj) = this
+        .as_display_object()
+        .and_then(DisplayObject::as_interactive)
+    {
         Ok(obj.focus_rect().map(Value::Bool).unwrap_or(Value::Null))
     } else {
         Ok(Value::Null)
@@ -211,7 +220,7 @@ pub fn set_focus_rect<'gc>(
 
     if let Some(obj) = this
         .as_display_object()
-        .and_then(|this| this.as_interactive())
+        .and_then(DisplayObject::as_interactive)
     {
         let value = match args.get_value(0) {
             Value::Bool(true) => Some(true),

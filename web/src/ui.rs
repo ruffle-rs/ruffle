@@ -377,7 +377,7 @@ impl UiBackend for WebUiBackend {
     }
 
     fn display_file_open_dialog(&mut self, filters: Vec<FileFilter>) -> Option<DialogResultFuture> {
-        let result = self.show_open_dialog(&filters, |d| d.pick_file())?;
+        let result = self.show_open_dialog(&filters, AsyncFileDialog::pick_file)?;
 
         Some(Box::pin(async move {
             Ok(if let Some(handle) = result.await {
@@ -392,7 +392,7 @@ impl UiBackend for WebUiBackend {
         &mut self,
         filters: Vec<FileFilter>,
     ) -> Option<MultiDialogResultFuture> {
-        let result = self.show_open_dialog(&filters, |d| d.pick_files())?;
+        let result = self.show_open_dialog(&filters, AsyncFileDialog::pick_files)?;
 
         Some(Box::pin(async move {
             Ok(if let Some(handles) = result.await {

@@ -114,7 +114,7 @@ impl RuffleGui {
             for item in player.debug_ui().items_to_save() {
                 let dialog = AsyncFileDialog::new().set_file_name(&item.suggested_name);
                 let picker = self.dialogs.file_picker();
-                let result = picker.show_dialog(dialog, |d| d.save_file());
+                let result = picker.show_dialog(dialog, AsyncFileDialog::save_file);
                 if let Some(result) = result {
                     tokio::spawn(async move {
                         let Some(handle) = result.await else {

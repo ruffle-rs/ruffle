@@ -30,6 +30,7 @@ use crate::bitmap::bitmap_data::{BitmapDataDrawError, IBitmapDrawable};
 use crate::bitmap::is_size_valid;
 use crate::bitmap::operations::{self, EncodeOptions};
 use crate::character::{Character, CompressedBitmap};
+use crate::display_object::DisplayObject;
 use crate::ecma_conversions::round_to_even;
 use crate::swf::BlendMode;
 use image::ImageError;
@@ -858,7 +859,7 @@ pub fn hit_test<'gc>(
         Ok(Value::Bool(result))
     } else if let Some(bitmap) = compare_object
         .as_display_object()
-        .and_then(|dobj| dobj.as_bitmap())
+        .and_then(DisplayObject::as_bitmap)
     {
         let other_bmd = bitmap.bitmap_data();
         other_bmd.check_valid(activation)?;

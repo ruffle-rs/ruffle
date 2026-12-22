@@ -295,7 +295,7 @@ impl<'gc> Domain<'gc> {
 
             return vector_class
                 .apply(activation, &[parameter_value])
-                .map(|obj| obj.into());
+                .map(Into::into);
         }
 
         // If we're not hitting the special-case, just call `get_defined_value`

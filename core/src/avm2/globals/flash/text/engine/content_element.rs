@@ -3,6 +3,7 @@ use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::error::make_error_2008;
 use crate::avm2::function::FunctionArgs;
+use crate::avm2::object::Object;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::fte::TextRotationValue;
@@ -57,7 +58,7 @@ pub fn set_element_format<'gc>(
         .unwrap();
     let ef = args
         .try_get_object(0)
-        .and_then(|o| o.as_element_format_object());
+        .and_then(Object::as_element_format_object);
     this.set_element_format(ef, activation.gc());
     Ok(Value::Undefined)
 }
@@ -112,7 +113,7 @@ pub fn get_event_mirror<'gc>(
         .unwrap()
         .as_content_element_object()
         .unwrap();
-    Ok(this.event_mirror().map(|v| v.into()).unwrap_or(Value::Null))
+    Ok(this.event_mirror().map(Into::into).unwrap_or(Value::Null))
 }
 
 pub fn set_event_mirror<'gc>(

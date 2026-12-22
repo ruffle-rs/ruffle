@@ -81,7 +81,7 @@ pub fn is_prototype_of<'gc>(
                 return Ok(true.into());
             }
 
-            target_proto = proto.proto(activation).map(|o| o.into());
+            target_proto = proto.proto(activation).map(Into::into);
         }
     }
 

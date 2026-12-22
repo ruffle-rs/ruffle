@@ -7,7 +7,7 @@ pub fn show_text_format(ui: &mut Ui, tf: &TextFormat, skip_none: bool) {
         .striped(true)
         .show(ui, |ui| {
             for (key, value) in [
-                ("Font Face", tf.font.as_ref().map(|v| v.to_string())),
+                ("Font Face", tf.font.as_ref().map(ToString::to_string)),
                 ("Font Size", tf.size.map(|v| v.to_string())),
                 ("Color", tf.color.map(|v| format!("{v:?}"))),
                 ("Align", tf.align.map(|v| format!("{v:?}"))),
@@ -23,8 +23,8 @@ pub fn show_text_format(ui: &mut Ui, tf: &TextFormat, skip_none: bool) {
                 ("Letter Spacing", tf.letter_spacing.map(|v| v.to_string())),
                 ("Tab Stops", tf.tab_stops.as_ref().map(|v| format!("{v:?}"))),
                 ("Bullet?", tf.bullet.map(|v| v.to_string())),
-                ("URL", tf.url.as_ref().map(|v| v.to_string())),
-                ("Target", tf.target.as_ref().map(|v| v.to_string())),
+                ("URL", tf.url.as_ref().map(ToString::to_string)),
+                ("Target", tf.target.as_ref().map(ToString::to_string)),
                 ("Display", tf.display.map(|v| format!("{v:?}"))),
             ] {
                 if skip_none && value.is_none() {

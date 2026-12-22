@@ -218,7 +218,7 @@ fn node_name<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     Ok(this
         .as_xml_node()
-        .and_then(|n| n.node_name())
+        .and_then(XmlNode::node_name)
         .map_or(Value::Null, Value::from))
 }
 
@@ -258,8 +258,8 @@ fn node_value<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     Ok(this
         .as_xml_node()
-        .and_then(|n| n.node_value())
-        .map(|v| v.into())
+        .and_then(XmlNode::node_value)
+        .map(Into::into)
         .unwrap_or_else(|| Value::Null))
 }
 

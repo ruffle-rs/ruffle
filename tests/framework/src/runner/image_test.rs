@@ -1,5 +1,5 @@
 use crate::environment::RenderInterface;
-use crate::options::image_comparison::ImageComparison;
+use crate::options::{expression::TestExpression, image_comparison::ImageComparison};
 use crate::util::{read_bytes, write_bytes};
 use anyhow::{Context as _, anyhow};
 use image::{EncodableLayout, ImageBuffer, ImageFormat, Pixel, PixelWithColorType};
@@ -145,7 +145,7 @@ fn test(
         let filter_passed = check
             .filter
             .as_ref()
-            .map(|f| f.evaluate())
+            .map(TestExpression::evaluate)
             .unwrap_or(Ok(true))?;
         if !filter_passed {
             println!("{check_name} skipped: Filtered out.");

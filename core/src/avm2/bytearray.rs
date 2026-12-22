@@ -204,16 +204,16 @@ impl ByteArrayStorage {
                 // Note: some content is sensitive to compression type
                 // (as it's visible in the header)
                 let mut encoder = ZlibEncoder::new(&*self.bytes, Compression::best());
-                encoder.read_to_end(&mut buffer).err().map(|e| e.into())
+                encoder.read_to_end(&mut buffer).err().map(Into::into)
             }
             CompressionAlgorithm::Deflate => {
                 let mut encoder = DeflateEncoder::new(&*self.bytes, Compression::best());
-                encoder.read_to_end(&mut buffer).err().map(|e| e.into())
+                encoder.read_to_end(&mut buffer).err().map(Into::into)
             }
             #[cfg(feature = "lzma")]
             CompressionAlgorithm::Lzma => lzma_rs::lzma_compress(&mut &*self.bytes, &mut buffer)
                 .err()
-                .map(|e| e.into()),
+                .map(Into::into),
             #[cfg(not(feature = "lzma"))]
             CompressionAlgorithm::Lzma => Some("Ruffle was not compiled with LZMA support".into()),
         };
@@ -231,16 +231,16 @@ impl ByteArrayStorage {
         let error: Option<Box<dyn std::error::Error>> = match algorithm {
             CompressionAlgorithm::Zlib => {
                 let mut decoder = ZlibDecoder::new(&*self.bytes);
-                decoder.read_to_end(&mut buffer).err().map(|e| e.into())
+                decoder.read_to_end(&mut buffer).err().map(Into::into)
             }
             CompressionAlgorithm::Deflate => {
                 let mut decoder = DeflateDecoder::new(&*self.bytes);
-                decoder.read_to_end(&mut buffer).err().map(|e| e.into())
+                decoder.read_to_end(&mut buffer).err().map(Into::into)
             }
             #[cfg(feature = "lzma")]
             CompressionAlgorithm::Lzma => lzma_rs::lzma_decompress(&mut &*self.bytes, &mut buffer)
                 .err()
-                .map(|e| e.into()),
+                .map(Into::into),
             #[cfg(not(feature = "lzma"))]
             CompressionAlgorithm::Lzma => Some("Ruffle was not compiled with LZMA support".into()),
         };

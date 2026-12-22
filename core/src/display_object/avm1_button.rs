@@ -146,7 +146,7 @@ impl<'gc> Avm1Button<'gc> {
     /// the caller is holding a write lock on the button data.
     pub fn set_state(mut self, context: &mut UpdateContext<'gc>, state: ButtonState) {
         let mut removed_depths: fnv::FnvHashSet<_> =
-            self.iter_render_list().map(|o| o.depth()).collect();
+            self.iter_render_list().map(TDisplayObject::depth).collect();
 
         let movie = self.movie();
         self.0.state.set(state);
@@ -437,7 +437,10 @@ impl<'gc> TInteractiveObject<'gc> for Avm1Button<'gc> {
 
         // The `keyPress` event doesn't fire if the button is inside another button.
         if matches!(event, ClipEvent::KeyPress { .. })
-            && self.parent().and_then(|p| p.as_avm1_button()).is_some()
+            && self
+                .parent()
+                .and_then(DisplayObject::as_avm1_button)
+                .is_some()
         {
             return ClipEventResult::NotHandled;
         }

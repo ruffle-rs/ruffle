@@ -112,7 +112,7 @@ impl<'gc> XmlListObject<'gc> {
     }
 
     pub fn node_child(self, index: usize) -> Option<E4XNode<'gc>> {
-        self.0.children.borrow().get(index).map(|x| x.node())
+        self.0.children.borrow().get(index).map(E4XOrXml::node)
     }
 
     pub fn children(&self) -> Ref<'_, Vec<E4XOrXml<'gc>>> {
@@ -221,7 +221,7 @@ impl<'gc> XmlListObject<'gc> {
         let mut children = self.children_mut(mc);
 
         // 3. If Type(V) is XMLList,
-        if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+        if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
             self.0.target_dirty.set(false);
             // 3.a. Let x.[[TargetObject]] = V.[[TargetObject]]
             unlock!(Gc::write(mc, self.0), XmlListObjectData, target_object)
@@ -235,7 +235,7 @@ impl<'gc> XmlListObject<'gc> {
             }
         }
 
-        if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+        if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
             self.0.target_dirty.set(true);
             children.push(E4XOrXml::Xml(xml));
         }
@@ -443,11 +443,11 @@ impl<'gc> XmlOrXmlListObject<'gc> {
     ) -> Result<Option<XmlOrXmlListObject<'gc>>, Error<'gc>> {
         let value = self.as_object().get_property_local(name, activation)?;
 
-        if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+        if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
             return Ok(Some(XmlOrXmlListObject::Xml(xml)));
         }
 
-        if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+        if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
             return Ok(Some(XmlOrXmlListObject::XmlList(list)));
         }
 
@@ -588,7 +588,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         // To be safe, we'll just perform exactly the same check that avmplus does.
         if matches!(method, Value::Undefined) {
             let prop = self.get_property_local(multiname, activation)?;
-            if let Some(list) = prop.as_object().and_then(|obj| obj.as_xml_list_object())
+            if let Some(list) = prop.as_object().and_then(Object::as_xml_list_object)
                 && list.length() == 0
                 && self.length() == 1
             {
@@ -698,7 +698,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                         // 2.c.iv.2. If (attributeExists.[[Length]] > 0), return
                         if let Some(list) = attribute_exists
                             .as_object()
-                            .and_then(|x| x.as_xml_list_object())
+                            .and_then(Object::as_xml_list_object)
                             && list.length() > 0
                         {
                             return Ok(());
@@ -722,7 +722,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                     //       See https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/XMLListObject.cpp#L297-L300
                     _ if value
                         .as_object()
-                        .and_then(|x| x.as_xml_object())
+                        .and_then(Object::as_xml_object)
                         .is_some_and(|x| x.node().is_text() || x.node().is_attribute()) =>
                     {
                         E4XNode::text(activation.gc(), istr!(""), r)
@@ -782,7 +782,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                     }
 
                     // 2.c.viii.2. If Type(V) is XML, let y.[[Name]] = V.[[Name]]
-                    if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+                    if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
                         if let Some(name) = xml.node().local_name() {
                             y.set_local_name(name, activation.gc());
                         }
@@ -790,7 +790,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                     }
 
                     // 2.c.viii.3. Else if Type(V) is XMLList, let y.[[Name]] = V.[[TargetProperty]]
-                    if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+                    if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
                         // Note: Don't set anything when there is no [[TargetProperty]].
                         if let Some(target_property) = list.target_property() {
                             if let Some(name) = target_property.local_name() {
@@ -810,7 +810,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
             }
 
             // 2.d. If (Type(V) ∉ {XML, XMLList}) or (V.[[Class]] ∈ {"text", "attribute"}), let V = ToString(V)
-            if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+            if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
                 if list.length() == 1 {
                     let xml = list
                         .xml_object_child(0, activation)
@@ -826,7 +826,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                             .into();
                     }
                 }
-            } else if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+            } else if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
                 // NOTE: This also doesn't consider CData.
                 if matches!(
                     *xml.node().kind(),
@@ -858,13 +858,13 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                     let attr = parent
                         .get_property_local(&z, activation)?
                         .as_object()
-                        .and_then(|x| x.as_xml_list_object())
+                        .and_then(Object::as_xml_list_object)
                         .expect("XmlObject get_property_local should return XmlListObject");
                     // 2.e.iv. Let x[i] = attr[0]
                     self.children_mut(activation.gc())[index] = attr.children()[0].clone();
                 }
             // 2.f. Else if Type(V) is XMLList
-            } else if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+            } else if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
                 // 2.f.i. Create a shallow copy c of V
                 let c = XmlListObject::new_with_children(
                     activation,
@@ -947,7 +947,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
                 let mut children = self.children_mut(activation.gc());
                 // NOTE: Avmplus does not follow the spec here, it instead checks if value is XML
                 //       and sets it, otherwise uses ToXML (our closest equivalent is the XML constructor).
-                if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+                if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
                     children[index] = E4XOrXml::Xml(xml);
                 } else {
                     let xml = activation
@@ -1048,10 +1048,7 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
     ) -> Result<Value<'gc>, Error<'gc>> {
         let children_len = self.0.children.borrow().len() as u32;
         if children_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            Ok(index.checked_sub(1).map(Into::into).unwrap_or(Value::Null))
         } else {
             Ok(self
                 .base()

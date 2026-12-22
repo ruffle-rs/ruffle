@@ -1,7 +1,7 @@
 use crate::avm2::amf::serialize_value;
 use crate::avm2::error::{make_error_2126, make_error_2146};
 use crate::avm2::function::FunctionArgs;
-pub use crate::avm2::object::net_connection_allocator;
+pub use crate::avm2::object::{Object, net_connection_allocator};
 use crate::avm2::parameters::ParametersExt;
 use crate::config::NetworkingAccessMode;
 use crate::net_connection::NetConnections;
@@ -282,7 +282,7 @@ pub fn call<'gc>(
         .expect("Must be NetConnection object");
 
     let command = args.get_string(activation, 0);
-    let responder = args.try_get_object(1).and_then(|o| o.as_responder());
+    let responder = args.try_get_object(1).and_then(Object::as_responder);
     let mut arguments = Vec::new();
 
     let mut object_table = FnvHashMap::default();

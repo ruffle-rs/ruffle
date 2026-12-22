@@ -82,8 +82,8 @@ impl<'gc> FocusTracker<'gc> {
 
     pub fn get_as_edit_text(&self) -> Option<EditText<'gc>> {
         self.get()
-            .map(|o| o.as_displayobject())
-            .and_then(|o| o.as_edit_text())
+            .map(TInteractiveObject::as_displayobject)
+            .and_then(DisplayObject::as_edit_text)
     }
 
     /// Set the focus programmatically.
@@ -197,11 +197,11 @@ impl<'gc> FocusTracker<'gc> {
                     istr!(context, "Selection"),
                     istr!(context, "onSetFocus"),
                     &[
-                        old.map(|o| o.as_displayobject())
-                            .map(|v| v.object1_or_null())
+                        old.map(TInteractiveObject::as_displayobject)
+                            .map(TDisplayObject::object1_or_null)
                             .unwrap_or(Value::Null),
-                        new.map(|o| o.as_displayobject())
-                            .map(|v| v.object1_or_null())
+                        new.map(TInteractiveObject::as_displayobject)
+                            .map(TDisplayObject::object1_or_null)
                             .unwrap_or(Value::Null),
                     ],
                     context,
@@ -258,7 +258,7 @@ impl<'gc> FocusTracker<'gc> {
         key_code: Option<KeyCode>,
     ) -> bool {
         let target = target
-            .map(|int| int.as_displayobject())
+            .map(TInteractiveObject::as_displayobject)
             .or_else(|| {
                 // The current focus as the stage is only used
                 // if the interactive object is AVM2.
@@ -270,14 +270,14 @@ impl<'gc> FocusTracker<'gc> {
                     None
                 }
             })
-            .and_then(|t| t.object2());
+            .and_then(TDisplayObject::object2);
 
         let Some(target) = target else {
             return false;
         };
 
         let mut activation = Activation::from_nothing(context);
-        let key_code = key_code.map(|k| k.value()).unwrap_or_default();
+        let key_code = key_code.map(KeyCode::value).unwrap_or_default();
         let event =
             EventObject::focus_event(&mut activation, event_type, true, related_object, key_code);
         Avm2::dispatch_event(activation.context, event, target.into());

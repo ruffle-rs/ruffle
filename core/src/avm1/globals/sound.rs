@@ -492,7 +492,7 @@ fn duration<'gc>(
     // Return undefined for player <6 if we ever add player version emulation.
     if let NativeObject::Sound(sound) = this.native() {
         if sound.has_valid_owner(activation) {
-            return Ok(sound.duration().map_or(Value::Undefined, |d| d.into()));
+            return Ok(sound.duration().map_or(Value::Undefined, Into::into));
         }
     } else {
         avm_warn!(activation, "Sound.duration: this is not a Sound");
@@ -726,12 +726,15 @@ fn set_transform<'gc>(
         // Check first if we have our own sound transform.
         // If we don't, then see if we currently have a valid owner.
         // If not, then use the global sound transform.
-        let mut transform = sound.external().map(|e| e.transform()).unwrap_or_else(|| {
-            owner.map_or_else(
-                || *activation.context.global_sound_transform(),
-                |owner| owner.base().sound_transform(),
-            )
-        });
+        let mut transform = sound
+            .external()
+            .map(ExternalSound::transform)
+            .unwrap_or_else(|| {
+                owner.map_or_else(
+                    || *activation.context.global_sound_transform(),
+                    |owner| owner.base().sound_transform(),
+                )
+            });
 
         if obj.has_own_property(activation, istr!("ll")) {
             transform.left_to_left = obj
@@ -808,7 +811,7 @@ pub fn start<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let NativeObject::Sound(sound) = this.native() {
         if sound.has_valid_owner(activation) {
-            let is_streaming = sound.external().is_some_and(|e| e.is_streaming());
+            let is_streaming = sound.external().is_some_and(ExternalSound::is_streaming);
 
             let start_offset = args.get(0).unwrap_or(&0.into()).coerce_to_f64(activation)?;
             let loops = args
@@ -841,7 +844,7 @@ pub fn start<'gc>(
                         num_loops: loops,
                         envelope: None,
                     },
-                    sound.external().map(|e| e.transform()),
+                    sound.external().map(ExternalSound::transform),
                     owner,
                     Some(this),
                 );

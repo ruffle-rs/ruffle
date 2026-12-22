@@ -31,6 +31,7 @@ use std::time::Duration;
 use tracing_subscriber::Registry;
 use tracing_subscriber::layer::{Layered, SubscriberExt};
 use tracing_wasm::{WASMLayer, WASMLayerConfigBuilder};
+use ttf_parser::name::Name;
 use wasm_bindgen::prelude::*;
 use web_sys::{HtmlCanvasElement, HtmlElement};
 
@@ -468,7 +469,7 @@ impl RuffleInstanceBuilder {
             .names()
             .into_iter()
             // Currently only unicode names are supported
-            .filter(|name| name.is_unicode())
+            .filter(Name::is_unicode)
             .find(|name| name.name_id == ttf_parser::name_id::FULL_NAME)
             .and_then(|name| name.to_string());
 

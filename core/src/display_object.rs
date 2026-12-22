@@ -1375,7 +1375,7 @@ pub trait TDisplayObject<'gc>:
         // interactive is also highlighted even if not included in world bounds.
         let highlight_bounds = self
             .as_interactive()
-            .map(|int| int.highlight_bounds())
+            .map(TInteractiveObject::highlight_bounds)
             .unwrap_or_default();
         self.world_bounds(BoundsMode::Engine)
             .union(&highlight_bounds)
@@ -2415,7 +2415,11 @@ pub trait TDisplayObject<'gc>:
             // events after this point.
             //
             // Children added to buttons by the timeline do not emit events.
-            if self.parent().and_then(|p| p.as_avm2_button()).is_none() {
+            if self
+                .parent()
+                .and_then(DisplayObject::as_avm2_button)
+                .is_none()
+            {
                 dispatch_added_event_only(self, context);
                 if self.avm2_stage(context).is_some() {
                     dispatch_added_to_stage_event_only(self, context);
@@ -2427,7 +2431,7 @@ pub trait TDisplayObject<'gc>:
     #[no_dynamic]
     fn set_on_parent_field(self, context: &mut UpdateContext<'gc>) {
         if self.has_explicit_name()
-            && let Some(parent) = self.parent().and_then(|p| p.object2())
+            && let Some(parent) = self.parent().and_then(TDisplayObject::object2)
         {
             let parent = Avm2Value::from(parent);
 
@@ -2580,13 +2584,13 @@ pub trait TDisplayObject<'gc>:
     #[no_dynamic]
     fn object1_or_undef(self) -> Avm1Value<'gc> {
         self.object1()
-            .map(|o| o.into())
+            .map(Into::into)
             .unwrap_or(Avm1Value::Undefined)
     }
 
     #[no_dynamic]
     fn object1_or_null(self) -> Avm1Value<'gc> {
-        self.object1().map(|o| o.into()).unwrap_or(Avm1Value::Null)
+        self.object1().map(Into::into).unwrap_or(Avm1Value::Null)
     }
 
     /// Equivalent to `self.object1_or_undef().coerce_to_object_or_bare()`, but avoids
@@ -2606,7 +2610,7 @@ pub trait TDisplayObject<'gc>:
 
     #[no_dynamic]
     fn object2_or_null(self) -> Avm2Value<'gc> {
-        self.object2().map(|o| o.into()).unwrap_or(Avm2Value::Null)
+        self.object2().map(Into::into).unwrap_or(Avm2Value::Null)
     }
 
     /// Tests if a given stage position point intersects with the world bounds of this object.
@@ -2907,7 +2911,7 @@ impl<'gc> DisplayObject<'gc> {
     }
 
     pub fn option_ptr_eq(a: Option<DisplayObject<'gc>>, b: Option<DisplayObject<'gc>>) -> bool {
-        a.map(|o| o.as_ptr()) == b.map(|o| o.as_ptr())
+        a.map(TDisplayObject::as_ptr) == b.map(TDisplayObject::as_ptr)
     }
 
     impl_downcast_methods! {
@@ -3265,9 +3269,9 @@ impl<'gc> DisplayObjectWeak<'gc> {
 
     pub fn upgrade(&self, mc: &Mutation<'gc>) -> Option<DisplayObject<'gc>> {
         match self {
-            DisplayObjectWeak::MovieClip(movie) => movie.upgrade(mc).map(|m| m.into()),
-            DisplayObjectWeak::LoaderDisplay(ld) => ld.upgrade(mc).map(|ld| ld.into()),
-            DisplayObjectWeak::Bitmap(b) => b.upgrade(mc).map(|ld| ld.into()),
+            DisplayObjectWeak::MovieClip(movie) => movie.upgrade(mc).map(Into::into),
+            DisplayObjectWeak::LoaderDisplay(ld) => ld.upgrade(mc).map(Into::into),
+            DisplayObjectWeak::Bitmap(b) => b.upgrade(mc).map(Into::into),
         }
     }
 }

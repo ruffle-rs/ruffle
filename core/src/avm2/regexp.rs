@@ -331,7 +331,7 @@ impl<'gc> RegExp<'gc> {
             let iter = text
                 .chars()
                 .take(limit)
-                .map_while(|c| c.ok())
+                .map_while(Result::ok)
                 .map(|c| AvmString::new(mc, WString::from_char(c)));
 
             return ArrayObject::from_iter(context, iter);

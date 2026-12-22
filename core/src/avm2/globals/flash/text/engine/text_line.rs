@@ -198,7 +198,7 @@ pub fn get_previous_line<'gc>(
 
     Ok(this
         .previous_line()
-        .and_then(|line| line.object2())
+        .and_then(TDisplayObject::object2)
         .map(Value::from)
         .unwrap_or(Value::Null))
 }
@@ -218,7 +218,7 @@ pub fn get_next_line<'gc>(
 
     Ok(this
         .next_line()
-        .and_then(|line| line.object2())
+        .and_then(TDisplayObject::object2)
         .map(Value::from)
         .unwrap_or(Value::Null))
 }

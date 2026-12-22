@@ -333,7 +333,7 @@ impl CommandTarget {
 
     pub fn take_color_texture(self) -> PoolOrArcTexture {
         self.resolve_buffer
-            .map(|b| b.take_texture())
+            .map(ResolveBuffer::take_texture)
             .unwrap_or_else(|| self.frame_buffer.take_texture())
     }
 
@@ -350,7 +350,7 @@ impl CommandTarget {
         }
         Some(wgpu::RenderPassColorAttachment {
             view: self.frame_buffer.view(),
-            resolve_target: self.resolve_buffer.as_ref().map(|b| b.view()),
+            resolve_target: self.resolve_buffer.as_ref().map(ResolveBuffer::view),
             ops: wgpu::Operations {
                 load,
                 store: wgpu::StoreOp::Store,
@@ -409,7 +409,7 @@ impl CommandTarget {
                 texture: self
                     .resolve_buffer
                     .as_ref()
-                    .map(|b| b.texture())
+                    .map(ResolveBuffer::texture)
                     .unwrap_or_else(|| self.frame_buffer.texture()),
                 mip_level: 0,
                 origin: Default::default(),
@@ -429,14 +429,14 @@ impl CommandTarget {
     pub fn color_view(&self) -> &wgpu::TextureView {
         self.resolve_buffer
             .as_ref()
-            .map(|b| b.view())
+            .map(ResolveBuffer::view)
             .unwrap_or_else(|| self.frame_buffer.view())
     }
 
     pub fn color_texture(&self) -> &wgpu::Texture {
         self.resolve_buffer
             .as_ref()
-            .map(|b| b.texture())
+            .map(ResolveBuffer::texture)
             .unwrap_or_else(|| self.frame_buffer.texture())
     }
 }

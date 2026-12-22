@@ -7,7 +7,7 @@ use crate::avm2::error::{make_error_2037, make_error_2084, make_error_2146};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::slots::flash_net_url_request as url_request_slots;
 use crate::avm2::object::{
-    EventObject, QueuedPlay, SoundChannelObject, SoundLoadingState, TObject as _,
+    EventObject, Object, QueuedPlay, SoundChannelObject, SoundLoadingState, TObject as _,
 };
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
@@ -26,7 +26,7 @@ pub fn init<'gc>(
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Some(sound_object) = this.as_object().and_then(|o| o.as_sound_object()) {
+    if let Some(sound_object) = this.as_object().and_then(Object::as_sound_object) {
         let class_def = this.instance_class(activation);
 
         if let Some((movie, symbol)) = activation

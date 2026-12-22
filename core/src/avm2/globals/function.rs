@@ -6,7 +6,7 @@ use crate::avm2::error::{make_error_1066, make_error_1116};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::array::resolve_array_hole;
 use crate::avm2::globals::methods::function as function_class_methods;
-use crate::avm2::object::FunctionObject;
+use crate::avm2::object::{FunctionObject, Object};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 
@@ -87,7 +87,7 @@ pub fn apply<'gc>(
 
     let arg_array = args.get_value(1);
     let resolved_args = if !matches!(arg_array, Value::Undefined | Value::Null) {
-        if let Some(array_object) = arg_array.as_object().and_then(|o| o.as_array_object()) {
+        if let Some(array_object) = arg_array.as_object().and_then(Object::as_array_object) {
             let arg_storage = array_object.storage();
 
             let mut resolved_args = Vec::with_capacity(arg_storage.length());

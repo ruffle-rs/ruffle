@@ -937,8 +937,8 @@ fn duplicate_movie_clip<'gc>(
     }
 
     Ok(new_clip
-        .and_then(|clip| clip.object1())
-        .map_or(Value::Undefined, |o| o.into()))
+        .and_then(TDisplayObject::object1)
+        .map_or(Value::Undefined, Into::into))
 }
 
 /// Clone the given display object with `CloneSprite` semantics.
@@ -953,7 +953,7 @@ pub fn clone_sprite<'gc>(
     depth: Depth,
     init_object: Option<Object<'gc>>,
 ) -> Option<DisplayObject<'gc>> {
-    let Some(parent) = sprite.avm1_parent().and_then(|o| o.as_movie_clip()) else {
+    let Some(parent) = sprite.avm1_parent().and_then(DisplayObject::as_movie_clip) else {
         // Can't duplicate the root!
         return None;
     };
@@ -1128,7 +1128,9 @@ pub fn goto_frame<'gc>(
             let frame_path = val.coerce_to_string(activation)?;
             if let Some((clip, frame)) =
                 activation.resolve_variable_path(movie_clip.into(), &frame_path)?
-                && let Some(clip) = clip.as_display_object().and_then(|o| o.as_movie_clip())
+                && let Some(clip) = clip
+                    .as_display_object()
+                    .and_then(DisplayObject::as_movie_clip)
             {
                 if let Ok(frame) = frame.parse().map(f64_to_wrapping_i32) {
                     // First try to parse as a frame number.
@@ -1350,7 +1352,10 @@ fn swap_depths<'gc>(
         return Ok(Value::Undefined);
     }
 
-    let Some(mut parent) = movie_clip.avm1_parent().and_then(|o| o.as_movie_clip()) else {
+    let Some(mut parent) = movie_clip
+        .avm1_parent()
+        .and_then(DisplayObject::as_movie_clip)
+    else {
         return Ok(Value::Undefined);
     };
 

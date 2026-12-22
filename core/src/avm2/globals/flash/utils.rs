@@ -3,6 +3,7 @@
 use crate::avm2::error::make_error_1507;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::avmplus::instance_class_describe_type;
+use crate::avm2::object::Object;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, Error, Value};
 use crate::string::AvmString;
@@ -185,7 +186,7 @@ pub fn get_qualified_superclass_name<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let value = args.get_value(0);
 
-    let class = match value.as_object().and_then(|o| o.as_class_object()) {
+    let class = match value.as_object().and_then(Object::as_class_object) {
         Some(class) => class.inner_class_definition(),
         None => instance_class_describe_type(activation, value),
     };

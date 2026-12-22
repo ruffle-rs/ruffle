@@ -94,7 +94,7 @@ fn main() -> Result<(), anyhow::Error> {
                 }
 
                 if long {
-                    let names: Vec<_> = target_fuzzers.iter().map(|f| f.to_string()).collect();
+                    let names: Vec<_> = target_fuzzers.iter().map(ToString::to_string).collect();
                     println!("{name}  [{}]", names.join(", "));
                 } else {
                     println!("{name}");

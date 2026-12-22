@@ -1,13 +1,13 @@
 //! `flash.display.LoaderInfo` builtin/prototype
 
-use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::bytearray::Endian;
 use crate::avm2::error::make_error_2099;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::{DomainObject, LoaderStream, ScriptObject, TObject as _};
 use crate::avm2::value::Value;
-use crate::display_object::TDisplayObject;
+use crate::avm2::{Error, LoaderInfoObject};
+use crate::display_object::{MovieClip, TDisplayObject};
 use crate::loader::ContentType;
 use crate::string::AvmString;
 use crate::tag_utils::SwfMovie;
@@ -23,7 +23,10 @@ pub fn get_action_script_version<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -46,7 +49,10 @@ pub fn get_application_domain<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(movie, _, _) => {
                 let domain = activation
@@ -85,7 +91,10 @@ pub fn get_bytes_total<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(swf, _, _) => {
                 return Ok(Value::from_usize_lossy(swf.compressed_len()));
@@ -122,7 +131,7 @@ pub fn get_bytes_loaded<'gc>(
             }
             Ok(root
                 .as_movie_clip()
-                .map(|mc| mc.compressed_loaded_bytes())
+                .map(MovieClip::compressed_loaded_bytes)
                 .unwrap_or_default()
                 .into())
         }
@@ -183,7 +192,10 @@ pub fn get_frame_rate<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -205,7 +217,10 @@ pub fn get_height<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -237,7 +252,10 @@ pub fn get_same_domain<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -339,7 +357,10 @@ pub fn get_swf_version<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -384,7 +405,10 @@ pub fn get_width<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         match loader_stream {
             LoaderStream::NotYetLoaded(_, _, _) => {
                 return Err(make_error_2099(activation));
@@ -491,7 +515,7 @@ pub fn get_loader<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(loader_info) = this.as_loader_info_object() {
-        Ok(loader_info.loader().map_or(Value::Null, |v| v.into()))
+        Ok(loader_info.loader().map_or(Value::Null, Into::into))
     } else {
         Ok(Value::Undefined)
     }
@@ -505,7 +529,10 @@ pub fn get_loader_url<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         let root = match loader_stream {
             LoaderStream::NotYetLoaded(swf, _, _) => swf,
             LoaderStream::Swf(root, _) => root,
@@ -526,7 +553,10 @@ pub fn get_parameters<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
+    if let Some(loader_stream) = this
+        .as_loader_info_object()
+        .map(LoaderInfoObject::loader_stream)
+    {
         let root = match loader_stream {
             LoaderStream::NotYetLoaded(root, _, _) => root,
             LoaderStream::Swf(root, _) => root,

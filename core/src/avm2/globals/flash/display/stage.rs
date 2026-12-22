@@ -10,7 +10,7 @@ use crate::avm2::value::Value;
 use crate::avm2::vector::VectorStorage;
 use crate::avm2_stub_getter;
 use crate::display_object::{
-    StageDisplayState, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
+    DisplayObject, StageDisplayState, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
 };
 use crate::string::{AvmString, WString};
 use swf::Color;
@@ -68,7 +68,7 @@ pub fn get_browser_zoom_factor<'gc>(
 
     if this
         .as_display_object()
-        .and_then(|this| this.as_stage())
+        .and_then(DisplayObject::as_stage)
         .is_some()
     {
         return Ok(activation
@@ -90,7 +90,7 @@ pub fn get_color<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         let color = dobj.background_color().unwrap_or(Color::WHITE);
         return Ok(color.to_rgba().into());
     }
@@ -106,7 +106,7 @@ pub fn set_color<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         let color = Color::from_rgb(args.get_u32(0), 255);
         dobj.set_background_color(Some(color));
     }
@@ -124,7 +124,7 @@ pub fn get_contents_scale_factor<'gc>(
 
     if this
         .as_display_object()
-        .and_then(|this| this.as_stage())
+        .and_then(DisplayObject::as_stage)
         .is_some()
     {
         return Ok(activation
@@ -183,8 +183,8 @@ pub fn get_focus<'gc>(
         .context
         .focus_tracker
         .get()
-        .map(|o| o.as_displayobject())
-        .map(|focus_dobj| focus_dobj.object2_or_null())
+        .map(TInteractiveObject::as_displayobject)
+        .map(TDisplayObject::object2_or_null)
         .unwrap_or(Value::Null))
 }
 
@@ -200,7 +200,7 @@ pub fn set_focus<'gc>(
         Some(obj) => {
             let dobj = obj
                 .as_display_object()
-                .and_then(|o| o.as_interactive())
+                .and_then(DisplayObject::as_interactive)
                 .expect("AS-side typing guarantees InteractiveObject");
 
             focus.set(Some(dobj), activation.context);
@@ -297,7 +297,7 @@ pub fn get_stage_focus_rect<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         return Ok(dobj.stage_focus_rect().into());
     }
 
@@ -312,7 +312,7 @@ pub fn set_stage_focus_rect<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         let rf = args.get_bool(0);
         dobj.set_stage_focus_rect(rf);
     }
@@ -328,7 +328,7 @@ pub fn get_stage_width<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         return Ok(dobj.stage_size().0.into());
     }
 
@@ -353,7 +353,7 @@ pub fn get_stage_height<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(dobj) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(dobj) = this.as_display_object().and_then(DisplayObject::as_stage) {
         return Ok(dobj.stage_size().1.into());
     }
 
@@ -428,7 +428,7 @@ pub fn get_stage3ds<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(stage) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(stage) = this.as_display_object().and_then(DisplayObject::as_stage) {
         let storage = VectorStorage::from_values(
             stage.stage3ds().iter().map(|s| (*s).into()).collect(),
             false,
@@ -448,7 +448,7 @@ pub fn invalidate<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(stage) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(stage) = this.as_display_object().and_then(DisplayObject::as_stage) {
         stage.set_invalidated(true);
     }
     Ok(Value::Undefined)
@@ -481,7 +481,7 @@ pub fn set_tab_children<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(stage) = this.as_display_object().and_then(|this| this.as_stage()) {
+    if let Some(stage) = this.as_display_object().and_then(DisplayObject::as_stage) {
         // TODO FP actually refers here to the original root,
         //      even if it has been removed.
         //      See the test tab_ordering_stage_tab_children_remove_root.

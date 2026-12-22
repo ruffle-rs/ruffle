@@ -5,7 +5,8 @@ use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, ClassObject, Object, Value};
 use crate::avm2_stub_method;
 use crate::bitmap::is_size_valid;
-use crate::display_object::Video;
+
+use crate::display_object::{DisplayObject, Video};
 
 pub fn video_allocator<'gc>(
     class: ClassObject<'gc>,
@@ -54,7 +55,7 @@ pub fn init<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(video) = this.as_display_object().and_then(|dobj| dobj.as_video()) {
+    if let Some(video) = this.as_display_object().and_then(DisplayObject::as_video) {
         let width = args.get_i32(0);
         let height = args.get_i32(1);
 
@@ -86,7 +87,7 @@ pub fn attach_net_stream<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(video) = this.as_display_object().and_then(|dobj| dobj.as_video()) {
+    if let Some(video) = this.as_display_object().and_then(DisplayObject::as_video) {
         let stream = args.try_get_object(0).map(|o| o.as_netstream().unwrap());
 
         if let Some(stream) = stream {

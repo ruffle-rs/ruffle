@@ -10,7 +10,7 @@ use crate::avm2::object::ArrayObject;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::regexp::{RegExp, RegExpFlags};
 use crate::avm2::value::Value;
-use crate::avm2::{Error, TObject};
+use crate::avm2::{Error, Object, TObject};
 use crate::string::{AvmString, WString};
 
 pub fn string_constructor<'gc>(
@@ -316,7 +316,7 @@ pub fn replace<'gc>(
         .and_then(|o| o.as_regexp_object())
     {
         // Replacement is either a function or treatable as string.
-        if let Some(f) = replacement.as_object().and_then(|o| o.as_function_object()) {
+        if let Some(f) = replacement.as_object().and_then(Object::as_function_object) {
             return Ok(RegExp::replace_fn(regexp, activation, this, f)?.into());
         } else {
             let replacement = replacement.coerce_to_string(activation)?;
@@ -329,7 +329,7 @@ pub fn replace<'gc>(
     if let Some(position) = this.find(&pattern) {
         let mut ret = WString::from(&this[..position]);
         // Replacement is either a function or treatable as string.
-        if let Some(f) = replacement.as_object().and_then(|o| o.as_function_object()) {
+        if let Some(f) = replacement.as_object().and_then(Object::as_function_object) {
             let args = &[
                 pattern.into(),
                 Value::from_usize_lossy(position),
@@ -456,7 +456,7 @@ pub fn split<'gc>(
     } else {
         this.split_dependent(activation.strings(), delimiter.as_wstr())
             .take(limit.get())
-            .map(|s| s.into())
+            .map(Into::into)
             .collect::<Vec<_>>()
     };
 

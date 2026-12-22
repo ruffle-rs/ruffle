@@ -833,7 +833,7 @@ fn collect_stubs(root: &Path, out_dir: &Path) -> Result<(), Box<dyn std::error::
 
     for entry in WalkDir::new(root)
         .into_iter()
-        .filter_map(|f| f.ok())
+        .filter_map(Result::ok)
         .filter(|f| f.path().extension() == Some(OsStr::new("as")))
     {
         let contents = fs::read_to_string(entry.path())?;

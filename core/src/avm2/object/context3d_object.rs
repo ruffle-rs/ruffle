@@ -295,7 +295,7 @@ impl<'gc> Context3DObject<'gc> {
     }
 
     pub fn present(self) {
-        self.with_context_3d(|ctx| ctx.present())
+        self.with_context_3d(Context3D::present)
     }
 
     // Renders our finalized frame to the screen, as part of the Ruffle rendering process.
