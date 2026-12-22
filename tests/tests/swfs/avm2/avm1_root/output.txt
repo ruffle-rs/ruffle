@@ -19,9 +19,11 @@ _level0.as3Loader: _level0.as3Loader
 _level0.as3Loader.defined_avm1_name: _root
 typeof _level0.as3Loader: movieclip
 _level0.as3Loader._target: /as3Loader
+this.createdChild: _root.child_via_mcl.createdChild
+createdChild: _root.child_via_mcl.createdChild
 _level0.level0Clip: _level0.level0Clip
-_level0.as3Loader.as3LoaderClip: _level0.as3Loader.as3LoaderClip
 typeof _level0.level0Clip: movieclip
+_level0.as3Loader.as3LoaderClip: _level0.as3Loader.as3LoaderClip
 typeof _level0.as3Loader.as3LoaderClip: movieclip
 _level0.as3Loader.defined_avm1_name._x: 10
 
@@ -39,9 +41,11 @@ _level0.as3Loader: _level0.as3Loader
 _level0.as3Loader.defined_avm1_name: _root
 typeof _level0.as3Loader: movieclip
 _level0.as3Loader._target: /as3Loader
+this.createdChild: _root.child_via_loadmovie.createdChild
+createdChild: _root.child_via_loadmovie.createdChild
 _level0.level0Clip: _level0.level0Clip
-_level0.as3Loader.as3LoaderClip: _level0.as3Loader.as3LoaderClip
 typeof _level0.level0Clip: movieclip
+_level0.as3Loader.as3LoaderClip: _level0.as3Loader.as3LoaderClip
 typeof _level0.as3Loader.as3LoaderClip: movieclip
 _level0.as3Loader.defined_avm1_name._x: 10
 

@@ -61,7 +61,7 @@ new_key_type! {
 }
 
 /// The depth of AVM1 movies that AVM2 loads.
-const LOADER_INSERTED_AVM1_DEPTH: i32 = -0xF000;
+pub const LOADER_INSERTED_AVM1_DEPTH: i32 = -0xF000;
 
 /// How Ruffle should load movies.
 #[cfg_attr(feature = "clap", derive(clap::ValueEnum))]
