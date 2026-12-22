@@ -341,7 +341,7 @@ impl<'gc> RegExp<'gc> {
 
         let mut start = 0;
         while let Some(m) = self.find_utf16_match(text, start) {
-            if m.range.end == start {
+            if m.range.is_empty() {
                 break;
             }
             storage.push(context.strings.substring(text, start..m.range.start).into());
