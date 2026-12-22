@@ -9,5 +9,5 @@ Mask holding a clip with an onPress handler, on that clip over the masked clip: 
 Mask holding a clip with an onPress handler, beside that clip over the masked clip: _droptarget is /child/blue
 Mask holding a text field, on the field over the masked clip: _droptarget is /field/blue
 Two masks with overlapping ranges, inside both on a clip in both ranges: _droptarget is /ranges/both
-Two masks with overlapping ranges, inside the second mask only on a clip in both ranges: _droptarget is /ranges/both
-Two masks with overlapping ranges, outside both on a clip in the second range only: _droptarget is /ranges/grey
+Two masks with overlapping ranges, inside the second mask only on a clip in both ranges: _droptarget is /ranges/grey
+Two masks with overlapping ranges, outside both on a clip in the second range only: _droptarget is /ranges/second

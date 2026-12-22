@@ -3090,44 +3090,70 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
 
             // Maybe we could skip recursing down at all if !world_bounds.contains(point),
             // but a child button can have an invisible hit area outside the parent's bounds.
-            let mut hit_depth = 0;
-            let mut result = None;
             let mut options = HitTestOptions::SKIP_INVISIBLE;
             options.set(HitTestOptions::SKIP_MASK, self.maskee().is_none());
             // AVM2 allows movie clips to receive mouse events without explicitly enabling button mode.
             let check_non_interactive = !require_button_mode;
 
-            for child in self.iter_render_list().rev() {
-                if child.clip_depth() > 0 {
-                    if result.is_some() && child.clip_depth() >= hit_depth {
-                        if child.hit_test_shape(context, point, HitTestOptions::MOUSE_PICK) {
-                            return result;
-                        } else {
-                            result = None;
-                        }
-                    }
-                } else if result.is_none() {
-                    if let Some(child) = child.as_interactive() {
-                        result = if !child.as_displayobject().movie().is_action_script_3() {
-                            child.mouse_pick_avm1(context, point, require_button_mode)
-                        } else {
-                            let avm2_result =
-                                child.mouse_pick_avm2(context, point, require_button_mode);
-                            if let Avm2MousePick::Hit(result) = avm2_result {
-                                Some(result)
-                            } else {
-                                None
-                            }
-                        }
-                    } else if check_non_interactive
-                        && self.mouse_enabled()
-                        && child.hit_test_shape(context, point, options)
-                    {
-                        result = Some(this);
-                    }
+            // Like Flash Player, check every child from the bottom up, keeping
+            // the last hit.
+            let mut result = None;
+            let mut hidden_until = Depth::MIN;
+            for child in self.iter_render_list() {
+                // Hidden by a mask that the point missed. This also skips any
+                // masks in its range, so they can't hide anything themselves.
+                if child.depth() <= hidden_until {
+                    continue;
+                }
 
-                    if result.is_some() {
-                        hit_depth = child.depth();
+                if child.clip_depth() > 0 {
+                    if !child.hit_test_shape(context, point, HitTestOptions::empty()) {
+                        hidden_until = child.clip_depth();
+                    }
+                } else if let Some(child) = child.as_interactive() {
+                    let hit = if !child.as_displayobject().movie().is_action_script_3() {
+                        child.mouse_pick_avm1(context, point, require_button_mode)
+                    } else {
+                        let avm2_result =
+                            child.mouse_pick_avm2(context, point, require_button_mode);
+                        if let Avm2MousePick::Hit(result) = avm2_result {
+                            Some(result)
+                        } else {
+                            None
+                        }
+                    };
+                    result = hit.or(result);
+                } else if check_non_interactive
+                    && self.mouse_enabled()
+                    && child.hit_test_shape(context, point, options)
+                {
+                    result = Some(this);
+                }
+            }
+
+            // Now check whether a mask itself is hit. Masks are checked last, so they
+            // win over all other children. A mask opens a range up to its clip depth,
+            // and the first child past that depth closes it. Masks inside a range, or
+            // closing one, are skipped.
+            // TODO: This is skipped for `_droptarget` and the context menu, which don't
+            // require button mode, so any mask would count as hit. In Flash,
+            // `_droptarget` can also be a clip or a text field in a mask, but with
+            // different rules than for clicks.
+            if require_button_mode {
+                let mut open_until = None;
+                for child in self.iter_render_list() {
+                    if let Some(end) = open_until {
+                        if child.depth() > end {
+                            open_until = None;
+                        }
+                    } else if child.clip_depth() > 0 {
+                        open_until = Some(child.clip_depth());
+                        if let Some(mask) = child.as_interactive()
+                            && let Some(hit) =
+                                mask.mouse_pick_avm1(context, point, require_button_mode)
+                        {
+                            result = Some(hit);
+                        }
                     }
                 }
             }
