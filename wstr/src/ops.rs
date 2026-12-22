@@ -242,7 +242,7 @@ pub fn str_make_ascii_uppercase(s: &mut WStr) {
 pub fn str_is_latin1(s: &WStr) -> bool {
     match s.units() {
         Units::Bytes(_) => true,
-        Units::Wide(us) => us.iter().all(|c| *c <= u16::from(u8::MAX)),
+        Units::Wide(us) => us.iter().all(|c| u8::try_from(*c).is_ok()),
     }
 }
 

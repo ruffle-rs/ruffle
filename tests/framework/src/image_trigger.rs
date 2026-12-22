@@ -32,22 +32,18 @@ impl Visitor<'_> for ImageTriggerVisitor {
     where
         E: de::Error,
     {
-        if value >= 0 && value <= i64::from(u32::MAX) {
-            Ok(ImageTrigger::SpecificIteration(value as u32))
-        } else {
-            Err(E::custom(format!("i64 out of range: {value}")))
-        }
+        u32::try_from(value)
+            .map(ImageTrigger::SpecificIteration)
+            .map_err(|_| E::custom(format!("i64 out of range: {value}")))
     }
 
     fn visit_u64<E>(self, value: u64) -> Result<Self::Value, E>
     where
         E: de::Error,
     {
-        if value <= u64::from(u32::MAX) {
-            Ok(ImageTrigger::SpecificIteration(value as u32))
-        } else {
-            Err(E::custom(format!("u64 out of range: {value}")))
-        }
+        u32::try_from(value)
+            .map(ImageTrigger::SpecificIteration)
+            .map_err(|_| E::custom(format!("u64 out of range: {value}")))
     }
 
     fn visit_str<E>(self, value: &str) -> Result<Self::Value, E>
