@@ -4,8 +4,8 @@ use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::slots::flash_utils_timer as slots;
-use crate::avm2::object::TObject;
 pub use crate::avm2::object::timer_allocator;
+use crate::avm2::object::{Object, TObject};
 use crate::avm2::value::Value;
 use crate::timer::TimerCallback;
 
@@ -41,7 +41,7 @@ pub fn start<'gc>(
         let on_update = this
             .get_slot(slots::_ON_UPDATE_CLOSURE)
             .as_object()
-            .and_then(|o| o.as_function_object())
+            .and_then(Object::as_function_object)
             .expect("Internal function is function");
 
         // Note - we deliberately do *not* check if currentCount is less than repeatCount.

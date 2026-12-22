@@ -77,7 +77,7 @@ pub fn get_context_3d<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(this) = this.as_stage_3d() {
-        return Ok(this.context3d().map_or(Value::Null, |obj| obj.into()));
+        return Ok(this.context3d().map_or(Value::Null, Into::into));
     }
     Ok(Value::Undefined)
 }

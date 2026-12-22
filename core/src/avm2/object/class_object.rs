@@ -216,7 +216,7 @@ impl<'gc> ClassObject<'gc> {
             class,
             self.superclass_object(),
             Some(self.instance_scope()),
-            self.superclass_object().map(|cls| cls.instance_vtable()),
+            self.superclass_object().map(ClassObject::instance_vtable),
             activation.context,
         );
         // If the vtable weren't valid, creation of the `Class` would have
@@ -834,7 +834,7 @@ impl<'gc> TObject<'gc> for ClassObject<'gc> {
             None => None,
             Some(cls) => Some(
                 cls.as_object()
-                    .and_then(|c| c.as_class_object())
+                    .and_then(Object::as_class_object)
                     .ok_or_else(|| make_error_1107(activation))?
                     .inner_class_definition(),
             ),

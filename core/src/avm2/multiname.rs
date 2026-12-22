@@ -3,6 +3,7 @@ use crate::avm2::QName;
 use crate::avm2::activation::Activation;
 use crate::avm2::error::{make_error_1032, make_error_1080, make_error_1107};
 use crate::avm2::namespace::Namespace;
+use crate::avm2::object::Object;
 use crate::avm2::script::TranslationUnit;
 use crate::string::{AvmString, StringContext, WStr, WString};
 use bitflags::bitflags;
@@ -215,7 +216,7 @@ impl<'gc> Multiname<'gc> {
                     ),
                     name: translation_unit
                         .pool_string_option(*name, activation)?
-                        .map(|v| v.into()),
+                        .map(Into::into),
                     param: None,
                     flags: MultinameFlags::IS_QNAME,
                 }
@@ -224,7 +225,7 @@ impl<'gc> Multiname<'gc> {
                 ns: NamespaceSet::multiple(vec![], mc),
                 name: translation_unit
                     .pool_string_option(*name, activation)?
-                    .map(|v| v.into()),
+                    .map(Into::into),
                 param: None,
                 flags: MultinameFlags::HAS_LAZY_NS | MultinameFlags::IS_QNAME,
             },
@@ -247,7 +248,7 @@ impl<'gc> Multiname<'gc> {
                 ns: Self::abc_namespace_set(activation, translation_unit, *namespace_set)?,
                 name: translation_unit
                     .pool_string_option(*name, activation)?
-                    .map(|v| v.into()),
+                    .map(Into::into),
                 param: None,
                 flags: MultinameFlags::HAS_MULTIPLE_NS,
             },
@@ -298,7 +299,7 @@ impl<'gc> Multiname<'gc> {
         let name = if self.has_lazy_name() {
             let name_value = activation.pop_stack();
 
-            if let Some(qname_object) = name_value.as_object().and_then(|o| o.as_qname_object()) {
+            if let Some(qname_object) = name_value.as_object().and_then(Object::as_qname_object) {
                 if self.has_lazy_ns() {
                     let _ = activation.pop_stack(); // ignore the ns component
                 }
@@ -320,7 +321,7 @@ impl<'gc> Multiname<'gc> {
             let ns_value = activation.pop_stack();
             let ns = ns_value
                 .as_object()
-                .and_then(|o| o.as_namespace())
+                .and_then(Object::as_namespace)
                 .expect("Guaranteed by verifier");
 
             NamespaceSet::single(ns)

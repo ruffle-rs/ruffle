@@ -344,7 +344,7 @@ pub fn recursive_serialize<'gc>(
         // If the value is a `Function`, skip the entry.
         if value
             .as_object()
-            .and_then(|o| o.as_function_object())
+            .and_then(Object::as_function_object)
             .is_none()
         {
             let name = name.to_utf8_lossy().to_string();

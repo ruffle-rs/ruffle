@@ -1061,7 +1061,7 @@ impl<'gc> EditText<'gc> {
 
         let scroll_offset = lines
             .get(self.0.scroll.get() - 1)
-            .map_or(Twips::ZERO, |l| l.offset_y());
+            .map_or(Twips::ZERO, LayoutLine::offset_y);
         let target = self.0.bounds.get().height() + scroll_offset - Self::GUTTER * 2;
 
         // TODO Use binary search here

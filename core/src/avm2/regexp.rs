@@ -330,7 +330,7 @@ impl<'gc> RegExp<'gc> {
             let storage = text
                 .chars()
                 .take(limit)
-                .map_while(|c| c.ok())
+                .map_while(Result::ok)
                 .map(|c| AvmString::new(context.gc(), WString::from_char(c)))
                 .collect();
 

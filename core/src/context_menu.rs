@@ -66,7 +66,7 @@ impl<'gc> ContextMenuState<'gc> {
             return;
         }
 
-        let Some(root_mc) = stage.root_clip().and_then(|c| c.as_movie_clip()) else {
+        let Some(root_mc) = stage.root_clip().and_then(DisplayObject::as_movie_clip) else {
             return;
         };
         if item_flags.play {
@@ -261,7 +261,7 @@ pub struct BuiltInItemFlags {
 
 impl BuiltInItemFlags {
     pub fn for_stage(stage: Stage<'_>) -> Self {
-        let root_mc = stage.root_clip().and_then(|c| c.as_movie_clip());
+        let root_mc = stage.root_clip().and_then(DisplayObject::as_movie_clip);
         let is_multiframe_movie = root_mc.is_some_and(|mc| mc.header_frames() > 1);
         if is_multiframe_movie {
             Self {

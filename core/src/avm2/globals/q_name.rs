@@ -5,7 +5,7 @@ use ruffle_macros::istr;
 
 use crate::avm2::activation::Activation;
 use crate::avm2::api_version::ApiVersion;
-use crate::avm2::object::QNameObject;
+use crate::avm2::object::{Object, QNameObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 use crate::avm2::{Error, Multiname, Namespace};
@@ -17,7 +17,7 @@ pub fn call_handler<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(arg0) = args.get_optional(0).filter(|_| args.len() == 1) {
         // 1. If Namespace is not specified and Type(Name) is Object and Name.[[Class]] == “QName”
-        if arg0.as_object().and_then(|x| x.as_qname_object()).is_some() {
+        if arg0.as_object().and_then(Object::as_qname_object).is_some() {
             // 1.a. Return Name
             return Ok(arg0);
         }
@@ -74,7 +74,7 @@ pub fn q_name_constructor<'gc>(
         (namespace, Some(local_name))
     } else {
         let qname_arg = args.get_optional(0).unwrap_or(Value::Undefined);
-        if let Some(qname_obj) = qname_arg.as_object().and_then(|o| o.as_qname_object()) {
+        if let Some(qname_obj) = qname_arg.as_object().and_then(Object::as_qname_object) {
             let new_qname = QNameObject::from_name(activation, qname_obj.name().clone());
             return Ok(new_qname.into());
         }

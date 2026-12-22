@@ -11,7 +11,7 @@ use crate::preferences::read::read_preferences;
 use crate::preferences::write::PreferencesWriter;
 use anyhow::{Context, Error};
 use ruffle_core::backend::ui::US_ENGLISH;
-use ruffle_frontend_utils::bookmarks::{Bookmarks, BookmarksWriter, read_bookmarks};
+use ruffle_frontend_utils::bookmarks::{Bookmark, Bookmarks, BookmarksWriter, read_bookmarks};
 use ruffle_frontend_utils::parse::DocumentHolder;
 use ruffle_frontend_utils::recents::{Recents, RecentsWriter, read_recents};
 use ruffle_render_wgpu::clap::{GraphicsBackend, PowerPreference};
@@ -183,7 +183,7 @@ impl GlobalPreferences {
     pub fn have_bookmarks(&self) -> bool {
         let bookmarks = &self.bookmarks.lock().expect("Bookmarks is not reentrant");
 
-        !bookmarks.is_empty() && !bookmarks.iter().all(|x| x.is_invalid())
+        !bookmarks.is_empty() && !bookmarks.iter().all(Bookmark::is_invalid)
     }
 
     pub fn storage_backend(&self) -> storage::StorageBackend {

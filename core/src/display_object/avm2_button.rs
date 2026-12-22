@@ -349,7 +349,7 @@ impl<'gc> Avm2Button<'gc> {
         }
 
         if let Some(child) = child {
-            if let Some(mut parent) = child.parent().and_then(|parent| parent.as_container()) {
+            if let Some(mut parent) = child.parent().and_then(TDisplayObject::as_container) {
                 parent.remove_child(context, child);
             }
 
@@ -676,7 +676,7 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
     fn allow_as_mask(self) -> bool {
         let current_state = self.get_state_child(self.0.state.get().into());
 
-        if let Some(current_state) = current_state.and_then(|cs| cs.as_container()) {
+        if let Some(current_state) = current_state.and_then(TDisplayObject::as_container) {
             current_state.is_empty()
         } else {
             false
@@ -717,7 +717,7 @@ impl<'gc> TInteractiveObject<'gc> for Avm2Button<'gc> {
         if event.propagates() {
             let current_state = self.get_state_child(self.0.state.get().into());
 
-            if let Some(current_state) = current_state.and_then(|s| s.as_interactive())
+            if let Some(current_state) = current_state.and_then(DisplayObject::as_interactive)
                 && current_state.handle_clip_event(context, event) == ClipEventResult::Handled
             {
                 return ClipEventResult::Handled;

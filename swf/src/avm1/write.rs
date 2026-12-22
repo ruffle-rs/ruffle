@@ -3,6 +3,7 @@ use crate::avm1::types::*;
 use crate::string::SwfStr;
 use crate::write::SwfWriteExt;
 use std::io::{self, Result, Write};
+use std::num::NonZero;
 
 pub struct Writer<W: Write> {
     output: W,
@@ -222,7 +223,7 @@ impl<W: Write> Writer<W> {
         self.write_u8(action.register_count)?;
         self.write_u16(action.flags.bits())?;
         for param in &action.params {
-            self.write_u8(param.register_index.map(|n| n.get()).unwrap_or_default())?;
+            self.write_u8(param.register_index.map(NonZero::get).unwrap_or_default())?;
             self.write_string(param.name)?;
         }
         self.write_u16_len(action.actions.len(), "function body length")?;
@@ -391,9 +392,7 @@ impl<W: Write> Writer<W> {
             .map_or(0, |(_, catch_body)| catch_body.len());
         self.write_u16_len(catch_size, "catch body length")?;
 
-        let finally_size = action
-            .finally_body
-            .map_or(0, |finally_body| finally_body.len());
+        let finally_size = action.finally_body.map_or(0, <[u8]>::len);
         self.write_u16_len(finally_size, "finally body length")?;
 
         match action.catch_body {

@@ -425,7 +425,7 @@ pub fn dispatch_event<'gc>(
     // that are in the hierarchy (and have `DisplayObject.stage` return the actual stage),
     // but do not yet have their *parent* object constructed. As a result, we walk through
     // the parent DisplayObject hierarchy, only adding ancestors that have objects constructed.
-    let mut parent = target.as_display_object().and_then(|dobj| dobj.parent());
+    let mut parent = target.as_display_object().and_then(TDisplayObject::parent);
     while let Some(parent_dobj) = parent {
         if let Some(parent_obj) = parent_dobj.object2() {
             ancestor_list.push(parent_obj.into());

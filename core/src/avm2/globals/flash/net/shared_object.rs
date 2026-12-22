@@ -30,7 +30,7 @@ fn new_lso<'gc>(
         elements,
         name.split('/')
             .next_back()
-            .map(|e| e.to_string())
+            .map(ToString::to_string)
             .unwrap_or_else(|| "<unknown>".to_string()),
         AMFVersion::AMF3,
     ))

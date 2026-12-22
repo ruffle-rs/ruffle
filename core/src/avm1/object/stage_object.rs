@@ -38,7 +38,7 @@ pub fn get_property<'gc>(
             .object1()
             // If an object doesn't have an object representation, e.g. Graphic,
             // then trying to access it returns the parent instead
-            .or_else(|| child.parent().and_then(|p| p.object1()))
+            .or_else(|| child.parent().and_then(TDisplayObject::object1))
             .map_or(Value::Undefined, Value::from);
         return Some(value);
     }
@@ -182,7 +182,7 @@ pub fn parse_level<'gc>(name: &WStr, activation: &mut Activation<'_, 'gc>) -> Op
             let level_id = parse_level_id(&name[6..]);
             let level = activation
                 .get_level(level_id)
-                .map(|o| o.object1_or_undef())
+                .map(TDisplayObject::object1_or_undef)
                 .unwrap_or(Value::Undefined);
             return Some(level);
         }
@@ -525,7 +525,7 @@ fn set_name<'gc>(
 }
 
 fn drop_target<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    match this.as_movie_clip().and_then(|mc| mc.drop_target()) {
+    match this.as_movie_clip().and_then(MovieClip::drop_target) {
         Some(target) => AvmString::new(activation.gc(), target.slash_path()).into(),
         None if activation.swf_version() < 6 => Value::Undefined,
         None => istr!("").into(),

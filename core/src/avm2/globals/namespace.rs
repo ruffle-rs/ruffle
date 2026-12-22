@@ -8,7 +8,7 @@ use crate::avm2::Namespace;
 use crate::avm2::activation::Activation;
 use crate::avm2::e4x::is_xml_name;
 use crate::avm2::error::make_error_1098;
-use crate::avm2::object::NamespaceObject;
+use crate::avm2::object::{NamespaceObject, Object};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
 
@@ -52,7 +52,7 @@ pub fn namespace_constructor<'gc>(
             let uri = args.get_value(1);
 
             let namespace_uri =
-                if let Some(qname) = uri.as_object().and_then(|o| o.as_qname_object()) {
+                if let Some(qname) = uri.as_object().and_then(Object::as_qname_object) {
                     qname.uri(activation.strings()).unwrap_or_else(|| istr!(""))
                 } else {
                     uri.coerce_to_string(activation)?

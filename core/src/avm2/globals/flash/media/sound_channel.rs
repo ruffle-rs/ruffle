@@ -1,10 +1,10 @@
 //! `flash.media.SoundChannel` builtin/prototype
 
-use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
+use crate::avm2::{Error, SoundChannelObject};
 use crate::display_object::SoundTransform;
 
 pub use crate::avm2::object::sound_channel_allocator;
@@ -19,7 +19,7 @@ pub fn get_left_peak<'gc>(
 
     if let Some(instance) = this
         .as_sound_channel()
-        .and_then(|channel| channel.instance())
+        .and_then(SoundChannelObject::instance)
         && let Some(peak) = activation.context.audio.get_sound_peak(instance)
     {
         return Ok(Value::Number(peak[0].into()));
@@ -38,7 +38,7 @@ pub fn get_right_peak<'gc>(
 
     if let Some(instance) = this
         .as_sound_channel()
-        .and_then(|channel| channel.instance())
+        .and_then(SoundChannelObject::instance)
         && let Some(peak) = activation.context.audio.get_sound_peak(instance)
     {
         return Ok(Value::Number(peak[1].into()));

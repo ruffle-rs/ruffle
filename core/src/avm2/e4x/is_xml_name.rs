@@ -422,7 +422,7 @@ pub fn is_xml_name(name: AvmString<'_>) -> bool {
         return false;
     }
 
-    name.map(|x| x.ok()).all(|x| {
+    name.map(Result::ok).all(|x| {
         if let Some(x) = x {
             is_digit(x)
                 || is_letter(x)

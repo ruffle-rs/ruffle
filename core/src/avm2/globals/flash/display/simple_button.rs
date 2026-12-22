@@ -6,7 +6,7 @@ use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::flash::display::display_object::initialize_for_allocator;
 use crate::avm2::object::{ClassObject, Object, StageObject};
 use crate::avm2::value::Value;
-use crate::display_object::{Avm2Button, ButtonTracking, TDisplayObject};
+use crate::display_object::{Avm2Button, ButtonTracking, DisplayObject, TDisplayObject};
 use swf::ButtonState;
 
 pub use crate::avm2::globals::flash::media::sound_mixer::{
@@ -72,24 +72,24 @@ pub fn init<'gc>(
 
     if let Some(new_do) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
-        let up_state = args.try_get_object(0).and_then(|o| o.as_display_object());
+        let up_state = args.try_get_object(0).and_then(Object::as_display_object);
         if up_state.is_some() {
             new_do.set_state_child(activation.context, ButtonState::UP, up_state);
         }
 
-        let over_state = args.try_get_object(1).and_then(|o| o.as_display_object());
+        let over_state = args.try_get_object(1).and_then(Object::as_display_object);
         if over_state.is_some() {
             new_do.set_state_child(activation.context, ButtonState::OVER, over_state);
         }
 
-        let down_state = args.try_get_object(2).and_then(|o| o.as_display_object());
+        let down_state = args.try_get_object(2).and_then(Object::as_display_object);
         if down_state.is_some() {
             new_do.set_state_child(activation.context, ButtonState::DOWN, down_state);
         }
 
-        let hit_state = args.try_get_object(3).and_then(|o| o.as_display_object());
+        let hit_state = args.try_get_object(3).and_then(Object::as_display_object);
         if hit_state.is_some() {
             new_do.set_state_child(activation.context, ButtonState::HIT_TEST, hit_state);
         }
@@ -113,11 +113,11 @@ pub fn get_down_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn
             .get_state_child(ButtonState::DOWN)
-            .map(|state| state.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -134,11 +134,9 @@ pub fn set_down_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
-        let new_state = args
-            .try_get_object(0)
-            .and_then(|val| val.as_display_object());
+        let new_state = args.try_get_object(0).and_then(Object::as_display_object);
 
         btn.set_state_child(activation.context, ButtonState::DOWN, new_state);
     }
@@ -156,11 +154,11 @@ pub fn get_over_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn
             .get_state_child(ButtonState::OVER)
-            .map(|state| state.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -177,11 +175,9 @@ pub fn set_over_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
-        let new_state = args
-            .try_get_object(0)
-            .and_then(|val| val.as_display_object());
+        let new_state = args.try_get_object(0).and_then(Object::as_display_object);
 
         btn.set_state_child(activation.context, ButtonState::OVER, new_state);
     }
@@ -199,11 +195,11 @@ pub fn get_hit_test_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn
             .get_state_child(ButtonState::HIT_TEST)
-            .map(|state| state.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -220,11 +216,9 @@ pub fn set_hit_test_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
-        let new_state = args
-            .try_get_object(0)
-            .and_then(|val| val.as_display_object());
+        let new_state = args.try_get_object(0).and_then(Object::as_display_object);
 
         btn.set_state_child(activation.context, ButtonState::HIT_TEST, new_state);
     }
@@ -242,11 +236,11 @@ pub fn get_up_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn
             .get_state_child(ButtonState::UP)
-            .map(|state| state.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -263,11 +257,9 @@ pub fn set_up_state<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
-        let new_state = args
-            .try_get_object(0)
-            .and_then(|val| val.as_display_object());
+        let new_state = args.try_get_object(0).and_then(Object::as_display_object);
 
         btn.set_state_child(activation.context, ButtonState::UP, new_state);
     }
@@ -285,7 +277,7 @@ pub fn get_track_as_menu<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok((btn.button_tracking() == ButtonTracking::Menu).into());
     }
@@ -303,7 +295,7 @@ pub fn set_track_as_menu<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         match args.get_bool(0) {
             true => btn.set_button_tracking(ButtonTracking::Menu),
@@ -324,7 +316,7 @@ pub fn get_enabled<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn.enabled().into());
     }
@@ -342,7 +334,7 @@ pub fn set_enabled<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         btn.set_enabled(activation.context, args.get_bool(0));
     }
@@ -360,7 +352,7 @@ pub fn get_use_hand_cursor<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         return Ok(btn.use_hand_cursor().into());
     }
@@ -378,7 +370,7 @@ pub fn set_use_hand_cursor<'gc>(
 
     if let Some(btn) = this
         .as_display_object()
-        .and_then(|this| this.as_avm2_button())
+        .and_then(DisplayObject::as_avm2_button)
     {
         btn.set_use_hand_cursor(args.get_bool(0));
     }

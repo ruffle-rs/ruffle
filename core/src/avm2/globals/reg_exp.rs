@@ -6,7 +6,7 @@ use ruffle_macros::istr;
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::error::make_error_1100;
-use crate::avm2::object::{ArrayObject, TObject as _};
+use crate::avm2::object::{ArrayObject, Object, TObject as _};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::regexp::RegExpFlags;
 use crate::avm2::value::Value;
@@ -72,7 +72,7 @@ pub fn call_handler<'gc>(
     let this_class = activation.avm2().classes().regexp;
 
     if let Some(arg) = args.get_optional(0).filter(|_| args.len() == 1)
-        && arg.as_object().and_then(|o| o.as_regexp_object()).is_some()
+        && arg.as_object().and_then(Object::as_regexp_object).is_some()
     {
         return Ok(arg);
     }

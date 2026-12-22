@@ -260,7 +260,7 @@ impl MenuBar {
                     if self
                         .cached_recents
                         .as_ref()
-                        .map(|x| x.is_empty())
+                        .map(Vec::is_empty)
                         .unwrap_or(true)
                     {
                         ui.label(text(locale, "file-menu-recents-empty"));

@@ -8,7 +8,7 @@ use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::ArrayObject;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::display_object::{GotoInfo, MovieClip, Scene, StopOrPlay};
+use crate::display_object::{DisplayObject, GotoInfo, MovieClip, Scene, StopOrPlay};
 use crate::string::{AvmString, WString};
 
 /// Implements `addFrameScript`, an undocumented method of `MovieClip` used to
@@ -26,7 +26,7 @@ pub fn add_frame_script<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         // TODO: Use `Iterator::array_chunks` once it gets stabilized.
         let args = args.to_slice();
@@ -56,7 +56,7 @@ pub fn get_current_frame<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         if let Some(Scene {
             name: _,
@@ -83,7 +83,7 @@ pub fn get_current_frame_label<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc
             .current_label()
@@ -110,7 +110,7 @@ pub fn get_current_label<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc
             .current_label()
@@ -166,7 +166,7 @@ pub fn get_current_labels<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         let scene = mc.current_scene().unwrap_or_else(|| Scene {
             name: WString::default(),
@@ -189,7 +189,7 @@ pub fn get_current_scene<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         let scene = mc.current_scene().unwrap_or_else(|| Scene {
             name: WString::default(),
@@ -221,7 +221,7 @@ pub fn get_enabled<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc.avm2_enabled().into());
     }
@@ -238,7 +238,7 @@ pub fn set_enabled<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         let enabled = args.get_bool(0);
 
@@ -258,7 +258,7 @@ pub fn get_scenes<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         let mut mc_scenes = mc.scenes();
         if mc.scenes().is_empty() {
@@ -301,7 +301,7 @@ pub fn get_frames_loaded<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc.frames_loaded().min(mc.header_frames() as i32).into());
     }
@@ -319,7 +319,7 @@ pub fn get_is_playing<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok((mc.programmatically_played() && mc.playing()).into());
     }
@@ -337,7 +337,7 @@ pub fn get_total_frames<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc.header_frames().into());
     }
@@ -355,7 +355,7 @@ pub fn goto_and_play<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.set_programmatically_played();
 
@@ -378,7 +378,7 @@ pub fn goto_and_stop<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         let frame_or_label = args.get_value(0);
         let scene = args.try_get_string(1);
@@ -477,7 +477,7 @@ pub fn stop<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.stop(activation.context);
     }
@@ -495,7 +495,7 @@ pub fn play<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.set_programmatically_played();
         mc.play();
@@ -514,7 +514,7 @@ pub fn prev_frame<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.prev_frame(activation.context);
     }
@@ -532,7 +532,7 @@ pub fn next_frame<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.next_frame(activation.context);
     }
@@ -550,7 +550,7 @@ pub fn prev_scene<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
         && let Some(Scene {
             name: _,
             start,
@@ -578,7 +578,7 @@ pub fn next_scene<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|dobj| dobj.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
         && let Some(Scene {
             name: _,
             start,

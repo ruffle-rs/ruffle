@@ -331,7 +331,7 @@ impl TestRunner {
                 .buffer()
                 .iter()
                 .map(|&v| v.abs())
-                .reduce(|a, b| a.max(b))
+                .reduce(f32::max)
                 .expect("buffer should not be empty");
             let frame = self.current_iteration;
 

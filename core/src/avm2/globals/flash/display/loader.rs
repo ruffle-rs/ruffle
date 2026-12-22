@@ -217,7 +217,7 @@ pub fn request_from_url_request<'gc>(
                 .coerce_to_string(activation)?
                 .to_string();
 
-            let payload = if let Some(ba) = data.as_object().and_then(|o| o.as_bytearray_object()) {
+            let payload = if let Some(ba) = data.as_object().and_then(Object::as_bytearray_object) {
                 // Note that this does *not* respect or modify the position.
                 ba.storage().bytes().to_vec()
             } else {

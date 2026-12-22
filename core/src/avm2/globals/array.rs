@@ -84,11 +84,7 @@ pub fn concat<'gc>(
         .unwrap_or_else(|| ArrayStorage::new(0));
 
     for arg in args {
-        if let Some(other_array) = arg
-            .as_object()
-            .as_ref()
-            .and_then(|obj| obj.as_array_storage())
-        {
+        if let Some(other_array) = arg.as_object().as_ref().and_then(Object::as_array_storage) {
             base_array.append(&other_array);
         } else {
             base_array.push(arg);
@@ -1019,7 +1015,7 @@ pub fn parse_sort_args<'gc>(
         return Ok((None, SortOptions::from_bits_truncate(first.as_i32() as u8)));
     }
 
-    let Some(compare_fnc) = first.as_object().and_then(|o| o.as_function_object()) else {
+    let Some(compare_fnc) = first.as_object().and_then(Object::as_function_object) else {
         let function_class = activation.avm2().class_defs().function;
         return Err(make_error_1034(activation, first, function_class));
     };

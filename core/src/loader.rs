@@ -314,7 +314,7 @@ impl<'gc> LoadManager<'gc> {
             // that was loaded by AVM2
             if target_clip
                 .as_movie_clip()
-                .and_then(|mc| mc.loader_info())
+                .and_then(TDisplayObject::loader_info)
                 .is_some()
             {
                 // Return a future that does nothing
@@ -485,7 +485,7 @@ impl<'gc> LoadManager<'gc> {
         if let Some(movie) = context
             .stage
             .child_by_index(0)
-            .and_then(|o| o.as_movie_clip())
+            .and_then(DisplayObject::as_movie_clip)
         {
             movie.try_fire_loaderinfo_events(context);
         }
@@ -953,7 +953,7 @@ pub fn load_root_movie<'gc>(
             .lock()
             .unwrap()
             .spoofed_url()
-            .map(|u| u.to_string())
+            .map(ToString::to_string)
             .unwrap_or(swf_url);
 
         let mut movie = SwfMovieData::from_data(&body, spoofed_or_swf_url, None, None)
@@ -1687,7 +1687,7 @@ impl<'gc> MovieLoader<'gc> {
             context
                 .map(|o| o.get_slot(loader_context_slots::APPLICATION_DOMAIN))
                 .and_then(|v| v.as_object())
-                .and_then(|o| o.as_application_domain())
+                .and_then(Avm2Object::as_application_domain)
                 .unwrap_or_else(|| {
                     let parent_domain = default_domain;
                     Avm2Domain::movie_domain(uc, parent_domain)
@@ -2103,7 +2103,7 @@ impl<'gc> MovieLoader<'gc> {
             );
         }
 
-        if let Some(mc) = dobj.and_then(|dobj| dobj.as_movie_clip()) {
+        if let Some(mc) = dobj.and_then(DisplayObject::as_movie_clip) {
             // We call these methods after we initialize the `LoaderInfo`, but before
             // we add the loaded clip as a child. The frame constructor should see
             // 'this.parent == null' and 'this.stage == null'
@@ -2151,7 +2151,7 @@ impl<'gc> MovieLoader<'gc> {
             // `set_expose_content`).
             let constructor_errored = dobj
                 .as_movie_clip()
-                .is_some_and(|m| m.avm2_constructor_failed());
+                .is_some_and(MovieClip::avm2_constructor_failed);
 
             if !constructor_errored {
                 // This isn't completely correct - the 'large_preload' test observes

@@ -297,7 +297,7 @@ impl<'gc> Avm1Function<'gc> {
         let is_closure = activation.swf_version() >= 6;
 
         let this_do = this_obj
-            .and_then(|this| this.as_display_object())
+            .and_then(Object::as_display_object)
             .unwrap_or(target);
 
         let base_clip = if is_closure || reason == ExecutionReason::Special {

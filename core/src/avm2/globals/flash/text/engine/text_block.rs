@@ -4,6 +4,7 @@ use crate::avm2::activation::Activation;
 use crate::avm2::error::{Error, Error2004Type, make_error_2004, make_error_2008, make_error_2175};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::flash::display::display_object::initialize_for_allocator;
+use crate::avm2::object::Object;
 use crate::avm2::object::{ContentElementObject, ElementData, VectorObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
@@ -210,7 +211,7 @@ pub fn set_tab_stops<'gc>(
     let this = this.as_object().unwrap().as_text_block_object().unwrap();
     let tab_stops = args
         .try_get_object(0)
-        .and_then(|v| v.as_vector_object())
+        .and_then(Object::as_vector_object)
         .map(|v| VectorObject::from_vector(v.storage().clone(), activation));
 
     avm2_stub_setter!(activation, "flash.text.engine.TextBlock", "tabStops");
@@ -352,13 +353,13 @@ pub fn release_lines<'gc>(
     let line_1 = args
         .get_object(activation, 0, "firstLine")?
         .as_display_object()
-        .and_then(|o| o.as_text_line())
+        .and_then(DisplayObject::as_text_line)
         .expect("Guaranteed by AS signature");
 
     let line_2 = args
         .get_object(activation, 1, "lastLine")?
         .as_display_object()
-        .and_then(|o| o.as_text_line())
+        .and_then(DisplayObject::as_text_line)
         .expect("Guaranteed by AS signature");
 
     // Flash has some unexpected behavior for certain edge cases of this method:
@@ -438,13 +439,13 @@ pub fn do_create_text_line<'gc>(
 
     let line_to_use = args
         .try_get_object(0)
-        .and_then(|o| o.as_display_object())
-        .and_then(|o| o.as_text_line());
+        .and_then(Object::as_display_object)
+        .and_then(DisplayObject::as_text_line);
 
     let previous_text_line = args
         .try_get_object(1)
-        .and_then(|o| o.as_display_object())
-        .and_then(|o| o.as_text_line());
+        .and_then(Object::as_display_object)
+        .and_then(DisplayObject::as_text_line);
 
     let width = args.get_f64(2);
 

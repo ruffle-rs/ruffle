@@ -484,7 +484,7 @@ impl<'gc> Avm2<'gc> {
         let class_object = domain
             .get_defined_value_handling_vector(activation, name)?
             .as_object()
-            .and_then(|o| o.as_class_object())
+            .and_then(Object::as_class_object)
             .ok_or_else(|| make_error_1014(activation, Error1014Type::ReferenceError, name))?;
 
         let class = class_object.inner_class_definition();

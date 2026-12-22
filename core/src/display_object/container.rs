@@ -376,7 +376,7 @@ pub trait TDisplayObjectContainer<'gc>:
         // Event listeners might have moved the child to another container,
         // in which case it's removed from there instead. They might also
         // have removed it already, in which case there's nothing left to do.
-        let Some(this) = child.parent().and_then(|parent| parent.as_container()) else {
+        let Some(this) = child.parent().and_then(TDisplayObject::as_container) else {
             return;
         };
         this.raw_container_mut(context.gc())

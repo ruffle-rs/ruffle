@@ -16,7 +16,7 @@ impl AscConfig {
         A: Into<String>,
     {
         Self {
-            args: args.into_iter().map(|a| a.into()).collect(),
+            args: args.into_iter().map(Into::into).collect(),
             custom_main_class: None,
             working_directory: None,
         }
