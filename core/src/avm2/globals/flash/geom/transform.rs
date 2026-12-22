@@ -99,7 +99,6 @@ pub fn set_matrix<'gc>(
                     Matrix3D::from_matrix(matrix),
                 )),
             );
-            dobj.set_matrix(Matrix::IDENTITY);
         }
         (None, Some(_mat3dobj)) => (),
     }
@@ -313,11 +312,15 @@ pub fn set_matrix_3d<'gc>(
 
     let display_object = get_display_object(this);
 
-    let matrix3d = args
-        .try_get_object(0)
-        .map(|object| object.as_matrix3d_object().unwrap());
-
-    display_object.set_matrix3d(activation.gc(), matrix3d);
+    match args.try_get_object(0) {
+        Some(object) => {
+            display_object.set_matrix3d(activation.gc(), Some(object.as_matrix3d_object().unwrap()))
+        }
+        None => {
+            display_object.set_matrix3d(activation.gc(), None);
+            display_object.set_matrix(Matrix::IDENTITY);
+        }
+    }
 
     Ok(Value::Undefined)
 }
