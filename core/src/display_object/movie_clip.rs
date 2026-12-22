@@ -3076,6 +3076,13 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                     if hit {
                         return Some(this);
                     }
+
+                    // Children of a clip with a mouse handler never get the
+                    // mouse themselves, even where they have a hit area that
+                    // doesn't count as part of the clip.
+                    if require_button_mode {
+                        return None;
+                    }
                 }
             }
 

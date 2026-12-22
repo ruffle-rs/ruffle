@@ -1,5 +1,0 @@
-Clip with a handler and masks in it, on content that its mask shows: the clip with the handler got the press
-Clip with a handler and masks in it, on its mask only: the clip below got the press
-Clip with a handler and masks in it, on a button used as a mask: the clip below got the press
-Clip with a handler and a button whose hit area is bigger than its picture, on the picture: the clip with the handler got the press
-Clip with a handler and a button whose hit area is bigger than its picture, on the rest of the hit area: nothing got the press
