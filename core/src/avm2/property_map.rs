@@ -37,7 +37,7 @@ impl<V> Default for PropertyMap<'_, V> {
 
 impl<'gc, V> PropertyMap<'gc, V> {
     pub fn new() -> Self {
-        Self(Default::default())
+        Self(HashMap::default())
     }
 
     pub fn get(&self, name: QName<'gc>) -> Option<&V> {

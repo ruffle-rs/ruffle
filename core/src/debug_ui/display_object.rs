@@ -24,8 +24,8 @@ use crate::font::{Font, FontDescriptor, FontLike};
 use crate::html::{LayoutBox, LayoutContent, LayoutLine, TextFormat};
 use egui::collapsing_header::CollapsingState;
 use egui::{
-    Button, Checkbox, CollapsingHeader, ComboBox, DragValue, Grid, Id, Label, Sense, TextEdit, Ui,
-    Widget, Window,
+    Button, Checkbox, CollapsingHeader, ComboBox, DragValue, Grid, Id, Label, Sense, TextEdit,
+    TextureOptions, Ui, Widget, Window,
 };
 use ruffle_wstr::{WStr, WString};
 use std::borrow::Cow;
@@ -125,15 +125,15 @@ impl Default for DisplayObjectWindow {
         let debug_rect_color = DEFAULT_DEBUG_COLORS[index % DEFAULT_DEBUG_COLORS.len()];
 
         Self {
-            open_panel: Default::default(),
+            open_panel: Panel::default(),
             debug_rect_color,
             debug_rect_visible: false,
             hovered_debug_rect: None,
             hovered_bounds: None,
-            search: Default::default(),
+            search: String::default(),
             track_current_frame: false,
             scroll_to_frame: None,
-            html_text: Default::default(),
+            html_text: String::default(),
             preview: None,
             preview_scale: 1.0,
             preview_quality: None,
@@ -1034,7 +1034,7 @@ impl DisplayObjectWindow {
                     ui.ctx().load_texture(
                         format!("bitmap-{:?}", object.as_ptr()),
                         image,
-                        Default::default(),
+                        TextureOptions::default(),
                     )
                 });
                 ui.image((texture.id(), texture.resolution_vec2()));

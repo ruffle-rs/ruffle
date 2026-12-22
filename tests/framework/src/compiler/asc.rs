@@ -72,7 +72,7 @@ impl Default for AscOptions {
             class: None,
             scripts: vec![],
             swf_version: None,
-            stage_transform: Default::default(),
+            stage_transform: StageTransform::default(),
             use_network: None,
             optimize: None,
             debug: None,

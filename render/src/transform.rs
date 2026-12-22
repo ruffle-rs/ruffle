@@ -28,7 +28,7 @@ impl TransformStack {
             matrix,
             color_transform,
             // TODO: Merge perspective_projections from cur_transform and transform properly
-            perspective_projection: Default::default(),
+            perspective_projection: Option::default(),
             tz,
         });
     }

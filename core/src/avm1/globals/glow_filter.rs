@@ -84,7 +84,7 @@ pub struct GlowFilter<'gc>(Gc<'gc, GlowFilterData>);
 
 impl<'gc> GlowFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let glow_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let glow_filter = Self(Gc::new(activation.gc(), GlowFilterData::default()));
         glow_filter.set_color(activation, args.get(0))?;
         glow_filter.set_alpha(activation, args.get(1))?;
         glow_filter.set_blur_x(activation, args.get(2))?;

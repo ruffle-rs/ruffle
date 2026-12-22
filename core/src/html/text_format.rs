@@ -696,7 +696,7 @@ impl FormatSpans {
             text: text.into(),
             displayed_text: WString::new(),
             spans: spans.to_vec(),
-            default_format: Default::default(),
+            default_format: TextFormat::default(),
         }
     }
 
@@ -1510,7 +1510,7 @@ impl FormatSpans {
         let mut merged_fmt = if let Some(start_span) = self.spans.get(start_pos) {
             start_span.get_text_format()
         } else {
-            return Default::default();
+            return TextFormat::default();
         };
 
         if let Some(spans) = self.spans.get(start_pos + 1..end_pos) {

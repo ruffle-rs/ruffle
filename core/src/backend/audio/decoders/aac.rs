@@ -3,7 +3,7 @@ use super::{Decoder, Error, SoundStreamInfo, Substream, SubstreamTagReader};
 use symphonia::{
     core::{
         self, audio,
-        codecs::{CodecParameters, Decoder as SymphoniaDecoder},
+        codecs::{CodecParameters, Decoder as SymphoniaDecoder, DecoderOptions},
         errors,
         formats::Packet,
     },
@@ -49,7 +49,7 @@ impl AacSubstreamDecoder {
             codec_params.with_extra_data(extra_data.clone());
         }
 
-        let decoder = SymphoniaAacDecoder::try_new(&codec_params, &Default::default())?;
+        let decoder = SymphoniaAacDecoder::try_new(&codec_params, &DecoderOptions::default())?;
 
         Ok(Self {
             tag_reader,

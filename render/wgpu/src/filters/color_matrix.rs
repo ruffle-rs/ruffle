@@ -7,6 +7,7 @@ use crate::utils::SampleCountMap;
 use std::sync::OnceLock;
 use swf::ColorMatrixFilter as ColorMatrixFilterArgs;
 use wgpu::util::StagingBelt;
+use wgpu::{PipelineCompilationOptions, TextureViewDescriptor};
 
 pub struct ColorMatrixFilter {
     bind_group_layout: wgpu::BindGroupLayout,
@@ -76,7 +77,7 @@ impl ColorMatrixFilter {
         });
 
         Self {
-            pipelines: Default::default(),
+            pipelines: SampleCountMap::default(),
             pipeline_layout,
             vertex_buffer,
             uniform_buffer,
@@ -98,7 +99,7 @@ impl ColorMatrixFilter {
                         module: &descriptors.shaders.color_matrix_filter,
                         entry_point: Some("main_vertex"),
                         buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS,
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     },
                     primitive: wgpu::PrimitiveState {
                         topology: wgpu::PrimitiveTopology::TriangleList,
@@ -119,7 +120,7 @@ impl ColorMatrixFilter {
                         module: &descriptors.shaders.color_matrix_filter,
                         entry_point: Some("main_fragment"),
                         targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     }),
                     multiview_mask: None,
                     cache: None,
@@ -153,7 +154,9 @@ impl ColorMatrixFilter {
             RenderTargetMode::FreshWithColor(wgpu::Color::TRANSPARENT),
             draw_encoder,
         );
-        let source_view = source.texture.create_view(&Default::default());
+        let source_view = source
+            .texture
+            .create_view(&TextureViewDescriptor::default());
         staging_belt
             .write_buffer(draw_encoder, &self.uniform_buffer, 0, self.uniform_size)
             .copy_from_slice(bytemuck::cast_slice(&filter.matrix));

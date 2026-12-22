@@ -106,7 +106,7 @@ pub fn calculate_shape_bounds(shape_records: &[swf::ShapeRecord]) -> swf::Rectan
         }
     }
     if bounds.x_max < bounds.x_min || bounds.y_max < bounds.y_min {
-        bounds = Default::default();
+        bounds = Rectangle::default();
     }
     bounds
 }

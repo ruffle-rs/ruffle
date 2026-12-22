@@ -15,7 +15,7 @@ use swf::CharacterId;
 use crate::backend::ui::{FontDefinition, UiBackend};
 use crate::font::DefaultFont;
 use fnv::{FnvHashMap, FnvHashSet};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 #[derive(Clone, Collect)]
 #[collect(no_drop)]
@@ -108,7 +108,7 @@ impl<'gc> MovieLibrary<'gc> {
             imported_assets: HashMap::new(),
             export_characters: Avm1PropertyMap::new(),
             jpeg_tables: None,
-            fonts: Default::default(),
+            fonts: FontMap::default(),
             avm2_domain: None,
         }
     }
@@ -436,13 +436,13 @@ impl<'gc> Library<'gc> {
     pub fn empty() -> Self {
         Self {
             movie_libraries: MovieLibraries::new(),
-            device_fonts: Default::default(),
-            global_fonts: Default::default(),
-            font_lookup_cache: Default::default(),
-            font_sort_cache: Default::default(),
-            default_font_names: Default::default(),
-            default_font_cache: Default::default(),
-            avm2_class_registry: Default::default(),
+            device_fonts: FontMap::default(),
+            global_fonts: FontMap::default(),
+            font_lookup_cache: HashSet::default(),
+            font_sort_cache: HashMap::default(),
+            default_font_names: HashMap::default(),
+            default_font_cache: HashMap::default(),
+            avm2_class_registry: Avm2ClassRegistry::default(),
         }
     }
 

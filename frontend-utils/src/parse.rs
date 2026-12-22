@@ -31,7 +31,7 @@ impl<T> Deref for DocumentHolder<T> {
 impl<T: Default> Default for DocumentHolder<T> {
     fn default() -> Self {
         Self {
-            toml_document: Default::default(),
+            toml_document: DocumentMut::default(),
             inner: Default::default(),
         }
     }

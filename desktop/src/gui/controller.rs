@@ -24,6 +24,7 @@ use std::path::Path;
 use std::sync::{Arc, MutexGuard};
 use std::time::{Duration, Instant};
 use url::Url;
+use wgpu::{CompositeAlphaMode, PresentMode, TextureViewDescriptor};
 use winit::dpi::{PhysicalPosition, PhysicalSize};
 use winit::event::WindowEvent;
 use winit::event_loop::EventLoopProxy;
@@ -104,10 +105,10 @@ impl GuiController {
                 color_space: wgpu::SurfaceColorSpace::Auto,
                 width: size.width,
                 height: size.height,
-                present_mode: Default::default(),
+                present_mode: PresentMode::default(),
                 desired_maximum_frame_latency: 2,
-                alpha_mode: Default::default(),
-                view_formats: Default::default(),
+                alpha_mode: CompositeAlphaMode::default(),
+                view_formats: Vec::default(),
             },
         );
         let descriptors = Descriptors::new(instance, adapter, device, queue);
@@ -219,10 +220,10 @@ impl GuiController {
                 color_space: wgpu::SurfaceColorSpace::Auto,
                 width: self.size.width,
                 height: self.size.height,
-                present_mode: Default::default(),
+                present_mode: PresentMode::default(),
                 desired_maximum_frame_latency: 2,
-                alpha_mode: Default::default(),
-                view_formats: Default::default(),
+                alpha_mode: CompositeAlphaMode::default(),
+                view_formats: Vec::default(),
             },
         );
         self.movie_view_renderer.update_resolution(
@@ -461,7 +462,9 @@ impl GuiController {
         };
 
         {
-            let surface_view = surface_texture.texture.create_view(&Default::default());
+            let surface_view = surface_texture
+                .texture
+                .create_view(&TextureViewDescriptor::default());
 
             let mut render_pass = encoder
                 .begin_render_pass(&wgpu::RenderPassDescriptor {

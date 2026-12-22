@@ -1973,8 +1973,8 @@ mod tests {
             Tag::DefineShape(Box::new(Shape {
                 version,
                 id: 1,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 // Not written below DefineShape4, read as this.
                 flags: ShapeFlag::HAS_NON_SCALING_STROKES,
                 styles: ShapeStyles {
@@ -1986,8 +1986,8 @@ mod tests {
         };
         let morph_shape = |version| {
             let shape = |shape| MorphShape {
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 fill_styles: vec![],
                 line_styles: vec![],
                 shape,
@@ -2057,8 +2057,8 @@ mod tests {
             let tag = Tag::DefineShape(Box::new(Shape {
                 version: 4,
                 id: 1,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 flags: ShapeFlag::empty(),
                 styles: ShapeStyles {
                     fill_styles: vec![],
@@ -2118,8 +2118,8 @@ mod tests {
             let tag = Tag::DefineShape(Box::new(Shape {
                 version,
                 id: 1,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 // Not written below DefineShape4, read as this.
                 flags: ShapeFlag::HAS_NON_SCALING_STROKES,
                 styles: ShapeStyles {
@@ -2157,8 +2157,8 @@ mod tests {
             Tag::DefineShape(Box::new(Shape {
                 version: 4,
                 id: 1,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 flags: ShapeFlag::empty(),
                 styles: ShapeStyles {
                     fill_styles: fill_styles(num_records),
@@ -2169,8 +2169,8 @@ mod tests {
         };
         let morph_shape = |num_records| {
             let shape = MorphShape {
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 fill_styles: fill_styles(num_records),
                 line_styles: vec![],
                 shape: vec![],
@@ -2227,8 +2227,8 @@ mod tests {
             Tag::DefineShape(Box::new(Shape {
                 version,
                 id: 1,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 // Not written below DefineShape4, read as this.
                 flags: ShapeFlag::HAS_NON_SCALING_STROKES,
                 styles: ShapeStyles {
@@ -2240,8 +2240,8 @@ mod tests {
         };
         let morph_shape = |version, start_width, end_width| {
             let shape = |width| MorphShape {
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 fill_styles: vec![],
                 line_styles: line_styles(width),
                 shape: vec![],

@@ -96,8 +96,8 @@ impl<'gc> Domain<'gc> {
                     children: Vec::new(),
                 }),
                 parent,
-                domain_memory: Default::default(),
-                default_domain_memory: Default::default(),
+                domain_memory: Lock::default(),
+                default_domain_memory: OnceLock::default(),
             },
         ));
 

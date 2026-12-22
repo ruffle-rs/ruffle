@@ -147,7 +147,7 @@ impl Request {
             url,
             method: NavigationMethod::Get,
             body: None,
-            headers: Default::default(),
+            headers: IndexMap::default(),
         }
     }
 
@@ -157,7 +157,7 @@ impl Request {
             url,
             method: NavigationMethod::Post,
             body,
-            headers: Default::default(),
+            headers: IndexMap::default(),
         }
     }
 
@@ -168,7 +168,7 @@ impl Request {
             url,
             method,
             body,
-            headers: Default::default(),
+            headers: IndexMap::default(),
         }
     }
 

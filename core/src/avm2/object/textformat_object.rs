@@ -19,7 +19,7 @@ pub fn textformat_allocator<'gc>(
         activation.gc(),
         TextFormatObjectData {
             base: ScriptObjectData::new(class),
-            text_format: RefCell::new(Default::default()),
+            text_format: RefCell::new(TextFormat::default()),
         },
     ))
     .into())

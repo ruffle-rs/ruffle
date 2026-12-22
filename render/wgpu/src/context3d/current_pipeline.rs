@@ -6,7 +6,8 @@ use ruffle_render::backend::{
 };
 
 use wgpu::{
-    BindGroupEntry, BindingResource, BufferDescriptor, BufferUsages, FrontFace, TextureView,
+    BindGroupEntry, BindingResource, BufferDescriptor, BufferUsages, DepthBiasState, FrontFace,
+    PipelineCompilationOptions, TextureView,
 };
 use wgpu::{Buffer, DepthStencilState};
 use wgpu::{ColorTargetState, RenderPipelineDescriptor, TextureFormat, VertexState};
@@ -517,7 +518,7 @@ impl CurrentPipeline {
                 depth_write_enabled: Some(self.depth_mask),
                 depth_compare: Some(self.pass_compare_mode),
                 stencil: self.stencil.clone(),
-                bias: Default::default(),
+                bias: DepthBiasState::default(),
             })
         } else {
             None
@@ -556,7 +557,7 @@ impl CurrentPipeline {
                     module: &compiled_shaders.vertex_module,
                     entry_point: Some(naga_agal::SHADER_ENTRY_POINT),
                     buffers: &wgpu_vertex_buffers,
-                    compilation_options: Default::default(),
+                    compilation_options: PipelineCompilationOptions::default(),
                 },
                 fragment: Some(wgpu::FragmentState {
                     module: &compiled_shaders.fragment_module,
@@ -569,7 +570,7 @@ impl CurrentPipeline {
                         }),
                         write_mask: self.color_mask,
                     })],
-                    compilation_options: Default::default(),
+                    compilation_options: PipelineCompilationOptions::default(),
                 }),
                 primitive: wgpu::PrimitiveState {
                     // Stage3d appears to use clockwise winding:

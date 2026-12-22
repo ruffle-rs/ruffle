@@ -83,7 +83,7 @@ impl Default for GradientFilterData {
         Self {
             distance: Cell::new(4.0),
             angle: Cell::new(0.785398163), // ~45 degrees
-            colors: Default::default(),
+            colors: RefCell::default(),
             num_colors: Cell::new(0),
             blur_x: Cell::new(4.0),
             blur_y: Cell::new(4.0),
@@ -113,7 +113,7 @@ pub struct GradientFilter<'gc>(Gc<'gc, GradientFilterData>);
 
 impl<'gc> GradientFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let gradient_bevel_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let gradient_bevel_filter = Self(Gc::new(activation.gc(), GradientFilterData::default()));
         gradient_bevel_filter.set_distance(activation, args.get(0))?;
         gradient_bevel_filter.set_angle(activation, args.get(1))?;
         gradient_bevel_filter.set_colors(activation, args.get(2))?;

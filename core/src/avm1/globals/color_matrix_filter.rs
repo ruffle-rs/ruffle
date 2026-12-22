@@ -47,7 +47,7 @@ pub struct ColorMatrixFilter<'gc>(Gc<'gc, ColorMatrixFilterData>);
 
 impl<'gc> ColorMatrixFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let color_matrix_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let color_matrix_filter = Self(Gc::new(activation.gc(), ColorMatrixFilterData::default()));
         color_matrix_filter.set_matrix(activation, args.get(0))?;
         Ok(color_matrix_filter)
     }

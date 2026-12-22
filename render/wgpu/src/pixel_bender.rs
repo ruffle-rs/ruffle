@@ -1,5 +1,5 @@
 use std::any::Any;
-use std::cell::RefCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
 use std::num::NonZeroU64;
 use std::{borrow::Cow, cell::Cell, sync::Arc};
@@ -16,9 +16,10 @@ use smallvec::{SmallVec, smallvec_inline};
 use wgpu::util::{DeviceExt, StagingBelt};
 use wgpu::{
     BindGroupEntry, BindingResource, BlendComponent, BufferDescriptor, BufferUsages,
-    ColorTargetState, ColorWrites, CommandEncoder, PipelineLayout, RenderPipeline,
-    RenderPipelineDescriptor, SamplerBindingType, ShaderModuleDescriptor, TexelCopyTextureInfo,
-    TextureDescriptor, TextureFormat, TextureView, VertexState,
+    ColorTargetState, ColorWrites, CommandEncoder, Origin3d, PipelineCompilationOptions,
+    PipelineLayout, PrimitiveState, RenderPipeline, RenderPipelineDescriptor, SamplerBindingType,
+    ShaderModuleDescriptor, TexelCopyTextureInfo, TextureAspect, TextureDescriptor, TextureFormat,
+    TextureView, TextureViewDescriptor, VertexState,
 };
 
 use crate::filters::{FilterSource, VERTEX_BUFFERS_DESCRIPTION_FILTERS};
@@ -64,7 +65,7 @@ impl PixelBenderWgpuShader {
                             module: &self.vertex_shader,
                             entry_point: Some(naga_pixelbender::VERTEX_SHADER_ENTRYPOINT),
                             buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS,
-                            compilation_options: Default::default(),
+                            compilation_options: PipelineCompilationOptions::default(),
                         },
                         fragment: Some(wgpu::FragmentState {
                             module: &self.fragment_shader,
@@ -78,9 +79,9 @@ impl PixelBenderWgpuShader {
                                 }),
                                 write_mask: ColorWrites::all(),
                             })],
-                            compilation_options: Default::default(),
+                            compilation_options: PipelineCompilationOptions::default(),
                         }),
-                        primitive: Default::default(),
+                        primitive: PrimitiveState::default(),
                         depth_stencil: None,
                         multisample: wgpu::MultisampleState {
                             count: samples,
@@ -246,7 +247,7 @@ impl PixelBenderWgpuShader {
         PixelBenderWgpuShader {
             bind_group_layout,
             pipeline_layout,
-            pipelines: Default::default(),
+            pipelines: RefCell::default(),
             shader,
             vertex_shader,
             fragment_shader,
@@ -426,7 +427,7 @@ pub(super) fn run_pixelbender_shader_impl(
     }]));
     drop(zeroed_out_of_range_mode_slice);
 
-    let mut texture_views: IndexMap<u8, TextureView> = Default::default();
+    let mut texture_views: IndexMap<u8, TextureView> = IndexMap::default();
 
     let mut target_clone = None;
 
@@ -469,25 +470,25 @@ pub(super) fn run_pixelbender_shader_impl(
                             TexelCopyTextureInfo {
                                 texture: target,
                                 mip_level: 0,
-                                origin: Default::default(),
-                                aspect: Default::default(),
+                                origin: Origin3d::default(),
+                                aspect: TextureAspect::default(),
                             },
                             TexelCopyTextureInfo {
                                 texture: &fresh_texture,
                                 mip_level: 0,
-                                origin: Default::default(),
-                                aspect: Default::default(),
+                                origin: Origin3d::default(),
+                                aspect: TextureAspect::default(),
                             },
                             extent,
                         );
 
                         BitmapHandle(Arc::new(Texture {
-                            view: fresh_texture.create_view(&Default::default()),
+                            view: fresh_texture.create_view(&TextureViewDescriptor::default()),
                             texture: fresh_texture,
-                            repeating_linear: Default::default(),
-                            repeating_nearest: Default::default(),
-                            clamped_linear: Default::default(),
-                            clamped_nearest: Default::default(),
+                            repeating_linear: OnceCell::default(),
+                            repeating_nearest: OnceCell::default(),
+                            clamped_linear: OnceCell::default(),
+                            clamped_nearest: OnceCell::default(),
                             copy_count: Cell::new(0),
                         }))
                     });

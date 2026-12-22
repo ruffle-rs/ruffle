@@ -2,7 +2,7 @@ use crate::debug_ui::{ItemToSave, Message};
 use crate::font::{
     Font, FontAtlas, FontAtlases, FontFace, FontLike, FontRendererGlyphSource, Glyph, GlyphSource,
 };
-use egui::{CollapsingHeader, Grid, TextEdit, Ui, Window};
+use egui::{CollapsingHeader, Grid, TextEdit, TextureOptions, Ui, Window};
 use fnv::FnvHashMap;
 use std::cell::RefCell;
 use swf::Twips;
@@ -312,7 +312,7 @@ impl FontWindow {
                                     ui.ctx().load_texture(
                                         format!("font-atlas-{name}-page-{i}"),
                                         image,
-                                        Default::default(),
+                                        TextureOptions::default(),
                                     )
                                 })
                                 .clone();

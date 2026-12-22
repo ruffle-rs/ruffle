@@ -100,7 +100,7 @@ pub struct ConvolutionFilter<'gc>(Gc<'gc, ConvolutionFilterData>);
 
 impl<'gc> ConvolutionFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let convolution_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let convolution_filter = Self(Gc::new(activation.gc(), ConvolutionFilterData::default()));
         convolution_filter.set_matrix_x(activation, args.get(0))?;
         convolution_filter.set_matrix_y(activation, args.get(1))?;
         convolution_filter.set_matrix(activation, args.get(2))?;

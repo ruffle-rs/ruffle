@@ -309,6 +309,7 @@ impl Filters {
                 draw_encoder,
                 staging_belt,
                 &source,
+                #[expect(clippy::default_trait_access)]
                 &Default::default(),
             )
         });

@@ -47,7 +47,7 @@ impl<'gc> MorphShape<'gc> {
         MorphShape(Gc::new(
             gc_context,
             MorphShapeData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 shared: Lock::new(Gc::new(gc_context, shared)),
                 object: Lock::new(None),
             },

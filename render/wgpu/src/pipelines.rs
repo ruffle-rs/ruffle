@@ -4,7 +4,9 @@ use crate::shaders::Shaders;
 use crate::surface::mask::MaskMode;
 use crate::{PosColorVertex, PosUvVertex, PosVertex};
 use enum_map::{EnumMap, enum_map};
-use wgpu::{BlendState, PrimitiveTopology, vertex_attr_array};
+use wgpu::{
+    BlendState, DepthBiasState, PipelineCompilationOptions, PrimitiveTopology, vertex_attr_array,
+};
 
 pub const VERTEX_BUFFERS_DESCRIPTION_POS: [Option<wgpu::VertexBufferLayout>; 1] =
     [Some(wgpu::VertexBufferLayout {
@@ -283,7 +285,7 @@ fn create_pipeline_descriptor<'a>(
             module: vertex_shader,
             entry_point: Some("main_vertex"),
             buffers: vertex_buffer_layout,
-            compilation_options: Default::default(),
+            compilation_options: PipelineCompilationOptions::default(),
         },
         fragment: Some(wgpu::FragmentState {
             module: fragment_shader,
@@ -356,7 +358,7 @@ fn create_shape_pipeline(
                     read_mask: !0,
                     write_mask: !0,
                 },
-                bias: Default::default(),
+                bias: DepthBiasState::default(),
             }),
             &[Some(wgpu::ColorTargetState {
                 format,

@@ -51,7 +51,7 @@ impl<'gc> Text<'gc> {
         Text(Gc::new(
             context.gc(),
             TextData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 shared: Lock::new(Gc::new(
                     context.gc(),
                     TextShared {
@@ -62,7 +62,7 @@ impl<'gc> Text<'gc> {
                         text_blocks: tag.records.clone(),
                     },
                 )),
-                render_settings: RefCell::new(Default::default()),
+                render_settings: RefCell::new(TextRenderSettings::default()),
                 avm2_object: Lock::new(None),
             },
         ))
@@ -159,7 +159,7 @@ impl<'gc> TDisplayObject<'gc> for Text<'gc> {
         };
         let mut font_id = 0;
         let mut height = Twips::ZERO;
-        let mut transform: Transform = Default::default();
+        let mut transform: Transform = Transform::default();
         for block in &shared.text_blocks {
             if let Some(x) = block.x_offset {
                 transform.matrix.tx = x;

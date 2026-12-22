@@ -171,8 +171,8 @@ impl Default for TestOptions {
             tick_rate: None,
             output_path: "output.txt".to_string(),
             sleep_to_meet_frame_rate: false,
-            image_comparisons: Default::default(),
-            audio_assertions: Default::default(),
+            image_comparisons: HashMap::default(),
+            audio_assertions: HashMap::default(),
             log_warnings: true,
             ignore: false,
             filter: None,
@@ -181,10 +181,10 @@ impl Default for TestOptions {
             player_options: PlayerOptions::default(),
             log_fetch: false,
             required_features: RequiredFeatures::default(),
-            fonts: Default::default(),
-            font_sorts: Default::default(),
-            default_fonts: Default::default(),
-            shared_objects: Default::default(),
+            fonts: HashMap::default(),
+            font_sorts: HashMap::default(),
+            default_fonts: DefaultFontsOptions::default(),
+            shared_objects: HashMap::default(),
         }
     }
 }

@@ -31,12 +31,15 @@ use ruffle_render::shape_utils::DistilledShape;
 use ruffle_render::tessellator::ShapeTessellator;
 use std::any::Any;
 use std::borrow::Cow;
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 use std::num::NonZeroU32;
 use std::sync::Arc;
 use swf::Color;
 use tracing::instrument;
-use wgpu::SubmissionIndex;
+use wgpu::{
+    CommandEncoderDescriptor, Features, MemoryHints, Origin3d, SubmissionIndex, TextureAspect,
+    TextureViewDescriptor,
+};
 use wgpu_profiler::{GpuProfiler, GpuProfilerSettings};
 
 /// Creates a wgpu instance with Ruffle's required configuration.
@@ -632,7 +635,9 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                 run_copy_pipeline(
                     &self.descriptors,
                     texture.texture.format(),
-                    &texture.texture.create_view(&Default::default()),
+                    &texture
+                        .texture
+                        .create_view(&TextureViewDescriptor::default()),
                     target.color_view(),
                     target.color_texture().sample_count(),
                     &mut scope.scope("Copy filtered to CAB"),
@@ -711,7 +716,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
             wgpu::TexelCopyTextureInfo {
                 texture: &texture,
                 mip_level: 0,
-                origin: Default::default(),
+                origin: Origin3d::default(),
                 aspect: wgpu::TextureAspect::All,
             },
             bitmap.data(),
@@ -724,12 +729,12 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
         );
 
         let handle = BitmapHandle(Arc::new(Texture {
-            view: texture.create_view(&Default::default()),
+            view: texture.create_view(&TextureViewDescriptor::default()),
             texture,
-            repeating_linear: Default::default(),
-            repeating_nearest: Default::default(),
-            clamped_linear: Default::default(),
-            clamped_nearest: Default::default(),
+            repeating_linear: OnceCell::default(),
+            repeating_nearest: OnceCell::default(),
+            clamped_linear: OnceCell::default(),
+            clamped_nearest: OnceCell::default(),
             copy_count: Cell::new(0),
         }));
 
@@ -929,7 +934,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                     y: src_offset_y,
                     z: 0,
                 },
-                aspect: Default::default(),
+                aspect: TextureAspect::default(),
             },
             wgpu::TexelCopyTextureInfo {
                 texture: &dest_texture.texture,
@@ -939,7 +944,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                     y: final_dest_y,
                     z: 0,
                 },
-                aspect: Default::default(),
+                aspect: TextureAspect::default(),
             },
             wgpu::Extent3d {
                 width: copy_width,
@@ -1002,12 +1007,12 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                             | wgpu::TextureUsages::COPY_SRC,
                     });
                 BitmapHandle(Arc::new(Texture {
-                    view: texture.create_view(&Default::default()),
+                    view: texture.create_view(&TextureViewDescriptor::default()),
                     texture,
-                    repeating_linear: Default::default(),
-                    repeating_nearest: Default::default(),
-                    clamped_linear: Default::default(),
-                    clamped_nearest: Default::default(),
+                    repeating_linear: OnceCell::default(),
+                    repeating_nearest: OnceCell::default(),
+                    clamped_linear: OnceCell::default(),
+                    clamped_nearest: OnceCell::default(),
                     copy_count: Cell::new(0),
                 }))
             }
@@ -1154,12 +1159,12 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                     | wgpu::TextureUsages::COPY_SRC,
             });
         Ok(BitmapHandle(Arc::new(Texture {
-            view: texture.create_view(&Default::default()),
+            view: texture.create_view(&TextureViewDescriptor::default()),
             texture,
-            repeating_linear: Default::default(),
-            repeating_nearest: Default::default(),
-            clamped_linear: Default::default(),
-            clamped_nearest: Default::default(),
+            repeating_linear: OnceCell::default(),
+            repeating_nearest: OnceCell::default(),
+            clamped_linear: OnceCell::default(),
+            clamped_nearest: OnceCell::default(),
             copy_count: Cell::new(0),
         })))
     }
@@ -1218,7 +1223,7 @@ async fn request_device(
     // It's required for some WebGL devices to be supported.
     limits.max_color_attachments = 4;
 
-    let mut features = Default::default();
+    let mut features = Features::default();
 
     let optional_features = wgpu::Features::TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES
         | wgpu::Features::TEXTURE_COMPRESSION_BC
@@ -1232,7 +1237,7 @@ async fn request_device(
             label: None,
             required_features: features,
             required_limits: limits,
-            memory_hints: Default::default(),
+            memory_hints: MemoryHints::default(),
             trace: wgpu::Trace::Off,
             experimental_features: wgpu::ExperimentalFeatures::disabled(),
         })
@@ -1279,7 +1284,7 @@ impl ActiveFrame {
         Self {
             command_encoder: descriptors
                 .device
-                .create_command_encoder(&Default::default()),
+                .create_command_encoder(&CommandEncoderDescriptor::default()),
             staging_belt: wgpu::util::StagingBelt::new(descriptors.device.clone(), 65536),
             draws_since_flush: 0,
         }
@@ -1297,7 +1302,7 @@ impl ActiveFrame {
             &mut self.command_encoder,
             descriptors
                 .device
-                .create_command_encoder(&Default::default()),
+                .create_command_encoder(&CommandEncoderDescriptor::default()),
         );
         let index = target.submit(
             &descriptors.device,
@@ -1316,7 +1321,7 @@ impl ActiveFrame {
             &mut self.command_encoder,
             descriptors
                 .device
-                .create_command_encoder(&Default::default()),
+                .create_command_encoder(&CommandEncoderDescriptor::default()),
         );
         let index = descriptors.queue.submit(Some(draw_encoder.finish()));
         self.staging_belt.recall();
