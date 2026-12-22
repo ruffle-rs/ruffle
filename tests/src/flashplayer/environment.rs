@@ -10,6 +10,7 @@
 cfg_select! {
     target_os = "linux" => {
         mod linux;
+        mod wine;
         pub use linux::*;
     }
     _ => {

@@ -1,3 +1,4 @@
+use super::wine::WinePrefix;
 use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, anyhow};
 use std::collections::HashMap;
@@ -14,6 +15,8 @@ pub struct PlayerEnvironment {
     player: PathBuf,
     log_file: PathBuf,
     env: HashMap<&'static str, OsString>,
+    // Dropped before the display, as it stops everything that runs in Wine.
+    wine: Option<WinePrefix>,
     _display: Option<Xvfb>,
     _root: TempDir,
 }
@@ -43,20 +46,40 @@ impl PlayerEnvironment {
             env.insert("DISPLAY", display.name.clone().into());
         }
 
-        let log_file = root.child(".macromedia/Flash_Player/Logs/flashlog.txt");
-        fs::write(root.child("mm.cfg"), config).unwrap();
+        let wine = player
+            .wine
+            .then(|| WinePrefix::open(&player.wine_prefix, &env).unwrap());
+
+        let (home, log_file) = if let Some(wine) = &wine {
+            let player_data = wine.reset_player_data().unwrap();
+            (
+                wine.user_profile().unwrap(),
+                player_data.join("Logs/flashlog.txt"),
+            )
+        } else {
+            let log_file = root.child(".macromedia/Flash_Player/Logs/flashlog.txt");
+            (root.path().to_owned(), log_file)
+        };
+        fs::write(home.join("mm.cfg"), config).unwrap();
 
         Self {
             player: player.path.clone(),
             log_file,
             env,
+            wine,
             _display: display,
             _root: root,
         }
     }
 
     pub fn read_log(&self) -> String {
-        fs::read_to_string(self.log_file.clone()).unwrap()
+        let log = fs::read_to_string(self.log_file.clone()).unwrap();
+        if self.wine.is_some() {
+            // Windows players end lines with CRLF.
+            log.replace("\r\n", "\n")
+        } else {
+            log
+        }
     }
 
     pub fn log_file_last_modified(&self) -> Option<SystemTime> {
@@ -65,6 +88,9 @@ impl PlayerEnvironment {
 
     /// Creates a command running the player with the given SWF.
     pub fn command(&self, swf: &Path) -> Command {
+        if let Some(wine) = &self.wine {
+            return wine.command(&self.player, swf);
+        }
         let mut command = Command::new(&self.player);
         command.arg(swf).envs(&self.env);
         command
