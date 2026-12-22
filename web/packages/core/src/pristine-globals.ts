@@ -14,7 +14,10 @@ import { isNativeFunction } from "./js-polyfills.js";
 // Nothing in this module may reference these globals by their bare name,
 // as those references would be rewritten to point back at this module.
 
-type PristineGlobals = Pick<typeof globalThis, "Map">;
+type PristineGlobals = Pick<
+    typeof globalThis,
+    "Map" | "TextDecoder" | "TextEncoder"
+>;
 
 let freshGlobals: PristineGlobals | null = null;
 
@@ -32,6 +35,8 @@ function getFreshGlobals(): PristineGlobals {
             iframe.contentWindow as unknown as typeof globalThis;
         freshGlobals = {
             Map: freshWindow.Map,
+            TextDecoder: freshWindow.TextDecoder,
+            TextEncoder: freshWindow.TextEncoder,
         };
         iframe.remove();
     }
@@ -61,15 +66,45 @@ function pristineGlobal<K extends keyof PristineGlobals>(
     return getFreshGlobals()[name];
 }
 
-const PristineMap = pristineGlobal(
-    "Map",
-    (map) =>
-        isNativeFunction(map) &&
-        (["get", "set", "has", "delete", "clear", "forEach"] as const).every(
-            (method) =>
-                typeof map.prototype[method] === "function" &&
-                isNativeFunction(map.prototype[method]),
-        ),
+/**
+ * Checks whether the given class and its given methods are all native.
+ *
+ * @param value Class to check
+ * @param value.prototype Prototype of the class
+ * @param methods Names of the methods to check
+ * @returns Whether the class and the methods are native
+ */
+function isNativeClass<T>(
+    value: { new (): T; prototype: T },
+    methods: readonly (keyof T)[],
+): boolean {
+    // The page can put anything here, e.g. a plain object or a bound function,
+    // neither of which has a prototype property.
+    const prototype: T | undefined = value.prototype;
+
+    return (
+        typeof value === "function" &&
+        isNativeFunction(value) &&
+        methods.every((name) => {
+            const method = prototype?.[name];
+            return typeof method === "function" && isNativeFunction(method);
+        })
+    );
+}
+
+const PristineMap = pristineGlobal("Map", (map) =>
+    isNativeClass(map, ["get", "set", "has", "delete", "clear", "forEach"]),
 );
 
-export { PristineMap as Map };
+const PristineTextDecoder = pristineGlobal("TextDecoder", (decoder) =>
+    isNativeClass(decoder, ["decode"]),
+);
+const PristineTextEncoder = pristineGlobal("TextEncoder", (encoder) =>
+    isNativeClass(encoder, ["encode", "encodeInto"]),
+);
+
+export {
+    PristineMap as Map,
+    PristineTextDecoder as TextDecoder,
+    PristineTextEncoder as TextEncoder,
+};
