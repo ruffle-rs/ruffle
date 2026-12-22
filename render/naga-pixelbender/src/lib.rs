@@ -1683,7 +1683,7 @@ impl ShaderBuilder<'_> {
         ) {
             // If we're writing to a 2x2 matrix, load the individual values from the matrix,
             // and construct a vec4f containing all of them (a 2x2 matrix is stored as a single vec4f)
-            if let PixelBenderRegChannel::M2x2 = dst.channels[0] {
+            if dst.channels[0] == PixelBenderRegChannel::M2x2 {
                 let col0 = self.evaluate_expr(Expression::AccessIndex {
                     base: expr,
                     index: 0,
