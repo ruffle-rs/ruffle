@@ -48,9 +48,12 @@ package {
         private function test2D() : void {
             var sprite2D : Sprite = new Sprite();
 
+            sprite2D.graphics.drawRect(0,0,10,10);
+
             trace("// sprite2D: new Sprite has null matrix3D and valid matrix");
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: set identity matrix");
             var mat2D : Matrix = new Matrix();
@@ -59,18 +62,21 @@ package {
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("mat2D", mat2D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: update mat2D");
             mat2D.setTo(2,3,4,5,6,7);
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("mat2D", mat2D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: .matrix = mat2D");
             sprite2D.transform.matrix = mat2D;
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("mat2D", mat2D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: .matrix = null");
             sprite2D.transform.matrix = null;
@@ -78,12 +84,15 @@ package {
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("sprite2D.transform.matrix3D.rawData", sprite2D.transform.matrix3D.rawData);
             trace("mat2D", mat2D);
+            //// FIXME: The matrix3D should be reflected in getRect
+            // trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: .matrix3D = null");
             sprite2D.transform.matrix3D = null;
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("mat2D", mat2D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
 
             trace("// sprite2D: set x = 30, y = 50");
             sprite2D.x = 30;
@@ -91,10 +100,13 @@ package {
             trace("sprite2D.transform.matrix", sprite2D.transform.matrix);
             trace("sprite2D.transform.matrix3D", sprite2D.transform.matrix3D);
             trace("mat2D", mat2D);
+            trace("sprite2D.getRect()", sprite2D.getRect(this));
         }
 
         private function test3D() : void {
             var sprite3D : Sprite = new Sprite();
+
+            sprite3D.graphics.drawRect(0,0,10,10);
 
             trace("// sprite3D: set identity matrix3D");
             var mat3D : Matrix3D = new Matrix3D();
@@ -104,6 +116,7 @@ package {
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("sprite3D.transform.matrix3D.rawData", sprite3D.transform.matrix3D.rawData);
             trace("mat3D.rawData", mat3D.rawData);
+            trace("sprite3D.getRect()", sprite3D.getRect(this));
 
             trace("// sprite3D: update mat3D");
             mat3D.copyFrom(new Matrix3D(new <Number>[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]));
@@ -111,6 +124,8 @@ package {
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("sprite3D.transform.matrix3D.rawData", sprite3D.transform.matrix3D.rawData);
             trace("mat3D.rawData", mat3D.rawData);
+            //// FIXME: The matrix3D should be reflected in getRect
+            // trace("sprite3D.getRect()", sprite3D.getRect(this));
 
             trace("// sprite3D: .matrix3D = mat3D");
             sprite3D.transform.matrix3D = mat3D;
@@ -118,6 +133,8 @@ package {
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("sprite3D.transform.matrix3D.rawData", sprite3D.transform.matrix3D.rawData);
             trace("mat3D.rawData", mat3D.rawData);
+            //// FIXME: The matrix3D should be reflected in getRect
+            // trace("sprite3D.getRect()", sprite3D.getRect(this));
 
             trace("// sprite3D: .matrix = null");
             sprite3D.transform.matrix = null;
@@ -125,6 +142,8 @@ package {
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("sprite3D.transform.matrix3D.rawData", sprite3D.transform.matrix3D.rawData);
             trace("mat3D.rawData", mat3D.rawData);
+            //// FIXME: The matrix3D should be reflected in getRect
+            // trace("sprite3D.getRect()", sprite3D.getRect(this));
 
             trace("// sprite3D: set x = 30, y = 50, z = 70");
             sprite3D.x = 30;
@@ -134,12 +153,15 @@ package {
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("sprite3D.transform.matrix3D.rawData", sprite3D.transform.matrix3D.rawData);
             trace("mat3D.rawData", mat3D.rawData);
+            //// FIXME: The matrix3D should be reflected in getRect
+            // trace("sprite3D.getRect()", sprite3D.getRect(this));
 
             trace("// sprite3D: .matrix3D = null");
             sprite3D.transform.matrix3D = null;
             trace("sprite3D.transform.matrix", sprite3D.transform.matrix);
             trace("sprite3D.transform.matrix3D", sprite3D.transform.matrix3D);
             trace("mat3D.rawData", mat3D.rawData);
+            trace("sprite3D.getRect()", sprite3D.getRect(this));
         }
 
         private function testCopy2D() : void {
