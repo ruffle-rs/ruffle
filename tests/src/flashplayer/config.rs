@@ -5,6 +5,9 @@ use std::path::PathBuf;
 #[derive(Deserialize, Debug, Default)]
 pub struct FlashPlayerDefinition {
     pub version: u8,
+
+    /// The player's executable, relative to the config file. An executable
+    /// given by its name alone is looked up in `PATH`.
     pub path: PathBuf,
 
     /// Whether to run the player on a virtual display (Xvfb) instead of the
@@ -18,7 +21,8 @@ pub struct FlashPlayerDefinition {
     #[serde(default)]
     pub wine: bool,
 
-    /// The Wine prefix to run the player in, when using Wine.
+    /// The Wine prefix to run the player in, when using Wine, relative to the
+    /// config file.
     #[serde(default = "default_wine_prefix")]
     pub wine_prefix: PathBuf,
 }
@@ -90,12 +94,21 @@ impl FlashHarnessConfig {
         if !path.is_file() {
             std::fs::write(path.clone(), CONFIG_TEMPLATE)?;
         }
-        let config: Self = toml::from_str(&std::fs::read_to_string(&path)?)?;
+        let mut config: Self = toml::from_str(&std::fs::read_to_string(&path)?)?;
         if config.players.is_empty() {
             return Err(anyhow::anyhow!(
                 "No Flash Player executables have been configured (please edit {})",
                 path.display()
             ));
+        }
+        if let Some(config_dir) = path.parent() {
+            for player in &mut config.players {
+                // Keep names alone, so that they're looked up in `PATH`.
+                if player.path.components().count() > 1 {
+                    player.path = config_dir.join(&player.path);
+                }
+                player.wine_prefix = config_dir.join(&player.wine_prefix);
+            }
         }
         Ok(config)
     }

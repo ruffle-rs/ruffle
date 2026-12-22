@@ -280,6 +280,8 @@ version = 32
 path = "/path/to/flashplayerdebugger"
 ```
 
+Relative paths in it are relative to the file, and a player given by its name alone is looked up in `PATH`.
+
 Flash Player runs on a virtual display, so `Xvfb` has to be installed.
 Set `xvfb = false` for a player to use the current display instead.
 
