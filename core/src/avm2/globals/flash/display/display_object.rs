@@ -392,9 +392,9 @@ pub fn set_z<'gc>(
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     avm2_stub_setter!(activation, "flash.display.DisplayObject", "z");
-    let thisobj = this.as_object().unwrap();
+    let this = this.as_object().unwrap();
 
-    if let Some(dobj) = thisobj.as_display_object() {
+    if let Some(dobj) = this.as_display_object() {
         let z = args.get_f64(0);
         dobj.set_z(activation.context, z);
     }
