@@ -1,0 +1,1346 @@
+// defaults
+GraphicsStroke: thickness=NaN pixelHinting=false scaleMode="normal" caps="none" joints="round" miterLimit=3 fill=null
+GraphicsGradientFill: type="linear" colors=null alphas=null ratios=null matrix=null spreadMethod="pad" interpolationMethod="rgb" focalPointRatio=0
+GraphicsPath: commands=null data=null winding="evenOdd"
+GraphicsTrianglePath: vertices=null indices=null uvtData=null culling="none"
+GraphicsSolidFill: color=0 alpha=1
+GraphicsBitmapFill: bitmapData=null matrix=null repeat=true smooth=false
+GraphicsShaderFill: shader=null matrix=null
+// enumerated values
+GraphicsStroke.scaleMode = "none" through the setter
+  scaleMode="none"
+GraphicsStroke.scaleMode = "horizontal" through the setter
+  scaleMode="horizontal"
+GraphicsStroke.scaleMode = "vertical" through the setter
+  scaleMode="vertical"
+GraphicsStroke.scaleMode = "normal" through the setter
+  scaleMode="normal"
+GraphicsStroke.scaleMode = "NONE" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "None" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = " none" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "none" through the constructor
+  scaleMode="none"
+GraphicsStroke.scaleMode = "horizontal" through the constructor
+  scaleMode="horizontal"
+GraphicsStroke.scaleMode = "vertical" through the constructor
+  scaleMode="vertical"
+GraphicsStroke.scaleMode = "normal" through the constructor
+  scaleMode="normal"
+GraphicsStroke.scaleMode = "NONE" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "None" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = " none" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.scaleMode = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "none" through the setter
+  caps="none"
+GraphicsStroke.caps = "square" through the setter
+  caps="square"
+GraphicsStroke.caps = "round" through the setter
+  caps="round"
+GraphicsStroke.caps = "NONE" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "None" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = " none" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "none" through the constructor
+  caps="none"
+GraphicsStroke.caps = "square" through the constructor
+  caps="square"
+GraphicsStroke.caps = "round" through the constructor
+  caps="round"
+GraphicsStroke.caps = "NONE" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "None" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = " none" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.caps = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "miter" through the setter
+  joints="miter"
+GraphicsStroke.joints = "bevel" through the setter
+  joints="bevel"
+GraphicsStroke.joints = "round" through the setter
+  joints="round"
+GraphicsStroke.joints = "MITER" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "Miter" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = " miter" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "miter" through the constructor
+  joints="miter"
+GraphicsStroke.joints = "bevel" through the constructor
+  joints="bevel"
+GraphicsStroke.joints = "round" through the constructor
+  joints="round"
+GraphicsStroke.joints = "MITER" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "Miter" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = " miter" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsStroke.joints = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsStroke()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "linear" through the setter
+  type="linear"
+GraphicsGradientFill.type = "radial" through the setter
+  type="radial"
+GraphicsGradientFill.type = "LINEAR" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "Linear" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = " linear" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "linear" through the constructor
+  type="linear"
+GraphicsGradientFill.type = "radial" through the constructor
+  type="radial"
+GraphicsGradientFill.type = "LINEAR" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "Linear" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = " linear" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.type = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "pad" through the setter
+  spreadMethod="pad"
+GraphicsGradientFill.spreadMethod = "reflect" through the setter
+  spreadMethod="reflect"
+GraphicsGradientFill.spreadMethod = "repeat" through the setter
+  spreadMethod="repeat"
+GraphicsGradientFill.spreadMethod = "PAD" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "Pad" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = " pad" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "pad" through the constructor
+  spreadMethod="pad"
+GraphicsGradientFill.spreadMethod = "reflect" through the constructor
+  spreadMethod="reflect"
+GraphicsGradientFill.spreadMethod = "repeat" through the constructor
+  spreadMethod="repeat"
+GraphicsGradientFill.spreadMethod = "PAD" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "Pad" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = " pad" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.spreadMethod = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "rgb" through the setter
+  interpolationMethod="rgb"
+GraphicsGradientFill.interpolationMethod = "linearRGB" through the setter
+  interpolationMethod="linearRGB"
+GraphicsGradientFill.interpolationMethod = "RGB" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "Rgb" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = " rgb" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "rgb" through the constructor
+  interpolationMethod="rgb"
+GraphicsGradientFill.interpolationMethod = "linearRGB" through the constructor
+  interpolationMethod="linearRGB"
+GraphicsGradientFill.interpolationMethod = "RGB" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "Rgb" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = " rgb" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsGradientFill.interpolationMethod = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "evenOdd" through the setter
+  winding="evenOdd"
+GraphicsPath.winding = "nonZero" through the setter
+  winding="nonZero"
+GraphicsPath.winding = "EVENODD" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "EvenOdd" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = " evenOdd" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "evenOdd" through the constructor
+  winding="evenOdd"
+GraphicsPath.winding = "nonZero" through the constructor
+  winding="nonZero"
+GraphicsPath.winding = "EVENODD" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "EvenOdd" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = " evenOdd" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsPath.winding = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "none" through the setter
+  culling="none"
+GraphicsTrianglePath.culling = "positive" through the setter
+  culling="positive"
+GraphicsTrianglePath.culling = "negative" through the setter
+  culling="negative"
+GraphicsTrianglePath.culling = "NONE" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "None" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = " none" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "invalid" through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = null through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = undefined through the setter
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "none" through the constructor
+  culling="none"
+GraphicsTrianglePath.culling = "positive" through the constructor
+  culling="positive"
+GraphicsTrianglePath.culling = "negative" through the constructor
+  culling="negative"
+GraphicsTrianglePath.culling = "NONE" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "None" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = " none" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = "invalid" through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = null through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+GraphicsTrianglePath.culling = undefined through the constructor
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
+// references
+GraphicsPath: commands true, data true
+GraphicsTrianglePath: vertices true, indices true, uvtData true
+GraphicsGradientFill: colors true, alphas true, ratios true, matrix true
+GraphicsBitmapFill: bitmapData true, matrix true
+GraphicsShaderFill: shader true, matrix true
+GraphicsStroke: fill true
+GraphicsGradientFill with a Number as matrix
+  [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 5 to flash.geom.Matrix.
+	at flash.display::GraphicsGradientFill()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test()
+// GraphicsPath methods
+moveTo(1,2) with no vectors
+  commands=1 data=1,2
+moveTo(1,2) with commands only
+  commands=1,1 data=1,2
+moveTo(1,2) with data only
+  commands=1 data=9,9,1,2
+moveTo(1,2) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/moveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+moveTo(1,2) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/moveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,1 data=0,0
+lineTo(1,2) with no vectors
+  commands=2 data=1,2
+lineTo(1,2) with commands only
+  commands=1,2 data=1,2
+lineTo(1,2) with data only
+  commands=2 data=9,9,1,2
+lineTo(1,2) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/lineTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+lineTo(1,2) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/lineTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,2 data=0,0
+curveTo(1,2,3,4) with no vectors
+  commands=3 data=1,2,3,4
+curveTo(1,2,3,4) with commands only
+  commands=1,3 data=1,2,3,4
+curveTo(1,2,3,4) with data only
+  commands=3 data=9,9,1,2,3,4
+curveTo(1,2,3,4) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/curveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+curveTo(1,2,3,4) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/curveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,3 data=0,0
+cubicCurveTo(1,2,3,4,5,6) with no vectors
+  commands=6 data=1,2,3,4,5,6
+cubicCurveTo(1,2,3,4,5,6) with commands only
+  commands=1,6 data=1,2,3,4,5,6
+cubicCurveTo(1,2,3,4,5,6) with data only
+  commands=6 data=9,9,1,2,3,4,5,6
+cubicCurveTo(1,2,3,4,5,6) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/cubicCurveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+cubicCurveTo(1,2,3,4,5,6) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/cubicCurveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,6 data=0,0
+wideMoveTo(1,2) with no vectors
+  commands=4 data=0,0,1,2
+wideMoveTo(1,2) with commands only
+  commands=1,4 data=0,0,1,2
+wideMoveTo(1,2) with data only
+  commands=4 data=9,9,0,0,1,2
+wideMoveTo(1,2) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/wideMoveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+wideMoveTo(1,2) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/wideMoveTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,4 data=0,0
+wideLineTo(1,2) with no vectors
+  commands=5 data=0,0,1,2
+wideLineTo(1,2) with commands only
+  commands=1,5 data=0,0,1,2
+wideLineTo(1,2) with data only
+  commands=5 data=9,9,0,0,1,2
+wideLineTo(1,2) with fixed commands
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$int/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/wideLineTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=0 data=9,9
+wideLineTo(1,2) with fixed data
+  [class RangeError]
+  RangeError: Error #1126: Cannot change the length of a fixed Vector.
+	at Vector$double/http://adobe.com/AS3/2006/builtin::push()
+	at flash.display::GraphicsPath/wideLineTo()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/callPathMethod()
+	at Test()
+  commands=1,5 data=0,0
+vectors passed to the constructor after lineTo: commands=2 data=7,8
+child cubicCurveTo: commands=6 data=1,2,3,4,5,6
