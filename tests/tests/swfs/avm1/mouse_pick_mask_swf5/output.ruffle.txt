@@ -1,0 +1,21 @@
+Shape as a mask, inside it on the masked button
+  _droptarget is /shape/instance2
+  the masked button got the press
+Shape as a mask, outside it on the masked button
+  _droptarget is /shape/instance1
+  the button below got the press
+Clip as a mask, inside it on the masked button
+  _droptarget is /clip/instance4
+  the masked button got the press
+Button as a mask, inside it on the masked button
+  _droptarget is /button/instance7
+  the masked button got the press
+Clip as a mask with a shape masking a button in it, on both masked buttons
+  _droptarget is /inner/instance10
+  the masked button got the press
+Shape as a mask, inside it on the masked clip
+  _droptarget is /shapes/masked
+  the button below got the press
+Clip as a mask, inside it on the masked clip
+  _droptarget is /clips/masked
+  the button below got the press

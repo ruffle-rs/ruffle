@@ -1,0 +1,14 @@
+Mask clip with a mask in it, on content that the inner mask shows: the masked clip got the press
+Mask clip with a mask in it, on content that the inner mask hides: the masked clip got the press
+Mask clip with a mask in it, on the inner mask only: the clip below got the press
+Mask clip with a mask in it, on neither: the clip below got the press
+setMask with a clip that has a mask in it, on content that the inner mask shows: the masked clip got the press
+setMask with a clip that has a mask in it, on content that the inner mask hides: the masked clip got the press
+setMask with a clip that has a mask in it, on the inner mask only: the clip below got the press
+setMask with a clip that has a mask in it, on neither: the clip below got the press
+Mask clip with only a text field, on the field: the masked clip got the press
+Clip whose hitArea is a mask, on the mask: the clip with the hitArea got the press
+Clip whose hitArea is a mask, on the clip: the clip below got the press
+Mask with a handler whose hitArea is another clip, on the mask: the clip below got the press
+Mask with a handler whose hitArea is another clip, on that clip: the clip below got the press
+Clip with a handler and a mask in it, on content that the mask hides: the clip with the handler got the press
