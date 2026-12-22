@@ -1,0 +1,7 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+class = "Test"
+scripts = ["Test.as", "MyBitmapData.as"]
+swf_version = 10

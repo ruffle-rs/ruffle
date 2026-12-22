@@ -1,0 +1,212 @@
+// opaque: channel values
+ff000000: ff000000=00000000 ff010101=ffffffff ff7f7f7f=ff818181 ff808080=ff808080 ffffffff=ff010101
+ff010101: ff000000=ff010101 ff010101=00000000 ff7f7f7f=ff828282 ff808080=ff818181 ffffffff=ff020202
+ff7f7f7f: ff000000=ff7f7f7f ff010101=ff7e7e7e ff7f7f7f=00000000 ff808080=ffffffff ffffffff=ff808080
+ff808080: ff000000=ff808080 ff010101=ff7f7f7f ff7f7f7f=ff010101 ff808080=00000000 ffffffff=ff818181
+ffffffff: ff000000=ffffffff ff010101=fffefefe ff7f7f7f=ff808080 ff808080=ff7f7f7f ffffffff=00000000
+// opaque: one channel differs
+ff102030: ff102030=00000000 ff112030=ffff0000 ff102130=ff00ff00 ff102031=ff0000ff ff0f2030=ff010000 ffff2030=ff110000
+ff112030: ff102030=ff010000 ff112030=00000000 ff102130=ff01ff00 ff102031=ff0100ff ff0f2030=ff020000 ffff2030=ff120000
+ff102130: ff102030=ff000100 ff112030=ffff0100 ff102130=00000000 ff102031=ff0001ff ff0f2030=ff010100 ffff2030=ff110100
+ff102031: ff102030=ff000001 ff112030=ffff0001 ff102130=ff00ff01 ff102031=00000000 ff0f2030=ff010001 ffff2030=ff110001
+ff0f2030: ff102030=ffff0000 ff112030=fffe0000 ff102130=ffffff00 ff102031=ffff00ff ff0f2030=00000000 ffff2030=ff100000
+ffff2030: ff102030=ffef0000 ff112030=ffee0000 ff102130=ffefff00 ff102031=ffef00ff ff0f2030=fff00000 ffff2030=00000000
+// transparent: alpha, same color
+00000000: 00000000=00000000 01ff0000=ff010000 7f804020=ff80c0e0 807f4020=ff81c0e0 fe7f4020=ff81c0e0 ff804020=ff80c0e0
+01ff0000: 00000000=ffff0000 01ff0000=00000000 7f804020=ff7fc0e0 807f4020=ff80c0e0 fe7f4020=ff80c0e0 ff804020=ff7fc0e0
+7f804020: 00000000=ff804020 01ff0000=ff814020 7f804020=00000000 807f4020=ff010000 fe7f4020=ff010000 ff804020=80ffffff
+807f4020: 00000000=ff7f4020 01ff0000=ff804020 7f804020=ffff0000 807f4020=00000000 fe7f4020=82ffffff ff804020=ffff0000
+fe7f4020: 00000000=ff7f4020 01ff0000=ff804020 7f804020=ffff0000 807f4020=7effffff fe7f4020=00000000 ff804020=ffff0000
+ff804020: 00000000=ff804020 01ff0000=ff814020 7f804020=80ffffff 807f4020=ff010000 fe7f4020=ff010000 ff804020=00000000
+// transparent: alpha x color
+ff804020: ff804020=00000000 ff814020=ffff0000 ff7f4020=ff010000 80814020=ffff0000 407f4020=ff010000 01ff0000=ff814020 00000000=ff804020 00000000=ff804020
+807f4020: ff804020=ffff0000 ff814020=fffe0000 ff7f4020=81ffffff 80814020=fffe0000 407f4020=40ffffff 01ff0000=ff804020 00000000=ff7f4020 00000000=ff7f4020
+01ff0000: ff804020=ff7fc0e0 ff814020=ff7ec0e0 ff7f4020=ff80c0e0 80814020=ff7ec0e0 407f4020=ff80c0e0 01ff0000=00000000 00000000=ffff0000 00000000=ffff0000
+00000000: ff804020=ff80c0e0 ff814020=ff7fc0e0 ff7f4020=ff81c0e0 80814020=ff7fc0e0 407f4020=ff81c0e0 01ff0000=ff010000 00000000=00000000 00000000=00000000
+// transparency of this x other
+this transparent false, other transparent false
+ff804020: ff804020=00000000 ff814020=ffff0000 ff804020=00000000 ff000000=ff804020
+ff804020: ff804020=00000000 ff814020=ffff0000 ff804020=00000000 ff000000=ff804020
+ff000000: ff804020=ff80c0e0 ff814020=ff7fc0e0 ff804020=ff80c0e0 ff000000=00000000
+this transparent false, other transparent true
+ff804020: ff804020=00000000 ff814020=ffff0000 807f4020=ff010000 00000000=ff804020
+ff804020: ff804020=00000000 ff814020=ffff0000 807f4020=ff010000 00000000=ff804020
+ff000000: ff804020=ff80c0e0 ff814020=ff7fc0e0 807f4020=ff81c0e0 00000000=ffffffff
+this transparent true, other transparent false
+ff804020: ff804020=00000000 ff814020=ffff0000 ff804020=00000000 ff000000=ff804020
+807f4020: ff804020=ffff0000 ff814020=fffe0000 ff804020=ffff0000 ff000000=ff7f4020
+00000000: ff804020=ff80c0e0 ff814020=ff7fc0e0 ff804020=ff80c0e0 ff000000=01ffffff
+this transparent true, other transparent true
+ff804020: ff804020=00000000 ff814020=ffff0000 807f4020=ff010000 00000000=ff804020
+807f4020: ff804020=ffff0000 ff814020=fffe0000 807f4020=00000000 00000000=ff7f4020
+00000000: ff804020=ff80c0e0 ff814020=ff7fc0e0 807f4020=ff81c0e0 00000000=00000000
+// result
+class [class BitmapData], 2x1, transparent true, same object false
+pixels 00000000 ffeeccaa
+reversed ff123456
+self 0
+clone 0
+subclass 0 0
+subclass [class BitmapData] [class BitmapData]
+// sizes and invalid bitmaps
+valid 2x2 this, valid 2x2 other: BitmapData
+valid 2x2 this, disposed 2x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, null 2x2 other:
+  [class TypeError]
+  TypeError: Error #2007: Parameter otherBitmapData must be non-null.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, valid 2x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, disposed 2x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, null 2x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, valid 3x2 other: -3
+valid 2x2 this, disposed 3x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, null 3x2 other:
+  [class TypeError]
+  TypeError: Error #2007: Parameter otherBitmapData must be non-null.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, valid 3x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, disposed 3x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, null 3x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, valid 2x3 other: -4
+valid 2x2 this, disposed 2x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, null 2x3 other:
+  [class TypeError]
+  TypeError: Error #2007: Parameter otherBitmapData must be non-null.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, valid 2x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, disposed 2x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, null 2x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, valid 3x3 other: -3
+valid 2x2 this, disposed 3x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, null 3x3 other:
+  [class TypeError]
+  TypeError: Error #2007: Parameter otherBitmapData must be non-null.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, valid 3x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, disposed 3x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, null 3x3 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, valid 1x1 other: -3
+valid 2x2 this, disposed 1x1 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+valid 2x2 this, null 1x1 other:
+  [class TypeError]
+  TypeError: Error #2007: Parameter otherBitmapData must be non-null.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, valid 1x1 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, disposed 1x1 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, null 1x1 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
+disposed 2x2 this, this 2x2 other:
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/compare()
+	at Test$/run()
+	at Test()
