@@ -1,0 +1,6 @@
+root cubicCurveTo: [class ReferenceError]
+ReferenceError: Error #1069: Property cubicCurveTo not found on flash.display.GraphicsPath and there is no default value.
+	at Test()
+child cubicCurveTo: [class ReferenceError]
+ReferenceError: Error #1069: Property cubicCurveTo not found on flash.display.GraphicsPath and there is no default value.
+	at Child()
