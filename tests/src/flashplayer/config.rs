@@ -1,3 +1,4 @@
+use ruffle_core::EmulatedPlatform;
 use serde::Deserialize;
 use std::path::PathBuf;
 
@@ -11,14 +12,31 @@ pub struct FlashPlayerDefinition {
     #[serde(default = "default_xvfb")]
     pub xvfb: bool,
 
-    /// Whether to run the player using Wine, for Windows executables.
-    /// Only used on Linux.
+    /// Whether to run the player using Wine, for Windows executables, which
+    /// makes it a player for Windows. Running players using Wine is only
+    /// supported on Linux.
     #[serde(default)]
     pub wine: bool,
 
     /// The Wine prefix to run the player in, when using Wine.
     #[serde(default = "default_wine_prefix")]
     pub wine_prefix: PathBuf,
+}
+
+impl FlashPlayerDefinition {
+    /// The platform the player is for, which follows from how it runs.
+    pub fn platform(&self) -> EmulatedPlatform {
+        if self.wine {
+            EmulatedPlatform::Windows
+        } else {
+            cfg_select! {
+                target_os = "windows" => { EmulatedPlatform::Windows }
+                target_os = "macos" => { EmulatedPlatform::Macos }
+                // Other systems can only run Flash Player for Linux.
+                _ => { EmulatedPlatform::Linux }
+            }
+        }
+    }
 }
 
 fn default_xvfb() -> bool {
@@ -82,7 +100,14 @@ impl FlashHarnessConfig {
         Ok(config)
     }
 
-    pub fn get_player(&self, version: u8) -> Option<&FlashPlayerDefinition> {
-        self.players.iter().find(|player| player.version == version)
+    /// Returns the first player with the given version, and platform if given.
+    pub fn get_player(
+        &self,
+        version: u8,
+        platform: Option<EmulatedPlatform>,
+    ) -> Option<&FlashPlayerDefinition> {
+        self.players.iter().find(|player| {
+            player.version == version && platform.is_none_or(|p| player.platform() == p)
+        })
     }
 }

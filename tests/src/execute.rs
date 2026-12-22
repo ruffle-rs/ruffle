@@ -63,16 +63,21 @@ pub fn main_execute(options: ExecuteOptions) {
             .version()
             .unwrap_or(DEFAULT_PLAYER_VERSION);
 
-        let Some(definition) = config.get_player(version) else {
+        let platform = test.options.player_options.platform();
+        let Some(definition) = config.get_player(version, platform) else {
+            let player = match platform {
+                Some(platform) => format!("{version} for {platform:?}"),
+                None => version.to_string(),
+            };
             if options.skip_no_player {
                 eprintln!(
-                    "Skipping '{}' because it requires player {version}, which was not found",
+                    "Skipping '{}' because it requires player {player}, which was not found",
                     test.name
                 );
                 continue;
             } else {
                 panic!(
-                    "Could not find a Flash Player debug executable for version {version} in .flash_players.toml"
+                    "Could not find a Flash Player debug executable for version {player} in .flash_players.toml"
                 )
             }
         };
