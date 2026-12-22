@@ -43,6 +43,7 @@ impl<'a> FlashPlayer<'a> {
             }
             if start.elapsed() > max_duration || last_activity.elapsed() > max_idle {
                 child.kill().unwrap();
+                child.wait().unwrap();
                 break;
             }
         }
