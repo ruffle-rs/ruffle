@@ -779,7 +779,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
             &bitmap.data()[(region.y_min * texture.texture.width() * 4) as usize
                 ..(region.y_max * texture.texture.width() * 4) as usize],
             wgpu::TexelCopyBufferLayout {
-                offset: (region.x_min * 4) as wgpu::BufferAddress,
+                offset: wgpu::BufferAddress::from(region.x_min * 4),
                 bytes_per_row: Some(4 * texture.texture.width()),
                 rows_per_image: None,
             },

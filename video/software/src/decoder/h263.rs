@@ -112,8 +112,8 @@ impl VideoDecoder for H263Decoder {
         }
 
         callback(DecodedFrame::new(
-            width as u32,
-            height as u32,
+            u32::from(width),
+            u32::from(height),
             BitmapFormat::Yuv420p,
             data.as_slice(),
         ));

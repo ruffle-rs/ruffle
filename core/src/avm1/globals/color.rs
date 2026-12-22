@@ -73,9 +73,9 @@ fn get_rgb<'gc>(
     if let Some(target) = target(activation, this)? {
         let base = target.base();
         let color_transform = base.color_transform();
-        let r = ((color_transform.r_add) as i32) << 16;
-        let g = ((color_transform.g_add) as i32) << 8;
-        let b = (color_transform.b_add) as i32;
+        let r = i32::from(color_transform.r_add) << 16;
+        let g = i32::from(color_transform.g_add) << 8;
+        let b = i32::from(color_transform.b_add);
         Ok((r | g | b).into())
     } else {
         Ok(Value::Undefined)

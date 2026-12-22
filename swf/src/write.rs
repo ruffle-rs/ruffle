@@ -547,7 +547,7 @@ impl<W: Write> Writer<W> {
                     self.write_i16(zone.width)?;
                     self.write_i16(zone.bottom)?;
                     self.write_i16(zone.height)?;
-                    self.write_u8(((zone.has_y as u8) << 1) | zone.has_x as u8)?;
+                    self.write_u8((u8::from(zone.has_y) << 1) | u8::from(zone.has_x))?;
                 }
             }
 
@@ -781,7 +781,7 @@ impl<W: Write> Writer<W> {
 
             Tag::FileAttributes(attributes) => {
                 self.write_tag_header(TagCode::FileAttributes, 4)?;
-                self.write_u32(attributes.bits() as u32)?;
+                self.write_u32(u32::from(attributes.bits()))?;
             }
 
             Tag::FrameLabel(FrameLabel { label, is_anchor }) => {

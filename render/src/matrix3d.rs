@@ -73,8 +73,8 @@ impl Matrix3D {
             b: self.raw_data[1],
             c: self.raw_data[4],
             d: self.raw_data[5],
-            tx: Twips::from_pixels(self.raw_data[12] as f64),
-            ty: Twips::from_pixels(self.raw_data[13] as f64),
+            tx: Twips::from_pixels(f64::from(self.raw_data[12])),
+            ty: Twips::from_pixels(f64::from(self.raw_data[13])),
         }
     }
 

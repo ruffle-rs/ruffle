@@ -238,7 +238,7 @@ impl<'gc> ArrayIter<'gc> {
             } else if let Some(storage) = array_object.as_vector_storage() {
                 // Special case for Vector- it throws an error if trying to access
                 // an element that was removed
-                return Err(make_error_1125(activation, i as f64, storage.length()));
+                return Err(make_error_1125(activation, f64::from(i), storage.length()));
             } else {
                 // Fallback to a slower full property lookup on the object
                 let array_object = Value::from(array_object);
@@ -274,7 +274,7 @@ impl<'gc> ArrayIter<'gc> {
             let val = if let Some(storage) = self.array_object.as_vector_storage() {
                 // Special case for Vector- it throws an error if trying to access
                 // an element that was removed
-                val.ok_or_else(|| make_error_1125(activation, i as f64, storage.length()))?
+                val.ok_or_else(|| make_error_1125(activation, f64::from(i), storage.length()))?
             } else {
                 val.unwrap_or(Value::Undefined)
             };

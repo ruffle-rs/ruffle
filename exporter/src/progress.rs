@@ -12,7 +12,7 @@ impl ExporterProgress {
     pub fn new(opt: &Opt, files_count: u64) -> Self {
         let progress = if !opt.silent {
             let progress = match opt.frames {
-                FrameSelection::Count(n) => ProgressBar::new(files_count * (n.get() as u64)),
+                FrameSelection::Count(n) => ProgressBar::new(files_count * u64::from(n.get())),
                 _ => ProgressBar::new_spinner(), // TODO Once we figure out a way to get framecount before calling take_screenshot, then this can be changed back to a progress bar when using --frames all
             };
             progress.set_style(

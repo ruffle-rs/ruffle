@@ -1144,7 +1144,7 @@ bitflags! {
 impl ButtonActionCondition {
     #[inline]
     pub fn from_key_code(key_code: u8) -> Self {
-        Self::from_bits_retain((key_code as u16) << 9)
+        Self::from_bits_retain(u16::from(key_code) << 9)
     }
 
     /// Checks if the given test condition matches any of the conditions defined in self

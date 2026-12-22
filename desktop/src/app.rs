@@ -267,7 +267,7 @@ impl MainWindow {
         let height_offset = if self.gui.window().fullscreen().is_some() || self.no_gui {
             0.0
         } else {
-            MENU_HEIGHT as f64
+            f64::from(MENU_HEIGHT)
         };
 
         // To prevent issues like waiting on resize indefinitely (#11364) or desyncing the window state on Windows,

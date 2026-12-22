@@ -303,7 +303,7 @@ pub fn get_frames_loaded<'gc>(
         .as_display_object()
         .and_then(|dobj| dobj.as_movie_clip())
     {
-        return Ok(mc.frames_loaded().min(mc.header_frames() as i32).into());
+        return Ok(mc.frames_loaded().min(i32::from(mc.header_frames())).into());
     }
 
     Ok(Value::Undefined)
@@ -396,16 +396,18 @@ pub fn goto_frame<'gc>(
     scene_str: Option<AvmString<'gc>>,
     stop_or_play: StopOrPlay,
 ) -> Result<(), Error<'gc>> {
-    let scene = match scene_str {
-        None => mc
-            .current_scene()
-            .and_then(|scene| mc.scene_label_to_number(&scene.name))
-            .map(|v| v.saturating_sub(1)),
-        Some(label) => mc
-            .scene_label_to_number(&label)
-            .map(|v| v.saturating_sub(1)),
-    }
-    .unwrap_or(0) as i32;
+    let scene = i32::from(
+        match scene_str {
+            None => mc
+                .current_scene()
+                .and_then(|scene| mc.scene_label_to_number(&scene.name))
+                .map(|v| v.saturating_sub(1)),
+            Some(label) => mc
+                .scene_label_to_number(&label)
+                .map(|v| v.saturating_sub(1)),
+        }
+        .unwrap_or(0),
+    );
 
     let frame = match frame_or_label.normalize() {
         Value::Integer(i) => i + scene,
@@ -434,7 +436,7 @@ pub fn goto_frame<'gc>(
 
                 if activation.caller_movie_or_root().version() >= 11 {
                     if let Some(frame) = frame {
-                        frame as i32
+                        i32::from(frame)
                     } else {
                         return Err(make_error_2109(
                             activation,
@@ -445,7 +447,7 @@ pub fn goto_frame<'gc>(
                         ));
                     }
                 } else {
-                    frame.unwrap_or(0) as i32 // Old swf versions silently jump to frame 1 for invalid labels.
+                    i32::from(frame.unwrap_or(0)) // Old swf versions silently jump to frame 1 for invalid labels.
                 }
             }
         }

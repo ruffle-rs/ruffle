@@ -721,7 +721,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let char_code = self.context.avm1.pop().coerce_to_u16(self)?;
         let result = match char_code {
             0 => WString::default(),
-            c if self.swf_version() < 6 || char::try_from(c as u32).is_ok() => {
+            c if self.swf_version() < 6 || char::try_from(u32::from(c)).is_ok() => {
                 WString::from_unit(c)
             }
             _ => WString::from_unit(char::REPLACEMENT_CHARACTER as u16),
@@ -844,7 +844,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         };
 
         if let Some((clip, frame)) = call_frame {
-            if frame <= u16::MAX as u32 {
+            if frame <= u32::from(u16::MAX) {
                 for action in clip.actions_on_frame(frame as u16) {
                     let _ = self.run_child_frame_for_action("[Frame Call]", clip.into(), action)?;
                 }
@@ -2404,7 +2404,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         } else {
             self.target_clip()
                 .and_then(|dobj| dobj.as_movie_clip())
-                .map(|mc| mc.frames_loaded() >= min(frame_num, mc.header_frames()) as i32)
+                .map(|mc| mc.frames_loaded() >= i32::from(min(frame_num, mc.header_frames())))
                 .unwrap_or(true)
         };
 
@@ -2448,7 +2448,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             self.target_clip()
                 .and_then(|dobj| dobj.as_movie_clip())
                 .map(|mc| {
-                    mc.frames_loaded() + 1 >= min(frame_num as u16, mc.header_frames()) as i32
+                    mc.frames_loaded() + 1 >= i32::from(min(frame_num as u16, mc.header_frames()))
                 })
                 .unwrap_or(true)
         };

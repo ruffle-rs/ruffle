@@ -806,10 +806,10 @@ impl WebGlRenderBackend {
             self.gl.clear_color(0.0, 0.0, 0.0, 0.0);
         } else {
             self.gl.clear_color(
-                clear.r as f32 / 255.0,
-                clear.g as f32 / 255.0,
-                clear.b as f32 / 255.0,
-                clear.a as f32 / 255.0,
+                f32::from(clear.r) / 255.0,
+                f32::from(clear.g) / 255.0,
+                f32::from(clear.b) / 255.0,
+                f32::from(clear.a) / 255.0,
             );
         }
         self.gl.stencil_mask(0xff);
@@ -935,10 +935,10 @@ impl WebGlRenderBackend {
         ];
 
         let mult_color = [
-            color.r as f32 * 255.0,
-            color.g as f32 * 255.0,
-            color.b as f32 * 255.0,
-            color.a as f32 * 255.0,
+            f32::from(color.r) * 255.0,
+            f32::from(color.g) * 255.0,
+            f32::from(color.b) * 255.0,
+            f32::from(color.a) * 255.0,
         ];
         let add_color = [0.0; 4];
 
@@ -1462,7 +1462,7 @@ impl CommandHandler for WebGlRenderBackend {
                     program.uniform1i(
                         &self.gl,
                         ShaderUniform::GradientInterpolation,
-                        (gradient.interpolation == swf::GradientInterpolation::LinearRgb) as i32,
+                        i32::from(gradient.interpolation == swf::GradientInterpolation::LinearRgb),
                     );
                 }
                 DrawType::Bitmap(bitmap) => {

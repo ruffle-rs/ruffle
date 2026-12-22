@@ -1251,12 +1251,12 @@ impl TriangleCulling {
     #[inline]
     fn cull(self, points: [Point<Twips>; 3]) -> bool {
         fn triangle_orientation([a, b, c]: [Point<Twips>; 3]) -> i64 {
-            let ax = a.x.get() as i64;
-            let ay = a.y.get() as i64;
-            let bx = b.x.get() as i64;
-            let by = b.y.get() as i64;
-            let cx = c.x.get() as i64;
-            let cy = c.y.get() as i64;
+            let ax = i64::from(a.x.get());
+            let ay = i64::from(a.y.get());
+            let bx = i64::from(b.x.get());
+            let by = i64::from(b.y.get());
+            let cx = i64::from(c.x.get());
+            let cy = i64::from(c.y.get());
             (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
         }
 

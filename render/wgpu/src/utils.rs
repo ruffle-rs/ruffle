@@ -111,7 +111,7 @@ impl BufferDimensions {
     }
 
     pub fn size(&self) -> u64 {
-        self.padded_bytes_per_row as u64 * self.height as u64
+        u64::from(self.padded_bytes_per_row) * self.height as u64
     }
 }
 

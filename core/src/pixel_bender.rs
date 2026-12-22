@@ -154,7 +154,7 @@ impl PixelBenderTypeExt for PixelBenderType {
         // Flash appears to use a uint/int if the float has no fractional part
         let cv = |f: f32| -> Value<'gc> {
             if f.fract() == 0.0 {
-                f64_to_wrapping_i32(f as f64).into()
+                f64_to_wrapping_i32(f64::from(f)).into()
             } else {
                 f.into()
             }

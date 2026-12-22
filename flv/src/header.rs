@@ -47,7 +47,7 @@ impl Header {
 
         match ret {
             Ok(ret) => {
-                reader.seek(SeekFrom::Start(ret.data_offset as u64))?;
+                reader.seek(SeekFrom::Start(u64::from(ret.data_offset)))?;
                 Ok(ret)
             }
             Err(e) => {

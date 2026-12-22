@@ -142,8 +142,8 @@ impl Matrix {
             width / 1638.4,
             height / 1638.4,
             rotation,
-            translate_x + Twips::from_pixels((width / 2.0) as f64),
-            translate_y + Twips::from_pixels((height / 2.0) as f64),
+            translate_x + Twips::from_pixels(f64::from(width / 2.0)),
+            translate_y + Twips::from_pixels(f64::from(height / 2.0)),
         )
     }
 

@@ -797,7 +797,7 @@ impl<'a> NagaBuilder<'a> {
 
     fn emit_const_register_load(&mut self, index: u16) -> Handle<Expression> {
         let const_value_expr = self.module.global_expressions.append(
-            Expression::Literal(Literal::U32(index as u32)),
+            Expression::Literal(Literal::U32(u32::from(index))),
             Span::UNDEFINED,
         );
         let index_const = self.module.constants.append(
@@ -965,7 +965,7 @@ impl<'a> NagaBuilder<'a> {
                         } else {
                             self.evaluate_expr(Expression::AccessIndex {
                                 base: base_index,
-                                index: source.index_select as u32,
+                                index: u32::from(source.index_select),
                             })
                         };
 
@@ -977,7 +977,7 @@ impl<'a> NagaBuilder<'a> {
                         });
 
                         let const_indirect_offset = self.module.global_expressions.append(
-                            Expression::Literal(Literal::U32(source.indirect_offset as u32)),
+                            Expression::Literal(Literal::U32(u32::from(source.indirect_offset))),
                             Span::UNDEFINED,
                         );
 
@@ -1216,7 +1216,7 @@ impl<'a> NagaBuilder<'a> {
                 for i in 0..num_rows {
                     let modified_source_field = match source2.direct_mode {
                         DirectMode::Direct => SourceField {
-                            reg_num: source2.reg_num + (i as u16),
+                            reg_num: source2.reg_num + u16::from(i),
                             ..source2.clone()
                         },
                         DirectMode::Indirect => SourceField {

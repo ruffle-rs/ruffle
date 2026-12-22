@@ -295,27 +295,30 @@ impl CommonGradient {
                     // We are after the last record
                     1.0
                 } else {
-                    (t as f32 - last_record.ratio as f32)
-                        / (next_record.ratio as f32 - last_record.ratio as f32)
+                    (t as f32 - f32::from(last_record.ratio))
+                        / (f32::from(next_record.ratio) - f32::from(last_record.ratio))
                 };
 
                 colors[t * 4] = lerp(
-                    convert(last_record.color.r as f32),
-                    convert(next_record.color.r as f32),
+                    convert(f32::from(last_record.color.r)),
+                    convert(f32::from(next_record.color.r)),
                     a,
                 ) as u8;
                 colors[(t * 4) + 1] = lerp(
-                    convert(last_record.color.g as f32),
-                    convert(next_record.color.g as f32),
+                    convert(f32::from(last_record.color.g)),
+                    convert(f32::from(next_record.color.g)),
                     a,
                 ) as u8;
                 colors[(t * 4) + 2] = lerp(
-                    convert(last_record.color.b as f32),
-                    convert(next_record.color.b as f32),
+                    convert(f32::from(last_record.color.b)),
+                    convert(f32::from(next_record.color.b)),
                     a,
                 ) as u8;
-                colors[(t * 4) + 3] =
-                    lerp(last_record.color.a as f32, next_record.color.a as f32, a) as u8;
+                colors[(t * 4) + 3] = lerp(
+                    f32::from(last_record.color.a),
+                    f32::from(next_record.color.a),
+                    a,
+                ) as u8;
             }
 
             colors

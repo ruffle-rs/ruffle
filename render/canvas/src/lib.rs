@@ -620,14 +620,14 @@ impl CommandHandler for WebCanvasRenderBackend {
                 .context
                 .draw_image_with_html_canvas_element_and_sw_and_sh_and_dx_and_dy_and_dw_and_dh(
                     bitmap_canvas,
-                    region.x_min as f64,
-                    region.y_min as f64,
-                    region.width() as f64,
-                    region.height() as f64,
+                    f64::from(region.x_min),
+                    f64::from(region.y_min),
+                    f64::from(region.width()),
+                    f64::from(region.height()),
                     0.0,
                     0.0,
-                    region.width() as f64,
-                    region.height() as f64,
+                    f64::from(region.width()),
+                    f64::from(region.height()),
                 );
         }
 
@@ -1081,7 +1081,7 @@ fn swf_shape_to_canvas_commands(
                     stroke_style,
                     line_cap: line_cap.to_string(),
                     line_join: line_join.to_string(),
-                    miter_limit: miter_limit as f64 / 20.0,
+                    miter_limit: f64::from(miter_limit) / 20.0,
                     scale_mode: match (style.allow_scale_x(), style.allow_scale_y()) {
                         (false, false) => LineScaleMode::None,
                         (true, false) => LineScaleMode::Horizontal,

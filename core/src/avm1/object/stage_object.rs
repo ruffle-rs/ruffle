@@ -501,7 +501,7 @@ fn frames_loaded<'gc>(
     this: DisplayObject<'gc>,
 ) -> Value<'gc> {
     if let Some(mc) = this.as_movie_clip() {
-        return mc.frames_loaded().min(mc.header_frames() as i32).into();
+        return mc.frames_loaded().min(i32::from(mc.header_frames())).into();
     }
     Value::Undefined
 }

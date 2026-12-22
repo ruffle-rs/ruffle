@@ -38,7 +38,7 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
     let mut unit_indices = src.iter().enumerate().peekable();
     while let Some((i, ch)) = unit_indices.next() {
         if let Some(start) = entity_start {
-            if ch == b';' as u16 {
+            if ch == u16::from(b';') {
                 let s = &src[start + 1..i];
                 if s.eq_ignore_case(WStr::from_units(b"amp")) {
                     result_str.push_byte(b'&');
@@ -52,9 +52,9 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
                     result_str.push_byte(b'\'');
                 } else if s.eq_ignore_case(WStr::from_units(b"nbsp")) {
                     result_str.push_byte(b'\xA0');
-                } else if s.len() >= 2 && s.at(0) == b'#' as u16 {
+                } else if s.len() >= 2 && s.at(0) == u16::from(b'#') {
                     // Number entity: &#nnnn; or &#xhhhh;
-                    let (radix, start_index) = if s.at(1) == b'x' as u16 {
+                    let (radix, start_index) = if s.at(1) == u16::from(b'x') {
                         (16, 2)
                     } else {
                         (10, 1)
@@ -69,13 +69,13 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
                         .find(if radix == 16 {
                             |c| !swf_is_ascii_hexdigit(c)
                         } else {
-                            |c| c < b'0' as u16 || c > b'9' as u16
+                            |c| c < u16::from(b'0') || c > u16::from(b'9')
                         })
                         .unwrap_or(numeral_segment.len())
                         + numeral_start_index;
                     let digits = &numeric_parse_start[..end]; // using numeric_parse_start to include any potential sign
                     if let Ok(n) = Wrapping::<u16>::from_wstr_radix(digits, radix) {
-                        if let Some(c) = std::char::from_u32(n.0 as u32) {
+                        if let Some(c) = std::char::from_u32(u32::from(n.0)) {
                             result_str.push_char(c);
                         }
                     } else {
@@ -96,11 +96,11 @@ fn process_html_entity(src: &WStr) -> Option<WString> {
                 }
 
                 entity_start = None;
-            } else if ch == b'&' as u16 {
+            } else if ch == u16::from(b'&') {
                 result_str.push_str(&src[start..i]);
                 entity_start = Some(i);
             }
-        } else if ch == b'&' as u16 {
+        } else if ch == u16::from(b'&') {
             entity_start = Some(i);
         } else {
             result_str.push(ch);

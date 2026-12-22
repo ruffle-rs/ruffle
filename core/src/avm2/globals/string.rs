@@ -206,7 +206,7 @@ pub fn locale_compare<'gc>(
     let other = other_value.coerce_to_string(activation)?;
 
     for (tc, oc) in this.iter().zip(other.iter()) {
-        let res = (tc as i32) - (oc as i32);
+        let res = i32::from(tc) - i32::from(oc);
         if res != 0 {
             return Ok(Value::Integer(res));
         }
@@ -477,7 +477,7 @@ pub fn substr<'gc>(
     let len = if len.is_nan() {
         0.0
     } else {
-        len.min(0x7fffffff as f64)
+        len.min(f64::from(0x7fffffff))
     };
 
     let len = if len < 0. {
