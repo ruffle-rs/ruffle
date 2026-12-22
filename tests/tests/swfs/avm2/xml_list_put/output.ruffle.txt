@@ -1,0 +1,2668 @@
+// list[index] = value
+x.item[0] = string
+  list: 2 [element <item>s</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = element
+  list: 2 [element <new n="3">N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = element with parent
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = text node
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = comment
+  list: 2 [comment <!--C-->, element <item b="2">B</item>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = empty list
+  list: 1 [element <item b="2">B</item>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = list of 1
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = list of 2
+  list: 3 [element <n1/>, element <n2/>, element <item b="2">B</item>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = list of 1 text
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = list of 1 attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[length] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>s</item><!--c--><?pi d?><other/></root>
+x.item[length] = element
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new n="3">N</new><!--c--><?pi d?><other/></root>
+x.item[length] = element with parent
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><!--c--><?pi d?><other/></root>
+x.item[length] = text node
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>T<!--c--><?pi d?><other/></root>
+x.item[length] = attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>V<!--c--><?pi d?><other/></root>
+x.item[length] = comment
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--C--><!--c--><?pi d?><other/></root>
+x.item[length] = empty list
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[length] = list of 1
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><!--c--><?pi d?><other/></root>
+x.item[length] = list of 2
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><n1/><n2/><!--c--><?pi d?><other/></root>
+x.item[length] = list of 1 text
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>T</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>T</item><!--c--><?pi d?><other/></root>
+x.item[length] = list of 1 attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><n>V</n><!--c--><?pi d?><other/></root>
+x.missing[0] = string
+  list: 1 [element <missing>s</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>s</missing></root>
+x.missing[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.missing[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.missing[0] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.missing[0] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.missing[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.missing[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.missing[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.missing[0] = list of 1 text
+  list: 1 [element <missing>T</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>T</missing></root>
+x.missing[0] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.missing[length] = string
+  list: 1 [element <missing>s</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>s</missing></root>
+x.missing[length] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.missing[length] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.missing[length] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.missing[length] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.missing[length] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.missing[length] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing[length] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.missing[length] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.missing[length] = list of 1 text
+  list: 1 [element <missing>T</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>T</missing></root>
+x.missing[length] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.other[0] = string
+  list: 1 [element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>s</other></root>
+x.other[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><new n="3">N</new></root>
+x.other[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><new>N</new></root>
+x.other[0] = text node
+  list: 1 [element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>T</other></root>
+x.other[0] = attribute
+  list: 1 [element <other>V</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>V</other></root>
+x.other[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><!--C--></root>
+x.other[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?></root>
+x.other[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><new>N</new></root>
+x.other[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><n1/><n2/></root>
+x.other[0] = list of 1 text
+  list: 1 [element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>T</other></root>
+x.other[0] = list of 1 attribute
+  list: 1 [element <other>V</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>V</other></root>
+x.other[length] = string
+  list: 2 [element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.other[length] = element
+  list: 2 [element <other/>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.other[length] = element with parent
+  list: 2 [element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.other[length] = text node
+  list: 2 [element <other/>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.other[length] = attribute
+  list: 2 [element <other/>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.other[length] = comment
+  list: 2 [element <other/>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.other[length] = empty list
+  list: 1 [element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other[length] = list of 1
+  list: 2 [element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.other[length] = list of 2
+  list: 3 [element <other/>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.other[length] = list of 1 text
+  list: 2 [element <other/>, element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>T</other></root>
+x.other[length] = list of 1 attribute
+  list: 2 [element <other/>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.@a[0] = string
+  list: 1 [attribute s]
+  x:    <root a="s"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = element
+  list: 1 [attribute N]
+  x:    <root a="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = element with parent
+  list: 1 [attribute N]
+  x:    <root a="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = text node
+  list: 1 [attribute T]
+  x:    <root a="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = attribute
+  list: 1 [attribute V]
+  x:    <root a="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = comment
+  list: 1 [attribute &lt;!--C-->]
+  x:    <root a="&lt;!--C-->"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = empty list
+  list: 1 [attribute ]
+  x:    <root a=""><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = list of 1
+  list: 1 [attribute N]
+  x:    <root a="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = list of 2
+  list: 1 [attribute  ]
+  x:    <root a=" "><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = list of 1 text
+  list: 1 [attribute T]
+  x:    <root a="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = list of 1 attribute
+  list: 1 [attribute V]
+  x:    <root a="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[length] = string
+  list: 2 [attribute 1, element <a>s</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>s</a></root>
+x.@a[length] = element
+  list: 2 [attribute 1, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.@a[length] = element with parent
+  list: 2 [attribute 1, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.@a[length] = text node
+  list: 2 [attribute 1, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.@a[length] = attribute
+  list: 2 [attribute 1, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.@a[length] = comment
+  list: 2 [attribute 1, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.@a[length] = empty list
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[length] = list of 1
+  list: 2 [attribute 1, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.@a[length] = list of 2
+  list: 3 [attribute 1, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.@a[length] = list of 1 text
+  list: 2 [attribute 1, element <a>T</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>T</a></root>
+x.@a[length] = list of 1 attribute
+  list: 2 [attribute 1, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.@missing[0] = string
+  list: 1 [attribute s]
+  x:    <root a="1" missing="s"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = element
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = element with parent
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = text node
+  list: 1 [attribute T]
+  x:    <root a="1" missing="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = attribute
+  list: 1 [attribute V]
+  x:    <root a="1" missing="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = comment
+  list: 1 [attribute &lt;!--C-->]
+  x:    <root a="1" missing="&lt;!--C-->"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = empty list
+  list: 1 [attribute ]
+  x:    <root a="1" missing=""><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = list of 1
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = list of 2
+  list: 1 [attribute  ]
+  x:    <root a="1" missing=" "><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = list of 1 text
+  list: 1 [attribute T]
+  x:    <root a="1" missing="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = list of 1 attribute
+  list: 1 [attribute V]
+  x:    <root a="1" missing="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = string
+  list: 1 [attribute s]
+  x:    <root a="1" missing="s"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = element
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = element with parent
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = text node
+  list: 1 [attribute T]
+  x:    <root a="1" missing="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = attribute
+  list: 1 [attribute V]
+  x:    <root a="1" missing="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = comment
+  list: 1 [attribute &lt;!--C-->]
+  x:    <root a="1" missing="&lt;!--C-->"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = empty list
+  list: 1 [attribute ]
+  x:    <root a="1" missing=""><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = list of 1
+  list: 1 [attribute N]
+  x:    <root a="1" missing="N"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = list of 2
+  list: 1 [attribute  ]
+  x:    <root a="1" missing=" "><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = list of 1 text
+  list: 1 [attribute T]
+  x:    <root a="1" missing="T"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = list of 1 attribute
+  list: 1 [attribute V]
+  x:    <root a="1" missing="V"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = string
+  list: 6 [element <item>s</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = element
+  list: 6 [element <new n="3">N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = element with parent
+  list: 6 [element <new>N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = text node
+  list: 6 [element <item>T</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = attribute
+  list: 6 [element <item>V</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = comment
+  list: 6 [comment <!--C-->, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = empty list
+  list: 5 [text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = list of 1
+  list: 6 [element <new>N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = list of 2
+  list: 7 [element <n1/>, element <n2/>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = list of 1 text
+  list: 6 [element <item>T</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = list of 1 attribute
+  list: 6 [element <item>V</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[length] = string
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.*[length] = element
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.*[length] = element with parent
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.*[length] = text node
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.*[length] = attribute
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.*[length] = comment
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.*[length] = empty list
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[length] = list of 1
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.*[length] = list of 2
+  list: 8 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.*[length] = list of 1 text
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>T</other></root>
+x.*[length] = list of 1 attribute
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.children()[0] = string
+  list: 6 [element <item>s</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = element
+  list: 6 [element <new n="3">N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = element with parent
+  list: 6 [element <new>N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = text node
+  list: 6 [element <item>T</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = attribute
+  list: 6 [element <item>V</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = comment
+  list: 6 [comment <!--C-->, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = empty list
+  list: 5 [text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = list of 1
+  list: 6 [element <new>N</new>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = list of 2
+  list: 7 [element <n1/>, element <n2/>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = list of 1 text
+  list: 6 [element <item>T</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = list of 1 attribute
+  list: 6 [element <item>V</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[length] = string
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.children()[length] = element
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.children()[length] = element with parent
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.children()[length] = text node
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.children()[length] = attribute
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.children()[length] = comment
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.children()[length] = empty list
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[length] = list of 1
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.children()[length] = list of 2
+  list: 8 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.children()[length] = list of 1 text
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>T</other></root>
+x.children()[length] = list of 1 attribute
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+x.text()[0] = string
+  list: 1 [text s]
+  x:    <root a="1"><item>A</item>s<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item><new n="3">N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item><new>N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>T<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>V<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item><!--C--><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item><new>N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item><n1/><n2/><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = list of 1 text
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>T<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = list of 1 attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>V<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = string
+  list: 2 [text text, text s]
+  x:    <root a="1"><item>A</item>texts<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = element
+  list: 2 [text text, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<new n="3">N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = element with parent
+  list: 2 [text text, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<new>N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = text node
+  list: 2 [text text, text T]
+  x:    <root a="1"><item>A</item>textT<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = attribute
+  list: 2 [text text, text V]
+  x:    <root a="1"><item>A</item>textV<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = comment
+  list: 2 [text text, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<!--C--><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = empty list
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = list of 1
+  list: 2 [text text, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<new>N</new><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = list of 2
+  list: 3 [text text, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<n1/><n2/><item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = list of 1 text
+  list: 2 [text text, text T]
+  x:    <root a="1"><item>A</item>textT<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = list of 1 attribute
+  list: 2 [text text, text V]
+  x:    <root a="1"><item>A</item>textV<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments()[0] = string
+  list: 1 [text s]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>s<?pi d?><other/></root>
+x.comments()[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new n="3">N</new><?pi d?><other/></root>
+x.comments()[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><?pi d?><other/></root>
+x.comments()[0] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>T<?pi d?><other/></root>
+x.comments()[0] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>V<?pi d?><other/></root>
+x.comments()[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--C--><?pi d?><other/></root>
+x.comments()[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><?pi d?><other/></root>
+x.comments()[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><?pi d?><other/></root>
+x.comments()[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><n1/><n2/><?pi d?><other/></root>
+x.comments()[0] = list of 1 text
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>T<?pi d?><other/></root>
+x.comments()[0] = list of 1 attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>V<?pi d?><other/></root>
+x.comments()[length] = string
+  list: 2 [comment <!--c-->, text s]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->s<?pi d?><other/></root>
+x.comments()[length] = element
+  list: 2 [comment <!--c-->, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><new n="3">N</new><?pi d?><other/></root>
+x.comments()[length] = element with parent
+  list: 2 [comment <!--c-->, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><new>N</new><?pi d?><other/></root>
+x.comments()[length] = text node
+  list: 2 [comment <!--c-->, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->T<?pi d?><other/></root>
+x.comments()[length] = attribute
+  list: 2 [comment <!--c-->, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->V<?pi d?><other/></root>
+x.comments()[length] = comment
+  list: 2 [comment <!--c-->, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><!--C--><?pi d?><other/></root>
+x.comments()[length] = empty list
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments()[length] = list of 1
+  list: 2 [comment <!--c-->, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><new>N</new><?pi d?><other/></root>
+x.comments()[length] = list of 2
+  list: 3 [comment <!--c-->, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><n1/><n2/><?pi d?><other/></root>
+x.comments()[length] = list of 1 text
+  list: 2 [comment <!--c-->, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->T<?pi d?><other/></root>
+x.comments()[length] = list of 1 attribute
+  list: 2 [comment <!--c-->, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->V<?pi d?><other/></root>
+x.item.@b[0] = string
+  list: 1 [attribute s]
+  x:    <root a="1"><item>A</item>text<item b="s">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = element
+  list: 1 [attribute N]
+  x:    <root a="1"><item>A</item>text<item b="N">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = element with parent
+  list: 1 [attribute N]
+  x:    <root a="1"><item>A</item>text<item b="N">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = text node
+  list: 1 [attribute T]
+  x:    <root a="1"><item>A</item>text<item b="T">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = attribute
+  list: 1 [attribute V]
+  x:    <root a="1"><item>A</item>text<item b="V">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = comment
+  list: 1 [attribute &lt;!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="&lt;!--C-->">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = empty list
+  list: 1 [attribute ]
+  x:    <root a="1"><item>A</item>text<item b="">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = list of 1
+  list: 1 [attribute N]
+  x:    <root a="1"><item>A</item>text<item b="N">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = list of 2
+  list: 1 [attribute  ]
+  x:    <root a="1"><item>A</item>text<item b=" ">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = list of 1 text
+  list: 1 [attribute T]
+  x:    <root a="1"><item>A</item>text<item b="T">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = list of 1 attribute
+  list: 1 [attribute V]
+  x:    <root a="1"><item>A</item>text<item b="V">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = string
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = element
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = element with parent
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = text node
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = attribute
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = comment
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = empty list
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = list of 1
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = list of 2
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = list of 1 text
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = list of 1 attribute
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub[0] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>s</sub></other></root>
+x.other.sub[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new n="3">N</new></other></root>
+x.other.sub[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new>N</new></other></root>
+x.other.sub[0] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>T</other></root>
+x.other.sub[0] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>V</other></root>
+x.other.sub[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><!--C--></other></root>
+x.other.sub[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new>N</new></other></root>
+x.other.sub[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n1/><n2/></other></root>
+x.other.sub[0] = list of 1 text
+  list: 1 [element <sub>T</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>T</sub></other></root>
+x.other.sub[0] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n>V</n></other></root>
+x.other.sub[length] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>s</sub></other></root>
+x.other.sub[length] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new n="3">N</new></other></root>
+x.other.sub[length] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new>N</new></other></root>
+x.other.sub[length] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>T</other></root>
+x.other.sub[length] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>V</other></root>
+x.other.sub[length] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><!--C--></other></root>
+x.other.sub[length] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub[length] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new>N</new></other></root>
+x.other.sub[length] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n1/><n2/></other></root>
+x.other.sub[length] = list of 1 text
+  list: 1 [element <sub>T</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>T</sub></other></root>
+x.other.sub[length] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n>V</n></other></root>
+x.item.sub[0] = string
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = element
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = element with parent
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = text node
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = attribute
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = comment
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = list of 1
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = list of 2
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = list of 1 text
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = list of 1 attribute
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = string
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = element
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = element with parent
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = text node
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = attribute
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = comment
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = list of 1
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = list of 2
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = list of 1 text
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = list of 1 attribute
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing.sub[0] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>s</sub></missing></root>
+x.missing.sub[0] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new n="3">N</new></missing></root>
+x.missing.sub[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new>N</new></missing></root>
+x.missing.sub[0] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>T</missing></root>
+x.missing.sub[0] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>V</missing></root>
+x.missing.sub[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><!--C--></missing></root>
+x.missing.sub[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing/></root>
+x.missing.sub[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new>N</new></missing></root>
+x.missing.sub[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n1/><n2/></missing></root>
+x.missing.sub[0] = list of 1 text
+  list: 1 [element <sub>T</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>T</sub></missing></root>
+x.missing.sub[0] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n>V</n></missing></root>
+x.missing.sub[length] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>s</sub></missing></root>
+x.missing.sub[length] = element
+  list: 1 [element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new n="3">N</new></missing></root>
+x.missing.sub[length] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new>N</new></missing></root>
+x.missing.sub[length] = text node
+  list: 1 [text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>T</missing></root>
+x.missing.sub[length] = attribute
+  list: 1 [text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>V</missing></root>
+x.missing.sub[length] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><!--C--></missing></root>
+x.missing.sub[length] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing/></root>
+x.missing.sub[length] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new>N</new></missing></root>
+x.missing.sub[length] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n1/><n2/></missing></root>
+x.missing.sub[length] = list of 1 text
+  list: 1 [element <sub>T</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>T</sub></missing></root>
+x.missing.sub[length] = list of 1 attribute
+  list: 1 [element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n>V</n></missing></root>
+x..item[0] = string
+  list: 2 [element <item>s</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = element
+  list: 2 [element <new n="3">N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = element with parent
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = text node
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = comment
+  list: 2 [comment <!--C-->, element <item b="2">B</item>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = empty list
+  list: 1 [element <item b="2">B</item>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = list of 1
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = list of 2
+  list: 3 [element <n1/>, element <n2/>, element <item b="2">B</item>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = list of 1 text
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = list of 1 attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = element
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new n="3">N</new> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = element with parent
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = text node
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text T (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text V (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = comment
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = empty list
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = list of 1
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = list of 2
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = list of 1 text
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>T</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = list of 1 attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <n>V</n> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = string
+  list: 1 [text s (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = element
+  list: 1 [element <new n="3">N</new> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = text node
+  list: 1 [text T (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = attribute
+  list: 1 [text V (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = list of 1 text
+  list: 1 [text T (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = list of 1 attribute
+  list: 1 [text V (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = string
+  list: 1 [text s (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = element
+  list: 1 [element <new n="3">N</new> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = element with parent
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = text node
+  list: 1 [text T (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = attribute
+  list: 1 [text V (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = comment
+  list: 1 [comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = empty list
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = list of 1
+  list: 1 [element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = list of 2
+  list: 2 [element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = list of 1 text
+  list: 1 [text T (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = list of 1 attribute
+  list: 1 [text V (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = string
+  list: 2 [element <item>s</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = element
+  list: 2 [element <new n="3">N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = element with parent
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = text node
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = comment
+  list: 2 [comment <!--C-->, element <item b="2">B</item>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = empty list
+  list: 1 [element <item b="2">B</item>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = list of 1
+  list: 2 [element <new>N</new>, element <item b="2">B</item>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = list of 2
+  list: 3 [element <n1/>, element <n2/>, element <item b="2">B</item>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = list of 1 text
+  list: 2 [element <item>T</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = list of 1 attribute
+  list: 2 [element <item>V</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>s</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = element
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new n="3">N</new><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = element with parent
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = text node
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>T<!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>V<!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = comment
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--C--><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = empty list
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = list of 1
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><new>N</new><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = list of 2
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><n1/><n2/><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = list of 1 text
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>T</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>T</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = list of 1 attribute
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><n>V</n><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = string
+  list: 3 [element <item>s</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>s</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = element
+  list: 3 [element <new n="3">N</new>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><new n="3">N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = element with parent
+  list: 3 [element <new>N</new>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = text node
+  list: 3 [element <item>T</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = attribute
+  list: 3 [element <item>V</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = comment
+  list: 3 [comment <!--C-->, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><!--C-->text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = empty list
+  list: 2 [element <item b="2">B</item>, element <other/>]
+  x:    <root a="1">text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = list of 1
+  list: 3 [element <new>N</new>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><new>N</new>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = list of 2
+  list: 4 [element <n1/>, element <n2/>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><n1/><n2/>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = list of 1 text
+  list: 3 [element <item>T</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>T</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = list of 1 attribute
+  list: 3 [element <item>V</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>V</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[length] = string
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.item + x.other[length] = element
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <new n="3">N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new n="3">N</new></root>
+x.item + x.other[length] = element with parent
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.item + x.other[length] = text node
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, text T]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>T</root>
+x.item + x.other[length] = attribute
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, text V]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/>V</root>
+x.item + x.other[length] = comment
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, comment <!--C-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><!--C--></root>
+x.item + x.other[length] = empty list
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[length] = list of 1
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <new>N</new>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><new>N</new></root>
+x.item + x.other[length] = list of 2
+  list: 5 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <n1/>, element <n2/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n1/><n2/></root>
+x.item + x.other[length] = list of 1 text
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>T</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>T</other></root>
+x.item + x.other[length] = list of 1 attribute
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <n>V</n>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><n>V</n></root>
+// list[index] = primitive
+x.item[0] = number
+  list: 2 [element <item>5</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = null
+  list: 2 [element <item>null</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[0] = undefined
+  list: 2 [element <item>undefined</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item[length] = number
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>5</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>5</item><!--c--><?pi d?><other/></root>
+x.item[length] = null
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>null</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>null</item><!--c--><?pi d?><other/></root>
+x.item[length] = undefined
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>undefined</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>undefined</item><!--c--><?pi d?><other/></root>
+x.missing[0] = number
+  list: 1 [element <missing>5</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>5</missing></root>
+x.missing[0] = null
+  list: 1 [element <missing>null</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>null</missing></root>
+x.missing[0] = undefined
+  list: 1 [element <missing>undefined</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>undefined</missing></root>
+x.missing[length] = number
+  list: 1 [element <missing>5</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>5</missing></root>
+x.missing[length] = null
+  list: 1 [element <missing>null</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>null</missing></root>
+x.missing[length] = undefined
+  list: 1 [element <missing>undefined</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>undefined</missing></root>
+x.other[0] = number
+  list: 1 [element <other>5</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>5</other></root>
+x.other[0] = null
+  list: 1 [element <other>null</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>null</other></root>
+x.other[0] = undefined
+  list: 1 [element <other>undefined</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>undefined</other></root>
+x.other[length] = number
+  list: 2 [element <other/>, element <other>5</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>5</other></root>
+x.other[length] = null
+  list: 2 [element <other/>, element <other>null</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>null</other></root>
+x.other[length] = undefined
+  list: 2 [element <other/>, element <other>undefined</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>undefined</other></root>
+x.@a[0] = number
+  list: 1 [attribute 5]
+  x:    <root a="5"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = null
+  list: 1 [attribute null]
+  x:    <root a="null"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[0] = undefined
+  list: 1 [attribute undefined]
+  x:    <root a="undefined"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a[length] = number
+  list: 2 [attribute 1, element <a>5</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>5</a></root>
+x.@a[length] = null
+  list: 2 [attribute 1, element <a>null</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>null</a></root>
+x.@a[length] = undefined
+  list: 2 [attribute 1, element <a>undefined</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>undefined</a></root>
+x.@missing[0] = number
+  list: 1 [attribute 5]
+  x:    <root a="1" missing="5"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = null
+  list: 1 [attribute null]
+  x:    <root a="1" missing="null"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[0] = undefined
+  list: 1 [attribute undefined]
+  x:    <root a="1" missing="undefined"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = number
+  list: 1 [attribute 5]
+  x:    <root a="1" missing="5"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = null
+  list: 1 [attribute null]
+  x:    <root a="1" missing="null"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing[length] = undefined
+  list: 1 [attribute undefined]
+  x:    <root a="1" missing="undefined"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = number
+  list: 6 [element <item>5</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = null
+  list: 6 [element <item>null</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[0] = undefined
+  list: 6 [element <item>undefined</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[length] = number
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>5</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>5</other></root>
+x.*[length] = null
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>null</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>null</other></root>
+x.*[length] = undefined
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>undefined</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>undefined</other></root>
+x.children()[0] = number
+  list: 6 [element <item>5</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = null
+  list: 6 [element <item>null</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[0] = undefined
+  list: 6 [element <item>undefined</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children()[length] = number
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>5</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>5</other></root>
+x.children()[length] = null
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>null</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>null</other></root>
+x.children()[length] = undefined
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>undefined</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>undefined</other></root>
+x.text()[0] = number
+  list: 1 [text 5]
+  x:    <root a="1"><item>A</item>5<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = null
+  list: 1 [text null]
+  x:    <root a="1"><item>A</item>null<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[0] = undefined
+  list: 1 [text undefined]
+  x:    <root a="1"><item>A</item>undefined<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = number
+  list: 2 [text text, text 5]
+  x:    <root a="1"><item>A</item>text5<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = null
+  list: 2 [text text, text null]
+  x:    <root a="1"><item>A</item>textnull<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text()[length] = undefined
+  list: 2 [text text, text undefined]
+  x:    <root a="1"><item>A</item>textundefined<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments()[0] = number
+  list: 1 [text 5]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>5<?pi d?><other/></root>
+x.comments()[0] = null
+  list: 1 [text null]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>null<?pi d?><other/></root>
+x.comments()[0] = undefined
+  list: 1 [text undefined]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item>undefined<?pi d?><other/></root>
+x.comments()[length] = number
+  list: 2 [comment <!--c-->, text 5]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->5<?pi d?><other/></root>
+x.comments()[length] = null
+  list: 2 [comment <!--c-->, text null]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->null<?pi d?><other/></root>
+x.comments()[length] = undefined
+  list: 2 [comment <!--c-->, text undefined]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->undefined<?pi d?><other/></root>
+x.item.@b[0] = number
+  list: 1 [attribute 5]
+  x:    <root a="1"><item>A</item>text<item b="5">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = null
+  list: 1 [attribute null]
+  x:    <root a="1"><item>A</item>text<item b="null">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[0] = undefined
+  list: 1 [attribute undefined]
+  x:    <root a="1"><item>A</item>text<item b="undefined">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = number
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = null
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b[length] = undefined
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub[0] = number
+  list: 1 [element <sub>5</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>5</sub></other></root>
+x.other.sub[0] = null
+  list: 1 [element <sub>null</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>null</sub></other></root>
+x.other.sub[0] = undefined
+  list: 1 [element <sub>undefined</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>undefined</sub></other></root>
+x.other.sub[length] = number
+  list: 1 [element <sub>5</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>5</sub></other></root>
+x.other.sub[length] = null
+  list: 1 [element <sub>null</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>null</sub></other></root>
+x.other.sub[length] = undefined
+  list: 1 [element <sub>undefined</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>undefined</sub></other></root>
+x.item.sub[0] = number
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = null
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[0] = undefined
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = number
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = null
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub[length] = undefined
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing.sub[0] = number
+  list: 1 [element <sub>5</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>5</sub></missing></root>
+x.missing.sub[0] = null
+  list: 1 [element <sub>null</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>null</sub></missing></root>
+x.missing.sub[0] = undefined
+  list: 1 [element <sub>undefined</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>undefined</sub></missing></root>
+x.missing.sub[length] = number
+  list: 1 [element <sub>5</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>5</sub></missing></root>
+x.missing.sub[length] = null
+  list: 1 [element <sub>null</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>null</sub></missing></root>
+x.missing.sub[length] = undefined
+  list: 1 [element <sub>undefined</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>undefined</sub></missing></root>
+x..item[0] = number
+  list: 2 [element <item>5</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = null
+  list: 2 [element <item>null</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[0] = undefined
+  list: 2 [element <item>undefined</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = number
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>5</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = null
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>null</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item[length] = undefined
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>undefined</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = number
+  list: 1 [text 5 (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = null
+  list: 1 [text null (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[0] = undefined
+  list: 1 [text undefined (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = number
+  list: 1 [text 5 (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = null
+  list: 1 [text null (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length] = undefined
+  list: 1 [text undefined (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = number
+  list: 2 [element <item>5</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = null
+  list: 2 [element <item>null</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[0] = undefined
+  list: 2 [element <item>undefined</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = number
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>5</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>5</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = null
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>null</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>null</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length] = undefined
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>undefined</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>undefined</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = number
+  list: 3 [element <item>5</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>5</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = null
+  list: 3 [element <item>null</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>null</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[0] = undefined
+  list: 3 [element <item>undefined</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>undefined</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other[length] = number
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>5</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>5</other></root>
+x.item + x.other[length] = null
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>null</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>null</other></root>
+x.item + x.other[length] = undefined
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>undefined</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>undefined</other></root>
+// list[length + 1] = value
+x.item[length + 1] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>s</item><!--c--><?pi d?><other/></root>
+x.missing[length + 1] = string
+  list: 1 [element <missing>s</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>s</missing></root>
+x.other[length + 1] = string
+  list: 2 [element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.@a[length + 1] = string
+  list: 2 [attribute 1, element <a>s</a>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><a>s</a></root>
+x.@missing[length + 1] = string
+  list: 1 [attribute s]
+  x:    <root a="1" missing="s"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*[length + 1] = string
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.children()[length + 1] = string
+  list: 7 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+x.text()[length + 1] = string
+  list: 2 [text text, text s]
+  x:    <root a="1"><item>A</item>texts<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments()[length + 1] = string
+  list: 2 [comment <!--c-->, text s]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c-->s<?pi d?><other/></root>
+x.item.@b[length + 1] = string
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub[length + 1] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>s</sub></other></root>
+x.item.sub[length + 1] = string
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing.sub[length + 1] = string
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>s</sub></missing></root>
+x..item[length + 1] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item> (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList()[length + 1] = string
+  list: 1 [text s (no parent)]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item)[length + 1] = string
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <item>s</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><item>s</item><!--c--><?pi d?><other/></root>
+x.item + x.other[length + 1] = string
+  list: 4 [element <item>A</item>, element <item b="2">B</item>, element <other/>, element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><other>s</other></root>
+// list.name = value, list.@name = value, list.* = value
+x.item.item = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.item = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.item = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@a = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@a = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@a = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.* = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.* = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.* = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing.item = string (length 0)
+  list: 1 [element <missing><item>s</item></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><item>s</item></missing></root>
+x.missing.item = element (length 0)
+  list: 1 [element <missing><new n="3">N</new></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new n="3">N</new></missing></root>
+x.missing.item = list of 2 (length 0)
+  list: 1 [element <missing><n1/><n2/></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n1/><n2/></missing></root>
+x.missing.fresh = string (length 0)
+  list: 1 [element <missing><fresh>s</fresh></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><fresh>s</fresh></missing></root>
+x.missing.fresh = element (length 0)
+  list: 1 [element <missing><new n="3">N</new></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new n="3">N</new></missing></root>
+x.missing.fresh = list of 2 (length 0)
+  list: 1 [element <missing><n1/><n2/></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n1/><n2/></missing></root>
+x.missing.@a = string (length 0)
+  list: 1 [element <missing a="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing a="s"/></root>
+x.missing.@a = element (length 0)
+  list: 1 [element <missing a="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing a="N"/></root>
+x.missing.@a = list of 2 (length 0)
+  list: 1 [element <missing a=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing a=" "/></root>
+x.missing.@fresh = string (length 0)
+  list: 1 [element <missing fresh="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing fresh="s"/></root>
+x.missing.@fresh = element (length 0)
+  list: 1 [element <missing fresh="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing fresh="N"/></root>
+x.missing.@fresh = list of 2 (length 0)
+  list: 1 [element <missing fresh=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing fresh=" "/></root>
+x.missing.* = string (length 0)
+  list: 1 [element <missing>s</missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing>s</missing></root>
+x.missing.* = element (length 0)
+  list: 1 [element <missing><new n="3">N</new></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><new n="3">N</new></missing></root>
+x.missing.* = list of 2 (length 0)
+  list: 1 [element <missing><n1/><n2/></missing>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><n1/><n2/></missing></root>
+x.other.item = string (length 1)
+  list: 1 [element <other><item>s</item></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><item>s</item></other></root>
+x.other.item = element (length 1)
+  list: 1 [element <other><new n="3">N</new></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new n="3">N</new></other></root>
+x.other.item = list of 2 (length 1)
+  list: 1 [element <other><n1/><n2/></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n1/><n2/></other></root>
+x.other.fresh = string (length 1)
+  list: 1 [element <other><fresh>s</fresh></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><fresh>s</fresh></other></root>
+x.other.fresh = element (length 1)
+  list: 1 [element <other><new n="3">N</new></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new n="3">N</new></other></root>
+x.other.fresh = list of 2 (length 1)
+  list: 1 [element <other><n1/><n2/></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n1/><n2/></other></root>
+x.other.@a = string (length 1)
+  list: 1 [element <other a="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other a="s"/></root>
+x.other.@a = element (length 1)
+  list: 1 [element <other a="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other a="N"/></root>
+x.other.@a = list of 2 (length 1)
+  list: 1 [element <other a=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other a=" "/></root>
+x.other.@fresh = string (length 1)
+  list: 1 [element <other fresh="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other fresh="s"/></root>
+x.other.@fresh = element (length 1)
+  list: 1 [element <other fresh="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other fresh="N"/></root>
+x.other.@fresh = list of 2 (length 1)
+  list: 1 [element <other fresh=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other fresh=" "/></root>
+x.other.* = string (length 1)
+  list: 1 [element <other>s</other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other>s</other></root>
+x.other.* = element (length 1)
+  list: 1 [element <other><new n="3">N</new></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><new n="3">N</new></other></root>
+x.other.* = list of 2 (length 1)
+  list: 1 [element <other><n1/><n2/></other>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><n1/><n2/></other></root>
+x.@a.item = string (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.item = element (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.item = list of 2 (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.fresh = string (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.fresh = element (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.fresh = list of 2 (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@a = string (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@a = element (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@a = list of 2 (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@fresh = string (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@fresh = element (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.@fresh = list of 2 (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.* = string (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.* = element (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@a.* = list of 2 (length 1)
+  list: 1 [attribute 1]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.item = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.item = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.item = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.fresh = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.fresh = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.fresh = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@a = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@a = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@a = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@fresh = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@fresh = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.@fresh = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.* = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.* = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.@missing.* = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.item = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.item = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.item = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.fresh = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.fresh = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.fresh = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@a = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@a = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@a = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@fresh = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@fresh = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.@fresh = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.* = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.* = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.*.* = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().item = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().item = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().item = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().fresh = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().fresh = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().fresh = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@a = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@a = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@a = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@fresh = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@fresh = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().@fresh = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().* = string (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().* = element (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.children().* = list of 2 (length 6)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 6 [element <item>A</item>, text text, element <item b="2">B</item>, comment <!--c-->, processing-instruction <?pi d?>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().item = string (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().item = element (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().item = list of 2 (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().fresh = string (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().fresh = element (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().fresh = list of 2 (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@a = string (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@a = element (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@a = list of 2 (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@fresh = string (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@fresh = element (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().@fresh = list of 2 (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().* = string (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().* = element (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.text().* = list of 2 (length 1)
+  list: 1 [text text]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().item = string (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().item = element (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().item = list of 2 (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().fresh = string (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().fresh = element (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().fresh = list of 2 (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@a = string (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@a = element (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@a = list of 2 (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@fresh = string (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@fresh = element (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().@fresh = list of 2 (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().* = string (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().* = element (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.comments().* = list of 2 (length 1)
+  list: 1 [comment <!--c-->]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.item = string (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.item = element (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.item = list of 2 (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.fresh = string (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.fresh = element (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.fresh = list of 2 (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@a = string (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@a = element (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@a = list of 2 (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@fresh = string (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@fresh = element (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.@fresh = list of 2 (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.* = string (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.* = element (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.@b.* = list of 2 (length 1)
+  list: 1 [attribute 2]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.other.sub.item = string (length 0)
+  list: 1 [element <sub><item>s</item></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><item>s</item></sub></other></root>
+x.other.sub.item = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><new n="3">N</new></sub></other></root>
+x.other.sub.item = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><n1/><n2/></sub></other></root>
+x.other.sub.fresh = string (length 0)
+  list: 1 [element <sub><fresh>s</fresh></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><fresh>s</fresh></sub></other></root>
+x.other.sub.fresh = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><new n="3">N</new></sub></other></root>
+x.other.sub.fresh = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><n1/><n2/></sub></other></root>
+x.other.sub.@a = string (length 0)
+  list: 1 [element <sub a="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub a="s"/></other></root>
+x.other.sub.@a = element (length 0)
+  list: 1 [element <sub a="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub a="N"/></other></root>
+x.other.sub.@a = list of 2 (length 0)
+  list: 1 [element <sub a=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub a=" "/></other></root>
+x.other.sub.@fresh = string (length 0)
+  list: 1 [element <sub fresh="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub fresh="s"/></other></root>
+x.other.sub.@fresh = element (length 0)
+  list: 1 [element <sub fresh="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub fresh="N"/></other></root>
+x.other.sub.@fresh = list of 2 (length 0)
+  list: 1 [element <sub fresh=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub fresh=" "/></other></root>
+x.other.sub.* = string (length 0)
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub>s</sub></other></root>
+x.other.sub.* = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><new n="3">N</new></sub></other></root>
+x.other.sub.* = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other><sub><n1/><n2/></sub></other></root>
+x.item.sub.item = string (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.item = element (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.item = list of 2 (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.fresh = string (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.fresh = element (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.fresh = list of 2 (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@a = string (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@a = element (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@a = list of 2 (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@fresh = string (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@fresh = element (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.@fresh = list of 2 (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.* = string (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.* = element (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item.sub.* = list of 2 (length 0)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.missing.sub.item = string (length 0)
+  list: 1 [element <sub><item>s</item></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><item>s</item></sub></missing></root>
+x.missing.sub.item = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><new n="3">N</new></sub></missing></root>
+x.missing.sub.item = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><n1/><n2/></sub></missing></root>
+x.missing.sub.fresh = string (length 0)
+  list: 1 [element <sub><fresh>s</fresh></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><fresh>s</fresh></sub></missing></root>
+x.missing.sub.fresh = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><new n="3">N</new></sub></missing></root>
+x.missing.sub.fresh = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><n1/><n2/></sub></missing></root>
+x.missing.sub.@a = string (length 0)
+  list: 1 [element <sub a="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub a="s"/></missing></root>
+x.missing.sub.@a = element (length 0)
+  list: 1 [element <sub a="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub a="N"/></missing></root>
+x.missing.sub.@a = list of 2 (length 0)
+  list: 1 [element <sub a=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub a=" "/></missing></root>
+x.missing.sub.@fresh = string (length 0)
+  list: 1 [element <sub fresh="s"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub fresh="s"/></missing></root>
+x.missing.sub.@fresh = element (length 0)
+  list: 1 [element <sub fresh="N"/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub fresh="N"/></missing></root>
+x.missing.sub.@fresh = list of 2 (length 0)
+  list: 1 [element <sub fresh=" "/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub fresh=" "/></missing></root>
+x.missing.sub.* = string (length 0)
+  list: 1 [element <sub>s</sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub>s</sub></missing></root>
+x.missing.sub.* = element (length 0)
+  list: 1 [element <sub><new n="3">N</new></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><new n="3">N</new></sub></missing></root>
+x.missing.sub.* = list of 2 (length 0)
+  list: 1 [element <sub><n1/><n2/></sub>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/><missing><sub><n1/><n2/></sub></missing></root>
+x..item.item = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.item = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.item = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@a = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@a = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@a = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.@fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.* = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.* = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x..item.* = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().item = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().item = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().item = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().fresh = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().fresh = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().fresh = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@a = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@a = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@a = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@fresh = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@fresh = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().@fresh = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().* = string (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().* = element (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+new XMLList().* = list of 2 (length 0)
+  list: 0 []
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).item = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).item = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).item = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@a = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@a = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@a = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@fresh = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@fresh = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).@fresh = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).* = string (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).* = element (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+XMLList(x.item).* = list of 2 (length 2)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 2 [element <item>A</item>, element <item b="2">B</item>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.item = string (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.item = element (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.item = list of 2 (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.fresh = string (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.fresh = element (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.fresh = list of 2 (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@a = string (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@a = element (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@a = list of 2 (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@fresh = string (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@fresh = element (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.@fresh = list of 2 (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.* = string (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.* = element (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
+x.item + x.other.* = list of 2 (length 3)
+  [class TypeError]
+  TypeError: Error #1089: Assignment to lists with more than one item is not supported.
+	at Test$/putName()
+	at Test()
+  list: 3 [element <item>A</item>, element <item b="2">B</item>, element <other/>]
+  x:    <root a="1"><item>A</item>text<item b="2">B</item><!--c--><?pi d?><other/></root>
