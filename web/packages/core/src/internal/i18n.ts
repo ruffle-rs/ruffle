@@ -122,7 +122,9 @@ export function textAsParagraphs(
  * Fills in the localized texts of all elements under the given root that request one.
  *
  * Elements with a `data-i18n-key` attribute get their content set to the text with that key,
- * and elements with a `data-i18n-title-key` attribute get their title set to the text with that key.
+ * elements with a `data-i18n-title-key` attribute get their title set to the text with that key,
+ * and elements with a `data-i18n-aria-label-key` attribute get their
+ * aria-label set to the text with that key.
  *
  * @param root Root to search for elements in
  * @param getText Function returning the text for the given ID
@@ -142,6 +144,14 @@ export function localizeElements(
         element.setAttribute(
             "title",
             getText(element.dataset["i18nTitleKey"]!),
+        );
+    }
+    for (const element of root.querySelectorAll<HTMLElement | SVGElement>(
+        "[data-i18n-aria-label-key]",
+    )) {
+        element.setAttribute(
+            "aria-label",
+            getText(element.dataset["i18nAriaLabelKey"]!),
         );
     }
 }

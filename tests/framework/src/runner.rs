@@ -144,9 +144,12 @@ impl TestRunner {
             .with_autoplay(true) //.tick() requires playback
             .build();
 
-        test.options
-            .default_fonts
-            .apply(&mut player.lock().unwrap());
+        {
+            let mut player_guard = player.lock().unwrap();
+            player_guard
+                .set_tab_focus_exits_player(test.options.player_options.tab_focus_exits_player());
+            test.options.default_fonts.apply(&mut player_guard);
+        }
 
         let images = test.options.image_comparisons.clone();
 

@@ -1,11 +1,12 @@
 import {
     assertNoMoreTraceOutput,
+    clearTraceOutput,
     expectTraceOutput,
     injectRuffleAndWait,
     openTest,
     playAndMonitor,
 } from "../../utils.js";
-import { use } from "chai";
+import { expect, use } from "chai";
 import chaiHtml from "chai-html";
 
 use(chaiHtml);
@@ -32,6 +33,80 @@ describe("Programmatic Events", () => {
         await injectRuffleAndWait(browser);
         const player = await browser.$("<ruffle-object>").getElement();
         await playAndMonitor(browser, player, ["Loaded!"]);
+    });
+
+    it("lets browser tab navigation enter and leave the player", async () => {
+        const before = await browser.$("#beforeElement").getElement();
+        const player = await browser.$("#objectElement").getElement();
+        const after = await browser.$("#inputElement").getElement();
+
+        await clearTraceOutput(browser, player);
+        await focusElement(before);
+        await browser.keys("Tab");
+
+        const playerHasFocus = await browser.execute(
+            (element) => document.activeElement === element,
+            player,
+        );
+        expect(playerHasFocus).to.equal(true);
+
+        await browser.keys("Tab");
+
+        const afterHasFocus = await browser.execute(
+            (element) => document.activeElement === element,
+            after,
+        );
+        expect(afterHasFocus).to.equal(true);
+        await clearTraceOutput(browser, player);
+    });
+
+    it("lets keyboard users reach and activate native modal controls", async () => {
+        const before = await browser.$("#beforeElement").getElement();
+        const player = await browser.$("#objectElement").getElement();
+
+        await browser.execute((element) => {
+            const modal = element.shadowRoot!.querySelector(
+                "#hardware-acceleration-modal",
+            ) as HTMLElement;
+            modal.classList.remove("hidden");
+        }, player);
+
+        await clearTraceOutput(browser, player);
+        await focusElement(before);
+
+        let closeButtonHasFocus = false;
+        for (let i = 0; i < 4 && !closeButtonHasFocus; i++) {
+            await browser.keys("Tab");
+            closeButtonHasFocus = await browser.execute((element) => {
+                const activeElement = element.shadowRoot?.activeElement;
+                return (
+                    activeElement instanceof HTMLButtonElement &&
+                    activeElement.matches(
+                        "#hardware-acceleration-modal .close-modal",
+                    )
+                );
+            }, player);
+        }
+        expect(closeButtonHasFocus).to.equal(true);
+
+        // Tab navigation may have sent the final Tab keydown to the SWF before
+        // focus moved to the native close button. The assertion below concerns
+        // only the Enter activation and its keyup.
+        await clearTraceOutput(browser, player);
+        await browser.keys("Enter");
+
+        const modalIsHidden = await browser.execute((element) => {
+            const modal = element.shadowRoot?.querySelector(
+                "#hardware-acceleration-modal",
+            );
+            return modal?.classList.contains("hidden") ?? false;
+        }, player);
+        expect(modalIsHidden).to.equal(true);
+
+        // Enter was handled by the native button, not the SWF. Its activation
+        // returns focus to the movie before keyup, which must not be forwarded.
+        await assertNoMoreTraceOutput(browser, player);
+        await clearTraceOutput(browser, player);
     });
 
     // See https://github.com/ruffle-rs/ruffle/issues/6952#issuecomment-1133990189
