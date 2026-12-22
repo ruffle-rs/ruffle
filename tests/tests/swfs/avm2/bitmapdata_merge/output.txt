@@ -1,0 +1,1235 @@
+// color: source x destination x multiplier
+multiplier 0
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+multiplier 1
+  00000000 00000000 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+multiplier 2
+  00000000 00000000 00010101 007e7e7e 007f7f7f 007f7f7f 00fcfcfc 00fdfdfd
+  00000000 00010101 00010101 007e7e7e 007f7f7f 00808080 00fcfcfc 00fdfdfd
+  00000000 00010101 00020202 007e7e7e 007f7f7f 00808080 00fcfcfc 00fdfdfd
+  00000000 00010101 00020202 007f7f7f 007f7f7f 00808080 00fdfdfd 00fefefe
+  00010101 00010101 00020202 007f7f7f 00808080 00808080 00fdfdfd 00fefefe
+  00010101 00020202 00020202 007f7f7f 00808080 00818181 00fdfdfd 00fefefe
+  00010101 00020202 00030303 007f7f7f 00808080 00818181 00fefefe 00fefefe
+  00010101 00020202 00030303 00808080 00808080 00818181 00fefefe 00ffffff
+multiplier 64
+  00000000 00000000 00010101 005f5f5f 00606060 00606060 00bebebe 00bfbfbf
+  00000000 00010101 00010101 005f5f5f 00606060 00616161 00bebebe 00bfbfbf
+  00000000 00010101 00020202 005f5f5f 00606060 00616161 00bfbfbf 00bfbfbf
+  001f1f1f 00202020 00212121 007f7f7f 007f7f7f 00808080 00dedede 00dfdfdf
+  00202020 00202020 00212121 007f7f7f 00808080 00808080 00dedede 00dfdfdf
+  00202020 00212121 00212121 007f7f7f 00808080 00818181 00dedede 00dfdfdf
+  003f3f3f 00404040 00414141 009e9e9e 009f9f9f 00a0a0a0 00fefefe 00fefefe
+  003f3f3f 00404040 00414141 009f9f9f 009f9f9f 00a0a0a0 00fefefe 00ffffff
+multiplier 127
+  00000000 00000000 00010101 003f3f3f 00404040 00414141 007f7f7f 00808080
+  00000000 00010101 00010101 00404040 00404040 00414141 00808080 00808080
+  00000000 00010101 00020202 00404040 00414141 00414141 00808080 00818181
+  003f3f3f 003f3f3f 00404040 007f7f7f 007f7f7f 00808080 00bebebe 00bfbfbf
+  003f3f3f 00404040 00404040 007f7f7f 00808080 00808080 00bfbfbf 00bfbfbf
+  003f3f3f 00404040 00414141 007f7f7f 00808080 00818181 00bfbfbf 00c0c0c0
+  007e7e7e 007e7e7e 007f7f7f 00bebebe 00bebebe 00bfbfbf 00fefefe 00fefefe
+  007e7e7e 007f7f7f 007f7f7f 00bebebe 00bfbfbf 00bfbfbf 00fefefe 00ffffff
+multiplier 128
+  00000000 00000000 00010101 003f3f3f 00404040 00404040 007f7f7f 007f7f7f
+  00000000 00010101 00010101 00404040 00404040 00414141 007f7f7f 00808080
+  00010101 00010101 00020202 00404040 00414141 00414141 00808080 00808080
+  003f3f3f 00404040 00404040 007f7f7f 007f7f7f 00808080 00bebebe 00bfbfbf
+  00404040 00404040 00414141 007f7f7f 00808080 00808080 00bfbfbf 00bfbfbf
+  00404040 00414141 00414141 00808080 00808080 00818181 00bfbfbf 00c0c0c0
+  007f7f7f 007f7f7f 00808080 00bebebe 00bfbfbf 00bfbfbf 00fefefe 00fefefe
+  007f7f7f 00808080 00808080 00bfbfbf 00bfbfbf 00c0c0c0 00fefefe 00ffffff
+multiplier 129
+  00000000 00000000 00000000 003f3f3f 003f3f3f 003f3f3f 007e7e7e 007e7e7e
+  00000000 00010101 00010101 003f3f3f 00404040 00404040 007e7e7e 007f7f7f
+  00010101 00010101 00020202 00404040 00404040 00414141 007f7f7f 007f7f7f
+  003f3f3f 00404040 00404040 007f7f7f 007f7f7f 007f7f7f 00bebebe 00bebebe
+  00404040 00404040 00414141 007f7f7f 00808080 00808080 00bebebe 00bfbfbf
+  00414141 00414141 00414141 00808080 00808080 00818181 00bfbfbf 00bfbfbf
+  007f7f7f 00808080 00808080 00bebebe 00bfbfbf 00bfbfbf 00fefefe 00fefefe
+  00808080 00808080 00818181 00bfbfbf 00bfbfbf 00c0c0c0 00fefefe 00ffffff
+multiplier 192
+  00000000 00000000 00000000 001f1f1f 00202020 00202020 003f3f3f 003f3f3f
+  00000000 00010101 00010101 00202020 00202020 00212121 00404040 00404040
+  00010101 00010101 00020202 00212121 00212121 00212121 00414141 00414141
+  005f5f5f 005f5f5f 005f5f5f 007f7f7f 007f7f7f 007f7f7f 009e9e9e 009f9f9f
+  00606060 00606060 00606060 007f7f7f 00808080 00808080 009f9f9f 009f9f9f
+  00606060 00616161 00616161 00808080 00808080 00818181 00a0a0a0 00a0a0a0
+  00bebebe 00bebebe 00bfbfbf 00dedede 00dedede 00dedede 00fefefe 00fefefe
+  00bfbfbf 00bfbfbf 00bfbfbf 00dfdfdf 00dfdfdf 00dfdfdf 00fefefe 00ffffff
+multiplier 254
+  00000000 00000000 00000000 00000000 00010101 00010101 00010101 00010101
+  00000000 00010101 00010101 00010101 00010101 00020202 00020202 00020202
+  00010101 00010101 00020202 00020202 00020202 00020202 00030303 00030303
+  007e7e7e 007e7e7e 007e7e7e 007f7f7f 007f7f7f 007f7f7f 007f7f7f 00808080
+  007f7f7f 007f7f7f 007f7f7f 007f7f7f 00808080 00808080 00808080 00808080
+  007f7f7f 00808080 00808080 00808080 00808080 00818181 00818181 00818181
+  00fcfcfc 00fcfcfc 00fcfcfc 00fdfdfd 00fdfdfd 00fdfdfd 00fefefe 00fefefe
+  00fdfdfd 00fdfdfd 00fdfdfd 00fefefe 00fefefe 00fefefe 00fefefe 00ffffff
+multiplier 255
+  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+  00000000 00010101 00010101 00010101 00010101 00010101 00010101 00010101
+  00010101 00010101 00020202 00020202 00020202 00020202 00020202 00020202
+  007e7e7e 007e7e7e 007e7e7e 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f
+  007f7f7f 007f7f7f 007f7f7f 007f7f7f 00808080 00808080 00808080 00808080
+  00808080 00808080 00808080 00808080 00808080 00818181 00818181 00818181
+  00fdfdfd 00fdfdfd 00fdfdfd 00fdfdfd 00fdfdfd 00fdfdfd 00fefefe 00fefefe
+  00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00ffffff
+multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+  00010101 00010101 00010101 00010101 00010101 00010101 00010101 00010101
+  00020202 00020202 00020202 00020202 00020202 00020202 00020202 00020202
+  007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f
+  00808080 00808080 00808080 00808080 00808080 00808080 00808080 00808080
+  00818181 00818181 00818181 00818181 00818181 00818181 00818181 00818181
+  00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe
+  00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff
+multiplier 257
+  00000000 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff
+  00010101 00010101 00000000 00000000 00000000 00000000 00000000 00000000
+  00020202 00020202 00020202 00010101 00010101 00010101 00010101 00010101
+  007f7f7f 007f7f7f 007f7f7f 007f7f7f 007e7e7e 007e7e7e 007e7e7e 007e7e7e
+  00808080 00808080 00808080 00808080 00808080 007f7f7f 007f7f7f 007f7f7f
+  00818181 00818181 00818181 00818181 00818181 00818181 00808080 00808080
+  00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fdfdfd
+  00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff
+multiplier 300
+  00000000 00ffffff 00ffffff 00eaeaea 00eaeaea 00e9e9e9 00d4d4d4 00d4d4d4
+  00010101 00010101 00000000 00ebebeb 00ebebeb 00ebebeb 00d5d5d5 00d5d5d5
+  00020202 00020202 00020202 00ececec 00ececec 00ececec 00d6d6d6 00d6d6d6
+  00949494 00949494 00949494 007f7f7f 007e7e7e 007e7e7e 00696969 00696969
+  00969696 00959595 00959595 00808080 00808080 007f7f7f 006a6a6a 006a6a6a
+  00979797 00979797 00969696 00818181 00818181 00818181 006b6b6b 006b6b6b
+  00292929 00292929 00292929 00131313 00131313 00131313 00fefefe 00fdfdfd
+  002a2a2a 002a2a2a 002a2a2a 00151515 00141414 00141414 00ffffff 00ffffff
+multiplier 511
+  00000000 00ffffff 00fefefe 00818181 00808080 007f7f7f 00020202 00010101
+  00010101 00010101 00000000 00838383 00828282 00818181 00040404 00030303
+  00030303 00020202 00020202 00858585 00848484 00838383 00060606 00050505
+  00fdfdfd 00fcfcfc 00fbfbfb 007f7f7f 007e7e7e 007d7d7d 00000000 00ffffff
+  00ffffff 00fefefe 00fdfdfd 00808080 00808080 007f7f7f 00020202 00010101
+  00010101 00000000 00ffffff 00828282 00818181 00818181 00040404 00030303
+  00fbfbfb 00fafafa 00f9f9f9 007c7c7c 007b7b7b 007a7a7a 00fefefe 00fdfdfd
+  00fdfdfd 00fcfcfc 00fbfbfb 007e7e7e 007d7d7d 007c7c7c 00ffffff 00ffffff
+multiplier 512
+  00000000 00ffffff 00fefefe 00818181 00808080 007f7f7f 00020202 00010101
+  00020202 00010101 00000000 00838383 00828282 00818181 00040404 00030303
+  00040404 00030303 00020202 00858585 00848484 00838383 00060606 00050505
+  00fefefe 00fdfdfd 00fcfcfc 007f7f7f 007e7e7e 007d7d7d 00000000 00ffffff
+  00000000 00ffffff 00fefefe 00818181 00808080 007f7f7f 00020202 00010101
+  00020202 00010101 00000000 00838383 00828282 00818181 00040404 00030303
+  00fcfcfc 00fbfbfb 00fafafa 007d7d7d 007c7c7c 007b7b7b 00fefefe 00fdfdfd
+  00fefefe 00fdfdfd 00fcfcfc 007f7f7f 007e7e7e 007d7d7d 00000000 00ffffff
+multiplier 513
+  00000000 00fefefe 00fdfdfd 00808080 007f7f7f 007e7e7e 00010101 00000000
+  00020202 00010101 00ffffff 00828282 00818181 00808080 00030303 00020202
+  00040404 00030303 00020202 00848484 00838383 00828282 00050505 00040404
+  00fefefe 00fdfdfd 00fcfcfc 007f7f7f 007d7d7d 007c7c7c 00ffffff 00fefefe
+  00000000 00ffffff 00fefefe 00818181 00808080 007e7e7e 00010101 00000000
+  00020202 00010101 00000000 00838383 00828282 00818181 00030303 00020202
+  00fcfcfc 00fbfbfb 00fafafa 007d7d7d 007c7c7c 007b7b7b 00fefefe 00fcfcfc
+  00fefefe 00fdfdfd 00fcfcfc 007f7f7f 007e7e7e 007d7d7d 00000000 00ffffff
+multiplier -1
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00808080 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00ffffff
+multiplier -256
+  00000000 00020202 00040404 00fefefe 00000000 00020202 00fcfcfc 00fefefe
+  00ffffff 00010101 00030303 00fdfdfd 00ffffff 00010101 00fbfbfb 00fdfdfd
+  00fefefe 00000000 00020202 00fcfcfc 00fefefe 00000000 00fafafa 00fcfcfc
+  00818181 00838383 00858585 007f7f7f 00818181 00838383 007d7d7d 007f7f7f
+  00808080 00828282 00848484 007e7e7e 00808080 00828282 007c7c7c 007e7e7e
+  007f7f7f 00818181 00838383 007d7d7d 007f7f7f 00818181 007b7b7b 007d7d7d
+  00020202 00040404 00060606 00000000 00020202 00040404 00fefefe 00000000
+  00010101 00030303 00050505 00ffffff 00010101 00030303 00fdfdfd 00ffffff
+multiplier 2147483648
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+multiplier 4294967295
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 00808080 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00818181 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00808080 00fefefe 00ffffff
+  00ffffff 00000000 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00ffffff
+multiplier 4294967552
+  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+  00010101 00010101 00010101 00010101 00010101 00010101 00010101 00010101
+  00020202 00020202 00020202 00020202 00020202 00020202 00020202 00020202
+  007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f 007f7f7f
+  00808080 00808080 00808080 00808080 00808080 00808080 00808080 00808080
+  00818181 00818181 00818181 00818181 00818181 00818181 00818181 00818181
+  00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe 00fefefe
+  00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff 00ffffff
+multiplier NaN
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+multiplier 1.9
+  00000000 00000000 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00010101 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007e7e7e 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 007f7f7f 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00808080 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fdfdfd 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00fefefe
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+multiplier -0.5
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+  00000000 00010101 00020202 007f7f7f 00808080 00818181 00fefefe 00ffffff
+// alpha: source alpha x destination alpha x color multiplier x alpha multiplier
+color multiplier 0, alpha multiplier 0
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+color multiplier 0, alpha multiplier 1
+  00000000 00000000 7e007fff 7f007eff fd007fff fe007fff
+  00000000 0100ffff 7e007fff 7f007eff fd007fff fe007fff
+  00000000 0100ffff 7f0080ff 7f007eff fd007fff fe007fff
+  00000000 0100ffff 7f0080ff 80007fff fd007fff fe007fff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff fe007fff
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+color multiplier 0, alpha multiplier 128
+  00000000 00000000 3f0081ff 40007fff 7f007eff 7f0080ff
+  00000000 0100ffff 40007fff 40007fff 7f007eff 80007fff
+  3f000000 4000ffff 7f0080ff 7f007eff be007fff bf0080fe
+  40000000 4000ffff 7f0080ff 80007fff bf007ffe bf0080fe
+  7f000000 7f00ffff be007fff bf007ffe fe007fff fe007fff
+  7f000000 8000ffff bf0080fe bf007ffe fe007fff ff0080ff
+color multiplier 0, alpha multiplier 255
+  00000000 00000000 00000000 00000000 00000000 00000000
+  00000000 0100ffff 0100ffff 010000ff 010000ff 0100ffff
+  7e000000 7e00ffff 7f0080ff 7f007eff 7f007eff 7f0080ff
+  7f000000 7f00ffff 7f0080ff 80007fff 80007fff 80007fff
+  fd000000 fd00ffff fd0080ff fd007fff fe007fff fe007fff
+  fe000000 fe00ffff fe007fff fe007fff fe007fff ff0080ff
+color multiplier 0, alpha multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000
+  01000000 0100ffff 0100ffff 010000ff 010000ff 0100ffff
+  7f000000 7f00ffff 7f0080ff 7f007eff 7f007eff 7f0080ff
+  80000000 8000ffff 80007fff 80007fff 80007fff 80007fff
+  fe000000 fe00ffff fe007fff fe007fff fe007fff fe007fff
+  ff000000 ff00ffff ff0080ff ff007fff ff007fff ff0080ff
+color multiplier 0, alpha multiplier 257
+  00000000 ff00ffff ff0080ff ff007fff ff007fff ff0080ff
+  01000000 0100ffff 00000000 00000000 00000000 00000000
+  7f000000 7f00ffff 7f0080ff 7e007fff 7e007fff 7e007fff
+  80000000 8000ffff 80007fff 80007fff 7f007eff 7f0080ff
+  fe000000 fe00ffff fe007fff fe007fff fe007fff fd0080ff
+  ff000000 ff00ffff ff0080ff ff007fff ff007fff ff0080ff
+color multiplier 0, alpha multiplier -1
+  00000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  ff000000 0100ffff 7f0080ff 80007fff fe007fff ff0080ff
+  ff000000 00000000 7f0080ff 80007fff fe007fff ff0080ff
+  ff000000 00000000 7e007fff 80007fff fe007fff ff0080ff
+  ff000000 00000000 7e007fff 7f007eff fe007fff ff0080ff
+  ff000000 00000000 7e007fff 7f007eff fd007fff ff0080ff
+color multiplier 128, alpha multiplier 0
+  00000000 01000000 7f00407e 8000407f fe003f7f ff00407f
+  00000000 0100ff00 7f7ebf7e 807fbf7f fe7fbf7f ff7fbf7f
+  00000000 0100ff00 7f7e807e 807f7f7f fe7f7f7f ff7f807f
+  00000000 0100ff00 7f7e7e7e 807f7f7f fe7f7f7f ff7f7f7f
+  00000000 0100ff00 7f7e7e7e 807f7f7f fe7f7f7f ff7f7f7f
+  00000000 0100ff00 7f7e807e 807f7f7f fe7f7f7f ff7f807f
+color multiplier 128, alpha multiplier 1
+  00000000 00000000 7e00417f 7f003e7e fd003f7f fe00407f
+  00000000 0100ff00 7e7fbe7f 7f7ebf7e fd7fbf7f fe7fbf7f
+  00000000 0100ff00 7f7e807e 7f7e7e7e fd7f7f7f fe7f7f7f
+  00000000 0100ff00 7f7e7e7e 807f7f7f fd7f7f7f fe7f7f7f
+  00000000 0100ff00 7f7e7e7e 807f7f7f fe7f7f7f fe7f7f7f
+  00000000 0100ff00 7f7e807e 807f7f7f fe7f7f7f ff7f807f
+color multiplier 128, alpha multiplier 128
+  00000000 00000000 3f00417d 4000407f 7f003e7e 7f00407e
+  00000000 0100ff00 407fbf7f 407fbf7f 7f7ebf7e 807fbf7f
+  3f7d4100 407fbf7f 7f7e807e 7f7e7e7e be7f7f7f bf7f807f
+  407f4000 407fbf7f 7f7e7e7e 807f7f7f bf7f7f7f bf7f7f7f
+  7f7e3e00 7f7ebf7e be7f7f7f bf7f7f7f fe7f7f7f fe7f7f7f
+  7f7e4000 807fbf7f bf7f807f bf7f7f7f fe7f7f7f ff7f807f
+color multiplier 128, alpha multiplier 255
+  00000000 00000000 00000000 00000000 00000000 00000000
+  00000000 0100ff00 0100ff00 0100ff00 0100ff00 0100ff00
+  7e7f4100 7e7fbe7f 7f7e807e 7f7e7e7e 7f7e7e7e 7f7e807e
+  7f7e3e00 7f7ebf7e 7f7e7e7e 807f7f7f 807f7f7f 807f7f7f
+  fd7f3f00 fd7fbf7f fd7f7f7f fd7f7f7f fe7f7f7f fe7f7f7f
+  fe7f4000 fe7fbf7f fe7f7f7f fe7f7f7f fe7f7f7f ff7f807f
+color multiplier 128, alpha multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000
+  01000000 0100ff00 0100ff00 0100ff00 0100ff00 0100ff00
+  7f7e4000 7f7ebf7e 7f7e807e 7f7e7e7e 7f7e7e7e 7f7e807e
+  807f4000 807fbf7f 807f7f7f 807f7f7f 807f7f7f 807f7f7f
+  fe7f3f00 fe7fbf7f fe7f7f7f fe7f7f7f fe7f7f7f fe7f7f7f
+  ff7f4000 ff7fbf7f ff7f807f ff7f7f7f ff7f7f7f ff7f807f
+color multiplier 128, alpha multiplier 257
+  00000000 ff007f7f ff00407f ff003f7f ff003f7f ff00407f
+  01000000 0100ff00 00000000 00000000 00000000 00000000
+  7f7e4000 7f7ebf7e 7f7e807e 7e7f7f7f 7e7f7f7f 7e7f7f7f
+  807f4000 807fbf7f 807f7f7f 807f7f7f 7f7e7e7e 7f7e7e7e
+  fe7f3f00 fe7fbf7f fe7f7f7f fe7f7f7f fe7f7f7f fd7f7f7f
+  ff7f4000 ff7fbf7f ff7f807f ff7f7f7f ff7f7f7f ff7f807f
+color multiplier 128, alpha multiplier -1
+  00000000 01000000 7f00407e 8000407f fe003f7f ff00407f
+  ff7f7f00 0100ff00 7f7ebf7e 807fbf7f fe7fbf7f ff7fbf7f
+  ff7f4000 00000000 7f7e807e 807f7f7f fe7f7f7f ff7f807f
+  ff7f3f00 00000000 7e7f7f7f 807f7f7f fe7f7f7f ff7f7f7f
+  ff7f3f00 00000000 7e7f7f7f 7f7e7e7e fe7f7f7f ff7f7f7f
+  ff7f4000 00000000 7e7f7f7f 7f7e7e7e fd7f7f7f ff7f807f
+color multiplier 256, alpha multiplier 0
+  00000000 01000000 7f000000 80000000 fe000000 ff000000
+  00000000 01ffff00 7fffff00 80ffff00 feffff00 ffffff00
+  00000000 01ffff00 7fff8000 80ff7f00 feff7f00 ffff8000
+  00000000 01ff0000 7fff7e00 80ff7f00 feff7f00 ffff7f00
+  00000000 01ff0000 7fff7e00 80ff7f00 feff7f00 ffff7f00
+  00000000 01ffff00 7fff8000 80ff7f00 feff7f00 ffff8000
+color multiplier 256, alpha multiplier 1
+  00000000 00000000 7e000000 7f000000 fd000000 fe000000
+  00000000 01ffff00 7effff00 7fffff00 fdffff00 feffff00
+  00000000 01ffff00 7fff8000 7fff8000 fdff8000 feff7f00
+  00000000 01ff0000 7fff7e00 80ff7f00 fdff7f00 feff7f00
+  00000000 01ff0000 7fff7e00 80ff7f00 feff7f00 feff7f00
+  00000000 01ffff00 7fff8000 80ff7f00 feff7f00 ffff8000
+color multiplier 256, alpha multiplier 128
+  00000000 00000000 3f000000 40000000 7f000000 7f000000
+  00000000 01ffff00 40ffff00 40ffff00 7fffff00 80ffff00
+  3fff8100 40ff7f00 7fff8000 7fff8000 beff7f00 bffe8000
+  40ff7f00 40ff7f00 7fff7e00 80ff7f00 bffe7f00 bffe7f00
+  7fff7e00 7fff7e00 beff7f00 bffe7f00 feff7f00 feff7f00
+  7fff8000 80ff7f00 bffe8000 bffe8000 feff7f00 ffff8000
+color multiplier 256, alpha multiplier 255
+  00000000 00000000 00000000 00000000 00000000 00000000
+  00000000 01ffff00 01ffff00 01ffff00 01ffff00 01ffff00
+  7eff7f00 7eff7f00 7fff8000 7fff8000 7fff8000 7fff8000
+  7fff7e00 7fff7e00 7fff7e00 80ff7f00 80ff7f00 80ff7f00
+  fdff7f00 fdff7f00 fdff7f00 fdff7f00 feff7f00 feff7f00
+  feff7f00 feff7f00 feff7f00 feff7f00 feff7f00 ffff8000
+color multiplier 256, alpha multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000
+  01ffff00 01ffff00 01ffff00 01ffff00 01ffff00 01ffff00
+  7fff8000 7fff8000 7fff8000 7fff8000 7fff8000 7fff8000
+  80ff7f00 80ff7f00 80ff7f00 80ff7f00 80ff7f00 80ff7f00
+  feff7f00 feff7f00 feff7f00 feff7f00 feff7f00 feff7f00
+  ffff8000 ffff8000 ffff8000 ffff8000 ffff8000 ffff8000
+color multiplier 256, alpha multiplier 257
+  00000000 ff000000 ff000000 ff000000 ff000000 ff000000
+  01ffff00 01ffff00 00000000 00000000 00000000 00000000
+  7fff8000 7fff8000 7fff8000 7eff7f00 7eff7f00 7eff7f00
+  80ff7f00 80ff7f00 80ff7f00 80ff7f00 7fff7e00 7fff7e00
+  feff7f00 feff7f00 feff7f00 feff7f00 feff7f00 fdff7f00
+  ffff8000 ffff8000 ffff8000 ffff8000 ffff8000 ffff8000
+color multiplier 256, alpha multiplier -1
+  00000000 01000000 7f000000 80000000 fe000000 ff000000
+  ffffff00 01ffff00 7fffff00 80ffff00 feffff00 ffffff00
+  ffff8000 00000000 7fff8000 80ff7f00 feff7f00 ffff8000
+  ffff7f00 00000000 7eff7f00 80ff7f00 feff7f00 ffff7f00
+  ffff7f00 00000000 7eff7f00 7fff7e00 feff7f00 ffff7f00
+  ffff8000 00000000 7eff7f00 7fff8000 fdff8000 ffff8000
+color multiplier 257, alpha multiplier 0
+  00000000 0100ffff 7f00ffff 8000ffff fe00ffff ff00ffff
+  00000000 01ffffff 7fffffff 80ffffff feffffff ffffffff
+  00000000 01ff00ff 7fff80ff 80ff7fff feff7fff ffff80ff
+  00000000 01ff00ff 7fff7eff 80ff7fff feff7fff ffff7eff
+  00000000 01ff00ff 7fff7eff 80ff7fff feff7fff ffff7eff
+  00000000 01ff00ff 7fff80ff 80ff7fff feff7fff ffff80ff
+color multiplier 257, alpha multiplier 1
+  00000000 00000000 7e00ffff 7f00ffff fd00ffff fe00ffff
+  00000000 01ffffff 7effffff 7fffffff fdffffff feffffff
+  00000000 01ff00ff 7fff80ff 7fff80ff fdff80ff feff7fff
+  00000000 01ff00ff 7fff7eff 80ff7fff fdff7fff feff7eff
+  00000000 01ff00ff 7fff7eff 80ff7fff feff7fff feff7eff
+  00000000 01ff00ff 7fff80ff 80ff7fff feff7fff ffff80ff
+color multiplier 257, alpha multiplier 128
+  00000000 00000000 3f00ffff 4000ffff 7f00ffff 7f00ffff
+  00000000 01ffffff 40ffffff 40ffffff 7fffffff 80ffffff
+  3fff8100 40ff7fff 7fff80ff 7fff80ff beff7fff bffe80fe
+  40ff7f00 40ff7fff 7fff7eff 80ff7fff bffe7ffe bffe7dfe
+  7fff7e00 7fff7eff beff7eff bffe7ffe feff7fff feff7eff
+  7fff8000 80ff7fff bffe80fe bffe80fe feff7fff ffff80ff
+color multiplier 257, alpha multiplier 255
+  00000000 00000000 00000000 00000000 00000000 00000000
+  00000000 01ffffff 01ffffff 01ffffff 01ffffff 01ffffff
+  7eff7f00 7eff7fff 7fff80ff 7fff80ff 7fff80ff 7fff80ff
+  7fff7e00 7fff7eff 7fff7eff 80ff7fff 80ff7fff 80ff7eff
+  fdff7f00 fdff7eff fdff7eff fdff7fff feff7fff feff7eff
+  feff7f00 feff7fff feff7fff feff7fff feff7fff ffff80ff
+color multiplier 257, alpha multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000
+  01ffff00 01ffffff 01ffffff 01ffffff 01ffffff 01ffffff
+  7fff8000 7fff7eff 7fff80ff 7fff80ff 7fff80ff 7fff80ff
+  80ff7f00 80ff7eff 80ff7eff 80ff7fff 80ff7fff 80ff7eff
+  feff7f00 feff7eff feff7eff feff7fff feff7fff feff7eff
+  ffff8000 ffff7fff ffff80ff ffff80ff ffff80ff ffff80ff
+color multiplier 257, alpha multiplier 257
+  00000000 ff00ffff ff00ffff ff00ffff ff00ffff ff00ffff
+  01ffff00 01ffffff 00000000 00000000 00000000 00000000
+  7fff8000 7fff7eff 7fff80ff 7eff7fff 7eff7fff 7eff7fff
+  80ff7f00 80ff7eff 80ff7eff 80ff7fff 7fff7eff 7fff7eff
+  feff7f00 feff7eff feff7eff feff7fff feff7fff fdff7eff
+  ffff8000 ffff7fff ffff80ff ffff80ff ffff80ff ffff80ff
+color multiplier 257, alpha multiplier -1
+  00000000 0100ffff 7f00ffff 8000ffff fe00ffff ff00ffff
+  ffffff00 01ffffff 7fffffff 80ffffff feffffff ffffffff
+  ffff8000 00000000 7fff80ff 80ff7fff feff7fff ffff80ff
+  ffff7f00 00000000 7eff7dff 80ff7fff feff7fff ffff7eff
+  ffff7f00 00000000 7eff7dff 7fff7eff feff7fff ffff7eff
+  ffff8000 00000000 7eff7fff 7fff80ff fdff80ff ffff80ff
+// each channel with its own multiplier
+transparent false, 0,64,128,192: ff003f7f
+transparent false, 192,128,64,0: ffbf7f3f
+transparent false, 64,0,192,128: ff3f00bf
+transparent true, 0,64,128,192: bf003f7f
+transparent true, 192,128,64,0: 00000000
+transparent true, 64,0,192,128: 7f3e00bf
+// transparency of source x destination
+source ffff0000, destination ff0000ff, multiplier 128
+  ff7f007f
+source ffff0000, destination ff0000ff, multiplier 256
+  ffff0000
+source ffff0000, destination 400000ff, multiplier 128
+  9f7f007f
+source ffff0000, destination 400000ff, multiplier 256
+  ffff0000
+source 80ff0000, destination ff0000ff, multiplier 128
+  ff7f007f
+source 80ff0000, destination ff0000ff, multiplier 256
+  ffff0000
+source 80ff0000, destination 400000ff, multiplier 128
+  607f007f
+source 80ff0000, destination 400000ff, multiplier 256
+  80ff0000
+// source rectangle x destination point
+(x=0, y=0, w=4, h=1) -> (x=0, y=0): a0 a1 a2 a3
+(x=0, y=0, w=4, h=1) -> (x=1, y=0): 10 a0 a1 a2
+(x=0, y=0, w=4, h=1) -> (x=-1, y=0): a1 a2 a3 13
+(x=0, y=0, w=4, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=0, y=0, w=4, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0, y=0, w=4, h=1) -> (x=0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=4, h=1) -> (x=0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=4, h=1) -> (x=1.5, y=0): 10 a0 a1 a2
+(x=0, y=0, w=4, h=1) -> (x=-0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=4, h=1) -> (x=-0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=4, h=1) -> (x=-1.5, y=0): a1 a2 a3 13
+(x=0, y=0, w=4, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0, y=0, w=4, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0, y=0, w=4, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=0, y=0): a1 a2 12 13
+(x=1, y=0, w=2, h=1) -> (x=1, y=0): 10 a1 a2 13
+(x=1, y=0, w=2, h=1) -> (x=-1, y=0): a2 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=1, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=0.5, y=0): a1 a2 12 13
+(x=1, y=0, w=2, h=1) -> (x=0.9, y=0): a1 a2 12 13
+(x=1, y=0, w=2, h=1) -> (x=1.5, y=0): 10 a1 a2 13
+(x=1, y=0, w=2, h=1) -> (x=-0.5, y=0): a1 a2 12 13
+(x=1, y=0, w=2, h=1) -> (x=-0.9, y=0): a1 a2 12 13
+(x=1, y=0, w=2, h=1) -> (x=-1.5, y=0): a2 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-1, y=0, w=3, h=1) -> (x=0, y=0): 10 a0 a1 13
+(x=-1, y=0, w=3, h=1) -> (x=1, y=0): 10 11 a0 a1
+(x=-1, y=0, w=3, h=1) -> (x=-1, y=0): a0 a1 12 13
+(x=-1, y=0, w=3, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-1, y=0, w=3, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-1, y=0, w=3, h=1) -> (x=0.5, y=0): 10 a0 a1 13
+(x=-1, y=0, w=3, h=1) -> (x=0.9, y=0): 10 a0 a1 13
+(x=-1, y=0, w=3, h=1) -> (x=1.5, y=0): 10 11 a0 a1
+(x=-1, y=0, w=3, h=1) -> (x=-0.5, y=0): 10 a0 a1 13
+(x=-1, y=0, w=3, h=1) -> (x=-0.9, y=0): 10 a0 a1 13
+(x=-1, y=0, w=3, h=1) -> (x=-1.5, y=0): a0 a1 12 13
+(x=-1, y=0, w=3, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-1, y=0, w=3, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-1, y=0, w=3, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=0, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=1, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-2, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-2, y=0, w=3, h=1) -> (x=0, y=0): 10 11 a0 13
+(x=-2, y=0, w=3, h=1) -> (x=1, y=0): 10 11 12 a0
+(x=-2, y=0, w=3, h=1) -> (x=-1, y=0): 10 a0 12 13
+(x=-2, y=0, w=3, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-2, y=0, w=3, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-2, y=0, w=3, h=1) -> (x=0.5, y=0): 10 11 a0 13
+(x=-2, y=0, w=3, h=1) -> (x=0.9, y=0): 10 11 a0 13
+(x=-2, y=0, w=3, h=1) -> (x=1.5, y=0): 10 11 12 a0
+(x=-2, y=0, w=3, h=1) -> (x=-0.5, y=0): 10 11 a0 13
+(x=-2, y=0, w=3, h=1) -> (x=-0.9, y=0): 10 11 a0 13
+(x=-2, y=0, w=3, h=1) -> (x=-1.5, y=0): 10 a0 12 13
+(x=-2, y=0, w=3, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-2, y=0, w=3, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-2, y=0, w=3, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=0, y=0): a3 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=1, y=0): 10 a3 12 13
+(x=3, y=0, w=4, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=3, y=0): 10 11 12 a3
+(x=3, y=0, w=4, h=1) -> (x=4, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=0.5, y=0): a3 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=0.9, y=0): a3 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=1.5, y=0): 10 a3 12 13
+(x=3, y=0, w=4, h=1) -> (x=-0.5, y=0): a3 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=-0.9, y=0): a3 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=3, y=0, w=4, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=0, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=1, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=3, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=4, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=4, y=0, w=1, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=0, y=0): a0 a1 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=1, y=0): 10 a0 a1 13
+(x=0.5, y=0, w=2, h=1) -> (x=-1, y=0): a1 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=0.5, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=0.5, y=0): a0 a1 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=0.9, y=0): a0 a1 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=1.5, y=0): 10 a0 a1 13
+(x=0.5, y=0, w=2, h=1) -> (x=-0.5, y=0): a0 a1 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=-0.9, y=0): a0 a1 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=-1.5, y=0): a1 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0.5, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=0, y=0): a1 a2 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=1, y=0): 10 a1 a2 13
+(x=0.9, y=0, w=2, h=1) -> (x=-1, y=0): a2 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=0.9, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=0.5, y=0): a1 a2 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=0.9, y=0): a1 a2 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=1.5, y=0): 10 a1 a2 13
+(x=0.9, y=0, w=2, h=1) -> (x=-0.5, y=0): a1 a2 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=-0.9, y=0): a1 a2 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=-1.5, y=0): a2 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0.9, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=0, y=0): a2 a3 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=1, y=0): 10 a2 a3 13
+(x=1.5, y=0, w=2, h=1) -> (x=-1, y=0): a3 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 a2
+(x=1.5, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=0.5, y=0): a2 a3 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=0.9, y=0): a2 a3 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=1.5, y=0): 10 a2 a3 13
+(x=1.5, y=0, w=2, h=1) -> (x=-0.5, y=0): a2 a3 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=-0.9, y=0): a2 a3 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=-1.5, y=0): a3 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1.5, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=0, y=0): a2 a3 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=1, y=0): 10 a2 a3 13
+(x=2.5, y=0, w=1, h=1) -> (x=-1, y=0): a3 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=3, y=0): 10 11 12 a2
+(x=2.5, y=0, w=1, h=1) -> (x=4, y=0): 10 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=0.5, y=0): a2 a3 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=0.9, y=0): a2 a3 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=1.5, y=0): 10 a2 a3 13
+(x=2.5, y=0, w=1, h=1) -> (x=-0.5, y=0): a2 a3 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=-0.9, y=0): a2 a3 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=-1.5, y=0): a3 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=2.5, y=0, w=1, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=0, y=0): a0 a1 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=1, y=0): 10 a0 a1 13
+(x=-0.5, y=0, w=2, h=1) -> (x=-1, y=0): a1 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=-0.5, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=0.5, y=0): a0 a1 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=0.9, y=0): a0 a1 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=1.5, y=0): 10 a0 a1 13
+(x=-0.5, y=0, w=2, h=1) -> (x=-0.5, y=0): a0 a1 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=-0.9, y=0): a0 a1 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=-1.5, y=0): a1 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-0.5, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-1.5, y=0, w=3, h=1) -> (x=0, y=0): 10 11 a0 a1
+(x=-1.5, y=0, w=3, h=1) -> (x=1, y=0): 10 11 12 a0
+(x=-1.5, y=0, w=3, h=1) -> (x=-1, y=0): 10 a0 a1 13
+(x=-1.5, y=0, w=3, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-1.5, y=0, w=3, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-1.5, y=0, w=3, h=1) -> (x=0.5, y=0): 10 11 a0 a1
+(x=-1.5, y=0, w=3, h=1) -> (x=0.9, y=0): 10 11 a0 a1
+(x=-1.5, y=0, w=3, h=1) -> (x=1.5, y=0): 10 11 12 a0
+(x=-1.5, y=0, w=3, h=1) -> (x=-0.5, y=0): 10 11 a0 a1
+(x=-1.5, y=0, w=3, h=1) -> (x=-0.9, y=0): 10 11 a0 a1
+(x=-1.5, y=0, w=3, h=1) -> (x=-1.5, y=0): 10 a0 a1 13
+(x=-1.5, y=0, w=3, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-1.5, y=0, w=3, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-1.5, y=0, w=3, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=0, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=1, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=3, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=0, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=0, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=1, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=3, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=0.4, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=0, y=0): a1 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=1, y=0): 10 a1 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=1, y=0, w=0.5, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=0.5, y=0): a1 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=0.9, y=0): a1 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=1.5, y=0): 10 a1 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=-0.5, y=0): a1 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=-0.9, y=0): a1 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=0.5, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=0, y=0): a1 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=1, y=0): 10 a1 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=1, y=0, w=1.4, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=0.5, y=0): a1 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=0.9, y=0): a1 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=1.5, y=0): 10 a1 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=-0.5, y=0): a1 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=-0.9, y=0): a1 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=1.4, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=0, y=0): a1 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=1, y=0): 10 a1 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=1, y=0, w=1.5, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=0.5, y=0): a1 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=0.9, y=0): a1 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=1.5, y=0): 10 a1 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=-0.5, y=0): a1 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=-0.9, y=0): a1 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=1.5, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=0, y=0): a1 a2 a3 13
+(x=1, y=0, w=2.5, h=1) -> (x=1, y=0): 10 a1 a2 a3
+(x=1, y=0, w=2.5, h=1) -> (x=-1, y=0): a2 a3 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=3, y=0): 10 11 12 a1
+(x=1, y=0, w=2.5, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=0.5, y=0): a1 a2 a3 13
+(x=1, y=0, w=2.5, h=1) -> (x=0.9, y=0): a1 a2 a3 13
+(x=1, y=0, w=2.5, h=1) -> (x=1.5, y=0): 10 a1 a2 a3
+(x=1, y=0, w=2.5, h=1) -> (x=-0.5, y=0): a1 a2 a3 13
+(x=1, y=0, w=2.5, h=1) -> (x=-0.9, y=0): a1 a2 a3 13
+(x=1, y=0, w=2.5, h=1) -> (x=-1.5, y=0): a2 a3 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=2.5, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=0, y=0): a0 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=1, y=0): 10 a0 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=1, y=0, w=-0.5, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=0.5, y=0): a0 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=0.9, y=0): a0 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=1.5, y=0): 10 a0 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=-0.5, y=0): a0 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=-0.9, y=0): a0 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=-0.5, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=0, y=0): a0 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=1, y=0): 10 a0 12 13
+(x=1, y=0, w=-1, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=1, y=0, w=-1, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=0.5, y=0): a0 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=0.9, y=0): a0 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=1.5, y=0): 10 a0 12 13
+(x=1, y=0, w=-1, h=1) -> (x=-0.5, y=0): a0 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=-0.9, y=0): a0 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=-1, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=0, y=0): a0 a1 12 13
+(x=2, y=0, w=-2, h=1) -> (x=1, y=0): 10 a0 a1 13
+(x=2, y=0, w=-2, h=1) -> (x=-1, y=0): a1 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=2, y=0, w=-2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=0.5, y=0): a0 a1 12 13
+(x=2, y=0, w=-2, h=1) -> (x=0.9, y=0): a0 a1 12 13
+(x=2, y=0, w=-2, h=1) -> (x=1.5, y=0): 10 a0 a1 13
+(x=2, y=0, w=-2, h=1) -> (x=-0.5, y=0): a0 a1 12 13
+(x=2, y=0, w=-2, h=1) -> (x=-0.9, y=0): a0 a1 12 13
+(x=2, y=0, w=-2, h=1) -> (x=-1.5, y=0): a1 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=2, y=0, w=-2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=3, y=0, w=-5, h=1) -> (x=0, y=0): 10 11 a0 a1
+(x=3, y=0, w=-5, h=1) -> (x=1, y=0): 10 11 12 a0
+(x=3, y=0, w=-5, h=1) -> (x=-1, y=0): 10 a0 a1 a2
+(x=3, y=0, w=-5, h=1) -> (x=3, y=0): 10 11 12 13
+(x=3, y=0, w=-5, h=1) -> (x=4, y=0): 10 11 12 13
+(x=3, y=0, w=-5, h=1) -> (x=0.5, y=0): 10 11 a0 a1
+(x=3, y=0, w=-5, h=1) -> (x=0.9, y=0): 10 11 a0 a1
+(x=3, y=0, w=-5, h=1) -> (x=1.5, y=0): 10 11 12 a0
+(x=3, y=0, w=-5, h=1) -> (x=-0.5, y=0): 10 11 a0 a1
+(x=3, y=0, w=-5, h=1) -> (x=-0.9, y=0): 10 11 a0 a1
+(x=3, y=0, w=-5, h=1) -> (x=-1.5, y=0): 10 a0 a1 a2
+(x=3, y=0, w=-5, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=3, y=0, w=-5, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=3, y=0, w=-5, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0, y=0, w=1000, h=1) -> (x=0, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1000, h=1) -> (x=1, y=0): 10 a0 a1 a2
+(x=0, y=0, w=1000, h=1) -> (x=-1, y=0): a1 a2 a3 13
+(x=0, y=0, w=1000, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=0, y=0, w=1000, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0, y=0, w=1000, h=1) -> (x=0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1000, h=1) -> (x=0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1000, h=1) -> (x=1.5, y=0): 10 a0 a1 a2
+(x=0, y=0, w=1000, h=1) -> (x=-0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1000, h=1) -> (x=-0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1000, h=1) -> (x=-1.5, y=0): a1 a2 a3 13
+(x=0, y=0, w=1000, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0, y=0, w=1000, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0, y=0, w=1000, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0, y=0, w=10000000000, h=1) -> (x=0, y=0): a0 a1 a2 a3
+(x=0, y=0, w=10000000000, h=1) -> (x=1, y=0): 10 a0 a1 a2
+(x=0, y=0, w=10000000000, h=1) -> (x=-1, y=0): a1 a2 a3 13
+(x=0, y=0, w=10000000000, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=0, y=0, w=10000000000, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0, y=0, w=10000000000, h=1) -> (x=0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=10000000000, h=1) -> (x=0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=10000000000, h=1) -> (x=1.5, y=0): 10 a0 a1 a2
+(x=0, y=0, w=10000000000, h=1) -> (x=-0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=10000000000, h=1) -> (x=-0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=10000000000, h=1) -> (x=-1.5, y=0): a1 a2 a3 13
+(x=0, y=0, w=10000000000, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0, y=0, w=10000000000, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0, y=0, w=10000000000, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=0, y=0): a0 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=1, y=0): 10 a0 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=1, y=0, w=NaN, h=1) -> (x=4, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=0.5, y=0): a0 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=0.9, y=0): a0 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=1.5, y=0): 10 a0 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=-0.5, y=0): a0 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=-0.9, y=0): a0 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=1, y=0, w=NaN, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=0, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=1, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=NaN, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=0, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=1, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=Infinity, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0, y=0, w=Infinity, h=1) -> (x=0, y=0): a0 a1 a2 a3
+(x=0, y=0, w=Infinity, h=1) -> (x=1, y=0): 10 a0 a1 a2
+(x=0, y=0, w=Infinity, h=1) -> (x=-1, y=0): a1 a2 a3 13
+(x=0, y=0, w=Infinity, h=1) -> (x=3, y=0): 10 11 12 a0
+(x=0, y=0, w=Infinity, h=1) -> (x=4, y=0): 10 11 12 13
+(x=0, y=0, w=Infinity, h=1) -> (x=0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=Infinity, h=1) -> (x=0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=Infinity, h=1) -> (x=1.5, y=0): 10 a0 a1 a2
+(x=0, y=0, w=Infinity, h=1) -> (x=-0.5, y=0): a0 a1 a2 a3
+(x=0, y=0, w=Infinity, h=1) -> (x=-0.9, y=0): a0 a1 a2 a3
+(x=0, y=0, w=Infinity, h=1) -> (x=-1.5, y=0): a1 a2 a3 13
+(x=0, y=0, w=Infinity, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=0, y=0, w=Infinity, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=0, y=0, w=Infinity, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=0, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=1, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-10000000000, y=0, w=20000000000, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=0, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=1, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=3, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=4, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=2147483647, y=0, w=2, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=0, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=1, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=-1, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=3, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=4, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=0.5, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=0.9, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=1.5, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=-0.5, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=-0.9, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=-1.5, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=NaN, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=Infinity, y=0): 10 11 12 13
+(x=-2147483648, y=0, w=2147483650, h=1) -> (x=2147483648, y=0): 10 11 12 13
+(x=0, y=0, w=1, h=4) -> (x=0, y=0): a0 a1 a2 a3
+(x=0, y=0, w=1, h=4) -> (x=0, y=1): 10 a0 a1 a2
+(x=0, y=0, w=1, h=4) -> (x=0, y=-1): a1 a2 a3 13
+(x=0, y=0, w=1, h=4) -> (x=0, y=0.9): a0 a1 a2 a3
+(x=0, y=0, w=1, h=4) -> (x=0, y=-0.9): a0 a1 a2 a3
+(x=0, y=0, w=1, h=4) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=0): a1 a2 12 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=1): 10 a1 a2 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=-1): a2 11 12 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=0.9): a1 a2 12 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=-0.9): a1 a2 12 13
+(x=0, y=1, w=1, h=2) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=-1, w=1, h=3) -> (x=0, y=0): 10 a0 a1 13
+(x=0, y=-1, w=1, h=3) -> (x=0, y=1): 10 11 a0 a1
+(x=0, y=-1, w=1, h=3) -> (x=0, y=-1): a0 a1 12 13
+(x=0, y=-1, w=1, h=3) -> (x=0, y=0.9): 10 a0 a1 13
+(x=0, y=-1, w=1, h=3) -> (x=0, y=-0.9): 10 a0 a1 13
+(x=0, y=-1, w=1, h=3) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=0): a0 a1 12 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=1): 10 a0 a1 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=-1): a1 11 12 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=0.9): a0 a1 12 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=-0.9): a0 a1 12 13
+(x=0, y=0.5, w=1, h=2) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=0): a1 a2 12 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=1): 10 a1 a2 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=-1): a2 11 12 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=0.9): a1 a2 12 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=-0.9): a1 a2 12 13
+(x=0, y=0.9, w=1, h=2) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=0): a0 11 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=1): 10 a0 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=-1): 10 11 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=0.9): a0 11 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=-0.9): a0 11 12 13
+(x=0, y=1, w=1, h=-1) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=0): a0 11 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=1): 10 a0 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=-1): 10 11 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=0.9): a0 11 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=-0.9): a0 11 12 13
+(x=0, y=1, w=1, h=NaN) -> (x=0, y=NaN): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=0): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=1): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=-1): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=0.9): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=-0.9): 10 11 12 13
+(x=0, y=NaN, w=1, h=2) -> (x=0, y=NaN): 10 11 12 13
+// same bitmap
+(x=0, y=0, w=5, h=1) -> (x=1, y=0), multiplier 128
+  00000000 00001000 00002800 00004400 00006200 00008100
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=5, h=1) -> (x=1, y=0), multiplier 256
+  00000000 00000000 00000000 00000000 00000000 00000000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=1, y=0, w=5, h=1) -> (x=0, y=0), multiplier 128
+  00001000 00003000 00005000 00007000 00009000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=1, y=0, w=5, h=1) -> (x=0, y=0), multiplier 256
+  00002000 00004000 00006000 00008000 0000a000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=1, h=5) -> (x=0, y=1), multiplier 128
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000010 00002020 00004020 00006020 00008020 0000a020
+  00000028 00002040 00004040 00006040 00008040 0000a040
+  00000044 00002060 00004060 00006060 00008060 0000a060
+  00000062 00002080 00004080 00006080 00008080 0000a080
+  00000081 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=1, h=5) -> (x=0, y=1), multiplier 256
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000000 00002020 00004020 00006020 00008020 0000a020
+  00000000 00002040 00004040 00006040 00008040 0000a040
+  00000000 00002060 00004060 00006060 00008060 0000a060
+  00000000 00002080 00004080 00006080 00008080 0000a080
+  00000000 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=1, w=1, h=5) -> (x=0, y=0), multiplier 128
+  00000010 00002000 00004000 00006000 00008000 0000a000
+  00000030 00002020 00004020 00006020 00008020 0000a020
+  00000050 00002040 00004040 00006040 00008040 0000a040
+  00000070 00002060 00004060 00006060 00008060 0000a060
+  00000090 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=1, w=1, h=5) -> (x=0, y=0), multiplier 256
+  00000020 00002000 00004000 00006000 00008000 0000a000
+  00000040 00002020 00004020 00006020 00008020 0000a020
+  00000060 00002040 00004040 00006040 00008040 0000a040
+  00000080 00002060 00004060 00006060 00008060 0000a060
+  000000a0 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=4, h=4) -> (x=2, y=2), multiplier 128
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00002020 00004020 00006020 00008020
+  00000060 00002060 00002040 00004040 00006040 00008040
+  00000080 00002080 00002060 00004060 00005050 00007050
+  000000a0 000020a0 00002080 00004080 00005070 00007070
+(x=0, y=0, w=4, h=4) -> (x=2, y=2), multiplier 256
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00000000 00002000 00004000 00006000
+  00000060 00002060 00000020 00002020 00004020 00006020
+  00000080 00002080 00000040 00002040 00000000 00002000
+  000000a0 000020a0 00000060 00002060 00000020 00002020
+(x=2, y=2, w=4, h=4) -> (x=0, y=0), multiplier 128
+  00002020 00004020 00006020 00008020 00008000 0000a000
+  00002040 00004040 00006040 00008040 00008020 0000a020
+  00002060 00004060 00006060 00008060 00008040 0000a040
+  00002080 00004080 00006080 00008080 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=2, y=2, w=4, h=4) -> (x=0, y=0), multiplier 256
+  00004040 00006040 00008040 0000a040 00008000 0000a000
+  00004060 00006060 00008060 0000a060 00008020 0000a020
+  00004080 00006080 00008080 0000a080 00008040 0000a040
+  000040a0 000060a0 000080a0 0000a0a0 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=6, h=6) -> (x=0, y=0), multiplier 128
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+(x=0, y=0, w=6, h=6) -> (x=0, y=0), multiplier 256
+  00000000 00002000 00004000 00006000 00008000 0000a000
+  00000020 00002020 00004020 00006020 00008020 0000a020
+  00000040 00002040 00004040 00006040 00008040 0000a040
+  00000060 00002060 00004060 00006060 00008060 0000a060
+  00000080 00002080 00004080 00006080 00008080 0000a080
+  000000a0 000020a0 000040a0 000060a0 000080a0 0000a0a0
+// errors
+valid this, valid source, rectangle true, point true
+  no error
+  ff000000 ffffffff
+valid this, valid source, rectangle true, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter destPoint must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, valid source, rectangle false, point true
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, valid source, rectangle false, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, null source, rectangle true, point true
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceBitmapData must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, null source, rectangle true, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceBitmapData must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, null source, rectangle false, point true
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceBitmapData must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, null source, rectangle false, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceBitmapData must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, disposed source, rectangle true, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, disposed source, rectangle true, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter destPoint must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, disposed source, rectangle false, point true
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, disposed source, rectangle false, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, this source, rectangle true, point true
+  no error
+  ff000000 ff000000
+valid this, this source, rectangle true, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter destPoint must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, this source, rectangle false, point true
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+valid this, this source, rectangle false, point false
+  [class TypeError]
+  TypeError: Error #2007: Parameter sourceRect must be non-null.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+  ff000000 ff000000
+disposed this, valid source, rectangle true, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, valid source, rectangle true, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, valid source, rectangle false, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, valid source, rectangle false, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, null source, rectangle true, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, null source, rectangle true, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, null source, rectangle false, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, null source, rectangle false, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, disposed source, rectangle true, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, disposed source, rectangle true, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, disposed source, rectangle false, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, disposed source, rectangle false, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, this source, rectangle true, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, this source, rectangle true, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, this source, rectangle false, point true
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
+disposed this, this source, rectangle false, point false
+  [class ArgumentError]
+  ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/merge()
+	at Test$/error()
+	at Test()
