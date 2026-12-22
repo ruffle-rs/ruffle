@@ -82,6 +82,13 @@ pub fn set_matrix<'gc>(
             let matrix = object_to_matrix(obj);
             dobj.set_matrix3d(activation.gc(), None);
             dobj.set_matrix(matrix);
+
+            dobj.set_transformed_by_script(true);
+            if let Some(parent) = dobj.parent() {
+                // Self-transform changes are automatically handled,
+                // we only want to inform ancestors to avoid unnecessary invalidations for tx/ty
+                parent.invalidate_cached_bitmap();
+            }
         }
         (None, None) => {
             let matrix = dobj.base().matrix();
@@ -93,19 +100,10 @@ pub fn set_matrix<'gc>(
                 )),
             );
             dobj.set_matrix(Matrix::IDENTITY);
-            return Ok(Value::Undefined);
         }
-        (None, Some(_mat3dobj)) => {
-            return Ok(Value::Undefined);
-        }
+        (None, Some(_mat3dobj)) => (),
     }
 
-    dobj.set_transformed_by_script(true);
-    if let Some(parent) = dobj.parent() {
-        // Self-transform changes are automatically handled,
-        // we only want to inform ancestors to avoid unnecessary invalidations for tx/ty
-        parent.invalidate_cached_bitmap();
-    }
     Ok(Value::Undefined)
 }
 
