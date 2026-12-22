@@ -1,0 +1,209 @@
+/\Aab/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": index 0, length 3
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/ab\z/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": index 0, length 3
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\Aab\z/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\A/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": index 0, length 1
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\z/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": index 2, length 1
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/(c|\A)ab/
+  "ab": no match
+  "cab": index 0, length 3
+  "abc": no match
+  "Aab": index 0, length 3
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/ab(c|\z)/
+  "ab": no match
+  "cab": no match
+  "abc": index 0, length 3
+  "Aab": no match
+  "abz": index 0, length 3
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\A*ab/
+  "ab": index 0, length 2
+  "cab": index 1, length 2
+  "abc": index 0, length 2
+  "Aab": index 0, length 3
+  "abz": index 0, length 2
+  "\nab": index 1, length 2
+  "ab\n": index 0, length 2
+  "ab\nab": index 0, length 2
+  "": no match
+/ab\z?/
+  "ab": index 0, length 2
+  "cab": index 1, length 2
+  "abc": index 0, length 2
+  "Aab": index 1, length 2
+  "abz": index 0, length 3
+  "\nab": index 1, length 2
+  "ab\n": index 0, length 2
+  "ab\nab": index 0, length 2
+  "": no match
+/ab\z{2}/
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\Aab/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": index 0, length 3
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/ab\z/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": index 0, length 3
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\Aab\z/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\A/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": index 0, length 1
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\z/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": index 2, length 1
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/(c|\A)ab/m
+  "ab": no match
+  "cab": index 0, length 3
+  "abc": no match
+  "Aab": index 0, length 3
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/ab(c|\z)/m
+  "ab": no match
+  "cab": no match
+  "abc": index 0, length 3
+  "Aab": no match
+  "abz": index 0, length 3
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+/\A*ab/m
+  "ab": index 0, length 2
+  "cab": index 1, length 2
+  "abc": index 0, length 2
+  "Aab": index 0, length 3
+  "abz": index 0, length 2
+  "\nab": index 1, length 2
+  "ab\n": index 0, length 2
+  "ab\nab": index 0, length 2
+  "": no match
+/ab\z?/m
+  "ab": index 0, length 2
+  "cab": index 1, length 2
+  "abc": index 0, length 2
+  "Aab": index 1, length 2
+  "abz": index 0, length 3
+  "\nab": index 1, length 2
+  "ab\n": index 0, length 2
+  "ab\nab": index 0, length 2
+  "": no match
+/ab\z{2}/m
+  "ab": no match
+  "cab": no match
+  "abc": no match
+  "Aab": no match
+  "abz": no match
+  "\nab": no match
+  "ab\n": no match
+  "ab\nab": no match
+  "": no match
+Replace \A: abab
+Replace \z: abab
+Split at ab\z: 1
+\A with lastIndex 0: null
+\A with lastIndex 2: null
+user@example.com: false
+user@example.com\n: false
+user@example: false
+Done
