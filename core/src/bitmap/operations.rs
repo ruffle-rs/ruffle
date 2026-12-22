@@ -761,8 +761,11 @@ pub fn compare<'gc>(
     debug_assert_eq!(left.width(), right.width());
     debug_assert_eq!(left.height(), right.height());
 
-    let left = left.sync(renderer).borrow();
-    let right = right.sync(renderer).borrow();
+    // Sync both before borrowing, as they may be the same bitmap.
+    let left = left.sync(renderer);
+    let right = right.sync(renderer);
+    let left = left.borrow();
+    let right = right.borrow();
 
     let mut different = false;
     let pixels = left
