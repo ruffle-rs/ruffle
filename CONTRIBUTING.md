@@ -287,6 +287,9 @@ Windows players can be run using Wine by setting `wine = true` for a player.
 They run in a dedicated Wine prefix, `target/flash-player-wine` by default, which can be changed with the `wine_prefix` option of a player.
 Don't use a prefix that other Wine programs run in, as each test stops all Wine processes in the prefix and removes the data saved by Flash Player.
 
+A test that sets a `platform` runs in a player for that platform: Wine players are for Windows, the others for the platform the tests run on.
+Otherwise, the test runs in the first player listed for its version.
+
 ### Flash authoring tool
 
 Create a new ActionScript project.
