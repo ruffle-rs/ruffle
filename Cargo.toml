@@ -100,7 +100,7 @@ rand = { version = "0.10.1", default-features = false }
 rascal = "0.3.5"
 rayon = "1.12.0"
 regex = "1.12.3"
-regress = { git = "https://github.com/ruffle-rs/regras3", rev = "5ef4f51c97e1a8b36bf8877588edbe3ae64b50ec" }
+regress = { git = "https://github.com/ruffle-rs/regras3", rev = "1500b967d66515c35bd79e35bf2ff3197a7cd4c4" }
 reqwest = { version = "0.13.5", default-features = false }
 rfd = { version = "0.18.0", default-features = false, features = ["wayland", "xdg-portal"] }
 serde = "1.0.228"
