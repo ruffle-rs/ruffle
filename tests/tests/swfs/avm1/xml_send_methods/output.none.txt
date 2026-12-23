@@ -1,0 +1,22 @@
+# send GET
+toString: url
+toString: window
+toString: method
+serialize
+send() = true
+# sendAndLoad get
+toString: url
+toString: method
+serialize
+sendAndLoad() = true
+# sendAndLoad POST
+toString: url
+toString: method
+serialize
+contentType
+sendAndLoad() = true
+# sendAndLoad POST with null target
+toString: url
+toString: method
+serialize
+sendAndLoad() = false

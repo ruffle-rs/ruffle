@@ -1,0 +1,30 @@
+# MovieClip
+sendAndLoad() = undefined
+MovieClip.loaded = undefined
+MovieClip._bytesLoaded = undefined
+MovieClip._bytesTotal = 42
+# TextField
+sendAndLoad() = undefined
+TextField.loaded = undefined
+TextField._bytesLoaded = undefined
+TextField._bytesTotal = 42
+# Object
+sendAndLoad() = undefined
+Object.loaded = undefined
+Object._bytesLoaded = undefined
+Object._bytesTotal = 42
+Navigator::fetch:
+  URL: MovieClip.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <original />
+Navigator::fetch:
+  URL: TextField.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <original />
+Navigator::fetch:
+  URL: Object.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <original />
