@@ -31,6 +31,19 @@ pub fn set_clipboard<'gc>(
     Ok(Value::Undefined)
 }
 
+/// Implements `flash.system.System.disposeXML` method
+pub fn dispose_xml<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Value<'gc>,
+    args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    if let Some(xml) = args.try_get_object(0).and_then(|o| o.as_xml_object()) {
+        xml.node().dispose(activation.gc());
+    }
+
+    Ok(Value::Undefined)
+}
+
 pub fn exit<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _this: Value<'gc>,
