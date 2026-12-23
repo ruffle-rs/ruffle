@@ -470,12 +470,11 @@ impl CurrentPipeline {
                 let buffer_data = if let Some(buffer_data) = buffer_data {
                     buffer_data
                 } else {
-                    index_per_buffer.push(BufferData {
+                    index_per_buffer.push_mut(BufferData {
                         buffer: attr.buffer.clone(),
                         attrs: Vec::new(),
                         total_size: 0,
-                    });
-                    index_per_buffer.last_mut().unwrap()
+                    })
                 };
 
                 let offset_bytes = attr.offset_in_32bit_units * 4;
