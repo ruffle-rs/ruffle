@@ -3,11 +3,12 @@
 use crate::avm1::object::NativeObject;
 use crate::avm1::property_decl::{DeclContext, PropertyOrder, StaticDeclarations, SystemClass};
 use crate::avm1::{Activation, Error, Object, Value};
+use crate::color_transform::{color_transform_multiplier, color_transform_offset};
 use crate::string::AvmString;
 use gc_arena::{Collect, Gc};
 use ruffle_macros::istr;
 use std::cell::Cell;
-use swf::{ColorTransform, Fixed8};
+use swf::ColorTransform;
 
 #[derive(Clone, Debug, Collect)]
 #[collect(require_static)]
@@ -62,19 +63,21 @@ impl<'gc> ColorTransformObject {
         }
         None
     }
-}
 
-impl From<ColorTransformObject> for ColorTransform {
-    fn from(object: ColorTransformObject) -> Self {
-        Self {
-            r_multiply: Fixed8::from_f64(object.red_multiplier.get()),
-            g_multiply: Fixed8::from_f64(object.green_multiplier.get()),
-            b_multiply: Fixed8::from_f64(object.blue_multiplier.get()),
-            a_multiply: Fixed8::from_f64(object.alpha_multiplier.get()),
-            r_add: object.red_offset.get() as i16,
-            g_add: object.green_offset.get() as i16,
-            b_add: object.blue_offset.get() as i16,
-            a_add: object.alpha_offset.get() as i16,
+    pub fn to_color_transform(&self, player_version: u8) -> ColorTransform {
+        let multiplier =
+            |value: &Cell<f64>| color_transform_multiplier(value.get(), player_version);
+        let offset = |value: &Cell<f64>| color_transform_offset(value.get(), player_version);
+
+        ColorTransform {
+            r_multiply: multiplier(&self.red_multiplier),
+            g_multiply: multiplier(&self.green_multiplier),
+            b_multiply: multiplier(&self.blue_multiplier),
+            a_multiply: multiplier(&self.alpha_multiplier),
+            r_add: offset(&self.red_offset),
+            g_add: offset(&self.green_offset),
+            b_add: offset(&self.blue_offset),
+            a_add: offset(&self.alpha_offset),
         }
     }
 }
