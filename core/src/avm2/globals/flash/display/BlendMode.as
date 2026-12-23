@@ -14,6 +14,7 @@ package flash.display {
         public static const HARDLIGHT:String = "hardlight";
         public static const ALPHA:String = "alpha";
         public static const ERASE:String = "erase";
+        [Ruffle(PlayerVersion = "10.0")]
         public static const SHADER:String = "shader";
     }
 }

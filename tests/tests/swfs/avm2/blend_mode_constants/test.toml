@@ -10,7 +10,6 @@ swf_version = 9
 
 [subtests.fp9]
 output_path = "output.fp9.txt"
-known_failure = true
 player_options.version = 9
 
 [subtests.fp10]
