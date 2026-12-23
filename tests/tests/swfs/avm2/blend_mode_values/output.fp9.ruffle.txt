@@ -30,7 +30,10 @@ SHADER: "shader"
 "erase": "erase"
 "overlay": "overlay"
 "hardlight": "hardlight"
-"shader": "shader"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"shader": "invert"
 [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
 	at flash.display::DisplayObject/set blendMode()
 	at Test()
@@ -82,7 +85,10 @@ undefined: "invert"
 toString called, returning "multiply"
 toString "multiply": "multiply"
 toString called, returning "shader"
-toString "shader": "shader"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+toString "shader": "invert"
 [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
 	at flash.display::DisplayObject/set blendMode()
 	at Test()
