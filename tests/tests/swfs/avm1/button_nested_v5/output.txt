@@ -1,0 +1,20 @@
+inner button clicked
+this: _level0.mc
+_parent: _level0
+traceProps():
+  this: _level0.mc
+  _x: 10
+  _y: 10
+  _xscale: 100
+  _yscale: 100
+  _currentframe: 1
+  _totalframes: 1
+  _target: /mc
+  _framesloaded: 1
+  _name: mc
+  _parent: _level0
+  typeof _parent: movieclip
+  _highquality: 1
+  _quality: HIGH
+  _url: test.swf
+  foo: foo from mc
