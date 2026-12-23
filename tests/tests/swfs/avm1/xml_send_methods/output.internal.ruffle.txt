@@ -1,0 +1,20 @@
+# send GET
+send() = true
+# sendAndLoad get
+toString: url
+sendAndLoad() = undefined
+# sendAndLoad POST
+toString: url
+sendAndLoad() = undefined
+# sendAndLoad POST with null target
+sendAndLoad() = undefined
+Navigator::fetch:
+  URL: get.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <original />
+Navigator::fetch:
+  URL: post.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: <original />
