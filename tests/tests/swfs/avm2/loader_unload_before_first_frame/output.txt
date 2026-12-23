@@ -1,0 +1,47 @@
+f0 stage frameConstructed
+f0 stage exitFrame
+f1 stage enterFrame
+f1 a unloaded right after loadBytes: numChildren=0 content=null
+f1 stage frameConstructed
+f1 stage exitFrame
+f2 stage enterFrame
+f2 Loadee of a ctor parent=null cf=1
+f2 Loadee of a addedToStage
+f2 stage frameConstructed
+f2 Loadee of a fs1
+f2 stage exitFrame
+f3 stage enterFrame
+f3 stage frameConstructed
+f3 stage exitFrame
+f4 stage enterFrame
+f4 b unloaded in enterFrame: numChildren=0 content=null
+f4 Loadee of b ctor parent=null cf=1
+f4 Loadee of b addedToStage
+f4 stage frameConstructed
+f4 Loadee of b fs1
+f4 stage exitFrame
+f5 stage enterFrame
+f5 c loaded twice, then unloaded: numChildren=0 content=null
+f5 stage frameConstructed
+f5 stage exitFrame
+f6 stage enterFrame
+f6 LoadeeY of c ctor parent=null cf=1
+f6 LoadeeY of c addedToStage
+f6 stage frameConstructed
+f6 LoadeeY of c fs1
+f6 stage exitFrame
+f7 stage enterFrame
+f7 d ioError
+f7 d loaded, then loaded junk: numChildren=0 content=null
+f7 stage frameConstructed
+f7 stage exitFrame
+f8 stage enterFrame
+f8 stage frameConstructed
+f8 stage exitFrame
+f9 stage enterFrame
+f9 a numChildren=1 content=[object Loadee]
+f9 b numChildren=1 content=[object Loadee]
+f9 c numChildren=1 content=[object LoadeeY]
+f9 d numChildren=0 content=null
+f9 stage frameConstructed
+f9 stage exitFrame

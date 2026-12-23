@@ -1,0 +1,29 @@
+f0 stage frameConstructed
+f0 stage exitFrame
+f1 stage enterFrame
+f1 a: Loadee, unload, LoadeeY: numChildren=0 content=null
+f1 stage frameConstructed
+f1 stage exitFrame
+f2 stage enterFrame
+f2 LoadeeY of a ctor parent=null cf=1
+f2 LoadeeY of a addedToStage
+f2 stage frameConstructed
+f2 LoadeeY of a fs1
+f2 stage exitFrame
+f2 a init content=[object LoadeeY]
+f2 a complete
+f3 stage enterFrame
+f3 b: Loadee, unload, LoadeeY, unload: numChildren=0 content=null
+f3 stage frameConstructed
+f3 stage exitFrame
+f4 stage enterFrame
+f4 LoadeeY of b ctor parent=null cf=1
+f4 LoadeeY of b addedToStage
+f4 stage frameConstructed
+f4 LoadeeY of b fs1
+f4 stage exitFrame
+f5 stage enterFrame
+f5 a numChildren=1 content=[object LoadeeY]
+f5 b numChildren=1 content=[object LoadeeY]
+f5 stage frameConstructed
+f5 stage exitFrame
