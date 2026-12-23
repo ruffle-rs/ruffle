@@ -409,35 +409,36 @@ fn check_weird_namespace_lookup(abc: &AbcFile) -> Result<(), Box<dyn std::error:
     Ok(())
 }
 
-/// Checks if a trait has a certain metadata on it.
-fn trait_has_metadata(abc: &AbcFile, trait_: &Trait, metadata_value: &str) -> bool {
-    for metadata_idx in &trait_.metadata {
-        let metadata = &abc.metadata[metadata_idx.0 as usize];
-        let name =
-            String::from_utf8_lossy(&abc.constant_pool.strings[metadata.name.0 as usize - 1]);
+/// Returns the `(key, value)` items of `[Ruffle(...)]` metadata on a trait.
+/// An item without a key, like `NativeCallable` in `[Ruffle(NativeCallable)]`,
+/// has only a value, so it's returned as `(None, "NativeCallable")`.
+fn trait_ruffle_metadata<'a>(
+    abc: &'a AbcFile,
+    trait_: &'a Trait,
+) -> impl Iterator<Item = (Option<Cow<'a, str>>, Cow<'a, str>)> {
+    let string =
+        move |index: u32| String::from_utf8_lossy(&abc.constant_pool.strings[index as usize - 1]);
 
-        let is_versioning = match &*name {
-            RUFFLE_METADATA_NAME => false,
-            API_METADATA_NAME => true,
+    trait_.metadata.iter().flat_map(move |metadata_idx| {
+        let metadata = &abc.metadata[metadata_idx.0 as usize];
+        let name = string(metadata.name.0);
+        let items: &[_] = match &*name {
+            RUFFLE_METADATA_NAME => &metadata.items,
+            // Only used by asc.jar for API versioning.
+            API_METADATA_NAME => &[],
             _ => panic!("Unexpected class metadata {name:?}"),
         };
 
-        for item in &metadata.items {
-            let key = if item.key.0 != 0 {
-                Some(&abc.constant_pool.strings[item.key.0 as usize - 1])
-            } else {
-                None
-            };
-            let value =
-                String::from_utf8_lossy(&abc.constant_pool.strings[item.value.0 as usize - 1]);
+        items.iter().map(move |item| {
+            let key = (item.key.0 != 0).then(|| string(item.key.0));
+            (key, string(item.value.0))
+        })
+    })
+}
 
-            if key.is_none() && &*value == metadata_value && !is_versioning {
-                return true;
-            }
-        }
-    }
-
-    false
+/// Checks if a trait has a certain metadata on it.
+fn trait_has_metadata(abc: &AbcFile, trait_: &Trait, metadata_value: &str) -> bool {
+    trait_ruffle_metadata(abc, trait_).any(|(key, value)| key.is_none() && value == metadata_value)
 }
 
 /// Handles native functions defined in our `playerglobal`
@@ -631,68 +632,38 @@ fn write_native_table(data: &[u8], out_dir: &Path) -> Result<Vec<u8>, Box<dyn st
                 rust_method_path(&abc, &init_trait, None, "", &init_method_name);
         }
 
-        for metadata_idx in &trait_.metadata {
-            let metadata = &abc.metadata[metadata_idx.0 as usize];
-            let name =
-                String::from_utf8_lossy(&abc.constant_pool.strings[metadata.name.0 as usize - 1]);
-
-            let is_versioning = match &*name {
-                RUFFLE_METADATA_NAME => false,
-                API_METADATA_NAME => true,
-                _ => panic!("Unexpected class metadata {name:?}"),
-            };
-
-            for item in &metadata.items {
-                let key = if item.key.0 != 0 {
-                    Some(&abc.constant_pool.strings[item.key.0 as usize - 1])
-                } else {
-                    None
-                };
-                let value =
-                    String::from_utf8_lossy(&abc.constant_pool.strings[item.value.0 as usize - 1]);
-                match (key, &*value) {
-                    // Match `[Ruffle(InstanceAllocator)]`
-                    (None, METADATA_INSTANCE_ALLOCATOR) if !is_versioning => {
-                        // This results in a path of the form
-                        // `crate::avm2::globals::<path::to::class>::<class_allocator>`
-                        rust_instance_allocators[class_id as usize] = rust_method_path(
-                            &abc,
-                            trait_,
-                            None,
-                            "",
-                            &instance_allocator_method_name,
-                        );
-                    }
-                    (None, METADATA_CALL_HANDLER) if !is_versioning => {
-                        rust_call_handlers[class_id as usize] =
-                            rust_method_path(&abc, trait_, None, "", &call_handler_method_name);
-                    }
-                    (None, METADATA_CUSTOM_CONSTRUCTOR) if !is_versioning => {
-                        rust_custom_constructors[class_id as usize] = rust_method_path(
-                            &abc,
-                            trait_,
-                            None,
-                            "",
-                            &custom_constructor_method_name,
-                        );
-                    }
-                    (None, METADATA_ABSTRACT) if !is_versioning => {
-                        rust_instance_allocators[class_id as usize] = {
-                            let path = "crate::avm2::object::abstract_class_allocator";
-                            let path_tokens = TokenStream::from_str(path).unwrap();
-                            quote! { Some(#path_tokens) }
-                        };
-                    }
-                    (None, METADATA_CONSTRUCT_ON_CALL) if !is_versioning => {
-                        rust_call_handlers[class_id as usize] = {
-                            let path = "crate::avm2::object::construct_call_handler";
-                            let path_tokens = TokenStream::from_str(path).unwrap();
-                            quote! { Some(#path_tokens) }
-                        };
-                    }
-                    (None, _) if is_versioning => {}
-                    _ => panic!("Unexpected metadata pair ({key:?}, {value})"),
+        for (key, value) in trait_ruffle_metadata(&abc, trait_) {
+            match (key.as_deref(), &*value) {
+                // Match `[Ruffle(InstanceAllocator)]`
+                (None, METADATA_INSTANCE_ALLOCATOR) => {
+                    // This results in a path of the form
+                    // `crate::avm2::globals::<path::to::class>::<class_allocator>`
+                    rust_instance_allocators[class_id as usize] =
+                        rust_method_path(&abc, trait_, None, "", &instance_allocator_method_name);
                 }
+                (None, METADATA_CALL_HANDLER) => {
+                    rust_call_handlers[class_id as usize] =
+                        rust_method_path(&abc, trait_, None, "", &call_handler_method_name);
+                }
+                (None, METADATA_CUSTOM_CONSTRUCTOR) => {
+                    rust_custom_constructors[class_id as usize] =
+                        rust_method_path(&abc, trait_, None, "", &custom_constructor_method_name);
+                }
+                (None, METADATA_ABSTRACT) => {
+                    rust_instance_allocators[class_id as usize] = {
+                        let path = "crate::avm2::object::abstract_class_allocator";
+                        let path_tokens = TokenStream::from_str(path).unwrap();
+                        quote! { Some(#path_tokens) }
+                    };
+                }
+                (None, METADATA_CONSTRUCT_ON_CALL) => {
+                    rust_call_handlers[class_id as usize] = {
+                        let path = "crate::avm2::object::construct_call_handler";
+                        let path_tokens = TokenStream::from_str(path).unwrap();
+                        quote! { Some(#path_tokens) }
+                    };
+                }
+                _ => panic!("Unexpected metadata pair ({key:?}, {value})"),
             }
         }
     };
