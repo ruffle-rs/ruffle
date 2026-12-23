@@ -404,7 +404,7 @@ pub fn set_child_index<'gc>(
         let target_index = args.get_u32(1) as usize;
 
         let child_parent = child.parent();
-        if child_parent.is_none() || !DisplayObject::ptr_eq(child_parent.unwrap(), parent) {
+        if child_parent.is_none_or(|child_parent| !DisplayObject::ptr_eq(child_parent, parent)) {
             return Err(make_error_2025(activation));
         }
 

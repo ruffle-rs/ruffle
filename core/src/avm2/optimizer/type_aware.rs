@@ -366,11 +366,7 @@ impl<'gc> Stack<'gc> {
     }
 
     fn pop(&mut self, activation: &mut Activation<'_, 'gc>) -> Result<OptValue<'gc>, Error<'gc>> {
-        if self.0.is_empty() {
-            return Err(make_error_1024(activation));
-        }
-
-        Ok(self.0.pop().unwrap())
+        self.0.pop().ok_or_else(|| make_error_1024(activation))
     }
 
     pub fn pop_for_multiname(
