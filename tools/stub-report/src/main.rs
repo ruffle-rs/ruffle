@@ -19,12 +19,12 @@ struct Opt {
 fn main() -> Result<()> {
     let opt: Opt = Opt::parse();
 
-    let _tempfile;
+    let temp_file;
     let stub_report = match opt.stub_report {
         Some(path) => path,
         None => {
-            _tempfile = tempfile::NamedTempFile::new()?;
-            _tempfile.path().to_path_buf()
+            temp_file = tempfile::NamedTempFile::new()?;
+            temp_file.path().to_path_buf()
         }
     };
 
