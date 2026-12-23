@@ -856,7 +856,15 @@ pub fn set_blend_mode<'gc>(
     if let Some(dobj) = this.as_display_object() {
         let mode = args.get_string_non_null(activation, 0, "blendMode")?;
 
-        if let Ok(mode) = ExtendedBlendMode::from_str(&mode.to_string()) {
+        let mut parsed = ExtendedBlendMode::from_str(&mode.to_string()).ok();
+        if activation.context.player_version < 10
+            && matches!(parsed, Some(ExtendedBlendMode::Shader))
+        {
+            // Flash Player 9 doesn't accept the shader blend mode. Later
+            // versions accept it in SWFs of any version.
+            parsed = None;
+        }
+        if let Some(mode) = parsed {
             dobj.set_blend_mode(mode);
         } else {
             tracing::error!("Unknown blend mode {}", mode);

@@ -89,8 +89,11 @@ avm2: blendMode = "overlay": "overlay"
 avm1: blendMode: string "overlay"
 avm2: blendMode = "hardlight": "hardlight"
 avm1: blendMode: string "hardlight"
-avm2: blendMode = "shader": "shader"
-avm1: blendMode: string ""
+avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test/onEnterFrame()
+avm2: blendMode = "shader": "invert"
+avm1: blendMode: string "invert"
 avm2: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
 	at flash.display::DisplayObject/set blendMode()
 	at Test/onEnterFrame()
