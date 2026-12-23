@@ -27,6 +27,7 @@ use ruffle_macros::enum_trait_object;
 use std::cell::{Ref, RefMut};
 use std::fmt::Debug;
 use std::hash::{Hash, Hasher};
+use std::num::NonZeroU32;
 
 mod array_object;
 mod bitmapdata_object;
@@ -523,19 +524,15 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// Get the next enumerant index in enumerant space.
     ///
     /// Every object maintains a list of enumerants - key/value pairs indexed
-    /// by arbitrary integers. This function allows clients to iterate through
-    /// those indexing integers. Indexing starts with zero, and then the caller
-    /// repeatedly hands prior results back into this function until it returns
-    /// None.
-    ///
-    /// Repeated calls to this function with prior return values must
-    /// eventually return `None`. Furthermore, returning `0`, while valid, is
-    /// treated by AVM2 code as signalling `None`.
+    /// by arbitrary non-zero integers. This function allows clients to iterate
+    /// through those indexing integers. Iteration starts with `None`, and then
+    /// the caller repeatedly hands prior results back into this function until
+    /// it returns `None`.
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
         let base = self.base();
 
         Ok(base.get_next_enumerant(last_index))
@@ -543,13 +540,12 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
 
     /// Retrieve a given enumerable name by index.
     ///
-    /// Enumerants are listed by index, starting from zero and iterated via
+    /// Enumerants are listed by index, starting from 1 and iterated via
     /// `get_next_enumerant`. Only enumerants returned by that function are
-    /// valid here. A value of `None` indicates that no enumerant with that
-    /// index exists.
+    /// valid here. `null` indicates that no enumerant with that index exists.
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let base = self.base();
@@ -563,7 +559,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// of enumerants are also valid local names in the public namespace.
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let name = self
@@ -572,6 +568,31 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
 
         // todo: this probably doesn't need non-public accesses
         Value::from(self.into()).get_public_property(name, activation)
+    }
+
+    /// Calls `f` with the name and value of every enumerant, in enumeration
+    /// order.
+    #[no_dynamic]
+    fn for_each_enumerant(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+        f: impl FnMut(&mut Activation<'_, 'gc>, Value<'gc>, Value<'gc>) -> Result<(), Error<'gc>>,
+    ) -> Result<(), Error<'gc>> {
+        // `#[no_dynamic]` copies the signature to a forwarding body, where
+        // `mut f` would be unused.
+        let mut f = f;
+        let mut last_index = None;
+
+        while let Some(index) = self.get_next_enumerant(last_index, activation)? {
+            let name = self.get_enumerant_name(index, activation)?;
+            let value = self.get_enumerant_value(index, activation)?;
+
+            f(activation, name, value)?;
+
+            last_index = Some(index);
+        }
+
+        Ok(())
     }
 
     /// Determine if a property is currently enumerable.
@@ -1042,4 +1063,10 @@ pub fn construct_call_handler<'gc>(
         .as_class_object()
         .unwrap()
         .construct_with_args(activation, args)
+}
+
+/// The enumerant index after `last_index`, which is 1 at the start of an
+/// enumeration, or `None` if there is none.
+fn index_after(last_index: Option<NonZeroU32>) -> Option<NonZeroU32> {
+    last_index.map_or(Some(NonZeroU32::MIN), |index| index.checked_add(1))
 }
