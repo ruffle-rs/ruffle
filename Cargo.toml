@@ -56,7 +56,7 @@ version = "0.8.0"
 
 [workspace.dependencies]
 anyhow = "1.0"
-approx = "0.5.1"
+approx = "0.7.0"
 async-channel = "2.5.0"
 bitflags = "2.12.1"
 bitstream-io = "4.10.0"
