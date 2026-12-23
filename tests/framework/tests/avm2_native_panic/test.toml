@@ -1,0 +1,9 @@
+num_ticks = 1
+known_failure.panic = "ExternalInterface.call"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 15
