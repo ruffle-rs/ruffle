@@ -45,6 +45,16 @@ const METADATA_NATIVE_CALLABLE: &str = "NativeCallable";
 /// Indicates that this method does not read any properties of the Activation
 /// passed to it except UpdateContext fields. This is used as an optimization.
 const METADATA_FAST_CALL: &str = "FastCall";
+/// Indicates the Flash Player version that added a trait, e.g.
+/// `[Ruffle(PlayerVersion = "10.0")]` (see the Flash Player versions in
+/// <https://github.com/ruffle-rs/ruffle/wiki/SWF-version-chart>). The trait
+/// doesn't exist when emulating an older version. This is unrelated to API
+/// versioning, which hides traits from SWFs of older versions.
+///
+/// The version is `major.minor.build.internal_build`, or fewer parts
+/// standing for the first version starting with them, e.g. `10.0.32` for the
+/// first 10.0.32 release.
+const METADATA_PLAYER_VERSION: &str = "PlayerVersion";
 // The name for metadata for namespace versioning- the Flex SDK doesn't
 // strip versioning metadata, so we have to allow this metadata name
 const API_METADATA_NAME: &str = "API";
@@ -441,6 +451,13 @@ fn trait_has_metadata(abc: &AbcFile, trait_: &Trait, metadata_value: &str) -> bo
     trait_ruffle_metadata(abc, trait_).any(|(key, value)| key.is_none() && value == metadata_value)
 }
 
+/// Returns the value of `[Ruffle(key = value)]` metadata on a trait.
+fn trait_metadata_value(abc: &AbcFile, trait_: &Trait, metadata_key: &str) -> Option<String> {
+    trait_ruffle_metadata(abc, trait_)
+        .find(|(key, _)| key.as_deref() == Some(metadata_key))
+        .map(|(_, value)| value.into_owned())
+}
+
 /// Handles native functions defined in our `playerglobal`
 ///
 /// The high-level idea is to generate code (specifically, a `TokenStream`)
@@ -663,6 +680,8 @@ fn write_native_table(data: &[u8], out_dir: &Path) -> Result<Vec<u8>, Box<dyn st
                         quote! { Some(#path_tokens) }
                     };
                 }
+                // Handled separately, for all kinds of traits.
+                (Some(METADATA_PLAYER_VERSION), _) => {}
                 _ => panic!("Unexpected metadata pair ({key:?}, {value})"),
             }
         }
@@ -673,6 +692,34 @@ fn write_native_table(data: &[u8], out_dir: &Path) -> Result<Vec<u8>, Box<dyn st
         for trait_ in &script.traits {
             check_class(trait_);
         }
+    }
+
+    // Look for `[Ruffle(PlayerVersion = "...")]` on traits of instances,
+    // classes and scripts, recording where each trait is.
+    let mut rust_player_versioned_traits = vec![];
+    let mut check_player_version = |traits: &[Trait], owner: TokenStream, owner_index: usize| {
+        for (trait_index, trait_) in traits.iter().enumerate() {
+            if let Some(version) = trait_metadata_value(&abc, trait_, METADATA_PLAYER_VERSION) {
+                // Parsed when compiling core, so an invalid version is a compile error.
+                let error = format!("invalid player version {version:?} in playerglobal");
+                rust_player_versioned_traits.push(quote! {
+                    crate::avm2::globals::PlayerVersionedTrait {
+                        owner: crate::avm2::globals::TraitOwner::#owner,
+                        owner_index: #owner_index,
+                        trait_index: #trait_index,
+                        version: ruffle_common::player_version::PlayerVersion::first_matching(#version)
+                            .expect(#error),
+                    }
+                });
+            }
+        }
+    };
+    for (i, instance) in abc.instances.iter().enumerate() {
+        check_player_version(&instance.traits, quote! { Instance }, i);
+        check_player_version(&abc.classes[i].traits, quote! { Class }, i);
+    }
+    for (i, script) in abc.scripts.iter().enumerate() {
+        check_player_version(&script.traits, quote! { Script }, i);
     }
 
     // Finally, generate the actual code.
@@ -745,6 +792,12 @@ fn write_native_table(data: &[u8], out_dir: &Path) -> Result<Vec<u8>, Box<dyn st
         // FIXME: should this be some sort of hashset?
         pub const NATIVE_FAST_CALL_LIST: &[usize] = &[
             #(#rust_fast_calls,)*
+        ];
+
+        // Every trait marked "[Ruffle(PlayerVersion = ...)]", with its location
+        // in the ABC file.
+        pub const PLAYER_VERSIONED_TRAITS: &[crate::avm2::globals::PlayerVersionedTrait] = &[
+            #(#rust_player_versioned_traits,)*
         ];
 
         pub mod slots {

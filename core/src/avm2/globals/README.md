@@ -120,6 +120,32 @@ To add versioning to an API:
    public static const WORKER_STATE:String = "workerState";
    ```
 
+## `[Ruffle(PlayerVersion)]` annotation
+
+Some definitions were added in a newer Flash Player without API versioning,
+so SWFs of any version see them in that player, but they don't exist in older
+players. Annotate them with the Flash Player version that added them (as in
+[this chart](https://github.com/ruffle-rs/ruffle/wiki/SWF-version-chart)),
+and they're removed when emulating an older player. For example,
+`BlendMode.SHADER` exists only from Flash Player 10.0:
+
+```actionscript
+[Ruffle(PlayerVersion = "10.0")]
+public static const SHADER:String = "shader";
+```
+
+The version is `major.minor.build.internal_build`, as in `Capabilities.version`
+(e.g. `10.3.183.90`). Fewer parts stand for the first version starting with
+them, e.g. `10.0.32` for the first 10.0.32 release.
+
+Up to Flash Player 11, include the minor version, e.g. `10.0` instead of `10`,
+to show which release added the definition. Later versions don't have minor
+releases, so `32` is enough.
+
+Ruffle emulates only a major version, which stands for the last release with
+that major version, so emulating Flash Player 10 includes everything added up
+to 10.3.
+
 ## Compiling
 
 Java must be installed for the build process to complete.
