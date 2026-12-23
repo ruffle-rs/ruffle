@@ -157,8 +157,8 @@ impl<'gc> Avm1Function<'gc> {
             ExecutionName::Dynamic(n) => n.to_utf8_lossy().into_owned(),
         };
         result.push('(');
-        for i in 0..args.len() {
-            let arg_type = args.get(i).unwrap().type_of(activation);
+        for (i, arg) in args.iter().enumerate() {
+            let arg_type = arg.type_of(activation);
             result.push_str(&arg_type.to_string());
 
             if i < args.len() - 1 {

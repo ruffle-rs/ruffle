@@ -244,9 +244,7 @@ impl<'gc> Avm2Button<'gc> {
         // this would be done in the `DisplayObject` constructor, but SimpleButton does
         // not have children in the normal DisplayObjectContainer sense.
 
-        if children.len() == 1 {
-            let child = children.first().cloned().unwrap().0;
-
+        if let &[(child, _)] = children.as_slice() {
             child.set_parent(context, Some(self.into()));
             child.post_instantiation(context, None, Instantiator::Movie, false);
             catchup_display_object_to_frame(context, child);

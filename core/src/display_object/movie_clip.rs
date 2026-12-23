@@ -1289,12 +1289,9 @@ impl<'gc> MovieClip<'gc> {
         let scene = self.scene_label_to_number(scene_label);
         let frame = self.frame_label_to_number(frame_label, context);
 
-        if scene.is_none() || frame.is_none() {
+        let (Some(scene), Some(frame)) = (scene, frame) else {
             return false;
-        }
-
-        let scene = scene.unwrap();
-        let frame = frame.unwrap();
+        };
 
         if scene <= frame {
             let mut end = self.header_frames() + 1;
