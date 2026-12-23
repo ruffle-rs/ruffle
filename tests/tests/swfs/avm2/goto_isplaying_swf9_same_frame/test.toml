@@ -1,0 +1,12 @@
+num_ticks = 8
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf"
+source = "test.swfasm"
+
+[[compilers]]
+type = "Swfasm"
+target = "child.swf"
+source = "child.swfasm"
