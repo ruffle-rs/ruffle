@@ -7,6 +7,7 @@ use lzma_rs::decompress::{Options, UnpackedSize};
 use lzma_rs::error::Error as LzmaError;
 use ruffle_render::atf::ATFTexture;
 use ruffle_render::atf::ATFTextureData;
+use ruffle_render::bitmap::{Bitmap, BitmapFormat};
 use ruffle_render::jpegxr;
 
 pub fn do_compressed_upload<'gc>(
@@ -33,12 +34,14 @@ pub fn do_compressed_upload<'gc>(
 
     // Just use the first mip level for now. We ignore the builtin format - the JPEG-XR format
     // appears to override it
-    let bitmap = match &atf_texture.face_mip_data[0][0] {
+    let (data, format) = match &atf_texture.face_mip_data[0][0] {
         ATFTextureData::JpegXR(bytes) => {
             check_size(bytes, atf_texture.width, atf_texture.height);
-            jpegxr::decode_rgba8(bytes)
+            let data = jpegxr::decode_rgba8(bytes)
                 .expect("Failed to decode JPEG-XR image")
-                .data
+                .data;
+
+            (data, BitmapFormat::Rgba)
         }
         ATFTextureData::CompressedAlpha {
             dxt1_alpha_compressed,
@@ -124,7 +127,7 @@ pub fn do_compressed_upload<'gc>(
                 reconstructed_dxt.extend(rgb_lookup_table);
             }
 
-            reconstructed_dxt
+            (reconstructed_dxt, BitmapFormat::Bc3RgbaUnorm)
         }
         ATFTextureData::CompressedRawAlpha {
             dxt5,
@@ -143,12 +146,14 @@ pub fn do_compressed_upload<'gc>(
                     "with empty DXT5 data in CompressedRawAlpha"
                 );
             }
-            dxt5.clone()
+            (dxt5.clone(), BitmapFormat::Bc3RgbaUnorm)
         }
         ATFTextureData::Unknown(_) => {
             return Err(format!("Unsupported ATF format: {:?}", atf_texture.format).into());
         }
     };
+
+    let bitmap = Bitmap::new(atf_texture.width, atf_texture.height, format, data);
 
     texture
         .context3d()

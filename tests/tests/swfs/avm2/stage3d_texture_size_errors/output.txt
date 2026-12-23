@@ -1,0 +1,400 @@
+// createTexture
+compressed 1x1 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 2x2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 4x4 -> ok
+compressed 8x2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 2x8 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 8x4 -> ok
+compressed 6x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 4x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 2x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 4x-1 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 3x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressed 0x3 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 1x1 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 2x2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 4x4 -> ok
+compressedAlpha 8x2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 2x8 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 8x4 -> ok
+compressedAlpha 6x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 4x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 2x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 4x-1 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 3x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+compressedAlpha 0x3 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 1x1 -> ok
+bgra 2x2 -> ok
+bgra 4x4 -> ok
+bgra 8x2 -> ok
+bgra 2x8 -> ok
+bgra 8x4 -> ok
+bgra 6x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 4x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 2x6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 4x-1 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 3x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+bgra 0x3 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testTextures()
+	at Test/contextCreated()
+// createCubeTexture
+compressed 1 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressed 2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressed 4 -> ok
+compressed 6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressed 0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressed -4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressedAlpha 1 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressedAlpha 2 -> ArgumentError: Error #3745: Compressed texture size is too small. The minimum size for compressed textures is 4x4.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressedAlpha 4 -> ok
+compressedAlpha 6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressedAlpha 0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+compressedAlpha -4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+bgra 1 -> ok
+bgra 2 -> ok
+bgra 4 -> ok
+bgra 6 -> ArgumentError: Error #3682: Texture size not a power of two.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+bgra 0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+bgra -4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createCubeTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testCubeTextures()
+	at Test/contextCreated()
+// createRectangleTexture
+compressed 2x2 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressed 4x4 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressed 6x6 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressed 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressed 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressed -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha 2x2 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha 4x4 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha 6x6 -> ArgumentError: Error #3762: This texture format is not supported for rectangle textures.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+compressedAlpha -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+bgra 2x2 -> ok
+bgra 4x4 -> ok
+bgra 6x6 -> ok
+bgra 0x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+bgra 4x0 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+bgra -4x4 -> ArgumentError: Error #3681: Texture size is zero.
+	at flash.display3D::Context3D/createRectangleTexture()
+	at Function/<anonymous>()
+	at Test$/traceResult()
+	at Test$/testRectangleTextures()
+	at Test/contextCreated()
+// Done

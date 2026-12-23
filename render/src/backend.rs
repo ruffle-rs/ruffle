@@ -178,6 +178,12 @@ pub enum Context3DTextureFormat {
     RgbaHalfFloat,
 }
 
+impl Context3DTextureFormat {
+    pub fn is_compressed(self) -> bool {
+        matches!(self, Self::Compressed | Self::CompressedAlpha)
+    }
+}
+
 impl FromWStr for Context3DTextureFormat {
     type Err = ();
 
@@ -593,9 +599,7 @@ pub enum Context3DCommand<'a> {
         face: Context3DTriangleFace,
     },
     CopyBitmapToTexture {
-        source: &'a [u8],
-        source_width: u32,
-        source_height: u32,
+        source: Bitmap<'a>,
         dest: Rc<dyn Texture>,
         layer: u32,
     },
