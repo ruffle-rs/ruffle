@@ -1,0 +1,154 @@
+// BlendMode constants
+NORMAL: "normal"
+LAYER: "layer"
+MULTIPLY: "multiply"
+SCREEN: "screen"
+LIGHTEN: "lighten"
+DARKEN: "darken"
+DIFFERENCE: "difference"
+ADD: "add"
+SUBTRACT: "subtract"
+INVERT: "invert"
+ALPHA: "alpha"
+ERASE: "erase"
+OVERLAY: "overlay"
+HARDLIGHT: "hardlight"
+SHADER: undefined
+// initial: "normal"
+// Sprite.blendMode = value
+"normal": "normal"
+"layer": "layer"
+"multiply": "multiply"
+"screen": "screen"
+"lighten": "lighten"
+"darken": "darken"
+"difference": "difference"
+"add": "add"
+"subtract": "subtract"
+"invert": "invert"
+"alpha": "alpha"
+"erase": "erase"
+"overlay": "overlay"
+"hardlight": "hardlight"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"shader": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"Normal": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"SHADER": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+" normal": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"normal ": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"foo": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+"3": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+3: "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+15: "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+true: "invert"
+[class TypeError] TypeError: Error #2007: Parameter blendMode must be non-null.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+null: "invert"
+[class TypeError] TypeError: Error #2007: Parameter blendMode must be non-null.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+undefined: "invert"
+toString called, returning "multiply"
+toString "multiply": "multiply"
+toString called, returning "shader"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+toString "shader": "invert"
+[class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::DisplayObject/set blendMode()
+	at Test()
+{}: "invert"
+// BitmapData.draw(sprite, null, null, value)
+"normal": drawn
+"layer": drawn
+"multiply": drawn
+"screen": drawn
+"lighten": drawn
+"darken": drawn
+"difference": drawn
+"add": drawn
+"subtract": drawn
+"invert": drawn
+"alpha": drawn
+"erase": drawn
+"overlay": drawn
+"hardlight": drawn
+"shader": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"Normal": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"SHADER": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+" normal": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"normal ": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"foo": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+"3": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+3: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+15: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+true: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+null: drawn
+undefined: drawn
+toString called, returning "multiply"
+toString "multiply": drawn
+toString called, returning "shader"
+toString "shader": [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
+{}: [class ArgumentError] ArgumentError: Error #2008: Parameter blendMode must be one of the accepted values.
+	at flash.display::BitmapData/draw()
+	at Test()
