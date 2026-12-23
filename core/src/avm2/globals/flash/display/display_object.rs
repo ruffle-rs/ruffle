@@ -839,8 +839,11 @@ pub fn get_blend_mode<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        let mode = AvmString::new_utf8(activation.gc(), dobj.blend_mode().to_string());
-        return Ok(mode.into());
+        return Ok(match dobj.blend_mode() {
+            // A blend mode without a name, set from AVM1 in Flash Player 9.
+            ExtendedBlendMode::Unknown(_) => Value::Null,
+            mode => AvmString::new_utf8(activation.gc(), mode.to_string()).into(),
+        });
     }
     Ok(Value::Undefined)
 }
