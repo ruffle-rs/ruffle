@@ -3465,8 +3465,8 @@ impl EditTextRestrict {
             .collect::<VecDeque<char>>();
         let mut tokens: VecDeque<EditTextRestrictToken> = VecDeque::with_capacity(characters.len());
 
-        while !characters.is_empty() {
-            match characters.pop_front().unwrap() {
+        while let Some(c) = characters.pop_front() {
+            match c {
                 // Handle escapes: \\, \-, \^.
                 // In fact, other escapes also work, so that \a is equivalent to a, not to \\a.
                 '\\' => {
@@ -3499,8 +3499,8 @@ impl EditTextRestrict {
         let mut current_intervals: Vec<(char, char)> = vec![];
         let mut last_char: Option<char> = None;
         let mut now_allowing = true;
-        while !tokens.is_empty() {
-            last_char = match tokens.pop_front().unwrap() {
+        while let Some(token) = tokens.pop_front() {
+            last_char = match token {
                 EditTextRestrictToken::Char(c) => {
                     current_intervals.push((c, c));
                     Some(c)

@@ -524,16 +524,17 @@ impl<'gc> NetStream<'gc> {
                     .stream_position()
                     .expect("valid stream position when seeking");
 
-                let tag = FlvTag::parse(&mut reader);
-                if matches!(tag, Err(FlvError::EndOfData)) {
-                    //At end of video, can't skip further forward
-                    break;
-                }
-
-                if let Err(e) = tag {
-                    tracing::error!("FLV tag parsing failed during seek forward: {}", e);
-                    break;
-                }
+                let tag = match FlvTag::parse(&mut reader) {
+                    Ok(tag) => tag,
+                    Err(FlvError::EndOfData) => {
+                        //At end of video, can't skip further forward
+                        break;
+                    }
+                    Err(e) => {
+                        tracing::error!("FLV tag parsing failed during seek forward: {}", e);
+                        break;
+                    }
+                };
 
                 if skipping_back {
                     //Tag position won't actually move backwards if we don't do this.
@@ -542,7 +543,6 @@ impl<'gc> NetStream<'gc> {
                         .expect("valid backseek position");
                 }
 
-                let tag = tag.unwrap();
                 let stream_time = tag.timestamp as f64;
                 source.stream_time.set(stream_time);
 
@@ -1218,24 +1218,25 @@ impl<'gc> NetStream<'gc> {
             let mut reader = FlvReader::from_parts(&buffer, source.offset.get());
 
             loop {
-                let tag = FlvTag::parse(&mut reader);
-                if let Err(e) = tag {
-                    // `is_lookahead_tag` gets set once we start reading tags
-                    // after the end & won't ever be set back. We don't want
-                    // error states or playback ending to trip until we run
-                    // those tags "for realsies"
-                    if !is_lookahead_tag && matches!(e, FlvError::EndOfData) {
-                        buffer_underrun = true;
-                    } else if !is_lookahead_tag {
-                        //Corrupt tag or out of data
-                        tracing::error!("FLV tag parsing failed: {}", e);
-                        error = true;
+                let tag = match FlvTag::parse(&mut reader) {
+                    Ok(tag) => tag,
+                    Err(e) => {
+                        // `is_lookahead_tag` gets set once we start reading tags
+                        // after the end & won't ever be set back. We don't want
+                        // error states or playback ending to trip until we run
+                        // those tags "for realsies"
+                        if !is_lookahead_tag && matches!(e, FlvError::EndOfData) {
+                            buffer_underrun = true;
+                        } else if !is_lookahead_tag {
+                            //Corrupt tag or out of data
+                            tracing::error!("FLV tag parsing failed: {}", e);
+                            error = true;
+                        }
+
+                        break;
                     }
+                };
 
-                    break;
-                }
-
-                let tag = tag.expect("valid tag");
                 is_lookahead_tag = tag.timestamp as f64 >= max_time; //FLV timestamps are also ms
                 if is_lookahead_tag && max_lookahead_audio_tags == 0 {
                     break;

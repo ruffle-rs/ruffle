@@ -392,18 +392,19 @@ impl<'gc> TDisplayObject<'gc> for Video<'gc> {
                     // No codec means no frames.
                     (None, BTreeSet::new())
                 } else {
-                    let stream = context.video.register_video_stream(
+                    let stream = match context.video.register_video_stream(
                         streamdef.num_frames.into(),
                         (streamdef.width, streamdef.height),
                         streamdef.codec,
                         streamdef.deblocking,
-                    );
-                    if let Err(err) = stream {
-                        tracing::error!("Got error when post-instantiating video: {err}",);
-                        return;
-                    }
+                    ) {
+                        Ok(stream) => stream,
+                        Err(err) => {
+                            tracing::error!("Got error when post-instantiating video: {err}",);
+                            return;
+                        }
+                    };
 
-                    let stream = stream.unwrap();
                     let mut keyframes = BTreeSet::new();
 
                     for (frame_id, (frame_start, frame_end)) in swf_source.frames.borrow().iter() {

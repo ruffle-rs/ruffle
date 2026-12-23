@@ -616,17 +616,16 @@ pub fn fetch_path<NavigatorType: NavigatorBackend>(
         }
 
         fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
-            if self.open_file.is_none() {
-                let result = std::fs::File::open(self.path.clone())
-                    .map_err(|e| Error::FetchError(e.to_string()));
+            let file = match &mut self.open_file {
+                Some(file) => file,
+                None => match std::fs::File::open(self.path.clone()) {
+                    Ok(file) => self.open_file.insert(file),
+                    Err(e) => {
+                        return Box::pin(async move { Err(Error::FetchError(e.to_string())) });
+                    }
+                },
+            };
 
-                match result {
-                    Ok(file) => self.open_file = Some(file),
-                    Err(e) => return Box::pin(async move { Err(e) }),
-                }
-            }
-
-            let file = self.open_file.as_mut().unwrap();
             let mut buf = vec![0; 4096];
             let res = file.read(&mut buf);
 
