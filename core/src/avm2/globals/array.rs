@@ -986,20 +986,17 @@ fn extract_array_values<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<Option<Vec<Value<'gc>>>, Error<'gc>> {
-    let object = value.as_object();
-    let holey_vec = if let Some(object) = object {
-        if let Some(field_array) = object.as_array_storage() {
-            field_array.clone()
-        } else {
-            return Ok(None);
-        }
-    } else {
+    let Some(object) = value.as_object() else {
+        return Ok(None);
+    };
+
+    let Some(holey_vec) = object.as_array_storage().map(|array| array.clone()) else {
         return Ok(None);
     };
 
     let mut unholey_vec = Vec::with_capacity(holey_vec.length());
     for (i, v) in holey_vec.iter().enumerate() {
-        unholey_vec.push(resolve_array_hole(activation, object.unwrap(), i, v)?);
+        unholey_vec.push(resolve_array_hole(activation, object, i, v)?);
     }
 
     Ok(Some(unholey_vec))

@@ -364,14 +364,10 @@ fn dispatch_event_to_target<'gc>(
     event: EventObject<'gc>,
     simulate_dispatch: bool,
 ) {
-    let dispatch_list = dispatcher.get_slot(slots::DISPATCH_LIST).as_object();
-
-    if dispatch_list.is_none() {
+    let Some(dispatch_list) = dispatcher.get_slot(slots::DISPATCH_LIST).as_object() else {
         // Objects with no dispatch list act as if they had an empty one
         return;
-    }
-
-    let dispatch_list = dispatch_list.unwrap();
+    };
 
     let mut evtmut = event.event_mut(activation.gc());
     let name = evtmut.event_type();
