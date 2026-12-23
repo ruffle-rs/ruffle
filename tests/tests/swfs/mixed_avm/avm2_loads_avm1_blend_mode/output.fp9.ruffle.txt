@@ -1,10 +1,10 @@
 avm1: initial: string "normal"
 avm1: after blendMode = 15: undefined "undefined"
 avm2: init: content: [object AVM1Movie]
-avm2: init: blendMode: ""
+avm2: init: blendMode: null
 avm2: init: after blendMode = "multiply": "multiply"
 avm1: blendMode = number "0": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "1": string "normal"
 avm2: blendMode: "normal"
 avm1: blendMode = number "2": string "layer"
@@ -34,21 +34,21 @@ avm2: blendMode: "overlay"
 avm1: blendMode = number "14": string "hardlight"
 avm2: blendMode: "hardlight"
 avm1: blendMode = number "15": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "16": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "17": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "255": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "15.5": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "258": string "layer"
 avm2: blendMode: "layer"
 avm1: blendMode = number "271": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = number "-241": undefined "undefined"
-avm2: blendMode: ""
+avm2: blendMode: null
 avm1: blendMode = string "darken": string "darken"
 avm2: blendMode: "darken"
 avm1: blendMode = string "shader": string "invert"
