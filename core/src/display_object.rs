@@ -576,10 +576,17 @@ impl<'gc> DisplayObjectBase<'gc> {
     /// Rebuilds a, b, c and d from the cached scale, rotation and skew in 16.16 fixed point,
     /// as FP's scale and rotation setters do.
     fn update_matrix_from_scale_rotation(&self) {
+        let matrix = self.matrix_with_scale(self.scale_x.get(), self.scale_y.get());
+
+        self.matrix.set(matrix);
+    }
+
+    /// The matrix for the given scales and the cached rotation and skew.
+    fn matrix_with_scale(&self, scale_x: Percent, scale_y: Percent) -> Matrix {
         let rotation = Fixed16::from_f64_or_min(self.rotation.get().into());
         let skew = Fixed16::from_f64_or_min(self.skew.get().to_degrees());
-        let scale_x = Fixed16::from_f64_or_min(self.scale_x.get().unit());
-        let scale_y = Fixed16::from_f64_or_min(self.scale_y.get().unit());
+        let scale_x = Fixed16::from_f64_or_min(scale_x.unit());
+        let scale_y = Fixed16::from_f64_or_min(scale_y.unit());
 
         let (sin_x, cos_x) = rotation.sin_cos_degrees();
         // Wraps like FP; visible past +-32768 deg.
@@ -592,7 +599,8 @@ impl<'gc> DisplayObjectBase<'gc> {
         // Negate in 16.16 so -32768 stays -32768, as in FP.
         matrix.c = sin_y.rounding_mul(scale_y).wrapping_neg().to_f32();
         matrix.d = cos_y.rounding_mul(scale_y).to_f32();
-        self.matrix.set(matrix);
+
+        matrix
     }
 
     fn name(&self) -> Option<AvmString<'gc>> {
@@ -1272,6 +1280,16 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
     }
 }
 
+/// The scale at which an object that is `unit_size` wide (or high) at a scale
+/// of 1 becomes `size` wide (or high), or 0 if it has no width (or height).
+fn scale_for_size(size: f64, unit_size: f64) -> f64 {
+    if unit_size == 0.0 {
+        0.0
+    } else {
+        size / unit_size
+    }
+}
+
 #[enum_trait_object(
     #[derive(Clone, Collect, Debug, Copy)]
     #[collect(no_drop)]
@@ -1702,52 +1720,52 @@ pub trait TDisplayObject<'gc>:
         }
     }
 
+    /// The width and height of the AABB of this display object at a scale of 1
+    /// but with its rotation and skew, with each corner rounded to whole twips.
+    #[no_dynamic]
+    fn unscaled_size(self) -> (f64, f64) {
+        let base = self.base();
+
+        base.cache_scale_rotation();
+        self.set_scale_rotation_cached();
+
+        let unit = Percent::from_unit(1.0);
+        let unit_matrix = Matrix {
+            tx: Twips::ZERO,
+            ty: Twips::ZERO,
+            ..base.matrix_with_scale(unit, unit)
+        };
+        let bounds = self.bounds_with_transform(&unit_matrix, BoundsMode::Script);
+
+        (bounds.width().to_pixels(), bounds.height().to_pixels())
+    }
+
+    /// Sets each scale to the one at which this display object, with both axes
+    /// scaled uniformly, would be `width` wide and `height` high. For rotated or
+    /// skewed objects, the resulting size generally differs.
+    #[no_dynamic]
+    fn scale_to_size(self, width: f64, height: f64) {
+        let (unit_width, unit_height) = self.unscaled_size();
+
+        self.set_scale_x(Percent::from_unit(scale_for_size(width, unit_width)));
+        self.set_scale_y(Percent::from_unit(scale_for_size(height, unit_height)));
+    }
+
     /// Gets the pixel width of the AABB containing this display object in local space.
     /// Returned by the ActionScript `_width`/`width` properties.
     fn width(self) -> f64 {
         self.local_bounds(BoundsMode::Script).width().to_pixels()
     }
 
-    /// Sets the pixel width of this display object in local space.
+    /// Sets the pixel width of this display object in local space, keeping its height.
     /// The width is based on the AABB of the object.
     /// Set by the ActionScript `_width`/`width` properties.
-    /// This does odd things on rotated clips to match the behavior of Flash.
     fn set_width(self, _context: &mut UpdateContext<'gc>, value: f64) {
-        let object_bounds = self.bounds(BoundsMode::Script);
-        let object_width = object_bounds.width().to_pixels();
-        let object_height = object_bounds.height().to_pixels();
-        let aspect_ratio = object_height / object_width;
-
-        let (target_scale_x, target_scale_y) = if object_width != 0.0 {
-            (value / object_width, value / object_height)
-        } else {
-            (0.0, 0.0)
-        };
-
-        // No idea about the derivation of this -- figured it out via lots of trial and error.
-        // It has to do with the length of the sides A, B of an AABB enclosing the object's OBB with sides a, b:
-        // A = sin(t) * a + cos(t) * b
-        // B = cos(t) * a + sin(t) * b
-        let prev_scale_x = self.scale_x().unit();
-        let prev_scale_y = self.scale_y().unit();
-        let rotation = self.rotation();
-        let cos = f64::abs(f64::cos(rotation.into_radians()));
-        let sin = f64::abs(f64::sin(rotation.into_radians()));
-        let mut new_scale_x = aspect_ratio * (cos * target_scale_x + sin * target_scale_y)
-            / ((cos + aspect_ratio * sin) * (aspect_ratio * cos + sin));
-        let mut new_scale_y =
-            (sin * prev_scale_x + aspect_ratio * cos * prev_scale_y) / (aspect_ratio * cos + sin);
-
-        if !new_scale_x.is_finite() {
-            new_scale_x = 0.0;
+        if value.is_nan() || value < 0.0 {
+            return;
         }
 
-        if !new_scale_y.is_finite() {
-            new_scale_y = 0.0;
-        }
-
-        self.set_scale_x(Percent::from_unit(new_scale_x));
-        self.set_scale_y(Percent::from_unit(new_scale_y));
+        self.scale_to_size(value, self.height());
     }
 
     /// Gets the pixel height of the AABB containing this display object in local space.
@@ -1756,45 +1774,14 @@ pub trait TDisplayObject<'gc>:
         self.local_bounds(BoundsMode::Script).height().to_pixels()
     }
 
-    /// Sets the pixel height of this display object in local space.
+    /// Sets the pixel height of this display object in local space, keeping its width.
     /// Set by the ActionScript `_height`/`height` properties.
-    /// This does odd things on rotated clips to match the behavior of Flash.
     fn set_height(self, _context: &mut UpdateContext<'gc>, value: f64) {
-        let object_bounds = self.bounds(BoundsMode::Script);
-        let object_width = object_bounds.width().to_pixels();
-        let object_height = object_bounds.height().to_pixels();
-        let aspect_ratio = object_width / object_height;
-
-        let (target_scale_x, target_scale_y) = if object_height != 0.0 {
-            (value / object_width, value / object_height)
-        } else {
-            (0.0, 0.0)
-        };
-
-        // No idea about the derivation of this -- figured it out via lots of trial and error.
-        // It has to do with the length of the sides A, B of an AABB enclosing the object's OBB with sides a, b:
-        // A = sin(t) * a + cos(t) * b
-        // B = cos(t) * a + sin(t) * b
-        let prev_scale_x = self.scale_x().unit();
-        let prev_scale_y = self.scale_y().unit();
-        let rotation = self.rotation();
-        let cos = f64::abs(f64::cos(rotation.into_radians()));
-        let sin = f64::abs(f64::sin(rotation.into_radians()));
-        let mut new_scale_x =
-            (aspect_ratio * cos * prev_scale_x + sin * prev_scale_y) / (aspect_ratio * cos + sin);
-        let mut new_scale_y = aspect_ratio * (sin * target_scale_x + cos * target_scale_y)
-            / ((cos + aspect_ratio * sin) * (aspect_ratio * cos + sin));
-
-        if !new_scale_x.is_finite() {
-            new_scale_x = 0.0;
+        if value.is_nan() || value < 0.0 {
+            return;
         }
 
-        if !new_scale_y.is_finite() {
-            new_scale_y = 0.0;
-        }
-
-        self.set_scale_x(Percent::from_unit(new_scale_x));
-        self.set_scale_y(Percent::from_unit(new_scale_y));
+        self.scale_to_size(self.width(), value);
     }
 
     #[no_dynamic]
