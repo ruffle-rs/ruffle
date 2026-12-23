@@ -41,7 +41,7 @@
         "stylelint-config-standard": "^41.1.0",
         "stylelint-prettier": "^5.1.0",
         "typedoc-plugin-mdn-links": "^5.1.1",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "typescript-eslint": "^8.76.0",
         "webdriverio": "^10.0.0",
         "workspace-version": "^0.1.4"
