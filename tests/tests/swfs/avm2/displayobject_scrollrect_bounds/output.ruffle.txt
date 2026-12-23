@@ -1,0 +1,24 @@
+tfNeg: 30 x 10
+  getBounds(parent): (x=-30, y=-10, w=30, h=10)
+  getRect(parent): (x=-30, y=-10, w=30, h=10)
+  getBounds(self): (x=-30, y=-10, w=30, h=10)
+sprNeg: 30 x 10
+  getBounds(parent): (x=-30, y=-10, w=30, h=10)
+  getRect(parent): (x=-30, y=-10, w=30, h=10)
+  getBounds(self): (x=-30, y=-10, w=30, h=10)
+tfRot: 53.3 x 42.3
+  getBounds(parent): (x=-11.85, y=-6.85, w=53.3, h=42.3)
+  getRect(parent): (x=-11.85, y=-6.85, w=53.3, h=42.3)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+sprRot: 53.3 x 42.3
+  getBounds(parent): (x=-11.85, y=-6.85, w=53.3, h=42.3)
+  getRect(parent): (x=-11.85, y=-6.85, w=53.3, h=42.3)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+tfMixed: 31 x 23.65
+  getBounds(parent): (x=-27.85, y=-30.5, w=31, h=23.65)
+  getRect(parent): (x=-27.85, y=-30.5, w=31, h=23.65)
+  getBounds(self): (x=-30, y=-10, w=30, h=10)
+sprMixed: 31 x 23.65
+  getBounds(parent): (x=-27.85, y=-30.5, w=31, h=23.65)
+  getRect(parent): (x=-27.85, y=-30.5, w=31, h=23.65)
+  getBounds(self): (x=-30, y=-10, w=30, h=10)

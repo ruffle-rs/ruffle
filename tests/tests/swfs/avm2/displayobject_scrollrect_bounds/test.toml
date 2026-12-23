@@ -1,0 +1,11 @@
+num_ticks = 2
+# Ruffle reports a negative scrollRect size as its absolute value instead of 0,
+# and positions getBounds(parent) of a rotated object with an offset scrollRect differently.
+known_failure = true
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
