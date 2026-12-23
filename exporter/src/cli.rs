@@ -82,7 +82,9 @@ pub struct Opt {
     #[clap(short = 'f', long = "frames", default_value = "1")]
     pub frames: FrameSelection,
 
-    /// Write a WAV file with audio alongside frames
+    /// Write a file with audio alongside the frames.
+    ///
+    /// Supported extensions: WAV.
     #[clap(long = "export-audio", value_name = "FILE")]
     pub audio: Option<PathBuf>,
 

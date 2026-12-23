@@ -86,6 +86,28 @@ fn find_files(root: &Path, with_progress: bool) -> Vec<DirEntry> {
     results
 }
 
+/// Selects an appropriate writer based on extension. Only WAV is supported for now.
+fn audio_writer(path: impl AsRef<Path>) -> Result<hound::WavWriter<io::BufWriter<std::fs::File>>> {
+    if let Some(ext) = path.as_ref().extension() {
+        if ext == "wav" {
+            Ok(hound::WavWriter::create(
+                path,
+                BufferAudioBackend::WAV_SPEC,
+            )?)
+        } else {
+            Err(anyhow!(
+                "Unsupported audio extension: {}\nSupported extensions: WAV.",
+                ext.display()
+            ))
+        }
+    } else {
+        Err(anyhow!(
+            "Missing audio extension: {}\nSupported extensions: WAV.",
+            path.as_ref().display()
+        ))
+    }
+}
+
 fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
     let is_single_frame = opt.frames.is_single_frame();
     let output = opt.output_path.clone().unwrap_or_else(|| {
@@ -125,7 +147,7 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
         let mut wav = opt
             .audio
             .as_ref()
-            .map(|file| hound::WavWriter::create(output.join(file), BufferAudioBackend::WAV_SPEC))
+            .map(|file| audio_writer(output.join(file)))
             .transpose()?;
         let digits = frames.len().to_string().len();
         for (i, frame) in frames.iter().enumerate() {
@@ -205,9 +227,7 @@ fn capture_multiple_swfs(exporter: &Exporter, opt: &Opt) -> Result<()> {
                 let mut wav = opt
                     .audio
                     .as_ref()
-                    .map(|file| {
-                        hound::WavWriter::create(parent.join(file), BufferAudioBackend::WAV_SPEC)
-                    })
+                    .map(|file| audio_writer(parent.join(file)))
                     .transpose()?;
                 let digits = frames.len().to_string().len();
                 for (i, frame) in frames.iter().enumerate() {
