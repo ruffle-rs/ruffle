@@ -67,10 +67,10 @@ chrono = { version = "0.4.44", default-features = false }
 clap = { version = "4.6.1", features = ["derive"] }
 clap_complete = "4.6"
 cpal = "0.16.0"
-egui = "0.38.0"
-egui-wgpu = "0.38.0"
-egui-winit = "0.38.0"
-egui_extras = { version = "0.38.0", default-features = false }
+egui = "0.38.1"
+egui-wgpu = "0.38.1"
+egui-winit = "0.38.1"
+egui_extras = { version = "0.38.1", default-features = false }
 encoding_rs = "0.8.35"
 enum-map = "2.7.3"
 flate2 = "1.1.9"
