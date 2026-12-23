@@ -25,6 +25,17 @@ use crate::cli::Opt;
 use crate::cli::SizeOpt;
 use crate::player_ext::PlayerExporterExt;
 
+pub struct Frame {
+    pub image: RgbaImage,
+    pub audio: Vec<f32>,
+}
+
+impl Frame {
+    pub fn new(image: RgbaImage, audio: Vec<f32>) -> Self {
+        Self { image, audio }
+    }
+}
+
 pub struct Exporter {
     descriptors: Arc<Descriptors>,
     size: SizeOpt,
@@ -121,13 +132,13 @@ impl MovieExport {
         self.player.lock().unwrap().audio_mut().tick();
     }
 
-    pub fn capture_frame(&self) -> Result<(RgbaImage, Vec<f32>)> {
+    pub fn capture_frame(&self) -> Result<Frame> {
         let frame = || {
             self.player.lock().unwrap().render();
             (self.player.capture_frame(), self.player.capture_audio())
         };
         match catch_unwind(frame) {
-            Ok((Some(image), audio)) => Ok((image, audio)),
+            Ok((Some(image), audio)) => Ok(Frame::new(image, audio)),
             Ok((None, _)) => Err(anyhow!("No frame captured")),
             Err(e) => Err(anyhow!("{e:?}")),
         }
