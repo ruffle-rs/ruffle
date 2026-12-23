@@ -1,4 +1,4 @@
-//! Lookup tables FP uses in place of floating-point math
+//! Fixed-point math FP uses in place of floating-point math
 
 use swf::Fixed16;
 
@@ -35,22 +35,54 @@ const SIN_TABLE: [u32; 361] = {
     table
 };
 
-/// The sine and cosine of an angle in degrees, interpolated from FP's table.
-pub fn fixed16_sin_cos(degrees: Fixed16) -> (Fixed16, Fixed16) {
-    let sin = |angle: i64| {
-        let angle = angle.rem_euclid(4 * QUADRANT);
-        let value = match angle / QUADRANT {
-            0 => sin_first_quadrant(angle),
-            1 => sin_first_quadrant(2 * QUADRANT - angle),
-            2 => -sin_first_quadrant(angle - 2 * QUADRANT),
-            _ => -sin_first_quadrant(4 * QUADRANT - angle),
+/// `Fixed16` operations that work like FP's.
+pub trait Fixed16Ext: Sized {
+    /// Truncates and maps NaN to 0 like `from_f64`, but values out of range become
+    /// [`Fixed16::MIN`], even positive ones.
+    fn from_f64_or_min(value: f64) -> Self;
+
+    /// Multiplies and rounds to nearest, with ties upward. `*` truncates instead.
+    /// Wraps on overflow.
+    fn rounding_mul(self, other: Self) -> Self;
+
+    /// The sine and cosine of an angle in degrees, interpolated from FP's reverse engineered table.
+    fn sin_cos_degrees(self) -> (Self, Self);
+}
+
+impl Fixed16Ext for Fixed16 {
+    fn from_f64_or_min(value: f64) -> Self {
+        if value.abs() >= 32768.0 {
+            Self::MIN
+        } else {
+            Self::from_f64(value)
+        }
+    }
+
+    fn rounding_mul(self, other: Self) -> Self {
+        let half = 1 << (Self::FRACTIONAL_BITS - 1);
+        let product =
+            (i64::from(self.get()) * i64::from(other.get()) + half) >> Self::FRACTIONAL_BITS;
+
+        Self::from_bits(product as i32)
+    }
+
+    fn sin_cos_degrees(self) -> (Self, Self) {
+        let sin = |angle: i64| {
+            let angle = angle.rem_euclid(4 * QUADRANT);
+            let value = match angle / QUADRANT {
+                0 => sin_first_quadrant(angle),
+                1 => sin_first_quadrant(2 * QUADRANT - angle),
+                2 => -sin_first_quadrant(angle - 2 * QUADRANT),
+                _ => -sin_first_quadrant(4 * QUADRANT - angle),
+            };
+
+            Self::from_bits(value as i32)
         };
 
-        Fixed16::from_bits(value as i32)
-    };
+        let angle = i64::from(self.get());
 
-    let angle = i64::from(degrees.get());
-    (sin(angle), sin(angle + QUADRANT))
+        (sin(angle), sin(angle + QUADRANT))
+    }
 }
 
 fn sin_first_quadrant(angle: i64) -> i64 {

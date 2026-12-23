@@ -8,7 +8,7 @@ use crate::avm2::{
 };
 use crate::context::{RenderContext, UpdateContext};
 use crate::drawing::Drawing;
-use crate::math_tables::fixed16_sin_cos;
+use crate::fixed16_math::Fixed16Ext;
 use crate::string::{AvmString, WString};
 use crate::tag_utils::SwfMovie;
 use crate::types::{Degrees, Percent};
@@ -576,40 +576,22 @@ impl<'gc> DisplayObjectBase<'gc> {
     /// Rebuilds a, b, c and d from the cached scale, rotation and skew in 16.16 fixed point,
     /// as FP's scale and rotation setters do.
     fn update_matrix_from_scale_rotation(&self) {
-        fn to_fixed16(value: f64) -> Fixed16 {
-            // Out of range is MIN even if positive; from_f64 truncates and maps NaN to 0.
-            if value.abs() >= 32768.0 {
-                Fixed16::MIN
-            } else {
-                Fixed16::from_f64(value)
-            }
-        }
+        let rotation = Fixed16::from_f64_or_min(self.rotation.get().into());
+        let skew = Fixed16::from_f64_or_min(self.skew.get().to_degrees());
+        let scale_x = Fixed16::from_f64_or_min(self.scale_x.get().unit());
+        let scale_y = Fixed16::from_f64_or_min(self.scale_y.get().unit());
 
-        fn fixed16_mul_round(a: Fixed16, b: Fixed16) -> Fixed16 {
-            // FP rounds 16.16 products to nearest, with ties upward.
-            let half = 1 << (Fixed16::FRACTIONAL_BITS - 1);
-            let product =
-                (i64::from(a.get()) * i64::from(b.get()) + half) >> Fixed16::FRACTIONAL_BITS;
-
-            // Only MIN * -1 can overflow; it wraps back to MIN.
-            Fixed16::from_bits(product as i32)
-        }
-
-        let rotation = to_fixed16(self.rotation.get().into());
-        let skew = to_fixed16(self.skew.get().to_degrees());
-        let scale_x = to_fixed16(self.scale_x.get().unit());
-        let scale_y = to_fixed16(self.scale_y.get().unit());
-
-        let (sin_x, cos_x) = fixed16_sin_cos(rotation);
+        let (sin_x, cos_x) = rotation.sin_cos_degrees();
         // Wraps like FP; visible past +-32768 deg.
-        let (sin_y, cos_y) = fixed16_sin_cos(rotation.wrapping_add(skew));
+        let (sin_y, cos_y) = rotation.wrapping_add(skew).sin_cos_degrees();
 
         let mut matrix = self.matrix.get();
-        matrix.a = fixed16_mul_round(cos_x, scale_x).to_f32();
-        matrix.b = fixed16_mul_round(sin_x, scale_x).to_f32();
+        // Only MIN * -1 can overflow here; it wraps back to MIN.
+        matrix.a = cos_x.rounding_mul(scale_x).to_f32();
+        matrix.b = sin_x.rounding_mul(scale_x).to_f32();
         // Negate in 16.16 so -32768 stays -32768, as in FP.
-        matrix.c = fixed16_mul_round(sin_y, scale_y).wrapping_neg().to_f32();
-        matrix.d = fixed16_mul_round(cos_y, scale_y).to_f32();
+        matrix.c = sin_y.rounding_mul(scale_y).wrapping_neg().to_f32();
+        matrix.d = cos_y.rounding_mul(scale_y).to_f32();
         self.matrix.set(matrix);
     }
 
