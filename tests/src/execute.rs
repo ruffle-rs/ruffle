@@ -35,11 +35,10 @@ pub struct ExecuteOptions {
 }
 
 pub fn main_execute(options: ExecuteOptions) {
-    if options.filter.is_empty() {
-        panic!(
-            "Running `execute` on every single test is inadvisable. Please specify any kind of filter."
-        );
-    }
+    assert!(
+        !options.filter.is_empty(),
+        "Running `execute` on every single test is inadvisable. Please specify any kind of filter."
+    );
 
     let config = FlashHarnessConfig::load().unwrap();
     let mut runner = FsTestsRunner::new();

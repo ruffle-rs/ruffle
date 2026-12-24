@@ -120,14 +120,16 @@ pub fn perform_automated_event(evt: &AutomatedEvent, player: &mut Player) {
                 RuffleMouseCursor::IBeam => InputMouseCursor::IBeam,
                 RuffleMouseCursor::Grab => InputMouseCursor::Grab,
             };
-            if cursor != *assert_cursor {
-                panic!(
-                    "Mouse cursor assertion failed at position [{}, {}]: \n\
-                            \x20   expected: {:?}\n\
-                            \x20   actual: {:?}",
-                    pos.0, pos.1, assert_cursor, cursor
-                );
-            }
+            assert!(
+                cursor == *assert_cursor,
+                "Mouse cursor assertion failed at position [{}, {}]: \n\
+                        \x20   expected: {:?}\n\
+                        \x20   actual: {:?}",
+                pos.0,
+                pos.1,
+                assert_cursor,
+                cursor
+            )
         }
         _ => {}
     }
