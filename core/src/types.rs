@@ -88,7 +88,7 @@ impl Pixels {
         match player_version {
             ..=9 => {
                 fn clamp_to_i64(x: f64) -> i64 {
-                    if x >= i64::MIN as f64 && x <= i64::MAX as f64 {
+                    if x >= i64::MIN as f64 && x < i64::MAX as f64 {
                         x as i64
                     } else {
                         0
