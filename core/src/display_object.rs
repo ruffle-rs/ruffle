@@ -31,6 +31,7 @@ use swf::{CharacterId, Color, ColorTransform, Fixed8, Fixed16, Point, Rectangle,
 mod avm1_button;
 mod avm2_button;
 mod bitmap;
+mod blend_mode;
 mod container;
 mod edit_text;
 mod graphic;
@@ -52,6 +53,7 @@ pub use crate::display_object::container::{
 pub use avm1_button::{Avm1Button, ButtonState, ButtonTracking};
 pub use avm2_button::Avm2Button;
 pub use bitmap::{Bitmap, BitmapClass};
+pub use blend_mode::ExtendedBlendMode;
 #[allow(unused)]
 pub use edit_text::LayoutDebugBoxesFlag;
 pub use edit_text::{AutoSizeMode, EditText, TextSelection};
@@ -62,7 +64,6 @@ pub use morph_shape::MorphShape;
 pub use movie_clip::{GotoInfo, MovieClip, MovieClipHandle, MovieClipWeak, Scene, StopOrPlay};
 use ruffle_render::backend::{BitmapCacheEntry, RenderBackend};
 use ruffle_render::bitmap::{BitmapInfo, PixelSnapping};
-use ruffle_render::blend::ExtendedBlendMode;
 use ruffle_render::commands::{CommandHandler, CommandList, RenderBlendMode};
 use ruffle_render::filters::Filter;
 pub use stage::{Stage, StageAlign, StageDisplayState, StageScaleMode, WindowMode};
@@ -949,7 +950,11 @@ pub fn render_base<'gc>(
     }
 
     let blend_mode = this.blend_mode();
-    let original_commands = if blend_mode != ExtendedBlendMode::Normal {
+    // Unknown blend modes are drawn as normal.
+    let original_commands = if !matches!(
+        blend_mode,
+        ExtendedBlendMode::Normal | ExtendedBlendMode::Unknown(_)
+    ) {
         Some(std::mem::take(&mut context.commands))
     } else {
         None

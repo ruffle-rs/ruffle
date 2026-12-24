@@ -1,0 +1,69 @@
+Warning: valueOf is not a function
+// MovieClip.blendMode = 0..17
+0:undefined 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:undefined 16:undefined 17:undefined
+// MovieClip.blendMode = value
+-1: undefined
+-0.5: undefined
+1.9: "normal"
+14.9: "hardlight"
+15.5: undefined
+255: undefined
+256: undefined
+257: "normal"
+271: undefined
+-241: undefined
+2147483663: undefined
+-2147483903: undefined
+4294967311: undefined
+4294967295: undefined
+-4294967295: undefined
+NaN: undefined
+Infinity: undefined
+-Infinity: undefined
+"shader": "invert"
+"Shader": "invert"
+"": "invert"
+" normal": "invert"
+"15": "invert"
+null: "normal"
+undefined: "normal"
+true: "invert"
+// MovieClip.blendMode = 15, then read back
+read back: undefined
+after assigning it back: "normal"
+after invert, assigning it again: "normal"
+
+// Button.blendMode = 0..17
+0:undefined 1:"normal" 2:"layer" 3:"multiply" 4:"screen" 5:"lighten" 6:"darken" 7:"difference" 8:"add" 9:"subtract" 10:"invert" 11:"alpha" 12:"erase" 13:"overlay" 14:"hardlight" 15:undefined 16:undefined 17:undefined
+// Button.blendMode = value
+-1: undefined
+-0.5: undefined
+1.9: "normal"
+14.9: "hardlight"
+15.5: undefined
+255: undefined
+256: undefined
+257: "normal"
+271: undefined
+-241: undefined
+2147483663: undefined
+-2147483903: undefined
+4294967311: undefined
+4294967295: undefined
+-4294967295: undefined
+NaN: undefined
+Infinity: undefined
+-Infinity: undefined
+"shader": "invert"
+"Shader": "invert"
+"": "invert"
+" normal": "invert"
+"15": "invert"
+null: "normal"
+undefined: "normal"
+true: "invert"
+// Button.blendMode = 15, then read back
+read back: undefined
+after assigning it back: "normal"
+after invert, assigning it again: "normal"
+

@@ -17,13 +17,13 @@ use crate::avm2::value::Value;
 use crate::avm2::{ArrayObject, ArrayStorage};
 use crate::avm2::{ClassObject, Error};
 use crate::context::UpdateContext;
+use crate::display_object::ExtendedBlendMode;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
 use crate::ecma_conversions::round_to_even;
 use crate::string::AvmString;
 use crate::types::{Degrees, Percent};
 use crate::vminterface::Instantiator;
 use crate::{avm2_stub_getter, avm2_stub_setter};
-use ruffle_render::blend::ExtendedBlendMode;
 use ruffle_render::filters::Filter;
 use std::str::FromStr;
 use swf::{Color, Point, Rectangle, Twips};
@@ -839,8 +839,11 @@ pub fn get_blend_mode<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        let mode = AvmString::new_utf8(activation.gc(), dobj.blend_mode().to_string());
-        return Ok(mode.into());
+        return Ok(match dobj.blend_mode() {
+            // A blend mode without a name, set from AVM1 in Flash Player 9.
+            ExtendedBlendMode::Unknown(_) => Value::Null,
+            mode => AvmString::new_utf8(activation.gc(), mode.to_string()).into(),
+        });
     }
     Ok(Value::Undefined)
 }
@@ -856,7 +859,15 @@ pub fn set_blend_mode<'gc>(
     if let Some(dobj) = this.as_display_object() {
         let mode = args.get_string_non_null(activation, 0, "blendMode")?;
 
-        if let Ok(mode) = ExtendedBlendMode::from_str(&mode.to_string()) {
+        let mut parsed = ExtendedBlendMode::from_str(&mode.to_string()).ok();
+        if activation.context.player_version < 10
+            && matches!(parsed, Some(ExtendedBlendMode::Shader))
+        {
+            // Flash Player 9 doesn't accept the shader blend mode. Later
+            // versions accept it in SWFs of any version.
+            parsed = None;
+        }
+        if let Some(mode) = parsed {
             dobj.set_blend_mode(mode);
         } else {
             tracing::error!("Unknown blend mode {}", mode);

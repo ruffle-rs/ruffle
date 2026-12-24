@@ -1,7 +1,7 @@
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
 use crate::avm1::function::{ExecutionName, ExecutionReason, FunctionObject};
-use crate::avm1::object::{NativeObject, stage_object};
+use crate::avm1::object::{NativeObject, parse_canonical_array_index, stage_object};
 use crate::avm1::property::{Attribute, Property};
 use crate::avm1::property_map::{Entry, PropertyMap};
 use crate::avm1::{ObjectPtr, Value};
@@ -1036,6 +1036,27 @@ impl<'gc> Object<'gc> {
 
         let index_str = AvmString::new_utf8(activation.gc(), index.to_string());
         self.has_own_property(activation, index_str)
+    }
+
+    /// Gets the number of own properties of this object, including hidden and
+    /// virtual ones.
+    pub fn own_property_count(self) -> usize {
+        self.0.borrow().properties.len()
+    }
+
+    /// Gets the indices of the own properties of this object that are
+    /// canonical array indices below `length`, in ascending order.
+    pub fn own_element_indices(self, length: i32) -> Vec<i32> {
+        let mut indices: Vec<i32> = self
+            .0
+            .borrow()
+            .properties
+            .iter()
+            .filter_map(|(name, _)| parse_canonical_array_index(&name))
+            .filter(|&index| index < length)
+            .collect();
+        indices.sort_unstable();
+        indices
     }
 
     /// Gets a property of this object, as if it were an array.

@@ -11,7 +11,6 @@ use crate::avm1::property_decl::{
 use crate::avm1::{Object, Value, globals};
 use crate::avm1_stub;
 use crate::display_object::{Avm1Button, TDisplayObject, TInteractiveObject};
-use crate::string::AvmString;
 use ruffle_macros::istr;
 
 macro_rules! button_getter {
@@ -90,18 +89,17 @@ fn blend_mode<'gc>(
     this: Avm1Button<'gc>,
     activation: &mut Activation<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let mode = AvmString::new_utf8(activation.gc(), this.blend_mode().to_string());
-    Ok(mode.into())
+    Ok(this.blend_mode().to_avm1_value(activation))
 }
 
 fn set_blend_mode<'gc>(
     this: Avm1Button<'gc>,
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     // No-op if value is not a valid blend mode.
-    if let Some(mode) = value.as_blend_mode() {
-        this.set_blend_mode(mode.into());
+    if let Some(mode) = value.as_blend_mode(activation.context.player_version) {
+        this.set_blend_mode(mode);
     } else {
         tracing::error!("Unknown blend mode {value:?}");
     }
@@ -126,18 +124,7 @@ fn set_filters<'gc>(
     activation: &mut Activation<'_, 'gc>,
     value: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
-    let mut filters = vec![];
-    if let Value::Object(value) = value {
-        for index in value.get_keys(activation, false).into_iter().rev() {
-            let filter_object = value
-                .get(index, activation)?
-                .coerce_to_object_or_bare(activation)?;
-            if let Some(filter) = bitmap_filter::avm1_to_filter(filter_object, activation.context) {
-                filters.push(filter);
-            }
-        }
-    }
-    this.set_filters(filters.into_boxed_slice());
+    this.set_filters(bitmap_filter::value_to_filters(activation, value)?);
     Ok(())
 }
 

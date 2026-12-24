@@ -1,0 +1,35 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DefineShape(
+            id: 1,
+            bounds: (width: 100, height: 100),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 100),
+                    StraightEdge(dy: 100),
+                    StraightEdge(dx: -100),
+                    StraightEdge(dy: -100),
+                ],
+            ),
+        ),
+        DefineButton2(
+            id: 2,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+        ),
+
+        PlaceObject2(depth: 1, character: 2, name: "b"),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

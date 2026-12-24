@@ -1,8 +1,8 @@
 mod preview;
 mod search;
 
+use crate::display_object::ExtendedBlendMode;
 use preview::RenderedPreview;
-use ruffle_render::blend::ExtendedBlendMode;
 use ruffle_render::quality::StageQuality;
 pub use search::DisplayObjectSearchWindow;
 
@@ -1949,6 +1949,7 @@ fn blend_mode_name(mode: ExtendedBlendMode) -> &'static str {
         ExtendedBlendMode::Overlay => "Overlay",
         ExtendedBlendMode::HardLight => "HardLight",
         ExtendedBlendMode::Shader => "Shader",
+        ExtendedBlendMode::Unknown(_) => "Unknown",
     }
 }
 

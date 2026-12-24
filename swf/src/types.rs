@@ -374,6 +374,9 @@ pub enum Filter {
 
 #[derive(Default, Clone, Copy, Debug, Eq, FromPrimitive, PartialEq, Enum)]
 pub enum BlendMode {
+    // TODO: SWF tags accept both 0 and 1 as normal, but AVM1's blendMode
+    // setter accepts only 1 (see avm1/blend_mode_values), so Flash Player's
+    // own value is likely 1. Consider making this 1 (and writing 1).
     #[default]
     Normal = 0,
     Layer = 2,
