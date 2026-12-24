@@ -440,16 +440,12 @@ fn vector_parameter_from_name<'gc>(
     mc: &Mutation<'gc>,
     name: AvmString<'gc>,
 ) -> Option<AvmString<'gc>> {
-    if (name.starts_with(WStr::from_units(b"__AS3__.vec::Vector.<"))
-        || name.starts_with(WStr::from_units(b"Vector.<")))
-        && name.ends_with(WStr::from_units(b">"))
-    {
-        let start = name.find(WStr::from_units(b".<")).unwrap();
+    let parameter = name
+        .strip_prefix(WStr::from_units(b"__AS3__.vec::Vector.<"))
+        .or_else(|| name.strip_prefix(WStr::from_units(b"Vector.<")))?
+        .strip_suffix(WStr::from_units(b">"))?;
 
-        Some(AvmString::new(mc, &name[(start + 2)..(name.len() - 1)]))
-    } else {
-        None
-    }
+    Some(AvmString::new(mc, parameter))
 }
 
 pub enum DomainPtr {}
