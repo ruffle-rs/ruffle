@@ -98,7 +98,7 @@ impl<'gc> MovieClipReference<'gc> {
         Self(Gc::new(gc, mc_ref))
     }
 
-    /// Handle the logic of swfv5 DisplayObjects
+    /// Handle the logic of swfv5 `DisplayObjects`
     fn process_swf5_references(
         activation: &mut Activation<'_, 'gc>,
         mut display_object: DisplayObject<'gc>,

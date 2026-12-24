@@ -342,7 +342,7 @@ impl<'gc> Object<'gc> {
     /// explicit prototype of that constructor function. It is assumed that
     /// they are already linked.
     ///
-    /// Because ActionScript 2.0 added interfaces, this function cannot simply
+    /// Because `ActionScript` 2.0 added interfaces, this function cannot simply
     /// check the prototype chain and call it a day: each step in the chain has
     /// its own attached 'interface tree' which also needs to be checked.
     pub fn is_instance_of(

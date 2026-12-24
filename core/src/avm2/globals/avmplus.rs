@@ -469,8 +469,8 @@ fn write_metadata<'gc>(
     }
 }
 
-/// Like `Value::instance_class`, but supports Value::Null and Value::Undefined,
-/// and returns `int` for Value::Integer instead of `Number`.
+/// Like `Value::instance_class`, but supports `Value::Null` and `Value::Undefined`,
+/// and returns `int` for `Value::Integer` instead of `Number`.
 ///
 /// Used for `describeType`, `getQualifiedClassName`, and `getQualifiedSuperClassName`.
 pub fn instance_class_describe_type<'gc>(

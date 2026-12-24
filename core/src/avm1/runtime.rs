@@ -62,7 +62,7 @@ pub struct Avm1<'gc> {
     env_case_sensitive: GlobalEnv<'gc>,
     env_case_insensitive: GlobalEnv<'gc>,
 
-    /// DisplayObject property map.
+    /// `DisplayObject` property map.
     display_properties: stage_object::DisplayPropertyMap<'gc>,
 
     /// The operand stack (shared across functions).
@@ -87,21 +87,21 @@ pub struct Avm1<'gc> {
     /// The list of all movie clips in execution order.
     clip_exec_list: Option<MovieClip<'gc>>,
 
-    /// If getBounds / getRect is called on a MovieClip with invalid bounds and the
+    /// If getBounds / getRect is called on a `MovieClip` with invalid bounds and the
     /// target space is identical to the origin space, but the target is not the
-    /// MovieClip itself, the call can return either the default invalid rectangle
+    /// `MovieClip` itself, the call can return either the default invalid rectangle
     /// (all corners have 0x7ffffff twips) or a special invalid bounds rectangle (all
     /// corners have 0x8000000 twips).
     ///
     /// This boolean is used in this situation. If it's true, the special invalid
     /// bounds rectangle is returned instead of the default invalid rectangle.
     ///
-    /// This boolean is set to true if getBounds or getRect is called on a MovieClip
+    /// This boolean is set to true if getBounds or getRect is called on a `MovieClip`
     /// with activation SWF version >= 8 or root movie SWF version >= 8. It is an
     /// internal state changing irreversibly. This means that the getBounds result
-    /// of a MovieClip can change by calling getBounds on a different MovieClip.
+    /// of a `MovieClip` can change by calling getBounds on a different `MovieClip`.
     ///
-    /// More examples of this are in the movieclip_invalid_get_bounds_X tests.
+    /// More examples of this are in the `movieclip_invalid_get_bounds_X` tests.
     use_new_invalid_bounds_value: bool,
 
     /// The prototype objects that the lazily defined properties of a native
@@ -415,7 +415,7 @@ impl<'gc> Avm1<'gc> {
         self.constant_pool = constant_pool;
     }
 
-    /// DisplayObject property map.
+    /// `DisplayObject` property map.
     pub fn display_properties(&self) -> &stage_object::DisplayPropertyMap<'gc> {
         &self.display_properties
     }
@@ -563,7 +563,7 @@ impl<'gc> Avm1<'gc> {
     }
 
     /// Finds the class name associated with a given constructor function.
-    /// This is specifically required for AMF0 TypedObject serialization.
+    /// This is specifically required for AMF0 `TypedObject` serialization.
     pub fn get_class_name_by_constructor(
         &self,
         swf_version: u8,
@@ -615,12 +615,12 @@ impl<'gc> Avm1<'gc> {
         }
     }
 
-    /// Returns use_new_invalid_bounds_value.
+    /// Returns `use_new_invalid_bounds_value`.
     pub fn get_use_new_invalid_bounds_value(&self) -> bool {
         self.use_new_invalid_bounds_value
     }
 
-    /// Sets use_new_invalid_bounds_value to true.
+    /// Sets `use_new_invalid_bounds_value` to true.
     pub fn activate_use_new_invalid_bounds_value(&mut self) {
         self.use_new_invalid_bounds_value = true;
     }

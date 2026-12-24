@@ -33,7 +33,7 @@ impl fmt::Debug for MorphShape<'_> {
 pub struct MorphShapeData<'gc> {
     base: DisplayObjectBase<'gc>,
     shared: Lock<Gc<'gc, MorphShapeShared<'gc>>>,
-    /// The AVM2 representation of this MorphShape.
+    /// The AVM2 representation of this `MorphShape`.
     object: Lock<Option<Avm2StageObject<'gc>>>,
 }
 

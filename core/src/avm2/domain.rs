@@ -56,7 +56,7 @@ struct DomainDataMut<'gc> {
     /// A list of all exported definitions and the script that exported them.
     defs: PropertyMap<'gc, Script<'gc>>,
 
-    /// A map of all Clasess defined in this domain. Used by ClassObject
+    /// A map of all Clasess defined in this domain. Used by `ClassObject`
     /// to perform early interface resolution.
     classes: PropertyMap<'gc, Class<'gc>>,
 
@@ -80,10 +80,10 @@ impl<'gc> Domain<'gc> {
     /// Create a new domain with no parent.
     ///
     /// This is intended exclusively for creating the player globals domain,
-    /// and stage domain, which are created before ByteArray is available.
+    /// and stage domain, which are created before `ByteArray` is available.
     ///
     /// Note: the global domain will be created without valid domain memory.
-    /// You must initialize domain memory later on after the ByteArray class is
+    /// You must initialize domain memory later on after the `ByteArray` class is
     /// instantiated but before user code runs.
     pub fn uninitialized_domain(mc: &Mutation<'gc>, parent: Option<Domain<'gc>>) -> Domain<'gc> {
         let this = Self(Gc::new(

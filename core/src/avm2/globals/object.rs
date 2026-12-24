@@ -9,7 +9,7 @@ use crate::avm2::value::Value;
 use crate::avm2::{Error, Multiname};
 use crate::string::AvmString;
 
-/// Implements `Object`'s custom constructor, called when ActionScript code runs
+/// Implements `Object`'s custom constructor, called when `ActionScript` code runs
 /// `new Object(...)` directly.
 pub fn object_constructor<'gc>(
     activation: &mut Activation<'_, 'gc>,
