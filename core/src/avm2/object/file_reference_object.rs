@@ -20,6 +20,8 @@ pub fn file_reference_allocator<'gc>(
             base,
             reference: RefCell::new(FileReference::None),
             loaded: Cell::new(false),
+            load_generation: Cell::new(0),
+            load_phase: Cell::new(FileReferenceLoadPhase::Unavailable),
         },
     ))
     .into())
@@ -53,13 +55,24 @@ impl<'gc> TObject<'gc> for FileReferenceObject<'gc> {
 }
 
 impl FileReferenceObject<'_> {
-    pub fn init_from_file_selection(
+    pub(crate) fn init_from_file_selection(self, selection: Box<dyn FileDialogSelection>) {
+        self.set_file_selection(selection, FileReferenceLoadPhase::Ready);
+    }
+
+    pub(crate) fn init_from_save_destination(self, selection: Box<dyn FileDialogSelection>) {
+        self.set_file_selection(selection, FileReferenceLoadPhase::Unavailable);
+    }
+
+    fn set_file_selection(
         self,
         selection: Box<dyn FileDialogSelection>,
-    ) -> FileReference {
+        load_phase: FileReferenceLoadPhase,
+    ) {
+        self.set_load_phase(load_phase);
+        self.set_loaded(false);
         self.0
             .reference
-            .replace(FileReference::FileDialogSelection(selection))
+            .replace(FileReference::FileDialogSelection(selection));
     }
 
     pub fn file_reference(&self) -> Ref<'_, FileReference> {
@@ -68,6 +81,31 @@ impl FileReferenceObject<'_> {
 
     pub fn set_loaded(self, value: bool) {
         self.0.loaded.set(value)
+    }
+
+    pub(crate) fn begin_load(self) -> u64 {
+        let generation = self.0.load_generation.get().wrapping_add(1);
+        self.0.load_generation.set(generation);
+        self.set_load_phase(FileReferenceLoadPhase::Pending);
+        generation
+    }
+
+    pub(crate) fn load_phase(self) -> FileReferenceLoadPhase {
+        self.0.load_phase.get()
+    }
+
+    pub(crate) fn is_pending_load(self, generation: u64) -> bool {
+        self.load_phase() == FileReferenceLoadPhase::Pending
+            && self.0.load_generation.get() == generation
+    }
+
+    pub(crate) fn set_load_phase(self, phase: FileReferenceLoadPhase) {
+        self.0.load_phase.set(phase);
+    }
+
+    pub(crate) fn abort_load(self) {
+        self.set_load_phase(FileReferenceLoadPhase::Unavailable);
+        self.set_loaded(false);
     }
 
     pub fn loaded(self) -> bool {
@@ -80,6 +118,18 @@ pub enum FileReference {
     FileDialogSelection(Box<dyn FileDialogSelection>),
 }
 
+#[derive(Clone, Collect, Copy, PartialEq, Eq)]
+#[collect(no_drop)]
+pub(crate) enum FileReferenceLoadPhase {
+    /// A load requires a new browse selection.
+    Unavailable,
+    Ready,
+    Pending,
+    Dispatching,
+    DispatchCanceled,
+    CompletingCanceled,
+}
+
 #[derive(Collect, HasPrefixField)]
 #[collect(no_drop)]
 #[repr(C, align(8))]
@@ -90,6 +140,8 @@ pub struct FileReferenceObjectData<'gc> {
     reference: RefCell<FileReference>,
 
     loaded: Cell<bool>,
+    load_generation: Cell<u64>,
+    load_phase: Cell<FileReferenceLoadPhase>,
 }
 
 impl fmt::Debug for FileReferenceObject<'_> {

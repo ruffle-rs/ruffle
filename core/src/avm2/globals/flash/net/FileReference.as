@@ -34,9 +34,7 @@ package flash.net {
 
         public native function browse(typeFilter:Array = null):Boolean;
 
-        public function cancel():void {
-            stub_method("flash.net.FileReference", "cancel");
-        }
+        public native function cancel():void;
 
         public function download(request:URLRequest, defaultFileName:String = null):void {
             stub_method("flash.net.FileReference", "download");
