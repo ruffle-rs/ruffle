@@ -3,6 +3,7 @@
 use crate::context::UpdateContext;
 use crate::html::iterators::TextSpanIter;
 use crate::string::{Integer, SwfStrExt as _, Units, WStr, WString};
+use crate::swf::Twips;
 use crate::tag_utils::SwfMovie;
 use gc_arena::Collect;
 use quick_xml::{Reader, escape::escape, events::Event};
@@ -238,7 +239,7 @@ impl TextFormat {
 
         Self {
             font: Some(font_class),
-            size: Some(et.height().map(|h| h.to_pixels()).unwrap_or(12.0)),
+            size: Some(et.height().map(Twips::to_pixels).unwrap_or(12.0)),
             color: Some(
                 et.color()
                     .map(|color| swf::Color::from_rgb(color.to_rgb(), 0))
@@ -1568,7 +1569,7 @@ impl FormatSpans {
             self.ensure_span_break_at(to);
 
             let (start_pos, end_pos) = self.get_span_boundaries(from, to);
-            let new_tf = self.spans.get(end_pos).map(|span| span.get_text_format());
+            let new_tf = self.spans.get(end_pos).map(TextSpan::get_text_format);
 
             self.spans.drain(start_pos..end_pos);
             self.spans.insert(

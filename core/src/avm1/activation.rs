@@ -831,7 +831,9 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             // An optional path to a MovieClip and a frame #/label, such as "/clip:framelabel".
             let frame_path = arg.coerce_to_string(self)?;
             if let Some((clip, frame)) = self.resolve_variable_path(target, &frame_path)?
-                && let Some(clip) = clip.as_display_object().and_then(|o| o.as_movie_clip())
+                && let Some(clip) = clip
+                    .as_display_object()
+                    .and_then(DisplayObject::as_movie_clip)
             {
                 if let Ok(frame) = frame.parse().map(f64_to_wrapping_u32) {
                     // First try to parse as a frame number.
@@ -1297,7 +1299,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     if url.is_empty() {
                         let level = self.get_level(level_id);
                         // Blank URL on movie loads = unload!
-                        if let Some(mc) = level.and_then(|o| o.as_movie_clip()) {
+                        if let Some(mc) = level.and_then(DisplayObject::as_movie_clip) {
                             mc.avm1_unload_movie(self.context);
                         }
                     } else {
@@ -1414,7 +1416,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             // `loadMovie`, `unloadMovie` or `unloadMovieNum` call.
             if url.is_empty() {
                 // Blank URL on movie loads = unload!
-                if let Some(mc) = clip_target.and_then(|o| o.as_movie_clip()) {
+                if let Some(mc) = clip_target.and_then(DisplayObject::as_movie_clip) {
                     mc.avm1_unload_movie(self.context);
                 }
             } else {
@@ -1977,7 +1979,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
         if let Some(target_clip) = target_clip {
             crate::avm1::globals::remove_display_object(target_clip, self);
-            if self.target_clip().is_some_and(|clip| clip.avm1_removed()) {
+            if self.target_clip().is_some_and(TDisplayObject::avm1_removed) {
                 // Revert the target to the base clip, or `None` if the base was also removed
                 self.set_target_clip(Some(self.base_clip()));
 
@@ -2403,7 +2405,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             false
         } else {
             self.target_clip()
-                .and_then(|dobj| dobj.as_movie_clip())
+                .and_then(DisplayObject::as_movie_clip)
                 .map(|mc| mc.frames_loaded() >= min(frame_num, mc.header_frames()) as i32)
                 .unwrap_or(true)
         };
@@ -2446,7 +2448,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         } else {
             // `ifFrameLoaded(_framesloaded + 1)` always evaluates to true (off-by-one).
             self.target_clip()
-                .and_then(|dobj| dobj.as_movie_clip())
+                .and_then(DisplayObject::as_movie_clip)
                 .map(|mc| {
                     mc.frames_loaded() + 1 >= min(frame_num as u16, mc.header_frames()) as i32
                 })
@@ -2661,7 +2663,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let start = start.object1_or_bare(self.gc());
         Ok(self
             .resolve_target_path(root, start, &path, true, false)?
-            .and_then(|o| o.as_display_object()))
+            .and_then(Object::as_display_object))
     }
 
     /// Resolves a target path string to an object.
@@ -2718,7 +2720,10 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     is_slash_path = true;
                 }
                 path = path.slice(3..).unwrap_or_default();
-                if let Some(parent) = object.as_display_object().and_then(|o| o.avm1_parent()) {
+                if let Some(parent) = object
+                    .as_display_object()
+                    .and_then(TDisplayObject::avm1_parent)
+                {
                     parent.object1_or_undef()
                 } else {
                     // Tried to get parent of root, bail out.
@@ -2764,14 +2769,14 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     // This is the opposite of general GetMember property access!
                     if let Some(child) = object
                         .as_display_object()
-                        .and_then(|o| o.as_container())
+                        .and_then(TDisplayObject::as_container)
                         .and_then(|o| o.child_by_name(name, case_sensitive))
                     {
                         child
                             .object1()
                             // If an object doesn't have an object representation, e.g. Graphic,
                             // then trying to access it returns the parent instead
-                            .or_else(|| child.parent().and_then(|p| p.object1()))
+                            .or_else(|| child.parent().and_then(TDisplayObject::object1))
                             .map_or(Value::Undefined, Value::from)
                     } else {
                         let name = AvmString::new(self.gc(), name);
@@ -3180,7 +3185,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             new_target_clip = Some(base_clip);
         } else if let Some(clip) = self
             .resolve_target_path(root, start, target, true, false)?
-            .and_then(|o| o.as_display_object())
+            .and_then(Object::as_display_object)
             .filter(|_| !self.base_clip.avm1_removed())
         // All properties invalid if base clip is removed.
         {

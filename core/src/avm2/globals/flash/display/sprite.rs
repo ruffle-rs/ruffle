@@ -10,7 +10,9 @@ use crate::avm2::globals::slots::{
 use crate::avm2::object::{ClassObject, Object, StageObject, TObject as _};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::display_object::{MovieClip, SoundTransform, TDisplayObject, TDisplayObjectContainer};
+use crate::display_object::{
+    DisplayObject, MovieClip, SoundTransform, TDisplayObject, TDisplayObjectContainer,
+};
 use swf::{Rectangle, Twips};
 
 pub fn sprite_allocator<'gc>(
@@ -82,8 +84,8 @@ pub fn get_drop_target<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|o| o.as_movie_clip())
-        .and_then(|o| o.drop_target())
+        .and_then(DisplayObject::as_movie_clip)
+        .and_then(MovieClip::drop_target)
     {
         return Ok(mc.object2_or_null());
     }
@@ -158,7 +160,10 @@ pub fn get_button_mode<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(mc) = this.as_display_object().and_then(|o| o.as_movie_clip()) {
+    if let Some(mc) = this
+        .as_display_object()
+        .and_then(DisplayObject::as_movie_clip)
+    {
         return Ok(mc.forced_button_mode().into());
     }
 
@@ -173,7 +178,10 @@ pub fn set_button_mode<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(mc) = this.as_display_object().and_then(|o| o.as_movie_clip()) {
+    if let Some(mc) = this
+        .as_display_object()
+        .and_then(DisplayObject::as_movie_clip)
+    {
         let forced_button_mode = args.get_bool(0);
 
         mc.set_forced_button_mode(forced_button_mode);
@@ -260,7 +268,7 @@ pub fn get_use_hand_cursor<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|this| this.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         return Ok(mc.avm2_use_hand_cursor().into());
     }
@@ -278,7 +286,7 @@ pub fn set_use_hand_cursor<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|this| this.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
         mc.set_avm2_use_hand_cursor(args.get_bool(0));
     }
@@ -296,8 +304,8 @@ pub fn get_hit_area<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|o| o.as_movie_clip())
-        .and_then(|o| o.hit_area())
+        .and_then(DisplayObject::as_movie_clip)
+        .and_then(MovieClip::hit_area)
     {
         return Ok(mc.object2_or_null());
     }
@@ -315,11 +323,9 @@ pub fn set_hit_area<'gc>(
 
     if let Some(mc) = this
         .as_display_object()
-        .and_then(|this| this.as_movie_clip())
+        .and_then(DisplayObject::as_movie_clip)
     {
-        let object = args
-            .try_get_object(0)
-            .and_then(|hit_area| hit_area.as_display_object());
+        let object = args.try_get_object(0).and_then(Object::as_display_object);
         mc.set_hit_area(activation.gc(), object);
     }
 

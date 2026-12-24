@@ -15,8 +15,8 @@ use crate::avm2::function::FunctionArgs;
 use crate::avm2::method::{Method, NativeMethodImpl, ResolvedParamConfig};
 use crate::avm2::object::TObject;
 use crate::avm2::object::{
-    ArrayObject, ByteArrayObject, ClassObject, FunctionObject, NamespaceObject, ScriptObject,
-    XmlListObject,
+    ArrayObject, ByteArrayObject, ClassObject, FunctionObject, NamespaceObject, Object,
+    ScriptObject, XmlListObject,
 };
 use crate::avm2::op::{LookupSwitch, Op};
 use crate::avm2::scope::{Scope, ScopeChain, search_scope_stack};
@@ -188,7 +188,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                     return Ok(Some(global));
                 }
 
-                proto = current_proto.proto(self).map(|o| o.into());
+                proto = current_proto.proto(self).map(Into::into);
             }
 
             Ok(None)
@@ -1409,7 +1409,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             let name_value = self.stack.peek(0);
             let object = self.stack.peek(1);
             if let Some(name_object) = name_value.as_object()
-                && let Some(dictionary) = object.as_object().and_then(|o| o.as_dictionary_object())
+                && let Some(dictionary) = object.as_object().and_then(Object::as_dictionary_object)
             {
                 let _ = self.pop_stack();
                 let _ = self.pop_stack();
@@ -1426,7 +1426,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
             if name_value
                 .as_object()
-                .and_then(|o| o.as_xml_list_object())
+                .and_then(Object::as_xml_list_object)
                 .is_some()
             {
                 // ECMA-357 11.3.1 The delete Operator
@@ -1854,7 +1854,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // Ensure the provided superclass matches the declared superclass
         if base_class.is_none() && class.super_class().is_some() {
             return Err(make_null_or_undefined_error(self, Value::Null, None));
-        } else if base_class.map(|c| c.inner_class_definition()) != class.super_class() {
+        } else if base_class.map(ClassObject::inner_class_definition) != class.super_class() {
             return Err(make_error_1108(self));
         }
 
@@ -2553,7 +2553,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let Some(type_object) = self
             .pop_stack()
             .as_object()
-            .and_then(|o| o.as_class_object())
+            .and_then(Object::as_class_object)
         else {
             return Err(make_error_1041(self));
         };

@@ -341,7 +341,7 @@ fn save_swf(movie: SwfMovie, messages: &mut Vec<Message>) {
     let suggested_name = if let Ok(url) = Url::parse(movie.url()) {
         url.path_segments()
             .and_then(|mut segments| segments.next_back())
-            .map(|str| str.to_string())
+            .map(ToString::to_string)
     } else {
         None
     };

@@ -135,7 +135,7 @@ pub fn get_child_at<'gc>(
 
     if let Some(dobj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         let index = args.get_i32(0);
         return if let Some(child) = dobj.child_by_index(index as usize) {
@@ -158,7 +158,7 @@ pub fn get_child_by_name<'gc>(
 
     if let Some(dobj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         let name = args.get_string(activation, 0);
         if let Some(child) = dobj.child_by_name(&name, true) {
@@ -255,7 +255,7 @@ pub fn get_num_children<'gc>(
 
     if let Some(parent) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         return Ok(Value::from_usize_lossy(parent.num_children()));
     }
@@ -600,7 +600,7 @@ pub fn get_mouse_children<'gc>(
 
     if let Some(dobj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         return Ok(dobj.raw_container().mouse_children().into());
     }
@@ -616,7 +616,7 @@ pub fn set_mouse_children<'gc>(
 
     if let Some(dobj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         let mouse_children = args.get_bool(0);
 
@@ -635,7 +635,7 @@ pub fn get_tab_children<'gc>(
 
     if let Some(obj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         Ok(Value::Bool(obj.is_tab_children(activation.context)))
     } else {
@@ -652,7 +652,7 @@ pub fn set_tab_children<'gc>(
 
     if let Some(obj) = this
         .as_display_object()
-        .and_then(|this| this.as_container())
+        .and_then(TDisplayObject::as_container)
     {
         let value = args.get_bool(0);
         obj.set_tab_children(activation.context, value);

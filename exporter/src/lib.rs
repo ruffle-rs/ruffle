@@ -66,7 +66,7 @@ fn find_files(root: &Path, with_progress: bool) -> Vec<DirEntry> {
     for entry in WalkDir::new(root)
         .follow_links(true)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
     {
         let f_name = entry.file_name().to_string_lossy();
 

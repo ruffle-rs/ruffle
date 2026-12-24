@@ -7,7 +7,7 @@ use crate::avm2::e4x::{E4XNamespace, E4XNode, E4XNodeKind, name_to_multiname};
 use crate::avm2::error::{make_error_1088, make_error_1117};
 pub use crate::avm2::object::xml_allocator;
 use crate::avm2::object::{
-    E4XOrXml, NotificationCommand, QNameObject, TObject, XmlListObject, XmlObject,
+    E4XOrXml, NotificationCommand, Object, QNameObject, TObject, XmlListObject, XmlObject,
 };
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, ArrayObject, ArrayStorage, Error, Multiname, Value};
@@ -613,7 +613,7 @@ pub fn namespace_declarations<'gc>(
     // Note: in_scope_namespaces implements the whole loop
     let ancestor_namespaces = node
         .parent()
-        .map(|parent| parent.in_scope_namespaces())
+        .map(E4XNode::in_scope_namespaces)
         .unwrap_or_default();
 
     // 6. Let declaredNS = { }
@@ -727,7 +727,7 @@ pub fn contains<'gc>(
     let xml = this.as_xml_object().unwrap();
     let value = args.get_value(0);
 
-    if let Some(other) = value.as_object().and_then(|obj| obj.as_xml_object()) {
+    if let Some(other) = value.as_object().and_then(Object::as_xml_object) {
         let result = xml.node().equals(other.node());
         return Ok(result.into());
     }
@@ -873,7 +873,7 @@ pub fn append_child<'gc>(
     // 2. Call the [[Put]] method of children with arguments children.[[Length]] and child
     let xml_list = children
         .as_object()
-        .and_then(|o| o.as_xml_list_object())
+        .and_then(Object::as_xml_list_object)
         .expect("Should have an XMLList");
     let length = xml_list.length();
     let name = Multiname::new(
@@ -1193,9 +1193,9 @@ pub fn replace<'gc>(
 
     // 2. If Type(value) ∉ {XML, XMLList}, let c = ToString(value)
     // 3. Else let c be the result of calling the [[DeepCopy]] method of value
-    let value = if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object()) {
+    let value = if let Some(xml) = value.as_object().and_then(Object::as_xml_object) {
         xml.deep_copy(activation).into()
-    } else if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+    } else if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
         list.deep_copy(activation).into()
     } else {
         // NOTE: Depends on root swf version.
@@ -1281,7 +1281,7 @@ pub fn set_local_name<'gc>(
     }
 
     // 2. If (Type(name) is Object) and (name.[[Class]] == "QName")
-    let name = if let Some(qname) = name.as_object().and_then(|x| x.as_qname_object()) {
+    let name = if let Some(qname) = name.as_object().and_then(Object::as_qname_object) {
         // 2.a. Let name = name.localName
         qname.local_name(activation.strings())
     // 3. Else
@@ -1336,5 +1336,5 @@ pub fn notification<'gc>(
 
     let xml = this.as_xml_object().unwrap();
     let node = xml.node();
-    Ok(node.notification().map_or(Value::Null, |fun| fun.into()))
+    Ok(node.notification().map_or(Value::Null, Into::into))
 }

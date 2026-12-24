@@ -21,7 +21,7 @@ pub fn constructor<'gc>(
     let connected = args
         .first()
         .and_then(|nc| NetConnection::cast(*nc))
-        .and_then(|nc| nc.handle())
+        .and_then(NetConnection::handle)
         .is_some_and(|handle| activation.context.net_connections.is_connected(handle));
     if connected && let Some(Value::Object(proto)) = this.get_data(istr!("__proto__"), activation) {
         property_decl::define_lazy_proto_properties(activation, proto, LAZY_PROTO_DECLS);

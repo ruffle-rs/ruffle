@@ -253,10 +253,7 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
     ) -> Result<Value<'gc>, Error<'gc>> {
         let arr_len = self.0.array.borrow().length() as u32;
         if arr_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            Ok(index.checked_sub(1).map(Into::into).unwrap_or(Value::Null))
         } else {
             Ok(self
                 .base()

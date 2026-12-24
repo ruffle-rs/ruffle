@@ -80,7 +80,7 @@ fn dispatch_roll_events<'gc>(
     let lca = lowest_common_ancestor(
         object,
         related
-            .map(|r| r.as_displayobject())
+            .map(TInteractiveObject::as_displayobject)
             .unwrap_or_else(|| activation.context.stage.into()),
     );
 

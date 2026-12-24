@@ -320,7 +320,7 @@ impl RuffleHandle {
     }
 
     pub fn is_playing(&self) -> bool {
-        self.with_core(|core| core.is_playing()).unwrap_or_default()
+        self.with_core(Player::is_playing).unwrap_or_default()
     }
 
     /// Switches to background tick mode, pausing the normal animation loop.
@@ -361,7 +361,7 @@ impl RuffleHandle {
     }
 
     pub fn volume(&self) -> f32 {
-        self.with_core(|core| core.volume()).unwrap_or_default()
+        self.with_core(Player::volume).unwrap_or_default()
     }
 
     pub fn set_volume(&self, value: f32) {
@@ -913,7 +913,7 @@ impl RuffleHandle {
         element
             .get_root_node()
             .dyn_ref::<ShadowRoot>()
-            .map(|root| root.host())
+            .map(ShadowRoot::host)
             .and_then(|el| el.dyn_into::<HtmlElement>().ok())
     }
 

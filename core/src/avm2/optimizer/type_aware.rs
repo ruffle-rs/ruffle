@@ -89,7 +89,7 @@ impl<'gc> OptValue<'gc> {
     }
 
     pub fn vtable(self) -> Option<VTable<'gc>> {
-        self.class.filter(|c| !c.is_interface()).map(|c| c.vtable())
+        self.class.filter(|c| !c.is_interface()).map(Class::vtable)
     }
 
     pub fn vtable_and_class(self) -> Option<(VTable<'gc>, Class<'gc>)> {
@@ -246,7 +246,7 @@ impl<'gc> OptValue<'gc> {
 
     // Whether this value is known to be truthy.
     pub fn known_truthy(self) -> bool {
-        if self.constant_value.is_some_and(|v| v.is_truthy()) {
+        if self.constant_value.is_some_and(ConstantValue::is_truthy) {
             // If this value is known to be a constant value, and that value is
             // truthy, then return true
             true
@@ -261,7 +261,7 @@ impl<'gc> OptValue<'gc> {
 
     // Whether this value is known to be falsey.
     pub fn known_falsey(self) -> bool {
-        if self.constant_value.is_some_and(|v| v.is_falsey()) {
+        if self.constant_value.is_some_and(ConstantValue::is_falsey) {
             // If this value is known to be a constant value, and that value is
             // falsey, then return false
             // NOTE: This condition is also met if this value is known to be
@@ -1174,7 +1174,7 @@ fn abstract_interpret_ops<'gc>(
 
                 let mut new_value = OptValue::any();
 
-                if let Some(class) = type_c_class.class.and_then(|c| c.i_class())
+                if let Some(class) = type_c_class.class.and_then(Class::i_class)
                     && !class.is_builtin_non_null()
                 {
                     // If the type on the stack was a c_class with a non-primitive
@@ -1513,7 +1513,7 @@ fn abstract_interpret_ops<'gc>(
                 // Skip the coercion when possible
                 if set_value.matches_type(resolved_value_class) {
                     optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
-                } else if resolved_value_class.is_some_and(|c| c.is_builtin_int()) {
+                } else if resolved_value_class.is_some_and(Class::is_builtin_int) {
                     // Special case for integer coercion, for performance
                     optimize_op_to!(Op::SetSlotCoerceI { index: slot_id });
                 }
@@ -1546,12 +1546,12 @@ fn abstract_interpret_ops<'gc>(
                 let index = stack.pop(activation)?;
                 let stack_value = stack.pop(activation)?;
 
-                if let Some(param) = stack_value.class.and_then(|c| c.param()) {
+                if let Some(param) = stack_value.class.and_then(Class::param) {
                     // This is a Vector class, if our index is numeric and the
                     // multiname is valid for indexing then we know the type of
                     // the result
 
-                    let index_numeric = index.class.is_some_and(|c| c.is_builtin_numeric());
+                    let index_numeric = index.class.is_some_and(Class::is_builtin_numeric);
 
                     // In non-JIT mode, GetPropertyFast can be emitted even when
                     // the multiname isn't valid for indexing (see comment in
@@ -1618,7 +1618,7 @@ fn abstract_interpret_ops<'gc>(
 
                             if set_value.matches_type(resolved_value_class) {
                                 optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
-                            } else if resolved_value_class.is_some_and(|c| c.is_builtin_int()) {
+                            } else if resolved_value_class.is_some_and(Class::is_builtin_int) {
                                 // Special case for integer coercion, for performance
                                 optimize_op_to!(Op::SetSlotCoerceI { index: slot_id });
                             } else {
@@ -1674,7 +1674,7 @@ fn abstract_interpret_ops<'gc>(
 
                             if set_value.matches_type(resolved_value_class) {
                                 optimize_op_to!(Op::SetSlotNoCoerce { index: slot_id });
-                            } else if resolved_value_class.is_some_and(|c| c.is_builtin_int()) {
+                            } else if resolved_value_class.is_some_and(Class::is_builtin_int) {
                                 // Special case for integer coercion, for performance
                                 optimize_op_to!(Op::SetSlotCoerceI { index: slot_id });
                             } else {
@@ -1733,7 +1733,7 @@ fn abstract_interpret_ops<'gc>(
                 stack.popn(activation, num_args)?;
 
                 let constructed_value = stack.pop(activation)?;
-                if let Some(instance_class) = constructed_value.class.and_then(|c| c.i_class()) {
+                if let Some(instance_class) = constructed_value.class.and_then(Class::i_class) {
                     // ConstructProp on a c_class will construct its i_class
                     stack.push_class_not_null(activation, instance_class)?;
                 } else {

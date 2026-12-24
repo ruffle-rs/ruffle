@@ -76,8 +76,8 @@ impl FilePicker {
             dialog = dialog.set_directory(dir);
         }
 
-        if let Some(result) = self.show_dialog(dialog, |d| d.pick_file()) {
-            result.await.map(|h| h.into())
+        if let Some(result) = self.show_dialog(dialog, AsyncFileDialog::pick_file) {
+            result.await.map(Into::into)
         } else {
             None
         }
@@ -92,7 +92,11 @@ impl FilePicker {
             dialog = dialog.set_directory(dir);
         }
 
-        Some(self.show_dialog(dialog, |d| d.pick_folder())?.await?.into())
+        Some(
+            self.show_dialog(dialog, AsyncFileDialog::pick_folder)?
+                .await?
+                .into(),
+        )
     }
 
     /// Pick a directory and content to play.

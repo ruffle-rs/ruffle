@@ -176,7 +176,7 @@ impl<'gc> Object<'gc> {
             .borrow()
             .properties
             .get(name, activation.is_case_sensitive())
-            .map(|property| property.data())
+            .map(Property::data)
     }
 
     /// Sets a data property on this object, ignoring attributes.
@@ -239,7 +239,7 @@ impl<'gc> Object<'gc> {
         read.properties
             .get(name, activation.is_case_sensitive())
             .filter(|property| property.allow_swf_version(activation.swf_version()))
-            .map(|property| property.data())
+            .map(Property::data)
             .or_else(|| {
                 read.native
                     .as_display_object()
@@ -574,7 +574,7 @@ impl<'gc> Object<'gc> {
             .borrow()
             .properties
             .get(name, activation.is_case_sensitive())
-            .map(|p| p.id())
+            .map(Property::id)
             .unwrap_or_default();
 
         let watcher = self
@@ -796,7 +796,7 @@ impl<'gc> Object<'gc> {
             .borrow()
             .properties
             .get(name, activation.is_case_sensitive())
-            .is_some_and(|property| property.is_virtual())
+            .is_some_and(Property::is_virtual)
     }
 
     /// Checks if the object has a given named property on itself that is
@@ -837,7 +837,7 @@ impl<'gc> Object<'gc> {
             .borrow()
             .properties
             .get(name, activation.is_case_sensitive())
-            .is_some_and(|property| property.is_enumerable())
+            .is_some_and(Property::is_enumerable)
     }
 
     /// Enumerate the object.

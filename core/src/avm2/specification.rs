@@ -1,6 +1,7 @@
 use crate::avm2::dynamic_map::DynamicKey;
 use crate::avm2::function::BoundMethod;
 use crate::avm2::method::{Method, ParamConfig};
+use crate::avm2::multiname::Multiname;
 use crate::avm2::object::TObject as _;
 use crate::avm2::traits::{Trait, TraitKind};
 use crate::avm2::{Activation, Avm2, ClassObject, QName, Value};
@@ -284,7 +285,7 @@ impl Definition {
         if let Some(super_name) = i_class
             .super_class_name()
             .as_ref()
-            .and_then(|n| n.local_name())
+            .and_then(Multiname::local_name)
             && &super_name != b"Object"
         {
             definition.classinfo.get_or_insert_default().extends = Some(super_name.to_string());

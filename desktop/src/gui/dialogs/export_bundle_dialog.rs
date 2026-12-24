@@ -1,6 +1,6 @@
 use crate::gui::{FilePicker, text};
 use egui::{Align2, Ui, Window};
-use rfd::FileHandle;
+use rfd::{AsyncFileDialog, FileHandle};
 use ruffle_common::url_ext::UrlExt;
 use ruffle_frontend_utils::bundle::exporter::FilesystemHelper;
 use ruffle_frontend_utils::bundle::exporter::FilesystemHelperError;
@@ -113,7 +113,7 @@ impl ExportBundleDialog {
                 for entry in walkdir::WalkDir::new(root_content_path)
                     .follow_links(false)
                     .into_iter()
-                    .filter_map(|e| e.ok())
+                    .filter_map(Result::ok)
                 {
                     if !entry.file_type().is_file() {
                         continue;
@@ -284,7 +284,7 @@ impl ExportBundleDialog {
 
     fn trigger_export(&self) -> ExportStatus {
         let dialog = rfd::AsyncFileDialog::new().set_file_name(self.bundle_name.clone() + ".ruf");
-        let selected_file = self.picker.show_dialog(dialog, |d| d.save_file());
+        let selected_file = self.picker.show_dialog(dialog, AsyncFileDialog::save_file);
         let Some(selected_file) = selected_file else {
             return ExportStatus::FailedToShowPicker;
         };

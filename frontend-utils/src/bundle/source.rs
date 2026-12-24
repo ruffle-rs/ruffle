@@ -4,7 +4,7 @@ use crate::bundle::info::BUNDLE_INFORMATION_FILENAME;
 use crate::bundle::source::zip::ZipSource;
 use std::ffi::OsStr;
 use std::fs::File;
-use std::io::{Error, Read, Seek};
+use std::io::{Cursor, Error, Read, Seek};
 use std::path::{Path, PathBuf};
 
 pub mod directory;
@@ -80,7 +80,7 @@ impl BundleSource {
                 file.read_to_end(&mut data)?;
                 Ok(data)
             }
-            BundleSource::ZipFile(zip) => zip.read_file(path).map(|cursor| cursor.into_inner()),
+            BundleSource::ZipFile(zip) => zip.read_file(path).map(Cursor::into_inner),
         }
     }
 
@@ -93,7 +93,7 @@ impl BundleSource {
                 file.read_to_end(&mut data)?;
                 Ok(data)
             }
-            BundleSource::ZipFile(zip) => zip.read_content(path).map(|cursor| cursor.into_inner()),
+            BundleSource::ZipFile(zip) => zip.read_content(path).map(Cursor::into_inner),
         }
     }
 }

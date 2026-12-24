@@ -143,6 +143,7 @@ enum_glob_use = "deny"
 manual_is_variant_and = "warn"
 manual_let_else = "warn"
 manual_string_new = "warn"
+redundant_closure_for_method_calls = "warn"
 # Notice: this is an important lint in Ruffle as we have a lot of trivially
 # copyable objects (e.g. Gc pointers). It may produce false positives depending
 # on platform.

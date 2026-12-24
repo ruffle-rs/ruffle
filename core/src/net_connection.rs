@@ -297,41 +297,51 @@ impl<'gc> NetConnections<'gc> {
     pub fn is_connected(&self, handle: NetConnectionHandle) -> bool {
         self.connections
             .get(handle)
-            .is_some_and(|c| c.is_connected())
+            .is_some_and(NetConnection::is_connected)
     }
 
     pub fn get_connected_proxy_type(&self, handle: NetConnectionHandle) -> Option<&'static str> {
         self.connections
             .get(handle)
-            .and_then(|c| c.connected_proxy_type())
+            .and_then(NetConnection::connected_proxy_type)
     }
 
     pub fn get_far_id(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.far_id())
+        self.connections.get(handle).and_then(NetConnection::far_id)
     }
 
     pub fn get_far_nonce(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.far_nonce())
+        self.connections
+            .get(handle)
+            .and_then(NetConnection::far_nonce)
     }
 
     pub fn get_near_id(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.near_id())
+        self.connections
+            .get(handle)
+            .and_then(NetConnection::near_id)
     }
 
     pub fn get_near_nonce(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.near_nonce())
+        self.connections
+            .get(handle)
+            .and_then(NetConnection::near_nonce)
     }
 
     pub fn get_protocol(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.protocol())
+        self.connections
+            .get(handle)
+            .and_then(NetConnection::protocol)
     }
 
     pub fn get_uri(&self, handle: NetConnectionHandle) -> Option<String> {
-        self.connections.get(handle).and_then(|c| c.uri())
+        self.connections.get(handle).and_then(NetConnection::uri)
     }
 
     pub fn is_using_tls(&self, handle: NetConnectionHandle) -> Option<bool> {
-        self.connections.get(handle).and_then(|c| c.using_tls())
+        self.connections
+            .get(handle)
+            .and_then(NetConnection::using_tls)
     }
 }
 

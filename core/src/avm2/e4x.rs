@@ -5,7 +5,7 @@ use crate::avm2::error::{
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::multiname::NamespaceSet;
 use crate::avm2::object::{E4XOrXml, FunctionObject, NamespaceObject};
-use crate::avm2::{Activation, Error, Multiname, Namespace, Value};
+use crate::avm2::{Activation, Error, Multiname, Namespace, Object, Value};
 use crate::string::{AvmString, StringContext, WStr, WString};
 
 use gc_arena::barrier::unlock;
@@ -550,14 +550,14 @@ impl<'gc> E4XNode<'gc> {
         }
 
         // 4. If Type(V) is XML and (V is x or an ancestor of x) throw an Error exception
-        if let Some(xml) = value.as_object().and_then(|x| x.as_xml_object())
+        if let Some(xml) = value.as_object().and_then(Object::as_xml_object)
             && self.ancestors().any(|x| E4XNode::ptr_eq(x, xml.node()))
         {
             return Err(make_error_1118(activation));
         }
 
         // 10. If Type(V) is XMLList
-        if let Some(list) = value.as_object().and_then(|x| x.as_xml_list_object()) {
+        if let Some(list) = value.as_object().and_then(Object::as_xml_list_object) {
             let E4XNodeKind::Element { children, .. } = &mut *self.kind_mut(activation.gc()) else {
                 unreachable!("E4XNode should be of element kind");
             };
@@ -599,7 +599,7 @@ impl<'gc> E4XNode<'gc> {
         // 5. If Type(V) is XML and V.[[Class]] ∈ {"element", "comment", "processing-instruction", "text"}
         if let Some(xml) = value
             .as_object()
-            .and_then(|x| x.as_xml_object())
+            .and_then(Object::as_xml_object)
             .filter(|x| !x.node().is_attribute())
         {
             // 5.a. If V.[[Class]] is “element” and (V is x or an ancestor of x) throw an Error exception
@@ -629,7 +629,7 @@ impl<'gc> E4XNode<'gc> {
         // 6. Else if Type(V) is XMLList
         } else if value
             .as_object()
-            .and_then(|x| x.as_xml_list_object())
+            .and_then(Object::as_xml_list_object)
             .is_some()
         {
             // 6.a. Call the [[DeleteByIndex]] method of x with argument P
@@ -1799,7 +1799,7 @@ pub fn maybe_escape_child<'gc>(
     }
 
     if activation.caller_movie_or_root().version() >= 21
-        && let Some(xml) = child.as_object().and_then(|x| x.as_xml_object())
+        && let Some(xml) = child.as_object().and_then(Object::as_xml_object)
     {
         let node = xml.node();
         let parent = node.parent();

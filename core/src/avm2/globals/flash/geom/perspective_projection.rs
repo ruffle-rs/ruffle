@@ -14,7 +14,7 @@ fn get_width<'gc>(activation: &mut Activation<'_, 'gc>, this: Object<'gc>) -> f6
     let dobj = this
         .get_slot(pp_slots::DISPLAY_OBJECT)
         .as_object()
-        .and_then(|e| e.as_display_object());
+        .and_then(Object::as_display_object);
 
     match dobj {
         // Not associated with any DO

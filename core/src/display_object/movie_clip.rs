@@ -1484,7 +1484,7 @@ impl<'gc> MovieClip<'gc> {
         // tag position updates. This ensures that code that runs gotos when a
         // display object is added or removed does not catch the movie clip in
         // an invalid state.
-        let remove_actions = self.unqueue_filtered(|q| q.unqueue_remove());
+        let remove_actions = self.unqueue_filtered(QueuedTagList::unqueue_remove);
 
         for (_, tag) in remove_actions {
             let mut reader = data.read_from(tag.tag_start);
@@ -2303,7 +2303,7 @@ impl<'gc> MovieClip<'gc> {
         let value = object.get(istr!("hitArea"), &mut activation).ok()?;
         value
             .as_object_resolving_clip(&mut activation)
-            .and_then(|o| o.as_display_object())
+            .and_then(Avm1Object::as_display_object)
     }
 
     pub fn tag_stream_len(self) -> usize {
@@ -2589,7 +2589,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
             // Note that this is NOT when constructors run; that happens later
             // after tags have executed.
             let data = self.0.shared.get().swf_data.clone();
-            let place_actions = self.unqueue_filtered(|q| q.unqueue_add());
+            let place_actions = self.unqueue_filtered(QueuedTagList::unqueue_add);
 
             for (_, tag) in place_actions {
                 let mut reader = data.read_from(tag.tag_start);
@@ -4054,7 +4054,7 @@ impl<'gc, 'a> MovieClipShared<'gc> {
         reader: &mut SwfStream<'a>,
     ) -> Result<(), Error> {
         let exports = reader.read_export_assets()?;
-        let importer_movie = self.importer_movie.map(|mc| mc.movie());
+        let importer_movie = self.importer_movie.map(TDisplayObject::movie);
         for export in exports {
             let name = export.name.decode(reader.encoding());
             let name = AvmString::new(context.gc(), name);

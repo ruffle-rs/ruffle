@@ -14,8 +14,7 @@ use crate::avm2::globals::slots::flash_geom_rectangle as rectangle_slots;
 use crate::avm2::object::{Object, TObject as _};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage};
-use crate::avm2::{ClassObject, Error};
+use crate::avm2::{ArrayObject, ArrayStorage, ClassObject, Error, LoaderInfoObject};
 use crate::context::UpdateContext;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
 use crate::ecma_conversions::round_to_even;
@@ -559,7 +558,7 @@ pub fn get_parent<'gc>(
     if let Some(dobj) = this.as_display_object() {
         return Ok(dobj
             .avm2_parent()
-            .map(|parent| parent.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -577,7 +576,7 @@ pub fn get_root<'gc>(
     if let Some(dobj) = this.as_display_object() {
         return Ok(dobj
             .avm2_root()
-            .map(|root| root.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -595,7 +594,7 @@ pub fn get_stage<'gc>(
     if let Some(dobj) = this.as_display_object() {
         return Ok(dobj
             .avm2_stage(activation.context)
-            .map(|stage| stage.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null));
     }
 
@@ -716,7 +715,7 @@ pub fn hit_test_point<'gc>(
             // We can detect the root of the player by the fact that it doesn't have a loader.
             Some(root) => root
                 .loader_info()
-                .and_then(|loader_info_obj| loader_info_obj.loader())
+                .and_then(LoaderInfoObject::loader)
                 .is_none(),
             None => false,
         };
@@ -777,10 +776,7 @@ pub fn get_loader_info<'gc>(
         // Contrary to the DisplayObject.loaderInfo documentation,
         // Flash Player defines 'loaderInfo' for non-root DisplayObjects.
         // It always returns the LoaderInfo from the root object.
-        if let Some(loader_info) = dobj
-            .avm2_root()
-            .and_then(|root_dobj| root_dobj.loader_info())
-        {
+        if let Some(loader_info) = dobj.avm2_root().and_then(TDisplayObject::loader_info) {
             return Ok(loader_info.into());
         }
         return Ok(Value::Null);
@@ -1032,7 +1028,7 @@ pub fn get_bounds<'gc>(
     if let Some(dobj) = this.as_display_object() {
         let target = args
             .try_get_object(0)
-            .and_then(|o| o.as_display_object())
+            .and_then(Object::as_display_object)
             .unwrap_or(dobj);
 
         let out_bounds = get_dobj_bounds(dobj, target, BoundsMode::Script);
@@ -1052,7 +1048,7 @@ pub fn get_rect<'gc>(
     if let Some(dobj) = this.as_display_object() {
         let target = args
             .try_get_object(0)
-            .and_then(|o| o.as_display_object())
+            .and_then(Object::as_display_object)
             .unwrap_or(dobj);
 
         let out_bounds = get_dobj_bounds(dobj, target, BoundsMode::ScriptWithoutStrokes);
@@ -1072,7 +1068,7 @@ pub fn get_mask<'gc>(
     if let Some(this) = this.as_display_object() {
         let masker = this
             .masker()
-            .map(|m| m.object2_or_null())
+            .map(TDisplayObject::object2_or_null)
             .unwrap_or(Value::Null);
 
         return Ok(masker);
@@ -1088,7 +1084,7 @@ pub fn set_mask<'gc>(
     let this = this.as_object().unwrap();
 
     if let Some(this) = this.as_display_object() {
-        let mask = args.try_get_object(0).and_then(|o| o.as_display_object());
+        let mask = args.try_get_object(0).and_then(Object::as_display_object);
         this.set_mask(mask, activation.gc());
     }
     Ok(Value::Undefined)
@@ -1131,7 +1127,7 @@ pub fn get_opaque_background<'gc>(
 
     if let Some(color) = this
         .as_display_object()
-        .and_then(|this| this.opaque_background())
+        .and_then(TDisplayObject::opaque_background)
     {
         return Ok(color.to_rgb().into());
     }

@@ -26,7 +26,7 @@ use crate::avm1::xml::XmlNode;
 use crate::avm1::{Activation, Error, Value};
 use crate::bitmap::bitmap_data::BitmapData;
 use crate::display_object::{
-    Avm1Button, DisplayObject, EditText, MovieClip, TDisplayObject as _, Video,
+    Avm1Button, DisplayObject, EditText, MovieClip, TDisplayObject, Video,
 };
 use crate::html::TextFormat;
 use crate::streams::NetStream;
@@ -303,7 +303,7 @@ impl<'gc> Object<'gc> {
             native => {
                 if native
                     .as_display_object()
-                    .is_some_and(|dobj| dobj.avm1_removed())
+                    .is_some_and(TDisplayObject::avm1_removed)
                 {
                     return Ok(Value::Undefined);
                 }

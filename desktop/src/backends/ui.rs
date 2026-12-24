@@ -16,7 +16,7 @@ use ruffle_core::backend::ui::{
     MultiFileDialogResult, UiBackend,
 };
 use ruffle_core::font::{FontAtlases, FontFileData, FontQuery};
-use std::fs::File;
+use std::fs::{File, Metadata};
 use std::path::Path;
 use std::rc::Rc;
 use std::str::FromStr;
@@ -121,7 +121,7 @@ impl FileDialogSelection for DesktopFileSelection {
     }
 
     fn size(&self) -> Option<u64> {
-        self.md.as_ref().map(|md| md.len())
+        self.md.as_ref().map(Metadata::len)
     }
 
     fn file_type(&self) -> Option<String> {
@@ -408,7 +408,7 @@ impl UiBackend for DesktopUiBackend {
     }
 
     fn display_file_open_dialog(&mut self, filters: Vec<FileFilter>) -> Option<DialogResultFuture> {
-        let result = self.show_open_dialog(&filters, |d| d.pick_file())?;
+        let result = self.show_open_dialog(&filters, AsyncFileDialog::pick_file)?;
 
         Some(Box::pin(async move {
             Ok(if let Some(handle) = result.await {
@@ -423,7 +423,7 @@ impl UiBackend for DesktopUiBackend {
         &mut self,
         filters: Vec<FileFilter>,
     ) -> Option<MultiDialogResultFuture> {
-        let result = self.show_open_dialog(&filters, |d| d.pick_files())?;
+        let result = self.show_open_dialog(&filters, AsyncFileDialog::pick_files)?;
 
         Some(Box::pin(async move {
             Ok(if let Some(handles) = result.await {
@@ -449,7 +449,9 @@ impl UiBackend for DesktopUiBackend {
             .set_title(&title)
             .set_file_name(&file_name);
 
-        let result = self.file_picker.show_dialog(dialog, |d| d.save_file())?;
+        let result = self
+            .file_picker
+            .show_dialog(dialog, AsyncFileDialog::save_file)?;
 
         Some(Box::pin(async move {
             Ok(if let Some(handle) = result.await {
