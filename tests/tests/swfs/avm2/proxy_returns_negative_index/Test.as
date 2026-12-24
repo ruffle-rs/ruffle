@@ -6,12 +6,24 @@ package {
 
     public class Test extends MovieClip {
         public function Test() {
-            trace(hasnext(new ProxyExtender(), 5));
+            trace(hasnext(new ProxyExtender(), 0));
+            trace(hasnext2(new ProxyExtender(), 0));
+
+            var iterable:ProxyExtender = new ProxyExtender();
+            for (var key in iterable) {
+                trace("key is " + key);
+            }
         }
 
         public function hasnext(value:*, index:int):* {
             // Replace with the `hasnext` op
             return hasnext!(value, index);
+        }
+
+        public function hasnext2(value:*, index:int):* {
+            // Replace with the `hasnext2` op
+            hasnext2!(value, index);
+            return index;
         }
     }
 }
@@ -26,8 +38,17 @@ dynamic class ProxyExtender extends Proxy {
         super();
     }
 
-    override flash_proxy function nextNameIndex(index:int) : int {
+    override flash_proxy function nextNameIndex(index:int):int {
         trace("Called nextNameIndex: " + index);
-        return -26;
+        if (index == 0) {
+            return -5;
+        } else {
+            return index + 1;
+        }
+    }
+
+    override flash_proxy function nextName(index:int):String {
+        trace("Called nextName: " + index);
+        return "name-" + index;
     }
 }

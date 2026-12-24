@@ -1,2 +1,6 @@
-Called nextNameIndex: 5
--26
+Called nextNameIndex: 0
+-5
+Called nextNameIndex: 0
+-5
+Called nextNameIndex: 0
+key is null
