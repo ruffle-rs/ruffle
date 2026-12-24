@@ -1443,19 +1443,16 @@ impl FormatSpans {
             )),
             Ordering::Greater => {
                 let mut deficiency = span_length - self.text.len();
-                while deficiency > 0 && !self.spans.is_empty() {
-                    let removed_length = {
-                        let last = self.spans.last_mut().unwrap();
-                        if last.span_length > deficiency {
-                            last.span_length -= deficiency;
-                            break;
-                        } else {
-                            last.span_length
-                        }
-                    };
+                while deficiency > 0
+                    && let Some(last) = self.spans.last_mut()
+                {
+                    if last.span_length > deficiency {
+                        last.span_length -= deficiency;
+                        break;
+                    }
 
+                    deficiency -= last.span_length;
                     self.spans.pop();
-                    deficiency -= removed_length;
                 }
             }
             Ordering::Equal => {}
@@ -1470,19 +1467,9 @@ impl FormatSpans {
         }
 
         let mut i = 0;
-        while i < self.spans.len().saturating_sub(1) {
-            let remove_next = {
-                let spans = self.spans.get_mut(i..i + 2).unwrap();
-
-                if spans[0].can_merge(&spans[1]) || spans[1].span_length == 0 {
-                    spans[0].span_length += spans[1].span_length;
-                    true
-                } else {
-                    false
-                }
-            };
-
-            if remove_next {
+        while let Some([span, next]) = self.spans.get_mut(i..i + 2) {
+            if span.can_merge(next) || next.span_length == 0 {
+                span.span_length += next.span_length;
                 self.spans.remove(i + 1);
             } else {
                 i += 1;
@@ -1917,9 +1904,8 @@ impl<'a> FormatState<'a> {
 
     /// Close the given tag and all its children if open.
     fn close_tags_till(&mut self, tag: HtmlTag) {
-        while self.open_tags.last() >= Some(&tag) {
-            let tag = self.open_tags.pop().unwrap();
-            self.close_tag(tag);
+        while let Some(open_tag) = self.open_tags.pop_if(|open_tag| *open_tag >= tag) {
+            self.close_tag(open_tag);
         }
     }
 
