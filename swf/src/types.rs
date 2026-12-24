@@ -1392,6 +1392,20 @@ impl<'a> EditText<'a> {
     }
 
     #[inline]
+    pub fn with_font_id_and_class(
+        mut self,
+        font_id: CharacterId,
+        font_class: &'a SwfStr,
+        height: Twips,
+    ) -> Self {
+        self.flags |= EditTextFlag::HAS_FONT | EditTextFlag::HAS_FONT_CLASS;
+        self.font_id = font_id;
+        self.font_class = font_class;
+        self.height = height;
+        self
+    }
+
+    #[inline]
     pub fn color(&self) -> Option<Color> {
         self.flags
             .contains(EditTextFlag::HAS_TEXT_COLOR)
