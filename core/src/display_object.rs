@@ -608,8 +608,14 @@ impl<'gc> DisplayObjectBase<'gc> {
     }
 
     fn set_filters(&self, filters: Box<[Filter]>) -> bool {
+        // The pixels of a map bitmap can change without changing its handle.
+        // TODO: Find out whether the bitmap inputs of a `ShaderFilter` need the same.
+        let has_map_bitmap = filters.iter().any(
+            |filter| matches!(filter, Filter::DisplacementMapFilter(f) if f.map_bitmap.is_some()),
+        );
+
         let mut write = self.cell.borrow_mut();
-        let changed = filters != write.filters;
+        let changed = has_map_bitmap || filters != write.filters;
         write.filters = filters;
         drop(write);
         if changed {
