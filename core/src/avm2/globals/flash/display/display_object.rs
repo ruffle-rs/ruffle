@@ -20,7 +20,7 @@ use crate::context::UpdateContext;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
 use crate::ecma_conversions::round_to_even;
 use crate::string::AvmString;
-use crate::types::{Degrees, Percent};
+use crate::types::{Degrees, Percent, Pixels};
 use crate::vminterface::Instantiator;
 use crate::{avm2_stub_getter, avm2_stub_setter};
 use ruffle_render::blend::ExtendedBlendMode;
@@ -312,14 +312,18 @@ pub fn set_filters<'gc>(
 
 /// Implements `x`'s getter.
 pub fn get_x<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        return Ok(dobj.x().to_pixels().into());
+        return Ok(f64::from(Pixels::from_twips(
+            dobj.x(),
+            activation.context.player_version,
+        ))
+        .into());
     }
 
     Ok(Value::Undefined)
@@ -327,15 +331,15 @@ pub fn get_x<'gc>(
 
 /// Implements `x`'s setter.
 pub fn set_x<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        let x = args.get_f64(0);
-        dobj.set_x(Twips::from_pixels(x));
+        let x = Pixels::from(args.get_f64(0));
+        dobj.set_x(x.to_twips(activation.context.player_version));
     }
 
     Ok(Value::Undefined)
@@ -343,14 +347,18 @@ pub fn set_x<'gc>(
 
 /// Implements `y`'s getter.
 pub fn get_y<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        return Ok(dobj.y().to_pixels().into());
+        return Ok(f64::from(Pixels::from_twips(
+            dobj.y(),
+            activation.context.player_version,
+        ))
+        .into());
     }
 
     Ok(Value::Undefined)
@@ -358,15 +366,15 @@ pub fn get_y<'gc>(
 
 /// Implements `y`'s setter.
 pub fn set_y<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        let y = args.get_f64(0);
-        dobj.set_y(Twips::from_pixels(y));
+        let y = Pixels::from(args.get_f64(0));
+        dobj.set_y(y.to_twips(activation.context.player_version));
     }
 
     Ok(Value::Undefined)

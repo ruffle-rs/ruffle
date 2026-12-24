@@ -10,11 +10,10 @@ use crate::display_object::{
     DisplayObject, MovieClip, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
 };
 use crate::string::{AvmString, StringContext, WStr};
-use crate::types::Percent;
+use crate::types::{Percent, Pixels};
 use gc_arena::Collect;
 use ruffle_macros::istr;
 use smallvec::SmallVec;
-use swf::Twips;
 
 pub fn get_property<'gc>(
     dobj: DisplayObject<'gc>,
@@ -325,8 +324,12 @@ impl<'gc> DisplayPropertyMap<'gc> {
     }
 }
 
-fn x<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    this.x().to_pixels().into()
+fn x<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    f64::from(Pixels::from_twips(
+        this.x(),
+        activation.context.player_version,
+    ))
+    .into()
 }
 
 fn set_x<'gc>(
@@ -335,18 +338,17 @@ fn set_x<'gc>(
     val: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     if let Some(x) = property_coerce_to_number(activation, val)? {
-        let x = if x.is_infinite() {
-            f64::NEG_INFINITY
-        } else {
-            x
-        };
-        this.set_x(Twips::from_pixels(x));
+        this.set_x(Pixels::from(x).to_twips(activation.context.player_version));
     }
     Ok(())
 }
 
-fn y<'gc>(_activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
-    this.y().to_pixels().into()
+fn y<'gc>(activation: &mut Activation<'_, 'gc>, this: DisplayObject<'gc>) -> Value<'gc> {
+    f64::from(Pixels::from_twips(
+        this.y(),
+        activation.context.player_version,
+    ))
+    .into()
 }
 
 fn set_y<'gc>(
@@ -355,12 +357,7 @@ fn set_y<'gc>(
     val: Value<'gc>,
 ) -> Result<(), Error<'gc>> {
     if let Some(y) = property_coerce_to_number(activation, val)? {
-        let y = if y.is_infinite() {
-            f64::NEG_INFINITY
-        } else {
-            y
-        };
-        this.set_y(Twips::from_pixels(y));
+        this.set_y(Pixels::from(y).to_twips(activation.context.player_version));
     }
     Ok(())
 }
