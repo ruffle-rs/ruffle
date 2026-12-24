@@ -17,7 +17,8 @@ pub struct ExecuteOptions {
     #[arg(long, default_value_t = 3.0)]
     max_duration: f32,
 
-    /// Forcefully quit the test after the given amount of seconds of inactivity (no log output).
+    /// Forcefully quit the test after the given amount of seconds of inactivity (no log output),
+    /// counted from the player's first log output.
     #[arg(long, default_value_t = 0.5)]
     max_idle: f32,
 
@@ -62,28 +63,32 @@ pub fn main_execute(options: ExecuteOptions) {
             .version()
             .unwrap_or(DEFAULT_PLAYER_VERSION);
 
-        let Some(definition) = config.get_player(version) else {
+        let platform = test.options.player_options.platform();
+        let Some(definition) = config.get_player(version, platform) else {
+            let player = match platform {
+                Some(platform) => format!("{version} for {platform:?}"),
+                None => version.to_string(),
+            };
             if options.skip_no_player {
                 eprintln!(
-                    "Skipping '{}' because it requires player {version}, which was not found",
+                    "Skipping '{}' because it requires player {player}, which was not found",
                     test.name
                 );
                 continue;
             } else {
                 panic!(
-                    "Could not find a Flash Player debug executable for version {version} in .flash_players.toml"
+                    "Could not find a Flash Player debug executable for version {player} in .flash_players.toml"
                 )
             }
         };
 
-        let environment = PlayerEnvironment::new(test.options.log_warnings, definition);
-        let player = FlashPlayer::new(definition);
         test.compile(match options.compile {
             true => CompileMode::CompileSilently,
             false => CompileMode::UsePrecompiled,
         })
         .unwrap();
-        let output = player.run(
+        let environment = PlayerEnvironment::new(test.options.log_warnings, definition);
+        let output = FlashPlayer::run(
             &environment,
             &swf_path_real,
             Duration::from_secs_f32(options.max_duration),

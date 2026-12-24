@@ -120,4 +120,8 @@ impl PlayerOptions {
     pub fn version(&self) -> Option<u8> {
         self.version
     }
+
+    pub fn platform(&self) -> Option<EmulatedPlatform> {
+        self.platform
+    }
 }

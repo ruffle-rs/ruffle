@@ -1,32 +1,21 @@
-use crate::flashplayer::config::FlashPlayerDefinition;
 use crate::flashplayer::environment::PlayerEnvironment;
 use std::path::Path;
-use std::process::Command;
 use std::time::{Duration, Instant};
 
 pub mod config;
 pub mod environment;
 
-pub struct FlashPlayer<'a> {
-    player_definition: &'a FlashPlayerDefinition,
-}
+pub struct FlashPlayer;
 
-impl<'a> FlashPlayer<'a> {
-    pub fn new(player_definition: &'a FlashPlayerDefinition) -> Self {
-        Self { player_definition }
-    }
-
+impl FlashPlayer {
     pub fn run(
-        &self,
         environment: &PlayerEnvironment,
         swf: &Path,
         max_duration: Duration,
         max_idle: Duration,
     ) -> String {
-        let mut command = Command::new(self.player_definition.path.clone());
-        environment.configure(&mut command);
-        let mut child = command
-            .arg(swf)
+        let mut child = environment
+            .command(swf)
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .spawn()
@@ -41,8 +30,12 @@ impl<'a> FlashPlayer<'a> {
                 last_log_time = log_time;
                 last_activity = Instant::now();
             }
-            if start.elapsed() > max_duration || last_activity.elapsed() > max_idle {
+            // Only count idle time once the player has started logging, as
+            // starting it may take a while (e.g. using Wine).
+            let idle = last_log_time.is_some() && last_activity.elapsed() > max_idle;
+            if start.elapsed() > max_duration || idle {
                 child.kill().unwrap();
+                child.wait().unwrap();
                 break;
             }
         }

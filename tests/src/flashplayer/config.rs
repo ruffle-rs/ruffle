@@ -1,19 +1,58 @@
+use ruffle_core::EmulatedPlatform;
 use serde::Deserialize;
 use std::path::PathBuf;
 
 #[derive(Deserialize, Debug, Default)]
 pub struct FlashPlayerDefinition {
     pub version: u8,
+
+    /// The player's executable, relative to the config file. An executable
+    /// given by its name alone is looked up in `PATH`.
     pub path: PathBuf,
 
     /// Whether to run the player on a virtual display (Xvfb) instead of the
     /// current one. Only used on Linux.
     #[serde(default = "default_xvfb")]
     pub xvfb: bool,
+
+    /// Whether to run the player using Wine, for Windows executables, which
+    /// makes it a player for Windows. Running players using Wine is only
+    /// supported on Linux.
+    #[serde(default)]
+    pub wine: bool,
+
+    /// The Wine prefix to run the player in, when using Wine, relative to the
+    /// config file.
+    #[serde(default = "default_wine_prefix")]
+    pub wine_prefix: PathBuf,
+}
+
+impl FlashPlayerDefinition {
+    /// The platform the player is for, which follows from how it runs.
+    pub fn platform(&self) -> EmulatedPlatform {
+        if self.wine {
+            EmulatedPlatform::Windows
+        } else {
+            cfg_select! {
+                target_os = "windows" => { EmulatedPlatform::Windows }
+                target_os = "macos" => { EmulatedPlatform::Macos }
+                // Other systems can only run Flash Player for Linux.
+                _ => { EmulatedPlatform::Linux }
+            }
+        }
+    }
 }
 
 fn default_xvfb() -> bool {
     true
+}
+
+/// A dedicated prefix in the target directory, shared by all players. It's
+/// reused between runs, as creating a prefix takes a while.
+fn default_wine_prefix() -> PathBuf {
+    std::env::var_os("FLASH_PLAYERS_WINE_PREFIX")
+        .expect("FLASH_PLAYERS_WINE_PREFIX environment variable must be set")
+        .into()
 }
 
 #[derive(Deserialize, Debug, Default)]
@@ -33,6 +72,16 @@ static CONFIG_TEMPLATE: &str = r#"# To use `cargo testutils` to execute tests wi
 # xvfb = false
 
 # [[players]]
+# version = 32
+# path = "/path/to/flashplayer_sa_debug.exe"
+# On Linux, Windows players can be run using Wine.
+# wine = true
+# Windows players share a dedicated Wine prefix in the target directory by
+# default. Don't use a prefix that other Wine programs run in, as all Wine
+# processes in the prefix are stopped after each test.
+# wine_prefix = "/path/to/a/wine/prefix"
+
+# [[players]]
 # version = 15
 # path = "/path/to/another/flashplayer"
 "#;
@@ -45,17 +94,33 @@ impl FlashHarnessConfig {
         if !path.is_file() {
             std::fs::write(path.clone(), CONFIG_TEMPLATE)?;
         }
-        let config: Self = toml::from_str(&std::fs::read_to_string(&path)?)?;
+        let mut config: Self = toml::from_str(&std::fs::read_to_string(&path)?)?;
         if config.players.is_empty() {
             return Err(anyhow::anyhow!(
                 "No Flash Player executables have been configured (please edit {})",
                 path.display()
             ));
         }
+        if let Some(config_dir) = path.parent() {
+            for player in &mut config.players {
+                // Keep names alone, so that they're looked up in `PATH`.
+                if player.path.components().count() > 1 {
+                    player.path = config_dir.join(&player.path);
+                }
+                player.wine_prefix = config_dir.join(&player.wine_prefix);
+            }
+        }
         Ok(config)
     }
 
-    pub fn get_player(&self, version: u8) -> Option<&FlashPlayerDefinition> {
-        self.players.iter().find(|player| player.version == version)
+    /// Returns the first player with the given version, and platform if given.
+    pub fn get_player(
+        &self,
+        version: u8,
+        platform: Option<EmulatedPlatform>,
+    ) -> Option<&FlashPlayerDefinition> {
+        self.players.iter().find(|player| {
+            player.version == version && platform.is_none_or(|p| player.platform() == p)
+        })
     }
 }
