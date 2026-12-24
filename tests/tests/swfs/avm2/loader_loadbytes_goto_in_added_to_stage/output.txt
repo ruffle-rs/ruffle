@@ -1,0 +1,16 @@
+stage exitFrame
+stage enterFrame
+stage exitFrame
+stage enterFrame
+loadee constructor
+loadee addedToStage: gotoAndStop(2)
+loadee frame 2 script
+stage exitFrame
+loadee gotoAndStop(2) returned
+stage exitFrame
+init
+complete
+stage enterFrame
+stage exitFrame
+stage enterFrame
+stage exitFrame

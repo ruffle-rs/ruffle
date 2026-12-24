@@ -1,0 +1,13 @@
+Swf(
+    version: 8,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(),
+        DoAction(Rascal(r#"trace("loadee frame 1");"#)),
+        ShowFrame,
+        DoAction(Rascal(r#"trace("loadee frame 2"); stop();"#)),
+        ShowFrame,
+        End,
+    ],
+)

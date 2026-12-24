@@ -1,0 +1,211 @@
+// load, unload in the enterFrame after the download
+First constructor
+First addedToStage
+unload
+First removedFromStage
+First frame 1 script
+init: content=null
+numChildren=0 content=null
+
+// loadBytes, unload
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// loadBytes, unload in the next enterFrame
+First constructor
+First addedToStage
+unload
+First removedFromStage
+First frame 1 script
+init: content=null
+numChildren=0 content=null
+
+// loadBytes, unload, goto in the constructor
+First constructor
+gotoAndStop(2)
+First frame 2 script
+gotoAndStop(2) returned
+First addedToStage
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// loadBytes, unload, goto in addedToStage
+First constructor
+First addedToStage
+gotoAndStop(2)
+First frame 2 script
+init: content=[object First]
+gotoAndStop(2) returned
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// load, load
+First constructor
+First addedToStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+First frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=2 content=[object Second]
+Second removedFromStage
+First removedFromStage
+
+// load, loadBytes
+loading Second
+Second constructor
+Second addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+Second frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=2 content=[object First]
+First removedFromStage
+Second removedFromStage
+
+// loadBytes, load
+First constructor
+First addedToStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+First frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=2 content=[object Second]
+Second removedFromStage
+First removedFromStage
+
+// load, unload, load
+First constructor
+First addedToStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+First frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=2 content=[object Second]
+Second removedFromStage
+First removedFromStage
+
+// loadBytes, loadBytes, unload
+loading Second
+First constructor
+First addedToStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+First frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=2 content=[object Second]
+Second removedFromStage
+First removedFromStage
+
+// loadBytes, loadBytes with junk
+ioError
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// loadBytes in the first progress
+loading Second
+Second constructor
+Second addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+Second frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=2 content=[object First]
+First removedFromStage
+Second removedFromStage
+
+// loadBytes in the constructor
+First constructor
+loading Second
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+Second constructor
+Second addedToStage
+Second frame 1 script
+numChildren=2 content=[object Second]
+Second removedFromStage
+First removedFromStage
+
+// loadBytes in complete
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+loading Second
+unload
+First removedFromStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=1 content=[object Second]
+Second removedFromStage
+
+// loadBytes in an image's complete
+init: content=[object Bitmap]
+complete: content=[object Bitmap]
+loading Second
+unload
+Second constructor
+Second addedToStage
+Second frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=1 content=[object Second]
+Second removedFromStage
+
+// loadBytes in ioError
+ioError
+loading Second
+Second constructor
+Second addedToStage
+Second frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=1 content=[object Second]
+Second removedFromStage
+
+// two Loaders
+First constructor
+First addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+other numChildren=1 content=[object First]
+First removedFromStage
+First removedFromStage
+

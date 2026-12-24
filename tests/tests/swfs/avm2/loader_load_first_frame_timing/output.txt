@@ -1,0 +1,46 @@
+
+a progress 1285/1285
+stage enterFrame (root currentFrame=2, a.numChildren=0, b.numChildren=0)
+loadee constructor: parent=null stage=null currentFrame=1
+loadee added: parent=null
+loadee added: parent=[object Loader]
+loadee addedToStage
+TimelineChild constructor: parent=[object Test]
+stage frameConstructed (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+root frame 2 script
+loadee frame 1 script
+stage exitFrame (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+a init: content=[object Loadee]
+a complete
+stage enterFrame (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+loadee enterFrame: currentFrame=2
+stage frameConstructed (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+loadee frame 2 script
+stage exitFrame (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+stage enterFrame (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+loadee enterFrame: currentFrame=2
+stage frameConstructed (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+stage exitFrame (root currentFrame=2, a.numChildren=1, b.numChildren=0)
+
+b progress 1285/1285
+progress handler: gotoAndStop(3)
+stage frameConstructed (root currentFrame=3, a.numChildren=1, b.numChildren=0)
+root frame 3 script
+stage exitFrame (root currentFrame=3, a.numChildren=1, b.numChildren=0)
+progress handler: gotoAndStop(3) returned
+enterFrame handler: gotoAndStop(4)
+loadee constructor: parent=null stage=null currentFrame=1
+loadee added: parent=null
+loadee added: parent=[object Loader]
+loadee addedToStage
+TimelineChild constructor: parent=[object Test]
+stage frameConstructed (root currentFrame=4, a.numChildren=1, b.numChildren=1)
+root frame 4 script
+loadee frame 1 script
+stage exitFrame (root currentFrame=4, a.numChildren=1, b.numChildren=1)
+b init: content=[object Loadee]
+b complete
+enterFrame handler: gotoAndStop(4) returned
+stage enterFrame (root currentFrame=4, a.numChildren=1, b.numChildren=1)
+stage frameConstructed (root currentFrame=4, a.numChildren=1, b.numChildren=1)
+stage exitFrame (root currentFrame=4, a.numChildren=1, b.numChildren=1)

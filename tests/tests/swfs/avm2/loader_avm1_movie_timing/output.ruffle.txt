@@ -1,0 +1,36 @@
+// load
+added [object AVM1Movie]
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+loadee frame 1
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+init
+complete
+loadee frame 2
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+// loadBytes
+added [object AVM1Movie]
+loadee frame 1
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+init
+complete
+loadee frame 2
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame

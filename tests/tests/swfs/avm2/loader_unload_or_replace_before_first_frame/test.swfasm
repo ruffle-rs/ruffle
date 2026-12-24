@@ -1,0 +1,23 @@
+Swf(
+    version: 43,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineBinaryData(id: 1, data: File("first.swf")),
+        DefineBinaryData(id: 2, data: File("second.swf")),
+        DefineBinaryData(id: 3, data: InlineBytes([
+            "89 50 4e 47 0d 0a 1a 0a",
+            "00 00 00 0d 49 48 44 52 00 00 00 01 00 00 00 01 08 02 00 00 00 90 77 53 de",
+            "00 00 00 0c 49 44 41 54 78 da 63 f8 cf c0 00 00 03 01 01 00 f7 03 41 43",
+            "00 00 00 00 49 45 4e 44 ae 42 60 82",
+        ])),
+        DoAbc(Asc(r#"package { import flash.utils.ByteArray; public class FirstBytes extends ByteArray {} }"#)),
+        DoAbc(Asc(r#"package { import flash.utils.ByteArray; public class SecondBytes extends ByteArray {} }"#)),
+        DoAbc(Asc(r#"package { import flash.utils.ByteArray; public class ImageBytes extends ByteArray {} }"#)),
+        DoAbc(Asc(file: "Test.as")),
+        SymbolClass([(character: 0, name: "Test"), (character: 1, name: "FirstBytes"), (character: 2, name: "SecondBytes"), (character: 3, name: "ImageBytes")]),
+        ShowFrame,
+        End,
+    ],
+)
