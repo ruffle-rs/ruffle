@@ -533,7 +533,7 @@ impl OpenDialog {
                 self.options
                     .player
                     .parameters
-                    .push((Default::default(), Default::default()));
+                    .push((String::default(), String::default()));
             }
 
             if ui

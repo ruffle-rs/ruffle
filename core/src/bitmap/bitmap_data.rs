@@ -10,6 +10,8 @@ use ruffle_render::bitmap::{
 };
 use ruffle_wstr::WStr;
 use std::cell::Ref;
+#[cfg(feature = "egui")]
+use std::cell::RefCell;
 use std::fmt::Debug;
 use std::ops::Range;
 use swf::{Rectangle, Twips};
@@ -428,6 +430,8 @@ mod wrapper {
     use ruffle_render::bitmap::{BitmapHandle, PixelRegion, PixelSnapping};
     use ruffle_render::commands::CommandHandler;
     use std::cell::Ref;
+    #[cfg(feature = "egui")]
+    use std::cell::RefCell;
 
     use super::{BitmapRawData, DirtyState, copy_pixels_to_bitmapdata};
 
@@ -486,7 +490,7 @@ mod wrapper {
                     display_objects: vec![],
                     dirty_state: DirtyState::Clean,
                     #[cfg(feature = "egui")]
-                    egui_texture: Default::default(),
+                    egui_texture: RefCell::default(),
                 }
                 .into(),
             ))
@@ -510,7 +514,7 @@ mod wrapper {
                 // We have no GPU texture, so there's no need to mark as dirty
                 dirty_state: DirtyState::Clean,
                 #[cfg(feature = "egui")]
-                egui_texture: Default::default(),
+                egui_texture: RefCell::default(),
             }
         }
 
@@ -745,7 +749,7 @@ impl<'gc> BitmapRawData<'gc> {
             display_objects: vec![],
             dirty_state: DirtyState::Clean,
             #[cfg(feature = "egui")]
-            egui_texture: Default::default(),
+            egui_texture: RefCell::default(),
         }
     }
 
@@ -766,7 +770,7 @@ impl<'gc> BitmapRawData<'gc> {
             dirty_state: DirtyState::Clean,
             display_objects: vec![],
             #[cfg(feature = "egui")]
-            egui_texture: Default::default(),
+            egui_texture: RefCell::default(),
         }
     }
 

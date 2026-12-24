@@ -51,7 +51,7 @@ pub struct BlurFilter<'gc>(Gc<'gc, BlurFilterData>);
 
 impl<'gc> BlurFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let blur_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let blur_filter = Self(Gc::new(activation.gc(), BlurFilterData::default()));
         blur_filter.set_blur_x(activation, args.get(0))?;
         blur_filter.set_blur_y(activation, args.get(1))?;
         blur_filter.set_quality(activation, args.get(2))?;

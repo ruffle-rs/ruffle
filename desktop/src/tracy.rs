@@ -5,6 +5,9 @@ use tracing::Metadata;
 use tracing_subscriber::fmt::format::DefaultFields;
 use tracing_tracy::Config;
 use tracing_tracy::client::{frame_image, register_demangler};
+use wgpu::{
+    MultisampleState, Operations, PipelineCompilationOptions, PrimitiveState, TextureViewDescriptor,
+};
 
 #[derive(Default)]
 pub struct RuffleTracyConfig(DefaultFields);
@@ -231,16 +234,16 @@ struct VertexOutput {
             vertex: wgpu::VertexState {
                 module: &shader_module,
                 entry_point: None,
-                compilation_options: Default::default(),
+                compilation_options: PipelineCompilationOptions::default(),
                 buffers: &[],
             },
-            primitive: Default::default(),
+            primitive: PrimitiveState::default(),
             depth_stencil: None,
-            multisample: Default::default(),
+            multisample: MultisampleState::default(),
             fragment: Some(wgpu::FragmentState {
                 module: &shader_module,
                 entry_point: None,
-                compilation_options: Default::default(),
+                compilation_options: PipelineCompilationOptions::default(),
                 targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
             }),
             multiview_mask: None,
@@ -256,9 +259,9 @@ struct VertexOutput {
         Self {
             current_frame: 0,
             blit_pipeline,
-            available_buffers: Default::default(),
-            submitted_captures: Default::default(),
-            mapped_captures: Default::default(),
+            available_buffers: Vec::default(),
+            submitted_captures: Vec::default(),
+            mapped_captures: Vec::default(),
             blit_bind_group_layout,
             target: None,
             sampler,
@@ -276,7 +279,7 @@ struct VertexOutput {
             let scale = scale_x.max(scale_y).max(1.0);
             let width = (texture.width() as f32 / scale).floor() as u32 / 4 * 4;
             let height = (texture.height() as f32 / scale).floor() as u32 / 4 * 4;
-            let view = texture.create_view(&Default::default());
+            let view = texture.create_view(&TextureViewDescriptor::default());
             let bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
                 label: None,
                 layout: &self.blit_bind_group_layout,
@@ -337,7 +340,7 @@ struct VertexOutput {
                 view: &buffer.view,
                 depth_slice: None,
                 resolve_target: None,
-                ops: Default::default(),
+                ops: Operations::default(),
             })],
             depth_stencil_attachment: None,
             timestamp_writes: None,

@@ -5,6 +5,7 @@ use ruffle_render::bitmap::PixelRegion;
 use std::fmt::Debug;
 use std::ops::Deref;
 use tracing::instrument;
+use wgpu::TextureViewDescriptor;
 
 pub trait RenderTargetFrame: Debug {
     fn into_view(self) -> wgpu::TextureView;
@@ -293,7 +294,7 @@ impl RenderTarget for TextureTarget {
 
     fn get_next_texture(&mut self) -> Option<Self::Frame> {
         Some(TextureTargetFrame(
-            self.texture.create_view(&Default::default()),
+            self.texture.create_view(&TextureViewDescriptor::default()),
         ))
     }
 

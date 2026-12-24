@@ -2,9 +2,11 @@ use crate::backend::audio::decoders::{Decoder, Mp3Metadata, SeekableDecoder};
 use std::io::{Cursor, Read};
 use symphonia::{
     core::{
-        self, audio, codecs, errors,
-        formats::{self, FormatReader},
-        io,
+        self, audio, codecs,
+        codecs::DecoderOptions,
+        errors,
+        formats::{self, FormatOptions, FormatReader},
+        io::{self, MediaSourceStreamOptions},
     },
     default::formats::MpaReader as SymphoniaMpaReader,
 };
@@ -41,11 +43,12 @@ impl Mp3Decoder {
 
     pub fn new<R: 'static + Read + Send + Sync>(reader: R) -> Result<Self, Error> {
         let source = Box::new(io::ReadOnlySource::new(reader)) as Box<dyn io::MediaSource>;
-        let source = io::MediaSourceStream::new(source, Default::default());
-        let reader = SymphoniaMpaReader::try_new(source, &Default::default())?;
+        let source = io::MediaSourceStream::new(source, MediaSourceStreamOptions::default());
+        let reader = SymphoniaMpaReader::try_new(source, &FormatOptions::default())?;
         let track = reader.default_track().ok_or(Error::NoDefaultTrack)?;
         let codec_params = track.codec_params.clone();
-        let decoder = symphonia::default::get_codecs().make(&codec_params, &Default::default())?;
+        let decoder =
+            symphonia::default::get_codecs().make(&codec_params, &DecoderOptions::default())?;
         let sample_rate = codec_params.sample_rate.ok_or(Error::InvalidSampleRate)?;
         let channels = codec_params.channels.ok_or(Error::InvalidChannels)?;
         Ok(Mp3Decoder {
@@ -66,11 +69,12 @@ impl Mp3Decoder {
         reader: Cursor<R>,
     ) -> Result<Self, Error> {
         let source = Box::new(reader) as Box<dyn io::MediaSource>;
-        let source = io::MediaSourceStream::new(source, Default::default());
-        let reader = SymphoniaMpaReader::try_new(source, &Default::default())?;
+        let source = io::MediaSourceStream::new(source, MediaSourceStreamOptions::default());
+        let reader = SymphoniaMpaReader::try_new(source, &FormatOptions::default())?;
         let track = reader.default_track().ok_or(Error::NoDefaultTrack)?;
         let codec_params = track.codec_params.clone();
-        let decoder = symphonia::default::get_codecs().make(&codec_params, &Default::default())?;
+        let decoder =
+            symphonia::default::get_codecs().make(&codec_params, &DecoderOptions::default())?;
         let sample_rate = codec_params.sample_rate.ok_or(Error::InvalidSampleRate)?;
         let channels = codec_params.channels.ok_or(Error::InvalidChannels)?;
         Ok(Mp3Decoder {
@@ -185,9 +189,11 @@ impl Decoder for Mp3Decoder {
 
 /// Returns the sample rate and length of the given MP3.
 pub fn mp3_metadata(data: &std::sync::Arc<[u8]>) -> Result<Mp3Metadata, Error> {
-    let source =
-        io::MediaSourceStream::new(Box::new(Cursor::new(data.clone())), Default::default());
-    let reader = SymphoniaMpaReader::try_new(source, &Default::default())?;
+    let source = io::MediaSourceStream::new(
+        Box::new(Cursor::new(data.clone())),
+        MediaSourceStreamOptions::default(),
+    );
+    let reader = SymphoniaMpaReader::try_new(source, &FormatOptions::default())?;
     let track = reader.default_track().ok_or(Error::NoDefaultTrack)?;
     let num_sample_frames = track.codec_params.n_frames.unwrap_or_default() as u32;
     let sample_rate = track

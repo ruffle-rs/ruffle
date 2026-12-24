@@ -28,6 +28,7 @@ use gc_arena::{
 };
 use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
+use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::{Hash, Hasher};
 
@@ -187,7 +188,7 @@ impl<'gc> ClassObject<'gc> {
                 class_scope: scope,
                 instance_scope: Lock::new(scope),
                 superclass_object,
-                applications: RefLock::new(Default::default()),
+                applications: RefLock::new(HashMap::default()),
                 instance_vtable: Lock::new(c_class.vtable()),
             },
         ));

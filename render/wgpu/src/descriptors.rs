@@ -7,8 +7,8 @@ use fnv::FnvHashMap;
 use std::fmt::Debug;
 use std::ops::Range;
 use std::sync::{Arc, Mutex};
-use wgpu::Backend;
 use wgpu::util::DeviceExt;
+use wgpu::{Backend, ColorWrites, PipelineCompilationOptions};
 
 pub struct Descriptors {
     pub wgpu_instance: wgpu::Instance,
@@ -57,9 +57,9 @@ impl Descriptors {
             bitmap_samplers,
             bind_layouts,
             quad,
-            copy_pipeline: Default::default(),
+            copy_pipeline: Mutex::default(),
             shaders,
-            pipelines: Default::default(),
+            pipelines: Mutex::default(),
             filters,
         }
     }
@@ -92,7 +92,7 @@ impl Descriptors {
                             module: &self.shaders.copy_shader,
                             entry_point: Some("main_vertex"),
                             buffers: &[],
-                            compilation_options: Default::default(),
+                            compilation_options: PipelineCompilationOptions::default(),
                         },
                         fragment: Some(wgpu::FragmentState {
                             module: &self.shaders.copy_shader,
@@ -102,9 +102,9 @@ impl Descriptors {
                                 // All of our blending has been done by now, so we want
                                 // to overwrite the target pixels without any blending
                                 blend: Some(wgpu::BlendState::REPLACE),
-                                write_mask: Default::default(),
+                                write_mask: ColorWrites::default(),
                             })],
-                            compilation_options: Default::default(),
+                            compilation_options: PipelineCompilationOptions::default(),
                         }),
                         primitive: wgpu::PrimitiveState {
                             topology: wgpu::PrimitiveTopology::TriangleList,

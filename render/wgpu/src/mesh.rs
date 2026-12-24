@@ -3,6 +3,7 @@ use crate::target::RenderTarget;
 use crate::{Descriptors, GradientUniforms, PosColorVertex, PosUvVertex, as_texture};
 use std::any::Any;
 use std::ops::Range;
+use wgpu::TextureViewDescriptor;
 use wgpu::util::DeviceExt;
 
 use crate::buffer_builder::BufferBuilder;
@@ -339,7 +340,7 @@ impl CommonGradient {
             wgpu::util::TextureDataOrder::LayerMajor,
             &colors[..],
         );
-        let view = texture.create_view(&Default::default());
+        let view = texture.create_view(&TextureViewDescriptor::default());
 
         let buffer_offset = uniform_buffers
             .add(&[GradientUniforms::from(gradient)])

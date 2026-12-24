@@ -342,7 +342,7 @@ impl<'gc> Multiname<'gc> {
             ns: NamespaceSet::single(Namespace::any()),
             name: None,
             param: None,
-            flags: Default::default(),
+            flags: MultinameFlags::default(),
         }
     }
 
@@ -361,7 +361,7 @@ impl<'gc> Multiname<'gc> {
             ns: NamespaceSet::single(ns),
             name: Some(name.into()),
             param: None,
-            flags: Default::default(),
+            flags: MultinameFlags::default(),
         }
     }
 
@@ -541,7 +541,7 @@ impl<'gc> From<QName<'gc>> for Multiname<'gc> {
             ns: NamespaceSet::single(q.namespace()),
             name: Some(q.local_name()),
             param: None,
-            flags: Default::default(),
+            flags: MultinameFlags::default(),
         }
     }
 }

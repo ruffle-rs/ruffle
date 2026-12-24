@@ -94,7 +94,7 @@ pub trait FontLike<'gc> {
         params: EvalParameters,
         mut glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
     ) {
-        let mut transform: Transform = Default::default();
+        let mut transform: Transform = Transform::default();
         transform.color_transform.set_mult_color(params.color);
 
         let baseline = self.metrics().ascent(params.height);

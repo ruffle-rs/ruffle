@@ -16,6 +16,7 @@ use flash_lso::types::ObjectId;
 use flash_lso::types::Value as AMFValue;
 use fnv::FnvHashMap;
 use ruffle_wstr::WStr;
+use std::collections::HashMap;
 
 pub fn connect<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -348,7 +349,7 @@ pub fn add_header<'gc>(
         activation,
         args.get_value(2),
         AMFVersion::AMF0,
-        &mut Default::default(),
+        &mut HashMap::default(),
     );
 
     if let Some(handle) = connection.handle() {

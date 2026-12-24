@@ -49,7 +49,7 @@ impl<'gc> LoaderDisplay<'gc> {
         let obj = LoaderDisplay(Gc::new(
             activation.gc(),
             LoaderDisplayData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 container: RefLock::new(ChildContainer::new(&movie)),
                 avm2_object: Lock::new(None),
                 movie,
@@ -80,7 +80,7 @@ impl<'gc> TDisplayObject<'gc> for LoaderDisplay<'gc> {
     }
 
     fn self_bounds(self, _mode: BoundsMode) -> Rectangle<Twips> {
-        Default::default()
+        Rectangle::default()
     }
 
     fn object1(self) -> Option<crate::avm1::Object<'gc>> {

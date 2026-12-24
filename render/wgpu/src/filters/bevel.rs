@@ -11,6 +11,7 @@ use bytemuck::{Pod, Zeroable};
 use std::sync::OnceLock;
 use swf::BevelFilter as BevelFilterArgs;
 use wgpu::util::StagingBelt;
+use wgpu::{PipelineCompilationOptions, TextureViewDescriptor};
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Pod, Zeroable, PartialEq)]
@@ -100,7 +101,7 @@ impl BevelFilter {
         });
 
         Self {
-            pipeline: Default::default(),
+            pipeline: SampleCountMap::default(),
             pipeline_layout,
             vertex_buffer,
             uniform_buffer,
@@ -122,7 +123,7 @@ impl BevelFilter {
                         module: &descriptors.shaders.bevel_filter,
                         entry_point: Some("main_vertex"),
                         buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS_WITH_DOUBLE_BLUR,
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     },
                     primitive: wgpu::PrimitiveState {
                         topology: wgpu::PrimitiveTopology::TriangleList,
@@ -143,7 +144,7 @@ impl BevelFilter {
                         module: &descriptors.shaders.bevel_filter,
                         entry_point: Some("main_fragment"),
                         targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     }),
                     multiview_mask: None,
                     cache: None,
@@ -179,8 +180,10 @@ impl BevelFilter {
         } else {
             source.texture
         };
-        let source_view = source.texture.create_view(&Default::default());
-        let blurred_view = blurred_texture.create_view(&Default::default());
+        let source_view = source
+            .texture
+            .create_view(&TextureViewDescriptor::default());
+        let blurred_view = blurred_texture.create_view(&TextureViewDescriptor::default());
         let distance = filter.distance.to_f32();
         let angle = filter.angle.to_f32();
         let blur_offset = (angle.cos() * distance, angle.sin() * distance);

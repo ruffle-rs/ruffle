@@ -313,7 +313,7 @@ impl<'gc> NetStream<'gc> {
         Self(Gc::new(
             gc_context,
             NetStreamData {
-                source: Lock::new(Gc::new(gc_context, Default::default())),
+                source: Lock::new(Gc::new(gc_context, NetStreamSource::default())),
                 buffer_time: Cell::new(0.1),
                 last_decoded_bitmap: RefCell::new(None),
                 avm_object: Lock::new(avm_object),
@@ -365,7 +365,7 @@ impl<'gc> NetStream<'gc> {
         }
 
         unlock!(Gc::write(context.gc(), self.0), NetStreamData, source)
-            .set(Gc::new(context.gc(), Default::default()));
+            .set(Gc::new(context.gc(), NetStreamSource::default()));
     }
 
     /// Set the total number of bytes expected to be downloaded.

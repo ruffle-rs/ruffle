@@ -121,13 +121,13 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
         Self {
             context,
             movie: params.movie,
-            cursor: Default::default(),
+            cursor: Position::default(),
             font_set: None,
             text,
-            max_font_size: Default::default(),
-            max_ascent: Default::default(),
-            max_descent: Default::default(),
-            max_leading: Default::default(),
+            max_font_size: Twips::default(),
+            max_ascent: Twips::default(),
+            max_descent: Twips::default(),
+            max_leading: Twips::default(),
             lines: Vec::new(),
             current_line_index: 0,
             boxes: Vec::new(),
@@ -135,7 +135,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
             text_size_bounds: None,
             is_first_line: true,
             has_line_break: false,
-            current_line_span: Default::default(),
+            current_line_span: TextSpan::default(),
             max_bounds,
             is_input: params.is_input,
             is_word_wrap: params.is_word_wrap,
@@ -326,7 +326,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
             self.max_bounds - left_adjustment - right_adjustment - line_size_bounds.width();
         let align_adjustment = max(
             match self.effective_alignment() {
-                swf::TextAlign::Left | swf::TextAlign::Justify => Default::default(),
+                swf::TextAlign::Left | swf::TextAlign::Justify => Twips::default(),
                 swf::TextAlign::Center => (misalignment) / 2,
                 swf::TextAlign::Right => misalignment,
             },
@@ -1193,7 +1193,7 @@ impl<'gc> LayoutBox<'gc> {
         });
 
         Self {
-            bounds: Default::default(),
+            bounds: BoxBounds::default(),
             content: LayoutContent::Text {
                 start,
                 end,
@@ -1212,7 +1212,7 @@ impl<'gc> LayoutBox<'gc> {
         let params = EvalParameters::from_span(span);
 
         Self {
-            bounds: Default::default(),
+            bounds: BoxBounds::default(),
             content: LayoutContent::Bullet {
                 position,
                 text_format: span.get_text_format(),
@@ -1230,7 +1230,7 @@ impl<'gc> LayoutBox<'gc> {
     #[allow(unused)]
     pub fn from_drawing(position: usize, drawing: Drawing) -> Self {
         Self {
-            bounds: Default::default(),
+            bounds: BoxBounds::default(),
             content: LayoutContent::Drawing { position, drawing },
             last_in_line: false,
         }

@@ -30,7 +30,7 @@ impl ThemeController {
         let this = Self(Arc::new(Mutex::new(ThemeControllerData {
             window: Arc::downgrade(&window),
             egui_ctx,
-            theme_preference: Default::default(), // Will be set later
+            theme_preference: ThemePreference::default(), // Will be set later
             #[cfg(target_os = "linux")]
             freedesktop_settings: FreedesktopSettings::new()
                 .await

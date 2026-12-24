@@ -18,7 +18,7 @@ pub fn read_preferences(input: &str) -> ParseDetails<SavedGlobalPreferences> {
         Ok(document) => document,
         Err(e) => {
             return ParseDetails {
-                result: Default::default(),
+                result: DocumentHolder::default(),
                 warnings: vec![ParseWarning::InvalidToml(e)],
             };
         }

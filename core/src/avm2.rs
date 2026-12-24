@@ -28,6 +28,7 @@ use fnv::FnvHashMap;
 use gc_arena::lock::GcRefLock;
 use gc_arena::{Collect, Gc, Mutation};
 use ruffle_wstr::WStr;
+use std::collections::HashMap;
 use swf::DoAbc2Flag;
 use swf::avm2::read::Reader;
 use swf::error::AbcParseError;
@@ -229,10 +230,10 @@ impl<'gc> Avm2<'gc> {
             native_call_handler_table: Default::default(),
             native_custom_constructor_table: Default::default(),
             native_fast_call_list: Default::default(),
-            broadcast_list: Default::default(),
+            broadcast_list: HashMap::default(),
 
-            alias_to_class_map: Default::default(),
-            class_to_alias_map: Default::default(),
+            alias_to_class_map: HashMap::default(),
+            class_to_alias_map: HashMap::default(),
 
             xml_settings: XmlSettings::new_default(),
             default_bytearray_encoding: ObjectEncoding::Amf3,

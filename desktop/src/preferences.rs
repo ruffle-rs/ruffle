@@ -64,7 +64,7 @@ impl GlobalPreferences {
             }
             result.result
         } else {
-            Default::default()
+            DocumentHolder::default()
         };
 
         let bookmarks_path = cli.config.join("bookmarks.toml");
@@ -77,7 +77,7 @@ impl GlobalPreferences {
             }
             result.result
         } else {
-            Default::default()
+            DocumentHolder::default()
         };
 
         let recents_path = cli.config.join("recents.toml");
@@ -90,7 +90,7 @@ impl GlobalPreferences {
             }
             result.result
         } else {
-            Default::default()
+            DocumentHolder::default()
         };
 
         Ok(Self {
@@ -98,7 +98,7 @@ impl GlobalPreferences {
             preferences: Arc::new(Mutex::new(preferences)),
             bookmarks: Arc::new(Mutex::new(bookmarks)),
             recents: Arc::new(Mutex::new(recents)),
-            watchers: Default::default(),
+            watchers: GlobalPreferencesWatchers::default(),
         })
     }
 
@@ -306,19 +306,19 @@ impl Default for SavedGlobalPreferences {
             .unwrap_or_else(|| US_ENGLISH.clone());
 
         Self {
-            graphics_backend: Default::default(),
-            graphics_power_preference: Default::default(),
-            gamemode_preference: Default::default(),
+            graphics_backend: GraphicsBackend::default(),
+            graphics_power_preference: PowerPreference::default(),
+            gamemode_preference: GameModePreference::default(),
             language: locale,
             output_device: None,
             mute: false,
             volume: 1.0,
             enable_openh264: true,
             recent_limit: 10,
-            log: Default::default(),
-            storage: Default::default(),
-            theme_preference: Default::default(),
-            open_url_mode: Default::default(),
+            log: LogPreferences::default(),
+            storage: StoragePreferences::default(),
+            theme_preference: ThemePreference::default(),
+            open_url_mode: OpenUrlMode::default(),
             ime_enabled: None,
             device_font_renderer: None,
         }

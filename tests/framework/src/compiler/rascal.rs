@@ -139,9 +139,9 @@ impl Default for RascalOptions {
             scripts: vec![],
             classes: vec![],
             pcode: vec![],
-            stage_rect: Default::default(),
+            stage_rect: StageSize::default(),
             use_network: false,
-            optimizations: Default::default(),
+            optimizations: RascalOptimizations::default(),
         }
     }
 }

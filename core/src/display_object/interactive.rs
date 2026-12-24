@@ -153,7 +153,7 @@ pub struct InteractiveObjectBase<'gc> {
 impl Default for InteractiveObjectBase<'_> {
     fn default() -> Self {
         Self {
-            base: Default::default(),
+            base: DisplayObjectBase::default(),
             flags: Cell::new(InteractiveObjectFlags::MOUSE_ENABLED),
             context_menu: Lock::new(Avm2Value::Null),
             tab_enabled: Cell::new(None),

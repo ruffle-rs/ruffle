@@ -4,6 +4,7 @@ use ruffle_render_wgpu::target::{RenderTarget, RenderTargetFrame};
 use std::borrow::Cow;
 use std::sync::Arc;
 use wgpu::util::DeviceExt;
+use wgpu::{PipelineCompilationOptions, TextureViewDescriptor};
 
 #[derive(Debug)]
 pub struct MovieViewRenderer {
@@ -87,7 +88,7 @@ impl MovieViewRenderer {
                     // 1: vec2 texture coordinates
                     attributes: &wgpu::vertex_attr_array![0 => Float32x2, 1 => Float32x2],
                 })],
-                compilation_options: Default::default(),
+                compilation_options: PipelineCompilationOptions::default(),
             },
             primitive: wgpu::PrimitiveState {
                 topology: wgpu::PrimitiveTopology::TriangleList,
@@ -117,7 +118,7 @@ impl MovieViewRenderer {
                     blend: Some(wgpu::BlendState::REPLACE),
                     write_mask: wgpu::ColorWrites::ALL,
                 })],
-                compilation_options: Default::default(),
+                compilation_options: PipelineCompilationOptions::default(),
             }),
             multiview_mask: None,
             cache: None,
@@ -182,7 +183,7 @@ impl MovieView {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
         });
-        let view = texture.create_view(&Default::default());
+        let view = texture.create_view(&TextureViewDescriptor::default());
         let bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: None,
             layout: &renderer.bind_group_layout,
@@ -248,7 +249,7 @@ impl RenderTarget for MovieView {
 
     fn get_next_texture(&mut self) -> Option<Self::Frame> {
         Some(MovieViewFrame(
-            self.texture.create_view(&Default::default()),
+            self.texture.create_view(&TextureViewDescriptor::default()),
         ))
     }
 

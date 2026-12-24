@@ -82,11 +82,11 @@ impl<'gc> Avm1Button<'gc> {
         Avm1Button(Gc::new(
             mc,
             Avm1ButtonData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 cell: RefLock::new(Avm1ButtonDataMut {
                     container: ChildContainer::new(&movie),
                     hit_area: BTreeMap::new(),
-                    hit_bounds: Default::default(),
+                    hit_bounds: Rectangle::default(),
                     text_field_bindings: Vec::new(),
                 }),
                 shared: Gc::new(
@@ -340,7 +340,7 @@ impl<'gc> TDisplayObject<'gc> for Avm1Button<'gc> {
 
     fn self_bounds(self, _mode: BoundsMode) -> Rectangle<Twips> {
         // No inherent bounds; contains child DisplayObjects.
-        Default::default()
+        Rectangle::default()
     }
 
     fn hit_test_shape(

@@ -12,6 +12,7 @@ use flash_lso::amf0::writer::{Amf0Writer, CacheKey, ObjWriter};
 use flash_lso::types::{Lso, Value as AmfValue};
 use gc_arena::{Collect, Gc};
 use ruffle_macros::istr;
+use std::cell::RefCell;
 
 #[derive(Default, Clone, Collect)]
 #[collect(require_static)]
@@ -373,7 +374,7 @@ fn constructor<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     this.set_native(
         activation.gc(),
-        NativeObject::SharedObject(Gc::new(activation.gc(), Default::default())),
+        NativeObject::SharedObject(Gc::new(activation.gc(), RefCell::default())),
     );
     Ok(Value::Undefined)
 }
