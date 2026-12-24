@@ -53,7 +53,7 @@ pub struct Matrix3DObjectData<'gc> {
 }
 
 impl<'gc> Matrix3DObject<'gc> {
-    pub fn new(context: &mut UpdateContext<'gc>, matrix: Matrix3D) -> Matrix3DObject<'gc> {
+    pub fn new(context: &mut UpdateContext<'gc>, matrix: Matrix3D) -> Self {
         let class = context.avm2.classes().matrix3d;
         let base = ScriptObjectData::new(class);
         Matrix3DObject(Gc::new(

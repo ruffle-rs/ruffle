@@ -31,7 +31,7 @@ impl SwfGlyphOrShape {
         }
 
         match self {
-            SwfGlyphOrShape::Shape { shape, handle } => (shape, handle),
+            Self::Shape { shape, handle } => (shape, handle),
             _ => unreachable!(),
         }
     }
@@ -64,24 +64,24 @@ enum GlyphShape {
 impl GlyphShape {
     pub fn hit_test(&self, point: Point<Twips>, local_matrix: &Matrix) -> bool {
         match self {
-            GlyphShape::Swf(glyph) => {
+            Self::Swf(glyph) => {
                 let mut glyph = glyph.borrow_mut();
                 let (shape, _) = glyph.shape();
                 shape.shape_bounds.contains(point)
                     && ruffle_render::shape_utils::shape_hit_test(shape, point, local_matrix)
             }
-            GlyphShape::Drawing(drawing) => drawing.hit_test(point, local_matrix),
-            GlyphShape::AtlasGlyph(_) => {
+            Self::Drawing(drawing) => drawing.hit_test(point, local_matrix),
+            Self::AtlasGlyph(_) => {
                 // TODO Implement this.
                 true
             }
-            GlyphShape::None => false,
+            Self::None => false,
         }
     }
 
     pub fn register(&self, renderer: &mut dyn RenderBackend) -> Option<GlyphRenderData> {
         match self {
-            GlyphShape::Swf(glyph) => {
+            Self::Swf(glyph) => {
                 let mut glyph = glyph.borrow_mut();
                 let (shape, handle) = glyph.shape();
                 handle.get_or_insert_with(|| {
@@ -89,14 +89,14 @@ impl GlyphShape {
                 });
                 handle.clone().map(GlyphRenderData::from_shape)
             }
-            GlyphShape::Drawing(drawing) => drawing
+            Self::Drawing(drawing) => drawing
                 .register_or_replace(renderer)
                 .map(GlyphRenderData::from_shape),
-            GlyphShape::AtlasGlyph(atlas_glyph) => atlas_glyph
+            Self::AtlasGlyph(atlas_glyph) => atlas_glyph
                 .atlas_handle(renderer)
                 .as_ref()
                 .map(|_| GlyphRenderData::from_atlas(atlas_glyph.clone())),
-            GlyphShape::None => None,
+            Self::None => None,
         }
     }
 }

@@ -701,7 +701,7 @@ impl Player {
                 return vec![];
             }
 
-            let display_obj = Player::get_context_menu_display_object(context);
+            let display_obj = Self::get_context_menu_display_object(context);
 
             let menu = if let Some(obj) = display_obj.and_then(|obj| obj.object1()) {
                 let mut activation =
@@ -3319,8 +3319,8 @@ pub enum PlayerRuntime {
 impl fmt::Display for PlayerRuntime {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            PlayerRuntime::AIR => "air",
-            PlayerRuntime::FlashPlayer => "flash_player",
+            Self::AIR => "air",
+            Self::FlashPlayer => "flash_player",
         })
     }
 }
@@ -3332,8 +3332,8 @@ impl FromStr for PlayerRuntime {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let player_runtime = match s {
-            "air" => PlayerRuntime::AIR,
-            "flash_player" => PlayerRuntime::FlashPlayer,
+            "air" => Self::AIR,
+            "flash_player" => Self::FlashPlayer,
             _ => return Err(ParseEnumError),
         };
         Ok(player_runtime)

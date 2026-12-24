@@ -57,52 +57,52 @@ pub enum DrawCommand {
 impl DrawCommand {
     pub fn name(&self) -> &'static str {
         match self {
-            DrawCommand::RenderTexture { .. } => "render texture",
-            DrawCommand::DrawColor { .. } => "draw color",
-            DrawCommand::DrawLine { .. } => "draw line",
-            DrawCommand::SetMask(_) => "set mask state",
-            DrawCommand::RenderAlphaMask { .. } => "render alpha mask",
-            DrawCommand::RenderGradient { .. } => "draw gradient",
+            Self::RenderTexture { .. } => "render texture",
+            Self::DrawColor { .. } => "draw color",
+            Self::DrawLine { .. } => "draw line",
+            Self::SetMask(_) => "set mask state",
+            Self::RenderAlphaMask { .. } => "render alpha mask",
+            Self::RenderGradient { .. } => "draw gradient",
         }
     }
 
-    pub fn try_merge(&mut self, other: &DrawCommand) -> bool {
+    pub fn try_merge(&mut self, other: &Self) -> bool {
         match (self, other) {
             (
-                DrawCommand::DrawColor {
+                Self::DrawColor {
                     draw_offsets: self_offsets,
                 },
-                DrawCommand::DrawColor {
+                Self::DrawColor {
                     draw_offsets: other_offsets,
                 },
             ) => self_offsets.try_merge(other_offsets),
             (
-                DrawCommand::DrawLine {
+                Self::DrawLine {
                     draw_offsets: self_offsets,
                 },
-                DrawCommand::DrawLine {
+                Self::DrawLine {
                     draw_offsets: other_offsets,
                 },
             ) => self_offsets.try_merge(other_offsets),
             (
-                DrawCommand::RenderGradient {
+                Self::RenderGradient {
                     bind_group: self_bind_group,
                     draw_offsets: self_offsets,
                 },
-                DrawCommand::RenderGradient {
+                Self::RenderGradient {
                     bind_group: other_bind_group,
                     draw_offsets: other_offsets,
                 },
             ) if self_bind_group == other_bind_group => self_offsets.try_merge(other_offsets),
             (
-                DrawCommand::RenderTexture {
+                Self::RenderTexture {
                     _texture: self_texture,
                     binds: self_binds,
                     blend_mode: self_blend,
                     render_stage3d: self_stage3d,
                     draw_offsets: self_offsets,
                 },
-                DrawCommand::RenderTexture {
+                Self::RenderTexture {
                     _texture: other_texture,
                     binds: other_binds,
                     blend_mode: other_blend,
@@ -117,13 +117,13 @@ impl DrawCommand {
                 self_offsets.try_merge(other_offsets)
             }
             (
-                DrawCommand::RenderAlphaMask {
+                Self::RenderAlphaMask {
                     maskee: self_maskee,
                     mask: self_mask,
                     binds: self_binds,
                     draw_offsets: self_offsets,
                 },
-                DrawCommand::RenderAlphaMask {
+                Self::RenderAlphaMask {
                     maskee: other_maskee,
                     mask: other_mask,
                     binds: other_binds,
@@ -135,7 +135,7 @@ impl DrawCommand {
             {
                 self_offsets.try_merge(other_offsets)
             }
-            (DrawCommand::SetMask(self_mask), DrawCommand::SetMask(new_mask)) => {
+            (Self::SetMask(self_mask), Self::SetMask(new_mask)) => {
                 *self_mask = *new_mask;
                 true
             }

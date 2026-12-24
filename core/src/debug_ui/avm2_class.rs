@@ -137,7 +137,7 @@ impl ClassWidget {
     fn new<'gc>(context: &mut UpdateContext<'gc>, class: Class<'gc>) -> Self {
         let name = class_name(context.gc(), class);
 
-        ClassWidget(ClassHandle::new(context, class), name)
+        Self(ClassHandle::new(context, class), name)
     }
 
     fn show(&self, ui: &mut Ui, messages: &mut Vec<Message>) {

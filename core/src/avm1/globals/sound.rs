@@ -52,7 +52,7 @@ struct ExternalSoundData {
 }
 
 impl<'gc> ExternalSound<'gc> {
-    pub fn empty(mc: &Mutation<'gc>, is_streaming: bool, load_id: u32) -> ExternalSound<'gc> {
+    pub fn empty(mc: &Mutation<'gc>, is_streaming: bool, load_id: u32) -> Self {
         ExternalSound(Gc::new(
             mc,
             ExternalSoundData {
@@ -152,7 +152,7 @@ impl fmt::Debug for Sound<'_> {
 }
 
 impl<'gc> Sound<'gc> {
-    pub fn empty(mc: &Mutation<'gc>, target: Option<AvmString<'gc>>) -> Sound<'gc> {
+    pub fn empty(mc: &Mutation<'gc>, target: Option<AvmString<'gc>>) -> Self {
         Sound(Gc::new(
             mc,
             SoundData {

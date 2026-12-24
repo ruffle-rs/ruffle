@@ -13,11 +13,11 @@ pub enum GraphicsBackend {
 impl GraphicsBackend {
     pub fn as_str(&self) -> &'static str {
         match self {
-            GraphicsBackend::Default => "default",
-            GraphicsBackend::Vulkan => "vulkan",
-            GraphicsBackend::Metal => "metal",
-            GraphicsBackend::Dx12 => "dx12",
-            GraphicsBackend::Gl => "gl",
+            Self::Default => "default",
+            Self::Vulkan => "vulkan",
+            Self::Metal => "metal",
+            Self::Dx12 => "dx12",
+            Self::Gl => "gl",
         }
     }
 }
@@ -27,11 +27,11 @@ impl FromStr for GraphicsBackend {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "default" => Ok(GraphicsBackend::Default),
-            "vulkan" => Ok(GraphicsBackend::Vulkan),
-            "metal" => Ok(GraphicsBackend::Metal),
-            "dx12" => Ok(GraphicsBackend::Dx12),
-            "gl" => Ok(GraphicsBackend::Gl),
+            "default" => Ok(Self::Default),
+            "vulkan" => Ok(Self::Vulkan),
+            "metal" => Ok(Self::Metal),
+            "dx12" => Ok(Self::Dx12),
+            "gl" => Ok(Self::Gl),
             _ => Err(()),
         }
     }
@@ -40,11 +40,11 @@ impl FromStr for GraphicsBackend {
 impl From<GraphicsBackend> for wgpu::Backends {
     fn from(backend: GraphicsBackend) -> Self {
         match backend {
-            GraphicsBackend::Default => wgpu::Backends::PRIMARY,
-            GraphicsBackend::Vulkan => wgpu::Backends::VULKAN,
-            GraphicsBackend::Metal => wgpu::Backends::METAL,
-            GraphicsBackend::Dx12 => wgpu::Backends::DX12,
-            GraphicsBackend::Gl => wgpu::Backends::GL,
+            GraphicsBackend::Default => Self::PRIMARY,
+            GraphicsBackend::Vulkan => Self::VULKAN,
+            GraphicsBackend::Metal => Self::METAL,
+            GraphicsBackend::Dx12 => Self::DX12,
+            GraphicsBackend::Gl => Self::GL,
         }
     }
 }
@@ -59,8 +59,8 @@ pub enum PowerPreference {
 impl PowerPreference {
     pub fn as_str(&self) -> &'static str {
         match self {
-            PowerPreference::High => "high",
-            PowerPreference::Low => "low",
+            Self::High => "high",
+            Self::Low => "low",
         }
     }
 }
@@ -70,8 +70,8 @@ impl FromStr for PowerPreference {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "high" => Ok(PowerPreference::High),
-            "low" => Ok(PowerPreference::Low),
+            "high" => Ok(Self::High),
+            "low" => Ok(Self::Low),
             _ => Err(()),
         }
     }
@@ -80,8 +80,8 @@ impl FromStr for PowerPreference {
 impl From<PowerPreference> for wgpu::PowerPreference {
     fn from(preference: PowerPreference) -> Self {
         match preference {
-            PowerPreference::Low => wgpu::PowerPreference::LowPower,
-            PowerPreference::High => wgpu::PowerPreference::HighPerformance,
+            PowerPreference::Low => Self::LowPower,
+            PowerPreference::High => Self::HighPerformance,
         }
     }
 }

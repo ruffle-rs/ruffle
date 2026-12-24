@@ -73,10 +73,10 @@ impl Default for ColorTransform {
 }
 
 impl Mul for ColorTransform {
-    type Output = ColorTransform;
+    type Output = Self;
 
     fn mul(self, rhs: Self) -> Self::Output {
-        ColorTransform {
+        Self {
             r_multiply: self.r_multiply.wrapping_mul(rhs.r_multiply),
             g_multiply: self.g_multiply.wrapping_mul(rhs.g_multiply),
             b_multiply: self.b_multiply.wrapping_mul(rhs.b_multiply),
