@@ -1,0 +1,30 @@
+# send GET
+toString: url
+toString: window
+toString: method
+serialize
+send() = true
+# sendAndLoad get
+toString: url
+toString: method
+serialize
+sendAndLoad() = true
+# sendAndLoad POST
+toString: url
+toString: method
+serialize
+contentType
+sendAndLoad() = true
+# sendAndLoad POST with null target
+toString: url
+toString: method
+serialize
+sendAndLoad() = false
+Navigator::fetch:
+  URL: get.txt?a=1&b=2
+  Method: GET
+Navigator::fetch:
+  URL: post.txt
+  Method: POST
+  Mime-Type: application/x-www-form-urlencoded
+  Body: a=1&b=2

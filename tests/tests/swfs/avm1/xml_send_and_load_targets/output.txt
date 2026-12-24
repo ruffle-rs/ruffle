@@ -1,0 +1,24 @@
+# MovieClip
+serialize
+sendAndLoad() = false
+MovieClip.loaded = undefined
+MovieClip._bytesLoaded = undefined
+MovieClip._bytesTotal = 42
+# TextField
+serialize
+sendAndLoad() = false
+TextField.loaded = undefined
+TextField._bytesLoaded = undefined
+TextField._bytesTotal = 42
+# Object
+serialize
+contentType
+sendAndLoad() = true
+Object.loaded = false
+Object._bytesLoaded = 0
+Object._bytesTotal = undefined
+Navigator::fetch:
+  URL: Object.txt
+  Method: POST
+  Mime-Type: text/xml
+  Body: [3C, 70, 72, 6F, 62, 65, 2F, 3E]
