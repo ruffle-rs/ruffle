@@ -593,9 +593,7 @@ fn load_sound<'gc>(
             .unwrap_or(&Value::Undefined)
             .as_bool(activation.swf_version());
 
-        let mut load_id = 0;
-
-        if let Some(external) = sound.external() {
+        let load_id = if let Some(external) = sound.external() {
             // Any external sound instances that are playing
             // are stopped when `loadSound` is called again, streaming or not.
             // (Previous `attachSound` instances will continue to play.)
@@ -615,8 +613,10 @@ fn load_sound<'gc>(
             }
 
             // Add 1 to the load counter for this Sound
-            load_id = external.load_id() + 1;
-        }
+            external.load_id() + 1
+        } else {
+            0
+        };
 
         sound.set_external(
             activation.gc(),

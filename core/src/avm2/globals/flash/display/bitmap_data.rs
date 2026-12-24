@@ -263,9 +263,9 @@ pub fn copy_pixels<'gc>(
         if let Some(src_bitmap) = source_bitmap.as_bitmap_data() {
             src_bitmap.check_valid(activation)?;
 
-            let mut alpha_source = None;
-
-            if let Some(alpha_bitmap) = args.try_get_object(3).and_then(|o| o.as_bitmap_data()) {
+            let alpha_source = if let Some(alpha_bitmap) =
+                args.try_get_object(3).and_then(|o| o.as_bitmap_data())
+            {
                 // Testing shows that a null/undefined 'alphaPoint' parameter is treated
                 // as 'new Point(0, 0)'
                 let mut x = 0;
@@ -275,8 +275,10 @@ pub fn copy_pixels<'gc>(
                     (x, y) = get_point_x_y(activation, alpha_point)?;
                 }
 
-                alpha_source = Some((alpha_bitmap, (x, y)));
-            }
+                Some((alpha_bitmap, (x, y)))
+            } else {
+                None
+            };
 
             let merge_alpha = args.get_bool(5);
 
@@ -891,7 +893,6 @@ pub fn draw<'gc>(
 
     if let Some(bitmap_data) = this.as_bitmap_data() {
         let mut transform = Transform::default();
-        let mut blend_mode = BlendMode::Normal;
 
         if let Some(matrix) = args.try_get_object(1) {
             transform.matrix = object_to_matrix(matrix);
@@ -901,20 +902,22 @@ pub fn draw<'gc>(
             transform.color_transform = object_to_color_transform(color_transform);
         }
 
-        if let Some(mode) = args.try_get_string(3) {
+        let blend_mode = if let Some(mode) = args.try_get_string(3) {
             if let Ok(mode) = BlendMode::from_str(&mode.to_string()) {
-                blend_mode = mode;
+                mode
             } else {
                 tracing::error!("Unknown blend mode {:?}", mode);
                 return Err(make_error_2008(activation, "blendMode"));
             }
-        }
+        } else {
+            BlendMode::Normal
+        };
 
-        let mut clip_rect = None;
-
-        if let Some(clip_rect_obj) = args.try_get_object(4) {
-            clip_rect = Some(object_to_rectangle(clip_rect_obj));
-        }
+        let clip_rect = if let Some(clip_rect_obj) = args.try_get_object(4) {
+            Some(object_to_rectangle(clip_rect_obj))
+        } else {
+            None
+        };
 
         let smoothing = args.get_bool(5);
 
@@ -983,11 +986,11 @@ pub fn draw_with_quality<'gc>(
             }
         }
 
-        let mut clip_rect = None;
-
-        if let Some(clip_rect_obj) = args.try_get_object(4) {
-            clip_rect = Some(object_to_rectangle(clip_rect_obj));
-        }
+        let clip_rect = if let Some(clip_rect_obj) = args.try_get_object(4) {
+            Some(object_to_rectangle(clip_rect_obj))
+        } else {
+            None
+        };
 
         let smoothing = args.get_bool(5);
 

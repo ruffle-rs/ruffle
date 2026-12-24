@@ -190,9 +190,8 @@ impl Turbulence {
         tile_size: (f64, f64),
         octave_offsets: &[(f64, f64)],
     ) -> f64 {
-        let mut stitch_info: Option<StitchInfo> = None; // Not stitching when None.
         // Adjust the base frequencies if necessary for stitching.
-        if do_stitching {
+        let mut stitch_info: Option<StitchInfo> = if do_stitching {
             // When stitching tiled turbulence, the frequencies must be adjusted
             // so that the tile borders will be continuous.
             if base_freq.0 != 0.0 {
@@ -216,13 +215,15 @@ impl Turbulence {
             // Set up initial stitch values.
             let w = (tile_size.0 * base_freq.0 + 0.5) as i32;
             let h = (tile_size.1 * base_freq.1 + 0.5) as i32;
-            stitch_info = Some(StitchInfo {
+            Some(StitchInfo {
                 width: w,
                 height: h,
                 wrap_x: (tile_pos.0 * base_freq.0) as i32 + PERLIN_N + w,
                 wrap_y: (tile_pos.1 * base_freq.1) as i32 + PERLIN_N + h,
-            });
-        }
+            })
+        } else {
+            None // Not stitching when None.
+        };
         let mut sum = 0.0;
         let mut ratio = 1.0;
         for octave in 0..num_octaves {

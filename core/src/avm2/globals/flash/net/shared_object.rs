@@ -64,14 +64,14 @@ pub fn get_local<'gc>(
         return Ok((*so).into());
     }
 
-    let mut data = None;
-
     // Load the data object from storage if it existed prior
-    if let Some(saved) = activation.context.storage.get(&full_name)
+    let data = if let Some(saved) = activation.context.storage.get(&full_name)
         && let Ok(lso) = flash_lso::read::Reader::default().parse(&saved)
     {
-        data = crate::avm2::amf::deserialize_lso(activation, &lso)?.into();
-    }
+        crate::avm2::amf::deserialize_lso(activation, &lso)?.into()
+    } else {
+        None
+    };
 
     let data = if let Some(data) = data {
         data

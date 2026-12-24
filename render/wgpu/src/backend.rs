@@ -356,6 +356,7 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
         }
     }
 
+    #[expect(clippy::useless_let_if_seq)]
     fn clamp_bitmap(&self, bitmap: &mut Bitmap) -> bool {
         let max_size = self.descriptors.limits.max_texture_dimension_2d;
         if bitmap.width() > max_size || bitmap.height() > max_size {
