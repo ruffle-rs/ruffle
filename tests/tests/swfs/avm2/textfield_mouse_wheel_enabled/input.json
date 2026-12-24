@@ -1,0 +1,8 @@
+[
+  { "type": "MouseMove", "pos": [15, 20] },
+  { "type": "MouseWheel", "lines": -3 },
+  { "type": "MouseMove", "pos": [165, 20] },
+  { "type": "MouseMove", "pos": [15, 20] },
+  { "type": "MouseWheel", "lines": -3 },
+  { "type": "MouseMove", "pos": [240, 20] }
+]
