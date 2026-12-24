@@ -68,6 +68,12 @@ package {
             return this;
         }
 
+        AS3 override function propertyIsEnumerable(prop:* = void 0):Boolean {
+            var index:Number = Number(prop);
+
+            return index >= 0 && index < this.AS3::length();
+        }
+
         prototype.hasComplexContent = function():Boolean {
             var self:XMLList = this;
             return self.AS3::hasComplexContent();

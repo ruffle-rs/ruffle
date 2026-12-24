@@ -80,6 +80,10 @@ package {
             return this;
         }
 
+        AS3 override function propertyIsEnumerable(prop:* = void 0):Boolean {
+            return String(prop) === "0";
+        }
+
         AS3 function toJSON(k:String):* {
             return this.toJSON(k);
         }
