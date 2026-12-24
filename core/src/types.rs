@@ -84,13 +84,17 @@ impl Pixels {
     /// Converts FP pixels to twips.
     /// The details differ across FP versions.
     pub(crate) fn to_twips(self, player_version: u8) -> Twips {
-        let mut pixels = self.0;
+        let pixels = self.0;
         match player_version {
             ..=9 => {
-                if pixels.is_infinite() {
-                    pixels = 0.0
+                fn clamp_to_i64(x: f64) -> i64 {
+                    if x >= i64::MIN as f64 && x <= i64::MAX as f64 {
+                        x as i64
+                    } else {
+                        0
+                    }
                 }
-                Twips::new((pixels * Twips::TWIPS_PER_PIXEL as f64) as i64 as i32)
+                Twips::new(clamp_to_i64(pixels * Twips::TWIPS_PER_PIXEL as f64) as i32)
             }
             10.. => {
                 fn clamp_to_i32(x: f64) -> i32 {
