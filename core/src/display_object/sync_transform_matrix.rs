@@ -7,6 +7,22 @@ use swf::Fixed16;
 use crate::types::{Degrees, Percent};
 
 pub(crate) fn props_from_matrix(matrix: Matrix) -> (Degrees, Percent, Percent, f64) {
+    let atan2 = |x: f64, y: f64| {
+        let nan_to_neginf = |x: f64| if x.is_nan() { f64::NEG_INFINITY } else { x };
+
+        let x = nan_to_neginf(x);
+        let y = nan_to_neginf(y);
+        if (x, y) == (0.0, 0.0) {
+            // different value from Number.atan2 or Math.atan2.
+            return std::f64::consts::PI / 2.0;
+        }
+        f64::atan2(x, y)
+    };
+
+    let nan_to_zero = |x: f64| {
+        if x.is_nan() { 0.0 } else { x }
+    };
+
     let Matrix { a, b, c, d, .. } = matrix;
     let a = f64::from(a);
     let b = f64::from(b);
@@ -27,12 +43,34 @@ pub(crate) fn props_from_matrix(matrix: Matrix) -> (Degrees, Percent, Percent, f
     // This can produce some surprising results due to the overlap between flipping/rotation/skewing.
     // For example, in Flash, using Modify->Transform->Flip Horizontal and then tracing _xscale, _yscale, and _rotation
     // will output 100, 100, and 180. (a horizontal flip could also be a 180 degree skew followed by 180 degree rotation!)
-    let scale_x = f64::sqrt(a * a + b * b);
-    let scale_y = f64::sqrt(c * c + d * d);
-    let rotation = f64::atan2(b, a);
+    let xsignum = if a == -1.0 && b == 0.0 && c == 0.0 && d == 1.0 {
+        -1.0
+    } else {
+        1.0
+    };
+    let ysignum = if (a * d) < (b * c) { -1.0 } else { 1.0 };
+
+    let scale_x = xsignum * f64::sqrt(a * a + b * b);
+    let scale_y = xsignum * ysignum * f64::sqrt(c * c + d * d);
+
+    let rotation = if (nan_to_zero(a), b, c) == (0.0, 0.0, 0.0) && d > 0.0 {
+        0.0
+    } else {
+        // `xsignum` multiplication is required here for pi difference.
+        f64::atan2(xsignum * b, xsignum * a)
+    };
     let skew = {
-        let rotation_y = f64::atan2(-c, d);
-        let rotation_x = f64::atan2(b, a);
+        let rotation_y = if (b, c, nan_to_zero(d)) == (0.0, 0.0, 0.0) && a > 0.0 {
+            0.0
+        } else {
+            // `ysignum` multiplication is required here for pi difference.
+            atan2(-ysignum * c, ysignum * d)
+        };
+        let rotation_x = if (nan_to_zero(a), b, c) == (0.0, 0.0, 0.0) && d > 0.0 {
+            0.0
+        } else {
+            atan2(b, a)
+        };
         rotation_y - rotation_x
     };
 
