@@ -78,7 +78,7 @@ fn format_signature(params: &[ParamConfig], is_variadic: bool) -> Vec<ParamInfo>
             type_info: "*".to_string(),
             value: None,
             variadic: true,
-        })
+        });
     }
 
     result

@@ -184,7 +184,7 @@ impl<W: Write> Writer<W> {
             FillStyle::Color(color) => {
                 self.write_u8(0x00)?; // Solid color.
                 if shape_version >= 3 {
-                    self.write_rgba(color)?
+                    self.write_rgba(color)?;
                 } else {
                     self.write_rgb(color)?;
                 }
@@ -263,9 +263,9 @@ impl<W: Write> Writer<W> {
                 ));
             };
             if shape_version >= 3 {
-                self.write_rgba(color)?
+                self.write_rgba(color)?;
             } else {
-                self.write_rgb(color)?
+                self.write_rgb(color)?;
             }
         }
         Ok(())
@@ -733,7 +733,7 @@ impl<W: Write> Writer<W> {
     pub(crate) fn write_define_font_4(&mut self, font: &Font4) -> Result<()> {
         let mut tag_len = 4 + font.name.len();
         if let Some(data) = font.data {
-            tag_len += data.len()
+            tag_len += data.len();
         };
         self.write_tag_header(TagCode::DefineFont4, tag_len)?;
         self.write_character_id(font.id)?;

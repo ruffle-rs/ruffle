@@ -228,7 +228,7 @@ mod tests {
                 Font::from_font_file(mc, descriptor, FontFileData::new(data), 0, FontType::Device)
                     .unwrap();
             callback(mc, device_font);
-        })
+        });
     }
 
     #[test]

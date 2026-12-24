@@ -290,7 +290,7 @@ impl MenuBar {
                             .filter(|x| !x.is_invalid() && x.is_available())
                             .cloned()
                             .collect::<Vec<_>>()
-                    }))
+                    }));
                 }
                 // clear cache, since menu was closed.
                 None if self.cached_recents.is_some() => self.cached_recents = None,

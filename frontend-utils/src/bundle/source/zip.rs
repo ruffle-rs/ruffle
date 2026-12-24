@@ -61,7 +61,7 @@ mod tests {
         assert!(matches!(
             ZipSource::open(Cursor::new(&[0, 1, 2, 3])),
             Err(ZipError::InvalidArchive(_))
-        ))
+        ));
     }
 
     #[test]
@@ -71,7 +71,7 @@ mod tests {
         assert!(matches!(
             source.read_file("some_file"),
             Err(e) if e.kind() == ErrorKind::NotFound
-        ))
+        ));
     }
 
     #[test]
@@ -95,7 +95,7 @@ mod tests {
         assert!(matches!(
             source.read_content("some_file"),
             Err(e) if e.kind() == ErrorKind::NotFound
-        ))
+        ));
     }
 
     #[test]
@@ -106,7 +106,7 @@ mod tests {
         assert!(matches!(
             source.read_content("../ruffle-bundle.toml"),
             Err(e) if e.kind() == ErrorKind::NotFound
-        ))
+        ));
     }
 
     #[test]

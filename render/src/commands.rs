@@ -71,7 +71,7 @@ impl CommandList {
                 } => handler.render_bitmap(bitmap, transform, smoothing, pixel_snapping, region),
                 Command::RenderShape { shape, transform } => handler.render_shape(shape, transform),
                 Command::RenderStage3D { bitmap, transform } => {
-                    handler.render_stage3d(bitmap, transform)
+                    handler.render_stage3d(bitmap, transform);
                 }
                 Command::DrawRect { color, matrix } => handler.draw_rect(color, matrix),
                 Command::DrawLine { color, matrix } => handler.draw_line(color, matrix),

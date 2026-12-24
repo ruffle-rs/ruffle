@@ -240,11 +240,11 @@ pub fn init<'gc>(
             if timestamp.is_finite()
                 && let LocalResult::Single(time) = Utc.timestamp_millis_opt(timestamp as i64)
             {
-                this.set_date_time(Some(time))
+                this.set_date_time(Some(time));
             }
         }
     } else {
-        this.set_date_time(Some(activation.context.locale.get_current_date_time()))
+        this.set_date_time(Some(activation.context.locale.get_current_date_time()));
     }
 
     Ok(Value::Undefined)
@@ -1239,7 +1239,7 @@ pub fn parse_full_date<'gc>(
                 if final_time.day.is_some() {
                     return None;
                 }
-                final_time.day = Some(Some(num as f64))
+                final_time.day = Some(Some(num as f64));
             }
         } else {
             return None;

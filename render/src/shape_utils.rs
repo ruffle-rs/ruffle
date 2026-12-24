@@ -351,7 +351,7 @@ impl ActivePath {
     }
 
     fn add_point(&mut self, point: Point) {
-        self.segment.add_point(point)
+        self.segment.add_point(point);
     }
 
     fn flush_fill(&mut self, start: swf::Point<Twips>, pending: &mut [PendingPath], flip: bool) {

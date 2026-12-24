@@ -206,7 +206,7 @@ pub trait TInteractiveObject<'gc>:
     #[no_dynamic]
     fn set_mouse_enabled(self, value: bool) {
         self.raw_interactive()
-            .set_flag(InteractiveObjectFlags::MOUSE_ENABLED, value)
+            .set_flag(InteractiveObjectFlags::MOUSE_ENABLED, value);
     }
 
     /// Check if the interactive object accepts double-click events.
@@ -220,7 +220,7 @@ pub trait TInteractiveObject<'gc>:
     #[no_dynamic]
     fn set_double_click_enabled(self, value: bool) {
         self.raw_interactive()
-            .set_flag(InteractiveObjectFlags::DOUBLE_CLICK_ENABLED, value)
+            .set_flag(InteractiveObjectFlags::DOUBLE_CLICK_ENABLED, value);
     }
 
     #[no_dynamic]
@@ -232,7 +232,7 @@ pub trait TInteractiveObject<'gc>:
     #[no_dynamic]
     fn set_has_focus(self, value: bool) {
         self.raw_interactive()
-            .set_flag(InteractiveObjectFlags::HAS_FOCUS, value)
+            .set_flag(InteractiveObjectFlags::HAS_FOCUS, value);
     }
 
     #[no_dynamic]
@@ -711,7 +711,7 @@ pub trait TInteractiveObject<'gc>:
     #[no_dynamic]
     fn set_tab_enabled(self, context: &mut UpdateContext<'gc>, value: bool) {
         if self.as_displayobject().movie().is_action_script_3() {
-            self.raw_interactive().tab_enabled.set(Some(value))
+            self.raw_interactive().tab_enabled.set(Some(value));
         } else {
             self.as_displayobject().set_avm1_property(
                 istr!(context, "tabEnabled"),
@@ -737,7 +737,7 @@ pub trait TInteractiveObject<'gc>:
         } else {
             value
         };
-        self.raw_interactive().tab_index.set(value)
+        self.raw_interactive().tab_index.set(value);
     }
 
     /// Whether event handlers (e.g. onKeyUp, onPress) should be fired for the given event.

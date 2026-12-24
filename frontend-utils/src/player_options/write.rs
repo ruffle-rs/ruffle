@@ -17,7 +17,7 @@ impl<'a> PlayerOptionsWriter<'a> {
         self.0.edit(|options, toml_document| {
             toml_document.remove("parameters");
             options.parameters.clear();
-        })
+        });
     }
 
     pub fn add_parameter(&mut self, key: impl Into<String>, string_value: impl Into<String>) {
@@ -32,7 +32,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             } else {
                 options.parameters.push((key, string_value));
             }
-        })
+        });
     }
 
     pub fn set_max_execution_duration(&mut self, max_execution_duration: Option<Duration>) {
@@ -44,7 +44,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.max_execution_duration = max_execution_duration;
-        })
+        });
     }
 
     pub fn set_base(&mut self, base: Option<Url>) {
@@ -56,7 +56,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.base = base;
-        })
+        });
     }
 
     pub fn set_quality(&mut self, quality: Option<StageQuality>) {
@@ -68,7 +68,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.quality = quality;
-        })
+        });
     }
 
     pub fn set_align(&mut self, align: Option<StageAlign>) {
@@ -80,7 +80,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.align = align;
-        })
+        });
     }
 
     pub fn set_force_align(&mut self, force_align: Option<bool>) {
@@ -92,7 +92,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.force_align = force_align;
-        })
+        });
     }
 
     pub fn set_scale(&mut self, scale: Option<StageScaleMode>) {
@@ -104,7 +104,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.scale = scale;
-        })
+        });
     }
 
     pub fn set_force_scale(&mut self, force_scale: Option<bool>) {
@@ -116,7 +116,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.force_scale = force_scale;
-        })
+        });
     }
 
     pub fn set_upgrade_to_https(&mut self, upgrade_to_https: Option<bool>) {
@@ -128,7 +128,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.upgrade_to_https = upgrade_to_https;
-        })
+        });
     }
 
     pub fn set_load_behavior(&mut self, load_behavior: Option<LoadBehavior>) {
@@ -140,7 +140,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.load_behavior = load_behavior;
-        })
+        });
     }
 
     pub fn set_letterbox(&mut self, letterbox: Option<Letterbox>) {
@@ -152,7 +152,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.letterbox = letterbox;
-        })
+        });
     }
 
     pub fn set_spoof_url(&mut self, spoof_url: Option<Url>) {
@@ -164,7 +164,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.spoof_url = spoof_url;
-        })
+        });
     }
 
     pub fn set_player_version(&mut self, player_version: Option<u8>) {
@@ -176,7 +176,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.player_version = player_version;
-        })
+        });
     }
 
     pub fn set_player_runtime(&mut self, player_runtime: Option<PlayerRuntime>) {
@@ -188,7 +188,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.player_runtime = player_runtime;
-        })
+        });
     }
 
     pub fn set_frame_rate(&mut self, frame_rate: Option<f64>) {
@@ -200,7 +200,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.frame_rate = frame_rate;
-        })
+        });
     }
 
     pub fn set_dummy_external_interface(&mut self, dummy_external_interface: Option<bool>) {
@@ -212,7 +212,7 @@ impl<'a> PlayerOptionsWriter<'a> {
             }
 
             options.dummy_external_interface = dummy_external_interface;
-        })
+        });
     }
 }
 
@@ -613,7 +613,7 @@ mod tests {
         test(
             "",
             |writer: &mut PlayerOptionsWriter<'_>| {
-                writer.set_player_runtime(Some(PlayerRuntime::FlashPlayer))
+                writer.set_player_runtime(Some(PlayerRuntime::FlashPlayer));
             },
             "runtime = \"flash_player\"\n",
         );
