@@ -259,7 +259,7 @@ impl ByteArrayStorage {
     }
 
     pub fn write_boolean(&mut self, val: bool) -> Result<(), ByteArrayError> {
-        self.write_bytes(&[val as u8; 1])
+        self.write_bytes(&[u8::from(val); 1])
     }
 
     pub fn read_boolean(&self) -> Result<bool, ByteArrayError> {

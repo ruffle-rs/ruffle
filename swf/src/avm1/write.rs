@@ -330,7 +330,7 @@ impl<W: Write> Writer<W> {
             }
             Value::Bool(v) => {
                 self.write_u8(5)?;
-                self.write_u8(v as u8)?;
+                self.write_u8(u8::from(v))?;
             }
             Value::Double(v) => {
                 self.write_u8(6)?;

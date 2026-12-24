@@ -539,8 +539,8 @@ impl TabOrdering for AutomaticTabOrdering {
     fn key(&self, object: InteractiveObject) -> Option<impl Ord + Copy> {
         let bounds = object.highlight_bounds();
 
-        let x = bounds.x_min.get() as i64;
-        let y = bounds.y_min.get() as i64;
+        let x = i64::from(bounds.x_min.get());
+        let y = i64::from(bounds.y_min.get());
 
         Some(y * 6 + x)
     }
@@ -632,9 +632,9 @@ impl TabOrdering for NavigationOrdering {
         /// Calculate x- or y-axis distance between two rectangles.
         fn calculate_distance(a: &Rectangle<Twips>, b: &Rectangle<Twips>, vertical: bool) -> i64 {
             if vertical {
-                (a.y_max - b.y_min).max(b.y_max - a.y_min).get() as i64
+                i64::from((a.y_max - b.y_min).max(b.y_max - a.y_min).get())
             } else {
-                (a.x_max - b.x_min).max(b.x_max - a.x_min).get() as i64
+                i64::from((a.x_max - b.x_min).max(b.x_max - a.x_min).get())
             }
         }
 
@@ -646,7 +646,7 @@ impl TabOrdering for NavigationOrdering {
                 }
                 let is_behind = other.x_max >= origin.x_min && other.x_min <= origin.x_max;
                 if is_behind {
-                    return Some((0, (other.y_min - origin.y_min).get() as i64));
+                    return Some((0, i64::from((other.y_min - origin.y_min).get())));
                 }
                 if other.y_min <= origin.y_max {
                     // Down is the only direction where this rule applies:
@@ -662,7 +662,7 @@ impl TabOrdering for NavigationOrdering {
                 }
                 let is_behind = other.x_max >= origin.x_min && other.x_min <= origin.x_max;
                 if is_behind {
-                    return Some((0, (origin.y_max - other.y_max).get() as i64));
+                    return Some((0, i64::from((origin.y_max - other.y_max).get())));
                 }
             }
             NavigationDirection::Right => {
@@ -671,7 +671,7 @@ impl TabOrdering for NavigationOrdering {
                 }
                 let is_behind = other.y_max >= origin.y_min && other.y_min <= origin.y_max;
                 if is_behind {
-                    return Some((0, (other.x_min - origin.x_min).get() as i64));
+                    return Some((0, i64::from((other.x_min - origin.x_min).get())));
                 }
             }
             NavigationDirection::Left => {
@@ -680,7 +680,7 @@ impl TabOrdering for NavigationOrdering {
                 }
                 let is_behind = other.y_max >= origin.y_min && other.y_min <= origin.y_max;
                 if is_behind {
-                    return Some((0, (origin.x_max - other.x_max).get() as i64));
+                    return Some((0, i64::from((origin.x_max - other.x_max).get())));
                 }
             }
         }

@@ -829,7 +829,7 @@ fn perlin_noise<'gc>(
     let base_x = args.get_f64(activation, 0)?;
     let base_y = args.get_f64(activation, 1)?;
     let num_octaves = args.get_i32(activation, 2)?.max(0) as usize;
-    let seed = args.get_i32(activation, 3)? as i64;
+    let seed = i64::from(args.get_i32(activation, 3)?);
     let stitch = args.get_bool(activation, 4);
     let fractal_noise = args.get_bool(activation, 5);
     let channel_options = if let Some(c) = args.try_get_u8(activation, 6, UndefinedAs::Some)? {

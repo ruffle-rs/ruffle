@@ -64,7 +64,7 @@ impl<'a> PreferencesWriter<'a> {
 
     pub fn set_volume(&mut self, volume: f32) {
         self.0.edit(|values, toml_document| {
-            toml_document["volume"] = value(volume as f64);
+            toml_document["volume"] = value(f64::from(volume));
             values.volume = volume;
         })
     }

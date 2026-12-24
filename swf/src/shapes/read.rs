@@ -258,8 +258,8 @@ impl<'a> Reader<'a> {
             let flags = ShapeRecordFlag::from_bits_truncate(bits.read_ubits_ct::<5>()? as u8);
             if !flags.is_empty() {
                 // StyleChange
-                let num_fill_bits = context.num_fill_bits as u32;
-                let num_line_bits = context.num_line_bits as u32;
+                let num_fill_bits = u32::from(context.num_fill_bits);
+                let num_line_bits = u32::from(context.num_line_bits);
                 let move_to = if flags.contains(ShapeRecordFlag::MOVE_TO) {
                     let num_bits = bits.read_ubits_ct::<5>()?;
                     let move_x = bits.read_sbits_twips(num_bits)?;

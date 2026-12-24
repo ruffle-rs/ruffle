@@ -254,10 +254,10 @@ fn calculate_outliers(difference_data: &[u8], tolerance: u8) -> usize {
         .0
         .iter()
         .map(|colors| {
-            (colors[0] > tolerance) as usize
-                + (colors[1] > tolerance) as usize
-                + (colors[2] > tolerance) as usize
-                + (colors[3] > tolerance) as usize
+            usize::from(colors[0] > tolerance)
+                + usize::from(colors[1] > tolerance)
+                + usize::from(colors[2] > tolerance)
+                + usize::from(colors[3] > tolerance)
         })
         .sum()
 }
@@ -273,7 +273,7 @@ fn calculate_max_difference(difference_data: &[u8]) -> u8 {
 }
 
 fn calc_difference(lhs: u8, rhs: u8) -> u8 {
-    (lhs as i16 - rhs as i16).unsigned_abs() as u8
+    (i16::from(lhs) - i16::from(rhs)).unsigned_abs() as u8
 }
 
 fn write_image<P, Container>(

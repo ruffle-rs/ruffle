@@ -644,7 +644,7 @@ pub fn shape_hit_test(
                     stroke_width = if i > 0 {
                         // Flash renders strokes with a 1px minimum width.
                         if let Some(line_style) = line_styles.get(i as usize - 1) {
-                            let width = line_style.width().get() as f64;
+                            let width = f64::from(line_style.width().get());
                             let scaled_width = 0.5 * width.max(min_width);
                             Some((scaled_width, scaled_width * scaled_width))
                         } else {
@@ -857,12 +857,12 @@ fn hit_test_stroke(
     end: swf::Point<Twips>,
     (stroke_width, stroke_width_sq): (f64, f64),
 ) -> bool {
-    let px = test_point.x.get() as f64;
-    let py = test_point.y.get() as f64;
-    let x0 = begin.x.get() as f64;
-    let y0 = begin.y.get() as f64;
-    let x1 = end.x.get() as f64;
-    let y1 = end.y.get() as f64;
+    let px = f64::from(test_point.x.get());
+    let py = f64::from(test_point.y.get());
+    let x0 = f64::from(begin.x.get());
+    let y0 = f64::from(begin.y.get());
+    let x1 = f64::from(end.x.get());
+    let y1 = f64::from(end.y.get());
 
     // Early exit: out of bounds
     let x_min = x0.min(x1);
@@ -918,14 +918,14 @@ fn hit_test_stroke_curve(
     anchor: swf::Point<Twips>,
     (stroke_width, stroke_width_sq): (f64, f64),
 ) -> bool {
-    let px = test_point.x.get() as f64;
-    let py = test_point.y.get() as f64;
-    let x0 = begin.x.get() as f64;
-    let y0 = begin.y.get() as f64;
-    let x1 = control.x.get() as f64;
-    let y1 = control.y.get() as f64;
-    let x2 = anchor.x.get() as f64;
-    let y2 = anchor.y.get() as f64;
+    let px = f64::from(test_point.x.get());
+    let py = f64::from(test_point.y.get());
+    let x0 = f64::from(begin.x.get());
+    let y0 = f64::from(begin.y.get());
+    let x1 = f64::from(control.x.get());
+    let y1 = f64::from(control.y.get());
+    let x2 = f64::from(anchor.x.get());
+    let y2 = f64::from(anchor.y.get());
 
     // Early exit: out of bounds
     // TODO: Since this involves an expensive cubic, probably wortwhile to calculate the tight bounds for the curve:
@@ -1002,14 +1002,14 @@ fn winding_number_line(
     // An upward segment (-y) decrements the winding number (including the final endpoint).
     // Perp-dot indicates which side of the segment the point is on.
     if ((begin.y)..(end.y)).contains(&test_point.y)
-        && (d1.dx.get() as i64) * (d0.dy.get() as i64)
-            >= (d1.dy.get() as i64) * (d0.dx.get() as i64)
+        && i64::from(d1.dx.get()) * i64::from(d0.dy.get())
+            >= i64::from(d1.dy.get()) * i64::from(d0.dx.get())
     {
         return 1;
     }
     if ((end.y)..(begin.y)).contains(&test_point.y)
-        && (d1.dx.get() as i64) * (d0.dy.get() as i64)
-            <= (d1.dy.get() as i64) * (d0.dx.get() as i64)
+        && i64::from(d1.dx.get()) * i64::from(d0.dy.get())
+            <= i64::from(d1.dy.get()) * i64::from(d0.dx.get())
     {
         return -1;
     }
@@ -1052,12 +1052,12 @@ fn winding_number_curve(
         return 0;
     }
 
-    let x0 = d0.dx.get() as f64;
-    let y0 = d0.dy.get() as f64;
-    let x1 = d1.dx.get() as f64;
-    let y1 = d1.dy.get() as f64;
-    let x2 = d2.dx.get() as f64;
-    let y2 = d2.dy.get() as f64;
+    let x0 = f64::from(d0.dx.get());
+    let y0 = f64::from(d0.dy.get());
+    let x1 = f64::from(d1.dx.get());
+    let y1 = f64::from(d1.dy.get());
+    let x2 = f64::from(d2.dx.get());
+    let y2 = f64::from(d2.dy.get());
 
     let a = y0 - 2.0 * y1 + y2;
     let b = 2.0 * (y1 - y0);

@@ -186,10 +186,10 @@ pub fn parse_int_internal<'gc>(
         let has_sign = parse_sign(string).is_some();
 
         let off = if has_sign { 1 } else { 0 };
-        let zero = string.get(off) == Some(b'0' as u16);
+        let zero = string.get(off) == Some(u16::from(b'0'));
         let hex = if zero {
             let hex = string.get(off + 1);
-            hex == Some(b'x' as u16) || hex == Some(b'X' as u16)
+            hex == Some(u16::from(b'x')) || hex == Some(u16::from(b'X'))
         } else {
             false
         };
@@ -217,7 +217,7 @@ pub fn parse_int_internal<'gc>(
             && radix.is_none()
             && string[1..]
                 .iter()
-                .all(|c| c >= b'0' as u16 && c <= b'7' as u16)
+                .all(|c| c >= u16::from(b'0') && c <= u16::from(b'7'))
         {
             // ECMA-262 violation: auto-detect octal numbers ("0", "+0" or "-0" prefixes).
             // An auto-detected octal number cannot contain leading spaces or extra trailing characters.
@@ -244,7 +244,7 @@ pub fn parse_int_internal<'gc>(
             .ok()
             .and_then(|c| (c as char).to_digit(radix));
         if let Some(digit) = digit {
-            result = result * radix as f64 + digit as f64;
+            result = result * f64::from(radix) + f64::from(digit);
             empty = false;
         } else {
             break;

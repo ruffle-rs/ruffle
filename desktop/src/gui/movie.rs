@@ -15,8 +15,8 @@ pub struct MovieViewRenderer {
 
 fn get_vertices(has_menu: bool, height: u32, scale_factor: f64) -> [[f32; 4]; 6] {
     let top = if has_menu {
-        let menu_height = MENU_HEIGHT as f64 * scale_factor;
-        1.0 - ((menu_height / height as f64) * 2.0) as f32
+        let menu_height = f64::from(MENU_HEIGHT) * scale_factor;
+        1.0 - ((menu_height / f64::from(height)) * 2.0) as f32
     } else {
         1.0
     };

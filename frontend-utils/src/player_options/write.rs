@@ -170,7 +170,7 @@ impl<'a> PlayerOptionsWriter<'a> {
     pub fn set_player_version(&mut self, player_version: Option<u8>) {
         self.0.edit(|options, toml_document| {
             if let Some(player_version) = player_version {
-                toml_document["version"] = value(player_version as i64);
+                toml_document["version"] = value(i64::from(player_version));
             } else {
                 toml_document.remove("version");
             }

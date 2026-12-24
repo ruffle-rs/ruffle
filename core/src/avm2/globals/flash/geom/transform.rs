@@ -324,7 +324,7 @@ pub fn set_matrix_3d<'gc>(
     };
 
     display_object.set_matrix(matrix);
-    display_object.set_z(tz as f64);
+    display_object.set_z(f64::from(tz));
     display_object.base().set_has_matrix3d_stub(has_matrix3d);
 
     Ok(Value::Undefined)

@@ -113,7 +113,7 @@ impl<'gc> SocketObject<'gc> {
     }
 
     pub fn write_boolean(self, val: bool) {
-        self.write_bytes(&[val as u8; 1])
+        self.write_bytes(&[u8::from(val); 1])
     }
 
     /// Same as `read_bytes`, but:

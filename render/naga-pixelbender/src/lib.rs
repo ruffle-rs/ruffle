@@ -664,8 +664,8 @@ impl ShaderBuilder<'_> {
         }
 
         (
-            num_vec4fs.max(1) as u64 * std::mem::size_of::<[f32; 4]>() as u64,
-            num_vec4is.max(1) as u64 * std::mem::size_of::<[i32; 4]>() as u64,
+            u64::from(num_vec4fs.max(1)) * std::mem::size_of::<[f32; 4]>() as u64,
+            u64::from(num_vec4is.max(1)) * std::mem::size_of::<[i32; 4]>() as u64,
         )
     }
 

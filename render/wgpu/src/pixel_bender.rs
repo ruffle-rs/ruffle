@@ -163,7 +163,7 @@ impl PixelBenderWgpuShader {
 
         for param in &shader.params {
             if let PixelBenderParam::Texture { index, .. } = param {
-                let binding = naga_pixelbender::TEXTURE_START_BIND_INDEX + *index as u32;
+                let binding = naga_pixelbender::TEXTURE_START_BIND_INDEX + u32::from(*index);
                 layout_entries.push(wgpu::BindGroupLayoutEntry {
                     binding,
                     visibility: wgpu::ShaderStages::FRAGMENT,
@@ -539,19 +539,22 @@ pub(super) fn run_pixelbender_shader_impl(
                         FloatOrInt::Float(smallvec_inline![[f1, f2, f3, f4]])
                     }
                     &mut PixelBenderType::TInt(i1) | &mut PixelBenderType::TBool(i1) => {
-                        FloatOrInt::Int([i1 as i32, 0, 0, 0])
+                        FloatOrInt::Int([i32::from(i1), 0, 0, 0])
                     }
                     &mut PixelBenderType::TInt2(i1, i2) | &mut PixelBenderType::TBool2(i1, i2) => {
-                        FloatOrInt::Int([i1 as i32, i2 as i32, 0, 0])
+                        FloatOrInt::Int([i32::from(i1), i32::from(i2), 0, 0])
                     }
                     &mut PixelBenderType::TInt3(i1, i2, i3)
                     | &mut PixelBenderType::TBool3(i1, i2, i3) => {
-                        FloatOrInt::Int([i1 as i32, i2 as i32, i3 as i32, 0])
+                        FloatOrInt::Int([i32::from(i1), i32::from(i2), i32::from(i3), 0])
                     }
                     &mut PixelBenderType::TInt4(i1, i2, i3, i4)
-                    | &mut PixelBenderType::TBool4(i1, i2, i3, i4) => {
-                        FloatOrInt::Int([i1 as i32, i2 as i32, i3 as i32, i4 as i32])
-                    }
+                    | &mut PixelBenderType::TBool4(i1, i2, i3, i4) => FloatOrInt::Int([
+                        i32::from(i1),
+                        i32::from(i2),
+                        i32::from(i3),
+                        i32::from(i4),
+                    ]),
                     // We treat the input as being in column-major order. Despite what the Flash docs claim,
                     // this seems to be what Flash Player does.
                     &mut PixelBenderType::TFloat2x2(arr) => {
@@ -615,7 +618,7 @@ pub(super) fn run_pixelbender_shader_impl(
                     first_image = Some(wgpu_texture);
                 }
 
-                let binding = naga_pixelbender::TEXTURE_START_BIND_INDEX + *index as u32;
+                let binding = naga_pixelbender::TEXTURE_START_BIND_INDEX + u32::from(*index);
                 bind_group_entries.push(BindGroupEntry {
                     binding,
                     resource: BindingResource::TextureView(&texture_views[index]),

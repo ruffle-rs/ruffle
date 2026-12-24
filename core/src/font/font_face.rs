@@ -104,10 +104,10 @@ impl FontFace {
         // We validate that the font is good here, so we can just `.expect()` it later
         let face = ttf_parser::Face::parse(&data, font_index)?;
 
-        let ascender = face.ascender() as i32;
-        let descender = -face.descender() as i32;
+        let ascender = i32::from(face.ascender());
+        let descender = i32::from(-face.descender());
         let leading = face.line_gap();
-        let scale = face.units_per_em() as f32;
+        let scale = f32::from(face.units_per_em());
         let glyphs = vec![OnceCell::new(); face.number_of_glyphs() as usize];
 
         // [NA] TODO: This is technically correct for just Kerning, but in practice kerning comes in many forms.
@@ -165,11 +165,11 @@ impl FontFace {
                     {
                         let advance = face.glyph_hor_advance(glyph_id).map_or_else(
                             || drawing.self_bounds(true).width(),
-                            |a| Twips::new(a as i32),
+                            |a| Twips::new(i32::from(a)),
                         );
                         Some(Glyph::from_drawing(character, advance, drawing))
                     } else {
-                        let advance = Twips::new(face.glyph_hor_advance(glyph_id)? as i32);
+                        let advance = Twips::new(i32::from(face.glyph_hor_advance(glyph_id)?));
                         // If we have advance, then this is either an image, SVG or simply missing (ie whitespace)
                         Some(Glyph::whitespace(character, advance))
                     }
@@ -195,7 +195,7 @@ impl FontFace {
                 if subtable.horizontal
                     && let Some(value) = subtable.glyphs_kerning(left_glyph, right_glyph)
                 {
-                    return Twips::new(value as i32);
+                    return Twips::new(i32::from(value));
                 }
             }
         }

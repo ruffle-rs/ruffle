@@ -100,7 +100,7 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
             // - word: "  ", trimmed_word: " ",
             // - word: " b ", trimmed_word: " b",
 
-            if word.get(word.len() - 1) == Some(b' ' as u16) {
+            if word.get(word.len() - 1) == Some(u16::from(b' ')) {
                 &word[..word.len() - 1]
             } else {
                 word

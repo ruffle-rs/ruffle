@@ -2018,11 +2018,11 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 if let Some(res) = n1.checked_add(n2) {
                     res.into()
                 } else {
-                    ((n1 as i64 + n2 as i64) as f64).into()
+                    ((i64::from(n1) + i64::from(n2)) as f64).into()
                 }
             }
-            (Value::Integer(n1), Value::Number(n2)) => (n1 as f64 + n2).into(),
-            (Value::Number(n1), Value::Integer(n2)) => (n1 + n2 as f64).into(),
+            (Value::Integer(n1), Value::Number(n2)) => (f64::from(n1) + n2).into(),
+            (Value::Number(n1), Value::Integer(n2)) => (n1 + f64::from(n2)).into(),
             (Value::Number(n1), Value::Number(n2)) => (n1 + n2).into(),
             (Value::String(s), value2) => Value::String(AvmString::concat(
                 self.gc(),
@@ -2284,11 +2284,11 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 if let Some(res) = n1.checked_sub(n2) {
                     res.into()
                 } else {
-                    ((n1 as i64 - n2 as i64) as f64).into()
+                    ((i64::from(n1) - i64::from(n2)) as f64).into()
                 }
             }
-            (Value::Integer(n1), Value::Number(n2)) => (n1 as f64 - n2).into(),
-            (Value::Number(n1), Value::Integer(n2)) => (n1 - n2 as f64).into(),
+            (Value::Integer(n1), Value::Number(n2)) => (f64::from(n1) - n2).into(),
+            (Value::Number(n1), Value::Integer(n2)) => (n1 - f64::from(n2)).into(),
             (Value::Number(n1), Value::Number(n2)) => (n1 - n2).into(),
             _ => {
                 let value2 = value2.coerce_to_number(self)?;
@@ -2961,7 +2961,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     fn op_sxi8(&mut self) -> Result<(), Error<'gc>> {
         let val = self.pop_stack().coerce_to_i32(self)?;
 
-        let val = (val.wrapping_shl(23).wrapping_shr(23) & 0xFF) as i8 as i32;
+        let val = i32::from((val.wrapping_shl(23).wrapping_shr(23) & 0xFF) as i8);
 
         self.push_stack(Value::Integer(val));
 
@@ -2972,7 +2972,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     fn op_sxi16(&mut self) -> Result<(), Error<'gc>> {
         let val = self.pop_stack().coerce_to_i32(self)?;
 
-        let val = (val.wrapping_shl(15).wrapping_shr(15) & 0xFFFF) as i16 as i32;
+        let val = i32::from((val.wrapping_shl(15).wrapping_shr(15) & 0xFFFF) as i16);
 
         self.push_stack(Value::Integer(val));
 

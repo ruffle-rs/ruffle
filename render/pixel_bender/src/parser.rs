@@ -438,7 +438,7 @@ fn read_reg(val: u16, channels: Vec<PixelBenderRegChannel>) -> PixelBenderReg {
 
     PixelBenderReg {
         // Mask off the 0x8000 bit
-        index: (val & 0x7FFF) as u32,
+        index: u32::from(val & 0x7FFF),
         channels,
         kind,
     }
@@ -490,7 +490,7 @@ fn read_op<R: Read>(
                 PixelBenderTypeOpcode::TFloat2x2 => {
                     assert_eq!(mask, 2);
                     PixelBenderReg {
-                        index: reg as u32,
+                        index: u32::from(reg),
                         channels: vec![PixelBenderRegChannel::M2x2],
                         kind: PixelBenderRegKind::Float,
                     }
@@ -498,7 +498,7 @@ fn read_op<R: Read>(
                 PixelBenderTypeOpcode::TFloat3x3 => {
                     assert_eq!(mask, 3);
                     PixelBenderReg {
-                        index: reg as u32,
+                        index: u32::from(reg),
                         channels: vec![PixelBenderRegChannel::M3x3],
                         kind: PixelBenderRegKind::Float,
                     }
@@ -506,7 +506,7 @@ fn read_op<R: Read>(
                 PixelBenderTypeOpcode::TFloat4x4 => {
                     assert_eq!(mask, 4);
                     PixelBenderReg {
-                        index: reg as u32,
+                        index: u32::from(reg),
                         channels: vec![PixelBenderRegChannel::M4x4],
                         kind: PixelBenderRegKind::Float,
                     }

@@ -145,7 +145,7 @@ impl PooledBuffer {
         let view = texture.create_view(&wgpu::TextureViewDescriptor::default());
         let buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: None,
-            size: (target.padded_bytes_per_row * target.height * 4) as wgpu::BufferAddress,
+            size: wgpu::BufferAddress::from(target.padded_bytes_per_row * target.height * 4),
             usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
             mapped_at_creation: false,
         });

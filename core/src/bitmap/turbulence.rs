@@ -119,16 +119,16 @@ impl Turbulence {
         vec: (f64, f64),
         stitch_info: Option<StitchInfo>,
     ) -> f64 {
-        let t = vec.0 + PERLIN_N as f64;
+        let t = vec.0 + f64::from(PERLIN_N);
         let mut bx0 = t as i32;
         let mut bx1 = bx0 + 1;
-        let rx0 = t - (t as i32) as f64;
+        let rx0 = t - f64::from(t as i32);
         let rx1 = rx0 - 1.0;
 
-        let t = vec.1 + PERLIN_N as f64;
+        let t = vec.1 + f64::from(PERLIN_N);
         let mut by0 = t as i32;
         let mut by1 = by0 + 1;
-        let ry0 = t - (t as i32) as f64;
+        let ry0 = t - f64::from(t as i32);
         let ry1 = ry0 - 1.0;
 
         // If stitching, adjust lattice points accordingly.

@@ -53,7 +53,7 @@ pub fn serialize_value<'gc>(
         Value::Number(f) => AmfValue::Number(f),
         // Integers are unsupported in AMF0, and must be converted to Number regardless of whether
         // it can be represented as an integer.
-        Value::Integer(i) if amf_version == AMFVersion::AMF0 => AmfValue::Number(i as f64),
+        Value::Integer(i) if amf_version == AMFVersion::AMF0 => AmfValue::Number(f64::from(i)),
         Value::Integer(i) => AmfValue::Integer(i),
         Value::String(s) => AmfValue::String(s.to_string()),
         Value::Object(o) => {

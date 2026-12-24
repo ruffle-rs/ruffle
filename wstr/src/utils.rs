@@ -183,12 +183,12 @@ impl Iterator for DecodeAvmUtf8<'_> {
         self.index += 1;
 
         if ones <= 1 {
-            return Some(first as u32);
+            return Some(u32::from(first));
         }
 
         let mb_count = core::cmp::min(ones - 1, 3);
         let bm = u8::MAX.checked_shr(ones).unwrap_or(0);
-        let mut ch = (bm & first) as u32;
+        let mut ch = u32::from(bm & first);
         match self
             .src
             .get(self.index..)
@@ -198,20 +198,20 @@ impl Iterator for DecodeAvmUtf8<'_> {
                 for b in mb.iter() {
                     // continuation bytes should start with a single leading 1
                     if b.leading_ones() != 1 {
-                        return Some(first as u32);
+                        return Some(u32::from(first));
                     }
                     ch <<= 6;
-                    ch |= (*b & (u8::MAX >> 2)) as u32;
+                    ch |= u32::from(*b & (u8::MAX >> 2));
                 }
                 if ch < 0x80 {
-                    Some(first as u32)
+                    Some(u32::from(first))
                 } else {
                     self.index += mb_count as usize;
                     debug_assert!(ch <= 0x10FFFF);
                     Some(ch)
                 }
             }
-            None => Some(first as u32),
+            None => Some(u32::from(first)),
         }
     }
 }

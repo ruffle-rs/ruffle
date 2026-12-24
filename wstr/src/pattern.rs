@@ -88,7 +88,7 @@ impl<'a> Pattern<'a> for u16 {
     type Searcher = Either<PredSearcher<'a, u8, u8>, PredSearcher<'a, u16, u16>>;
 
     fn into_searcher(self, haystack: &'a WStr) -> Self::Searcher {
-        let is_latin1 = self <= u8::MAX as u16;
+        let is_latin1 = self <= u16::from(u8::MAX);
         match haystack.units() {
             Units::Bytes(h) => Either::Left(PredSearcher::new(is_latin1, h, self as u8)),
             Units::Wide(h) => Either::Right(PredSearcher::new(true, h, self)),
@@ -114,8 +114,8 @@ impl<'a> Pattern<'a> for &'a [u16] {
         Either<PredSearcher<'a, u8, AnyOf<'a, u16>>, PredSearcher<'a, u16, AnyOf<'a, u16>>>;
 
     fn into_searcher(self, haystack: &'a WStr) -> Self::Searcher {
-        let can_match =
-            !self.is_empty() && (haystack.is_wide() || self.iter().any(|c| *c <= u8::MAX as u16));
+        let can_match = !self.is_empty()
+            && (haystack.is_wide() || self.iter().any(|c| *c <= u16::from(u8::MAX)));
         match haystack.units() {
             Units::Bytes(h) => Either::Left(PredSearcher::new(can_match, h, AnyOf(self))),
             Units::Wide(h) => Either::Right(PredSearcher::new(can_match, h, AnyOf(self))),
@@ -142,7 +142,8 @@ impl<'a, const N: usize> Pattern<'a> for [u16; N] {
         Either<PredSearcher<'a, u8, AnyOfArray<u16, N>>, PredSearcher<'a, u16, AnyOfArray<u16, N>>>;
 
     fn into_searcher(self, haystack: &'a WStr) -> Self::Searcher {
-        let can_match = N != 0 && (haystack.is_wide() || self.iter().any(|c| *c <= u8::MAX as u16));
+        let can_match =
+            N != 0 && (haystack.is_wide() || self.iter().any(|c| *c <= u16::from(u8::MAX)));
 
         match haystack.units() {
             Units::Bytes(h) => Either::Left(PredSearcher::new(can_match, h, AnyOfArray(self))),

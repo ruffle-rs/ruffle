@@ -22,7 +22,7 @@ fn get_width<'gc>(activation: &mut Activation<'_, 'gc>, this: Object<'gc>) -> f6
         // Stage's PerspectiveProjection
         Some(dobj) if dobj.as_stage().is_some() => 500.0,
         // Associated with other DO.
-        Some(_dobj) => activation.context.stage.stage_size().0 as f64,
+        Some(_dobj) => f64::from(activation.context.stage.stage_size().0),
     }
 }
 

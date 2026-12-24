@@ -625,23 +625,23 @@ impl PixelRegion {
     ) {
         // Use i64, so that the points and the size can be any i32 without
         // overflowing.
-        let self_point = (self_point.0 as i64, self_point.1 as i64);
-        let other_point = (other_point.0 as i64, other_point.1 as i64);
-        let size = (size.0 as i64, size.1 as i64);
+        let self_point = (i64::from(self_point.0), i64::from(self_point.1));
+        let other_point = (i64::from(other_point.0), i64::from(other_point.1));
+        let size = (i64::from(size.0), i64::from(size.1));
 
         // Translate both regions to same coordinate system.
 
         let r1 = (
-            self.x_min as i64,
-            self.y_min as i64,
-            self.x_max as i64,
-            self.y_max as i64,
+            i64::from(self.x_min),
+            i64::from(self.y_min),
+            i64::from(self.x_max),
+            i64::from(self.y_max),
         );
         let r2 = (
-            other.x_min as i64,
-            other.y_min as i64,
-            other.x_max as i64,
-            other.y_max as i64,
+            i64::from(other.x_min),
+            i64::from(other.y_min),
+            i64::from(other.x_max),
+            i64::from(other.y_max),
         );
 
         let r1_trans = translate_region(r1, (-self_point.0, -self_point.1));

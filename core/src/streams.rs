@@ -543,7 +543,7 @@ impl<'gc> NetStream<'gc> {
                         .expect("valid backseek position");
                 }
 
-                let stream_time = tag.timestamp as f64;
+                let stream_time = f64::from(tag.timestamp);
                 source.stream_time.set(stream_time);
 
                 if skipping_back && stream_time > offset || !skipping_back && stream_time < offset {
@@ -1237,7 +1237,7 @@ impl<'gc> NetStream<'gc> {
                     }
                 };
 
-                is_lookahead_tag = tag.timestamp as f64 >= max_time; //FLV timestamps are also ms
+                is_lookahead_tag = f64::from(tag.timestamp) >= max_time; //FLV timestamps are also ms
                 if is_lookahead_tag && max_lookahead_audio_tags == 0 {
                     break;
                 }

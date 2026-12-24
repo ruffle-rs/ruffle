@@ -19,7 +19,7 @@ impl Iterator for Iter<'_> {
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         match &mut self.inner {
-            Units::Bytes(it) => it.next().map(|c| *c as u16),
+            Units::Bytes(it) => it.next().map(|c| u16::from(*c)),
             Units::Wide(it) => it.next().copied(),
         }
     }
@@ -38,7 +38,7 @@ impl DoubleEndedIterator for Iter<'_> {
     #[inline]
     fn next_back(&mut self) -> Option<Self::Item> {
         match &mut self.inner {
-            Units::Bytes(it) => it.next_back().map(|c| *c as u16),
+            Units::Bytes(it) => it.next_back().map(|c| u16::from(*c)),
             Units::Wide(it) => it.next_back().copied(),
         }
     }
@@ -127,7 +127,7 @@ pub fn str_eq(left: &WStr, right: &WStr) -> bool {
         return false;
     }
 
-    core::iter::zip(bytes.iter(), wide.iter()).all(|(&b, &w)| b as u16 == w)
+    core::iter::zip(bytes.iter(), wide.iter()).all(|(&b, &w)| u16::from(b) == w)
 }
 
 pub fn str_eq_ignore_case(left: &WStr, right: &WStr) -> bool {
@@ -144,7 +144,7 @@ pub fn str_cmp(left: &WStr, right: &WStr) -> core::cmp::Ordering {
         (Units::Wide(a), Units::Bytes(b)) => (b, a, true),
     };
 
-    let bytes = bytes.iter().map(|c| *c as u16);
+    let bytes = bytes.iter().map(|c| u16::from(*c));
     let wide = wide.iter().copied();
     let cmp = bytes.cmp(wide);
     if rev { cmp.reverse() } else { cmp }
@@ -281,7 +281,7 @@ pub fn str_join<E: Borrow<WStr>>(elems: &[E], sep: &WStr) -> WString {
         WString::from_buf(buf)
     } else {
         let buf = join_inner(len, elems, sep, |buf: &mut Vec<u16>, e| match e.units() {
-            Units::Bytes(us) => buf.extend(us.iter().map(|c| *c as u16)),
+            Units::Bytes(us) => buf.extend(us.iter().map(|c| u16::from(*c))),
             Units::Wide(us) => buf.extend_from_slice(us),
         });
         WString::from_buf(buf)

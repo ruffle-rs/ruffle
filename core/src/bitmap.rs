@@ -41,7 +41,10 @@ pub fn is_size_valid(swf_version: u8, width: u32, height: u32) -> bool {
     } else {
         // These limits are undocumented, but seem to be reliable.
         // TODO: Do they vary across different machines?
-        if width > 0x6666666 || height > 0x6666666 || width as u64 * height as u64 >= 0x20000000 {
+        if width > 0x6666666
+            || height > 0x6666666
+            || u64::from(width) * u64::from(height) >= 0x20000000
+        {
             return false;
         }
     }

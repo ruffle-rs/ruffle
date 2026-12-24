@@ -511,7 +511,7 @@ pub fn get_position<'gc>(
 
     Ok(vector3d_to_object(
         activation,
-        [mr[12] as f64, mr[13] as f64, mr[14] as f64, 0.0],
+        [f64::from(mr[12]), f64::from(mr[13]), f64::from(mr[14]), 0.0],
     ))
 }
 
@@ -570,7 +570,7 @@ pub fn delta_transform_vector<'gc>(
             mr[2] * x + mr[6] * y + mr[10] * z,
             mr[3] * x + mr[7] * y + mr[11] * z,
         ]
-        .map(|f| f as f64),
+        .map(f64::from),
     ))
 }
 
@@ -597,7 +597,7 @@ pub fn transform_vector<'gc>(
             mr[2] * x + mr[6] * y + mr[10] * z + mr[14],
             mr[3] * x + mr[7] * y + mr[11] * z + mr[15],
         ]
-        .map(|f| f as f64),
+        .map(f64::from),
     ))
 }
 
@@ -628,7 +628,7 @@ pub fn transform_vectors<'gc>(
 
     // transformVectors(), in contrast to transformVector() or
     // deltaTransformVector(), uses 64-bit operations with higher precision.
-    let mr = this.matrix_ref().raw_data.map(|f| f as f64);
+    let mr = this.matrix_ref().raw_data.map(f64::from);
 
     // 'vin' and 'vout' may be the same object, so borrows of their storage
     // are scoped to a single access, never held across a read and a write.
@@ -801,7 +801,7 @@ pub fn decompose<'gc>(
         return Err(make_error_2187(activation, orientation));
     };
 
-    let mut mr = this.matrix_ref().raw_data.map(|f| f as f64);
+    let mut mr = this.matrix_ref().raw_data.map(f64::from);
 
     let translation = [mr[12], mr[13], mr[14], 0.0];
 

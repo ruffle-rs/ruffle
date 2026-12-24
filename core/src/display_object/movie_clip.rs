@@ -1226,7 +1226,7 @@ impl<'gc> MovieClip<'gc> {
             let uncompressed_movie_size = movie.data().len();
             let uncompressed_clip_size = self.tag_stream_len() as u32;
 
-            (uncompressed_clip_size as f64 * compressed_movie_size as f64
+            (f64::from(uncompressed_clip_size) * compressed_movie_size as f64
                 / uncompressed_movie_size as f64)
                 .floor() as u32
         }
@@ -1238,8 +1238,8 @@ impl<'gc> MovieClip<'gc> {
     /// run through `progress`, we instead emulate this property by scaling the
     /// loaded bytes by the compression ratio of the SWF.
     pub fn compressed_loaded_bytes(self) -> u32 {
-        (self.loaded_bytes() as f64 * self.compressed_total_bytes() as f64
-            / self.total_bytes() as f64) as u32
+        (f64::from(self.loaded_bytes()) * f64::from(self.compressed_total_bytes())
+            / f64::from(self.total_bytes())) as u32
     }
 
     pub fn avm2_class(self) -> Option<Avm2ClassObject<'gc>> {
@@ -1835,7 +1835,7 @@ impl<'gc> MovieClip<'gc> {
                 };
                 let mut queued_tags = self.0.queued_tags.borrow_mut();
                 let bucket = queued_tags
-                    .entry(params.place_object.depth as Depth)
+                    .entry(Depth::from(params.place_object.depth))
                     .or_insert_with(|| QueuedTagList::None);
 
                 bucket.queue_add(new_tag);
@@ -1974,7 +1974,7 @@ impl<'gc> MovieClip<'gc> {
         };
 
         let clip_depth_equals = match new_params.clip_depth {
-            Some(clip_depth) => old_object.clip_depth() == clip_depth as Depth,
+            Some(clip_depth) => old_object.clip_depth() == Depth::from(clip_depth),
             None => true,
         };
 
@@ -3377,7 +3377,7 @@ impl<'gc> MovieClipData<'gc> {
     }
 
     fn frames_loaded(&self) -> i32 {
-        (self.shared.get().preload_progress.cur_preload_frame.get()) as i32 - 1
+        i32::from(self.shared.get().preload_progress.cur_preload_frame.get()) - 1
     }
 
     fn playing(&self) -> bool {
@@ -4435,7 +4435,7 @@ impl<'gc, 'a> MovieClip<'gc> {
         };
         let mut queued_tags = self.0.queued_tags.borrow_mut();
         let bucket = queued_tags
-            .entry(place_object.depth as Depth)
+            .entry(Depth::from(place_object.depth))
             .or_insert_with(|| QueuedTagList::None);
 
         bucket.queue_add(new_tag);
@@ -4515,7 +4515,7 @@ impl<'gc, 'a> MovieClip<'gc> {
         };
         let mut queued_tags = self.0.queued_tags.borrow_mut();
         let bucket = queued_tags
-            .entry(remove_object.depth as Depth)
+            .entry(Depth::from(remove_object.depth))
             .or_insert_with(|| QueuedTagList::None);
 
         bucket.queue_remove(new_tag);

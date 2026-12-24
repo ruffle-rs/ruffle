@@ -148,7 +148,7 @@ impl From<u32> for Value<'_> {
         if let Some(value) = value.to_i32() {
             Value::Integer(value)
         } else {
-            Value::Number(value as f64)
+            Value::Number(f64::from(value))
         }
     }
 }
@@ -382,7 +382,7 @@ pub fn string_to_f64(mut s: &WStr, swf_version: u8, strict: bool) -> Option<f64>
 
                 result *= 10;
                 result += i64::from(digit);
-            } else if c == b'.' as u16 {
+            } else if c == u16::from(b'.') {
                 decimal_digits = 0;
             } else {
                 break;
@@ -408,8 +408,8 @@ pub fn string_to_f64(mut s: &WStr, swf_version: u8, strict: bool) -> Option<f64>
                 }
 
                 result *= 10.0;
-                result += digit as f64;
-            } else if c == b'.' as u16 {
+                result += f64::from(digit);
+            } else if c == u16::from(b'.') {
                 decimal_digits = 0;
             } else {
                 break;
@@ -538,7 +538,7 @@ pub fn abc_default_value<'gc>(
 /// `None` if there is no such `i32` value.
 fn try_promote_f64(value: f64) -> Option<i32> {
     let i = value as i32;
-    if value.to_bits() == (i as f64).to_bits() {
+    if value.to_bits() == f64::from(i).to_bits() {
         Some(i)
     } else {
         None
@@ -584,7 +584,7 @@ impl<'gc> Value<'gc> {
             }
             Value::Integer(i) => {
                 if !fits_in_value_integer_i32(i) {
-                    Value::Number(i as f64)
+                    Value::Number(f64::from(i))
                 } else {
                     self
                 }
@@ -610,7 +610,7 @@ impl<'gc> Value<'gc> {
     pub fn try_as_f64(&self) -> Option<f64> {
         Some(match self {
             Value::Number(num) => *num,
-            Value::Integer(num) => *num as f64,
+            Value::Integer(num) => f64::from(*num),
             _ => return None,
         })
     }
@@ -778,7 +778,7 @@ impl<'gc> Value<'gc> {
 
         match self {
             Value::Number(n) => Ok(*n),
-            Value::Integer(i) => Ok(*i as f64),
+            Value::Integer(i) => Ok(f64::from(*i)),
             _ => {
                 // Fall back to slow path
                 coerce_to_number_slow(self, activation)
@@ -808,7 +808,7 @@ impl<'gc> Value<'gc> {
             Ok(match value {
                 Value::Integer(_) => unreachable!("Handled by fast path"),
                 Value::Number(n) => f64_to_wrapping_u32(*n),
-                Value::Bool(b) => *b as u32,
+                Value::Bool(b) => u32::from(*b),
                 Value::Undefined | Value::Null => 0,
                 Value::String(_) | Value::Object(_) => {
                     f64_to_wrapping_u32(value.coerce_to_number(activation)?)
@@ -847,7 +847,7 @@ impl<'gc> Value<'gc> {
             Ok(match value {
                 Value::Integer(_) => unreachable!("Handled by fast path"),
                 Value::Number(n) => f64_to_wrapping_i32(*n),
-                Value::Bool(b) => *b as i32,
+                Value::Bool(b) => i32::from(*b),
                 Value::Undefined | Value::Null => 0,
                 Value::String(_) | Value::Object(_) => {
                     f64_to_wrapping_i32(value.coerce_to_number(activation)?)
@@ -1585,7 +1585,7 @@ impl<'gc> Value<'gc> {
     /// of precision.
     pub fn is_u32(&self) -> bool {
         match self {
-            Value::Number(n) => *n == (*n as u32 as f64),
+            Value::Number(n) => *n == f64::from(*n as u32),
             Value::Integer(i) => *i >= 0,
             _ => false,
         }
@@ -1595,7 +1595,7 @@ impl<'gc> Value<'gc> {
     /// loss of precision.
     pub fn is_i32(&self) -> bool {
         match self {
-            Value::Number(n) => *n == (*n as i32 as f64),
+            Value::Number(n) => *n == f64::from(*n as i32),
             Value::Integer(_) => true,
             _ => false,
         }
@@ -1750,8 +1750,8 @@ impl<'gc> Value<'gc> {
             (Value::Null, Value::Null) => true,
             (Value::Bool(a), Value::Bool(b)) => a == b,
             (Value::Number(a), Value::Number(b)) => a == b,
-            (Value::Number(a), Value::Integer(b)) => *a == *b as f64,
-            (Value::Integer(a), Value::Number(b)) => *a as f64 == *b,
+            (Value::Number(a), Value::Integer(b)) => *a == f64::from(*b),
+            (Value::Integer(a), Value::Number(b)) => f64::from(*a) == *b,
             (Value::Integer(a), Value::Integer(b)) => a == b,
             (Value::String(a), Value::String(b)) => a == b,
             (Value::Object(a), Value::Object(b)) => {
@@ -1916,14 +1916,14 @@ impl<'gc> Value<'gc> {
                     return Ok(None);
                 }
 
-                Ok(Some((*a as f64) < *b))
+                Ok(Some(f64::from(*a) < *b))
             }
             (Value::Number(a), Value::Integer(b)) => {
                 if a.is_nan() {
                     return Ok(None);
                 }
 
-                Ok(Some(*a < *b as f64))
+                Ok(Some(*a < f64::from(*b)))
             }
             (Value::Number(a), Value::Number(b)) => {
                 if a.is_nan() || b.is_nan() {
@@ -1979,7 +1979,7 @@ impl Hash for ValueKey<'_> {
             }
             Value::Bool(b) => {
                 state.write_u8(2);
-                state.write_u8(b as u8);
+                state.write_u8(u8::from(b));
             }
             Value::Number(n) => {
                 state.write_u8(3);

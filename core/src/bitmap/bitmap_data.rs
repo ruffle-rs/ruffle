@@ -29,12 +29,12 @@ impl LehmerRng {
     /// Generate the next value in the sequence via the following formula
     /// X_(k+1) = a * X_k mod m
     pub fn random(&mut self) -> u32 {
-        self.x = ((self.x as u64).overflowing_mul(16_807).0 % 2_147_483_647) as u32;
+        self.x = (u64::from(self.x).overflowing_mul(16_807).0 % 2_147_483_647) as u32;
         self.x
     }
 
     pub fn random_range(&mut self, rng: Range<u8>) -> u8 {
-        rng.start + (self.random() % ((rng.end - rng.start) as u32 + 1)) as u8
+        rng.start + (self.random() % (u32::from(rng.end - rng.start) + 1)) as u8
     }
 }
 
@@ -100,10 +100,10 @@ impl Color {
 
         let old_alpha = if transparency { self.alpha() } else { 255 };
 
-        let a = old_alpha as u32;
-        let r = ((self.red() as u32 * a + 127) / 255) as u8;
-        let g = ((self.green() as u32 * a + 127) / 255) as u8;
-        let b = ((self.blue() as u32 * a + 127) / 255) as u8;
+        let a = u32::from(old_alpha);
+        let r = ((u32::from(self.red()) * a + 127) / 255) as u8;
+        let g = ((u32::from(self.green()) * a + 127) / 255) as u8;
+        let b = ((u32::from(self.blue()) * a + 127) / 255) as u8;
 
         Self::rgba(r, g, b, old_alpha)
     }
@@ -142,7 +142,7 @@ impl Color {
         ];
 
         let alpha_factor = FLASH_PREMUL_FACTOR[self.alpha() as usize];
-        let unmultiply = |c| ((c as u32 * alpha_factor + 0x8000) >> 16) as u8;
+        let unmultiply = |c| ((u32::from(c) * alpha_factor + 0x8000) >> 16) as u8;
 
         let r = unmultiply(self.red());
         let g = unmultiply(self.green());
@@ -164,11 +164,11 @@ impl Color {
     pub fn blend_over(&self, source: &Self) -> Self {
         // The following formula was verified against Flash Player output across
         // the full 0..255 alpha range.
-        let inv_sa = 256 - source.alpha() as u16;
-        let r = source.red() + ((self.red() as u16 * inv_sa) >> 8) as u8;
-        let g = source.green() + ((self.green() as u16 * inv_sa) >> 8) as u8;
-        let b = source.blue() + ((self.blue() as u16 * inv_sa) >> 8) as u8;
-        let a = source.alpha() + ((self.alpha() as u16 * inv_sa) >> 8) as u8;
+        let inv_sa = 256 - u16::from(source.alpha());
+        let r = source.red() + ((u16::from(self.red()) * inv_sa) >> 8) as u8;
+        let g = source.green() + ((u16::from(self.green()) * inv_sa) >> 8) as u8;
+        let b = source.blue() + ((u16::from(self.blue()) * inv_sa) >> 8) as u8;
+        let a = source.alpha() + ((u16::from(self.alpha()) * inv_sa) >> 8) as u8;
         Self::rgba(r, g, b, a)
     }
 
@@ -959,9 +959,9 @@ impl IBitmapDrawable<'_> {
         match self {
             IBitmapDrawable::BitmapData(bmd) => Rectangle {
                 x_min: Twips::ZERO,
-                x_max: Twips::from_pixels(bmd.width() as f64),
+                x_max: Twips::from_pixels(f64::from(bmd.width())),
                 y_min: Twips::ZERO,
-                y_max: Twips::from_pixels(bmd.height() as f64),
+                y_max: Twips::from_pixels(f64::from(bmd.height())),
             },
             IBitmapDrawable::DisplayObject(o) => o.bounds(BoundsMode::Engine),
         }
