@@ -14,7 +14,7 @@ concurrency:
 jobs:
   changes:
     name: Paths filter
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       should_run: ${{ steps.filter.outputs.src }}
     steps:
@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         node_version: [ "24", "26" ]
-        os: [ ubuntu-24.04, windows-2025 ]
+        os: [ ubuntu-26.04, windows-2025 ]
 
     steps:
       - uses: actions/checkout@v7
@@ -89,7 +89,7 @@ jobs:
           npm run build
 
       - name: Check formatting
-        if: matrix.os == 'ubuntu-24.04'
+        if: matrix.os == 'ubuntu-26.04'
         working-directory: web
         run: npm run lint
 
@@ -101,7 +101,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.should_run == 'true'
     name: Build for browser tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
@@ -155,7 +155,7 @@ jobs:
     needs: build-for-browser-tests
     if: needs.changes.outputs.should_run == 'true'
     name: Test in ${{ matrix.browser }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -198,7 +198,7 @@ jobs:
     strategy:
       matrix:
         node_version: [ "24", "26" ]
-        os: [ ubuntu-24.04, windows-2025 ]
+        os: [ ubuntu-26.04, windows-2025 ]
 
     steps:
       - name: No-op
@@ -208,7 +208,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.should_run == 'false'
     name: Test in ${{ matrix.browser }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
         browser: [ "chrome", "firefox", "edge" ]
