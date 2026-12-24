@@ -1,4 +1,5 @@
 package {
+    import flash.display.Loader;
     import flash.display.Sprite;
     import flash.events.Event;
     import flash.net.URLLoader;
@@ -9,6 +10,7 @@ package {
 
     public class Test extends Sprite {
         private var loader:URLLoader = new URLLoader();
+        private var movies:Array = ["avm2.swf", "avm1.swf"];
         private var cases:Array = [
             ["gbk_vars.txt", false, URLLoaderDataFormat.TEXT],
             ["gbk_vars.txt", false, URLLoaderDataFormat.VARIABLES],
@@ -50,6 +52,28 @@ package {
             }
             if (cases.length) {
                 loadNext();
+            } else {
+                loadMovie();
+            }
+        }
+
+        private function loadMovie():void {
+            var movie:Loader = new Loader();
+            addChild(movie);
+            System.useCodePage = true;
+            movie.load(new URLRequest(movies[0]));
+            addEventListener(Event.ENTER_FRAME, checkMovie);
+        }
+
+        private function checkMovie(event:Event):void {
+            // AVM1 frame scripts can run after COMPLETE, so wait for the child to write back.
+            if (System.useCodePage) {
+                return;
+            }
+            removeEventListener(Event.ENTER_FRAME, checkMovie);
+            trace("parent after", movies.shift(), System.useCodePage);
+            if (movies.length) {
+                loadMovie();
             }
         }
     }
