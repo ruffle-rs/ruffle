@@ -1,0 +1,194 @@
+// XML element
+// - Numbers
+0: true
+1: false
+2: false
+3: false
+-1: false
+-0.5: false
+0.5: false
+1.5: false
+NaN: false
+Infinity: false
+4294967296: false
+// - Numeric strings
+"0": true
+"1": false
+"2": false
+"-0": false
+"0.5": false
+"1.0": false
+"01": false
+" 1 ": false
+"0x1": false
+"1e0": false
+// - Other strings
+"": false
+"c": false
+"@b": false
+"length": false
+// - Other values
+null: false
+undefined: false
+true: false
+false: false
+[]: false
+[0]: true
+{}: false
+<x>0</x>: true
+new QName("", "0"): true
+// - Other calls
+No argument: false
+Object.prototype's method, "0": true
+
+// XMLList of length 2
+// - Numbers
+0: true
+1: true
+2: false
+3: false
+-1: false
+-0.5: false
+0.5: true
+1.5: true
+NaN: false
+Infinity: false
+4294967296: false
+// - Numeric strings
+"0": true
+"1": true
+"2": false
+"-0": true
+"0.5": true
+"1.0": true
+"01": true
+" 1 ": true
+"0x1": true
+"1e0": true
+// - Other strings
+"": true
+"c": false
+"@b": false
+"length": false
+// - Other values
+null: true
+undefined: false
+true: true
+false: true
+[]: true
+[0]: true
+{}: false
+<x>0</x>: true
+new QName("", "0"): true
+// - Other calls
+No argument: false
+Object.prototype's method, "0": true
+
+// XMLList of length 1
+// - Numbers
+0: true
+1: false
+2: false
+3: false
+-1: false
+-0.5: false
+0.5: true
+1.5: false
+NaN: false
+Infinity: false
+4294967296: false
+// - Numeric strings
+"0": true
+"1": false
+"2": false
+"-0": true
+"0.5": true
+"1.0": false
+"01": false
+" 1 ": false
+"0x1": false
+"1e0": false
+// - Other strings
+"": true
+"c": false
+"@b": false
+"length": false
+// - Other values
+null: true
+undefined: false
+true: false
+false: true
+[]: true
+[0]: true
+{}: false
+<x>0</x>: true
+new QName("", "0"): true
+// - Other calls
+No argument: false
+Object.prototype's method, "0": true
+
+// Empty XMLList
+// - Numbers
+0: false
+1: false
+2: false
+3: false
+-1: false
+-0.5: false
+0.5: false
+1.5: false
+NaN: false
+Infinity: false
+4294967296: false
+// - Numeric strings
+"0": false
+"1": false
+"2": false
+"-0": false
+"0.5": false
+"1.0": false
+"01": false
+" 1 ": false
+"0x1": false
+"1e0": false
+// - Other strings
+"": false
+"c": false
+"@b": false
+"length": false
+// - Other values
+null: false
+undefined: false
+true: false
+false: false
+[]: false
+[0]: false
+{}: false
+<x>0</x>: false
+new QName("", "0"): false
+// - Other calls
+No argument: false
+Object.prototype's method, "0": false
+
+// XML attribute
+0: true
+1: false
+"0": true
+"01": false
+"": false
+
+// XML text
+0: true
+1: false
+"0": true
+"01": false
+"": false
+
+// Empty XML
+0: true
+1: false
+"0": true
+"01": false
+"": false
+
+// Done
