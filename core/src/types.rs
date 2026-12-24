@@ -98,7 +98,7 @@ impl Pixels {
             }
             10.. => {
                 fn clamp_to_i32(x: f64) -> i32 {
-                    // Note: Similar to core::avm1::clamp
+                    let x = x.trunc();
                     if x.is_nan() {
                         0
                     } else if x >= i32::MIN.into() && x <= i32::MAX.into() {
