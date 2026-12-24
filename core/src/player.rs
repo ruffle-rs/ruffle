@@ -55,6 +55,7 @@ use crate::socket::Sockets;
 use crate::streams::StreamManager;
 use crate::string::{AvmString, AvmStringInterner, StringContext};
 use crate::stub::StubCollection;
+use crate::system_locale::SystemLocale;
 use crate::system_properties::SystemProperties;
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::timer::Timers;
@@ -337,6 +338,9 @@ pub struct Player {
 
     /// The platform of the Flash Player whose behavior we're matching.
     platform: EmulatedPlatform,
+
+    /// The system locale to emulate.
+    system_locale: SystemLocale,
 
     tick_mode: TickMode,
 
@@ -2305,6 +2309,7 @@ impl Player {
                 player_version: this.player_version,
                 player_mode: this.player_mode,
                 platform: this.platform,
+                system_locale: &this.system_locale,
                 allow_networking: this.allow_networking,
                 root_swf,
                 library,
@@ -2652,6 +2657,7 @@ pub struct PlayerBuilder {
     player_runtime: PlayerRuntime,
     player_mode: PlayerMode,
     platform: EmulatedPlatform,
+    system_locale: SystemLocale,
     tick_mode: TickMode,
     quality: StageQuality,
     page_url: Option<String>,
@@ -2713,6 +2719,7 @@ impl PlayerBuilder {
             player_runtime: PlayerRuntime::default(),
             player_mode: PlayerMode::default(),
             platform: EmulatedPlatform::default(),
+            system_locale: SystemLocale::default(),
             tick_mode: TickMode::Scheduling,
             quality: StageQuality::High,
             page_url: None,
@@ -2920,6 +2927,12 @@ impl PlayerBuilder {
     /// where it differs between platforms (default is [`EmulatedPlatform::default`]).
     pub fn with_platform(mut self, platform: EmulatedPlatform) -> Self {
         self.platform = platform;
+        self
+    }
+
+    /// Sets the system locale to emulate.
+    pub fn with_system_locale(mut self, system_locale: SystemLocale) -> Self {
+        self.system_locale = system_locale;
         self
     }
 
@@ -3134,6 +3147,7 @@ impl PlayerBuilder {
                 player_runtime: self.player_runtime,
                 player_mode: self.player_mode,
                 platform: self.platform,
+                system_locale: self.system_locale,
                 tick_mode: self.tick_mode,
                 run_state: if self.autoplay {
                     RunState::Playing
