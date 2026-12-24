@@ -27,12 +27,12 @@ pub const TEXTURE_START_BIND_INDEX: u32 = 10;
 
 pub type Result<T, E = Error> = std::result::Result<T, E>;
 
-const SWIZZLE_XYZW: u8 = 0b11100100;
+const SWIZZLE_XYZW: u8 = 0b1110_0100;
 
-const SWIZZLE_XXXX: u8 = 0b00000000;
-const SWIZZLE_YYYY: u8 = 0b01010101;
-const SWIZZLE_ZZZZ: u8 = 0b10101010;
-const SWIZZLE_WWWW: u8 = 0b11111111;
+const SWIZZLE_XXXX: u8 = 0b0000_0000;
+const SWIZZLE_YYYY: u8 = 0b0101_0101;
+const SWIZZLE_ZZZZ: u8 = 0b1010_1010;
+const SWIZZLE_WWWW: u8 = 0b1111_1111;
 
 #[derive(Copy, Clone)]
 struct TextureBindingData {

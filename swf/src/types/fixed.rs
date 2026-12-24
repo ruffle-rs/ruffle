@@ -377,9 +377,9 @@ pub mod tests {
     fn from_float() {
         assert_eq!(Fixed8::from_f64(0.0).get(), 0x0);
         assert_eq!(Fixed8::from_f64(0.5).get(), 0x00_80);
-        assert_eq!(Fixed8::from_f64(-12.01171875).get(), 0xf3_fd_u16 as i16);
-        assert_eq!(Fixed8::from_f64(127.99609375).get(), 0x7f_ff_u16 as i16);
-        assert_eq!(Fixed8::from_f64(-0.00390625).get(), 0xff_ff_u16 as i16);
+        assert_eq!(Fixed8::from_f64(-12.011_718_75).get(), 0xf3_fd_u16 as i16);
+        assert_eq!(Fixed8::from_f64(127.996_093_75).get(), 0x7f_ff_u16 as i16);
+        assert_eq!(Fixed8::from_f64(-0.003_906_25).get(), 0xff_ff_u16 as i16);
         assert_eq!(Fixed8::from_f64(-128.0).get(), 0x80_00_u16 as i16);
 
         // Out of bounds
@@ -401,9 +401,15 @@ pub mod tests {
         assert_eq!(Fixed8::from_bits(0x0).to_f64(), 0.0);
         assert_eq!(Fixed8::from_bits(0x01_00).to_f64(), 1.0);
         assert_eq!(Fixed8::from_bits(0x00_80).to_f64(), 0.5);
-        assert_eq!(Fixed8::from_bits(0xf3_fd_u16 as i16).to_f64(), -12.01171875);
-        assert_eq!(Fixed8::from_bits(0x7f_ff).to_f64(), 127.99609375);
-        assert_eq!(Fixed8::from_bits(0xff_ff_u16 as i16).to_f64(), -0.00390625);
+        assert_eq!(
+            Fixed8::from_bits(0xf3_fd_u16 as i16).to_f64(),
+            -12.011_718_75
+        );
+        assert_eq!(Fixed8::from_bits(0x7f_ff).to_f64(), 127.996_093_75);
+        assert_eq!(
+            Fixed8::from_bits(0xff_ff_u16 as i16).to_f64(),
+            -0.003_906_25
+        );
         assert_eq!(Fixed8::from_bits(0x80_00_u16 as i16).to_f64(), -128.0);
     }
 
@@ -413,7 +419,7 @@ pub mod tests {
         assert_eq!(Fixed8::ONE.to_string(), "1");
         assert_eq!(Fixed8::from(5).to_string(), "5");
         assert_eq!(Fixed8::from_f64(-3.5).to_string(), "-3.5");
-        assert_eq!(Fixed8::from_f64(127.99609375).to_string(), "127.99609375");
+        assert_eq!(Fixed8::from_f64(127.996_093_75).to_string(), "127.99609375");
     }
 
     #[test]
@@ -423,8 +429,8 @@ pub mod tests {
         assert_eq!(-Fixed8::from(-2), Fixed8::from(2));
         assert_eq!(-Fixed8::from_f64(33.5), Fixed8::from_f64(-33.5));
         assert_eq!(
-            -Fixed8::from_f64(127.99609375),
-            Fixed8::from_f64(-127.99609375)
+            -Fixed8::from_f64(127.996_093_75),
+            Fixed8::from_f64(-127.996_093_75)
         );
     }
 
@@ -545,7 +551,7 @@ pub mod tests {
         );
         assert_eq!(
             Fixed8::from_f64(5.03125) * Fixed8::from_f64(-5.03125),
-            Fixed8::from_f64(-25.31640625),
+            Fixed8::from_f64(-25.316_406_25),
         );
 
         let mut n = Fixed8::from_f64(126.0);
@@ -627,11 +633,11 @@ pub mod tests {
         // Result is truncated (rounds toward zero).
         assert_eq!(
             Fixed8::from_f64(-84.25) / Fixed8::from_f64(-5.03125),
-            Fixed8::from_f64(16.7421875),
+            Fixed8::from_f64(16.742_187_5),
         );
         assert_eq!(
             Fixed8::from_f64(84.25) / Fixed8::from_f64(-5.03125),
-            Fixed8::from_f64(-16.7421875),
+            Fixed8::from_f64(-16.742_187_5),
         );
 
         let mut n = Fixed8::from_f64(126.0);

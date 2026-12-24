@@ -1,12 +1,12 @@
 use crate::backend::locale::LocaleBackend;
 
 // https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/MathUtils.cpp#L1546
-const C1: i32 = 1376312589;
-const C2: i32 = 789221;
+const C1: i32 = 1_376_312_589;
+const C2: i32 = 789_221;
 const C3: i32 = 15731;
-const K_RANDOM_PURE_MAX: i32 = 0x7FFFFFFF;
+const K_RANDOM_PURE_MAX: i32 = 0x7FFF_FFFF;
 
-const U_XOR_MASK: u32 = 0x48000000;
+const U_XOR_MASK: u32 = 0x4800_0000;
 
 // This struct should not be cloned or copied.
 #[derive(Debug, Default)]

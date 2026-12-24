@@ -113,7 +113,7 @@ pub fn method<'gc>(
         // See https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/MathUtils.cpp#L1731C24-L1731C44
         // This generated a restricted set of 'f64' values, which some SWFs implicitly rely on.
         RANDOM => {
-            const MAX_VAL: u32 = 0x7FFFFFFF;
+            const MAX_VAL: u32 = 0x7FFF_FFFF;
             let rand = activation
                 .context
                 .rng

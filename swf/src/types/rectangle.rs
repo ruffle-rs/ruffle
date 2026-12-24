@@ -6,7 +6,7 @@ pub trait Coordinate: PointCoordinate + Ord {
 }
 
 impl Coordinate for Twips {
-    const INVALID: Self = Self::new(0x7ffffff);
+    const INVALID: Self = Self::new(0x07ff_ffff);
 }
 
 /// A rectangular region defined by minimum and maximum x- and y-coordinate positions.

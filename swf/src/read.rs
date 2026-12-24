@@ -770,8 +770,8 @@ impl<'a> Reader<'a> {
     pub fn read_tag_code_and_length(&mut self) -> Result<(u16, usize)> {
         let tag_code_and_length = self.read_u16()?;
         let tag_code = tag_code_and_length >> 6;
-        let mut length = (tag_code_and_length & 0b111111) as usize;
-        if length == 0b111111 {
+        let mut length = (tag_code_and_length & 0b11_1111) as usize;
+        if length == 0b11_1111 {
             // Extended tag.
             length = self.read_u32()? as usize;
         }
@@ -948,7 +948,7 @@ impl<'a> Reader<'a> {
         self.read_u8()?; // Reserved (0).
         Ok(CsmTextSettings {
             id,
-            use_advanced_rendering: flags & 0b01000000 != 0,
+            use_advanced_rendering: flags & 0b0100_0000 != 0,
             grid_fit: TextGridFit::from_u8((flags >> 3) & 0b11)
                 .ok_or_else(|| Error::invalid_data("Invalid text grid fitting"))?,
             thickness,
@@ -1934,11 +1934,11 @@ pub mod tests {
                     // minimum header necessary.
                     // We want to easily write new tests by exporting SWFs from the Flash
                     // software, so rewrite with a standard header to match swf-rs output.
-                    return if tag_len < 0b111111 && (tag_data[0] & 0b111111) == 0b111111 {
+                    return if tag_len < 0b11_1111 && (tag_data[0] & 0b11_1111) == 0b11_1111 {
                         let mut rewritten_tag_data = Vec::with_capacity(tag_len + 2);
                         rewritten_tag_data.extend_from_slice(&tag_data[0..2]);
                         rewritten_tag_data.extend_from_slice(&tag_data[6..]);
-                        rewritten_tag_data[0] = (tag_data[0] & !0b111111) | (tag_len as u8);
+                        rewritten_tag_data[0] = (tag_data[0] & !0b11_1111) | (tag_len as u8);
                         rewritten_tag_data
                     } else {
                         tag_data.to_vec()
@@ -2008,7 +2008,7 @@ pub mod tests {
 
     #[test]
     fn read_bit() {
-        let buf: &[u8] = &[0b01010101, 0b00100101];
+        let buf: &[u8] = &[0b0101_0101, 0b0010_0101];
         let mut reader = Reader::new(buf, 1);
         let mut bits = reader.bits();
         assert_eq!(
@@ -2024,7 +2024,7 @@ pub mod tests {
 
     #[test]
     fn read_ubits_ct() {
-        let buf: &[u8] = &[0b01010101, 0b00100101];
+        let buf: &[u8] = &[0b0101_0101, 0b0010_0101];
         let mut reader = Reader::new(buf, 1);
         let mut bits = reader.bits();
         assert_eq!(
@@ -2037,7 +2037,7 @@ pub mod tests {
 
     #[test]
     fn read_ubits() {
-        let buf: &[u8] = &[0b01010101, 0b00100101];
+        let buf: &[u8] = &[0b0101_0101, 0b0010_0101];
         let mut reader = Reader::new(buf, 1);
         let mut bits = reader.bits();
         assert_eq!(
@@ -2050,7 +2050,7 @@ pub mod tests {
 
     #[test]
     fn read_sbits() {
-        let buf: &[u8] = &[0b01010101, 0b00100101];
+        let buf: &[u8] = &[0b0101_0101, 0b0010_0101];
         let mut reader = Reader::new(buf, 1);
         let mut bits = reader.bits();
         assert_eq!(
@@ -2068,14 +2068,14 @@ pub mod tests {
             Fixed16::ZERO
         );
         assert_eq!(
-            Reader::new(&[0b01000000, 0b00000000, 0b0_0000000][..], 1)
+            Reader::new(&[0b0100_0000, 0b0000_0000, 0b0_0000000][..], 1)
                 .bits()
                 .read_fbits(17)
                 .unwrap(),
             Fixed16::from_f32(0.5)
         );
         assert_eq!(
-            Reader::new(&[0b10000000, 0b00000000][..], 1)
+            Reader::new(&[0b1000_0000, 0b0000_0000][..], 1)
                 .bits()
                 .read_fbits(16)
                 .unwrap(),
@@ -2086,8 +2086,14 @@ pub mod tests {
     #[test]
     fn read_fixed8() {
         let buf = [
-            0b00000000, 0b00000000, 0b00000000, 0b00000001, 0b10000000, 0b00000110, 0b01000000,
-            0b11101011,
+            0b0000_0000,
+            0b0000_0000,
+            0b0000_0000,
+            0b0000_0001,
+            0b1000_0000,
+            0b0000_0110,
+            0b0100_0000,
+            0b1110_1011,
         ];
         let mut reader = Reader::new(&buf[..], 1);
         assert_eq!(reader.read_fixed8().unwrap(), Fixed8::from_f32(0.0));
@@ -2104,7 +2110,7 @@ pub mod tests {
         assert_eq!(read(&[0b1_0000001, 0b0_0000001]), 129);
         assert_eq!(
             read(&[0b1_0000001, 0b1_0000001, 0b0_1100111]),
-            0b1100111_0000001_0000001
+            0b1_1001_1100_0000_1000_0001
         );
         assert_eq!(
             read(&[
@@ -2260,7 +2266,7 @@ pub mod tests {
         }
 
         {
-            let buf = [0b01_000000, 0b00000000, 0, 0];
+            let buf = [0b01_000000, 0b0000_0000, 0, 0];
             let mut reader = Reader::new(&buf[..], 1);
             assert_eq!(reader.read_tag_list().unwrap(), [Tag::ShowFrame]);
         }

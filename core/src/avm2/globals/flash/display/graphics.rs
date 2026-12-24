@@ -547,10 +547,10 @@ pub fn draw_rect<'gc>(
 /// Points are stored in counter-clockwise order from 0 degrees to 90 degrees.
 const UNIT_CIRCLE_POINTS: [(f64, f64); 5] = [
     (1.0, 0.0),
-    (1.0, 0.41421356237309503),
+    (1.0, 0.414_213_562_373_095_03),
     (FRAC_1_SQRT_2, FRAC_1_SQRT_2),
-    (0.4142135623730951, 1.0),
-    (0.00000000000000006123233995736766, 1.0),
+    (0.414_213_562_373_095_1, 1.0),
+    (0.000_000_000_000_000_061_232_339_957_367_66, 1.0),
     // TODO: should the above be just 0.0, instead of whatever Rust printed out?
     // Same with 0.414... not being symmetric
 ];

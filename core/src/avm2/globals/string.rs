@@ -477,7 +477,7 @@ pub fn substr<'gc>(
     let len = if len.is_nan() {
         0.0
     } else {
-        len.min(0x7fffffff as f64)
+        len.min(0x7fff_ffff as f64)
     };
 
     let len = if len < 0. {
