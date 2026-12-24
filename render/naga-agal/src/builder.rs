@@ -742,38 +742,41 @@ impl<'a> NagaBuilder<'a> {
             self.vertex_input_expressions.resize(index + 1, None);
         }
 
-        if self.vertex_input_expressions[index].is_none() {
-            let ty = self.shader_config.vertex_attributes[index]
-                .as_ref()
-                .ok_or(Error::MissingVertexAttributeData)?
-                .to_naga_type(&mut self.module);
-
-            // Function arguments might not be in the same order as the
-            // corresponding binding indices (e.g. the first argument might have binding '2').
-            // However, we only access the `FunctionArgument` expression through the `vertex_input_expressions`
-            // vec, which is indexed by the binding index.
-            self.func.arguments.push(FunctionArgument {
-                name: None,
-                ty,
-                binding: Some(Binding::Location {
-                    location: index as u32,
-                    interpolation: None,
-                    sampling: None,
-                    blend_src: None,
-                    per_primitive: false,
-                }),
-            });
-
-            let arg_index = self.func.arguments.len() - 1;
-
-            // Arguments map one-tom-one to vertex attributes.
-            let expr = self.func.expressions.append(
-                Expression::FunctionArgument(arg_index as u32),
-                Span::UNDEFINED,
-            );
-            self.vertex_input_expressions[index] = Some(expr);
+        if let Some(expr) = self.vertex_input_expressions[index] {
+            return Ok(expr);
         }
-        Ok(self.vertex_input_expressions[index].unwrap())
+
+        let ty = self.shader_config.vertex_attributes[index]
+            .as_ref()
+            .ok_or(Error::MissingVertexAttributeData)?
+            .to_naga_type(&mut self.module);
+
+        // Function arguments might not be in the same order as the
+        // corresponding binding indices (e.g. the first argument might have binding '2').
+        // However, we only access the `FunctionArgument` expression through the `vertex_input_expressions`
+        // vec, which is indexed by the binding index.
+        self.func.arguments.push(FunctionArgument {
+            name: None,
+            ty,
+            binding: Some(Binding::Location {
+                location: index as u32,
+                interpolation: None,
+                sampling: None,
+                blend_src: None,
+                per_primitive: false,
+            }),
+        });
+
+        let arg_index = self.func.arguments.len() - 1;
+
+        // Arguments map one-tom-one to vertex attributes.
+        let expr = self.func.expressions.append(
+            Expression::FunctionArgument(arg_index as u32),
+            Span::UNDEFINED,
+        );
+        self.vertex_input_expressions[index] = Some(expr);
+
+        Ok(expr)
     }
 
     fn get_temporary_register(&mut self, index: u16) -> Handle<Expression> {
