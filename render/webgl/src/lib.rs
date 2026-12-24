@@ -445,13 +445,15 @@ impl WebGlRenderBackend {
     }
 
     fn build_msaa_buffers(&mut self) -> Result<(), Error> {
-        if self.gl2.is_none() || self.msaa_sample_count <= 1 {
-            self.gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
-            self.gl.bind_renderbuffer(Gl::RENDERBUFFER, None);
-            return Ok(());
-        }
+        let gl = match &self.gl2 {
+            Some(gl) if self.msaa_sample_count > 1 => gl,
+            _ => {
+                self.gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
+                self.gl.bind_renderbuffer(Gl::RENDERBUFFER, None);
 
-        let gl = self.gl2.as_ref().expect("gl2 must exist at this point");
+                return Ok(());
+            }
+        };
 
         // Delete previous buffers, if they exist.
         if let Some(msaa_buffers) = self.msaa_buffers.take() {

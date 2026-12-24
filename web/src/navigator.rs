@@ -148,8 +148,7 @@ impl WebNavigatorBackend {
                     return Some(new_url);
                 }
                 // Handle relative rewrite URLs
-                Err(ParseError::RelativeUrlWithoutBase) if self.base_url.is_some() => {
-                    let base_url = self.base_url.as_ref().expect("condition");
+                Err(ParseError::RelativeUrlWithoutBase) if let Some(base_url) = &self.base_url => {
                     match base_url.join(&replaced) {
                         Ok(new_url) => {
                             return Some(new_url);
@@ -624,27 +623,28 @@ impl SuccessResponse for WebResponseWrapper {
 
     #[expect(clippy::await_holding_refcell_ref)]
     fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
-        if self.body_stream.is_none() {
-            let body = self.response.body();
-            if body.is_none() {
-                return Box::pin(async move { Ok(None) });
+        let body_stream = match &self.body_stream {
+            Some(body_stream) => body_stream.clone(),
+            None => {
+                let Some(body) = self.response.body() else {
+                    return Box::pin(async move { Ok(None) });
+                };
+
+                let body_stream = ReadableStream::from_raw(body.unchecked_into());
+
+                self.body_stream
+                    .insert(Rc::new(RefCell::new(body_stream)))
+                    .clone()
             }
+        };
 
-            self.body_stream = Some(Rc::new(RefCell::new(ReadableStream::from_raw(
-                body.expect("body").unchecked_into(),
-            ))));
-        }
-
-        let body_stream = self.body_stream.clone().expect("web body stream");
         Box::pin(async move {
-            let read_lock = body_stream.try_borrow_mut();
-            if read_lock.is_err() {
+            let Ok(mut read_lock) = body_stream.try_borrow_mut() else {
                 return Err(Error::FetchError(
                     "Concurrent read operations on the same stream are not supported.".to_string(),
                 ));
-            }
+            };
 
-            let mut read_lock = read_lock.expect("web response reader");
             let mut body_reader = read_lock.get_reader();
 
             let chunk = body_reader.read();
