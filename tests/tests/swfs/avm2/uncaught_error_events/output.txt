@@ -1,0 +1,25 @@
+Throwing an Error from enterFrame
+uncaughtError: type=uncaughtError bubbles=true cancelable=true
+  error: Error: from enterFrame
+  error is the thrown value: true
+  target: [object LoaderInfo], currentTarget: [object LoaderInfo], eventPhase: 2
+  target is loaderInfo: true
+  currentTarget is loaderInfo: true
+  target is uncaughtErrorEvents: false
+Throwing a String from enterFrame
+uncaughtError: type=uncaughtError bubbles=true cancelable=true
+  error: a string
+  error is the thrown value: true
+  target: [object LoaderInfo], currentTarget: [object LoaderInfo], eventPhase: 2
+  target is loaderInfo: true
+  currentTarget is loaderInfo: true
+  target is uncaughtErrorEvents: false
+Starting a timer
+Throwing a RangeError from a timer
+uncaughtError: type=uncaughtError bubbles=true cancelable=true
+  error: RangeError: from timer
+  error is the thrown value: true
+  target: [object LoaderInfo], currentTarget: [object LoaderInfo], eventPhase: 2
+  target is loaderInfo: true
+  currentTarget is loaderInfo: true
+  target is uncaughtErrorEvents: false
