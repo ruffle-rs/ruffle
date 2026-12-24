@@ -104,6 +104,9 @@ impl<'gc> TObject<'gc> for NamespaceObject<'gc> {
         last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         Ok(if last_index < 2 { last_index + 1 } else { 0 })
     }
 
@@ -112,6 +115,9 @@ impl<'gc> TObject<'gc> for NamespaceObject<'gc> {
         index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         Ok(match index {
             1 => self.namespace().as_uri(activation.strings()).into(),
             2 => self.prefix().map(Into::into).unwrap_or(Value::Undefined),
@@ -124,6 +130,9 @@ impl<'gc> TObject<'gc> for NamespaceObject<'gc> {
         index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         Ok(match index {
             1 => istr!("uri").into(),
             2 => istr!("prefix").into(),

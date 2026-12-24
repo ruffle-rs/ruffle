@@ -669,6 +669,9 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         Ok(if last_index == 0 { 1 } else { 0 })
     }
 
@@ -677,6 +680,9 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         if index == 1 {
             Ok(self.into())
         } else {
@@ -689,6 +695,9 @@ impl<'gc> TObject<'gc> for XmlObject<'gc> {
         index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         if index == 1 {
             Ok(0.into())
         } else {

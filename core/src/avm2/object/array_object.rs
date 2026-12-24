@@ -222,6 +222,9 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
         mut last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         let array = self.0.array.borrow();
 
         let array_length = array.length() as i32;
@@ -251,7 +254,8 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
         index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        // The index is always positive
+        // The index should always be positive
+        debug_assert!(index > 0);
 
         let arr_len = self.0.array.borrow().length() as i32;
         if arr_len >= index {

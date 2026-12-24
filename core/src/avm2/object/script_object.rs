@@ -304,6 +304,9 @@ impl<'gc> ScriptObjectWrapper<'gc> {
     }
 
     pub fn get_next_enumerant(self, last_index: i32) -> i32 {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         self.values()
             .next(last_index as usize)
             .map(|val| val as i32)
@@ -311,7 +314,8 @@ impl<'gc> ScriptObjectWrapper<'gc> {
     }
 
     pub fn get_enumerant_name(self, index: i32) -> Option<Value<'gc>> {
-        // The index is always positive
+        // The index should always be positive
+        debug_assert!(index > 0);
 
         self.values().key_at(index as usize).map(|key| match key {
             DynamicKey::String(name) => Value::String(*name),

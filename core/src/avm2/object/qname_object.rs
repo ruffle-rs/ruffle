@@ -90,6 +90,9 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
         last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         Ok(if last_index < 2 { last_index + 1 } else { 0 })
     }
 
@@ -98,6 +101,9 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
         index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
         Ok(match index {
             1 => self.local_name(activation.strings()).into(),
@@ -114,6 +120,9 @@ impl<'gc> TObject<'gc> for QNameObject<'gc> {
         index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         // NOTE: Weird avmplus behavior, get_enumerant_name returns uri first, but get_enumerant_value returns localName first.
         Ok(match index {
             1 => istr!("uri").into(),

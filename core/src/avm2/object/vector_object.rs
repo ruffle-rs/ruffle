@@ -300,6 +300,9 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         if last_index < self.0.vector.borrow().length() as i32 {
             Ok(last_index.saturating_add(1))
         } else {
@@ -312,7 +315,8 @@ impl<'gc> TObject<'gc> for VectorObject<'gc> {
         index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        // The index is always positive
+        // The index should always be positive
+        debug_assert!(index > 0);
 
         if self.0.vector.borrow().length() as i32 >= index {
             // The index is always greater than zero, so this is okay

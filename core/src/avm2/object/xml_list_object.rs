@@ -1010,6 +1010,9 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         if (last_index as usize) < self.0.children.borrow().len() {
             return Ok(last_index + 1);
         }
@@ -1022,23 +1025,25 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        // The index is always positive
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         let index = index as u32;
 
         let mut children = self.children_mut(activation.gc());
         let children_len = children.len() as u32;
 
         if children_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| {
-                    children
-                        .get_mut(index as usize)
-                        .unwrap()
-                        .get_or_create_xml(activation)
-                        .into()
-                })
-                .unwrap_or(Value::Undefined))
+            // The index is always greater than zero, so this is okay
+            let index_sub_one = index - 1;
+
+            let child = children
+                .get_mut(index_sub_one as usize)
+                .unwrap()
+                .get_or_create_xml(activation)
+                .into();
+
+            Ok(child)
         } else {
             Ok(Value::Undefined)
         }
@@ -1049,7 +1054,8 @@ impl<'gc> TObject<'gc> for XmlListObject<'gc> {
         index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        // The index is always positive
+        // The index should always be positive
+        debug_assert!(index > 0);
 
         let children_len = self.0.children.borrow().len() as i32;
         if children_len >= index {
