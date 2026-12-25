@@ -2620,7 +2620,13 @@ function parseAllowScriptAccess(
  * @returns 'ltr' or 'rtl' depending on the detected direction
  */
 function detectBrowserDirection(): string {
-    const browserLocale = new Intl.Locale(navigator.language);
+    let browserLocale;
+    try {
+        browserLocale = new Intl.Locale(navigator.language);
+    } catch {
+        // The language can be invalid, e.g. empty, depending on browser settings.
+        return "ltr";
+    }
 
     let textInfo;
     if (
