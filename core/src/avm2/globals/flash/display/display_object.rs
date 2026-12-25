@@ -11,10 +11,9 @@ use crate::avm2::globals::flash::geom::transform::matrix_from_transform_object;
 use crate::avm2::globals::slots::flash_display_shader as shader_slots;
 use crate::avm2::globals::slots::flash_geom_point as point_slots;
 use crate::avm2::globals::slots::flash_geom_rectangle as rectangle_slots;
-use crate::avm2::object::{Object, TObject as _};
+use crate::avm2::object::{ArrayObject, Object, TObject as _};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage};
 use crate::avm2::{ClassObject, Error};
 use crate::context::UpdateContext;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
@@ -267,8 +266,9 @@ pub fn get_filters<'gc>(
             .filters()
             .iter()
             .map(|f| f.as_avm2_object(activation))
-            .collect::<Result<ArrayStorage<'gc>, Error<'gc>>>()?;
-        return Ok(ArrayObject::from_storage(activation.context, array).into());
+            .collect::<Result<Vec<Value<'gc>>, Error<'gc>>>()?;
+
+        return Ok(ArrayObject::from_slice(activation.context, &array).into());
     }
     Ok(ArrayObject::empty(activation.context).into())
 }

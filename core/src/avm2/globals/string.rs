@@ -6,10 +6,10 @@ use ruffle_macros::istr;
 
 use crate::avm2::activation::Activation;
 use crate::avm2::function::FunctionArgs;
+use crate::avm2::object::ArrayObject;
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::regexp::{RegExp, RegExpFlags};
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage};
 use crate::avm2::{Error, TObject};
 use crate::string::{AvmString, WString};
 
@@ -243,8 +243,9 @@ pub fn match_internal<'gc>(
 
     let pattern = pattern.as_object().unwrap();
     if let Some(mut regexp) = pattern.as_regexp_mut(activation.gc()) {
-        let mut storage = ArrayStorage::new(0);
         if regexp.flags().contains(RegExpFlags::GLOBAL) {
+            let mut result_array = Vec::new();
+
             let mut last = 0;
             let old_last_index = regexp.last_index();
             regexp.set_last_index(0);
@@ -252,7 +253,7 @@ pub fn match_internal<'gc>(
                 if regexp.last_index() == last {
                     break;
                 }
-                storage.push(activation.strings().substring(this, result.range()).into());
+                result_array.push(activation.strings().substring(this, result.range()).into());
                 last = regexp.last_index();
             }
             regexp.set_last_index(0);
@@ -260,24 +261,24 @@ pub fn match_internal<'gc>(
                 regexp.set_last_index(1);
             }
 
-            return Ok(ArrayObject::from_storage(activation.context, storage).into());
+            return Ok(ArrayObject::from_slice(activation.context, &result_array).into());
         } else {
             let old = regexp.last_index();
             regexp.set_last_index(0);
 
             if let Some(result) = regexp.exec(this) {
-                let storage = result
+                let result_array = result
                     .groups()
                     .map(|range| {
                         range.map_or(Value::Undefined, |range| {
                             activation.strings().substring(this, range).into()
                         })
                     })
-                    .collect();
+                    .collect::<Vec<_>>();
 
                 regexp.set_last_index(old);
 
-                let array = ArrayObject::from_storage(activation.context, storage);
+                let array = ArrayObject::from_slice(activation.context, &result_array);
 
                 array.set_dynamic_property(
                     istr!("index"),
@@ -439,26 +440,27 @@ pub fn split<'gc>(
 
     let delimiter = delimiter.coerce_to_string(activation)?;
 
-    let storage = if delimiter.is_empty() {
+    let substrings = if delimiter.is_empty() {
         // When using an empty delimiter, Str::split adds an extra beginning and trailing item, but Flash does not.
         // e.g., split("foo", "") returns ["", "f", "o", "o", ""] in Rust but ["f, "o", "o"] in Flash.
         // Special case this to match Flash's behavior.
         if this.is_empty() {
             // Empty string with empty delimiter should return [""]
-            std::iter::once(activation.strings().empty()).collect()
+            vec![activation.strings().empty().into()]
         } else {
             this.iter()
                 .take(limit.get())
-                .map(|c| activation.strings().make_char(c))
-                .collect()
+                .map(|c| activation.strings().make_char(c).into())
+                .collect::<Vec<_>>()
         }
     } else {
         this.split_dependent(activation.strings(), delimiter.as_wstr())
             .take(limit.get())
-            .collect()
+            .map(|s| s.into())
+            .collect::<Vec<_>>()
     };
 
-    Ok(ArrayObject::from_storage(activation.context, storage).into())
+    Ok(ArrayObject::from_slice(activation.context, &substrings).into())
 }
 
 /// Implements `String.substr`

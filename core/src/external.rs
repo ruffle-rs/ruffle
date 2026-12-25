@@ -254,12 +254,12 @@ impl Value {
                 Avm2Value::Object(obj)
             }
             Value::List(values) => {
-                let storage = values
+                let values = values
                     .iter()
                     .map(|value| value.to_owned().into_avm2(context))
-                    .collect();
+                    .collect::<Vec<_>>();
 
-                Avm2ArrayObject::from_storage(context, storage).into()
+                Avm2ArrayObject::from_slice(context, &values).into()
             }
         }
     }

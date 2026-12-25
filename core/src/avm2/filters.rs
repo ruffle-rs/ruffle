@@ -347,10 +347,7 @@ fn color_matrix_filter_to_avm2<'gc>(
     activation: &mut Activation<'_, 'gc>,
     filter: &ColorMatrixFilter,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let matrix = ArrayObject::from_storage(
-        activation.context,
-        filter.matrix.iter().map(|v| Value::from(*v)).collect(),
-    );
+    let matrix = ArrayObject::from_iter(activation.context, filter.matrix.iter().copied());
     activation
         .avm2()
         .classes()
@@ -421,13 +418,9 @@ fn convolution_filter_to_avm2<'gc>(
     activation: &mut Activation<'_, 'gc>,
     filter: &ConvolutionFilter,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let matrix = ArrayObject::from_storage(
+    let matrix = ArrayObject::from_iter(
         activation.context,
-        filter
-            .matrix
-            .iter()
-            .map(|v| Value::from(f64::from(*v)))
-            .collect(),
+        filter.matrix.iter().map(|v| f64::from(*v)),
     );
     activation.avm2().classes().convolutionfilter.construct(
         activation,
@@ -780,26 +773,15 @@ fn gradient_filter_to_avm2<'gc>(
     filter: &GradientFilter,
     class: ClassObject<'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let colors = ArrayObject::from_storage(
+    let colors = ArrayObject::from_iter(
         activation.context,
-        filter
-            .colors
-            .iter()
-            .map(|v| Value::from(v.color.to_rgb()))
-            .collect(),
+        filter.colors.iter().map(|v| v.color.to_rgb()),
     );
-    let alphas = ArrayObject::from_storage(
+    let alphas = ArrayObject::from_iter(
         activation.context,
-        filter
-            .colors
-            .iter()
-            .map(|v| Value::from(f64::from(v.color.a) / 255.0))
-            .collect(),
+        filter.colors.iter().map(|v| f64::from(v.color.a) / 255.0),
     );
-    let ratios = ArrayObject::from_storage(
-        activation.context,
-        filter.colors.iter().map(|v| Value::from(v.ratio)).collect(),
-    );
+    let ratios = ArrayObject::from_iter(activation.context, filter.colors.iter().map(|v| v.ratio));
     class.construct(
         activation,
         &[

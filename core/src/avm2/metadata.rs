@@ -85,18 +85,18 @@ impl<'gc> Metadata<'gc> {
         let object = ScriptObject::new_object(context);
         object.set_dynamic_property(name_str, self.name.into(), context.gc());
 
-        let storage = self
+        let items = self
             .items
             .iter()
             .map(|item| {
                 let value_object = ScriptObject::new_object(context);
                 value_object.set_dynamic_property(key_str, item.key.into(), context.gc());
                 value_object.set_dynamic_property(value_str, item.value.into(), context.gc());
-                value_object
+                value_object.into()
             })
-            .collect();
+            .collect::<Vec<_>>();
 
-        let values_array = ArrayObject::from_storage(context, storage);
+        let values_array = ArrayObject::from_slice(context, &items);
         object.set_dynamic_property(value_str, values_array.into(), context.gc());
         object
     }

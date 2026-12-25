@@ -1,6 +1,5 @@
 use std::collections::BTreeMap;
 
-use crate::avm2::ArrayStorage;
 use crate::avm2::bytearray::ByteArrayStorage;
 use crate::avm2::class::Class;
 use crate::avm2::index::ArrayIndex;
@@ -405,8 +404,7 @@ pub fn deserialize_value_impl<'gc>(
             bytearray.into()
         }
         AmfValue::ECMAArray { id, data } => {
-            let empty_storage = ArrayStorage::new(0);
-            let array = ArrayObject::from_storage(activation.context, empty_storage);
+            let array = ArrayObject::empty(activation.context);
             object_map.insert(*id, array.into());
 
             // First let's create an array out of `values` (dense portion), then we add the elements onto it.
@@ -438,8 +436,7 @@ pub fn deserialize_value_impl<'gc>(
             array.into()
         }
         AmfValue::StrictArray { id, values } => {
-            let empty_storage = ArrayStorage::new(0);
-            let array = ArrayObject::from_storage(activation.context, empty_storage);
+            let array = ArrayObject::empty(activation.context);
             object_map.insert(*id, array.into());
 
             let mut arr: Vec<Option<Value<'gc>>> = Vec::with_capacity(values.len());
