@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "在主线程运行"
     },
+    "settings_bfcache_behavior": {
+        "message": "往返缓存行为"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "恢复时显示消息"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "从中断的位置继续"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "重新加载内容"
+    },
     "settings_preferred_renderer": {
         "message": "首选渲染器"
     },
