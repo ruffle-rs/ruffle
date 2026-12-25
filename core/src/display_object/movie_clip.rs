@@ -1488,12 +1488,13 @@ impl<'gc> MovieClip<'gc> {
 
         for (_, tag) in remove_actions {
             let mut reader = data.read_from(tag.tag_start);
-            let QueuedTagAction::Remove(version) = tag.tag_type else {
-                unreachable!()
-            };
 
-            if let Err(e) = self.remove_object(context, &mut reader, version) {
-                tracing::error!("Error running queued tag: {:?}, got {}", tag.tag_type, e);
+            if let Err(e) = self.remove_object(context, &mut reader, tag.version) {
+                tracing::error!(
+                    "Error running queued tag: Remove({}), got {}",
+                    tag.version,
+                    e
+                );
             }
         }
 
@@ -1830,7 +1831,7 @@ impl<'gc> MovieClip<'gc> {
                 // TODO: We can only queue *new* object placement, existing
                 // objects still get updated too early.
                 let new_tag = QueuedTag {
-                    tag_type: QueuedTagAction::Place(params.version),
+                    version: params.version,
                     tag_start: params.tag_start,
                 };
                 let mut queued_tags = self.0.queued_tags.borrow_mut();
@@ -2593,12 +2594,13 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
             for (_, tag) in place_actions {
                 let mut reader = data.read_from(tag.tag_start);
-                let QueuedTagAction::Place(version) = tag.tag_type else {
-                    unreachable!()
-                };
 
-                if let Err(e) = self.place_object(context, &mut reader, version) {
-                    tracing::error!("Error running queued tag: {:?}, got {}", tag.tag_type, e);
+                if let Err(e) = self.place_object(context, &mut reader, tag.version) {
+                    tracing::error!(
+                        "Error running queued tag: Place({}), got {}",
+                        tag.version,
+                        e
+                    );
                 }
             }
         }
@@ -4429,10 +4431,7 @@ impl<'gc, 'a> MovieClip<'gc> {
         let tag_start = (tag_ptr.addr() - swf_ptr.addr()) as u64;
         let place_object = read_place_object(reader, version)?;
 
-        let new_tag = QueuedTag {
-            tag_type: QueuedTagAction::Place(version),
-            tag_start,
-        };
+        let new_tag = QueuedTag { version, tag_start };
         let mut queued_tags = self.0.queued_tags.borrow_mut();
         let bucket = queued_tags
             .entry(place_object.depth as Depth)
@@ -4509,10 +4508,7 @@ impl<'gc, 'a> MovieClip<'gc> {
             reader.read_remove_object_2()
         }?;
 
-        let new_tag = QueuedTag {
-            tag_type: QueuedTagAction::Remove(version),
-            tag_start,
-        };
+        let new_tag = QueuedTag { version, tag_start };
         let mut queued_tags = self.0.queued_tags.borrow_mut();
         let bucket = queued_tags
             .entry(remove_object.depth as Depth)
@@ -4979,17 +4975,8 @@ impl QueuedTagList {
 /// No more than one queued action is allowed to be processed on-queue.
 #[derive(Debug, Eq, PartialEq, Clone, Copy)]
 pub struct QueuedTag {
-    pub tag_type: QueuedTagAction,
+    pub version: u8,
     pub tag_start: u64,
-}
-
-/// The type of queued tag.
-///
-/// The u8 parameter is the tag version.
-#[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub enum QueuedTagAction {
-    Place(u8),
-    Remove(u8),
 }
 
 bitflags! {
