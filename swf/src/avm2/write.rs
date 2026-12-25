@@ -22,7 +22,7 @@ impl<W: Write> Writer<W> {
     pub fn write(&mut self, abc_file: AbcFile) -> Result<()> {
         self.write_u16(abc_file.minor_version)?;
         self.write_u16(abc_file.major_version)?;
-        self.write_constant_pool(&abc_file.constant_pool)?;
+        self.write_constant_pool(&abc_file.constant_pool, abc_file.has_floats())?;
 
         self.write_u30(abc_file.methods.len() as u32)?;
         for method in &abc_file.methods {
@@ -96,7 +96,11 @@ impl<W: Write> Writer<W> {
         Ok(())
     }
 
-    fn write_constant_pool(&mut self, constant_pool: &ConstantPool) -> Result<()> {
+    fn write_constant_pool(
+        &mut self,
+        constant_pool: &ConstantPool,
+        has_floats: bool,
+    ) -> Result<()> {
         if !constant_pool.ints.is_empty() {
             self.write_u30(constant_pool.ints.len() as u32 + 1)?;
             for n in &constant_pool.ints {
@@ -122,6 +126,17 @@ impl<W: Write> Writer<W> {
             }
         } else {
             self.write_u32(0)?;
+        }
+
+        if has_floats {
+            if !constant_pool.floats.is_empty() {
+                self.write_u30(constant_pool.floats.len() as u32 + 1)?;
+                for n in &constant_pool.floats {
+                    self.write_f32(*n)?;
+                }
+            } else {
+                self.write_u30(0)?;
+            }
         }
 
         if !constant_pool.strings.is_empty() {
@@ -1014,6 +1029,7 @@ pub mod tests {
                 ints: vec![],
                 uints: vec![],
                 doubles: vec![],
+                floats: vec![],
                 strings: vec![vec![b's']; 5],
                 namespaces: vec![],
                 namespace_sets: vec![],
