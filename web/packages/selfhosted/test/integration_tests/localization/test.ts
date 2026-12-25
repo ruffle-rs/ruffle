@@ -171,6 +171,16 @@ describe("Localization", () => {
         await expectTexts(player, ["en-US"]);
     });
 
+    it("falls back to en-US for an invalid preferred locale", async () => {
+        for (const locale of ["", "*"]) {
+            const player = await createPlayer([locale]);
+            await expectTexts(player, ["en-US"]);
+
+            const menu = await player.shadow$("#context-menu");
+            expect(await menu.getAttribute("dir")).to.equal("ltr");
+        }
+    });
+
     it("falls back to en-US for texts missing in the locale", async () => {
         // Not every text is translated to every locale.
         const player = await createPlayer(["th-TH"]);
