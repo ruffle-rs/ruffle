@@ -15,6 +15,7 @@ workspace = true
 anyhow = { workspace = true }
 clap = { workspace = true }
 futures = { workspace = true }
+hound = "3.5.1"
 image = { workspace = true, features = ["png"] }
 indicatif = { workspace = true }
 rayon = { workspace = true }
