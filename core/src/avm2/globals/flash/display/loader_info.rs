@@ -85,8 +85,12 @@ pub fn get_bytes_total<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(loader_stream) = this.as_loader_info_object().map(|o| o.loader_stream()) {
-        match loader_stream {
+    if let Some(loader_info) = this.as_loader_info_object() {
+        if let Some((_, total)) = loader_info.download_progress() {
+            return Ok(Value::from_usize_lossy(total));
+        }
+
+        match loader_info.loader_stream() {
             LoaderStream::NotYetLoaded(swf, _, _) => {
                 return Ok(Value::from_usize_lossy(swf.compressed_len()));
             }
@@ -108,6 +112,10 @@ pub fn get_bytes_loaded<'gc>(
     let this = this.as_object().unwrap();
 
     let loader_info = this.as_loader_info_object().unwrap();
+    if let Some((loaded, _)) = loader_info.download_progress() {
+        return Ok(Value::from_usize_lossy(loaded));
+    }
+
     let loader_stream = loader_info.loader_stream();
     match loader_stream {
         LoaderStream::NotYetLoaded(swf, None, _) => {
