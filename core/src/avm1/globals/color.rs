@@ -94,30 +94,22 @@ fn get_transform<'gc>(
             &activation.context.strings,
             Some(activation.prototypes().object),
         );
-        out.set(
-            istr!("ra"),
-            color_transform.r_multiply.to_f64() * 100.0,
-            activation,
-        )?;
-        out.set(
-            istr!("ga"),
-            color_transform.g_multiply.to_f64() * 100.0,
-            activation,
-        )?;
-        out.set(
-            istr!("ba"),
-            color_transform.b_multiply.to_f64() * 100.0,
-            activation,
-        )?;
-        out.set(
-            istr!("aa"),
-            color_transform.a_multiply.to_f64() * 100.0,
-            activation,
-        )?;
-        out.set(istr!("rb"), color_transform.r_add, activation)?;
-        out.set(istr!("gb"), color_transform.g_add, activation)?;
-        out.set(istr!("bb"), color_transform.b_add, activation)?;
-        out.set(istr!("ab"), color_transform.a_add, activation)?;
+
+        let properties: [(AvmString<'gc>, f64); 8] = [
+            (istr!("ra"), color_transform.r_multiply.to_f64() * 100.0),
+            (istr!("rb"), color_transform.r_add.into()),
+            (istr!("ga"), color_transform.g_multiply.to_f64() * 100.0),
+            (istr!("gb"), color_transform.g_add.into()),
+            (istr!("ba"), color_transform.b_multiply.to_f64() * 100.0),
+            (istr!("bb"), color_transform.b_add.into()),
+            (istr!("aa"), color_transform.a_multiply.to_f64() * 100.0),
+            (istr!("ab"), color_transform.a_add.into()),
+        ];
+
+        for (name, value) in properties {
+            out.define_value(activation.gc(), name, value.into(), Attribute::empty());
+        }
+
         Ok(out.into())
     } else {
         Ok(Value::Undefined)
