@@ -1,0 +1,11 @@
+DefineMorphShape, ratio 0: left -99, top -99, right 1299, bottom 1299
+DefineMorphShape, ratio 32768: left 151, top 251, right 2149, bottom 2349
+DefineMorphShape, ratio 65535: left 401, top 601, right 2999, bottom 3399
+DefineMorphShape2, ratio 0: left 1, top 1, right 1199, bottom 1199
+DefineMorphShape2, ratio 32768: left 301, top 401, right 1999, bottom 2199
+DefineMorphShape2, ratio 65535: left 601, top 801, right 2799, bottom 3199
+between twips, ratio 49152: left -3195, top -1908, right 2511, bottom 3375
+ratio changed to 32768 on the timeline: left 301, top 401, right 1999, bottom 2199
+child at x = 5, ratio 32768: left 401, top 401, right 2099, bottom 2199
+child in button mode, ratio 32768: left 101, top 1, right 1299, bottom 1199
+button state, ratio 32768: left 1, top 1, right 1199, bottom 1199

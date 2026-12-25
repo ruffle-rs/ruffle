@@ -2,7 +2,10 @@
 
 use crate::avm2::StageObject;
 use crate::avm2::activation::Activation;
-use crate::avm2::error::{make_error_2005, make_error_2007, make_error_2008, make_error_2078};
+use crate::avm2::error::{
+    Error2004Type, make_error_2004, make_error_2005, make_error_2007, make_error_2008,
+    make_error_2078,
+};
 use crate::avm2::filters::FilterAvm2Ext;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::flash::geom::transform::color_transform_from_transform_object;
@@ -18,13 +21,14 @@ use crate::avm2::{ArrayObject, ArrayStorage};
 use crate::avm2::{ClassObject, Error};
 use crate::context::UpdateContext;
 use crate::display_object::{BoundsMode, DisplayObject, HitTestOptions, TDisplayObject};
-use crate::ecma_conversions::round_to_even;
+use crate::ecma_conversions::{f64_to_wrapping_i32, round_to_even};
 use crate::string::AvmString;
 use crate::types::{Degrees, Percent};
 use crate::vminterface::Instantiator;
 use crate::{avm2_stub_getter, avm2_stub_setter};
 use ruffle_render::blend::ExtendedBlendMode;
 use ruffle_render::filters::Filter;
+use ruffle_render::scale9;
 use std::str::FromStr;
 use swf::{Color, Point, Rectangle, Twips};
 
@@ -127,14 +131,23 @@ pub fn get_scale9grid<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    avm2_stub_getter!(activation, "flash.display.DisplayObject", "scale9Grid");
     if let Some(dobj) = this.as_display_object() {
-        let rect = dobj.scaling_grid();
-        return if rect.is_valid() {
-            new_rectangle(activation, rect)
-        } else {
-            Ok(Value::Null)
-        };
+        let grid = dobj.scaling_grid();
+        if !grid.is_valid() {
+            return Ok(Value::Null);
+        }
+
+        let wrapping_size = |min: Twips, max: Twips| Twips::new(max.get().wrapping_sub(min.get()));
+        let args = [
+            grid.x_min,
+            grid.y_min,
+            wrapping_size(grid.x_min, grid.x_max),
+            wrapping_size(grid.y_min, grid.y_max),
+        ]
+        .map(|twips| Value::from(twips.trunc_to_pixel().to_pixels()));
+
+        let rectangle_class = activation.avm2().classes().rectangle;
+        return rectangle_class.construct(activation, &args);
     }
 
     Ok(Value::Undefined)
@@ -148,13 +161,49 @@ pub fn set_scale9grid<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    avm2_stub_setter!(activation, "flash.display.DisplayObject", "scale9Grid");
     if let Some(dobj) = this.as_display_object() {
-        let rect = match args.try_get_object(0) {
-            None => Rectangle::default(),
-            Some(rect) => object_to_rectangle(rect),
+        // Even a null or refused grid stops the timeline from changing the object.
+        dobj.set_transformed_by_script(true);
+
+        let Some(rect) = args.try_get_object(0) else {
+            dobj.set_scaling_grid(Rectangle::default());
+            return Ok(Value::Undefined);
         };
-        dobj.set_scaling_grid(rect);
+
+        let [x, y, width, height] = [
+            rectangle_slots::X,
+            rectangle_slots::Y,
+            rectangle_slots::WIDTH,
+            rectangle_slots::HEIGHT,
+        ]
+        .map(|slot| rect.get_slot(slot).as_f64());
+
+        // The grid is kept to the twip, not rounded to whole pixels.
+        let twips = |pixels: f64| {
+            Twips::new(f64_to_wrapping_i32(
+                (pixels * f64::from(Twips::TWIPS_PER_PIXEL)).round_ties_even(),
+            ))
+        };
+        let grid = Rectangle {
+            x_min: twips(x),
+            y_min: twips(y),
+            x_max: twips(x + width),
+            y_max: twips(y + height),
+        };
+
+        // A refused grid is still stored.
+        dobj.set_scaling_grid(grid);
+
+        // An object in 3D can be rotated, skewed or flipped.
+        let accepts_matrix =
+            scale9::accepts_matrix(&dobj.base().matrix()) || dobj.base().has_matrix3d_stub();
+
+        if !accepts_matrix || !scale9::accepts_grid(&dobj.scale9_bounds(), &grid) {
+            return Err(make_error_2004(activation, Error2004Type::ArgumentError));
+        }
+
+        // Nothing renders with the grid yet.
+        avm2_stub_setter!(activation, "flash.display.DisplayObject", "scale9Grid");
     }
 
     Ok(Value::Undefined)

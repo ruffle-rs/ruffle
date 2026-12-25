@@ -1,0 +1,18 @@
+num_ticks = 3
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
+
+[[compilers]]
+type = "Swfasm"
+source = "swf11.swfasm"
+target = "swf11.swf"
+
+[[compilers]]
+type = "Swfasm"
+source = "swf12.swfasm"
+target = "swf12.swf"
