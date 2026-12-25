@@ -1,0 +1,15 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 32
+
+[approximations]
+epsilon = 2
+number_patterns = ['(\d+) (\d+) (\d+) (\d+)$']
+
+[player_options]
+with_renderer = { optional = false }

@@ -1,0 +1,52 @@
+normal, opaque, over nothing: 255 192 64 128
+normal, half transparent, over nothing: 127 193 64 128
+layer, opaque, over nothing: 255 192 64 128
+layer, half transparent, over nothing: 127 193 64 128
+multiply, opaque, over nothing: 255 192 64 128
+multiply, half transparent, over nothing: 127 193 64 128
+screen, opaque, over nothing: 255 192 64 128
+screen, half transparent, over nothing: 127 193 64 128
+lighten, opaque, over nothing: 255 192 64 128
+lighten, half transparent, over nothing: 127 193 64 128
+darken, opaque, over nothing: 255 192 64 128
+darken, half transparent, over nothing: 127 193 64 128
+difference, opaque, over nothing: 255 192 64 128
+difference, half transparent, over nothing: 127 193 64 128
+add, opaque, over nothing: 255 192 64 128
+add, half transparent, over nothing: 127 193 64 128
+subtract, opaque, over nothing: 255 0 0 0
+subtract, half transparent, over nothing: 127 0 0 0
+invert, opaque, over nothing: 255 255 255 255
+invert, half transparent, over nothing: 127 255 255 255
+overlay, opaque, over nothing: 255 192 64 128
+overlay, half transparent, over nothing: 127 193 64 128
+hardlight, opaque, over nothing: 255 191 64 127
+hardlight, half transparent, over nothing: 127 191 64 126
+multiply, opaque, over half transparent: 255 120 56 72
+multiply, half transparent, over half transparent: 190 102 102 59
+multiply, half transparent, over opaque: 255 56 120 24
+multiply, opaque, over opaque: 255 48 48 16
+lighten, opaque, over half transparent: 255 192 128 128
+lighten, half transparent, over half transparent: 190 150 150 96
+lighten, half transparent, over opaque: 255 128 192 80
+lighten, opaque, over opaque: 255 192 192 128
+darken, opaque, over half transparent: 255 128 64 80
+darken, half transparent, over half transparent: 190 107 107 64
+darken, half transparent, over opaque: 255 64 128 32
+darken, opaque, over opaque: 255 64 64 32
+difference, opaque, over half transparent: 255 160 96 112
+difference, half transparent, over half transparent: 190 129 129 86
+difference, half transparent, over opaque: 255 96 160 64
+difference, opaque, over opaque: 255 128 128 96
+invert, opaque, over half transparent: 255 223 159 239
+invert, half transparent, over half transparent: 190 170 170 170
+invert, half transparent, over opaque: 255 127 127 127
+invert, opaque, over opaque: 255 191 63 223
+overlay, opaque, over half transparent: 255 144 112 80
+overlay, half transparent, over half transparent: 190 118 139 64
+overlay, half transparent, over opaque: 255 80 176 32
+overlay, opaque, over opaque: 255 96 160 32
+hardlight, opaque, over half transparent: 255 176 80 80
+hardlight, half transparent, over half transparent: 190 139 118 64
+hardlight, half transparent, over opaque: 255 112 144 32
+hardlight, opaque, over opaque: 255 160 96 32
