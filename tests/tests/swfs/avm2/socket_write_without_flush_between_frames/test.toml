@@ -1,0 +1,3 @@
+num_ticks = 60
+# The timers fire every 150 ms, so ticks of 50 ms run them on time.
+tick_rate = 50.0
