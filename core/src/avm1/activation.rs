@@ -749,7 +749,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_clone_sprite(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let depth = self.context.avm1.pop().coerce_to_i32(self)?;
-        let target = self.context.avm1.pop().coerce_to_string(self)?;
+        let target = self.context.avm1.pop().coerce_to_property_name(self)?;
         let source = self.context.avm1.pop();
         let start_clip = self.target_clip_or_root();
         let source_clip = self.resolve_target_display_object(start_clip, source, true)?;
@@ -858,7 +858,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_call_function(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let fn_name_value = self.context.avm1.pop();
-        let fn_name = fn_name_value.coerce_to_string(self)?;
+        let fn_name = fn_name_value.coerce_to_property_name(self)?;
         let num_args = self.context.avm1.pop().coerce_to_u32(self)? as usize;
         let args = self.pop_call_args(num_args);
 
@@ -894,7 +894,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let method_name = if method_name == Value::Undefined {
             istr!(self, "")
         } else {
-            method_name.coerce_to_string(self)?
+            method_name.coerce_to_property_name(self)?
         };
 
         let result = if method_name.is_empty() {
@@ -1032,7 +1032,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // object in the same way as Action::SetVariable.
         let value = self.context.avm1.pop();
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
         self.define_local(name, value)?;
         Ok(FrameControl::Continue)
     }
@@ -1043,7 +1043,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // Though this isn't in the SWF19 spec, dot paths and slash paths are also supported and affect the related
         // object in the same way as Action::SetVariable, if the variable doesn't already exist on the mentioned object.
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
         if !self.in_local_scope() && name.find(b":.".as_ref()).is_some() {
             if matches!(
                 self.get_variable(name)?,
@@ -1059,7 +1059,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_delete(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
         let object = self.context.avm1.pop();
 
         let success = if let Some(object) = object.as_object_resolving_clip(self) {
@@ -1075,7 +1075,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_delete_2(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
 
         let success = if let Some((path, var_name)) = name.rsplit_once(b":.".as_ref()) {
             let path = AvmString::new(self.gc(), path);
@@ -1133,7 +1133,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_enumerate(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let name_value = self.context.avm1.pop();
-        let name = name_value.coerce_to_string(self)?;
+        let name = name_value.coerce_to_property_name(self)?;
         let value: Value<'gc> = self.get_variable(name)?.into();
         self.context.avm1.push(Value::Undefined); // Sentinel that indicates end of enumeration
 
@@ -1208,7 +1208,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_get_member(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
         let object_val = self.context.avm1.pop();
         let object = object_val.coerce_to_object_or_bare(self)?;
 
@@ -1272,7 +1272,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_get_variable(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let var_path = self.context.avm1.pop();
-        let path = var_path.coerce_to_string(self)?;
+        let path = var_path.coerce_to_property_name(self)?;
 
         let value: Value<'gc> = self.get_variable(path)?.into();
 
@@ -1600,7 +1600,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             for _ in 0..num_props as usize {
                 let value = self.context.avm1.pop();
                 let name_val = self.context.avm1.pop();
-                let name = name_val.coerce_to_string(self)?;
+                let name = name_val.coerce_to_property_name(self)?;
                 object.set(name, value, self)?;
             }
             Value::Object(object)
@@ -1831,7 +1831,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let method_name = if method_name == Value::Undefined {
             istr!(self, "")
         } else {
-            method_name.coerce_to_string(self)?
+            method_name.coerce_to_property_name(self)?
         };
 
         let result = if method_name.is_empty() {
@@ -2000,7 +2000,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     fn action_set_member(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
         let value = self.context.avm1.pop();
         let name_val = self.context.avm1.pop();
-        let name = name_val.coerce_to_string(self)?;
+        let name = name_val.coerce_to_property_name(self)?;
 
         let object = self.context.avm1.pop().coerce_to_object_or_bare(self)?;
         object.set(name, value, self)?;
@@ -2059,7 +2059,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         // Flash 4-style variable
         let value = self.context.avm1.pop();
         let var_path_val = self.context.avm1.pop();
-        let var_path = var_path_val.coerce_to_string(self)?;
+        let var_path = var_path_val.coerce_to_property_name(self)?;
         self.set_variable(var_path, value)?;
         Ok(FrameControl::Continue)
     }
