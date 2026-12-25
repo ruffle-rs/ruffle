@@ -1,0 +1,20 @@
+enterFrame 2
+goto 2 done
+enterFrame 3
+late frame1
+goto 3 done
+enterFrame 4
+deep frame1
+goto 4 done
+enterFrame 5
+late frame2
+quiet script
+goto 5 done
+enterFrame 6
+deep frame2
+jumper frame1, going to frame 3
+jumper frame1 end
+jumper frame3
+goto 6 done
+enterFrame 7
+done
