@@ -1,0 +1,30 @@
+Clips on top of each other, on all of them
+  getters run: bottom clip, lower child of the middle clip, upper child of the middle clip, top clip
+  pressed: top clip
+Clips on top of each other, on the bottom clip only
+  getters run: bottom clip, lower child of the middle clip, upper child of the middle clip, top clip
+  pressed: bottom clip
+Mask, inside it on every clip
+  getters run: bottom clip, masked clip, clip above, mask
+  pressed: mask
+Mask, outside it on every clip
+  getters run: bottom clip, clip above, mask
+  pressed: clip above
+Two masks, inside both on every clip
+  getters run: bottom clip, clip between the masks, clip above, lower mask, upper mask
+  pressed: upper mask
+Two masks, outside both on the bottom clip only
+  getters run: bottom clip, clip between the masks, clip above, lower mask, upper mask
+  pressed: bottom clip
+Second mask closing the first one's range, inside both
+  getters run: bottom clip, masked clip, first mask
+  pressed: first mask
+Second mask closing the first one's range, outside both on the bottom clip only
+  getters run: bottom clip, first mask
+  pressed: bottom clip
+Mask inside another mask's range, inside both on every clip
+  getters run: bottom clip, masked clip, clip above, outer mask
+  pressed: outer mask
+Mask inside another mask's range, outside the outer mask on the inner mask
+  getters run: bottom clip, clip above, outer mask
+  pressed: clip above
