@@ -1,0 +1,46 @@
+enterFrame 2
+on the stage
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+enterFrame 3
+orphan
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+enterFrame 4
+hidden button state
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+enterFrame 5
+Kid constructed in frame 2
+frame 3 script
+moved orphan done
+enterFrame 6
+goto after adding a script done
+added script
+enterFrame 7
+enterFrame 8
+Kid constructed in frame 2
+enterFrame 9
+frame 3 script
+enterFrame 10
+enterFrame 11
+enterFrame 12
+enterFrame 13
+enterFrame 14
+Kid constructed in frame 2
+enterFrame 15
+frame 3 script
+enterFrame 16
+button state in a holder
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+enterFrame 17
+done
