@@ -18,6 +18,10 @@ package flash.system {
 
         public static native function exit(code:uint):void;
 
+        public static native function get useCodePage():Boolean;
+
+        public static native function set useCodePage(value:Boolean):void;
+
         public static function get freeMemory():Number {
             stub_getter("flash.system.System", "freeMemory");
             return 1024*1024*10; // 10MB

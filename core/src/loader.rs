@@ -40,7 +40,7 @@ use crate::string::{AvmString, StringContext};
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::vminterface::Instantiator;
 use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
-use encoding_rs::{UTF_8, WINDOWS_1252};
+use encoding_rs::{Encoding, UTF_8, WINDOWS_1252};
 use gc_arena::Collect;
 use indexmap::IndexMap;
 use memchr::memmem;
@@ -48,6 +48,7 @@ use ruffle_common::tag_utils::LoadBytesInfo;
 use ruffle_macros::istr;
 use ruffle_render::utils::{JpegTagFormat, determine_jpeg_tag_format};
 use slotmap::{SlotMap, new_key_type};
+use std::borrow::Cow;
 use std::fmt;
 use std::str::FromStr;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -510,7 +511,13 @@ impl Default for LoadManager<'_> {
 async fn wait_for_full_response(
     response: OwnedFuture<Box<dyn SuccessResponse>, ErrorResponse>,
 ) -> Result<(Vec<u8>, String, u16, bool), ErrorResponse> {
-    let response = response.await?;
+    read_full_response(response.await?).await
+}
+
+/// Read the response body, preserving the final URL on read errors.
+async fn read_full_response(
+    response: Box<dyn SuccessResponse>,
+) -> Result<(Vec<u8>, String, u16, bool), ErrorResponse> {
     let url = response.url().to_string();
     let status = response.status();
     let redirected = response.redirected();
@@ -973,6 +980,19 @@ pub fn load_root_movie<'gc>(
     })
 }
 
+/// Approximate Flash's system code page using the response charset or encoding detection.
+fn decode_with_codepage<'a>(
+    body: &'a [u8],
+    text_encoding: Option<&'static Encoding>,
+) -> Cow<'a, str> {
+    let encoding = text_encoding.unwrap_or_else(|| {
+        let mut detector = EncodingDetector::new(Iso2022JpDetection::Allow);
+        detector.feed(body, true);
+        detector.guess(None, Utf8Detection::Allow)
+    });
+    encoding.decode(body).0
+}
+
 /// Kick off a form data load into an AVM1 object.
 ///
 /// Returns the loader's async process, which you will need to spawn.
@@ -1000,17 +1020,7 @@ pub fn load_form_into_object<'gc>(
 
             let utf8_string;
             let utf8_body = if activation.context.system.use_codepage {
-                // Determine the encoding
-                let encoding = if let Some(encoding) = response_encoding {
-                    encoding
-                } else {
-                    let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
-                    encoding_detector.feed(&body, true);
-                    encoding_detector.guess(None, Utf8Detection::Allow)
-                };
-
-                // Convert the text into UTF-8
-                utf8_string = encoding.decode(&body).0;
+                utf8_string = decode_with_codepage(&body, response_encoding);
                 utf8_string.as_bytes()
             } else if activation.context.root_swf.version() <= 5 {
                 utf8_string = WINDOWS_1252.decode(&body).0;
@@ -1203,6 +1213,22 @@ pub fn load_stylesheet<'gc>(
     })
 }
 
+/// Decode `URLLoader` text and variables. A BOM takes precedence over `System.useCodePage`.
+fn decode_url_loader_text<'gc>(
+    activation: &mut Avm2Activation<'_, 'gc>,
+    body: &[u8],
+    text_encoding: Option<&'static Encoding>,
+) -> AvmString<'gc> {
+    if !activation.context.system.use_codepage
+        || body.is_empty()
+        || Encoding::for_bom(body).is_some()
+    {
+        return strip_bom(activation, body);
+    }
+
+    AvmString::new_utf8(activation.gc(), decode_with_codepage(body, text_encoding))
+}
+
 /// Kick off a data load into a `URLLoader`, updating
 /// its `data` property when the load completes.
 ///
@@ -1220,7 +1246,10 @@ pub fn load_data_into_url_loader<'gc>(
             .lock()
             .unwrap()
             .fetch(request, FetchReason::UrlLoader);
-        let response = wait_for_full_response(fetch).await;
+        let (text_encoding, response) = match fetch.await {
+            Ok(response) => (response.text_encoding(), read_full_response(response).await),
+            Err(error) => (None, Err(error)),
+        };
 
         player.lock().unwrap().update(|uc| {
             let target = Avm2Object::from(target.fetch(uc));
@@ -1229,6 +1258,7 @@ pub fn load_data_into_url_loader<'gc>(
 
             fn set_data<'a, 'gc: 'a>(
                 body: Vec<u8>,
+                text_encoding: Option<&'static Encoding>,
                 activation: &mut Avm2Activation<'a, 'gc>,
                 target: Avm2Object<'gc>,
             ) {
@@ -1258,7 +1288,7 @@ pub fn load_data_into_url_loader<'gc>(
                     if body.is_empty() {
                         None
                     } else {
-                        let string_value = strip_bom(activation, &body);
+                        let string_value = decode_url_loader_text(activation, &body, text_encoding);
 
                         activation
                             .avm2()
@@ -1272,7 +1302,7 @@ pub fn load_data_into_url_loader<'gc>(
                         tracing::warn!("Invalid URLLoaderDataFormat: {}", data_format);
                     }
 
-                    Some(strip_bom(activation, &body).into())
+                    Some(decode_url_loader_text(activation, &body, text_encoding).into())
                 };
 
                 if let Some(data_object) = data_object {
@@ -1286,18 +1316,11 @@ pub fn load_data_into_url_loader<'gc>(
                 Ok((body, _, status, redirected)) => {
                     let total_len = body.len();
 
-                    // FIXME - the "open" event should be fired earlier, just before
-                    // we start to fetch the data.
-                    // However, the "open" event should not be fired if an IO error
-                    // occurs opening the connection (e.g. if a file does not exist on disk).
-                    // We currently have no way of detecting this, so we settle for firing
-                    // the event after the entire fetch is complete. This causes there
-                    // to a longer delay between the initial load triggered by the script
-                    // and the "load" event firing, but it ensures that we match
-                    // the Flash behavior w.r.t when an event is fired vs not fired.
+                    // FIXME: Fire "open" when the connection succeeds, before reading the body.
+                    // An "open" handler can change System.useCodePage before we decode the data.
                     let open_evt = Avm2EventObject::bare_default_event(activation.context, "open");
                     Avm2::dispatch_event(activation.context, open_evt, target);
-                    set_data(body, &mut activation, target);
+                    set_data(body, text_encoding, &mut activation, target);
 
                     // FIXME - we should fire "progress" events as we receive data, not
                     // just at the end
@@ -1326,10 +1349,7 @@ pub fn load_data_into_url_loader<'gc>(
                         response.error
                     );
 
-                    // Testing with Flash shoes that the 'data' property is cleared
-                    // when an error occurs
-
-                    set_data(Vec::new(), &mut activation, target);
+                    set_data(Vec::new(), None, &mut activation, target);
 
                     let (status_code, redirected) =
                         if let Error::HttpNotOk(_, status_code, redirected, _) = response.error {

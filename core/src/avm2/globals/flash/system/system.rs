@@ -50,3 +50,21 @@ pub fn exit<'gc>(
     // TODO: Actually quit.
     Err("Unsupported System.exit() was called".into())
 }
+
+pub fn get_use_code_page<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    Ok(activation.context.system.use_codepage.into())
+}
+
+pub fn set_use_code_page<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Value<'gc>,
+    args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    activation.context.system.use_codepage = args.get_bool(0);
+
+    Ok(Value::Undefined)
+}
