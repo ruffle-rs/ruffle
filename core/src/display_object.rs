@@ -658,6 +658,14 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.contains_flag(DisplayObjectFlags::AVM1_PENDING_REMOVAL)
     }
 
+    pub fn frame_constructed(&self) -> bool {
+        self.contains_flag(DisplayObjectFlags::FRAME_CONSTRUCTED)
+    }
+
+    pub fn set_frame_constructed(&self, value: bool) {
+        self.set_flag(DisplayObjectFlags::FRAME_CONSTRUCTED, value);
+    }
+
     pub fn should_skip_next_enter_frame(&self) -> bool {
         self.contains_flag(DisplayObjectFlags::SKIP_NEXT_ENTER_FRAME)
     }
@@ -1922,10 +1930,16 @@ pub trait TDisplayObject<'gc>:
     /// Set the parent of this display object.
     #[no_dynamic]
     fn set_parent(self, context: &mut UpdateContext<'gc>, parent: Option<DisplayObject<'gc>>) {
-        let had_parent = self.parent().is_some();
+        let old_parent = self.parent();
         let write = Gc::write(context.gc(), self.base());
         DisplayObjectBase::set_parent_ignoring_orphan_list(write, parent);
-        let parent_removed = had_parent && parent.is_none();
+        let parent_removed = old_parent.is_some() && parent.is_none();
+
+        // This object may have something to construct, and the old parent, which
+        // may keep it in its display list, won't be told about it anymore.
+        for parent in [old_parent, parent].into_iter().flatten() {
+            parent.invalidate_frame_construction();
+        }
 
         if parent_removed {
             if let Some(int) = self.as_interactive() {
@@ -2363,6 +2377,23 @@ pub trait TDisplayObject<'gc>:
     /// 2. That newly created children have been instantiated and are present
     ///    as properties on the class
     fn construct_frame(self, _context: &mut UpdateContext<'gc>) {}
+
+    /// Whether `construct_frame` may have something to do for this object or its children.
+    fn may_need_frame_construction(self) -> bool {
+        self.movie().is_action_script_3() && self.object2().is_none()
+    }
+
+    /// To be called when `construct_frame` may have something to do for this object again.
+    #[no_dynamic]
+    fn invalidate_frame_construction(self) {
+        // The flag is only set on objects whose children don't need anything
+        // either, so an object without it has no ancestor with it.
+        let mut object = Some(self);
+        while let Some(flagged) = object.filter(|object| object.base().frame_constructed()) {
+            flagged.base().set_frame_constructed(false);
+            object = flagged.parent();
+        }
+    }
 
     /// To be called when an AVM2 display object has finished being constructed.
     ///
@@ -3028,6 +3059,10 @@ bitflags! {
         /// events before removing it. Removing it again with these methods in
         /// the meantime throws an error.
         const BEING_REMOVED_BY_AVM2   = 1 << 17;
+
+        /// Whether `construct_frame` has nothing left to do for this object and its children.
+        /// It's unset on an object and its ancestors whenever that may have changed.
+        const FRAME_CONSTRUCTED       = 1 << 18;
     }
 }
 
