@@ -1,0 +1,37 @@
+default
+  ab: 0, own true
+  aa: 100, own true
+  bb: 0, own true
+  ba: 100, own true
+  gb: 0, own true
+  ga: 100, own true
+  rb: 0, own true
+  ra: 100, own true
+setTransform
+  ab: -4, own true
+  aa: 25, own true
+  bb: 3, own true
+  ba: 50, own true
+  gb: -2, own true
+  ga: -75, own true
+  rb: 1, own true
+  ra: 125, own true
+setRGB
+  ab: -4, own true
+  aa: 25, own true
+  bb: 86, own true
+  ba: 0, own true
+  gb: 52, own true
+  ga: 0, own true
+  rb: 18, own true
+  ra: 0, own true
+inherited setter
+  ab: -4, own true
+  aa: 25, own true
+  bb: 86, own true
+  ba: 0, own true
+  gb: 52, own true
+  ga: 0, own true
+  rb: 18, own true
+  ra: 0, own true
+Done
