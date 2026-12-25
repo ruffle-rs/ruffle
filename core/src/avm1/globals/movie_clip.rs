@@ -584,7 +584,6 @@ fn begin_bitmap_fill<'gc>(
                 width: bitmap_data.width(),
                 height: bitmap_data.height(),
             };
-            let id = movie_clip.drawing_mut().add_bitmap(bitmap);
 
             let mut matrix = avm1::globals::matrix::object_to_matrix_or_default(
                 args.get(1)
@@ -594,6 +593,8 @@ fn begin_bitmap_fill<'gc>(
             )?;
             // Flash matrix is in pixels. Scale from pixels to twips.
             matrix *= Matrix::scale(Twips::TWIPS_PER_PIXEL as f32, Twips::TWIPS_PER_PIXEL as f32);
+
+            let id = movie_clip.drawing_mut().add_bitmap(bitmap, matrix);
 
             // `repeating` defaults to true, `smoothed` to false.
             // `smoothed` parameter may not be listed in some documentation.

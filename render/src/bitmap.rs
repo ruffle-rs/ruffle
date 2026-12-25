@@ -51,6 +51,11 @@ pub struct BitmapSize {
 pub trait BitmapSource {
     fn bitmap_size(&self, id: u16) -> Option<BitmapSize>;
     fn bitmap_handle(&self, id: u16, renderer: &mut dyn RenderBackend) -> Option<BitmapHandle>;
+
+    /// The unrounded matrix of a bitmap fill, or `None` to use the fill style's 16.16 one.
+    fn bitmap_fill_matrix(&self, _id: u16) -> Option<Matrix> {
+        None
+    }
 }
 
 pub type RgbaBufRead<'a> = Box<dyn FnOnce(&[u8], u32) + 'a>;
