@@ -10,7 +10,7 @@ use crate::avm2::object::{
     E4XOrXml, NotificationCommand, QNameObject, TObject, XmlListObject, XmlObject,
 };
 use crate::avm2::parameters::ParametersExt;
-use crate::avm2::{Activation, ArrayObject, ArrayStorage, Error, Multiname, Value};
+use crate::avm2::{Activation, ArrayObject, Error, Multiname, Value};
 use crate::avm2_stub_method;
 use crate::string::AvmString;
 
@@ -587,7 +587,7 @@ pub fn in_scope_namespaces<'gc>(
     // 4. Let a be a new Array created as if by calling the constructor, new Array()
     // ...
     // 7. Return a
-    Ok(ArrayObject::from_storage(activation.context, ArrayStorage::from_iter(in_scope_ns)).into())
+    Ok(ArrayObject::from_iter(activation.context, in_scope_ns).into())
 }
 
 pub fn namespace_declarations<'gc>(
@@ -633,11 +633,7 @@ pub fn namespace_declarations<'gc>(
     // 9.a. Call the [[Put]] method of a with arguments ToString(i) and ns
     // 9.b. Let i = i + 1
     // 10. Return a
-    Ok(ArrayObject::from_storage(
-        activation.context,
-        ArrayStorage::from_iter(declared_namespaces),
-    )
-    .into())
+    Ok(ArrayObject::from_iter(activation.context, declared_namespaces).into())
 }
 
 pub fn local_name<'gc>(

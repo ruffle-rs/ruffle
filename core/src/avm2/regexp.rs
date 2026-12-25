@@ -7,7 +7,7 @@ use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::FunctionObject;
-use crate::avm2::{ArrayObject, ArrayStorage, Value};
+use crate::avm2::{ArrayObject, Value};
 use crate::context::UpdateContext;
 use crate::string::WString;
 use crate::string::{AvmString, Units, WStrToUtf8};
@@ -327,30 +327,30 @@ impl<'gc> RegExp<'gc> {
 
         // The empty regex is a special case which splits into characters.
         if self.source.is_empty() {
-            let storage = text
+            let mc = context.gc();
+            let iter = text
                 .chars()
                 .take(limit)
                 .map_while(|c| c.ok())
-                .map(|c| AvmString::new(context.gc(), WString::from_char(c)))
-                .collect();
+                .map(|c| AvmString::new(mc, WString::from_char(c)));
 
-            return ArrayObject::from_storage(context, storage);
+            return ArrayObject::from_iter(context, iter);
         }
 
-        let mut storage = ArrayStorage::new(0);
+        let mut substrings = Vec::new();
 
         let mut start = 0;
         while let Some(m) = self.find_utf16_match(text, start) {
             if m.range.is_empty() {
                 break;
             }
-            storage.push(context.strings.substring(text, start..m.range.start).into());
-            if storage.length() >= limit {
+            substrings.push(context.strings.substring(text, start..m.range.start).into());
+            if substrings.len() >= limit {
                 break;
             }
             for c in m.captures.iter().filter_map(Option::as_ref) {
-                storage.push(context.strings.substring(text, c.clone()).into());
-                if storage.length() >= limit {
+                substrings.push(context.strings.substring(text, c.clone()).into());
+                if substrings.len() >= limit {
                     // Intentional bug to match Flash.
                     // Causes adding parts past limit.
                     break;
@@ -360,11 +360,11 @@ impl<'gc> RegExp<'gc> {
             start = m.range.end;
         }
 
-        if storage.length() < limit {
-            storage.push(AvmString::new(context.gc(), &text[start..]).into());
+        if substrings.len() < limit {
+            substrings.push(AvmString::new(context.gc(), &text[start..]).into());
         }
 
-        ArrayObject::from_storage(context, storage)
+        ArrayObject::from_slice(context, &substrings)
     }
 
     pub fn find_utf16_match(

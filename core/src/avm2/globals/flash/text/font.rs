@@ -128,12 +128,12 @@ pub fn enumerate_fonts<'gc>(
     });
 
     let font_class = activation.avm2().classes().font;
-    let storage = fonts
+    let mc = activation.gc();
+    let iter = fonts
         .into_iter()
-        .map(|font| FontObject::for_font(activation.gc(), font_class, font))
-        .collect();
+        .map(|font| FontObject::for_font(mc, font_class, font));
 
-    Ok(ArrayObject::from_storage(activation.context, storage).into())
+    Ok(ArrayObject::from_iter(activation.context, iter).into())
 }
 
 /// `Font.registerFont`

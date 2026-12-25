@@ -2,7 +2,6 @@
 
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
-use crate::avm2::array::ArrayStorage;
 use crate::avm2::error::{make_error_2001, make_error_2109};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::object::ArrayObject;
@@ -147,12 +146,12 @@ fn labels_for_scene<'gc>(
 
             frame_label_class.construct(activation, &args)
         })
-        .collect::<Result<ArrayStorage<'gc>, Error<'gc>>>()?;
+        .collect::<Result<Vec<Value<'gc>>, Error<'gc>>>()?;
 
     Ok((
         scene_name.to_string(),
         *scene_length,
-        ArrayObject::from_storage(activation.context, frame_labels),
+        ArrayObject::from_slice(activation.context, &frame_labels),
     ))
 }
 
@@ -283,9 +282,9 @@ pub fn get_scenes<'gc>(
 
                 scene_class.construct(activation, &args)
             })
-            .collect::<Result<ArrayStorage<'gc>, Error<'gc>>>()?;
+            .collect::<Result<Vec<Value<'gc>>, Error<'gc>>>()?;
 
-        return Ok(ArrayObject::from_storage(activation.context, scene_objects).into());
+        return Ok(ArrayObject::from_slice(activation.context, &scene_objects).into());
     }
 
     Ok(Value::Undefined)

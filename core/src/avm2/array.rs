@@ -91,11 +91,6 @@ impl<'gc> ArrayStorage<'gc> {
         }
     }
 
-    /// Convert a set of arguments into array storage.
-    pub fn from_args(values: &[Value<'gc>]) -> Self {
-        Self::from_iter(values.iter().copied())
-    }
-
     /// Wrap an existing storage Vec in an `ArrayStorage`.
     pub fn from_storage(storage: Vec<Option<Value<'gc>>>) -> Self {
         let occupied_count = storage.iter().filter(|v| v.is_some()).count();

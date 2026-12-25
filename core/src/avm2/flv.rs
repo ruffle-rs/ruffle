@@ -29,13 +29,13 @@ fn avm2_array_from_flv_values<'gc>(
     context: &mut UpdateContext<'gc>,
     values: Vec<FlvValue>,
 ) -> Avm2Value<'gc> {
-    let storage = values
+    let vec = values
         .iter()
         .cloned()
         .map(|v| v.to_avm2_value(context))
-        .collect();
+        .collect::<Vec<_>>();
 
-    ArrayObject::from_storage(context, storage).into()
+    ArrayObject::from_slice(context, &vec).into()
 }
 
 fn avm2_date_from_flv_date<'gc>(

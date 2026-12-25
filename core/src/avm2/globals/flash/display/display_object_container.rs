@@ -13,7 +13,7 @@ use crate::avm2::globals::slots::flash_geom_point as point_slots;
 use crate::avm2::object::{Object, TObject as _};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage, Error};
+use crate::avm2::{ArrayObject, Error};
 use crate::avm2_stub_method;
 use crate::context::UpdateContext;
 use crate::display_object::HitTestOptions;
@@ -562,7 +562,7 @@ pub fn get_objects_under_point<'gc>(
             let obj: Object<'gc> = obj.into();
 
             if obj != thisobj && child.hit_test_shape(activation.context, point, options) {
-                under_point.push(Some(obj.into()));
+                under_point.push(obj.into());
             }
         }
         if let Some(container) = child.as_container() {
@@ -572,10 +572,7 @@ pub fn get_objects_under_point<'gc>(
         }
     }
 
-    Ok(
-        ArrayObject::from_storage(activation.context, ArrayStorage::from_storage(under_point))
-            .into(),
-    )
+    Ok(ArrayObject::from_slice(activation.context, &under_point).into())
 }
 
 pub fn are_inaccessible_objects_under_point<'gc>(

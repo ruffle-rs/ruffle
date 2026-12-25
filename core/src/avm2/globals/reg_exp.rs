@@ -216,16 +216,16 @@ pub fn exec<'gc>(
             return Ok(Value::Null);
         };
 
-        let storage = matched
+        let substrings = matched
             .groups()
             .map(|range| {
                 range.map_or(Value::Undefined, |range| {
                     activation.strings().substring(text, range).into()
                 })
             })
-            .collect();
+            .collect::<Vec<_>>();
 
-        let object = ArrayObject::from_storage(activation.context, storage);
+        let object = ArrayObject::from_slice(activation.context, &substrings);
 
         for (name, range) in matched.named_groups() {
             let string = range.map_or(istr!(""), |range| {

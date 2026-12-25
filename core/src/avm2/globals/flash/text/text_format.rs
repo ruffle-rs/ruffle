@@ -585,8 +585,8 @@ pub fn get_tab_stops<'gc>(
             .tab_stops
             .as_ref()
             .map_or(Ok(Value::Null), |tab_stops| {
-                let tab_stop_storage = tab_stops.iter().copied().collect();
-                Ok(ArrayObject::from_storage(activation.context, tab_stop_storage).into())
+                let tab_stops = tab_stops.iter().copied();
+                Ok(ArrayObject::from_iter(activation.context, tab_stops).into())
             });
     }
 

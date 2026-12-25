@@ -2,7 +2,7 @@ use either::Either;
 use ruffle_render::pixel_bender::{PixelBenderType, PixelBenderTypeOpcode};
 
 use crate::avm2::error::{Error2004Type, make_error_2004};
-use crate::avm2::{Activation, ArrayObject, ArrayStorage, Error, Value};
+use crate::avm2::{Activation, ArrayObject, Error, Value};
 use crate::context::UpdateContext;
 use crate::ecma_conversions::f64_to_wrapping_i32;
 use crate::string::AvmString;
@@ -160,7 +160,7 @@ impl PixelBenderTypeExt for PixelBenderType {
             }
         };
 
-        let storage = match self {
+        let values_vec = match self {
             PixelBenderType::TString(string) => {
                 return Ok(AvmString::new_utf8(context.gc(), string).into());
             }
@@ -168,32 +168,33 @@ impl PixelBenderTypeExt for PixelBenderType {
                 if tint_as_int {
                     return Ok(i.into());
                 } else {
-                    ArrayStorage::from_iter([i])
+                    vec![i.into()]
                 }
             }
-            &PixelBenderType::TFloat(f) => ArrayStorage::from_iter([cv(f)]),
-            &PixelBenderType::TFloat2(f1, f2) => ArrayStorage::from_iter([cv(f1), cv(f2)]),
+            &PixelBenderType::TFloat(f) => vec![cv(f)],
+            &PixelBenderType::TFloat2(f1, f2) => vec![cv(f1), cv(f2)],
             &PixelBenderType::TFloat3(f1, f2, f3) => {
-                ArrayStorage::from_iter([cv(f1), cv(f2), cv(f3)])
+                vec![cv(f1), cv(f2), cv(f3)]
             }
             &PixelBenderType::TFloat4(f1, f2, f3, f4) => {
-                ArrayStorage::from_iter([cv(f1), cv(f2), cv(f3), cv(f4)])
+                vec![cv(f1), cv(f2), cv(f3), cv(f4)]
             }
-            &PixelBenderType::TFloat2x2(floats) => ArrayStorage::from_iter(floats.map(cv)),
-            &PixelBenderType::TFloat3x3(floats) => ArrayStorage::from_iter(floats.map(cv)),
-            &PixelBenderType::TFloat4x4(floats) => ArrayStorage::from_iter(floats.map(cv)),
+            &PixelBenderType::TFloat2x2(floats) => floats.map(cv).to_vec(),
+            &PixelBenderType::TFloat3x3(floats) => floats.map(cv).to_vec(),
+            &PixelBenderType::TFloat4x4(floats) => floats.map(cv).to_vec(),
             &PixelBenderType::TInt2(i1, i2) | &PixelBenderType::TBool2(i1, i2) => {
-                ArrayStorage::from_iter([i1, i2])
+                vec![i1.into(), i2.into()]
             }
             &PixelBenderType::TInt3(i1, i2, i3) | &PixelBenderType::TBool3(i1, i2, i3) => {
-                ArrayStorage::from_iter([i1, i2, i3])
+                vec![i1.into(), i2.into(), i3.into()]
             }
             &PixelBenderType::TInt4(i1, i2, i3, i4) | &PixelBenderType::TBool4(i1, i2, i3, i4) => {
-                ArrayStorage::from_iter([i1, i2, i3, i4])
+                vec![i1.into(), i2.into(), i3.into(), i4.into()]
             }
-            &PixelBenderType::TBool(b) => ArrayStorage::from_iter([b]),
+            &PixelBenderType::TBool(b) => vec![b.into()],
         };
 
-        Ok(ArrayObject::from_storage(context, storage).into())
+        // FIXME: This is a bit inefficient, is there a better way to do it?
+        Ok(ArrayObject::from_slice(context, &values_vec).into())
     }
 }

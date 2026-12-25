@@ -7,7 +7,7 @@ use crate::avm2::globals::flash::display::display_object::initialize_for_allocat
 use crate::avm2::object::{ClassObject, Object, TextFormatObject};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::value::Value;
-use crate::avm2::{ArrayObject, ArrayStorage, Avm2StrRepresentable, Error};
+use crate::avm2::{ArrayObject, Avm2StrRepresentable, Error};
 use crate::display_object::{AutoSizeMode, EditText, TextSelection};
 use crate::html::TextFormat;
 use crate::string::AvmString;
@@ -1566,8 +1566,9 @@ pub fn get_text_runs<'gc>(
                 ],
             )
         })
-        .collect::<Result<ArrayStorage<'gc>, Error<'gc>>>()?;
-    Ok(ArrayObject::from_storage(activation.context, array).into())
+        .collect::<Result<Vec<Value<'gc>>, Error<'gc>>>()?;
+
+    Ok(ArrayObject::from_slice(activation.context, &array).into())
 }
 
 pub fn get_line_index_of_char<'gc>(
