@@ -8,7 +8,6 @@ use crate::avm2::{
 };
 use crate::context::{RenderContext, UpdateContext};
 use crate::drawing::Drawing;
-use crate::fixed16_math::Fixed16Ext;
 use crate::string::{AvmString, WString};
 use crate::tag_utils::SwfMovie;
 use crate::types::{Degrees, Percent};
@@ -26,7 +25,7 @@ use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::num::NonZero;
-use swf::{CharacterId, Color, ColorTransform, Fixed8, Fixed16, Point, Rectangle, Twips};
+use swf::{CharacterId, Color, ColorTransform, Fixed8, Point, Rectangle, Twips};
 
 mod avm1_button;
 mod avm2_button;
@@ -39,6 +38,7 @@ mod loader_display;
 mod morph_shape;
 mod movie_clip;
 mod stage;
+mod sync_transform_matrix;
 mod text;
 mod text_line;
 mod video;
@@ -424,6 +424,20 @@ impl<'gc> DisplayObjectBase<'gc> {
         self.set_scale_rotation_cached(false);
     }
 
+    pub fn update_with_swf_matrix(&self, matrix: swf::Matrix) {
+        let (degrees, scale_x, scale_y, skew, matrix) =
+            sync_transform_matrix::from_swf_matrix(matrix);
+
+        self.rotation.set(degrees);
+        self.scale_x.set(scale_x);
+        self.scale_y.set(scale_y);
+        self.skew.set(skew);
+        self.matrix.set(matrix);
+
+        // We did some tweaks inside from_swf_matrix. Please do not recalculate.
+        self.set_scale_rotation_cached(true);
+    }
+
     pub fn color_transform(&self) -> ColorTransform {
         self.color_transform.get()
     }
@@ -486,34 +500,15 @@ impl<'gc> DisplayObjectBase<'gc> {
     /// `_rotation` is accessed.
     fn cache_scale_rotation(&self) {
         if !self.scale_rotation_cached() {
-            let Matrix { a, b, c, d, .. } = self.matrix.get();
-            let a = f64::from(a);
-            let b = f64::from(b);
-            let c = f64::from(c);
-            let d = f64::from(d);
+            let matrix = self.matrix.get();
 
-            // If this object's transform matrix is:
-            // [[a c tx]
-            //  [b d ty]]
-            // After transformation, the X-axis and Y-axis will turn into the column vectors x' = <a, b> and y' = <c, d>.
-            // We derive the scale, rotation, and skew values from these transformed axes.
-            // The skew value is not exposed by ActionScript, but is remembered internally.
-            // xscale = len(x')
-            // yscale = len(y')
-            // rotation = atan2(b, a)  (the rotation of x' from the normal x-axis).
-            // skew = atan2(-c, d) - atan2(b, a)  (the signed difference between y' and x' rotation)
+            let (rotation, scale_x, scale_y, skew) =
+                sync_transform_matrix::props_from_matrix(matrix);
 
-            // This can produce some surprising results due to the overlap between flipping/rotation/skewing.
-            // For example, in Flash, using Modify->Transform->Flip Horizontal and then tracing _xscale, _yscale, and _rotation
-            // will output 100, 100, and 180. (a horizontal flip could also be a 180 degree skew followed by 180 degree rotation!)
-            let rotation_x = f64::atan2(b, a);
-            let rotation_y = f64::atan2(-c, d);
-            let scale_x = f64::sqrt(a * a + b * b);
-            let scale_y = f64::sqrt(c * c + d * d);
-            self.rotation.set(Degrees::from_radians(rotation_x));
-            self.scale_x.set(Percent::from_unit(scale_x));
-            self.scale_y.set(Percent::from_unit(scale_y));
-            self.skew.set(rotation_y - rotation_x);
+            self.rotation.set(rotation);
+            self.scale_x.set(scale_x);
+            self.scale_y.set(scale_y);
+            self.skew.set(skew);
         }
     }
 
@@ -536,8 +531,15 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.rotation.get() != degrees;
         if changed {
             self.rotation.set(degrees);
+
+            let matrix = self.matrix.get();
+            if sync_transform_matrix::to_skip_update(degrees.into(), &matrix) {
+                return changed;
+            }
+
             self.update_matrix_from_scale_rotation();
         }
+
         changed
     }
 
@@ -552,6 +554,12 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_x.get() != value;
         if changed {
             self.scale_x.set(value);
+
+            let matrix = self.matrix.get();
+            if sync_transform_matrix::to_skip_update(value.unit(), &matrix) {
+                return changed;
+            }
+
             self.update_matrix_from_scale_rotation();
         }
         changed
@@ -568,6 +576,10 @@ impl<'gc> DisplayObjectBase<'gc> {
         let changed = self.scale_y.get() != value;
         if changed {
             self.scale_y.set(value);
+
+            // Surprisingly, unlike scaleX or rotation setter, the scaleY setter
+            // does not appear to have an early-return when updating to NaN.
+
             self.update_matrix_from_scale_rotation();
         }
         changed
@@ -576,22 +588,17 @@ impl<'gc> DisplayObjectBase<'gc> {
     /// Rebuilds a, b, c and d from the cached scale, rotation and skew in 16.16 fixed point,
     /// as FP's scale and rotation setters do.
     fn update_matrix_from_scale_rotation(&self) {
-        let rotation = Fixed16::from_f64_or_min(self.rotation.get().into());
-        let skew = Fixed16::from_f64_or_min(self.skew.get().to_degrees());
-        let scale_x = Fixed16::from_f64_or_min(self.scale_x.get().unit());
-        let scale_y = Fixed16::from_f64_or_min(self.scale_y.get().unit());
-
-        let (sin_x, cos_x) = rotation.sin_cos_degrees();
-        // Wraps like FP; visible past +-32768 deg.
-        let (sin_y, cos_y) = rotation.wrapping_add(skew).sin_cos_degrees();
-
+        let computed_matrix = sync_transform_matrix::matrix_from_props(
+            self.rotation.get(),
+            self.scale_x.get(),
+            self.scale_y.get(),
+            self.skew.get(),
+        );
         let mut matrix = self.matrix.get();
-        // Only MIN * -1 can overflow here; it wraps back to MIN.
-        matrix.a = cos_x.rounding_mul(scale_x).to_f32();
-        matrix.b = sin_x.rounding_mul(scale_x).to_f32();
-        // Negate in 16.16 so -32768 stays -32768, as in FP.
-        matrix.c = sin_y.rounding_mul(scale_y).wrapping_neg().to_f32();
-        matrix.d = cos_y.rounding_mul(scale_y).to_f32();
+        matrix.a = computed_matrix.a;
+        matrix.b = computed_matrix.b;
+        matrix.c = computed_matrix.c;
+        matrix.d = computed_matrix.d;
         self.matrix.set(matrix);
     }
 
@@ -2523,7 +2530,7 @@ pub trait TDisplayObject<'gc>:
         // PlaceObject tags only apply if this object has not been dynamically moved by AS code.
         if !self.transformed_by_script() {
             if let Some(matrix) = place_object.matrix {
-                self.set_matrix(matrix.into());
+                self.base().update_with_swf_matrix(matrix);
                 if let Some(parent) = self.parent() {
                     // Self-transform changes are automatically handled,
                     // we only want to inform ancestors to avoid unnecessary invalidations for tx/ty
