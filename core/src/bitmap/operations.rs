@@ -1738,7 +1738,10 @@ pub fn draw<'gc>(
 ) -> Result<(), BitmapDataDrawError> {
     // Calculate the maximum potential area that this draw call will affect
     let bounds = transform.matrix * source.bounds();
-    let mut dirty_region = PixelRegion::from(bounds);
+    // Strokes are at least a pixel wide on the bitmap, no matter how thin they are in the
+    // bounds. Their sides reach half a pixel past them then, and the tip of a corner up to
+    // three times as far with the default miter limit.
+    let mut dirty_region = PixelRegion::for_bounds(bounds, 1.5);
     dirty_region.clamp(target.width(), target.height());
     if dirty_region.width() == 0 || dirty_region.height() == 0 {
         return Ok(());
