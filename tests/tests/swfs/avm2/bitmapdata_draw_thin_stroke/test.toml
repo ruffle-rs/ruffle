@@ -1,0 +1,13 @@
+num_ticks = 1
+
+[approximations]
+number_patterns = ["alpha (\\d+)"]
+epsilon = 2.0
+
+[player_options]
+with_renderer = { optional = false, quality = "best" }
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
