@@ -336,12 +336,46 @@ export class InnerPlayer {
     }
 
     public callFSCommand(command: string, args: string): boolean {
-        if (this.onFSCommand.length === 0) {
-            return false;
-        }
         for (const handler of this.onFSCommand) {
             handler(command, args);
         }
+        const calledPageHandler = this.callPageFSCommandHandler(command, args);
+
+        return this.onFSCommand.length > 0 || calledPageHandler;
+    }
+
+    /**
+     * Calls the `<name>_DoFSCommand(command, args)` function that pages
+     * defined to receive FSCommands from Flash Player's browser plugins.
+     *
+     * @param command The FSCommand's command.
+     * @param args The FSCommand's arguments.
+     * @returns True if the page defines such a function.
+     */
+    private callPageFSCommandHandler(command: string, args: string): boolean {
+        const name =
+            this.element.getAttribute("name") ||
+            this.element.getAttribute("id");
+
+        if (!name) {
+            return false;
+        }
+
+        const functionName = `${name}_DoFSCommand`;
+        const pageWindow = this.element.ownerDocument.defaultView as
+            (Window & Record<string, unknown>) | null;
+        const handler = pageWindow?.[functionName];
+
+        if (typeof handler !== "function") {
+            return false;
+        }
+
+        try {
+            handler.call(pageWindow, command, args);
+        } catch (e) {
+            console.warn(`Error calling ${functionName}:`, e);
+        }
+
         return true;
     }
 
