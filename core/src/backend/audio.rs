@@ -699,23 +699,6 @@ impl<'gc> AudioManager<'gc> {
         self.transforms_dirty = true;
     }
 
-    /// Get the local sound transform of a single sound instance.
-    pub fn local_sound_transform(
-        &self,
-        instance: SoundInstanceHandle,
-    ) -> Option<&display_object::SoundTransform> {
-        if let Some(i) = self
-            .sounds
-            .iter()
-            .position(|other| other.instance == instance)
-        {
-            let instance = &self.sounds[i];
-            Some(&instance.transform)
-        } else {
-            None
-        }
-    }
-
     /// Set the local sound transform of a single sound instance.
     pub fn set_local_sound_transform(
         &mut self,

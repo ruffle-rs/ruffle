@@ -23,10 +23,8 @@ pub fn sound_channel_allocator<'gc>(
         activation.gc(),
         SoundChannelObjectData {
             base,
-            sound_channel_data: RefCell::new(SoundChannelData::NotLoaded {
-                sound_transform: None,
-                should_stop: false,
-            }),
+            sound_channel_data: RefCell::new(SoundChannelData::NotLoaded { should_stop: false }),
+            sound_transform: Cell::new(SoundTransform::default()),
             position: Cell::new(0.0),
         },
     ))
@@ -59,23 +57,21 @@ pub struct SoundChannelObjectData<'gc> {
     /// The sound this object holds.
     sound_channel_data: RefCell<SoundChannelData>,
 
+    /// The sound transform of this channel. It's kept after the sound has ended.
+    sound_transform: Cell<SoundTransform>,
+
     /// Position of the last playing sound in milliseconds.
     position: Cell<f64>,
 }
 
 pub enum SoundChannelData {
-    NotLoaded {
-        sound_transform: Option<SoundTransform>,
-        should_stop: bool,
-    },
-    Loaded {
-        sound_instance: SoundInstanceHandle,
-    },
+    NotLoaded { should_stop: bool },
+    Loaded { sound_instance: SoundInstanceHandle },
 }
 
 impl<'gc> SoundChannelObject<'gc> {
     /// Create an empty SoundChannel instance.
-    pub fn empty(activation: &mut Activation<'_, 'gc>) -> Self {
+    pub fn empty(activation: &mut Activation<'_, 'gc>, sound_transform: SoundTransform) -> Self {
         let class = activation.avm2().classes().soundchannel;
         let base = ScriptObjectData::new(class);
 
@@ -84,9 +80,9 @@ impl<'gc> SoundChannelObject<'gc> {
             SoundChannelObjectData {
                 base,
                 sound_channel_data: RefCell::new(SoundChannelData::NotLoaded {
-                    sound_transform: None,
                     should_stop: false,
                 }),
+                sound_transform: Cell::new(sound_transform),
                 position: Cell::new(0.0),
             },
         ))
@@ -129,14 +125,7 @@ impl<'gc> SoundChannelObject<'gc> {
     ) {
         let mut sound_channel_data = self.0.sound_channel_data.borrow_mut();
         match &mut *sound_channel_data {
-            SoundChannelData::NotLoaded {
-                sound_transform,
-                should_stop,
-            } => {
-                if let Some(sound_transform) = sound_transform {
-                    context.set_local_sound_transform(instance, *sound_transform);
-                }
-
+            SoundChannelData::NotLoaded { should_stop } => {
                 if *should_stop {
                     context.stop_sound(instance);
                 }
@@ -152,46 +141,25 @@ impl<'gc> SoundChannelObject<'gc> {
         }
     }
 
-    pub fn sound_transform(self, activation: &mut Activation<'_, 'gc>) -> Option<SoundTransform> {
-        let sound_channel_data = self.0.sound_channel_data.borrow();
-        match *sound_channel_data {
-            SoundChannelData::NotLoaded {
-                sound_transform, ..
-            } => sound_transform,
-            SoundChannelData::Loaded { sound_instance } => activation
-                .context
-                .local_sound_transform(sound_instance)
-                .cloned(),
-        }
+    pub fn sound_transform(self) -> SoundTransform {
+        self.0.sound_transform.get()
     }
 
     pub fn set_sound_transform(
         self,
-        activation: &mut Activation<'_, 'gc>,
-        new_sound_transform: SoundTransform,
+        context: &mut UpdateContext<'gc>,
+        sound_transform: SoundTransform,
     ) {
-        let mut sound_channel_data = self.0.sound_channel_data.borrow_mut();
-        match &mut *sound_channel_data {
-            SoundChannelData::NotLoaded {
-                sound_transform, ..
-            } => {
-                *sound_transform = Some(new_sound_transform);
-            }
-            SoundChannelData::Loaded { sound_instance } => {
-                activation
-                    .context
-                    .set_local_sound_transform(*sound_instance, new_sound_transform);
-            }
+        self.0.sound_transform.set(sound_transform);
+        if let Some(instance) = self.instance() {
+            context.set_local_sound_transform(instance, sound_transform);
         }
     }
 
     pub fn stop(self, activation: &mut Activation<'_, 'gc>) {
         let mut sound_channel_data = self.0.sound_channel_data.borrow_mut();
         match &mut *sound_channel_data {
-            SoundChannelData::NotLoaded {
-                sound_transform: _,
-                should_stop,
-            } => {
+            SoundChannelData::NotLoaded { should_stop } => {
                 *should_stop = true;
             }
             SoundChannelData::Loaded { sound_instance } => {
