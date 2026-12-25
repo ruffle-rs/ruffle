@@ -1,0 +1,25 @@
+1: enterFrame
+   invalidate
+1: frameConstructed
+1: exitFrame
+1: render
+   timeout
+2: enterFrame
+2: frameConstructed
+2: exitFrame
+   invalidate
+2: render
+   timeout
+3: enterFrame
+   invalidate
+3: frameConstructed
+   invalidate
+3: exitFrame
+3: render
+   invalidate
+   timeout
+4: enterFrame
+4: frameConstructed
+4: exitFrame
+   timeout
+done
