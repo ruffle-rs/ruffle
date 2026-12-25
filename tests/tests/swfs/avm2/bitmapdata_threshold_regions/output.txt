@@ -1,0 +1,436 @@
+from itself
+  < m to -1,-1: 2 #hov #jqx elsz gnub
+  < m to 0,-1: 4 ##ov ##qx elsz gnub
+  < m to 1,-1: 4 a##v c##x elsz gnub
+  < m to -1,0: 3 #hov #jqx #lsz gnub
+  < m to 0,0: 6 ##ov ##qx ##sz gnub
+  < m to 1,0: 3 a#ov c#qx e#sz gnub
+  < m to -1,1: 3 ahov #jqx #lsz #nub
+  < m to 0,1: 4 ahov ##qx elsz ##ub
+  < m to 1,1: 4 ahov c##x e#sz g#ub
+  <= m to -1,-1: 2 #hov #jqx elsz gnub
+  <= m to 0,-1: 4 ##ov ##qx elsz gnub
+  <= m to 1,-1: 4 a##v c##x elsz gnub
+  <= m to -1,0: 3 #hov #jqx #lsz gnub
+  <= m to 0,0: 6 ##ov ##qx ##sz gnub
+  <= m to 1,0: 3 a#ov c#qx e#sz gnub
+  <= m to -1,1: 3 ahov #jqx #lsz #nub
+  <= m to 0,1: 4 ahov ##qx elsz ##ub
+  <= m to 1,1: 4 ahov c##x e#sz g#ub
+  > m to -1,-1: 2 a#ov c#qx elsz gnub
+  > m to 0,-1: 2 ah#v cj#x elsz gnub
+  > m to 1,-1: 2 aho# cjq# elsz gnub
+  > m to -1,0: 3 a#ov c#qx e#sz gnub
+  > m to 0,0: 3 ah#v cj#x el#z gnub
+  > m to 1,0: 3 aho# cjq# els# gnub
+  > m to -1,1: 5 ahov c#qx ##sz ##ub
+  > m to 0,1: 3 ahov cj#x el#z gn#b
+  > m to 1,1: 3 ahov cjq# els# gnu#
+  >= m to -1,-1: 2 a#ov c#qx elsz gnub
+  >= m to 0,-1: 2 ah#v cj#x elsz gnub
+  >= m to 1,-1: 2 aho# cjq# elsz gnub
+  >= m to -1,0: 3 a#ov c#qx e#sz gnub
+  >= m to 0,0: 3 ah#v cj#x el#z gnub
+  >= m to 1,0: 3 aho# cjq# els# gnub
+  >= m to -1,1: 5 ahov c#qx ##sz ##ub
+  >= m to 0,1: 3 ahov cj#x el#z gn#b
+  >= m to 1,1: 3 ahov cjq# els# gnu#
+  == m to -1,-1: 0 ahov cjqx elsz gnub
+  == m to 0,-1: 0 ahov cjqx elsz gnub
+  == m to 1,-1: 0 ahov cjqx elsz gnub
+  == m to -1,0: 0 ahov cjqx elsz gnub
+  == m to 0,0: 0 ahov cjqx elsz gnub
+  == m to 1,0: 0 ahov cjqx elsz gnub
+  == m to -1,1: 0 ahov cjqx elsz gnub
+  == m to 0,1: 0 ahov cjqx elsz gnub
+  == m to 1,1: 0 ahov cjqx elsz gnub
+  != m to -1,-1: 4 ##ov ##qx elsz gnub
+  != m to 0,-1: 6 ###v ###x elsz gnub
+  != m to 1,-1: 6 a### c### elsz gnub
+  != m to -1,0: 6 ##ov ##qx ##sz gnub
+  != m to 0,0: 9 ###v ###x ###z gnub
+  != m to 1,0: 9 a### c### e### gnub
+  != m to -1,1: 6 ahov ##qx ##sz ##ub
+  != m to 0,1: 9 ahov ###x ###z ###b
+  != m to 1,1: 9 ahov c### e### g###
+  < m to -1,-1 with copySource: 2 #qov #sqx elsz gnub
+  < m to 0,-1 with copySource: 4 ##qv ##sx elsz gnub
+  < m to 1,-1 with copySource: 4 a##q c##s elsz gnub
+  < m to -1,0 with copySource: 3 #oov #qqx #ssz gnub
+  < m to 0,0 with copySource: 6 ##ov ##qx ##sz gnub
+  < m to 1,0 with copySource: 3 a### c### e### gnub
+  < m to -1,1 with copySource: 1 ahov #oqx oqsz qsub
+  < m to 0,1 with copySource: 2 ahov ##ox ##oz ##ob
+  < m to 1,1 with copySource: 4 ahov c##o e### g###
+  <= m to -1,-1 with copySource: 2 #qov #sqx elsz gnub
+  <= m to 0,-1 with copySource: 4 ##qv ##sx elsz gnub
+  <= m to 1,-1 with copySource: 4 a##q c##s elsz gnub
+  <= m to -1,0 with copySource: 3 #oov #qqx #ssz gnub
+  <= m to 0,0 with copySource: 6 ##ov ##qx ##sz gnub
+  <= m to 1,0 with copySource: 3 a### c### e### gnub
+  <= m to -1,1 with copySource: 1 ahov #oqx oqsz qsub
+  <= m to 0,1 with copySource: 2 ahov ##ox ##oz ##ob
+  <= m to 1,1 with copySource: 4 ahov c##o e### g###
+  > m to -1,-1 with copySource: 2 j#ov l#qx elsz gnub
+  > m to 0,-1 with copySource: 2 cj#v el#x elsz gnub
+  > m to 1,-1 with copySource: 2 acj# cel# elsz gnub
+  > m to -1,0 with copySource: 3 h#ov j#qx l#sz gnub
+  > m to 0,0 with copySource: 3 ah#v cj#x el#z gnub
+  > m to 1,0 with copySource: 0 aaaa cccc eeee gnub
+  > m to -1,1 with copySource: 5 ahov h#qx ##sz ##ub
+  > m to 0,1 with copySource: 3 ahov ah#x ah#z ah#b
+  > m to 1,1 with copySource: 1 ahov cah# ecah geca
+  >= m to -1,-1 with copySource: 2 j#ov l#qx elsz gnub
+  >= m to 0,-1 with copySource: 2 cj#v el#x elsz gnub
+  >= m to 1,-1 with copySource: 2 acj# cel# elsz gnub
+  >= m to -1,0 with copySource: 3 h#ov j#qx l#sz gnub
+  >= m to 0,0 with copySource: 3 ah#v cj#x el#z gnub
+  >= m to 1,0 with copySource: 0 aaaa cccc eeee gnub
+  >= m to -1,1 with copySource: 5 ahov h#qx ##sz ##ub
+  >= m to 0,1 with copySource: 3 ahov ah#x ah#z ah#b
+  >= m to 1,1 with copySource: 1 ahov cah# ecah geca
+  == m to -1,-1 with copySource: 0 jqov lsqx elsz gnub
+  == m to 0,-1 with copySource: 0 cjqv elsx elsz gnub
+  == m to 1,-1 with copySource: 0 acjq cels elsz gnub
+  == m to -1,0 with copySource: 0 hoov jqqx lssz gnub
+  == m to 0,0 with copySource: 0 ahov cjqx elsz gnub
+  == m to 1,0 with copySource: 0 aaaa cccc eeee gnub
+  == m to -1,1 with copySource: 0 ahov hoqx oqsz qsub
+  == m to 0,1 with copySource: 0 ahov ahox ahoz ahob
+  == m to 1,1 with copySource: 0 ahov caho ecah geca
+  != m to -1,-1 with copySource: 4 ##ov ##qx elsz gnub
+  != m to 0,-1 with copySource: 6 ###v ###x elsz gnub
+  != m to 1,-1 with copySource: 6 a### c### elsz gnub
+  != m to -1,0 with copySource: 6 ##ov ##qx ##sz gnub
+  != m to 0,0 with copySource: 9 ###v ###x ###z gnub
+  != m to 1,0 with copySource: 9 a### c### e### gnub
+  != m to -1,1 with copySource: 6 ahov ##qx ##sz ##ub
+  != m to 0,1 with copySource: 9 ahov ###x ###z ###b
+  != m to 1,1 with copySource: 9 ahov c### e### g###
+from another 4x4
+  < m to -1,-1: 2 #hov c#qx elsz gnub
+  < m to 0,-1: 3 a#ov #j#x elsz gnub
+  < m to 1,-1: 3 ah#v c#q# elsz gnub
+  < m to -1,0: 3 #hov #jqx e#sz gnub
+  < m to 0,0: 5 ##ov c#qx #l#z gnub
+  < m to 1,0: 5 a##v cj#x e#s# gnub
+  < m to -1,1: 3 ahov #jqx #lsz g#ub
+  < m to 0,1: 5 ahov ##qx e#sz #n#b
+  < m to 1,1: 5 ahov c##x el#z g#u#
+  <= m to -1,-1: 2 #hov c#qx elsz gnub
+  <= m to 0,-1: 3 a#ov #j#x elsz gnub
+  <= m to 1,-1: 3 ah#v c#q# elsz gnub
+  <= m to -1,0: 3 #hov #jqx e#sz gnub
+  <= m to 0,0: 5 ##ov c#qx #l#z gnub
+  <= m to 1,0: 5 a##v cj#x e#s# gnub
+  <= m to -1,1: 3 ahov #jqx #lsz g#ub
+  <= m to 0,1: 5 ahov ##qx e#sz #n#b
+  <= m to 1,1: 5 ahov c##x el#z g#u#
+  > m to -1,-1: 2 a#ov #jqx elsz gnub
+  > m to 0,-1: 3 #h#v c#qx elsz gnub
+  > m to 1,-1: 3 a#o# cj#x elsz gnub
+  > m to -1,0: 3 a#ov c#qx #lsz gnub
+  > m to 0,0: 4 ah#v #j#x e#sz gnub
+  > m to 1,0: 4 aho# c#q# el#z gnub
+  > m to -1,1: 3 ahov c#qx e#sz #nub
+  > m to 0,1: 4 ahov cj#x #l#z g#ub
+  > m to 1,1: 4 ahov cjq# e#s# gn#b
+  >= m to -1,-1: 2 a#ov #jqx elsz gnub
+  >= m to 0,-1: 3 #h#v c#qx elsz gnub
+  >= m to 1,-1: 3 a#o# cj#x elsz gnub
+  >= m to -1,0: 3 a#ov c#qx #lsz gnub
+  >= m to 0,0: 4 ah#v #j#x e#sz gnub
+  >= m to 1,0: 4 aho# c#q# el#z gnub
+  >= m to -1,1: 3 ahov c#qx e#sz #nub
+  >= m to 0,1: 4 ahov cj#x #l#z g#ub
+  >= m to 1,1: 4 ahov cjq# e#s# gn#b
+  == m to -1,-1: 0 ahov cjqx elsz gnub
+  == m to 0,-1: 0 ahov cjqx elsz gnub
+  == m to 1,-1: 0 ahov cjqx elsz gnub
+  == m to -1,0: 0 ahov cjqx elsz gnub
+  == m to 0,0: 0 ahov cjqx elsz gnub
+  == m to 1,0: 0 ahov cjqx elsz gnub
+  == m to -1,1: 0 ahov cjqx elsz gnub
+  == m to 0,1: 0 ahov cjqx elsz gnub
+  == m to 1,1: 0 ahov cjqx elsz gnub
+  != m to -1,-1: 4 ##ov ##qx elsz gnub
+  != m to 0,-1: 6 ###v ###x elsz gnub
+  != m to 1,-1: 6 a### c### elsz gnub
+  != m to -1,0: 6 ##ov ##qx ##sz gnub
+  != m to 0,0: 9 ###v ###x ###z gnub
+  != m to 1,0: 9 a### c### e### gnub
+  != m to -1,1: 6 ahov ##qx ##sz ##ub
+  != m to 0,1: 9 ahov ###x ###z ###b
+  != m to 1,1: 9 ahov c### e### g###
+  < m to -1,-1 with copySource: 2 #oov v#qx elsz gnub
+  < m to 0,-1 with copySource: 3 s#ov #v#x elsz gnub
+  < m to 1,-1 with copySource: 3 as#o c#v# elsz gnub
+  < m to -1,0 with copySource: 3 #wov #oqx v#sz gnub
+  < m to 0,0 with copySource: 5 ##wv s#ox #v#z gnub
+  < m to 1,0 with copySource: 5 a##w cs#o e#v# gnub
+  < m to -1,1 with copySource: 3 ahov #wqx #osz v#ub
+  < m to 0,1 with copySource: 5 ahov ##wx s#oz #v#b
+  < m to 1,1 with copySource: 5 ahov c##w es#o g#v#
+  <= m to -1,-1 with copySource: 2 #oov v#qx elsz gnub
+  <= m to 0,-1 with copySource: 3 s#ov #v#x elsz gnub
+  <= m to 1,-1 with copySource: 3 as#o c#v# elsz gnub
+  <= m to -1,0 with copySource: 3 #wov #oqx v#sz gnub
+  <= m to 0,0 with copySource: 5 ##wv s#ox #v#z gnub
+  <= m to 1,0 with copySource: 5 a##w cs#o e#v# gnub
+  <= m to -1,1 with copySource: 3 ahov #wqx #osz v#ub
+  <= m to 0,1 with copySource: 5 ahov ##wx s#oz #v#b
+  <= m to 1,1 with copySource: 5 ahov c##w es#o g#v#
+  > m to -1,-1 with copySource: 2 d#ov #gqx elsz gnub
+  > m to 0,-1 with copySource: 3 #d#v k#gx elsz gnub
+  > m to 1,-1 with copySource: 3 a#d# ck#g elsz gnub
+  > m to -1,0 with copySource: 3 l#ov d#qx #gsz gnub
+  > m to 0,0 with copySource: 4 al#v #d#x k#gz gnub
+  > m to 1,0 with copySource: 4 aal# c#d# ek#g gnub
+  > m to -1,1 with copySource: 3 ahov l#qx d#sz #gub
+  > m to 0,1 with copySource: 4 ahov al#x #d#z k#gb
+  > m to 1,1 with copySource: 4 ahov cal# e#d# gk#g
+  >= m to -1,-1 with copySource: 2 d#ov #gqx elsz gnub
+  >= m to 0,-1 with copySource: 3 #d#v k#gx elsz gnub
+  >= m to 1,-1 with copySource: 3 a#d# ck#g elsz gnub
+  >= m to -1,0 with copySource: 3 l#ov d#qx #gsz gnub
+  >= m to 0,0 with copySource: 4 al#v #d#x k#gz gnub
+  >= m to 1,0 with copySource: 4 aal# c#d# ek#g gnub
+  >= m to -1,1 with copySource: 3 ahov l#qx d#sz #gub
+  >= m to 0,1 with copySource: 4 ahov al#x #d#z k#gb
+  >= m to 1,1 with copySource: 4 ahov cal# e#d# gk#g
+  == m to -1,-1 with copySource: 0 doov vgqx elsz gnub
+  == m to 0,-1 with copySource: 0 sdov kvgx elsz gnub
+  == m to 1,-1 with copySource: 0 asdo ckvg elsz gnub
+  == m to -1,0 with copySource: 0 lwov doqx vgsz gnub
+  == m to 0,0 with copySource: 0 alwv sdox kvgz gnub
+  == m to 1,0 with copySource: 0 aalw csdo ekvg gnub
+  == m to -1,1 with copySource: 0 ahov lwqx dosz vgub
+  == m to 0,1 with copySource: 0 ahov alwx sdoz kvgb
+  == m to 1,1 with copySource: 0 ahov calw esdo gkvg
+  != m to -1,-1 with copySource: 4 ##ov ##qx elsz gnub
+  != m to 0,-1 with copySource: 6 ###v ###x elsz gnub
+  != m to 1,-1 with copySource: 6 a### c### elsz gnub
+  != m to -1,0 with copySource: 6 ##ov ##qx ##sz gnub
+  != m to 0,0 with copySource: 9 ###v ###x ###z gnub
+  != m to 1,0 with copySource: 9 a### c### e### gnub
+  != m to -1,1 with copySource: 6 ahov ##qx ##sz ##ub
+  != m to 0,1 with copySource: 9 ahov ###x ###z ###b
+  != m to 1,1 with copySource: 9 ahov c### e### g###
+from another 6x5
+  < m to -1,-1: 5 a#o# cj#x #ls# gnub
+  < m to 0,-1: 4 ah#v #jq# e#sz gnub
+  < m to 1,-1: 3 aho# c#qx el#z gnub
+  < m to -1,0: 7 #h#v c#q# el#z #nu#
+  < m to 0,0: 7 ##o# cj#x #ls# g#ub
+  < m to 1,0: 5 a##v cjq# e#sz gn#b
+  < m to -1,1: 5 ahov #j#x e#s# gn#b
+  < m to 0,1: 6 ahov ##q# el#z #nu#
+  < m to 1,1: 4 ahov c##x els# g#ub
+  <= m to -1,-1: 6 a#o# cj#x ##s# gnub
+  <= m to 0,-1: 5 ah#v #jq# e##z gnub
+  <= m to 1,-1: 4 aho# c#qx el## gnub
+  <= m to -1,0: 8 #h#v c#q# el#z ##u#
+  <= m to 0,0: 8 ##o# cj#x #ls# g##b
+  <= m to 1,0: 6 a##v cjq# e#sz gn##
+  <= m to -1,1: 5 ahov #j#x e#s# gn#b
+  <= m to 0,1: 6 ahov ##q# el#z #nu#
+  <= m to 1,1: 4 ahov c##x els# g#ub
+  > m to -1,-1: 6 #h#v ##q# el#z gnub
+  > m to 0,-1: 7 ##o# c##x #ls# gnub
+  > m to 1,-1: 5 a##v cj## e#sz gnub
+  > m to -1,0: 8 a#o# #j#x ##s# gn#b
+  > m to 0,0: 8 ah#v ##q# e##z #nu#
+  > m to 1,0: 6 aho# c##x el## g#ub
+  > m to -1,1: 7 ahov c#q# #l#z ##u#
+  > m to 0,1: 6 ahov cj#x ##s# g##b
+  > m to 1,1: 5 ahov cjq# e##z gn##
+  >= m to -1,-1: 7 #h#v ##q# e##z gnub
+  >= m to 0,-1: 8 ##o# c##x #l## gnub
+  >= m to 1,-1: 6 a##v cj## e#s# gnub
+  >= m to -1,0: 9 a#o# #j#x ##s# g##b
+  >= m to 0,0: 9 ah#v ##q# e##z #n##
+  >= m to 1,0: 7 aho# c##x el## g#u#
+  >= m to -1,1: 7 ahov c#q# #l#z ##u#
+  >= m to 0,1: 6 ahov cj#x ##s# g##b
+  >= m to 1,1: 5 ahov cjq# e##z gn##
+  == m to -1,-1: 1 ahov cjqx e#sz gnub
+  == m to 0,-1: 1 ahov cjqx el#z gnub
+  == m to 1,-1: 1 ahov cjqx els# gnub
+  == m to -1,0: 1 ahov cjqx elsz g#ub
+  == m to 0,0: 1 ahov cjqx elsz gn#b
+  == m to 1,0: 1 ahov cjqx elsz gnu#
+  == m to -1,1: 0 ahov cjqx elsz gnub
+  == m to 0,1: 0 ahov cjqx elsz gnub
+  == m to 1,1: 0 ahov cjqx elsz gnub
+  != m to -1,-1: 11 #### #### #l## gnub
+  != m to 0,-1: 11 #### #### ##s# gnub
+  != m to 1,-1: 8 a### c### e##z gnub
+  != m to -1,0: 15 #### #### #### #n##
+  != m to 0,0: 15 #### #### #### ##u#
+  != m to 1,0: 11 a### c### e### g##b
+  != m to -1,1: 12 ahov #### #### ####
+  != m to 0,1: 12 ahov #### #### ####
+  != m to 1,1: 9 ahov c### e### g###
+  < m to -1,-1 with copySource: 5 z#v# ny#u #mx# gnub
+  < m to 0,-1 with copySource: 4 oz#v #ny# q#mx gnub
+  < m to 1,-1 with copySource: 3 aoz# c#ny eq#m gnub
+  < m to -1,0 with copySource: 7 #w#s z#v# ny#u #mx#
+  < m to 0,0 with copySource: 7 ##w# oz#v #ny# q#mx
+  < m to 1,0 with copySource: 5 a##w coz# e#ny gq#m
+  < m to -1,1 with copySource: 5 ahov #w#s z#v# ny#u
+  < m to 0,1 with copySource: 6 ahov ##w# oz#v #ny#
+  < m to 1,1 with copySource: 4 ahov c##w eoz# g#ny
+  <= m to -1,-1 with copySource: 6 z#v# ny#u ##x# gnub
+  <= m to 0,-1 with copySource: 5 oz#v #ny# q##x gnub
+  <= m to 1,-1 with copySource: 4 aoz# c#ny eq## gnub
+  <= m to -1,0 with copySource: 8 #w#s z#v# ny#u ##x#
+  <= m to 0,0 with copySource: 8 ##w# oz#v #ny# q##x
+  <= m to 1,0 with copySource: 6 a##w coz# e#ny gq##
+  <= m to -1,1 with copySource: 5 ahov #w#s z#v# ny#u
+  <= m to 0,1 with copySource: 6 ahov ##w# oz#v #ny#
+  <= m to 1,1 with copySource: 4 ahov c##w eoz# g#ny
+  > m to -1,-1 with copySource: 6 #k#g ##j# bm#i gnub
+  > m to 0,-1 with copySource: 7 ##k# c##j #bm# gnub
+  > m to 1,-1 with copySource: 5 a##k cc## e#bm gnub
+  > m to -1,0 with copySource: 8 l#h# #k#g ##j# bm#i
+  > m to 0,0 with copySource: 8 al#h ##k# c##j #bm#
+  > m to 1,0 with copySource: 6 aal# c##k ec## g#bm
+  > m to -1,1 with copySource: 7 ahov l#h# #k#g ##j#
+  > m to 0,1 with copySource: 6 ahov al#h ##k# c##j
+  > m to 1,1 with copySource: 5 ahov cal# e##k gc##
+  >= m to -1,-1 with copySource: 7 #k#g ##j# b##i gnub
+  >= m to 0,-1 with copySource: 8 ##k# c##j #b## gnub
+  >= m to 1,-1 with copySource: 6 a##k cc## e#b# gnub
+  >= m to -1,0 with copySource: 9 l#h# #k#g ##j# b##i
+  >= m to 0,0 with copySource: 9 al#h ##k# c##j #b##
+  >= m to 1,0 with copySource: 7 aal# c##k ec## g#b#
+  >= m to -1,1 with copySource: 7 ahov l#h# #k#g ##j#
+  >= m to 0,1 with copySource: 6 ahov al#h ##k# c##j
+  >= m to 1,1 with copySource: 5 ahov cal# e##k gc##
+  == m to -1,-1 with copySource: 1 zkvg nyju b#xi gnub
+  == m to 0,-1 with copySource: 1 ozkv cnyj qb#x gnub
+  == m to 1,-1 with copySource: 1 aozk ccny eqb# gnub
+  == m to -1,0 with copySource: 1 lwhs zkvg nyju b#xi
+  == m to 0,0 with copySource: 1 alwh ozkv cnyj qb#x
+  == m to 1,0 with copySource: 1 aalw cozk ecny gqb#
+  == m to -1,1 with copySource: 0 ahov lwhs zkvg nyju
+  == m to 0,1 with copySource: 0 ahov alwh ozkv cnyj
+  == m to 1,1 with copySource: 0 ahov calw eozk gcny
+  != m to -1,-1 with copySource: 11 #### #### #m## gnub
+  != m to 0,-1 with copySource: 11 #### #### ##m# gnub
+  != m to 1,-1 with copySource: 8 a### c### e##m gnub
+  != m to -1,0 with copySource: 15 #### #### #### #m##
+  != m to 0,0 with copySource: 15 #### #### #### ##m#
+  != m to 1,0 with copySource: 11 a### c### e### g##m
+  != m to -1,1 with copySource: 12 ahov #### #### ####
+  != m to 0,1 with copySource: 12 ahov #### #### ####
+  != m to 1,1 with copySource: 9 ahov c### e### g###
+from another 3x6
+  < m to -1,-1: 1 ahov cjqx #lsz gnub
+  < m to 0,-1: 3 #hov cjqx e#sz #nub
+  < m to 1,-1: 3 a#ov cjqx el#z g#ub
+  < m to -1,0: 2 #hov cjqx elsz #nub
+  < m to 0,0: 4 ##ov #jqx elsz g#ub
+  < m to 1,0: 4 a##v c#qx elsz gn#b
+  < m to -1,1: 1 ahov #jqx elsz gnub
+  < m to 0,1: 3 ahov ##qx #lsz gnub
+  < m to 1,1: 3 ahov c##x e#sz gnub
+  <= m to -1,-1: 1 ahov cjqx #lsz gnub
+  <= m to 0,-1: 3 #hov cjqx e#sz #nub
+  <= m to 1,-1: 3 a#ov cjqx el#z g#ub
+  <= m to -1,0: 2 #hov cjqx elsz #nub
+  <= m to 0,0: 4 ##ov #jqx elsz g#ub
+  <= m to 1,0: 4 a##v c#qx elsz gn#b
+  <= m to -1,1: 1 ahov #jqx elsz gnub
+  <= m to 0,1: 3 ahov ##qx #lsz gnub
+  <= m to 1,1: 3 ahov c##x e#sz gnub
+  > m to -1,-1: 3 #hov #jqx elsz #nub
+  > m to 0,-1: 5 a#ov ##qx #lsz g#ub
+  > m to 1,-1: 5 ah#v c##x e#sz gn#b
+  > m to -1,0: 2 ahov #jqx #lsz gnub
+  > m to 0,0: 4 ahov c#qx ##sz #nub
+  > m to 1,0: 4 ahov cj#x e##z g#ub
+  > m to -1,1: 2 ahov cjqx #lsz #nub
+  > m to 0,1: 3 ahov cjqx e#sz ##ub
+  > m to 1,1: 3 ahov cjqx el#z g##b
+  >= m to -1,-1: 3 #hov #jqx elsz #nub
+  >= m to 0,-1: 5 a#ov ##qx #lsz g#ub
+  >= m to 1,-1: 5 ah#v c##x e#sz gn#b
+  >= m to -1,0: 2 ahov #jqx #lsz gnub
+  >= m to 0,0: 4 ahov c#qx ##sz #nub
+  >= m to 1,0: 4 ahov cj#x e##z g#ub
+  >= m to -1,1: 2 ahov cjqx #lsz #nub
+  >= m to 0,1: 3 ahov cjqx e#sz ##ub
+  >= m to 1,1: 3 ahov cjqx el#z g##b
+  == m to -1,-1: 0 ahov cjqx elsz gnub
+  == m to 0,-1: 0 ahov cjqx elsz gnub
+  == m to 1,-1: 0 ahov cjqx elsz gnub
+  == m to -1,0: 0 ahov cjqx elsz gnub
+  == m to 0,0: 0 ahov cjqx elsz gnub
+  == m to 1,0: 0 ahov cjqx elsz gnub
+  == m to -1,1: 0 ahov cjqx elsz gnub
+  == m to 0,1: 0 ahov cjqx elsz gnub
+  == m to 1,1: 0 ahov cjqx elsz gnub
+  != m to -1,-1: 4 #hov #jqx #lsz #nub
+  != m to 0,-1: 8 ##ov ##qx ##sz ##ub
+  != m to 1,-1: 8 a##v c##x e##z g##b
+  != m to -1,0: 4 #hov #jqx #lsz #nub
+  != m to 0,0: 8 ##ov ##qx ##sz ##ub
+  != m to 1,0: 8 a##v c##x e##z g##b
+  != m to -1,1: 3 ahov #jqx #lsz #nub
+  != m to 0,1: 6 ahov ##qx ##sz ##ub
+  != m to 1,1: 6 ahov c##x e##z g##b
+  < m to -1,-1 with copySource: 1 shov zjqx #lsz nnub
+  < m to 0,-1 with copySource: 3 #sov ozqx v#sz #nub
+  < m to 1,-1 with copySource: 3 a#sv cozx ev#z g#nb
+  < m to -1,0 with copySource: 2 #hov sjqx zlsz #nub
+  < m to 0,0 with copySource: 4 ##ov #sqx ozsz v#ub
+  < m to 1,0 with copySource: 4 a##v c#sx eozz gv#b
+  < m to -1,1 with copySource: 1 ahov #jqx slsz znub
+  < m to 0,1 with copySource: 3 ahov ##qx #ssz ozub
+  < m to 1,1 with copySource: 3 ahov c##x e#sz gozb
+  <= m to -1,-1 with copySource: 1 shov zjqx #lsz nnub
+  <= m to 0,-1 with copySource: 3 #sov ozqx v#sz #nub
+  <= m to 1,-1 with copySource: 3 a#sv cozx ev#z g#nb
+  <= m to -1,0 with copySource: 2 #hov sjqx zlsz #nub
+  <= m to 0,0 with copySource: 4 ##ov #sqx ozsz v#ub
+  <= m to 1,0 with copySource: 4 a##v c#sx eozz gv#b
+  <= m to -1,1 with copySource: 1 ahov #jqx slsz znub
+  <= m to 0,1 with copySource: 3 ahov ##qx #ssz ozub
+  <= m to 1,1 with copySource: 3 ahov c##x e#sz gozb
+  > m to -1,-1 with copySource: 3 #hov #jqx glsz #nub
+  > m to 0,-1 with copySource: 5 h#ov ##qx #gsz c#ub
+  > m to 1,-1 with copySource: 5 ah#v c##x e#gz gc#b
+  > m to -1,0 with copySource: 2 lhov #jqx #lsz gnub
+  > m to 0,0 with copySource: 4 alov h#qx ##sz #gub
+  > m to 1,0 with copySource: 4 aalv ch#x e##z g#gb
+  > m to -1,1 with copySource: 2 ahov ljqx #lsz #nub
+  > m to 0,1 with copySource: 3 ahov alqx h#sz ##ub
+  > m to 1,1 with copySource: 3 ahov calx eh#z g##b
+  >= m to -1,-1 with copySource: 3 #hov #jqx glsz #nub
+  >= m to 0,-1 with copySource: 5 h#ov ##qx #gsz c#ub
+  >= m to 1,-1 with copySource: 5 ah#v c##x e#gz gc#b
+  >= m to -1,0 with copySource: 2 lhov #jqx #lsz gnub
+  >= m to 0,0 with copySource: 4 alov h#qx ##sz #gub
+  >= m to 1,0 with copySource: 4 aalv ch#x e##z g#gb
+  >= m to -1,1 with copySource: 2 ahov ljqx #lsz #nub
+  >= m to 0,1 with copySource: 3 ahov alqx h#sz ##ub
+  >= m to 1,1 with copySource: 3 ahov calx eh#z g##b
+  == m to -1,-1 with copySource: 0 shov zjqx glsz nnub
+  == m to 0,-1 with copySource: 0 hsov ozqx vgsz cnub
+  == m to 1,-1 with copySource: 0 ahsv cozx evgz gcnb
+  == m to -1,0 with copySource: 0 lhov sjqx zlsz gnub
+  == m to 0,0 with copySource: 0 alov hsqx ozsz vgub
+  == m to 1,0 with copySource: 0 aalv chsx eozz gvgb
+  == m to -1,1 with copySource: 0 ahov ljqx slsz znub
+  == m to 0,1 with copySource: 0 ahov alqx hssz ozub
+  == m to 1,1 with copySource: 0 ahov calx ehsz gozb
+  != m to -1,-1 with copySource: 4 #hov #jqx #lsz #nub
+  != m to 0,-1 with copySource: 8 ##ov ##qx ##sz ##ub
+  != m to 1,-1 with copySource: 8 a##v c##x e##z g##b
+  != m to -1,0 with copySource: 4 #hov #jqx #lsz #nub
+  != m to 0,0 with copySource: 8 ##ov ##qx ##sz ##ub
+  != m to 1,0 with copySource: 8 a##v c##x e##z g##b
+  != m to -1,1 with copySource: 3 ahov #jqx #lsz #nub
+  != m to 0,1 with copySource: 6 ahov ##qx ##sz ##ub
+  != m to 1,1 with copySource: 6 ahov c##x e##z g##b
