@@ -27,8 +27,9 @@ fn main_fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     // src is the pixel that we want to apply
     var src: vec4<f32> = textureSample(current_texture, texture_sampler, in.uv);
 
+    // Flash inverts the premultiplied color of dst, and ignores the color of src.
     if (src.a > 0.0) {
-        return vec4<f32>(src.rgb * (1.0 - dst.a) + dst.rgb * (1.0 - src.a) + src.a * dst.a * (1.0 - dst.rgb / dst.a), src.a + dst.a * (1.0 - src.a));
+        return vec4<f32>(src.a * (1.0 - dst.rgb) + dst.rgb * (1.0 - src.a), src.a + dst.a * (1.0 - src.a));
     } else {
         if (true) {
             // This needs to be in a branch because... reasons. Bug in naga.
