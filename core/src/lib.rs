@@ -43,6 +43,7 @@ mod shared_object;
 pub mod socket;
 mod streams;
 pub mod string;
+mod system_locale;
 mod system_properties;
 pub mod tag_utils;
 mod tessellation_cache;
@@ -70,6 +71,7 @@ pub use ruffle_common::duration::FloatDuration;
 pub use ruffle_render::backend::ViewportDimensions;
 pub use swf;
 pub use swf::Color;
+pub use system_locale::{InvalidSystemLocale, SystemLocale};
 pub use ttf_parser;
 
 /// The newest Flash Player version known to Ruffle.
