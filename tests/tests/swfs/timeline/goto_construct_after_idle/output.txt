@@ -1,0 +1,56 @@
+enterFrame 2
+on the stage
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+goto to frame 1 done
+orphan
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+goto to frame 1 done
+state of a button on the timeline
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+goto to frame 1 done
+button state in a holder
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+goto to frame 1 done
+enterFrame 3
+Kid constructed in frame 2
+frame 3 script
+moved orphan done
+Mover constructed
+goto to the mover done
+enterFrame 4
+Kid constructed in frame 2
+removed
+added script
+goto that removes a child done
+goto after adding a script done
+added script
+enterFrame 5
+enterFrame 6
+Kid constructed in frame 2
+enterFrame 7
+frame 3 script
+enterFrame 8
+added script
+enterFrame 9
+Kid constructed in frame 2
+enterFrame 10
+frame 3 script
+in a loaded movie
+Kid constructed in frame 2
+goto to frame 2 done
+frame 3 script
+goto to frame 3 done
+goto to frame 1 done
+done
