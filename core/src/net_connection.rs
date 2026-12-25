@@ -301,37 +301,35 @@ impl<'gc> NetConnections<'gc> {
     }
 
     pub fn get_connected_proxy_type(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections
-            .get(handle)
-            .and_then(|c| c.connected_proxy_type())
+        self.connections.get(handle)?.connected_proxy_type()
     }
 
     pub fn get_far_id(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.far_id())
+        self.connections.get(handle)?.far_id()
     }
 
     pub fn get_far_nonce(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.far_nonce())
+        self.connections.get(handle)?.far_nonce()
     }
 
     pub fn get_near_id(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.near_id())
+        self.connections.get(handle)?.near_id()
     }
 
     pub fn get_near_nonce(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.near_nonce())
+        self.connections.get(handle)?.near_nonce()
     }
 
     pub fn get_protocol(&self, handle: NetConnectionHandle) -> Option<&'static str> {
-        self.connections.get(handle).and_then(|c| c.protocol())
+        self.connections.get(handle)?.protocol()
     }
 
     pub fn get_uri(&self, handle: NetConnectionHandle) -> Option<String> {
-        self.connections.get(handle).and_then(|c| c.uri())
+        self.connections.get(handle)?.uri()
     }
 
     pub fn is_using_tls(&self, handle: NetConnectionHandle) -> Option<bool> {
-        self.connections.get(handle).and_then(|c| c.using_tls())
+        self.connections.get(handle)?.using_tls()
     }
 }
 
