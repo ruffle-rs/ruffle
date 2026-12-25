@@ -1,0 +1,100 @@
+// load, unload
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// load, unload in the last progress
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=1 content=[object First]
+First removedFromStage
+
+// loadBytes, unload, loadBytes
+First constructor
+First addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=2 content=[object First]
+First removedFromStage
+First removedFromStage
+
+// loadBytes, unload, loadBytes, unload
+First constructor
+First addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=2 content=[object First]
+First removedFromStage
+First removedFromStage
+
+// loadBytes in the last progress
+First constructor
+First addedToStage
+First constructor
+First addedToStage
+First frame 1 script
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+numChildren=2 content=[object First]
+First removedFromStage
+First removedFromStage
+
+// loadBytes in addedToStage
+First constructor
+First addedToStage
+loading Second
+unload
+First removedFromStage
+First frame 1 script
+init: content=[object First]
+complete: content=[object First]
+Second constructor
+Second addedToStage
+Second frame 1 script
+numChildren=1 content=[object Second]
+Second removedFromStage
+
+// loadBytes in init
+First constructor
+First addedToStage
+First frame 1 script
+init: content=[object First]
+loading Second
+unload
+First removedFromStage
+Second constructor
+Second addedToStage
+Second frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=1 content=[object Second]
+Second removedFromStage
+
+// loadBytes in an image's init
+init: content=[object Bitmap]
+loading Second
+unload
+Second constructor
+Second addedToStage
+Second frame 1 script
+init: content=[object Second]
+complete: content=[object Second]
+numChildren=1 content=[object Second]
+Second removedFromStage
+

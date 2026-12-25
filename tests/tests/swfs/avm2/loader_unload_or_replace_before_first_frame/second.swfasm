@@ -1,0 +1,31 @@
+Swf(
+    version: 43,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DoAbc(Asc(r#"
+package {
+import flash.display.MovieClip;
+import flash.events.Event;
+
+public class Second extends MovieClip {
+    public function Second() {
+        trace("Second constructor");
+        addFrameScript(
+            0, function():void { trace("Second frame 1 script"); stop(); },
+            1, function():void { trace("Second frame 2 script"); stop(); });
+        addEventListener(Event.ADDED_TO_STAGE, function(e:Event):void {
+            trace("Second addedToStage");
+        });
+        addEventListener(Event.REMOVED_FROM_STAGE, function(e:Event):void { trace("Second removedFromStage"); });
+    }
+}
+}
+        "#)),
+        SymbolClass([(character: 0, name: "Second")]),
+        ShowFrame,
+        ShowFrame,
+        End,
+    ],
+)
