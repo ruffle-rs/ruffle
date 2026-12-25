@@ -1,0 +1,22 @@
+// See Test.as.
+Swf(
+    version: 32,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineSound(
+            id: 1,
+            format: UncompressedLittleEndian,
+            rate: Khz5_5,
+            size: Bits16,
+            r#type: Mono,
+            sample_count: 8,
+            data: InlineBytes("ff 7f ff 7f ff 7f ff 7f 00 80 00 80 00 80 00 80"),
+        ),
+        DoAbc(Asc(file: "Test.as", scripts: ["Tone.as"])),
+        SymbolClass([(character: 0, name: "Test"), (character: 1, name: "Tone")]),
+        ShowFrame,
+        End,
+    ],
+)

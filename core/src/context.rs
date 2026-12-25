@@ -270,11 +270,6 @@ impl<'gc> UpdateContext<'gc> {
             .set_global_sound_transform(sound_transform);
     }
 
-    /// Get the local sound transform of a single sound instance.
-    pub fn local_sound_transform(&self, instance: SoundInstanceHandle) -> Option<&SoundTransform> {
-        self.audio_manager.local_sound_transform(instance)
-    }
-
     /// Set the local sound transform of a single sound instance.
     pub fn set_local_sound_transform(
         &mut self,

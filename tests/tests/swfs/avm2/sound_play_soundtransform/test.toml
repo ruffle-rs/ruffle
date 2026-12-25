@@ -1,0 +1,14 @@
+num_ticks = 4
+
+[player_options]
+with_audio = true
+
+[audio_assertions.sound]
+frames = [4]
+min_max_amplitude = 0.2
+max_amplitude = 0.3
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
