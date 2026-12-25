@@ -99,3 +99,14 @@ pub fn clear_timer<'gc>(
     timer.set_timer(None, activation.gc());
     Ok(Value::Undefined)
 }
+
+/// Implements `Timer.renderAfterEvent`
+pub fn render_after_event<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    let stage = activation.context.stage;
+    stage.broadcast_render_after_event(activation.context);
+    Ok(Value::Undefined)
+}

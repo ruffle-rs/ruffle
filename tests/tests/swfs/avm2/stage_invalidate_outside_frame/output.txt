@@ -1,0 +1,52 @@
+enterFrame 1
+  invalidate in enterFrame
+exitFrame 1
+RENDER
+enterFrame 2
+  invalidate in enterFrame
+exitFrame 2
+RENDER
+enterFrame 3
+  invalidate in enterFrame
+exitFrame 3
+RENDER
+enterFrame 4
+exitFrame 4
+timeout: invalidate
+enterFrame 5
+exitFrame 5
+RENDER
+timeout: invalidate
+enterFrame 6
+exitFrame 6
+RENDER
+timeout: invalidate
+enterFrame 7
+exitFrame 7
+RENDER
+timer: invalidate and updateAfterEvent
+RENDER
+enterFrame 8
+exitFrame 8
+timer: invalidate and updateAfterEvent
+RENDER
+enterFrame 9
+exitFrame 9
+timer: invalidate and updateAfterEvent
+RENDER
+enterFrame 10
+  invalidate in enterFrame, with a timer due
+exitFrame 10
+RENDER
+timeout
+enterFrame 11
+  invalidate in enterFrame, with a timer due
+exitFrame 11
+RENDER
+timeout
+enterFrame 12
+  invalidate in enterFrame, with a timer due
+exitFrame 12
+RENDER
+timeout
+done

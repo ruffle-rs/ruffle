@@ -103,8 +103,10 @@ fn dispatch_roll_events<'gc>(
         );
 
         if let Some(avm2_target) = tgt.object2() {
+            let stage = activation.context.stage;
             handled =
-                Avm2::dispatch_event(activation.context, avm2_event, avm2_target.into()) || handled;
+                stage.dispatch_input_event(activation.context, avm2_event, avm2_target.into())
+                    || handled;
         }
 
         target = tgt.parent();
@@ -349,6 +351,7 @@ pub trait TInteractiveObject<'gc>:
             return ClipEventResult::NotHandled;
         };
 
+        let stage = context.stage;
         let mut activation = Avm2Activation::from_nothing(context);
 
         match event {
@@ -365,7 +368,7 @@ pub trait TInteractiveObject<'gc>:
                     button,
                 );
 
-                let handled = Avm2::dispatch_event(activation.context, avm2_event, target);
+                let handled = stage.dispatch_input_event(activation.context, avm2_event, target);
                 if handled {
                     ClipEventResult::Handled
                 } else {
@@ -392,7 +395,9 @@ pub trait TInteractiveObject<'gc>:
                     },
                 );
 
-                Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                stage
+                    .dispatch_input_event(activation.context, avm2_event, target)
+                    .into()
             }
             ClipEvent::Release { index } => {
                 let is_double_click = index % 2 != 0;
@@ -413,7 +418,9 @@ pub trait TInteractiveObject<'gc>:
                         MouseButton::Left,
                     );
 
-                    Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                    stage
+                        .dispatch_input_event(activation.context, avm2_event, target)
+                        .into()
                 } else {
                     let avm2_event = Avm2EventObject::mouse_event_click(
                         &mut activation,
@@ -421,7 +428,9 @@ pub trait TInteractiveObject<'gc>:
                         MouseButton::Left,
                     );
 
-                    Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                    stage
+                        .dispatch_input_event(activation.context, avm2_event, target)
+                        .into()
                 }
             }
             ClipEvent::RightRelease | ClipEvent::MiddleRelease => {
@@ -435,7 +444,9 @@ pub trait TInteractiveObject<'gc>:
                     },
                 );
 
-                Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                stage
+                    .dispatch_input_event(activation.context, avm2_event, target)
+                    .into()
             }
             ClipEvent::ReleaseOutside => {
                 let string_release_outside = istr!("releaseOutside");
@@ -450,7 +461,9 @@ pub trait TInteractiveObject<'gc>:
                     MouseButton::Left,
                 );
 
-                Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                stage
+                    .dispatch_input_event(activation.context, avm2_event, target)
+                    .into()
             }
             ClipEvent::RollOut { to } | ClipEvent::DragOut { to } => {
                 let string_mouse_out = istr!("mouseOut");
@@ -465,7 +478,8 @@ pub trait TInteractiveObject<'gc>:
                     MouseButton::Left,
                 );
 
-                let mut handled = Avm2::dispatch_event(activation.context, avm2_event, target);
+                let mut handled =
+                    stage.dispatch_input_event(activation.context, avm2_event, target);
 
                 let string_roll_out = istr!("rollOut");
                 handled = dispatch_roll_events(
@@ -498,7 +512,8 @@ pub trait TInteractiveObject<'gc>:
                     MouseButton::Left,
                 );
 
-                handled = Avm2::dispatch_event(activation.context, avm2_event, target) || handled;
+                handled =
+                    stage.dispatch_input_event(activation.context, avm2_event, target) || handled;
 
                 handled.into()
             }
@@ -515,7 +530,9 @@ pub trait TInteractiveObject<'gc>:
                     MouseButton::Left,
                 );
 
-                Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                stage
+                    .dispatch_input_event(activation.context, avm2_event, target)
+                    .into()
             }
             ClipEvent::MouseMoveInside => {
                 let string_mouse_move = istr!("mouseMove");
@@ -530,7 +547,9 @@ pub trait TInteractiveObject<'gc>:
                     MouseButton::Left,
                 );
 
-                Avm2::dispatch_event(activation.context, avm2_event, target).into()
+                stage
+                    .dispatch_input_event(activation.context, avm2_event, target)
+                    .into()
             }
             _ => ClipEventResult::NotHandled,
         }

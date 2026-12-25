@@ -4,7 +4,7 @@ use crate::avm1::Object as Avm1Object;
 use crate::avm2::object::Stage3DObject;
 use crate::avm2::{
     Activation as Avm2Activation, Avm2, EventObject as Avm2EventObject, LoaderInfoObject,
-    Stage3DObject as Avm2Stage3DObject, StageObject as Avm2StageObject,
+    Object as Avm2Object, Stage3DObject as Avm2Stage3DObject, StageObject as Avm2StageObject,
 };
 use crate::backend::ui::MouseCursor;
 use crate::config::Letterbox;
@@ -131,8 +131,11 @@ pub struct StageData<'gc> {
     /// Whether to allow the stage's displayState to be changed.
     allow_fullscreen: Cell<bool>,
 
-    /// Whether or not a RENDER event should be dispatched on the next render
+    /// Whether or not a RENDER event should be dispatched in the next render phase
     invalidated: Cell<bool>,
+
+    /// Whether `updateAfterEvent` was called since the last timer or input event.
+    update_after_event: Cell<bool>,
 
     /// Whether to use high quality downsampling for bitmaps.
     ///
@@ -175,6 +178,7 @@ impl<'gc> Stage<'gc> {
                     StageDisplayState::Normal
                 }),
                 invalidated: Cell::new(false),
+                update_after_event: Cell::new(false),
                 align: Default::default(),
                 forced_align: Cell::new(false),
                 allow_fullscreen: Cell::new(true),
@@ -260,6 +264,35 @@ impl<'gc> Stage<'gc> {
     // Set the invalidation state
     pub fn set_invalidated(self, value: bool) {
         self.0.invalidated.set(value);
+    }
+
+    /// Requests a render after the running timer or input event, or after the
+    /// next one if there is none.
+    pub fn update_after_event(self, context: &mut UpdateContext<'gc>) {
+        self.0.update_after_event.set(true);
+        *context.needs_render = true;
+    }
+
+    /// To be called after dispatching a timer or input event. The render that
+    /// `updateAfterEvent` asks for doesn't wait for the next frame, and neither
+    /// does its RENDER event.
+    pub fn broadcast_render_after_event(self, context: &mut UpdateContext<'gc>) {
+        if self.0.update_after_event.take() && self.invalidated() {
+            self.broadcast_render(context);
+        }
+    }
+
+    /// Dispatches a mouse or keyboard event, and then the RENDER event that its
+    /// handlers may have asked for.
+    pub fn dispatch_input_event(
+        self,
+        context: &mut UpdateContext<'gc>,
+        event: Avm2EventObject<'gc>,
+        target: Avm2Object<'gc>,
+    ) -> bool {
+        let handled = Avm2::dispatch_event(context, event, target);
+        self.broadcast_render_after_event(context);
+        handled
     }
 
     /// Returns the quality setting of the stage.
