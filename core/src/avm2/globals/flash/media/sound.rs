@@ -166,17 +166,16 @@ pub fn play<'gc>(
         };
 
         let sound_transform = if let Some(sound_transform) = sound_transform {
-            Some(SoundTransform::from_avm2_object(sound_transform))
+            SoundTransform::from_avm2_object(sound_transform)
         } else {
-            None
+            SoundTransform::default()
         };
 
-        let sound_channel = SoundChannelObject::empty(activation);
+        let sound_channel = SoundChannelObject::empty(activation, sound_transform);
 
         let queued_play = QueuedPlay {
             position,
             sound_info,
-            sound_transform,
             sound_channel,
         };
         if sound_object.play(queued_play, activation) {
