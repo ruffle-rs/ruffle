@@ -40,6 +40,8 @@ Any contributions to Ruffle must be re-licensable to MIT/Apache and obtained thr
 If you're unsure if something is allowed, ask in our [Discord server](https://discord.gg/ruffle)!
 The rule of thumb though is that if you made it, and you didn't decompile anything to get there, it's probably fine!
 
+See [Reverse Engineering Flash Player](docs/reverse-engineering/README.md) for a guide on how to reverse engineer Flash Player.
+
 ## Ways to Contribute
 
 We love new contributors!
