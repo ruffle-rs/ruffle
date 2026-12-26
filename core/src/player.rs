@@ -2273,7 +2273,6 @@ impl Player {
         F: for<'gc> FnOnce(&mut UpdateContext<'gc>) -> R,
     {
         self.enter_arena_mut(|gc_context, gc_root, this| {
-            #[allow(unused_variables)]
             let (
                 stage,
                 root_swf,

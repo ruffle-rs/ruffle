@@ -269,7 +269,7 @@ impl ActivePlayer {
             }
         }
 
-        #[cfg_attr(not(target_os = "linux"), allow(unused))]
+        #[cfg_attr(not(target_os = "linux"), expect(unused))]
         let gamemode_enable = match preferences.gamemode_preference() {
             GameModePreference::Default => {
                 preferences.graphics_power_preference() == PowerPreference::High

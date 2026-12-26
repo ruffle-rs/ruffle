@@ -55,18 +55,16 @@ impl ExternalVideoBackend {
             return Ok(decoder);
         }
 
-        #[cfg(feature = "webcodecs")]
-        {
-            let log_subscriber = self
-                .log_subscriber
-                .clone()
-                .ok_or(Error::DecoderError("log subscriber not set".into()))?;
-            let decoder = crate::decoder::webcodecs::H264Decoder::new(log_subscriber);
-            return decoder.map(|decoder| Box::new(decoder) as Box<dyn VideoDecoder>);
+        cfg_select! {
+            feature = "webcodecs" => {
+                self.log_subscriber
+                    .clone()
+                    .ok_or(Error::DecoderError("log subscriber not set".into()))
+                    .and_then(crate::decoder::webcodecs::H264Decoder::new)
+                    .map(|decoder| Box::new(decoder) as Box<dyn VideoDecoder>)
+            }
+            _ => Err(Error::DecoderError("No H.264 decoder available".into())),
         }
-
-        #[allow(unreachable_code)]
-        Err(Error::DecoderError("No H.264 decoder available".into()))
     }
 
     // Neither the `openh264` nor the `webcodecs` backend will be available.

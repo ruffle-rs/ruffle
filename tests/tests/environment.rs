@@ -30,7 +30,10 @@ impl NativeEnvironment {
     /// hard-coded ~6.3 s budget that `panic!`s on timeout) happy on slow
     /// software renderers like DX12-WARP on the Windows GitHub-Actions
     /// runner.
-    pub fn flush_gpu_with_timeout(&self, #[allow(unused)] timeout: std::time::Duration) {
+    pub fn flush_gpu_with_timeout(
+        &self,
+        #[cfg_attr(not(feature = "imgtests"), expect(unused))] timeout: std::time::Duration,
+    ) {
         #[cfg(feature = "imgtests")]
         {
             // `LazyLock::get` peeks without forcing initialization, so tests

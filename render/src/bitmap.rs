@@ -422,9 +422,9 @@ impl BitmapFormat {
 
     pub fn bytes_per_pixel(self) -> Option<NonZeroUsize> {
         match self {
-            #[allow(clippy::unwrap_used)]
+            #[expect(clippy::unwrap_used)]
             BitmapFormat::Rgb => Some(NonZero::new(3).unwrap()),
-            #[allow(clippy::unwrap_used)]
+            #[expect(clippy::unwrap_used)]
             BitmapFormat::Rgba => Some(NonZero::new(4).unwrap()),
             BitmapFormat::Yuv420p => None,
             BitmapFormat::Yuva420p => None,

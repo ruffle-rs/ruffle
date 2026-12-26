@@ -155,8 +155,8 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
 
 /// Find the text indices delimiting (ending) non-breakable spans of text.
 // IMO way more readable the way it is rn
-#[allow(clippy::if_same_then_else)]
-#[allow(clippy::collapsible_if)]
+#[expect(clippy::if_same_then_else)]
+#[expect(clippy::collapsible_if)]
 fn find_allowed_breaks(text: &WStr, swf8: bool) -> Vec<usize> {
     // note: FP probably handles bad utf16 in some universal way
     const FALLBACK: char = char::REPLACEMENT_CHARACTER;

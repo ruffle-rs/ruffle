@@ -5,9 +5,9 @@
 //         --no-default '.*(Enc|Frame|Slice|Layer|Picture|Bitrate|Profile|Level|Parser).*' \
 //         --dynamic-loading OpenH264 -o openh264_sys.rs
 #[cfg(feature = "openh264")]
-#[allow(nonstandard_style)]
-#[allow(dead_code)]
-#[allow(unsafe_op_in_unsafe_fn)]
+#[expect(nonstandard_style)]
+#[expect(dead_code)]
+#[expect(unsafe_op_in_unsafe_fn)]
 mod openh264_sys;
 
 #[cfg(feature = "openh264")]

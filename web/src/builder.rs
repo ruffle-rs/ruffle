@@ -499,7 +499,7 @@ impl RuffleInstanceBuilder {
         Arc::new(tracing_subscriber::registry().with(layer))
     }
 
-    #[allow(clippy::unused_async)]
+    #[expect(clippy::unused_async)]
     pub async fn create_renderer(
         &self,
     ) -> Result<(Box<dyn RenderBackend>, HtmlCanvasElement), Box<dyn Error>> {
