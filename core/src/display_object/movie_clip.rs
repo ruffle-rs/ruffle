@@ -2472,7 +2472,7 @@ impl<'gc> MovieClip<'gc> {
                         let mc = mc.fetch(uc);
                         // A replacement load supersedes this deferred root unload.
                         if mc.0.avm1_unload_pending.get() {
-                            mc.avm1_unload(uc);
+                            mc.avm1_unload(uc, true);
                             mc.transform_to_unloaded_state(uc);
                         }
                         Ok(())
@@ -2482,7 +2482,7 @@ impl<'gc> MovieClip<'gc> {
 
             context.navigator.spawn_future(future);
         } else {
-            self.avm1_unload(context);
+            self.avm1_unload(context, true);
             self.transform_to_unloaded_state(context);
         }
     }
@@ -2974,9 +2974,16 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
         }
     }
 
-    fn avm1_unload(self, context: &mut UpdateContext<'gc>) {
+    fn avm1_unload(self, context: &mut UpdateContext<'gc>, dispatch_unload_events: bool) {
+        // The main movie clips (_root, _levelN) are direct children of the Stage
+        // and do not receive onUnload. Their descendants should not receive it
+        // either when the main movie itself is unloaded.
+        let is_main_movie = matches!(self.parent(), Some(DisplayObject::Stage(_)));
+        let dispatch_unload_events = dispatch_unload_events && !is_main_movie;
+        let dispatch_child_unload_events = dispatch_unload_events && !self.avm1_pending_removal();
+
         for child in self.iter_render_list() {
-            child.avm1_unload(context);
+            child.avm1_unload(context, dispatch_child_unload_events);
         }
 
         if let Some(node) = self.maskee() {
@@ -2989,7 +2996,6 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
         Avm1TextFieldBinding::unregister_bindings(self.into(), context);
 
         self.drop_focus(context);
-
         self.0.stop_audio_stream(context);
 
         if self.is_root() {
@@ -2998,11 +3004,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
                 .stop_sounds_on_parent_and_children(context.audio, self.into());
         }
 
-        // The main movie clips (_root, _levelN) are direct children of the Stage
-        // and do not receive onUnload. Loaded movies may also have a root timeline,
-        // but they still receive the event.
-        let is_main_movie = matches!(self.parent(), Some(DisplayObject::Stage(_)));
-        if !is_main_movie && !self.avm1_pending_removal() {
+        if dispatch_unload_events && !self.avm1_pending_removal() {
             self.event_dispatch(context, ClipEvent::Unload);
         }
 
@@ -3052,37 +3054,20 @@ impl<'gc> TDisplayObjectContainer<'gc> for MovieClip<'gc> {
     }
 }
 
-impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
-    fn raw_interactive(self) -> Gc<'gc, InteractiveObjectBase<'gc>> {
-        HasPrefixField::as_prefix_gc(self.0)
-    }
-
-    fn as_displayobject(self) -> DisplayObject<'gc> {
-        self.into()
-    }
-
-    fn filter_clip_event(
-        self,
-        context: &mut UpdateContext<'gc>,
-        event: ClipEvent,
-    ) -> ClipEventResult {
-        if event.is_button_event() {
-            if !self.visible() && !matches!(event, ClipEvent::ReleaseOutside) {
-                return ClipEventResult::NotHandled;
-            }
-
-            if !self.enabled(context) && !matches!(event, ClipEvent::KeyPress { .. }) {
-                return ClipEventResult::NotHandled;
-            }
-        }
-
-        ClipEventResult::Handled
-    }
-
-    fn event_dispatch(
+impl<'gc> MovieClip<'gc> {
+    pub(crate) fn event_dispatch_for_delayed_removal(
         self,
         context: &mut UpdateContext<'gc>,
         event: ClipEvent<'gc>,
+    ) -> ClipEventResult {
+        self.event_dispatch_inner(context, event, true)
+    }
+
+    fn event_dispatch_inner(
+        self,
+        context: &mut UpdateContext<'gc>,
+        event: ClipEvent<'gc>,
+        is_delayed_removal: bool,
     ) -> ClipEventResult {
         let frame_name = match event {
             ClipEvent::RollOut { .. } | ClipEvent::ReleaseOutside => Some(WStr::from_units(b"_up")),
@@ -3127,14 +3112,22 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                         }
                     }
 
-                    context.action_queue.queue_action(
-                        self.into(),
-                        ActionType::Normal {
-                            bytecode: event_handler.action_data.clone(),
-                            name: "[MovieClip event]",
-                        },
-                        event == ClipEvent::Unload,
-                    );
+                    let action_type = ActionType::Normal {
+                        bytecode: event_handler.action_data.clone(),
+                        name: "[MovieClip event]",
+                    };
+
+                    if is_delayed_removal {
+                        context
+                            .action_queue
+                            .queue_delayed_removal_action(self.into(), action_type);
+                    } else {
+                        context.action_queue.queue_action(
+                            self.into(),
+                            action_type,
+                            event == ClipEvent::Unload,
+                        );
+                    }
                 }
             }
 
@@ -3143,19 +3136,63 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
             if self.should_fire_event_handlers(context, event)
                 && let Some(name) = event.method_name(&context.strings)
             {
-                context.action_queue.queue_action(
-                    self.into(),
-                    ActionType::Method {
-                        object,
-                        name,
-                        args: vec![],
-                    },
-                    event == ClipEvent::Unload,
-                );
+                let action_type = ActionType::Method {
+                    object,
+                    name,
+                    args: vec![],
+                };
+
+                if is_delayed_removal {
+                    context
+                        .action_queue
+                        .queue_delayed_removal_action(self.into(), action_type);
+                } else {
+                    context.action_queue.queue_action(
+                        self.into(),
+                        action_type,
+                        event == ClipEvent::Unload,
+                    );
+                }
             }
         }
 
         handled
+    }
+}
+
+impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
+    fn raw_interactive(self) -> Gc<'gc, InteractiveObjectBase<'gc>> {
+        HasPrefixField::as_prefix_gc(self.0)
+    }
+
+    fn as_displayobject(self) -> DisplayObject<'gc> {
+        self.into()
+    }
+
+    fn filter_clip_event(
+        self,
+        context: &mut UpdateContext<'gc>,
+        event: ClipEvent,
+    ) -> ClipEventResult {
+        if event.is_button_event() {
+            if !self.visible() && !matches!(event, ClipEvent::ReleaseOutside) {
+                return ClipEventResult::NotHandled;
+            }
+
+            if !self.enabled(context) && !matches!(event, ClipEvent::KeyPress { .. }) {
+                return ClipEventResult::NotHandled;
+            }
+        }
+
+        ClipEventResult::Handled
+    }
+
+    fn event_dispatch(
+        self,
+        context: &mut UpdateContext<'gc>,
+        event: ClipEvent<'gc>,
+    ) -> ClipEventResult {
+        self.event_dispatch_inner(context, event, false)
     }
 
     fn mouse_pick_avm1(
