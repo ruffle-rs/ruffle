@@ -4,8 +4,8 @@ use crate::context3d::WgpuContext3D;
 use crate::filters::FilterSource;
 use crate::mesh::{CommonGradient, Mesh, PendingDraw};
 use crate::pixel_bender::{ShaderMode, run_pixelbender_shader_impl};
+use crate::surface::Surface;
 use crate::surface::buffers::ChunkBuffers;
-use crate::surface::{LayerRef, Surface};
 use crate::target::{MaybeOwnedBuffer, TextureTarget};
 use crate::target::{RenderTargetFrame, TextureBufferInfo};
 use crate::utils::{BufferDimensions, run_copy_pipeline};
@@ -589,7 +589,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                     &mut self
                         .profiler
                         .scope("Draw to CAB", &mut self.active_frame.command_encoder),
-                    LayerRef::None,
+                    false,
                     &mut self.offscreen_texture_pool,
                 );
             } else {
@@ -616,7 +616,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                     &mut self.active_frame.staging_belt,
                     &mut self.chunk_buffers,
                     &mut scope.scope("Draw to CAB"),
-                    LayerRef::None,
+                    false,
                     &mut self.offscreen_texture_pool,
                 );
                 for filter in entry.filters {
@@ -660,7 +660,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                 .scope("Frame commands", &mut self.active_frame.command_encoder),
             &self.meshes,
             commands,
-            LayerRef::None,
+            false,
             &mut self.texture_pool,
         );
         self.profiler
@@ -834,7 +834,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                 .scope("Offscreen commands", &mut self.active_frame.command_encoder),
             &self.meshes,
             commands,
-            LayerRef::Current,
+            true,
             &mut self.offscreen_texture_pool,
         );
 
