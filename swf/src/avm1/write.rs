@@ -349,7 +349,7 @@ impl<W: Write> Writer<W> {
                 self.write_u16(v)?;
             }
             Value::Invalid { kind } => self.write_u8(kind)?,
-        };
+        }
         Ok(())
     }
 

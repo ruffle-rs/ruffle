@@ -727,7 +727,7 @@ impl WebGlRenderBackend {
             gl2.bind_vertex_array(vao);
         } else {
             self.vao_ext.bind_vertex_array_oes(vao);
-        };
+        }
     }
 
     fn set_stencil_state(&self) {
@@ -959,7 +959,7 @@ impl WebGlRenderBackend {
 
             self.mult_color = None;
             self.add_color = None;
-        };
+        }
 
         self.color_program
             .uniform_matrix4fv(&self.gl, ShaderUniform::WorldMatrix, &world_matrix);

@@ -792,7 +792,7 @@ impl CommandHandler for WebCanvasRenderBackend {
                                     self.context.stroke_with_path(&transformed_path);
                                     self.clear_color_filter();
                                 }
-                            };
+                            }
                         }
                     }
                 }
@@ -936,7 +936,7 @@ fn draw_commands_to_path2d(commands: &[DrawCommand], is_closed: bool) -> Path2d 
                 anchor.x.get().into(),
                 anchor.y.get().into(),
             ),
-        };
+        }
     }
 
     if is_closed {

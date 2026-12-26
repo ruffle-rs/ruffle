@@ -142,7 +142,7 @@ impl Avm1ObjectWindow {
                             Value::String(AvmString::new_utf8(activation.gc(), string))
                         }) {
                             return Some(new);
-                        };
+                        }
                     }
                     Value::Object(value) => {
                         if value.as_function().is_some() {
@@ -170,7 +170,7 @@ impl Avm1ObjectWindow {
                             );
                         }
                     }
-                };
+                }
                 return show_value_type_combo_box(ui, key.as_wstr(), &value, activation.gc());
             }
             Err(e) => {

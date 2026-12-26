@@ -146,7 +146,7 @@ pub fn scan_main(opt: ScanOpt) -> Result<(), std::io::Error> {
         .inspect(|result| {
             if let Err(e) = writer.serialize(result.clone()) {
                 eprintln!("{e}");
-            };
+            }
         });
 
     analyze(result_iter);
