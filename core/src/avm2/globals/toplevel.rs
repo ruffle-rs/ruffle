@@ -117,7 +117,7 @@ pub fn escape<'gc>(
         if not_converted.contains(x) {
             output.push(x);
         } else {
-            let encode = if x <= u8::MAX as u16 {
+            let encode = if u8::try_from(x).is_ok() {
                 format!("%{x:02X}")
             } else {
                 format!("%u{x:04X}")

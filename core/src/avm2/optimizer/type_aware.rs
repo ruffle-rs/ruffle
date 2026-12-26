@@ -940,7 +940,7 @@ fn abstract_interpret_ops<'gc>(
             Op::PushUint { value } => {
                 let mut new_value = OptValue::of_type(types.uint);
                 new_value.contains_valid_unsigned = true;
-                if value <= (i32::MAX as u32) {
+                if i32::try_from(value).is_ok() {
                     new_value.contains_valid_integer = true;
                 }
                 stack.push(activation, new_value)?;
