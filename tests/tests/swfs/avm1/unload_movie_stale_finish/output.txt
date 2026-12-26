@@ -1,0 +1,10 @@
+target onConstruct 1
+created target
+first unloadMovie returned
+target onConstruct 2
+starting loadMovie and second unload
+target onConstruct 3
+target onConstruct calls: 3
+target is last constructed object: true
+published construct serial: 3
+STALE_UNLOAD_FINISH_COMPLETE

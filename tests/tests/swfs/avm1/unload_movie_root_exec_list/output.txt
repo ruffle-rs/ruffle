@@ -1,0 +1,4 @@
+root onEnterFrame 1
+root onEnterFrame 2
+unloading root
+unloadMovie returned

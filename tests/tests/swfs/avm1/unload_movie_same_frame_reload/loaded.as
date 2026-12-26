@@ -1,0 +1,2 @@
+stop();
+this.loadedReady = true;

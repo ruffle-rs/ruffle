@@ -1,0 +1,9 @@
+direct attachMovie succeeded: false
+direct child exists: false
+nested parent created: true
+nested attachMovie succeeded: false
+nested child exists: false
+direct child remains after delay: false
+nested parent remains after delay: true
+nested child remains after delay: false
+ATTACH_AFTER_UNLOAD_COMPLETE

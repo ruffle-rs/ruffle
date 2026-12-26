@@ -1,0 +1,4 @@
+loaded movie ready
+loaded variable after unload: hello
+
+LOAD_VARIABLES_COMPLETE

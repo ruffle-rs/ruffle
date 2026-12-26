@@ -1,0 +1,27 @@
+--- baseline ---
+baseline/child onUnload entry customValue=123 name=child sameAsClip=true
+baseline/parent onUnload entry customValue=123 name=baseline sameAsClip=true
+--- custom prototype only ---
+prototypeOnly/child onUnload entry customValue=123 name=child sameAsClip=true
+prototypeOnly/parent onUnload entry customValue=123 name=prototypeOnly sameAsClip=true
+--- watcher only ---
+watcherOnly/child onUnload entry customValue=123 name=child sameAsClip=true
+watcherOnly/parent onUnload entry customValue=123 name=watcherOnly sameAsClip=true
+--- prototype and watcher ---
+--- removal control ---
+removeControl/child onUnload entry customValue=123 name=child sameAsClip=true
+removeControl/parent onUnload entry customValue=123 name=removeControl sameAsClip=true
+both/child onUnload entry customValue=123 name=child sameAsClip=true
+both/parent onUnload entry customValue=123 name=both sameAsClip=true
+--- final callback counts ---
+baseline/parent unloadCalls=1 handlerCustom=number watchCalls=0
+baseline/child unloadCalls=1 handlerCustom=number watchCalls=0
+prototypeOnly/parent unloadCalls=1 handlerCustom=number watchCalls=0
+prototypeOnly/child unloadCalls=1 handlerCustom=number watchCalls=0
+watcherOnly/parent unloadCalls=1 handlerCustom=number watchCalls=0
+watcherOnly/child unloadCalls=1 handlerCustom=number watchCalls=0
+both/parent unloadCalls=1 handlerCustom=number watchCalls=0
+both/child unloadCalls=1 handlerCustom=number watchCalls=0
+removeControl/parent unloadCalls=1 handlerCustom=number watchCalls=0
+removeControl/child unloadCalls=1 handlerCustom=number watchCalls=0
+RECURSIVE_UNLOAD_DIAGNOSTIC_COMPLETE

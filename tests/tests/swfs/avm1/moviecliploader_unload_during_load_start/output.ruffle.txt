@@ -1,0 +1,15 @@
+moviecliploader unload test started
+loadClip returned
+start
+unloadMovie returned from onLoadStart
+progress
+complete
+init
+loaded during onLoadInit: undefined
+progress callbacks: 1
+complete received: true
+init received: true
+error received: false
+after 20 frames: loaded=undefined totalframes=0
+target unloaded: true
+MOVIECLIPLOADER_UNLOAD_IN_LOAD_START_COMPLETE
