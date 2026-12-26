@@ -225,9 +225,15 @@ pub trait TDisplayObjectContainer<'gc>:
         child: DisplayObject<'gc>,
         depth: Depth,
     ) -> Option<DisplayObject<'gc>> {
-        let removed_child = self
-            .raw_container_mut(context.gc())
-            .replace_at_depth(child, depth);
+        let mut raw_container = self.raw_container_mut(context.gc());
+        let removed_child = raw_container.replace_at_depth(child, depth);
+
+        if !raw_container.is_action_script_3() {
+            child.set_avm1_removed(false);
+            child.set_avm1_pending_removal(false);
+        }
+        raw_container.update_pending_removals();
+        drop(raw_container);
 
         child.set_parent(context, Some(self.into()));
         child.set_place_frame(0);
@@ -310,10 +316,13 @@ pub trait TDisplayObjectContainer<'gc>:
         child.set_parent(context, Some(this));
         if !self.raw_container().is_action_script_3() {
             child.set_avm1_removed(false);
+            child.set_avm1_pending_removal(false);
         }
 
-        self.raw_container_mut(context.gc())
-            .insert_at_id(child, index);
+        let mut raw_container = self.raw_container_mut(context.gc());
+        raw_container.insert_at_id(child, index);
+        raw_container.update_pending_removals();
+        drop(raw_container);
 
         if parent_changed {
             dispatch_added_event(this, child, child_was_on_stage, context);
