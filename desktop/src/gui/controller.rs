@@ -354,6 +354,8 @@ impl GuiController {
                 // Unlike `Timeout`, this returns immediately, so it would repeat
                 // at the movie's frame rate: keep it quiet, it's not an error.
                 tracing::trace!("Surface is occluded, skipping a frame");
+                // A redraw is requested when the window becomes visible.
+                self.repaint_after = Duration::MAX;
                 return;
             }
             wgpu::CurrentSurfaceTexture::Validation => {
