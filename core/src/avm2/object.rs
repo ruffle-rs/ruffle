@@ -533,9 +533,9 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// treated by AVM2 code as signalling `None`.
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<i32, Error<'gc>> {
         let base = self.base();
 
         Ok(base.get_next_enumerant(last_index))
@@ -549,7 +549,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// index exists.
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let base = self.base();
@@ -563,7 +563,7 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
     /// of enumerants are also valid local names in the public namespace.
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: i32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let name = self

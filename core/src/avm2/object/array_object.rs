@@ -219,16 +219,19 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
 
     fn get_next_enumerant(
         self,
-        mut last_index: u32,
+        mut last_index: i32,
         _activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<i32, Error<'gc>> {
+        // The index should never be negative
+        debug_assert!(last_index >= 0);
+
         let array = self.0.array.borrow();
 
-        let array_length = array.length() as u32;
+        let array_length = array.length() as i32;
 
         // Array enumeration skips over holes.
         if let Some(index) = array.get_next_enumerant(last_index as usize) {
-            return Ok(index as u32);
+            return Ok(index as i32);
         }
 
         last_index = std::cmp::max(last_index, array_length);
@@ -248,15 +251,16 @@ impl<'gc> TObject<'gc> for ArrayObject<'gc> {
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
-        let arr_len = self.0.array.borrow().length() as u32;
+        // The index should always be positive
+        debug_assert!(index > 0);
+
+        let arr_len = self.0.array.borrow().length() as i32;
         if arr_len >= index {
-            Ok(index
-                .checked_sub(1)
-                .map(|index| index.into())
-                .unwrap_or(Value::Null))
+            // The index is always greater than zero, so this is okay
+            Ok((index - 1).into())
         } else {
             Ok(self
                 .base()
