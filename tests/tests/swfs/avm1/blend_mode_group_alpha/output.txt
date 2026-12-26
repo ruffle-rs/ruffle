@@ -1,0 +1,6 @@
+normal, children: 255 96 64 96, overlap: 255 48 32 112
+normal, no children: 255 96 64 96, overlap: 255 48 32 112
+layer, children: 255 96 64 96, overlap: 255 32 64 160
+layer, no children: 255 96 64 96, overlap: 255 48 33 113
+multiply, children: 255 48 64 96, overlap: 255 32 64 144
+multiply, no children: 255 48 64 96, overlap: 255 24 32 97

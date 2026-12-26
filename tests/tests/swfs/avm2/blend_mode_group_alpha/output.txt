@@ -1,0 +1,196 @@
+normal, children: 255 128 64 96, overlap: 255 96 32 112
+normal, children, color transform on the parent: 255 128 64 96, overlap: 255 96 32 112
+normal, no children: 255 128 64 96, overlap: 255 96 32 112
+normal, shape: 255 128 64 96, overlap: 255 96 32 112
+normal, shape and an empty child: 255 128 64 96, overlap: 255 96 32 112
+normal, static text: 255 128 64 96, overlap: 255 96 32 112
+normal, cached children: 255 128 64 96, overlap: 255 96 33 113
+normal, button: 255 128 64 96, overlap: 255 96 32 112
+normal, opaque background: 255 96 128 0, overlap: 255 80 64 64
+normal, child with add: 255 128 64 96, overlap: 255 144 64 128
+normal, as arguments: 255 128 64 96, overlap: 255 96 32 112
+layer, children: 255 128 64 96, overlap: 255 64 64 160
+layer, children, color transform on the parent: 255 128 64 96, overlap: 255 64 64 160
+layer, no children: 255 128 64 96, overlap: 255 96 33 113
+layer, shape: 255 128 64 96, overlap: 255 96 33 113
+layer, shape and an empty child: 255 128 64 96, overlap: 255 64 64 160
+layer, static text: 255 128 64 96, overlap: 255 96 33 113
+layer, cached children: 255 128 64 96, overlap: 255 96 33 113
+layer, button: 255 128 64 96, overlap: 255 64 64 160
+layer, opaque background: 255 96 128 0, overlap: 255 32 128 64
+layer, child with add: 255 128 64 96, overlap: 255 128 64 128
+layer, text field with a border: 255 64 64 160, overlap: 255 64 64 160
+layer, children and a filter: 255 128 64 96, overlap: 255 64 64 160
+layer, as arguments: 255 128 64 96, overlap: 255 96 33 113
+multiply, children: 255 56 64 96, overlap: 255 40 64 144
+multiply, children, color transform on the parent: 255 56 64 96, overlap: 255 40 64 144
+multiply, no children: 255 56 64 96, overlap: 255 36 32 97
+multiply, shape: 255 56 64 96, overlap: 255 36 32 97
+multiply, shape and an empty child: 255 56 64 96, overlap: 255 40 64 144
+multiply, static text: 255 56 64 96, overlap: 255 36 32 97
+multiply, cached children: 255 56 64 96, overlap: 255 36 32 97
+multiply, button: 255 56 64 96, overlap: 255 40 64 144
+multiply, opaque background: 255 0 128 0, overlap: 255 0 128 0
+multiply, child with add: 255 56 64 96, overlap: 255 56 64 120
+multiply, text field with a border: 255 40 64 144, overlap: 255 40 64 144
+multiply, children and a filter: 255 56 64 96, overlap: 255 40 64 144
+multiply, as arguments: 255 56 64 96, overlap: 255 36 32 97
+screen, children: 255 135 128 192, overlap: 255 87 128 207
+screen, children, color transform on the parent: 255 135 128 192, overlap: 255 87 128 207
+screen, no children: 255 135 128 192, overlap: 255 123 128 207
+screen, shape: 255 135 128 192, overlap: 255 123 128 207
+screen, shape and an empty child: 255 135 128 192, overlap: 255 87 128 207
+screen, static text: 255 135 128 192, overlap: 255 123 128 207
+screen, cached children: 255 135 128 192, overlap: 255 123 128 207
+screen, button: 255 135 128 192, overlap: 255 87 128 207
+screen, opaque background: 255 96 255 0, overlap: 255 32 255 64
+screen, child with add: 255 135 128 192, overlap: 255 135 128 199
+screen, text field with a border: 255 87 128 207, overlap: 255 87 128 207
+screen, children and a filter: 255 135 128 192, overlap: 255 87 128 207
+screen, as arguments: 255 135 128 192, overlap: 255 123 128 207
+lighten, children: 255 128 128 192, overlap: 255 64 128 192
+lighten, children, color transform on the parent: 255 128 128 192, overlap: 255 64 128 192
+lighten, no children: 255 128 128 192, overlap: 255 96 128 192
+lighten, shape: 255 128 128 192, overlap: 255 96 128 192
+lighten, shape and an empty child: 255 128 128 192, overlap: 255 64 128 192
+lighten, static text: 255 128 128 192, overlap: 255 96 128 192
+lighten, cached children: 255 128 128 192, overlap: 255 96 128 192
+lighten, button: 255 128 128 192, overlap: 255 64 128 192
+lighten, opaque background: 255 96 255 0, overlap: 255 32 255 64
+lighten, child with add: 255 128 128 192, overlap: 255 128 128 192
+lighten, text field with a border: 255 64 128 192, overlap: 255 64 128 192
+lighten, children and a filter: 255 128 128 192, overlap: 255 64 128 192
+lighten, as arguments: 255 128 128 192, overlap: 255 96 128 192
+darken, children: 255 64 64 96, overlap: 255 64 64 160
+darken, children, color transform on the parent: 255 64 64 96, overlap: 255 64 64 160
+darken, no children: 255 64 64 96, overlap: 255 64 32 112
+darken, shape: 255 64 64 96, overlap: 255 64 32 112
+darken, shape and an empty child: 255 64 64 96, overlap: 255 64 64 160
+darken, static text: 255 64 64 96, overlap: 255 64 32 112
+darken, cached children: 255 64 64 96, overlap: 255 64 32 112
+darken, button: 255 64 64 96, overlap: 255 64 64 160
+darken, opaque background: 255 0 128 0, overlap: 255 0 128 0
+darken, child with add: 255 64 64 96, overlap: 255 64 64 128
+darken, text field with a border: 255 64 64 160, overlap: 255 64 64 160
+darken, children and a filter: 255 64 64 96, overlap: 255 64 64 160
+darken, as arguments: 255 64 64 96, overlap: 255 64 32 112
+difference, children: 255 96 128 192, overlap: 255 32 128 128
+difference, children, color transform on the parent: 255 96 128 192, overlap: 255 32 128 128
+difference, no children: 255 96 128 192, overlap: 255 48 128 128
+difference, shape: 255 96 128 192, overlap: 255 48 128 128
+difference, shape and an empty child: 255 96 128 192, overlap: 255 32 128 128
+difference, static text: 255 96 128 192, overlap: 255 48 128 128
+difference, cached children: 255 96 128 192, overlap: 255 48 128 128
+difference, button: 255 96 128 192, overlap: 255 32 128 128
+difference, opaque background: 255 96 255 0, overlap: 255 32 255 64
+difference, child with add: 255 96 128 192, overlap: 255 96 128 160
+difference, text field with a border: 255 32 128 128, overlap: 255 32 128 128
+difference, children and a filter: 255 96 128 192, overlap: 255 32 128 128
+difference, as arguments: 255 96 128 192, overlap: 255 48 128 128
+add, children: 255 160 128 192, overlap: 255 96 128 255
+add, children, color transform on the parent: 255 160 128 192, overlap: 255 96 128 255
+add, no children: 255 160 128 192, overlap: 255 144 128 255
+add, shape: 255 160 128 192, overlap: 255 144 128 255
+add, shape and an empty child: 255 160 128 192, overlap: 255 96 128 255
+add, static text: 255 160 128 192, overlap: 255 144 128 255
+add, cached children: 255 160 128 192, overlap: 255 144 128 255
+add, button: 255 160 128 192, overlap: 255 96 128 255
+add, opaque background: 255 96 255 0, overlap: 255 32 255 64
+add, child with add: 255 160 128 192, overlap: 255 160 128 224
+add, text field with a border: 255 96 128 255, overlap: 255 96 128 255
+add, children and a filter: 255 160 128 192, overlap: 255 96 128 255
+add, as arguments: 255 160 128 192, overlap: 255 144 128 255
+subtract, children: 255 0 128 192, overlap: 255 32 128 128
+subtract, children, color transform on the parent: 255 0 128 192, overlap: 255 32 128 128
+subtract, no children: 255 0 128 192, overlap: 255 0 128 128
+subtract, shape: 255 0 128 192, overlap: 255 0 128 128
+subtract, shape and an empty child: 255 0 128 192, overlap: 255 32 128 128
+subtract, static text: 255 0 128 192, overlap: 255 0 128 128
+subtract, cached children: 255 0 128 192, overlap: 255 0 128 128
+subtract, button: 255 0 128 192, overlap: 255 32 128 128
+subtract, opaque background: 255 0 255 0, overlap: 255 0 255 0
+subtract, child with add: 255 0 128 192, overlap: 255 0 128 160
+subtract, text field with a border: 255 32 128 128, overlap: 255 32 128 128
+subtract, children and a filter: 255 0 128 192, overlap: 255 32 128 128
+subtract, as arguments: 255 0 128 192, overlap: 255 0 128 128
+invert, children: 255 127 127 127, overlap: 255 127 127 127
+invert, children, color transform on the parent: 255 127 127 127, overlap: 255 127 127 127
+invert, no children: 255 127 127 127, overlap: 255 158 127 95
+invert, shape: 255 127 127 127, overlap: 255 158 127 95
+invert, shape and an empty child: 255 127 127 127, overlap: 255 127 127 127
+invert, static text: 255 127 127 127, overlap: 255 158 127 95
+invert, cached children: 255 127 127 127, overlap: 255 158 127 95
+invert, button: 255 127 127 127, overlap: 255 127 127 127
+invert, opaque background: 255 127 128 127, overlap: 255 127 128 127
+invert, child with add: 255 127 127 127, overlap: 255 127 127 127
+invert, text field with a border: 255 127 127 127, overlap: 255 127 127 127
+invert, children and a filter: 255 127 127 127, overlap: 255 127 127 127
+invert, as arguments: 255 127 127 127, overlap: 255 158 127 95
+alpha, children: 127 62 126 191, overlap: 127 62 126 191
+alpha, children, color transform on the parent: 127 62 126 191, overlap: 127 62 126 191
+alpha, no children: 127 62 126 191, overlap: 190 63 127 192
+alpha, shape: 127 62 126 191, overlap: 190 63 127 192
+alpha, shape and an empty child: 127 62 126 191, overlap: 127 62 126 191
+alpha, static text: 127 62 126 191, overlap: 190 63 127 192
+alpha, cached children: 127 62 126 191, overlap: 190 63 127 192
+alpha, button: 127 62 126 191, overlap: 127 62 126 191
+alpha, opaque background: 127 0 255 0, overlap: 127 0 255 0
+alpha, child with add: 127 62 126 191, overlap: 127 62 126 191
+alpha, text field with a border: 127 62 126 191, overlap: 127 62 126 191
+alpha, children and a filter: 127 62 126 191, overlap: 127 62 126 191
+alpha, as arguments: 127 62 126 191, overlap: 190 63 127 192
+erase, children: 128 64 127 191, overlap: 128 64 127 191
+erase, children, color transform on the parent: 128 64 127 191, overlap: 128 64 127 191
+erase, no children: 128 64 127 191, overlap: 65 63 125 188
+erase, shape: 128 64 127 191, overlap: 65 63 125 188
+erase, shape and an empty child: 128 64 127 191, overlap: 128 64 127 191
+erase, static text: 128 64 127 191, overlap: 65 63 125 188
+erase, cached children: 128 64 127 191, overlap: 65 63 125 188
+erase, button: 128 64 127 191, overlap: 128 64 127 191
+erase, opaque background: 128 0 255 0, overlap: 128 0 255 0
+erase, child with add: 128 64 127 191, overlap: 128 64 127 191
+erase, text field with a border: 128 64 127 191, overlap: 128 64 127 191
+erase, children and a filter: 128 64 127 191, overlap: 128 64 127 191
+erase, as arguments: 128 64 127 191, overlap: 65 63 125 188
+overlay, children: 255 80 64 160, overlap: 255 48 64 192
+overlay, children, color transform on the parent: 255 80 64 160, overlap: 255 48 64 192
+overlay, no children: 255 80 64 160, overlap: 255 56 33 176
+overlay, shape: 255 80 64 160, overlap: 255 56 33 176
+overlay, shape and an empty child: 255 80 64 160, overlap: 255 48 64 192
+overlay, static text: 255 80 64 160, overlap: 255 56 33 176
+overlay, cached children: 255 80 64 160, overlap: 255 56 33 176
+overlay, button: 255 80 64 160, overlap: 255 48 64 192
+overlay, opaque background: 255 0 254 0, overlap: 255 0 254 0
+overlay, child with add: 255 80 64 160, overlap: 255 80 64 176
+overlay, text field with a border: 255 48 64 192, overlap: 255 48 64 192
+overlay, children and a filter: 255 80 64 160, overlap: 255 48 64 192
+overlay, as arguments: 255 80 64 160, overlap: 255 56 33 176
+hardlight, children: 255 112 64 96, overlap: 255 48 64 192
+hardlight, children, color transform on the parent: 255 112 64 96, overlap: 255 48 64 192
+hardlight, no children: 255 112 64 96, overlap: 255 56 32 145
+hardlight, shape: 255 112 64 96, overlap: 255 56 32 145
+hardlight, shape and an empty child: 255 112 64 96, overlap: 255 48 64 192
+hardlight, static text: 255 112 64 96, overlap: 255 56 32 145
+hardlight, cached children: 255 112 64 96, overlap: 255 56 32 145
+hardlight, button: 255 112 64 96, overlap: 255 48 64 192
+hardlight, opaque background: 255 64 128 0, overlap: 255 0 128 0
+hardlight, child with add: 255 112 64 96, overlap: 255 112 64 144
+hardlight, text field with a border: 255 48 64 192, overlap: 255 48 64 192
+hardlight, children and a filter: 255 112 64 96, overlap: 255 48 64 192
+hardlight, as arguments: 255 112 64 96, overlap: 255 56 32 145
+shader, children: 255 128 64 96, overlap: 255 64 64 160
+shader, children, color transform on the parent: 255 128 64 96, overlap: 255 64 64 160
+shader, no children: 255 128 64 96, overlap: 255 96 33 113
+shader, shape: 255 128 64 96, overlap: 255 96 33 113
+shader, shape and an empty child: 255 128 64 96, overlap: 255 64 64 160
+shader, static text: 255 128 64 96, overlap: 255 96 33 113
+shader, cached children: 255 128 64 96, overlap: 255 96 33 113
+shader, button: 255 128 64 96, overlap: 255 64 64 160
+shader, opaque background: 255 96 128 0, overlap: 255 32 128 64
+shader, child with add: 255 128 64 96, overlap: 255 128 64 128
+shader, text field with a border: 255 64 64 160, overlap: 255 64 64 160
+shader, children and a filter: 255 128 64 96, overlap: 255 64 64 160
+layer, child with alpha: 255 128 64 96, overlap: 255 95 96 144
+layer, child with erase: 255 128 64 96, overlap: 255 96 96 144
+blend shader: 255 64 128 192, overlap: 255 64 128 192
+blend shader, more green: 255 128 200 0, overlap: 255 0 200 128

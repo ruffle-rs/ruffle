@@ -205,7 +205,34 @@ impl<'encoder, 'global: 'encoder> WgpuCommandHandler<'encoder, 'global> {
 }
 
 impl CommandHandler for WgpuCommandHandler<'_, '_> {
-    fn blend(&mut self, commands: CommandList, blend_mode: RenderBlendMode) {
+    fn blend(
+        &mut self,
+        commands: CommandList,
+        blend_mode: RenderBlendMode,
+        color_transform: ColorTransform,
+    ) {
+        let target_layer = if let RenderBlendMode::Builtin(BlendMode::Layer) = &blend_mode {
+            LayerRef::Current
+        } else {
+            self.nearest_layer
+        };
+        let blend_type = BlendType::from(blend_mode);
+        // Only the blends that draw the group's texture as a bitmap can
+        // apply its color transform as they do. For the others, the group
+        // is first drawn with it into the texture that they read.
+        let (commands, color_transform) = if color_transform != ColorTransform::IDENTITY
+            && !matches!(blend_type, BlendType::Trivial(_))
+        {
+            let mut group = CommandList::new();
+            group.blend(
+                commands,
+                RenderBlendMode::Builtin(BlendMode::Layer),
+                color_transform,
+            );
+            (group, ColorTransform::IDENTITY)
+        } else {
+            (commands, color_transform)
+        };
         let surface = Surface::new(
             self.descriptors,
             self.quality,
@@ -213,12 +240,6 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             self.height,
             wgpu::TextureFormat::Rgba8Unorm,
         );
-        let target_layer = if let RenderBlendMode::Builtin(BlendMode::Layer) = &blend_mode {
-            LayerRef::Current
-        } else {
-            self.nearest_layer
-        };
-        let blend_type = BlendType::from(blend_mode);
         let clear_color = blend_type.default_color();
         let target = surface.draw_commands(
             RenderTargetMode::FreshWithColor(clear_color),
@@ -250,7 +271,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
                 let transform = Transform {
                     matrix: Matrix::scale(target.width() as f32, target.height() as f32),
                     tz: 0.0,
-                    color_transform: Default::default(),
+                    color_transform,
                     perspective_projection: None,
                 };
                 let texture = target.take_color_texture();
