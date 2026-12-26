@@ -1,0 +1,5 @@
+unloadMovie returned
+setInterval scheduled: 1
+old method called after unload: false
+replacement method called after unload: true
+SET_INTERVAL_AFTER_UNLOAD_COMPLETE

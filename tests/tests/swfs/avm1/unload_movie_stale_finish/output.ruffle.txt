@@ -1,0 +1,7 @@
+target onConstruct 1
+created target
+first unloadMovie returned
+target onConstruct calls: 1
+target is last constructed object: true
+published construct serial: 1
+STALE_UNLOAD_FINISH_UNEXPECTED

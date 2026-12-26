@@ -1,0 +1,37 @@
+Swf(
+    version: 8,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+
+        DefineSprite(
+            id: 1,
+            tags: [
+                ShowFrame,
+                End,
+            ],
+        ),
+
+        ExportAssets([(character: 1, name: "sym")]),
+
+        DoAction(Rascal(file: "setup.as")),
+        ShowFrame,
+
+        PlaceObject2(
+            depth: 1,
+            character: 1,
+            name: "placed",
+            clip_actions: [
+                (
+                    events: [Construct],
+                    actions: Rascal(file: "construct.as"),
+                ),
+            ],
+        ),
+        ShowFrame,
+
+        DoAction(Rascal(file: "check.as")),
+        ShowFrame,
+        End,
+    ],
+)

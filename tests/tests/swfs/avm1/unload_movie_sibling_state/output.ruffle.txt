@@ -1,0 +1,7 @@
+sibling unload test started
+a unloadMovie returned
+b unloadMovie returned
+a onUnload
+b onUnload a exists=true
+b onUnload a.mark=A
+UNLOAD_MOVIE_SIBLING_STATE_COMPLETE

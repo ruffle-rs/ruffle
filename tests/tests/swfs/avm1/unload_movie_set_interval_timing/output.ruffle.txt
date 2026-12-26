@@ -1,0 +1,4 @@
+setInterval callback before unload: t
+setInterval callback after unloadMovie: t
+onEnterFrame 1: t
+onEnterFrame 2: t
