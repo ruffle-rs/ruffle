@@ -8,6 +8,7 @@ pub fn update_after_event<'gc>(
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    *activation.context.needs_render = true;
+    let stage = activation.context.stage;
+    stage.update_after_event(activation.context);
     Ok(Value::Undefined)
 }

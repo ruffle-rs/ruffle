@@ -30,6 +30,7 @@ package flash.utils {
             this._onUpdateClosure = function():Boolean {
                 self._currentCount += 1;
                 self.dispatchEvent(new TimerEvent(TimerEvent.TIMER, false, false));
+                self.renderAfterEvent();
                 if (self.repeatCount != 0 && self._currentCount >= self._repeatCount) {
                     // This will make 'running' return false in a TIMER_COMPLETE event handler
                     self.clearTimer();
@@ -75,6 +76,8 @@ package flash.utils {
         public native function get running():Boolean;
 
         private native function clearTimer():void;
+
+        private native function renderAfterEvent():void;
 
         public function reset():void {
             this._currentCount = 0;

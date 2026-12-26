@@ -1,0 +1,8 @@
+num_ticks = 58
+tick_rate = 2000.0
+
+[[compilers]]
+type = "Asc"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 32
