@@ -534,6 +534,43 @@ pub fn color_transform<'gc>(
     );
 }
 
+/// Sets a row of pixels for `threshold`, and returns how many of them passed the test.
+///
+/// Each item is the colour to test, the colour to use if the test fails, and the pixel to set.
+fn threshold_row<'a>(
+    row: impl Iterator<Item = (Color, Color, &'a mut Color)>,
+    operation: ThresholdOperation,
+    masked_threshold: u32,
+    colour: Color,
+    mask: u32,
+) -> u32 {
+    fn set_pixels<'a>(
+        row: impl Iterator<Item = (Color, Color, &'a mut Color)>,
+        colour: Color,
+        test: impl Fn(u32) -> bool,
+    ) -> u32 {
+        let mut modified_count = 0;
+        for (source_color, other_color, dest) in row {
+            // If the test, as defined by the operation pass then set to input colour
+            let passed = test(source_color.into());
+            modified_count += u32::from(passed);
+            *dest = if passed { colour } else { other_color };
+        }
+        modified_count
+    }
+
+    // Picking the comparison outside of the loop allows the loop to be vectorized.
+    let t = masked_threshold;
+    match operation {
+        ThresholdOperation::Equals => set_pixels(row, colour, |v| v & mask == t),
+        ThresholdOperation::NotEquals => set_pixels(row, colour, |v| v & mask != t),
+        ThresholdOperation::LessThan => set_pixels(row, colour, |v| v & mask < t),
+        ThresholdOperation::LessThanOrEquals => set_pixels(row, colour, |v| v & mask <= t),
+        ThresholdOperation::GreaterThan => set_pixels(row, colour, |v| v & mask > t),
+        ThresholdOperation::GreaterThanOrEquals => set_pixels(row, colour, |v| v & mask >= t),
+    }
+}
+
 #[expect(clippy::too_many_arguments)]
 pub fn threshold<'gc>(
     mc: &Mutation<'gc>,
@@ -583,42 +620,52 @@ pub fn threshold<'gc>(
     let target = target.sync(renderer);
     let mut write = target.borrow_mut(mc);
 
+    // A pixel that is copied onto itself doesn't change
+    let in_place = source.is_none() && source_region == dest_region;
+    let copy_source = copy_source && !in_place;
+
+    // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
+    let colour = Color::from(colour).to_premultiplied_alpha(true);
+
+    let width = dest_region.width() as usize;
+    let dest_stride = write.width();
+    let source_stride = source.as_ref().map_or(dest_stride, |source| source.width());
+    let pixels = write.raw_pixels_mut();
+
     // Check each pixel
     for y in 0..dest_region.height() {
-        for x in 0..dest_region.width() {
-            let dest_x = dest_region.x_min + x;
-            let dest_y = dest_region.y_min + y;
-            let src_x = source_region.x_min + x;
-            let src_y = source_region.y_min + y;
+        let dest_y = dest_region.y_min + y;
+        let dest_start = (dest_region.x_min + dest_y * dest_stride) as usize;
+        let source_y = source_region.y_min + y;
+        let source_start = (source_region.x_min + source_y * source_stride) as usize;
 
-            // Extract source colour
-            let source_color = if let Some(source) = &source {
-                source.get_pixel32_raw(src_x, src_y)
-            } else {
-                write.get_pixel32_raw(src_x, src_y)
+        // Extract source colour
+        // If the test fails, but copy_source is true then take the colour from the source
+        // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
+        let count = if let Some(source) = &source {
+            let source = &source.raw_pixels()[source_start..][..width];
+            let row = source.iter().zip(&mut pixels[dest_start..][..width]);
+            let row = row.map(|(&src, dest)| (src, if copy_source { src } else { *dest }, dest));
+            threshold_row(row, operation, masked_threshold, colour, mask)
+        } else if in_place {
+            let row = pixels[dest_start..][..width].iter_mut();
+            let row = row.map(|pixel| (*pixel, *pixel, pixel));
+            threshold_row(row, operation, masked_threshold, colour, mask)
+        } else {
+            // The regions can overlap, so a pixel that was just set can be read again
+            let set_pixel = |x| {
+                let src = pixels[source_start + x];
+                let dest = &mut pixels[dest_start + x];
+                let row = std::iter::once((src, if copy_source { src } else { *dest }, dest));
+                threshold_row(row, operation, masked_threshold, colour, mask)
             };
+            (0..width).map(set_pixel).sum()
+        };
 
-            // If the test, as defined by the operation pass then set to input colour
-            if operation.matches(u32::from(source_color) & mask, masked_threshold) {
-                modified_count += 1;
-                // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
-                write.set_pixel32_raw(
-                    dest_x,
-                    dest_y,
-                    Color::from(colour).to_premultiplied_alpha(true),
-                );
-            } else {
-                // If the test fails, but copy_source is true then take the colour from the source
-                if copy_source {
-                    // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
-                    write.set_pixel32_raw(dest_x, dest_y, source_color);
-                }
-            }
-            if let Some(dirty_area) = &mut dirty_area {
-                dirty_area.encompass(dest_x, dest_y);
-            } else {
-                dirty_area = Some(PixelRegion::for_pixel(dest_x, dest_y));
-            }
+        modified_count += count;
+        if count > 0 || copy_source {
+            let row = PixelRegion::for_region(dest_region.x_min, dest_y, dest_region.width(), 1);
+            dirty_area.get_or_insert(row).union(row);
         }
     }
 
