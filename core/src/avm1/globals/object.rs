@@ -346,25 +346,25 @@ pub fn broadcast_internal<'gc>(
     for listener in listeners {
         // Primitive listeners are boxed, so they get their prototype's methods.
         // `null` and `undefined` are skipped, and don't count as listeners.
-        let Some(mut listener_object) = listener.coerce_to_object(activation)? else {
+        let Some(listener_object) = listener.coerce_to_object(activation)? else {
             continue;
         };
-        let mut listener_value = listener;
-
-        // A MovieClip listener can outlive the script object that was registered.
-        // Flash dispatches to the MovieClip's current script object in that case.
-        if !listener_object.is_valid_movie_clip_reference_target()
-            && let Some(current_object) = listener_object
-                .as_display_object()
-                .and_then(|display_object| display_object.as_movie_clip())
-                .and_then(|movie_clip| movie_clip.object1())
-        {
-            listener_object = current_object;
-            listener_value = current_object.into();
-        }
 
         has_listeners = true;
         if method_name.is_empty() {
+            // Calling a broadcaster listener as a function does not go through
+            // Object::call_method_inner, so retain the current-clip redirect here.
+            let (listener_object, listener_value) = if !listener_object
+                .is_valid_movie_clip_reference_target()
+                && let Some(current_object) = listener_object
+                    .as_display_object()
+                    .and_then(|display_object| display_object.as_movie_clip())
+                    .and_then(|movie_clip| movie_clip.object1())
+            {
+                (current_object, Value::Object(current_object))
+            } else {
+                (listener_object, listener)
+            };
             listener_object.call(method_name, activation, listener_value, call_args)?;
         } else {
             listener_object.call_method(

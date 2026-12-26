@@ -536,6 +536,12 @@ pub enum ActionPriority {
 pub struct ActionQueue<'gc> {
     /// Each priority is kept in a separate bucket.
     action_queue: EnumMap<ActionPriority, VecDeque<QueuedAction<'gc>>>,
+
+    /// Whether the frame-end action queue is currently being drained.
+    frame_end_actions_running: bool,
+
+    /// Nesting depth of AVM1 timeline actions currently being executed.
+    frame_action_depth: u16,
 }
 
 impl<'gc> ActionQueue<'gc> {
@@ -545,7 +551,32 @@ impl<'gc> ActionQueue<'gc> {
     pub fn new() -> Self {
         Self {
             action_queue: EnumMap::from_fn(|_| VecDeque::with_capacity(Self::DEFAULT_CAPACITY)),
+            frame_end_actions_running: false,
+            frame_action_depth: 0,
         }
+    }
+
+    pub(crate) fn set_frame_end_actions_running(&mut self, running: bool) {
+        self.frame_end_actions_running = running;
+    }
+
+    pub(crate) fn is_frame_end_actions_running(&self) -> bool {
+        self.frame_end_actions_running
+    }
+
+    pub(crate) fn begin_frame_action(&mut self) {
+        self.frame_action_depth = self
+            .frame_action_depth
+            .checked_add(1)
+            .expect("AVM1 frame action nesting overflow");
+    }
+
+    pub(crate) fn end_frame_action(&mut self) {
+        self.frame_action_depth -= 1;
+    }
+
+    pub(crate) fn is_frame_action_running(&self) -> bool {
+        self.frame_action_depth > 0
     }
 
     /// Queues an action to run for the given movie clip.

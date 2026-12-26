@@ -322,6 +322,18 @@ impl<'gc> Object<'gc> {
         reason: ExecutionReason,
         allow_removed: bool,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // Cached MovieClip references keep their original script object alive,
+        // but method calls after unloadMovie target the clip's current script object.
+        if !allow_removed
+            && let NativeObject::InvalidMovieClipReferenceTarget(movie_clip) =
+                self.native_no_super()
+            && !activation.is_unload_target(DisplayObject::MovieClip(movie_clip))
+            && let Some(current_object) = movie_clip.object1()
+            && current_object.is_valid_movie_clip_reference_target()
+        {
+            return current_object.call_method_inner(name, args, activation, reason, allow_removed);
+        }
+
         match self.native_no_super() {
             NativeObject::Super(zuper) => {
                 return zuper.call_method(name, args, activation, reason);

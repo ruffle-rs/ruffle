@@ -1624,9 +1624,14 @@ fn load_variables<'gc>(
     let url = url_val.coerce_to_string(activation)?;
     let method = args.get(1).cloned().unwrap_or(Value::Undefined);
     let method = NavigationMethod::from_method_str(&method.coerce_to_string(activation)?);
-    let target = target.object1_or_bare(activation.gc());
-    let request = activation.object_into_request(target, url, method);
-    let future = crate::loader::load_form_into_object(activation.context, target, request);
+    let target_object = target.object1_or_bare(activation.gc());
+    let request = activation.object_into_request(target_object, url, method);
+    let future = crate::loader::load_form_into_object(
+        activation.context,
+        target_object,
+        Some(target),
+        request,
+    );
     activation.context.navigator.spawn_future(future);
 
     Ok(Value::Undefined)

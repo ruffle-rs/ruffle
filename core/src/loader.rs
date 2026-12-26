@@ -40,7 +40,7 @@ use crate::string::{AvmString, StringContext};
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::vminterface::Instantiator;
 use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
-use encoding_rs::{UTF_8, WINDOWS_1252};
+use encoding_rs::{Encoding, UTF_8, WINDOWS_1252};
 use gc_arena::Collect;
 use indexmap::IndexMap;
 use memchr::memmem;
@@ -707,14 +707,27 @@ impl<'gc> MovieLoader<'gc> {
 
         let did_finish = mc.preload(context, limit);
 
-        MovieLoader::movie_loader_progress(
-            handle,
-            context,
-            mc.compressed_loaded_bytes() as usize,
-            mc.compressed_total_bytes() as usize,
-        )?;
+        let loaded_bytes = mc.compressed_loaded_bytes() as usize;
+        let total_bytes = mc.compressed_total_bytes() as usize;
+        MovieLoader::movie_loader_progress(handle, context, loaded_bytes, total_bytes)?;
 
         if did_finish {
+            // Flash reports a final progress notification as well as the
+            // preload progress when unloadMovie was requested from onLoadStart.
+            let unload_during_load_start =
+                context
+                    .load_manager
+                    .get_loader(handle)
+                    .is_some_and(|loader| {
+                        loader.load_start_dispatched
+                            && matches!(loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                    })
+                    && mc.is_avm1_unload_pending();
+
+            if unload_during_load_start {
+                MovieLoader::movie_loader_progress(handle, context, loaded_bytes, total_bytes)?;
+            }
+
             MovieLoader::movie_loader_complete(
                 handle,
                 context,
@@ -1075,10 +1088,13 @@ pub fn load_root_movie<'gc>(
 pub fn load_form_into_object<'gc>(
     uc: &UpdateContext<'gc>,
     target_object: Object<'gc>,
+    target_movie_clip: Option<MovieClip<'gc>>,
     request: Request,
 ) -> OwnedFuture<(), Error> {
     let player = uc.player_handle();
     let target_object = ObjectHandle::stash(uc, target_object);
+    let target_movie_clip =
+        target_movie_clip.map(|movie_clip| MovieClipHandle::stash(uc, movie_clip));
 
     Box::pin(async move {
         let fetch = player.lock().unwrap().fetch(request, FetchReason::Other);
@@ -1087,64 +1103,118 @@ pub fn load_form_into_object<'gc>(
         let response_encoding = response.text_encoding();
         let body = response.body().await?;
 
-        // Fire the load handler.
+        // The MovieClip's AVM1 script object may be replaced while the form data
+        // is loading. Apply the response to its current script object. If an
+        // unloadMovie operation is still in progress, defer application until its
+        // new script object has been published.
         player.lock().unwrap().update(|uc| {
-            let original_target = target_object.fetch(uc);
-            let that = original_target
-                .as_display_object()
-                .and_then(|display_object| display_object.as_movie_clip())
-                .and_then(|movie_clip| movie_clip.object1())
-                .unwrap_or(original_target);
+            let original_object = target_object.fetch(uc);
 
-            let mut activation =
-                Activation::from_stub(uc, ActivationIdentifier::root("[Form Loader]"));
+            if let Some(movie_clip_handle) = target_movie_clip.as_ref() {
+                let movie_clip = movie_clip_handle.fetch(uc);
+                if movie_clip.is_avm1_unload_pending() {
+                    apply_form_data_when_clip_is_ready(
+                        uc,
+                        movie_clip_handle.clone(),
+                        target_object.clone(),
+                        body.clone(),
+                        response_encoding,
+                    );
+                    return Ok(());
+                }
 
-            let utf8_string;
-            let utf8_body = if activation.context.system.use_codepage {
-                // Determine the encoding
-                let encoding = if let Some(encoding) = response_encoding {
-                    encoding
-                } else {
-                    let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
-                    encoding_detector.feed(&body, true);
-                    encoding_detector.guess(None, Utf8Detection::Allow)
-                };
-
-                // Convert the text into UTF-8
-                utf8_string = encoding.decode(&body).0;
-                utf8_string.as_bytes()
-            } else if activation.context.root_swf.version() <= 5 {
-                utf8_string = WINDOWS_1252.decode(&body).0;
-                utf8_string.as_bytes()
+                let that = movie_clip.object1().unwrap_or(original_object);
+                apply_form_data_to_object(uc, that, &body, response_encoding)
             } else {
-                &body
-            };
-
-            for (k, v) in form_urlencoded::parse(utf8_body) {
-                let k = AvmString::new_utf8(activation.gc(), k);
-                let v = AvmString::new_utf8(activation.gc(), v);
-                that.set(k, v, &mut activation)?;
+                apply_form_data_to_object(uc, original_object, &body, response_encoding)
             }
-
-            // Fire the onData method and event.
-            if let Some(display_object) = that.as_display_object()
-                && let Some(movie_clip) = display_object.as_movie_clip()
-            {
-                activation.context.action_queue.queue_action(
-                    movie_clip.into(),
-                    ActionType::Method {
-                        object: that,
-                        name: istr!("onData"),
-                        args: vec![],
-                    },
-                    false,
-                );
-                movie_clip.event_dispatch(activation.context, ClipEvent::Data);
-            }
-
-            Ok(())
         })
     })
+}
+
+fn apply_form_data_when_clip_is_ready(
+    uc: &mut UpdateContext<'_>,
+    movie_clip: MovieClipHandle,
+    original_object: ObjectHandle,
+    body: Vec<u8>,
+    response_encoding: Option<&'static Encoding>,
+) {
+    let clip = movie_clip.fetch(uc);
+
+    if clip.is_avm1_unload_pending() {
+        uc.post_frame_callbacks.push(PostFrameCallback {
+            callback: Box::new(move |uc, _| {
+                apply_form_data_when_clip_is_ready(
+                    uc,
+                    movie_clip,
+                    original_object,
+                    body,
+                    response_encoding,
+                );
+            }),
+            data: clip.into(),
+        });
+        return;
+    }
+
+    let that = clip.object1().unwrap_or_else(|| original_object.fetch(uc));
+    if let Err(error) = apply_form_data_to_object(uc, that, &body, response_encoding) {
+        tracing::error!("Error applying loadVariables data to MovieClip: {error:?}");
+    }
+}
+
+fn apply_form_data_to_object<'gc>(
+    uc: &mut UpdateContext<'gc>,
+    that: Object<'gc>,
+    body: &[u8],
+    response_encoding: Option<&'static Encoding>,
+) -> Result<(), Error> {
+    let mut activation = Activation::from_stub(uc, ActivationIdentifier::root("[Form Loader]"));
+
+    let utf8_string;
+    let utf8_body = if activation.context.system.use_codepage {
+        // Determine the encoding.
+        let encoding = if let Some(encoding) = response_encoding {
+            encoding
+        } else {
+            let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
+            encoding_detector.feed(body, true);
+            encoding_detector.guess(None, Utf8Detection::Allow)
+        };
+
+        // Convert the text into UTF-8.
+        utf8_string = encoding.decode(body).0;
+        utf8_string.as_bytes()
+    } else if activation.context.root_swf.version() <= 5 {
+        utf8_string = WINDOWS_1252.decode(body).0;
+        utf8_string.as_bytes()
+    } else {
+        body
+    };
+
+    for (k, v) in form_urlencoded::parse(utf8_body) {
+        let k = AvmString::new_utf8(activation.gc(), k);
+        let v = AvmString::new_utf8(activation.gc(), v);
+        that.set(k, v, &mut activation)?;
+    }
+
+    // Fire the onData method and event.
+    if let Some(display_object) = that.as_display_object()
+        && let Some(movie_clip) = display_object.as_movie_clip()
+    {
+        activation.context.action_queue.queue_action(
+            movie_clip.into(),
+            ActionType::Method {
+                object: that,
+                name: istr!("onData"),
+                args: vec![],
+            },
+            false,
+        );
+        movie_clip.event_dispatch(activation.context, ClipEvent::Data);
+    }
+
+    Ok(())
 }
 
 /// Kick off a form data load into an `LoadVars` AVM1 object.
