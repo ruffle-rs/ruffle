@@ -3,7 +3,7 @@ use crate::bitmap::{BitmapHandle, PixelRegion, PixelSnapping};
 use crate::matrix::Matrix;
 use crate::pixel_bender::PixelBenderShaderHandle;
 use crate::transform::Transform;
-use swf::{BlendMode, Color};
+use swf::{BlendMode, Color, ColorTransform};
 
 pub trait CommandHandler {
     fn render_bitmap(
@@ -25,7 +25,17 @@ pub trait CommandHandler {
     fn deactivate_mask(&mut self);
     fn pop_mask(&mut self);
 
-    fn blend(&mut self, commands: CommandList, blend_mode: RenderBlendMode);
+    /// Draws `commands` as one group with the given blend mode.
+    ///
+    /// The commands are those of an object that has a blend mode. They don't
+    /// include `color_transform`, the color transform that the object is
+    /// drawn with: it applies to the group as a whole, not to each command.
+    fn blend(
+        &mut self,
+        commands: CommandList,
+        blend_mode: RenderBlendMode,
+        color_transform: ColorTransform,
+    );
 }
 
 /// Holds either a normal BlendMode, or the shader for BlendMode.SHADER.
@@ -59,6 +69,42 @@ impl CommandList {
         self.commands.is_empty()
     }
 
+    /// Applies a color transform to each of the commands, as if it had been
+    /// part of what they were drawn with.
+    ///
+    /// This is for a renderer that draws the commands of a blend one by one,
+    /// and so can't apply the color transform of the blend to the group.
+    pub fn apply_color_transform(&mut self, color_transform: &ColorTransform) {
+        if *color_transform == ColorTransform::IDENTITY {
+            return;
+        }
+
+        for command in &mut self.commands {
+            match command {
+                Command::RenderBitmap { transform, .. }
+                | Command::RenderStage3D { transform, .. }
+                | Command::RenderShape { transform, .. } => {
+                    transform.color_transform = *color_transform * transform.color_transform;
+                }
+                Command::RenderAlphaMask {
+                    maskee_commands, ..
+                } => maskee_commands.apply_color_transform(color_transform),
+                Command::DrawRect { color, .. }
+                | Command::DrawLine { color, .. }
+                | Command::DrawLineRect { color, .. } => {
+                    *color = color_transform * *color;
+                }
+                Command::Blend(_, _, blend_color_transform) => {
+                    *blend_color_transform = *color_transform * *blend_color_transform;
+                }
+                Command::PushMask
+                | Command::ActivateMask
+                | Command::DeactivateMask
+                | Command::PopMask => {}
+            }
+        }
+    }
+
     pub fn execute(self, handler: &mut impl CommandHandler) {
         for command in self.commands {
             match command {
@@ -80,7 +126,9 @@ impl CommandList {
                 Command::ActivateMask => handler.activate_mask(),
                 Command::DeactivateMask => handler.deactivate_mask(),
                 Command::PopMask => handler.pop_mask(),
-                Command::Blend(commands, blend_mode) => handler.blend(commands, blend_mode),
+                Command::Blend(commands, blend_mode, color_transform) => {
+                    handler.blend(commands, blend_mode, color_transform)
+                }
                 Command::RenderAlphaMask {
                     maskee_commands,
                     mask_commands,
@@ -194,9 +242,15 @@ impl CommandHandler for CommandList {
     }
 
     #[inline]
-    fn blend(&mut self, commands: CommandList, blend_mode: RenderBlendMode) {
+    fn blend(
+        &mut self,
+        commands: CommandList,
+        blend_mode: RenderBlendMode,
+        color_transform: ColorTransform,
+    ) {
         if self.maskers_in_progress <= 1 {
-            self.commands.push(Command::Blend(commands, blend_mode));
+            self.commands
+                .push(Command::Blend(commands, blend_mode, color_transform));
         }
     }
 }
@@ -238,5 +292,5 @@ pub enum Command {
     ActivateMask,
     DeactivateMask,
     PopMask,
-    Blend(CommandList, RenderBlendMode),
+    Blend(CommandList, RenderBlendMode, ColorTransform),
 }

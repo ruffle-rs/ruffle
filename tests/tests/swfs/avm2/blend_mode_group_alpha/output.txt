@@ -1,0 +1,58 @@
+normal, children: 127 128 0 0, overlap: 190 43 0 86
+normal, children, alpha on the parent: 127 128 0 0, overlap: 190 43 0 86
+normal, no children: 127 128 0 0, overlap: 190 43 0 86
+normal, shape: 127 128 0 0, overlap: 190 43 0 86
+normal, shape and an empty child: 127 128 0 0, overlap: 190 43 0 86
+normal, cached children: 127 128 0 0, overlap: 190 43 0 86
+normal, button: 127 128 0 0, overlap: 190 43 0 86
+normal, opaque background: 255 64 128 0, overlap: 255 32 64 64
+layer, children: 127 128 0 0, overlap: 127 0 0 128
+layer, children, alpha on the parent: 127 128 0 0, overlap: 127 0 0 128
+layer, no children: 127 128 0 0, overlap: 190 43 0 86
+layer, shape: 127 128 0 0, overlap: 190 43 0 86
+layer, shape and an empty child: 127 128 0 0, overlap: 127 0 0 128
+layer, cached children: 127 128 0 0, overlap: 190 43 0 86
+layer, button: 127 128 0 0, overlap: 127 0 0 128
+layer, opaque background: 255 64 128 0, overlap: 255 0 128 64
+multiply, children: 127 128 0 0, overlap: 127 0 0 128
+multiply, children, alpha on the parent: 127 128 0 0, overlap: 127 0 0 128
+multiply, no children: 127 128 0 0, overlap: 190 43 0 86
+multiply, shape: 127 128 0 0, overlap: 190 43 0 86
+multiply, shape and an empty child: 127 128 0 0, overlap: 127 0 0 128
+multiply, cached children: 127 128 0 0, overlap: 190 43 0 86
+multiply, button: 127 128 0 0, overlap: 127 0 0 128
+multiply, opaque background: 255 0 128 0, overlap: 255 0 128 0
+layer, text field with a border: 127 0 0 128, overlap: 127 0 0 128
+layer, child with add: 127 128 0 0, overlap: 127 128 0 64
+multiply, text field with a border: 127 0 0 128, overlap: 127 0 0 128
+multiply, child with add: 127 128 0 0, overlap: 127 128 0 64
+layer, child with alpha: 127 128 0 0, overlap: 63 125 0 0
+layer, child with erase: 127 128 0 0, overlap: 64 127 0 0
+normal, over a backdrop: 255 96 64 96, overlap: 255 48 32 112
+normal, over a backdrop, color transform: 255 128 64 96, overlap: 255 96 32 112
+layer, over a backdrop: 255 96 64 96, overlap: 255 32 64 160
+layer, over a backdrop, color transform: 255 128 64 96, overlap: 255 64 64 160
+multiply, over a backdrop: 255 48 64 96, overlap: 255 32 64 144
+multiply, over a backdrop, color transform: 255 56 64 96, overlap: 255 40 64 144
+screen, over a backdrop: 255 111 128 192, overlap: 255 64 128 207
+screen, over a backdrop, color transform: 255 135 128 192, overlap: 255 87 128 207
+lighten, over a backdrop: 255 96 128 192, overlap: 255 64 128 192
+lighten, over a backdrop, color transform: 255 128 128 192, overlap: 255 64 128 192
+darken, over a backdrop: 255 64 64 96, overlap: 255 32 64 160
+darken, over a backdrop, color transform: 255 64 64 96, overlap: 255 64 64 160
+difference, over a backdrop: 255 64 128 192, overlap: 255 64 128 128
+difference, over a backdrop, color transform: 255 96 128 192, overlap: 255 32 128 128
+add, over a backdrop: 255 128 128 192, overlap: 255 64 128 255
+add, over a backdrop, color transform: 255 160 128 192, overlap: 255 96 128 255
+subtract, over a backdrop: 255 0 128 192, overlap: 255 64 128 128
+subtract, over a backdrop, color transform: 255 0 128 192, overlap: 255 32 128 128
+invert, over a backdrop: 255 127 127 127, overlap: 255 127 127 127
+invert, over a backdrop, color transform: 255 127 127 127, overlap: 255 127 127 127
+alpha, over a backdrop: 127 62 126 191, overlap: 127 62 126 191
+alpha, over a backdrop, color transform: 127 62 126 191, overlap: 127 62 126 191
+erase, over a backdrop: 128 64 127 191, overlap: 128 64 127 191
+erase, over a backdrop, color transform: 128 64 127 191, overlap: 128 64 127 191
+overlay, over a backdrop: 255 64 64 160, overlap: 255 32 64 192
+overlay, over a backdrop, color transform: 255 80 64 160, overlap: 255 48 64 192
+hardlight, over a backdrop: 255 64 64 96, overlap: 255 32 64 192
+hardlight, over a backdrop, color transform: 255 112 64 96, overlap: 255 48 64 192

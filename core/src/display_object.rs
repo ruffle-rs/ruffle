@@ -949,8 +949,14 @@ pub fn render_base<'gc>(
     }
 
     let blend_mode = this.blend_mode();
-    let original_commands = if blend_mode != ExtendedBlendMode::Normal {
-        Some(std::mem::take(&mut context.commands))
+    let mut original_commands = if blend_mode != ExtendedBlendMode::Normal {
+        let color_transform = if is_blended_as_group(this) {
+            context.transform_stack.push_without_color_transform()
+        } else {
+            context.transform_stack.push(&Default::default());
+            Default::default()
+        };
+        Some((std::mem::take(&mut context.commands), color_transform))
     } else {
         None
     };
@@ -1117,9 +1123,12 @@ pub fn render_base<'gc>(
                 true,
                 &context.stage.view_matrix(),
             );
-            context
-                .commands
-                .draw_rect(background, Matrix::create_box_from_rectangle(&bounds));
+            // Neither the blend mode nor the color transform applies to it.
+            let commands = match &mut original_commands {
+                Some((commands, _)) => commands,
+                None => &mut context.commands,
+            };
+            commands.draw_rect(background, Matrix::create_box_from_rectangle(&bounds));
         }
         apply_standard_mask_and_scroll(
             this,
@@ -1129,7 +1138,8 @@ pub fn render_base<'gc>(
         );
     }
 
-    if let Some(original_commands) = original_commands {
+    if let Some((original_commands, color_transform)) = original_commands {
+        context.transform_stack.pop();
         let sub_commands = std::mem::replace(&mut context.commands, original_commands);
         // If there's nothing to draw, throw away the blend entirely.
         if !sub_commands.is_empty() {
@@ -1145,12 +1155,39 @@ pub fn render_base<'gc>(
             } else {
                 RenderBlendMode::Builtin(blend_mode.try_into().unwrap())
             };
-            context.commands.blend(sub_commands, render_blend_mode);
+            context
+                .commands
+                .blend(sub_commands, render_blend_mode, color_transform);
         }
     }
 
     if options.apply_transform {
         context.transform_stack.pop();
+    }
+}
+
+/// Whether the color transform of an object with a blend mode applies to all that it draws as one
+/// group, so that things that overlap don't show through each other.
+///
+/// Without children, Flash applies it to each thing on its own, as it does without a blend mode.
+/// `BitmapData.draw` does the same for an object with `cacheAsBitmap`.
+fn is_blended_as_group(this: DisplayObject<'_>) -> bool {
+    if this.is_bitmap_cached_preference() {
+        return false;
+    }
+
+    match this {
+        DisplayObject::Bitmap(_)
+        | DisplayObject::Graphic(_)
+        | DisplayObject::MorphShape(_)
+        | DisplayObject::Text(_)
+        | DisplayObject::TextLine(_)
+        | DisplayObject::Video(_) => false,
+        // These have no children, but they do draw as a group.
+        DisplayObject::Avm2Button(_) | DisplayObject::EditText(_) => true,
+        _ => this
+            .as_container()
+            .is_some_and(|container| !container.is_empty()),
     }
 }
 

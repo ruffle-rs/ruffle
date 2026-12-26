@@ -1,0 +1,3 @@
+normal: 127 128 0 0, overlap: 190 43 0 86
+layer: 127 128 0 0, overlap: 190 43 0 86
+multiply: 127 128 0 0, overlap: 190 43 0 86
