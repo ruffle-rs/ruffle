@@ -4515,14 +4515,14 @@ checksum = "ca45419789ae5a7899559e9512e58ca889e41f04f1f2445e9f4b290ceccd1d08"
 
 [[package]]
 name = "rascal"
-version = "0.3.6"
+version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba78442f12cbfa28edad7c0f1e02c370cb2d985fb7de98962e2c6893e6bd4d85"
+checksum = "4a4e4f32ae7afcbe78a5ef73b1fea1adc452b6dca5a72a7c892ef2efcebe9950"
 dependencies = [
  "annotate-snippets",
  "indexmap",
  "serde",
- "swf 0.3.0",
+ "swf 0.5.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "winnow",
 ]
 
@@ -5822,24 +5822,6 @@ name = "subtle"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
-
-[[package]]
-name = "swf"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1840721af70281567fdcbbf16e81b297db77d695c7b4a64860b18da15bb401a"
-dependencies = [
- "bitflags 2.13.2",
- "bitstream-io",
- "encoding_rs",
- "enum-map 2.7.3",
- "flate2",
- "log",
- "lzma-rs",
- "num-derive",
- "num-traits",
- "simple_asn1",
-]
 
 [[package]]
 name = "swf"
