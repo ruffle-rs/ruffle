@@ -1,8 +1,8 @@
-direct attachMovie succeeded: false
-direct child exists: false
-duplicate exported clip after empty unload: false
+direct attachMovie succeeded: true
+direct child exists: true
+duplicate exported clip after empty unload: true
 duplicate empty child after empty unload: true
-attach through duplicate empty child: false
+attach through duplicate empty child: true
 loaded SWF initialized
 loaded movie ready: true
 loaded SWF export after unload: false

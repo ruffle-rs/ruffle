@@ -69,10 +69,10 @@ getRect(mc).yMax = 6710886.35
 getSWFVersion() = 10
 getTextSnapshot().getCount() = 0
 
+Both targets have the same props.
+
 Change: Prop _currentframe is "1" on the first, but "0" on the second target.
 Change: Prop _framesloaded is "1" on the first, but "0" on the second target.
 Change: Prop _totalframes is "1" on the first, but "0" on the second target.
 Change: Prop getBytesLoaded() is "4" on the first, but "0" on the second target.
 Change: Prop getBytesTotal() is "4" on the first, but "0" on the second target.
-
-Both targets have the same props.

@@ -328,9 +328,9 @@ impl<'gc> Object<'gc> {
             }
             native => {
                 if !allow_removed
-                    && native
-                        .as_display_object()
-                        .is_some_and(|dobj| dobj.avm1_removed())
+                    && native.as_display_object().is_some_and(|dobj| {
+                        dobj.avm1_removed() && !activation.is_unload_target(dobj)
+                    })
                 {
                     return Ok(Value::Undefined);
                 }

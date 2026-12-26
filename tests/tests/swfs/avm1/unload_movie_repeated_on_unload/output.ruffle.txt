@@ -1,5 +1,0 @@
-onUnload call 1
-replacement created: true
-onUnload call 2
-final onUnload calls: 2
-REPEATED_ONUNLOAD_UNEXPECTED
