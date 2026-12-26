@@ -326,7 +326,7 @@ fn line_style<'gc>(
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
     if let Some(width) = args.get(0) {
-        let width = Twips::from_pixels(width.coerce_to_f64(activation)?.clamp(0.0, 255.0));
+        let width = Twips::from_pixels(width.coerce_to_f64(activation)?.clamp(0.0, 255.0).trunc());
         let color = if let Some(rgb) = args.get(1) {
             let rgb = rgb.coerce_to_u32(activation)?;
             let alpha = if let Some(alpha) = args.get(2) {

@@ -1,0 +1,4 @@
+number 2147483648: height 255
+number 4294967301: height 255
+number Infinity: height 255
+undefined undefined: height 0
