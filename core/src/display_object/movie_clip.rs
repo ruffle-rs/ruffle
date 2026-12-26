@@ -166,6 +166,28 @@ impl MovieClipHandle {
     }
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum Avm1UnloadState {
+    /// The clip has its regular timeline and no unload is pending.
+    Active,
+    /// unloadMovie has been requested, but the unloaded timeline is not installed yet.
+    Pending,
+    /// The unloaded timeline is installed, but unload callbacks have not completed.
+    UnloadedPendingCallbacks,
+    /// The unloaded timeline is installed and unload callbacks have completed or were canceled.
+    Unloaded,
+}
+
+impl Avm1UnloadState {
+    fn is_pending(self) -> bool {
+        matches!(self, Self::Pending | Self::UnloadedPendingCallbacks)
+    }
+
+    fn is_unloaded(self) -> bool {
+        matches!(self, Self::UnloadedPendingCallbacks | Self::Unloaded)
+    }
+}
+
 #[derive(Clone, Collect, HasPrefixField)]
 #[collect(no_drop)]
 #[repr(C, align(8))]
@@ -181,11 +203,8 @@ pub struct MovieClipData<'gc> {
     object1: Lock<Option<Avm1Object<'gc>>>,
     object2: Lock<Option<Avm2StageObject<'gc>>>,
 
-    /// An unloadMovie operation is waiting for its handlers and cleanup.
-    avm1_unload_pending: Cell<bool>,
-
-    /// This clip's timeline is the empty movie installed by AVM1 unloadMovie.
-    avm1_unloaded: Cell<bool>,
+    /// The current AVM1 unloadMovie lifecycle state.
+    avm1_unload_state: Cell<Avm1UnloadState>,
 
     drop_target: Lock<Option<DisplayObject<'gc>>>,
 
@@ -258,8 +277,7 @@ impl<'gc> MovieClipData<'gc> {
             audio_stream: Cell::new(None),
             object1: Lock::new(None),
             object2: Lock::new(None),
-            avm1_unload_pending: Cell::new(false),
-            avm1_unloaded: Cell::new(false),
+            avm1_unload_state: Cell::new(Avm1UnloadState::Active),
             clip_event_handlers: OnceCell::new(),
             clip_event_flags: Cell::new(ClipEventFlag::empty()),
             flags: Cell::new(MovieClipFlags::empty()),
@@ -414,7 +432,9 @@ impl<'gc> MovieClip<'gc> {
         is_root: bool,
         shared: MovieClipShared<'gc>,
     ) {
-        self.0.avm1_unloaded.set(false);
+        if !self.0.avm1_unload_state.get().is_pending() {
+            self.0.avm1_unload_state.set(Avm1UnloadState::Active);
+        }
         let write = Gc::write(context.gc(), self.0);
         assert!(
             write.shared.get().loader_info.is_none(),
@@ -2425,12 +2445,14 @@ impl<'gc> MovieClip<'gc> {
         let movie = self.movie();
         let mut ancestor = self.parent().and_then(|parent| parent.as_movie_clip());
 
-        if self.0.avm1_unloaded.get() {
+        if self.0.avm1_unload_state.get().is_unloaded() {
             return ancestor.map_or(movie, |parent| parent.avm1_library_movie());
         }
 
         while let Some(parent) = ancestor {
-            if parent.0.avm1_unloaded.get() && SwfMovie::ptr_eq(&movie, &parent.movie()) {
+            if parent.0.avm1_unload_state.get().is_unloaded()
+                && SwfMovie::ptr_eq(&movie, &parent.movie())
+            {
                 return parent.avm1_library_movie();
             }
             ancestor = parent.parent().and_then(|parent| parent.as_movie_clip());
@@ -2449,9 +2471,18 @@ impl<'gc> MovieClip<'gc> {
     // after one frame if the target is a MovieClip? Test the behaviour and adapt the code
     // if necessary.
     pub fn avm1_unload_movie(self, context: &mut UpdateContext<'gc>) {
-        if self.0.avm1_unload_pending.replace(true) {
+        let state = self.0.avm1_unload_state.get();
+        if state.is_pending() {
             return;
         }
+
+        self.0.avm1_unload_state.set(match state {
+            Avm1UnloadState::Active => Avm1UnloadState::Pending,
+            Avm1UnloadState::Unloaded => Avm1UnloadState::UnloadedPendingCallbacks,
+            Avm1UnloadState::Pending | Avm1UnloadState::UnloadedPendingCallbacks => {
+                unreachable!("pending unload states were handled above")
+            }
+        });
 
         // TODO: In Flash player, the MovieClip properties change to the unloaded state
         // one frame after the unloadMovie command has been read, even if the MovieClip
@@ -2471,7 +2502,7 @@ impl<'gc> MovieClip<'gc> {
                     .update(|uc| -> Result<(), loader::Error> {
                         let mc = mc.fetch(uc);
                         // A replacement load supersedes this deferred root unload.
-                        if mc.0.avm1_unload_pending.get() {
+                        if mc.0.avm1_unload_state.get().is_pending() {
                             mc.avm1_unload(uc, true);
                             mc.transform_to_unloaded_state(uc);
                         }
@@ -2485,6 +2516,16 @@ impl<'gc> MovieClip<'gc> {
             self.avm1_unload(context, true);
             self.transform_to_unloaded_state(context);
         }
+    }
+
+    /// Cancel a pending unloadMovie operation when a replacement load takes over this clip.
+    pub(crate) fn cancel_avm1_unload_movie(self) {
+        let state = match self.0.avm1_unload_state.get() {
+            Avm1UnloadState::Pending => Avm1UnloadState::Active,
+            Avm1UnloadState::UnloadedPendingCallbacks => Avm1UnloadState::Unloaded,
+            state => state,
+        };
+        self.0.avm1_unload_state.set(state);
     }
 
     /// This makes the MovieClip enter the unloaded state in which some attributes have
@@ -2508,7 +2549,9 @@ impl<'gc> MovieClip<'gc> {
             // A root clip keeps its own movie as the source of library symbols.
             self.replace_with_empty_movie(context, self.movie(), self.is_root());
         }
-        self.0.avm1_unloaded.set(true);
+        self.0
+            .avm1_unload_state
+            .set(Avm1UnloadState::UnloadedPendingCallbacks);
         // The MovieClip remains registered across the timeline replacement. Avoid
         // re-adding it: if it is the execution-list tail, its next pointer is None
         // even though it is already registered, and re-adding it would create a cycle.
@@ -2529,8 +2572,10 @@ impl<'gc> MovieClip<'gc> {
         context: &mut UpdateContext<'gc>,
         movie: SwfMovie<'gc>,
     ) {
-        if !self.0.avm1_unload_pending.get() || !SwfMovie::ptr_eq(&self.movie(), &movie) {
-            self.0.avm1_unload_pending.set(false);
+        if self.0.avm1_unload_state.get() != Avm1UnloadState::UnloadedPendingCallbacks
+            || !SwfMovie::ptr_eq(&self.movie(), &movie)
+        {
+            self.cancel_avm1_unload_movie();
             return;
         }
 
@@ -2572,11 +2617,12 @@ impl<'gc> MovieClip<'gc> {
         movie: SwfMovie<'gc>,
         object: Avm1Object<'gc>,
     ) {
-        let unload_pending = self.0.avm1_unload_pending.replace(false);
-
         // Skip publication if the unload was superseded or another movie replaced it.
-        if !unload_pending || !SwfMovie::ptr_eq(&self.movie(), &movie) {
+        if self.0.avm1_unload_state.get() != Avm1UnloadState::UnloadedPendingCallbacks
+            || !SwfMovie::ptr_eq(&self.movie(), &movie)
+        {
             object.invalidate_movie_clip_reference_target(context.gc());
+            self.cancel_avm1_unload_movie();
             return;
         }
 
@@ -2585,6 +2631,7 @@ impl<'gc> MovieClip<'gc> {
         if let Some(old_object) = self.0.object1.get() {
             old_object.invalidate_movie_clip_reference_target(context.gc());
         }
+        self.0.avm1_unload_state.set(Avm1UnloadState::Unloaded);
         unlock!(Gc::write(context.gc(), self.0), MovieClipData, object1).set(Some(object));
     }
 

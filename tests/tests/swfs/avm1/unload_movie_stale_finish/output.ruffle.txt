@@ -3,7 +3,8 @@ created target
 first unloadMovie returned
 target onConstruct 2
 starting loadMovie and second unload
-target onConstruct calls: 2
+target onConstruct 3
+target onConstruct calls: 3
 target is last constructed object: true
 published construct serial: undefined
 STALE_UNLOAD_FINISH_UNEXPECTED
