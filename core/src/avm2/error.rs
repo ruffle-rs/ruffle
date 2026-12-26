@@ -1212,6 +1212,7 @@ make_error_fn!(make_error_3669, 3669, error);
 make_error_fn!(make_error_3670, 3670, argument_error);
 make_error_fn!(make_error_3671, 3671, argument_error);
 make_error_fn!(make_error_3692, 3692, error);
+make_error_fn!(make_error_3694, 3694, error);
 make_error_fn!(make_error_3699, 3699, error);
 
 // This isn't used if the `jpegxr` feature is disabled, see

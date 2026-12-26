@@ -154,9 +154,12 @@ impl<'gc> Context3DObject<'gc> {
         start_vertex: usize,
         data32_per_vertex: u8,
     ) {
+        let Some(handle) = buffer.handle() else {
+            return;
+        };
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::UploadToVertexBuffer {
-                buffer: buffer.handle(),
+                buffer: handle,
                 data,
                 start_vertex,
                 data32_per_vertex,
@@ -170,7 +173,9 @@ impl<'gc> Context3DObject<'gc> {
         data: &[u8],
         start_offset: usize,
     ) {
-        let mut handle = buffer.handle();
+        let Some(mut handle) = buffer.handle() else {
+            return;
+        };
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::UploadToIndexBuffer {
                 buffer: &mut *handle,
@@ -186,10 +191,11 @@ impl<'gc> Context3DObject<'gc> {
         buffer: Option<(VertexBuffer3DObject<'gc>, Context3DVertexBufferFormat)>,
         buffer_offset: u32,
     ) {
+        let buffer = buffer.and_then(|(b, format)| b.handle().map(|h| (h, format)));
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::SetVertexBufferAt {
                 index,
-                buffer: buffer.map(|(b, format)| (b.handle(), format)),
+                buffer,
                 buffer_offset,
             })
         });
@@ -230,7 +236,9 @@ impl<'gc> Context3DObject<'gc> {
             // FIXME - should we error if the number of indices isn't a multiple of 3?
             num_triangles = (index_buffer.count() / 3) as i32;
         }
-        let handle = index_buffer.handle();
+        let Some(handle) = index_buffer.handle() else {
+            return;
+        };
 
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::DrawTriangles {

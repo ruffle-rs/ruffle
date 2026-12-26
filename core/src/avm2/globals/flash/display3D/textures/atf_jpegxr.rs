@@ -1,6 +1,6 @@
 use crate::avm2::activation::Activation;
 use crate::avm2::bytearray::ByteArrayStorage;
-use crate::avm2::error::{Error, make_error_3675, make_error_3679};
+use crate::avm2::error::{Error, make_error_3675, make_error_3679, make_error_3694};
 use crate::avm2::object::{Object, TextureObject};
 use crate::avm2_stub_method;
 use lzma_rs::decompress::{Options, UnpackedSize};
@@ -21,9 +21,11 @@ pub fn do_compressed_upload<'gc>(
 
     let atf_texture = ATFTexture::from_bytes(raw_atf).expect("Failed to parse ATF texture");
 
-    if atf_texture.width != texture.handle().width()
-        || atf_texture.height != texture.handle().height()
-    {
+    let Some(handle) = texture.handle() else {
+        return Err(make_error_3694(activation));
+    };
+
+    if atf_texture.width != handle.width() || atf_texture.height != handle.height() {
         return Err(make_error_3679(activation));
     }
 
@@ -152,7 +154,7 @@ pub fn do_compressed_upload<'gc>(
 
     texture
         .context3d()
-        .copy_pixels_to_texture(bitmap, texture.handle(), 0);
+        .copy_pixels_to_texture(bitmap, handle, 0);
 
     Ok(())
 }
