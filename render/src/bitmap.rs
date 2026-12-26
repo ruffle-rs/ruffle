@@ -547,6 +547,16 @@ impl PixelRegion {
         }
     }
 
+    /// The region of all pixels that `bounds` touches when it's extended by `margin` pixels.
+    pub fn for_bounds(bounds: Rectangle<Twips>, margin: f64) -> Self {
+        Self {
+            x_min: (bounds.x_min.to_pixels() - margin).floor().max(0.0) as u32,
+            y_min: (bounds.y_min.to_pixels() - margin).floor().max(0.0) as u32,
+            x_max: (bounds.x_max.to_pixels() + margin).ceil().max(0.0) as u32,
+            y_max: (bounds.y_max.to_pixels() + margin).ceil().max(0.0) as u32,
+        }
+    }
+
     pub fn for_pixel(x: u32, y: u32) -> Self {
         Self {
             x_min: x,
@@ -682,12 +692,7 @@ impl PixelRegion {
 
 impl From<Rectangle<Twips>> for PixelRegion {
     fn from(value: Rectangle<Twips>) -> Self {
-        Self {
-            x_min: value.x_min.to_pixels().floor().max(0.0) as u32,
-            y_min: value.y_min.to_pixels().floor().max(0.0) as u32,
-            x_max: value.x_max.to_pixels().ceil().max(0.0) as u32,
-            y_max: value.y_max.to_pixels().ceil().max(0.0) as u32,
-        }
+        Self::for_bounds(value, 0.0)
     }
 }
 

@@ -1,0 +1,37 @@
+line of thickness 0 at 10
+  horizontal: height 0, alpha 255
+  vertical: width 0, alpha 255
+line of thickness 0 at 10.5
+  horizontal: height 0, alpha 255
+  vertical: width 0, alpha 255
+box scaled by 0.1 at 5.1
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+box scaled by 0.1 at 5.25
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+box scaled by 0.1 at 5.5
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+box scaled by 0.04 at 5.1
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+box scaled by 0.04 at 5.25
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+box scaled by 0.04 at 5.5
+  top: alpha 255
+  bottom: alpha 255
+  left: alpha 255
+  right: alpha 255
+done
