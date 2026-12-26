@@ -1,7 +1,8 @@
-construct event sees undefined
+onConstruct
+construct event sees d
 registered constructor
 placed label: param
-placed def: undefined
+placed def: d
 placed count: 10
 construct event ran: true
 MOVIECLIP_CONSTRUCT_EVENT_ORDER_COMPLETE

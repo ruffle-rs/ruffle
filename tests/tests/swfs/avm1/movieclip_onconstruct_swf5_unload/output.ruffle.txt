@@ -1,0 +1,4 @@
+unload target exists: true
+onConstruct called for unloadTarget
+SWF5 onConstruct calls after unload: 1
+SWF5_UNLOAD_ONCONSTRUCT_UNEXPECTED
