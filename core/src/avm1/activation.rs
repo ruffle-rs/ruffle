@@ -1301,7 +1301,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                         let level = self.get_level(level_id);
                         // Blank URL on movie loads = unload!
                         if let Some(mc) = level.and_then(|o| o.as_movie_clip()) {
-                            mc.avm1_unload_movie(self.context);
+                            mc.avm1_unload_movie(self);
                         }
                     } else {
                         let level = self.get_or_create_level(level_id);
@@ -1418,7 +1418,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             if url.is_empty() {
                 // Blank URL on movie loads = unload!
                 if let Some(mc) = clip_target.and_then(|o| o.as_movie_clip()) {
-                    mc.avm1_unload_movie(self.context);
+                    mc.avm1_unload_movie(self);
                 }
             } else {
                 if clip_target.is_none() && level_target > -1 {
@@ -1456,7 +1456,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 if url.is_empty() {
                     // Blank URL on movie loads = unload!
                     if let Some(mc) = clip_target.as_movie_clip() {
-                        mc.avm1_unload_movie(self.context);
+                        mc.avm1_unload_movie(self);
                     }
                 } else {
                     let future = self.context.load_manager.load_movie_into_clip(

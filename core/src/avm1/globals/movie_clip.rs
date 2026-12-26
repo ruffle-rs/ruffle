@@ -1637,7 +1637,7 @@ fn unload_movie<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    target.avm1_unload_movie(activation.context);
+    target.avm1_unload_movie(activation);
 
     Ok(Value::Undefined)
 }

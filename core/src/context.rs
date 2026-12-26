@@ -4,6 +4,7 @@ use crate::PlayerMode;
 use crate::avm_rng::AvmRng;
 use crate::avm1::Attribute;
 use crate::avm1::Avm1;
+use crate::avm1::MovieClipReference;
 use crate::avm1::{Object as Avm1Object, Value as Avm1Value};
 use crate::avm2::Activation as Avm2Activation;
 use crate::avm2::api_version::ApiVersion;
@@ -523,8 +524,10 @@ pub enum ActionPriority {
     Initialize,
     /// `MovieClip` construction actions.
     Construct,
-    /// Normal frame/event actions, method calls and listener notifications. Run last.
+    /// Normal frame/event actions, method calls and listener notifications.
     Default,
+    /// Deferred unloadMovie operations. Run after all other queued actions.
+    Unload,
 }
 
 /// Action and gotos need to be queued up to execute at the end of the frame.
@@ -605,11 +608,14 @@ impl<'gc> ActionQueue<'gc> {
     }
 
     /// Sorts and drains the actions from the queue.
-    pub fn pop_action(&mut self) -> Option<QueuedAction<'gc>> {
-        // The correct order of iteration of `EnumMap::iter_mut` is guaranteed by the comment on the `enum_map::Enum` macro.
-        self.action_queue
-            .iter_mut()
-            .find_map(|(_, v)| v.pop_front())
+    pub fn pop_action(&mut self, include_unload: bool) -> Option<QueuedAction<'gc>> {
+        self.action_queue.iter_mut().find_map(|(priority, queue)| {
+            if !include_unload && matches!(priority, ActionPriority::Unload) {
+                None
+            } else {
+                queue.pop_front()
+            }
+        })
     }
 }
 
@@ -731,16 +737,27 @@ pub enum ActionType<'gc> {
     },
 
     /// Construct fresh AVM1 state before the old unload handlers run.
-    ConstructAvm1UnloadedMovieClip { movie: SwfMovie<'gc> },
+    ConstructAvm1UnloadedMovieClip {
+        movie: SwfMovie<'gc>,
+        generation: u32,
+    },
 
     /// Publish the fresh AVM1 state after the old unload handlers run.
     FinishAvm1Unload {
         movie: SwfMovie<'gc>,
         object: Avm1Object<'gc>,
+        generation: u32,
     },
 
     /// Perform unloadMovie after actions already queued for the current frame.
-    PerformAvm1UnloadMovie,
+    PerformAvm1UnloadMovie {
+        generation: u32,
+        target: MovieClipReference<'gc>,
+        resolver_base_clip: DisplayObject<'gc>,
+    },
+
+    /// Clear the per-script-state unload event guard after delayed removal.
+    ClearAvm1UnloadEvent,
 
     /// An event handler method, e.g. `onEnterFrame`.
     Method {
@@ -764,6 +781,7 @@ impl ActionType<'_> {
             ActionType::Construct { .. } | ActionType::ConstructAvm1UnloadedMovieClip { .. } => {
                 ActionPriority::Construct
             }
+            ActionType::PerformAvm1UnloadMovie { .. } => ActionPriority::Unload,
             _ => ActionPriority::Default,
         }
     }
@@ -794,7 +812,10 @@ impl fmt::Debug for ActionType<'_> {
                 f.write_str("ActionType::ConstructAvm1UnloadedMovieClip")
             }
             ActionType::FinishAvm1Unload { .. } => f.write_str("ActionType::FinishAvm1Unload"),
-            ActionType::PerformAvm1UnloadMovie => f.write_str("ActionType::PerformAvm1UnloadMovie"),
+            ActionType::PerformAvm1UnloadMovie { .. } => {
+                f.write_str("ActionType::PerformAvm1UnloadMovie")
+            }
+            ActionType::ClearAvm1UnloadEvent => f.write_str("ActionType::ClearAvm1UnloadEvent"),
             ActionType::Method { object, name, args } => f
                 .debug_struct("ActionType::Method")
                 .field("object", object)

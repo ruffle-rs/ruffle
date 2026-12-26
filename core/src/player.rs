@@ -2042,6 +2042,10 @@ impl Player {
             for cb in std::mem::take(context.post_frame_callbacks) {
                 (cb.callback)(context, cb.data);
             }
+
+            // Unloads queued during frame callbacks run after those callbacks.
+            // Unloads queued while frame-end actions run are deferred to the next frame.
+            Self::run_actions_at_frame_end(context);
         });
 
         self.needs_render = true;
@@ -2186,8 +2190,16 @@ impl Player {
     }
 
     pub fn run_actions(context: &mut UpdateContext<'_>) {
+        Self::run_actions_inner(context, false);
+    }
+
+    fn run_actions_at_frame_end(context: &mut UpdateContext<'_>) {
+        Self::run_actions_inner(context, true);
+    }
+
+    pub fn run_actions_inner(context: &mut UpdateContext<'_>, include_unload: bool) {
         // Note that actions can queue further actions, so a while loop is necessary here.
-        while let Some(action) = context.action_queue.pop_action() {
+        while let Some(action) = context.action_queue.pop_action(include_unload) {
             // We don't run frame actions if the clip was removed (or scheduled to be removed) after it queued the action.
             if !action.is_unload
                 && (!action.clip.movie().is_action_script_3()
@@ -2279,24 +2291,42 @@ impl Player {
                 }
 
                 // Reconstruct and publish fresh AVM1 state during unloadMovie.
-                ActionType::ConstructAvm1UnloadedMovieClip { movie } => {
+                ActionType::ConstructAvm1UnloadedMovieClip { movie, generation } => {
                     if let Some(clip) = action.clip.as_movie_clip() {
-                        clip.construct_avm1_unloaded_movie(context, movie);
+                        clip.construct_avm1_unloaded_movie(context, movie, generation);
                     }
                 }
 
-                ActionType::FinishAvm1Unload { movie, object } => {
+                ActionType::FinishAvm1Unload {
+                    movie,
+                    object,
+                    generation,
+                } => {
                     if let Some(clip) = action.clip.as_movie_clip() {
-                        clip.finish_avm1_unload(context, movie, object);
+                        clip.finish_avm1_unload(context, movie, object, generation);
                     }
                 }
 
-                ActionType::PerformAvm1UnloadMovie => {
+                ActionType::PerformAvm1UnloadMovie {
+                    generation,
+                    target,
+                    resolver_base_clip,
+                } => {
                     if let Some(clip) = action.clip.as_movie_clip() {
-                        clip.perform_avm1_unload_movie(context);
+                        clip.perform_avm1_unload_movie(
+                            context,
+                            generation,
+                            target,
+                            resolver_base_clip,
+                        );
                     }
                 }
 
+                ActionType::ClearAvm1UnloadEvent => {
+                    if let Some(clip) = action.clip.as_movie_clip() {
+                        clip.reset_avm1_unload_event();
+                    }
+                }
                 ActionType::NotifyListeners {
                     listener,
                     method,

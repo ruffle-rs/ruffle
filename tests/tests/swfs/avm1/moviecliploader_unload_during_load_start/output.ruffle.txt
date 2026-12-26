@@ -4,8 +4,9 @@ start
 unloadMovie returned from onLoadStart
 progress
 complete
+child initialized
 init
-loaded during onLoadInit: undefined
+loaded during onLoadInit: true
 progress callbacks: 1
 complete received: true
 init received: true

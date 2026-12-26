@@ -243,6 +243,32 @@ impl<'gc> LoadManager<'gc> {
         self.0.insert(loader)
     }
 
+    /// Cancel outstanding AVM1 movie loads targeting the given clip.
+    ///
+    /// Keep the loader registered until onLoadStart has been dispatched.
+    pub fn cancel_avm1_loads_into(&mut self, target_clip: DisplayObject<'gc>) {
+        for loader in self.0.values_mut() {
+            if DisplayObject::ptr_eq(loader.target_clip, target_clip)
+                && matches!(&loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                && !loader.load_start_dispatched
+            {
+                loader.cancelled = true;
+            }
+        }
+    }
+
+    pub fn cancel_started_avm1_loads_into(&mut self, target_clip: DisplayObject<'gc>) {
+        for loader in self.0.values_mut() {
+            if DisplayObject::ptr_eq(loader.target_clip, target_clip)
+                && matches!(&loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                && loader.load_start_dispatched
+                && loader.movie.is_none()
+            {
+                loader.cancelled = true;
+            }
+        }
+    }
+
     /// Remove a completed loader.
     /// This is used to remove a loader after the loading or unloading process has completed.
     pub fn remove_loader(&mut self, handle: LoaderHandle) {
@@ -333,6 +359,8 @@ impl<'gc> LoadManager<'gc> {
             vm_data,
             loader_status: LoaderStatus::Pending,
             movie: None,
+            cancelled: false,
+            load_start_dispatched: false,
         };
 
         let handle = self.add_loader(loader);
@@ -425,6 +453,8 @@ impl<'gc> LoadManager<'gc> {
             vm_data,
             loader_status: LoaderStatus::Pending,
             movie: None,
+            cancelled: false,
+            load_start_dispatched: false,
         };
         let handle = context.load_manager.add_loader(loader);
         MovieLoader::movie_loader_bytes(handle, context, loader_url, bytes)
@@ -469,9 +499,13 @@ impl<'gc> LoadManager<'gc> {
         let handles: Vec<_> = context.load_manager.0.iter().map(|(h, _)| h).collect();
 
         for handle in handles {
-            let status = match context.load_manager.get_loader(handle) {
-                Some(MovieLoader { loader_status, .. }) => Some(loader_status),
-                _ => None,
+            let status = match context.load_manager.get_loader_mut(handle) {
+                Some(loader) if loader.cancelled => {
+                    loader.loader_status = LoaderStatus::Failed;
+                    Some(LoaderStatus::Failed)
+                }
+                Some(loader) => Some(loader.loader_status),
+                None => None,
             };
 
             if matches!(status, Some(LoaderStatus::Parsing)) {
@@ -606,6 +640,13 @@ pub struct MovieLoader<'gc> {
     /// completed and we expect the Player to periodically tick preload
     /// until loading completes.
     movie: Option<SwfMovie<'gc>>,
+
+    /// Whether this AVM1 load was canceled before onLoadStart was dispatched.
+    cancelled: bool,
+
+    /// Whether the onLoadStart callback has begun. Flash does not cancel the load
+    /// when unloadMovie is called from inside that callback.
+    load_start_dispatched: bool,
 }
 
 impl<'gc> MovieLoader<'gc> {
@@ -700,57 +741,105 @@ impl<'gc> MovieLoader<'gc> {
             let request_url = request.url().to_string();
             let resolved_url = player.lock().unwrap().navigator().resolve_url(&request_url);
 
-            let fetch = player.lock().unwrap().fetch(request, FetchReason::LoadSwf);
-
             let mut replacing_root_movie = false;
-            player.lock().unwrap().update(|uc| -> Result<(), Error> {
-                let clip = match uc.load_manager.get_loader(handle) {
-                    Some(MovieLoader { target_clip, .. }) => *target_clip,
-                    None => return Err(Error::Cancelled),
-                };
+            let cancelled_before_start =
+                player.lock().unwrap().update(|uc| -> Result<bool, Error> {
+                    let (clip, cancelled) = match uc.load_manager.get_loader(handle) {
+                        Some(loader) => (loader.target_clip, loader.cancelled),
+                        None => return Err(Error::Cancelled),
+                    };
 
-                if uc.load_manager.load_cancelled_avm1(handle) {
-                    tracing::warn!("movie_loader: Target clip was already AVM1 removed");
-                    return Err(Error::Cancelled);
-                }
+                    if cancelled {
+                        // Flash still dispatches onLoadStart for a load that
+                        // is subsequently canceled by unloadClip/unloadMovie.
+                        MovieLoader::movie_loader_start(handle, uc)?;
 
-                replacing_root_movie = uc
-                    .stage
-                    .root_clip()
-                    .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
-
-                if let Some(mc) = clip.as_movie_clip() {
-                    if !mc.movie().is_action_script_3() {
-                        mc.avm1_unload(uc, true);
-                        mc.reset_avm1_unload_event();
-
-                        // Clear deletable properties on the target before loading.
-                        // Properties written during the subsequent onLoad events will persist.
-                        // Note: skip this step when we can't execute code (swf_version is 0).
-                        //   This will happen in case we're replacing an error movie.
-                        if let Some(clip_object) = mc.object1()
-                            && mc.swf_version() > 0
-                        {
-                            let mut activation = Activation::from_nothing(
-                                uc,
-                                ActivationIdentifier::root("unknown"),
-                                clip,
-                            );
-
-                            for key in clip_object.get_keys(&mut activation, true) {
-                                clip_object.delete(&mut activation, key);
-                            }
+                        if let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+                            loader.loader_status = LoaderStatus::Failed;
                         }
+
+                        return Ok(true);
                     }
 
-                    // Before the actual SWF is loaded, an initial loading state is entered.
-                    MovieLoader::load_initial_loading_swf(mc, uc, &request_url, resolved_url);
-                }
+                    if uc.load_manager.load_cancelled_avm1(handle) {
+                        tracing::warn!("movie_loader: Target clip was already AVM1 removed");
+                        return Err(Error::Cancelled);
+                    }
 
-                MovieLoader::movie_loader_start(handle, uc)
-            })?;
+                    replacing_root_movie = uc
+                        .stage
+                        .root_clip()
+                        .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
+
+                    if let Some(mc) = clip.as_movie_clip() {
+                        if !mc.movie().is_action_script_3() {
+                            mc.avm1_unload(uc, true);
+                            // Run onUnload before clearing properties or replacing the movie,
+                            // which would otherwise discard the old object's queued handler.
+                            Player::run_actions(uc);
+                            mc.reset_avm1_unload_event();
+
+                            // Clear deletable properties on the target before loading.
+                            // Properties written during the subsequent onLoad events will persist.
+                            // Note: skip this step when we can't execute code (swf_version is 0).
+                            //   This will happen in case we're replacing an error movie.
+                            if let Some(clip_object) = mc.object1()
+                                && mc.swf_version() > 0
+                            {
+                                let mut activation = Activation::from_nothing(
+                                    uc,
+                                    ActivationIdentifier::root("unknown"),
+                                    clip,
+                                );
+
+                                for key in clip_object.get_keys(&mut activation, true) {
+                                    clip_object.delete(&mut activation, key);
+                                }
+                            }
+                        }
+
+                        // Before the actual SWF is loaded, an initial loading state is entered.
+                        MovieLoader::load_initial_loading_swf(mc, uc, &request_url, resolved_url);
+                    }
+
+                    MovieLoader::movie_loader_start(handle, uc)?;
+
+                    // onLoadStart itself can call unloadClip/unloadMovie.
+                    let cancelled = uc
+                        .load_manager
+                        .get_loader(handle)
+                        .is_some_and(|loader| loader.cancelled);
+
+                    if cancelled && let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+                        loader.loader_status = LoaderStatus::Failed;
+                    }
+
+                    Ok(cancelled)
+                })?;
+
+            if cancelled_before_start {
+                return Ok(());
+            }
+
+            let fetch = player.lock().unwrap().fetch(request, FetchReason::LoadSwf);
 
             let response = wait_for_full_response(fetch).await;
+            let cancelled = player.lock().unwrap().update(|uc| {
+                let Some(loader) = uc.load_manager.get_loader_mut(handle) else {
+                    return true;
+                };
+
+                if loader.cancelled {
+                    loader.loader_status = LoaderStatus::Failed;
+                    true
+                } else {
+                    false
+                }
+            });
+
+            if cancelled {
+                return Ok(());
+            }
             let player = player.lock().unwrap();
             match response {
                 Ok((body, url, status, redirected)) if replacing_root_movie => {
@@ -1625,6 +1714,12 @@ impl<'gc> MovieLoader<'gc> {
             }) => (*target_clip, *vm_data),
             None => return Err(Error::Cancelled),
         };
+
+        if let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+            // Once onLoadStart begins, Flash allows the load to continue even if
+            // the callback calls unloadMovie on its target.
+            loader.load_start_dispatched = true;
+        }
 
         match vm_data {
             MovieLoaderVMData::Avm1 {

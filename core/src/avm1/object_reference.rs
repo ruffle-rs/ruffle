@@ -186,6 +186,53 @@ impl<'gc> MovieClipReference<'gc> {
         }
     }
 
+    /// Resolve this reference for a deferred AVM1 unloadMovie operation.
+    ///
+    /// Unlike ordinary reference resolution, this skips cached or path-resolved
+    /// targets that are pending AVM1 removal, allowing a replacement at the
+    /// original path to be found.
+    pub fn resolve_reference_for_deferred_unload(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Option<DisplayObject<'gc>> {
+        // Reuse the cache if it still refers to a valid target that is not
+        // undergoing removal. This preserves normal cached-reference behavior,
+        // including references to renamed clips.
+        if let Some(cache) = self
+            .0
+            .cached_object
+            .get()
+            .and_then(|c| c.upgrade(activation.gc()))
+            && let Some(display_object) = cache.as_display_object_no_super()
+            && ((!display_object.avm1_removed() && !display_object.avm1_pending_removal())
+                || activation.is_unload_target(display_object))
+            && cache.is_valid_movie_clip_reference_target()
+        {
+            return Self::process_swf5_references(activation, display_object);
+        }
+
+        // The cached target is no longer appropriate. Resolve the original
+        // path again, excluding children undergoing AVM1 removal.
+        self.0.cached_object.take();
+
+        let mut start = Some(activation.get_or_create_level(self.0.path.level));
+
+        // Traverse the saved path, skipping pending-removal children at
+        // every segment, not just at the final target.
+        for part in self.0.path.path_segments.iter() {
+            start = start.and_then(|parent| {
+                parent.as_container().and_then(|container| {
+                    container
+                        .child_by_name_excluding_avm1_removals(part, activation.is_case_sensitive())
+                })
+            });
+        }
+
+        let start = start?;
+
+        Self::process_swf5_references(activation, start)
+    }
+
     /// Convert this reference to an `Object`
     pub fn coerce_to_object(self, activation: &mut Activation<'_, 'gc>) -> Option<Object<'gc>> {
         let (_, object, _) = self.resolve_reference(activation)?;
