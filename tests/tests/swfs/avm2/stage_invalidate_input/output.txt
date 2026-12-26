@@ -1,0 +1,41 @@
+mouseDown, invalidate, updateAfterEvent
+   render
+mouseUp, invalidate, updateAfterEvent
+   render
+click, invalidate, updateAfterEvent
+   render
+next frame
+mouseDown, invalidate
+   render
+mouseUp, invalidate
+click, updateAfterEvent
+   render
+next frame
+mouseDown, updateAfterEvent
+mouseUp, updateAfterEvent
+click, invalidate
+next frame
+   render
+mouseDown
+mouseUp, invalidate
+click
+next frame
+   render
+mouseDown
+mouseUp
+click, invalidate
+   render
+mouseDown
+mouseUp
+click
+next frame
+keyDown, invalidate, updateAfterEvent
+   render
+keyUp, invalidate, updateAfterEvent
+   render
+next frame
+keyDown, invalidate
+keyUp
+next frame
+   render
+done

@@ -1013,6 +1013,7 @@ impl Player {
 
         // Flash Player renders right away when the viewport is resized,
         // without waiting for the next frame.
+        self.broadcast_render_if_invalidated();
         self.needs_render = true;
     }
 
@@ -1126,6 +1127,15 @@ impl Player {
             return false;
         };
 
+        // Flash Player dispatches `Event.RENDER` before a mouse button is pressed
+        // or released, but not before a key is.
+        if matches!(
+            event,
+            InputEvent::MouseDown { .. } | InputEvent::MouseUp { .. }
+        ) {
+            self.broadcast_render_if_invalidated();
+        }
+
         let changed_mouse_buttons = self
             .input
             .get_mouse_down_buttons()
@@ -1191,7 +1201,8 @@ impl Player {
                         .object2()
                         .expect("DisplayObject was not constructed!");
 
-                    Avm2::dispatch_event(activation.context, keyboard_event, target.into());
+                    let stage = activation.context.stage;
+                    stage.dispatch_input_event(activation.context, keyboard_event, target.into());
                 }
             }
 
@@ -2044,24 +2055,16 @@ impl Player {
             }
         });
 
+        // Flash Player has a render phase after every frame, before any timer
+        // runs, whether or not the frame ends up on screen.
+        self.broadcast_render_if_invalidated();
+
         self.needs_render = true;
     }
 
-    pub fn render(&mut self) {
-        self.render_impl::<true>();
-    }
-
-    /// Does everything `render` does, except drawing the frame itself.
-    ///
-    /// `Event.RENDER` is dispatched, the display list is updated (e.g. pending
-    /// `scrollRect` changes are applied) and bitmap caches are drawn, but the
-    /// frame isn't. This is for frames that nobody looks at, like in tests.
-    pub fn render_no_draw(&mut self) {
-        self.render_impl::<false>();
-    }
-
-    #[instrument(name = "render", level = "debug", skip_all)]
-    fn render_impl<const DRAW_FRAME: bool>(&mut self) {
+    /// Dispatches `Event.RENDER` if `Stage.invalidate()` was called since the
+    /// last time it was dispatched.
+    fn broadcast_render_if_invalidated(&mut self) {
         let invalidated = self.enter_arena(|_, gc_root, _| gc_root.stage.invalidated());
 
         if invalidated {
@@ -2070,7 +2073,23 @@ impl Player {
                 stage.broadcast_render(context);
             });
         }
+    }
 
+    pub fn render(&mut self) {
+        self.render_impl::<true>();
+    }
+
+    /// Does everything `render` does, except drawing the frame itself.
+    ///
+    /// The display list is updated (e.g. pending `scrollRect` changes are
+    /// applied) and bitmap caches are drawn, but the frame isn't. This is for
+    /// frames that nobody looks at, like in tests.
+    pub fn render_no_draw(&mut self) {
+        self.render_impl::<false>();
+    }
+
+    #[instrument(name = "render", level = "debug", skip_all)]
+    fn render_impl<const DRAW_FRAME: bool>(&mut self) {
         let mut background_color = Color::WHITE;
 
         let (cache_draws, commands) = self.enter_arena_mut(|gc_context, gc_root, this| {

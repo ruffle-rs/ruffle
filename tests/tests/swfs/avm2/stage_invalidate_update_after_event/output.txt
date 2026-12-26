@@ -1,0 +1,57 @@
+0: enterFrame
+0: exitFrame
+   timer: invalidate
+   timer end
+1: enterFrame
+1: exitFrame
+1: render
+2: enterFrame
+2: exitFrame
+   timer: invalidate, updateAfterEvent
+   timer end
+2: render
+   timer: again
+   timer end
+2: render
+3: enterFrame
+3: exitFrame
+   timer: invalidate
+   timer end
+   timer: updateAfterEvent
+   timer end
+3: render
+4: enterFrame
+4: exitFrame
+   timer: updateAfterEvent, not invalidated
+   timer end
+5: enterFrame
+5: exitFrame
+   timer: invalidate, updateAfterEvent
+   timer end
+5: render
+   timerComplete
+   timer end
+6: enterFrame
+6: exitFrame
+6: render
+7: enterFrame
+7: exitFrame
+   timer: nothing
+   timer end
+   timerComplete
+   timer end
+   timer: invalidate
+   timer end
+7: render
+8: enterFrame
+8: exitFrame
+   updateAfterEvent in a frame
+   timer: invalidate
+   timer end
+8: render
+9: enterFrame
+9: exitFrame
+   timeout: invalidate, updateAfterEvent
+   timer end
+9: render
+done

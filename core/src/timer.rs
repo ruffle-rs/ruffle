@@ -210,6 +210,13 @@ impl<'gc> Timers<'gc> {
 
             crate::player::Player::run_actions(context);
 
+            // `flash.utils.Timer` has no ID. It does this itself, before the
+            // `timerComplete` event.
+            if timer.id().is_some() {
+                let stage = context.stage;
+                stage.broadcast_render_after_event(context);
+            }
+
             // The callback could have removed the timer.
             let timers = &mut context.timers;
             if !timers.contains(timer) {
