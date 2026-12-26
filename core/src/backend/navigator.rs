@@ -88,7 +88,7 @@ impl NavigationMethod {
     }
 }
 
-impl fmt::Display for NavigationMethod {
+impl Display for NavigationMethod {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let method = match self {
             Self::Get => "GET",
@@ -618,7 +618,7 @@ pub fn fetch_path<NavigatorType: NavigatorBackend>(
         fn next_chunk(&mut self) -> OwnedFuture<Option<Vec<u8>>, Error> {
             let file = match &mut self.open_file {
                 Some(file) => file,
-                None => match std::fs::File::open(self.path.clone()) {
+                None => match File::open(self.path.clone()) {
                     Ok(file) => self.open_file.insert(file),
                     Err(e) => {
                         return Box::pin(async move { Err(Error::FetchError(e.to_string())) });
@@ -642,9 +642,7 @@ pub fn fetch_path<NavigatorType: NavigatorBackend>(
         }
 
         fn expected_length(&self) -> Result<Option<u64>, Error> {
-            Ok(Some(
-                std::fs::File::open(self.path.clone())?.metadata()?.len(),
-            ))
+            Ok(Some(File::open(self.path.clone())?.metadata()?.len()))
         }
     }
 
