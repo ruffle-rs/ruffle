@@ -1,0 +1,42 @@
+alpha in normal: 127 62 126 191, beside: 255 64 128 192
+alpha in layer: 255 127 127 127, beside: 255 64 128 192
+alpha in multiply: 255 119 95 55, beside: 255 48 64 48
+alpha in screen: 255 199 159 135, beside: 255 207 191 207
+alpha in lighten: 255 192 128 127, beside: 255 192 128 192
+alpha in darken: 255 127 127 64, beside: 255 64 128 64
+alpha in difference: 255 161 65 95, beside: 255 128 0 128
+alpha in add: 255 223 191 159, beside: 255 255 255 255
+alpha in subtract: 255 161 65 0, beside: 255 128 0 0
+alpha in invert: 255 127 127 127, beside: 255 63 127 191
+alpha in alpha: 127 191 126 62, beside: 255 192 128 64
+alpha in erase: 128 191 127 64, beside: 0 0 0 0
+alpha in overlay: 255 175 127 79, beside: 255 160 128 96
+alpha in hardlight: 255 143 127 111, beside: 255 96 128 160
+alpha in shader: 255 127 127 127, beside: 255 64 128 192
+alpha in normal, nested: 127 62 126 191, beside: 255 64 128 192
+alpha in normal, without a layer: 127 62 126 191, beside: 255 64 128 192
+alpha in add, nested: 255 223 191 159, beside: 255 255 255 255
+alpha in add, without a layer: 255 223 191 159, beside: 255 255 255 255
+alpha in multiply, nested: 255 119 95 55, beside: 255 48 64 48
+alpha in multiply, without a layer: 255 119 95 55, beside: 255 48 64 48
+erase in normal: 128 64 127 191, beside: 255 64 128 192
+erase in layer: 255 128 128 128, beside: 255 64 128 192
+erase in multiply: 255 119 95 55, beside: 255 48 64 48
+erase in screen: 255 199 159 135, beside: 255 207 191 207
+erase in lighten: 255 192 128 127, beside: 255 192 128 192
+erase in darken: 255 127 127 64, beside: 255 64 128 64
+erase in difference: 255 160 64 95, beside: 255 128 0 128
+erase in add: 255 224 192 160, beside: 255 255 255 255
+erase in subtract: 255 160 64 0, beside: 255 128 0 0
+erase in invert: 255 127 127 127, beside: 255 63 127 191
+erase in alpha: 128 191 127 64, beside: 255 192 128 64
+erase in erase: 127 191 126 62, beside: 0 0 0 0
+erase in overlay: 255 176 127 80, beside: 255 160 128 96
+erase in hardlight: 255 143 128 111, beside: 255 96 128 160
+erase in shader: 255 128 128 128, beside: 255 64 128 192
+erase in normal, nested: 128 64 127 191, beside: 255 64 128 192
+erase in normal, without a layer: 128 64 127 191, beside: 255 64 128 192
+erase in add, nested: 255 224 192 160, beside: 255 255 255 255
+erase in add, without a layer: 255 224 192 160, beside: 255 255 255 255
+erase in multiply, nested: 255 119 95 55, beside: 255 48 64 48
+erase in multiply, without a layer: 255 119 95 55, beside: 255 48 64 48

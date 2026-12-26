@@ -11,7 +11,6 @@ use crate::filters::FilterSource;
 use crate::mesh::Mesh;
 use crate::pixel_bender::{ShaderMode, run_pixelbender_shader_impl};
 use crate::surface::buffers::ChunkBuffers;
-pub use crate::surface::commands::LayerRef;
 use crate::surface::commands::chunk_blends;
 use crate::utils::run_copy_pipeline;
 use crate::utils::supported_sample_count;
@@ -78,7 +77,7 @@ impl Surface {
         draw_encoder: &'encoder mut Scope<'global, wgpu::CommandEncoder>,
         meshes: &'global Vec<Mesh>,
         commands: CommandList,
-        layer: LayerRef<'encoder>,
+        is_layer: bool,
         texture_pool: &'global mut TexturePool,
     ) {
         let target = self.draw_commands(
@@ -89,7 +88,7 @@ impl Surface {
             staging_belt,
             chunk_buffers,
             draw_encoder,
-            layer,
+            is_layer,
             texture_pool,
         );
 
@@ -114,7 +113,7 @@ impl Surface {
         staging_belt: &'encoder mut wgpu::util::StagingBelt,
         chunk_buffers: &'encoder mut ChunkBuffers,
         draw_encoder: &'encoder mut Scope<'global, wgpu::CommandEncoder>,
-        nearest_layer: LayerRef<'encoder>,
+        is_layer: bool,
         texture_pool: &'encoder mut TexturePool,
     ) -> CommandTarget {
         let target = CommandTarget::new(
@@ -138,10 +137,6 @@ impl Surface {
             self.quality,
             target.width(),
             target.height(),
-            match nearest_layer {
-                LayerRef::Current => LayerRef::Parent(&target),
-                layer => layer,
-            },
             texture_pool,
         );
 
@@ -231,22 +226,14 @@ impl Surface {
                     blend_mode: ChunkBlendMode::Complex(blend_mode),
                     needs_stencil,
                 } => {
-                    let parent = match blend_mode {
-                        ComplexBlend::Alpha | ComplexBlend::Erase => {
-                            match nearest_layer {
-                                LayerRef::None => {
-                                    // An Alpha or Erase with no Layer above it should be ignored
-                                    continue;
-                                }
-                                LayerRef::Current => &target,
-                                LayerRef::Parent(layer) => layer,
-                            }
-                        }
-                        _ => &target,
-                    };
+                    if !is_layer && matches!(blend_mode, ComplexBlend::Alpha | ComplexBlend::Erase)
+                    {
+                        // An Alpha or Erase with no Layer above it should be ignored
+                        continue;
+                    }
 
                     let parent_blend_buffer =
-                        parent.update_blend_buffer(descriptors, texture_pool, draw_encoder);
+                        target.update_blend_buffer(descriptors, texture_pool, draw_encoder);
 
                     let blend_bind_group =
                         descriptors
