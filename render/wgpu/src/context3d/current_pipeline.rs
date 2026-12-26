@@ -1,8 +1,8 @@
 use naga::valid::{Capabilities, ValidationFlags, Validator};
 use naga_agal::{Filter, SamplerConfig, Wrapping};
 use ruffle_render::backend::{
-    Context3DCompareMode, Context3DStencilAction, Context3DTextureFilter, Context3DTriangleFace,
-    Context3DVertexBufferFormat, Context3DWrapMode, Texture,
+    Context3DCompareMode, Context3DMipFilter, Context3DStencilAction, Context3DTextureFilter,
+    Context3DTriangleFace, Context3DVertexBufferFormat, Context3DWrapMode, Texture,
 };
 
 use wgpu::{
@@ -55,7 +55,6 @@ use std::cell::Cell;
 use std::num::NonZeroU64;
 use std::rc::Rc;
 
-use crate::bitmaps::WgpuSamplerConfig;
 use crate::context3d::VertexBufferWrapper;
 use crate::context3d::shader_pair::{ShaderCompileData, ShaderTextureInfo};
 use crate::descriptors::Descriptors;
@@ -214,10 +213,33 @@ impl CurrentPipeline {
         false
     }
 
+    pub fn has_shaders(&self) -> bool {
+        self.shaders.is_some()
+    }
+
     pub fn update_texture_at(&mut self, index: usize, texture: Option<BoundTextureData>) {
         // FIXME - determine if the texture actually changed
         self.dirty.set(true);
         self.bound_textures[index] = texture;
+    }
+
+    pub fn update_texture_views(
+        &mut self,
+        texture: &Rc<dyn Texture>,
+        mut create_view: impl FnMut(bool) -> TextureView,
+    ) {
+        for index in 0..self.bound_textures.len() {
+            let Some(bound_texture) = &mut self.bound_textures[index] else {
+                continue;
+            };
+            if std::ptr::eq(
+                Rc::as_ptr(&bound_texture.id) as *const (),
+                Rc::as_ptr(texture) as *const (),
+            ) {
+                bound_texture.view = create_view(bound_texture.cube);
+                self.dirty.set(true);
+            }
+        }
     }
 
     pub fn remove_texture(&mut self, texture: &Rc<dyn Texture>) {
@@ -288,63 +310,26 @@ impl CurrentPipeline {
             return Ok(None);
         }
 
+        if self
+            .shaders
+            .as_ref()
+            .is_some_and(|shaders| shaders.writes_fragment_depth())
+            && !self.has_depth_texture
+        {
+            return Err(naga_agal::Error::Unimplemented(
+                "AGAL fragment depth output requires a depth buffer".to_string(),
+            ));
+        }
+
         let bind_group_label = create_debug_label!("Bind group");
 
-        let wgpu_samplers =
-            self.sampler_configs
-                .map(|sampler| match (sampler.wrapping, sampler.filter) {
-                    (Wrapping::Clamp, Filter::Linear) => &descriptors.bitmap_samplers.clamp_linear,
-                    (Wrapping::Clamp, Filter::Nearest) => {
-                        &descriptors.bitmap_samplers.clamp_nearest
-                    }
-                    (Wrapping::Repeat, Filter::Linear) => {
-                        &descriptors.bitmap_samplers.repeat_linear
-                    }
-                    (Wrapping::Repeat, Filter::Nearest) => {
-                        &descriptors.bitmap_samplers.repeat_nearest
-                    }
-                    (Wrapping::ClampURepeatV, Filter::Linear) => {
-                        &descriptors.bitmap_samplers.clamp_u_repeat_v_linear
-                    }
-                    (Wrapping::ClampURepeatV, Filter::Nearest) => {
-                        &descriptors.bitmap_samplers.clamp_u_repeat_v_nearest
-                    }
-                    (Wrapping::RepeatUClampV, Filter::Linear) => {
-                        &descriptors.bitmap_samplers.repeat_u_clamp_v_linear
-                    }
-                    (Wrapping::RepeatUClampV, Filter::Nearest) => {
-                        &descriptors.bitmap_samplers.repeat_u_clamp_v_nearest
-                    }
-                    (
-                        wrapping,
-                        Filter::Anisotropic2x
-                        | Filter::Anisotropic4x
-                        | Filter::Anisotropic8x
-                        | Filter::Anisotropic16x,
-                    ) => {
-                        &descriptors.bitmap_samplers.anisotropic[&WgpuSamplerConfig {
-                            anisotropy_clamp: match sampler.filter {
-                                Filter::Anisotropic2x => 2,
-                                Filter::Anisotropic4x => 4,
-                                Filter::Anisotropic8x => 8,
-                                Filter::Anisotropic16x => 16,
-                                _ => unreachable!(),
-                            },
-                            address_mode_u: match wrapping {
-                                Wrapping::Clamp => wgpu::AddressMode::ClampToEdge,
-                                Wrapping::Repeat => wgpu::AddressMode::Repeat,
-                                Wrapping::ClampURepeatV => wgpu::AddressMode::ClampToEdge,
-                                Wrapping::RepeatUClampV => wgpu::AddressMode::Repeat,
-                            },
-                            address_mode_v: match wrapping {
-                                Wrapping::Clamp => wgpu::AddressMode::ClampToEdge,
-                                Wrapping::Repeat => wgpu::AddressMode::Repeat,
-                                Wrapping::ClampURepeatV => wgpu::AddressMode::Repeat,
-                                Wrapping::RepeatUClampV => wgpu::AddressMode::ClampToEdge,
-                            },
-                        }]
-                    }
-                });
+        let wgpu_samplers = self.sampler_configs.map(|sampler| {
+            &descriptors.bitmap_samplers.context3d[&crate::bitmaps::Context3DSamplerConfig {
+                wrapping: sampler.wrapping,
+                filter: sampler.filter,
+                mipmap: sampler.mipmap,
+            }]
+        });
 
         let mut bind_group_entries = vec![
             BindGroupEntry {
@@ -612,6 +597,7 @@ impl CurrentPipeline {
         sampler: usize,
         wrap: ruffle_render::backend::Context3DWrapMode,
         filter: ruffle_render::backend::Context3DTextureFilter,
+        mip_filter: Context3DMipFilter,
     ) {
         let sampler_config = SamplerConfig {
             wrapping: match wrap {
@@ -628,8 +614,11 @@ impl CurrentPipeline {
                 Context3DTextureFilter::Anisotropic8X => Filter::Anisotropic8x,
                 Context3DTextureFilter::Anisotropic16X => Filter::Anisotropic16x,
             },
-            // FIXME - implement this
-            mipmap: naga_agal::Mipmap::Disable,
+            mipmap: match mip_filter {
+                Context3DMipFilter::None => naga_agal::Mipmap::Disable,
+                Context3DMipFilter::Nearest => naga_agal::Mipmap::Nearest,
+                Context3DMipFilter::Linear => naga_agal::Mipmap::Linear,
+            },
         };
         self.dirty.set(true);
         self.sampler_configs[sampler] = sampler_config;

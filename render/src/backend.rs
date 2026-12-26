@@ -54,6 +54,10 @@ pub trait RenderBackend: Any {
         bounds: PixelRegion,
     ) -> Option<Box<dyn SyncHandle>>;
 
+    /// Submits pending offscreen commands before another backend may submit
+    /// work directly to the GPU queue.
+    fn flush(&mut self) {}
+
     /// Applies the given filter with a `BitmapHandle` source onto a destination `BitmapHandle`.
     /// The `destination_rect` must be calculated by the caller and is assumed to be correct.
     /// Both `source_rect` and `destination_rect` must be valid (`BoundingBox::valid`).
@@ -126,6 +130,20 @@ pub trait RenderBackend: Any {
         handle: Box<dyn SyncHandle>,
         with_rgba: RgbaBufRead,
     ) -> Result<(), Error>;
+
+    /// Attempts to resolve a GPU-to-CPU sync handle without blocking.
+    ///
+    /// Returns `Ok(false)` when the readback is still pending. In that case,
+    /// the handle is returned through `handle` so it can be polled again.
+    fn try_resolve_sync_handle(
+        &mut self,
+        handle: &mut Option<Box<dyn SyncHandle>>,
+        with_rgba: RgbaBufRead,
+    ) -> Result<bool, Error> {
+        let handle = handle.take().expect("Sync handle must be present");
+        self.resolve_sync_handle(handle, with_rgba)?;
+        Ok(true)
+    }
 }
 
 pub enum PixelBenderTarget {
@@ -270,6 +288,11 @@ impl FromWStr for ProgramType {
 
 pub trait Context3D: Any {
     fn profile(&self) -> Context3DProfile;
+    fn driver_info(&self) -> String;
+    fn max_back_buffer_width(&self) -> u32;
+    fn max_back_buffer_height(&self) -> u32;
+    fn scissor_rectangle_is_valid(&self) -> bool;
+    fn missing_vertex_attribute_data(&mut self) -> bool;
     // The BitmapHandle for the texture we're rendering to
     fn bitmap_handle(&self) -> BitmapHandle;
     // The BitmapHandle for the current back buffer texture, or `None` if the back
@@ -287,13 +310,12 @@ pub trait Context3D: Any {
     // as part of stage rendering
     fn should_render(&self) -> bool;
 
-    // Get a 'disposed' handle - this is what we store in all IndexBuffer3D
-    // objects after dispose() has been called.
-    fn disposed_index_buffer_handle(&self) -> Rc<dyn IndexBuffer>;
+    // Get a disposed handle to replace the resource handle after dispose().
+    fn disposed_index_buffer_handle(&self) -> Box<dyn IndexBuffer>;
 
-    // Get a 'disposed' handle - this is what we store in all VertexBuffer3D
-    // objects after dispose() has been called.
+    // Get a disposed handle to replace the resource handle after dispose().
     fn disposed_vertex_buffer_handle(&self) -> Rc<dyn VertexBuffer>;
+    fn disposed_texture_handle(&self) -> Rc<dyn Texture>;
 
     fn create_index_buffer(&mut self, usage: BufferUsage, num_indices: u32)
     -> Box<dyn IndexBuffer>;
@@ -328,6 +350,24 @@ pub trait Context3D: Any {
     ) -> Result<(), naga_agal::AgalError>;
 
     fn process_command(&mut self, command: Context3DCommand<'_>);
+
+    /// Copies a GPU-backed bitmap into a Stage3D texture without reading it
+    /// back to the CPU. Backends without a compatible copy path return false.
+    fn copy_bitmap_handle_to_texture(
+        &mut self,
+        _source: BitmapHandle,
+        _source_width: u32,
+        _source_height: u32,
+        _dest: Rc<dyn Texture>,
+        _layer: u32,
+        _mip_level: u32,
+    ) -> bool {
+        false
+    }
+
+    /// Submits pending Stage3D commands so the current back buffer can be
+    /// read by another render operation.
+    fn flush(&mut self) {}
 
     fn present(&mut self);
 }
@@ -509,6 +549,13 @@ pub enum Context3DTextureFilter {
     Nearest,
 }
 
+#[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
+pub enum Context3DMipFilter {
+    None,
+    Nearest,
+    Linear,
+}
+
 impl FromWStr for Context3DTextureFilter {
     type Err = ();
 
@@ -580,6 +627,12 @@ pub enum Context3DCommand<'a> {
         buffer: Option<(Rc<dyn VertexBuffer>, Context3DVertexBufferFormat)>,
         buffer_offset: u32,
     },
+    DisposeVertexBuffer {
+        buffer: Rc<dyn VertexBuffer>,
+    },
+    DisposeTexture {
+        texture: Rc<dyn Texture>,
+    },
 
     SetShaders {
         module: Option<Rc<dyn ShaderModule>>,
@@ -598,6 +651,7 @@ pub enum Context3DCommand<'a> {
         source_height: u32,
         dest: Rc<dyn Texture>,
         layer: u32,
+        mip_level: u32,
     },
     SetTextureAt {
         sampler: u32,
@@ -622,6 +676,7 @@ pub enum Context3DCommand<'a> {
         sampler: u32,
         wrap: Context3DWrapMode,
         filter: Context3DTextureFilter,
+        mip_filter: Context3DMipFilter,
     },
     SetScissorRectangle {
         rect: Option<Rectangle<Twips>>,

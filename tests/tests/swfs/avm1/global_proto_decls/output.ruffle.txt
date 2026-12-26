@@ -124,9 +124,11 @@ Testing _global.textRenderer.prototype
 Testing _global.flash
   automation, own, type=[object]
   external, own, type=[object]
+  utils, own, type=[object]
   net, own, type=[object]
   geom, own, type=[object]
   filters, own, type=[object]
+  display3D, own, type=[object]
   display, own, type=[object]
   text, own, type=[object]
   __proto__, own, type=[object]
@@ -206,6 +208,48 @@ Testing _global.flash.external.ExternalInterface
   __proto__, own, READ_ONLY, type=[object]
   constructor, own, READ_ONLY, type=[function with prototype]
 Testing _global.flash.external.ExternalInterface.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.utils
+  ByteArray, own, type=[function with prototype]
+  __proto__, own, type=[object]
+Testing _global.flash.utils.ByteArray
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.utils.ByteArray.prototype
+  uncompress, own, type=[function]
+  compress, own, type=[function]
+  writeDouble, own, type=[function]
+  writeFloat, own, type=[function]
+  writeUnsignedInt, own, type=[function]
+  writeInt, own, type=[function]
+  writeUnsignedShort, own, type=[function]
+  writeShort, own, type=[function]
+  writeBoolean, own, type=[function]
+  writeByte, own, type=[function]
+  writeMultiByte, own, type=[function]
+  writeUTFBytes, own, type=[function]
+  writeUTF, own, type=[function]
+  clear, own, type=[function]
+  writeBytes, own, type=[function]
+  readDouble, own, type=[function]
+  readFloat, own, type=[function]
+  readUnsignedInt, own, type=[function]
+  readInt, own, type=[function]
+  readUnsignedShort, own, type=[function]
+  readShort, own, type=[function]
+  readUnsignedByte, own, type=[function]
+  readByte, own, type=[function]
+  readBoolean, own, type=[function]
+  readBytes, own, type=[function]
+  readMultiByte, own, type=[function]
+  readUTFBytes, own, type=[function]
+  readUTF, own, type=[function]
+  bytesAvailable, own, READ_ONLY, type=[number]
+  endian, own, READ_ONLY, type=[string]
+  position, own, READ_ONLY, type=[number]
+  length, own, READ_ONLY, type=[number]
   __proto__, own, type=[object]
   constructor, own, type=[function with prototype]
 Testing _global.flash.net
@@ -516,9 +560,289 @@ Testing _global.flash.filters.BitmapFilter.prototype
   clone, own, type=[function]
   __proto__, own, type=[object]
   constructor, own, type=[function with prototype]
+Testing _global.flash.display3D
+  Context3DWrapMode, own, type=[function with prototype]
+  Context3DVertexBufferFormat, own, type=[function with prototype]
+  Context3DTriangleFace, own, type=[function with prototype]
+  Context3DTextureFormat, own, type=[function with prototype]
+  Context3DTextureFilter, own, type=[function with prototype]
+  Context3DStencilAction, own, type=[function with prototype]
+  Context3DRenderMode, own, type=[function with prototype]
+  Context3DProgramType, own, type=[function with prototype]
+  Context3DProfile, own, type=[function with prototype]
+  Context3DMipFilter, own, type=[function with prototype]
+  Context3DCompareMode, own, type=[function with prototype]
+  Context3DClearMask, own, type=[function with prototype]
+  Context3DBufferUsage, own, type=[function with prototype]
+  Context3DBlendFactor, own, type=[function with prototype]
+  VertexBuffer3D, own, type=[function with prototype]
+  Program3D, own, type=[function with prototype]
+  IndexBuffer3D, own, type=[function with prototype]
+  Context3D, own, type=[function with prototype]
+  __proto__, own, type=[object]
+Testing _global.flash.display3D.Context3DWrapMode
+  REPEAT_U_CLAMP_V, own, type=[string]
+  REPEAT, own, type=[string]
+  CLAMP_U_REPEAT_V, own, type=[string]
+  CLAMP, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DWrapMode.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DVertexBufferFormat
+  FLOAT_4, own, type=[string]
+  FLOAT_3, own, type=[string]
+  FLOAT_2, own, type=[string]
+  FLOAT_1, own, type=[string]
+  BYTES_4, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DVertexBufferFormat.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DTriangleFace
+  NONE, own, type=[string]
+  FRONT_AND_BACK, own, type=[string]
+  FRONT, own, type=[string]
+  BACK, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DTriangleFace.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DTextureFormat
+  RGBA_HALF_FLOAT, own, type=[string]
+  COMPRESSED_ALPHA, own, type=[string]
+  COMPRESSED, own, type=[string]
+  BGR_PACKED, own, type=[string]
+  BGRA_PACKED, own, type=[string]
+  BGRA, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DTextureFormat.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DTextureFilter
+  NEAREST, own, type=[string]
+  LINEAR, own, type=[string]
+  ANISOTROPIC8X, own, type=[string]
+  ANISOTROPIC4X, own, type=[string]
+  ANISOTROPIC2X, own, type=[string]
+  ANISOTROPIC16X, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DTextureFilter.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DStencilAction
+  ZERO, own, type=[string]
+  SET, own, type=[string]
+  KEEP, own, type=[string]
+  INVERT, own, type=[string]
+  INCREMENT_WRAP, own, type=[string]
+  INCREMENT_SATURATE, own, type=[string]
+  DECREMENT_WRAP, own, type=[string]
+  DECREMENT_SATURATE, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DStencilAction.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DRenderMode
+  SOFTWARE, own, type=[string]
+  AUTO, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DRenderMode.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DProgramType
+  VERTEX, own, type=[string]
+  FRAGMENT, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DProgramType.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DProfile
+  STANDARD_EXTENDED, own, type=[string]
+  STANDARD_CONSTRAINED, own, type=[string]
+  STANDARD, own, type=[string]
+  BASELINE_EXTENDED, own, type=[string]
+  BASELINE_CONSTRAINED, own, type=[string]
+  BASELINE, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DProfile.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DMipFilter
+  MIPNONE, own, type=[string]
+  MIPNEAREST, own, type=[string]
+  MIPLINEAR, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DMipFilter.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DCompareMode
+  NOT_EQUAL, own, type=[string]
+  NEVER, own, type=[string]
+  LESS_EQUAL, own, type=[string]
+  LESS, own, type=[string]
+  GREATER_EQUAL, own, type=[string]
+  GREATER, own, type=[string]
+  EQUAL, own, type=[string]
+  ALWAYS, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DCompareMode.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DClearMask
+  STENCIL, own, type=[number]
+  DEPTH, own, type=[number]
+  COLOR, own, type=[number]
+  ALL, own, type=[number]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DClearMask.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DBufferUsage
+  STATIC_DRAW, own, type=[string]
+  DYNAMIC_DRAW, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DBufferUsage.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3DBlendFactor
+  ZERO, own, type=[string]
+  SOURCE_COLOR, own, type=[string]
+  SOURCE_ALPHA, own, type=[string]
+  ONE_MINUS_SOURCE_COLOR, own, type=[string]
+  ONE_MINUS_SOURCE_ALPHA, own, type=[string]
+  ONE_MINUS_DESTINATION_COLOR, own, type=[string]
+  ONE_MINUS_DESTINATION_ALPHA, own, type=[string]
+  ONE, own, type=[string]
+  DESTINATION_COLOR, own, type=[string]
+  DESTINATION_ALPHA, own, type=[string]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3DBlendFactor.prototype
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.VertexBuffer3D
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.VertexBuffer3D.prototype
+  dispose, own, type=[function]
+  uploadFromByteArray, own, type=[function]
+  uploadFromVector, own, type=[function]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Program3D
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Program3D.prototype
+  dispose, own, type=[function]
+  upload, own, type=[function]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.IndexBuffer3D
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.IndexBuffer3D.prototype
+  dispose, own, type=[function]
+  uploadFromByteArray, own, type=[function]
+  uploadFromVector, own, type=[function]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+Testing _global.flash.display3D.Context3D
+  supportsVideoTexture, own, READ_ONLY, type=[boolean]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display3D.Context3D.prototype
+  setBlendFactors, own, type=[function]
+  setDepthTest, own, type=[function]
+  setColorMask, own, type=[function]
+  setCulling, own, type=[function]
+  setStencilReferenceValue, own, type=[function]
+  setStencilActions, own, type=[function]
+  setScissorRectangle, own, type=[function]
+  setRenderToBackBuffer, own, type=[function]
+  setRenderToTexture, own, type=[function]
+  setSamplerStateAt, own, type=[function]
+  setTextureAt, own, type=[function]
+  drawTriangles, own, type=[function]
+  setVertexBufferAt, own, type=[function]
+  setProgramConstantsFromMatrix, own, type=[function]
+  setProgramConstantsFromByteArray, own, type=[function]
+  setProgramConstantsFromVector, own, type=[function]
+  setProgram, own, type=[function]
+  createVideoTexture, own, type=[function]
+  createCubeTexture, own, type=[function]
+  createRectangleTexture, own, type=[function]
+  createTexture, own, type=[function]
+  createProgram, own, type=[function]
+  createVertexBuffer, own, type=[function]
+  createIndexBuffer, own, type=[function]
+  _processDeferredStage3D, own, DONT_ENUM, type=[function]
+  drawToBitmapData, own, type=[function]
+  dispose, own, type=[function]
+  present, own, type=[function]
+  clear, own, type=[function]
+  configureBackBuffer, own, type=[function]
+  maxBackBufferHeight, own, READ_ONLY, type=[undefined]
+  maxBackBufferWidth, own, READ_ONLY, type=[undefined]
+  backBufferHeight, own, READ_ONLY, type=[undefined]
+  backBufferWidth, own, READ_ONLY, type=[undefined]
+  enableErrorChecking, own, READ_ONLY, type=[undefined]
+  driverInfo, own, READ_ONLY, type=[undefined]
+  profile, own, READ_ONLY, type=[undefined]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
 Testing _global.flash.display
+  Stage3D, own, type=[function with prototype]
   BitmapData, own, type=[function with prototype]
   __proto__, own, type=[object]
+Testing _global.flash.display.Stage3D
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
+  prototype, own, DONT_ENUM, type=[object]
+Testing _global.flash.display.Stage3D.prototype
+  visible, own, READ_ONLY, type=[undefined]
+  y, own, READ_ONLY, type=[undefined]
+  x, own, READ_ONLY, type=[undefined]
+  _dispatchContext3DError, own, DONT_ENUM, type=[function]
+  _dispatchContext3DCreate, own, DONT_ENUM, type=[function]
+  removeEventListener, own, type=[function]
+  addEventListener, own, type=[function]
+  requestContext3DMatchingProfiles, own, type=[function]
+  requestContext3D, own, type=[function]
+  context3D, own, READ_ONLY, type=[null]
+  __proto__, own, type=[object]
+  constructor, own, type=[function with prototype]
 Testing _global.flash.display.BitmapData
   loadBitmap, own, type=[function]
   ALPHA_CHANNEL, own, type=[number]
@@ -788,6 +1112,7 @@ Testing _global.Stage
   removeListener, own, DONT_ENUM, type=[function with prototype]
   addListener, own, DONT_ENUM, type=[function with prototype]
   broadcastMessage, own, DONT_ENUM, type=[function]
+  stage3Ds, own, READ_ONLY, type=[object]
   displayState, own, READ_ONLY, type=[string]
   showMenu, own, READ_ONLY, type=[boolean]
   width, own, READ_ONLY, type=[number]
@@ -816,6 +1141,131 @@ Testing _global.Stage.addListener.prototype
   __proto__, own, type=[object]
 Testing _global.Stage.broadcastMessage
   __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds
+  length, own, DONT_ENUM, type=[number]
+  3, type=[undefined]
+  2, type=[undefined]
+  1, type=[undefined]
+  0, type=[undefined]
+  constructor, own, type=[function with prototype]
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0
+  constructor, type=[function with prototype]
+  visible, own, READ_ONLY, type=[boolean]
+  y, own, READ_ONLY, type=[number]
+  x, own, READ_ONLY, type=[number]
+  _dispatchContext3DError, own, DONT_ENUM, type=[function]
+  _dispatchContext3DCreate, own, DONT_ENUM, type=[function]
+  removeEventListener, own, type=[function]
+  addEventListener, own, type=[function]
+  requestContext3DMatchingProfiles, own, type=[function]
+  requestContext3D, own, type=[function]
+  context3D, own, READ_ONLY, type=[null]
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.visible
+Testing _global.Stage.stage3Ds.0.y
+Testing _global.Stage.stage3Ds.0.x
+Testing _global.Stage.stage3Ds.0._dispatchContext3DError
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0._dispatchContext3DCreate
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.removeEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.addEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.requestContext3DMatchingProfiles
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.requestContext3D
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.0.context3D
+Testing _global.Stage.stage3Ds.1
+  constructor, type=[function with prototype]
+  visible, own, READ_ONLY, type=[boolean]
+  y, own, READ_ONLY, type=[number]
+  x, own, READ_ONLY, type=[number]
+  _dispatchContext3DError, own, DONT_ENUM, type=[function]
+  _dispatchContext3DCreate, own, DONT_ENUM, type=[function]
+  removeEventListener, own, type=[function]
+  addEventListener, own, type=[function]
+  requestContext3DMatchingProfiles, own, type=[function]
+  requestContext3D, own, type=[function]
+  context3D, own, READ_ONLY, type=[null]
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.visible
+Testing _global.Stage.stage3Ds.1.y
+Testing _global.Stage.stage3Ds.1.x
+Testing _global.Stage.stage3Ds.1._dispatchContext3DError
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1._dispatchContext3DCreate
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.removeEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.addEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.requestContext3DMatchingProfiles
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.requestContext3D
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.1.context3D
+Testing _global.Stage.stage3Ds.2
+  constructor, type=[function with prototype]
+  visible, own, READ_ONLY, type=[boolean]
+  y, own, READ_ONLY, type=[number]
+  x, own, READ_ONLY, type=[number]
+  _dispatchContext3DError, own, DONT_ENUM, type=[function]
+  _dispatchContext3DCreate, own, DONT_ENUM, type=[function]
+  removeEventListener, own, type=[function]
+  addEventListener, own, type=[function]
+  requestContext3DMatchingProfiles, own, type=[function]
+  requestContext3D, own, type=[function]
+  context3D, own, READ_ONLY, type=[null]
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.visible
+Testing _global.Stage.stage3Ds.2.y
+Testing _global.Stage.stage3Ds.2.x
+Testing _global.Stage.stage3Ds.2._dispatchContext3DError
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2._dispatchContext3DCreate
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.removeEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.addEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.requestContext3DMatchingProfiles
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.requestContext3D
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.2.context3D
+Testing _global.Stage.stage3Ds.3
+  constructor, type=[function with prototype]
+  visible, own, READ_ONLY, type=[boolean]
+  y, own, READ_ONLY, type=[number]
+  x, own, READ_ONLY, type=[number]
+  _dispatchContext3DError, own, DONT_ENUM, type=[function]
+  _dispatchContext3DCreate, own, DONT_ENUM, type=[function]
+  removeEventListener, own, type=[function]
+  addEventListener, own, type=[function]
+  requestContext3DMatchingProfiles, own, type=[function]
+  requestContext3D, own, type=[function]
+  context3D, own, READ_ONLY, type=[null]
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.visible
+Testing _global.Stage.stage3Ds.3.y
+Testing _global.Stage.stage3Ds.3.x
+Testing _global.Stage.stage3Ds.3._dispatchContext3DError
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3._dispatchContext3DCreate
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.removeEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.addEventListener
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.requestContext3DMatchingProfiles
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.requestContext3D
+  __proto__, own, type=[object]
+Testing _global.Stage.stage3Ds.3.context3D
+Testing _global.Stage.stage3Ds.length
 Testing _global.Stage.displayState
 Testing _global.Stage.showMenu
 Testing _global.Stage.width

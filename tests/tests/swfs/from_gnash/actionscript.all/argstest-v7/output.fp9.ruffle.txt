@@ -259,6 +259,7 @@ testing _global.Stage.broadcastMessage(function)
 Trying to construct _global.Stage.broadcastMessage
 Object was constructed
 Testing __constructor__()
+testing _global.Stage.stage3Ds(undefined)
 testing _global.Stage.displayState(string)
 testing _global.Stage.showMenu(boolean)
 testing _global.Stage.width(number)

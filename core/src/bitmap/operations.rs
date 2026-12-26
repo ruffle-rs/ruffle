@@ -84,15 +84,7 @@ pub fn set_pixel32<'gc>(
     if x >= target.width() || y >= target.height() {
         return;
     }
-    let target = target.sync(renderer);
-    let mut write = target.borrow_mut(mc);
-    let transparency = write.transparency();
-    write.set_pixel32_raw(
-        x,
-        y,
-        Color::from(color).to_premultiplied_alpha(transparency),
-    );
-    write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
+    target.set_pixel32(mc, renderer, x, y, color);
 }
 
 pub fn get_pixel32(target: BitmapData, renderer: &mut dyn RenderBackend, x: u32, y: u32) -> u32 {
@@ -118,17 +110,7 @@ pub fn set_pixel<'gc>(
     if x >= target.width() || y >= target.height() {
         return;
     }
-    let target = target.sync(renderer);
-    let mut write = target.borrow_mut(mc);
-
-    if write.transparency() {
-        let current_alpha = write.get_pixel32_raw(x, y).alpha();
-        let color = color.with_alpha(current_alpha).to_premultiplied_alpha(true);
-        write.set_pixel32_raw(x, y, color);
-    } else {
-        write.set_pixel32_raw(x, y, color.with_alpha(0xFF));
-    }
-    write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
+    target.set_pixel(mc, renderer, x, y, color);
 }
 
 pub fn get_pixel(target: BitmapData, renderer: &mut dyn RenderBackend, x: u32, y: u32) -> u32 {

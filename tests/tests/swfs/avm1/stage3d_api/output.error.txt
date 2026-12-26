@@ -1,0 +1,36 @@
+Stage3D classes: true
+Context3D constants: true
+Stage3D count: 4
+Stage3D[0] type: object
+Stage3D[4] is undefined: true
+Stage3D constructor exists: true
+Stage3D constructor rejected: true
+Context3DBlendFactor constants: true
+Context3DBufferUsage constants: true
+Context3DClearMask constants: true
+Context3DCompareMode constants: true
+Context3DMipFilter constants: true
+Context3DProfile constants: true
+Context3DProgramType constants: true
+Context3DRenderMode constants: true
+Context3DStencilAction constants: true
+Context3DTextureFilter constants: true
+Context3DTextureFormat constants: true
+Context3DTriangleFace constants: true
+Context3DVertexBufferFormat constants: true
+Context3DWrapMode constants: true
+Context3D supportsVideoTexture: false
+requestContext3D type: function
+Stage3D prototype: true
+Stage3D error event fields: true
+Stage3D error event count: true
+Context3D before request is null: true
+Stage3D identity preserved: true
+Stage3D properties: true
+Invalid Stage3D coordinate rejected: true
+Invalid Context3D profile rejected: true
+Empty matching profiles rejected: true
+Invalid matching profile entry rejected: true
+Stage3D EventDispatcher methods available: true
+Stage3D renderer error event: true
+Stage3D renderer error completed: true

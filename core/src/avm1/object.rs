@@ -24,6 +24,10 @@ use crate::avm1::globals::xml_socket::XmlSocket;
 use crate::avm1::object::super_object::SuperObject;
 use crate::avm1::xml::XmlNode;
 use crate::avm1::{Activation, Error, Value};
+use crate::avm2::object::{
+    ByteArrayObject, Context3DObject, IndexBuffer3DObject, Program3DObject, Stage3DObject,
+    TextureObject, VertexBuffer3DObject,
+};
 use crate::bitmap::bitmap_data::BitmapData;
 use crate::display_object::{
     Avm1Button, DisplayObject, EditText, MovieClip, TDisplayObject as _, Video,
@@ -94,6 +98,13 @@ pub enum NativeObject<'gc> {
     Button(Avm1Button<'gc>),
     EditText(EditText<'gc>),
     Video(Video<'gc>),
+    Stage3D(Stage3DObject<'gc>),
+    ByteArray(ByteArrayObject<'gc>),
+    Context3D(Context3DObject<'gc>),
+    IndexBuffer3D(IndexBuffer3DObject<'gc>),
+    Program3D(Program3DObject<'gc>),
+    VertexBuffer3D(VertexBuffer3DObject<'gc>),
+    Texture(TextureObject<'gc>),
 
     Date(Gc<'gc, Cell<Date>>),
     BlurFilter(BlurFilter<'gc>),
@@ -298,6 +309,9 @@ impl<'gc> Object<'gc> {
         activation: &mut Activation<'_, 'gc>,
         reason: ExecutionReason,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        if Context3DObject::defer_avm1_call_if_needed(self, name, args, activation) {
+            return Ok(Value::Undefined);
+        }
         match self.native_no_super() {
             NativeObject::Super(zuper) => return zuper.call_method(name, args, activation, reason),
             native => {

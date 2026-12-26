@@ -1,7 +1,8 @@
 //use super::utils::create_debug_label;
 use bytemuck::{Pod, Zeroable};
 use ruffle_render::{matrix3d::Matrix3D, perspective_projection::PerspectiveProjection};
-use wgpu::util::DeviceExt;
+
+use crate::utils::create_buffer_with_data;
 
 #[derive(Debug)]
 pub struct Globals {
@@ -18,6 +19,7 @@ pub struct GlobalsUniform {
 impl Globals {
     pub fn new(
         device: &wgpu::Device,
+        queue: &wgpu::Queue,
         layout: &wgpu::BindGroupLayout,
         viewport_width: u32,
         viewport_height: u32,
@@ -68,11 +70,13 @@ impl Globals {
         let global_matrix: [[f32; 4]; 4] = bytemuck::cast(global_matrix.raw_data);
 
         let temp_label = create_debug_label!("Globals buffer");
-        let buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: temp_label.as_deref(),
-            contents: bytemuck::cast_slice(&[GlobalsUniform { global_matrix }]),
-            usage: wgpu::BufferUsages::UNIFORM,
-        });
+        let buffer = create_buffer_with_data(
+            device,
+            queue,
+            bytemuck::cast_slice(&[GlobalsUniform { global_matrix }]),
+            wgpu::BufferUsages::UNIFORM,
+            temp_label,
+        );
 
         let bind_group_label = create_debug_label!("Globals bind group");
         let bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {

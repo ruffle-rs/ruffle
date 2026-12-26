@@ -64,6 +64,7 @@ pub fn do_copy<'gc>(
         &bitmap_data.sync(activation.context.renderer).borrow(),
         texture.handle(),
         side,
+        0,
     );
     Ok(())
 }
@@ -126,10 +127,13 @@ pub fn upload_from_bitmap_data<'gc>(
         if let Some(source) = source_obj.as_bitmap_data() {
             let mip_level = args.get_u32(1);
             if mip_level == 0 {
-                texture.context3d().copy_bitmapdata_to_texture(
-                    &source.sync(activation.context.renderer).borrow(),
+                texture.context3d().upload_bitmapdata_to_texture(
+                    source,
                     texture.handle(),
                     0,
+                    0,
+                    activation.gc(),
+                    activation.context.renderer,
                 );
             } else {
                 avm2_stub_method!(

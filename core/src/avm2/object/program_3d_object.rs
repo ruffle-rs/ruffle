@@ -6,7 +6,7 @@ use crate::avm2::object::{Object, TObject};
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_render::backend::ShaderModule;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use super::Context3DObject;
@@ -33,6 +33,7 @@ impl<'gc> Program3DObject<'gc> {
                 base,
                 context3d,
                 shader_module_handle: RefCell::new(None),
+                disposed: Cell::new(false),
             },
         ))
         .into()
@@ -40,6 +41,18 @@ impl<'gc> Program3DObject<'gc> {
 
     pub fn shader_module_handle(&self) -> &RefCell<Option<Rc<dyn ShaderModule>>> {
         &self.0.shader_module_handle
+    }
+
+    pub fn is_disposed(self) -> bool {
+        self.0.disposed.get() || self.context3d().is_disposed()
+    }
+
+    pub fn dispose(self) {
+        if self.is_disposed() {
+            return;
+        }
+        *self.0.shader_module_handle.borrow_mut() = None;
+        self.0.disposed.set(true);
     }
 
     pub fn context3d(self) -> Context3DObject<'gc> {
@@ -57,6 +70,8 @@ pub struct Program3DObjectData<'gc> {
     context3d: Context3DObject<'gc>,
 
     shader_module_handle: RefCell<Option<Rc<dyn ShaderModule>>>,
+
+    disposed: Cell<bool>,
 }
 
 impl<'gc> TObject<'gc> for Program3DObject<'gc> {

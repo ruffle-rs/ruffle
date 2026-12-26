@@ -807,9 +807,9 @@ impl<'gc> Stage<'gc> {
     /// If any of them have requested a context, they will create one and set
     /// it on themselves.
     pub fn check_requested_context3ds(self, context: &mut UpdateContext<'gc>) {
-        let stage3ds = self.stage3ds();
+        let stage3ds = self.stage3ds().to_vec();
 
-        for stage3d in &*stage3ds {
+        for stage3d in stage3ds {
             stage3d.update_context3d_status(context);
         }
     }

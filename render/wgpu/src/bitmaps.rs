@@ -10,14 +10,14 @@ pub struct BitmapSamplers {
     pub clamp_u_repeat_v_nearest: wgpu::Sampler,
     pub repeat_u_clamp_v_linear: wgpu::Sampler,
     pub repeat_u_clamp_v_nearest: wgpu::Sampler,
-    pub anisotropic: HashMap<WgpuSamplerConfig, wgpu::Sampler>,
+    pub context3d: HashMap<Context3DSamplerConfig, wgpu::Sampler>,
 }
 
-#[derive(Debug, Hash, PartialEq, Eq)]
-pub struct WgpuSamplerConfig {
-    pub anisotropy_clamp: u8,
-    pub address_mode_u: wgpu::AddressMode,
-    pub address_mode_v: wgpu::AddressMode,
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub struct Context3DSamplerConfig {
+    pub wrapping: naga_agal::Wrapping,
+    pub filter: naga_agal::Filter,
+    pub mipmap: naga_agal::Mipmap,
 }
 
 fn create_sampler(
@@ -110,30 +110,33 @@ impl BitmapSamplers {
             create_debug_label!("Repeat U, Clamp V & Nearest sampler"),
         );
 
-        let mut anisotropic = HashMap::new();
-        for anisotropy in [2, 4, 8, 16] {
-            for u_mode in [wgpu::AddressMode::ClampToEdge, wgpu::AddressMode::Repeat] {
-                for v_mode in [wgpu::AddressMode::ClampToEdge, wgpu::AddressMode::Repeat] {
-                    let sampler = create_sampler(
-                        device,
-                        u_mode,
-                        v_mode,
-                        wgpu::FilterMode::Linear,
-                        create_debug_label!(
-                            "Anisotropic {}x, u_mode={:?}, v_mode={:?} sampler",
-                            anisotropy,
-                            u_mode,
-                            v_mode
-                        ),
-                    );
-                    anisotropic.insert(
-                        WgpuSamplerConfig {
-                            anisotropy_clamp: anisotropy,
-                            address_mode_u: u_mode,
-                            address_mode_v: v_mode,
-                        },
-                        sampler,
-                    );
+        let mut context3d = HashMap::new();
+        for wrapping in [
+            naga_agal::Wrapping::Clamp,
+            naga_agal::Wrapping::Repeat,
+            naga_agal::Wrapping::ClampURepeatV,
+            naga_agal::Wrapping::RepeatUClampV,
+        ] {
+            for filter in [
+                naga_agal::Filter::Nearest,
+                naga_agal::Filter::Linear,
+                naga_agal::Filter::Anisotropic2x,
+                naga_agal::Filter::Anisotropic4x,
+                naga_agal::Filter::Anisotropic8x,
+                naga_agal::Filter::Anisotropic16x,
+            ] {
+                for mipmap in [
+                    naga_agal::Mipmap::Disable,
+                    naga_agal::Mipmap::Nearest,
+                    naga_agal::Mipmap::Linear,
+                ] {
+                    let config = Context3DSamplerConfig {
+                        wrapping,
+                        filter,
+                        mipmap,
+                    };
+                    let sampler = Self::create_context3d_sampler(device, config);
+                    context3d.insert(config, sampler);
                 }
             }
         }
@@ -147,7 +150,7 @@ impl BitmapSamplers {
             clamp_u_repeat_v_nearest,
             repeat_u_clamp_v_linear,
             repeat_u_clamp_v_nearest,
-            anisotropic,
+            context3d,
         }
     }
 
@@ -158,5 +161,56 @@ impl BitmapSamplers {
             (false, true) => &self.clamp_linear,
             (false, false) => &self.clamp_nearest,
         }
+    }
+
+    fn create_context3d_sampler(
+        device: &wgpu::Device,
+        config: Context3DSamplerConfig,
+    ) -> wgpu::Sampler {
+        let (address_mode_u, address_mode_v) = match config.wrapping {
+            naga_agal::Wrapping::Clamp => (
+                wgpu::AddressMode::ClampToEdge,
+                wgpu::AddressMode::ClampToEdge,
+            ),
+            naga_agal::Wrapping::Repeat => (wgpu::AddressMode::Repeat, wgpu::AddressMode::Repeat),
+            naga_agal::Wrapping::ClampURepeatV => {
+                (wgpu::AddressMode::ClampToEdge, wgpu::AddressMode::Repeat)
+            }
+            naga_agal::Wrapping::RepeatUClampV => {
+                (wgpu::AddressMode::Repeat, wgpu::AddressMode::ClampToEdge)
+            }
+        };
+        let filter = match config.filter {
+            naga_agal::Filter::Nearest => wgpu::FilterMode::Nearest,
+            naga_agal::Filter::Linear
+            | naga_agal::Filter::Anisotropic2x
+            | naga_agal::Filter::Anisotropic4x
+            | naga_agal::Filter::Anisotropic8x
+            | naga_agal::Filter::Anisotropic16x => wgpu::FilterMode::Linear,
+        };
+        let mipmap_filter = match config.mipmap {
+            naga_agal::Mipmap::Disable | naga_agal::Mipmap::Nearest => {
+                wgpu::MipmapFilterMode::Nearest
+            }
+            naga_agal::Mipmap::Linear => wgpu::MipmapFilterMode::Linear,
+        };
+        device.create_sampler(&wgpu::SamplerDescriptor {
+            label: None,
+            address_mode_u,
+            address_mode_v,
+            address_mode_w: wgpu::AddressMode::Repeat,
+            mag_filter: filter,
+            min_filter: filter,
+            mipmap_filter,
+            lod_min_clamp: 0.0,
+            lod_max_clamp: if config.mipmap == naga_agal::Mipmap::Disable {
+                0.0
+            } else {
+                100.0
+            },
+            compare: None,
+            anisotropy_clamp: 1,
+            border_color: None,
+        })
     }
 }

@@ -1,7 +1,8 @@
 use naga_agal::AgalError;
 use ruffle_render::backend::{
     Context3D, Context3DBlendFactor, Context3DCommand, Context3DProfile, Context3DTextureFormat,
-    Context3DVertexBufferFormat, IndexBuffer, ProgramType, ShaderModule, VertexBuffer,
+    Context3DVertexBufferFormat, IndexBuffer, ProgramType, ShaderModule,
+    Texture as Context3DTexture, VertexBuffer,
 };
 use ruffle_render::bitmap::BitmapHandle;
 use ruffle_render::error::Error;
@@ -52,6 +53,7 @@ pub struct WgpuContext3D {
     current_texture_size: Option<Extent3d>,
     current_depth_texture_view: Option<wgpu::TextureView>,
     current_texture_resolve_view: Option<wgpu::TextureView>,
+    current_render_texture: Option<Rc<dyn Context3DTexture>>,
 
     back_buffer_sample_count: u32,
     back_buffer_size: Option<Extent3d>,
@@ -150,6 +152,7 @@ impl WgpuContext3D {
             current_texture_size: None,
             current_depth_texture_view: None,
             current_texture_resolve_view: None,
+            current_render_texture: None,
 
             back_buffer_sample_count: 1,
             back_buffer_size: None,
@@ -192,6 +195,7 @@ impl WgpuContext3D {
     // from ActionScript via Context3D.setRenderToBackBuffer(), or automatically
     // when calling Context3D.present()
     fn set_render_to_back_buffer(&mut self) {
+        self.current_render_texture = None;
         self.current_texture_size = self.back_buffer_size;
         self.current_texture_view = self.back_buffer_texture_view.clone();
         self.current_texture_resolve_view = self.back_buffer_resolve_texture_view.clone();
@@ -265,14 +269,7 @@ impl WgpuContext3D {
         }
         if let Some(rect) = &self.scissor_rectangle {
             let current_size = self.current_texture_size.unwrap();
-            if rect.x_min.to_pixels() < 0.0
-                || rect.y_min.to_pixels() < 0.0
-                || rect.x_max.to_pixels() as u32 > current_size.width
-                || rect.y_max.to_pixels() as u32 > current_size.height
-                || rect.x_min == rect.x_max
-                || rect.y_min == rect.y_max
-            {
-                // FIXME - throw an error when Context3D.enableErrorChecking is set
+            if !self.scissor_rectangle_is_valid() {
                 tracing::error!(
                     "Invalid scissor rectangle {:?} for texture size {:?}",
                     rect,
@@ -323,6 +320,43 @@ pub struct VertexBufferWrapper {
 #[derive(Debug)]
 pub struct TextureWrapper {
     texture: wgpu::Texture,
+    streaming_mip_level: Cell<u32>,
+    max_uploaded_mip_level: Cell<u32>,
+}
+
+impl TextureWrapper {
+    fn update_uploaded_mip_level(&self, mip_level: u32) -> bool {
+        let mut changed = false;
+        if mip_level < self.streaming_mip_level.get() {
+            self.streaming_mip_level.set(mip_level);
+            changed = true;
+        }
+        if mip_level > self.max_uploaded_mip_level.get() {
+            self.max_uploaded_mip_level.set(mip_level);
+            changed = true;
+        }
+        changed
+    }
+
+    fn create_view(&self, cube: bool) -> TextureView {
+        let base_mip_level = self.streaming_mip_level.get();
+        let max_uploaded = self.max_uploaded_mip_level.get();
+        // Only expose mip levels that have actually been uploaded. Otherwise
+        // sampling with a mip filter would read uninitialized levels and turn
+        // minified textures black.
+        let mip_level_count = (max_uploaded.saturating_sub(base_mip_level) + 1)
+            .min(self.texture.mip_level_count() - base_mip_level);
+        let mut view = TextureViewDescriptor {
+            base_mip_level,
+            mip_level_count: Some(mip_level_count),
+            ..Default::default()
+        };
+        if cube {
+            view.dimension = Some(wgpu::TextureViewDimension::Cube);
+            view.array_layer_count = Some(6);
+        }
+        self.texture.create_view(&view)
+    }
 }
 
 impl IndexBuffer for IndexBufferWrapper {}
@@ -350,6 +384,55 @@ pub struct VertexAttributeInfo {
 impl Context3D for WgpuContext3D {
     fn profile(&self) -> Context3DProfile {
         self.profile
+    }
+    fn driver_info(&self) -> String {
+        let adapter = self.descriptors.adapter.get_info();
+        format!("WGPU ({:?}: {})", adapter.backend, adapter.name)
+    }
+    fn max_back_buffer_width(&self) -> u32 {
+        self.descriptors.limits.max_texture_dimension_2d
+    }
+    fn max_back_buffer_height(&self) -> u32 {
+        self.descriptors.limits.max_texture_dimension_2d
+    }
+    fn scissor_rectangle_is_valid(&self) -> bool {
+        let Some(rect) = &self.scissor_rectangle else {
+            return true;
+        };
+        let Some(current_size) = self.current_texture_size else {
+            return false;
+        };
+
+        rect.x_min.to_pixels() >= 0.0
+            && rect.y_min.to_pixels() >= 0.0
+            && (rect.x_max.to_pixels() as u32) <= current_size.width
+            && (rect.y_max.to_pixels() as u32) <= current_size.height
+            && rect.x_min != rect.x_max
+            && rect.y_min != rect.y_max
+    }
+    fn missing_vertex_attribute_data(&mut self) -> bool {
+        if !self.current_pipeline.has_shaders()
+            || self.current_pipeline.has_unbound_required_textures()
+        {
+            return false;
+        }
+
+        match self
+            .current_pipeline
+            .rebuild_pipeline(&self.descriptors, &self.vertex_attributes)
+        {
+            Ok(Some((pipeline, bind_group))) => {
+                self.compiled_pipeline = Some(pipeline);
+                self.bind_group = Some(bind_group);
+                false
+            }
+            Ok(None) => false,
+            Err(naga_agal::Error::MissingVertexAttributeData) => true,
+            Err(error) => {
+                tracing::error!("Failed to compile AGAL shaders during validation: {error:?}");
+                false
+            }
+        }
     }
     fn bitmap_handle(&self) -> BitmapHandle {
         self.front_buffer_raw_texture_handle.clone()
@@ -406,12 +489,55 @@ impl Context3D for WgpuContext3D {
         })
     }
 
-    fn disposed_index_buffer_handle(&self) -> Rc<dyn IndexBuffer> {
-        todo!()
+    fn disposed_index_buffer_handle(&self) -> Box<dyn IndexBuffer> {
+        let buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
+            label: Some("Disposed Context3D index buffer"),
+            size: 4,
+            usage: BufferUsages::INDEX | BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        Box::new(IndexBufferWrapper {
+            buffer,
+            data: vec![0; 4],
+        })
     }
 
     fn disposed_vertex_buffer_handle(&self) -> Rc<dyn VertexBuffer> {
-        todo!()
+        let buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
+            label: Some("Disposed Context3D vertex buffer"),
+            size: 16,
+            usage: BufferUsages::VERTEX | BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        Rc::new(VertexBufferWrapper {
+            buffer,
+            data_32_per_vertex: 4,
+        })
+    }
+
+    fn disposed_texture_handle(&self) -> Rc<dyn Context3DTexture> {
+        let format = TextureFormat::Rgba8Unorm;
+        let texture = self.descriptors.device.create_texture(&TextureDescriptor {
+            label: Some("Disposed Context3D texture"),
+            size: Extent3d {
+                width: 1,
+                height: 1,
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: TextureDimension::D2,
+            format,
+            view_formats: &[format],
+            usage: TextureUsages::TEXTURE_BINDING
+                | TextureUsages::COPY_DST
+                | TextureUsages::RENDER_ATTACHMENT,
+        });
+        Rc::new(TextureWrapper {
+            texture,
+            streaming_mip_level: Cell::new(0),
+            max_uploaded_mip_level: Cell::new(0),
+        })
     }
 
     fn create_texture(
@@ -424,6 +550,10 @@ impl Context3D for WgpuContext3D {
     ) -> Result<Rc<dyn ruffle_render::backend::Texture>, Error> {
         let format = convert_texture_format(format);
 
+        if width == 0 || height == 0 {
+            return Err(Error::Unimplemented("zero-sized Context3D texture".into()));
+        }
+
         // Wgpu doesn't support using this as a render attachment. Hopefully no swfs try
         // to use it as one.
         let render_attachment = if matches!(format, TextureFormat::Bc3RgbaUnorm) {
@@ -432,9 +562,10 @@ impl Context3D for WgpuContext3D {
             TextureUsages::RENDER_ATTACHMENT
         };
 
-        if streaming_levels != 0 {
+        let max_streaming_level = u32::BITS - width.min(height).leading_zeros() - 1;
+        if streaming_levels > max_streaming_level {
             return Err(Error::Unimplemented(
-                format!("streamingLevels={streaming_levels}").into(),
+                format!("invalid streamingLevels={streaming_levels}").into(),
             ));
         }
 
@@ -445,14 +576,18 @@ impl Context3D for WgpuContext3D {
                 height,
                 depth_or_array_layers: 1,
             },
-            mip_level_count: 1,
+            mip_level_count: u32::BITS - width.max(height).leading_zeros(),
             sample_count: 1,
             dimension: TextureDimension::D2,
             format,
             view_formats: &[format],
             usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST | render_attachment,
         });
-        Ok(Rc::new(TextureWrapper { texture }))
+        Ok(Rc::new(TextureWrapper {
+            texture,
+            streaming_mip_level: Cell::new(streaming_levels),
+            max_uploaded_mip_level: Cell::new(0),
+        }))
     }
 
     fn create_cube_texture(
@@ -464,11 +599,17 @@ impl Context3D for WgpuContext3D {
     ) -> Result<Rc<dyn ruffle_render::backend::Texture>, Error> {
         let format = convert_texture_format(format);
 
-        if streaming_levels != 0 {
-            tracing::warn!(
-                "createCubeTexture: streaming_levels={} is not yet implemented",
-                streaming_levels,
-            );
+        if size == 0 {
+            return Err(Error::Unimplemented(
+                "zero-sized Context3D cube texture".into(),
+            ));
+        }
+
+        let max_streaming_level = u32::BITS - size.leading_zeros() - 1;
+        if streaming_levels > max_streaming_level {
+            return Err(Error::Unimplemented(
+                format!("invalid streamingLevels={streaming_levels}").into(),
+            ));
         }
 
         let texture = self.descriptors.device.create_texture(&TextureDescriptor {
@@ -478,7 +619,7 @@ impl Context3D for WgpuContext3D {
                 height: size,
                 depth_or_array_layers: 6,
             },
-            mip_level_count: 1,
+            mip_level_count: u32::BITS - size.leading_zeros(),
             sample_count: 1,
             dimension: TextureDimension::D2,
             format,
@@ -490,7 +631,11 @@ impl Context3D for WgpuContext3D {
                 | TextureUsages::COPY_DST
                 | TextureUsages::RENDER_ATTACHMENT,
         });
-        Ok(Rc::new(TextureWrapper { texture }))
+        Ok(Rc::new(TextureWrapper {
+            texture,
+            streaming_mip_level: Cell::new(streaming_levels),
+            max_uploaded_mip_level: Cell::new(0),
+        }))
     }
 
     fn upload_shaders(
@@ -538,6 +683,7 @@ impl Context3D for WgpuContext3D {
                 wants_best_resolution: _,
                 wants_best_resolution_on_browser_zoom: _,
             } => {
+                self.current_render_texture = None;
                 let format = wgpu::TextureFormat::Rgba8Unorm;
 
                 let mut sample_count = anti_alias;
@@ -776,6 +922,8 @@ impl Context3D for WgpuContext3D {
                 anti_alias,
                 surface_selector,
             } => {
+                let texture_wrapper =
+                    <dyn Any>::downcast_ref::<TextureWrapper>(texture.as_ref()).unwrap();
                 let mut sample_count = anti_alias;
                 if sample_count == 0 {
                     sample_count = 1;
@@ -787,16 +935,20 @@ impl Context3D for WgpuContext3D {
                             self.descriptors.adapter.get_info().backend,
                             wgpu::Backend::Gl
                         )
+                        && (texture_wrapper.texture.dimension() != wgpu::TextureDimension::D2
+                            || texture_wrapper.texture.depth_or_array_layers() != 1)
                     {
                         tracing::warn!(
-                            "Context.setRenderToTexture with antiAlias > 1 is not yet supported on WebGL"
+                            "Context.setRenderToTexture with antiAlias > 1 is only supported for single-layer 2D textures on WebGL"
                         );
                         sample_count = 1;
                     }
                 }
-
-                let texture_wrapper =
-                    <dyn Any>::downcast_ref::<TextureWrapper>(texture.as_ref()).unwrap();
+                sample_count = supported_sample_count(
+                    &self.descriptors.adapter,
+                    sample_count,
+                    texture_wrapper.texture.format(),
+                );
                 self.current_texture_size = Some(Extent3d {
                     width: texture_wrapper.texture.width(),
                     height: texture_wrapper.texture.height(),
@@ -806,6 +958,7 @@ impl Context3D for WgpuContext3D {
                 let view_desc = TextureViewDescriptor {
                     base_array_layer: surface_selector,
                     array_layer_count: Some(1),
+                    mip_level_count: Some(1),
                     dimension: Some(wgpu::TextureViewDimension::D2),
                     ..Default::default()
                 };
@@ -830,9 +983,9 @@ impl Context3D for WgpuContext3D {
                                 dimension: texture_wrapper.texture.dimension(),
                                 format: texture_wrapper.texture.format(),
                                 view_formats: &[texture_wrapper.texture.format()],
-                                usage: wgpu::TextureUsages::RENDER_ATTACHMENT
-                                    | wgpu::TextureUsages::COPY_SRC
-                                    | wgpu::TextureUsages::TEXTURE_BINDING,
+                                // The MSAA texture is only a render attachment.
+                                // The resolve target is the sampled texture below.
+                                usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
                             });
 
                     self.current_texture_resolve_view =
@@ -857,6 +1010,7 @@ impl Context3D for WgpuContext3D {
                 self.current_pipeline
                     .update_has_depth_texture(enable_depth_and_stencil);
                 self.current_pipeline.remove_texture(&texture);
+                self.current_render_texture = Some(texture.clone());
                 self.current_pipeline.update_sample_count(sample_count);
                 self.current_pipeline
                     .update_target_format(texture_wrapper.texture.format());
@@ -888,7 +1042,6 @@ impl Context3D for WgpuContext3D {
                             Ok(new_pipeline) => (true, new_pipeline),
                             // Flash skips the draw when the vertex shader reads
                             // an attribute that has no vertex buffer bound.
-                            // TODO throw Error #3611 when Context3D.enableErrorChecking is set
                             Err(naga_agal::Error::MissingVertexAttributeData) => (false, None),
                             Err(e) => {
                                 tracing::error!("Failed to compile AGAL shaders: {e:?}");
@@ -968,6 +1121,21 @@ impl Context3D for WgpuContext3D {
                 self.current_pipeline
                     .update_vertex_buffer_at(index as usize);
             }
+            Context3DCommand::DisposeVertexBuffer { buffer } => {
+                let buffer_ptr = Rc::as_ptr(&buffer) as *const ();
+                let mut changed = false;
+                for attribute in &mut self.vertex_attributes {
+                    if attribute.as_ref().is_some_and(|attribute| {
+                        Rc::as_ptr(&attribute.buffer) as *const () == buffer_ptr
+                    }) {
+                        *attribute = None;
+                        changed = true;
+                    }
+                }
+                if changed {
+                    self.current_pipeline.update_vertex_buffer_at(0);
+                }
+            }
 
             Context3DCommand::SetShaders { module } => {
                 let shaders = module.map(|shader| Rc::<dyn Any>::downcast(shader).unwrap());
@@ -1013,6 +1181,7 @@ impl Context3D for WgpuContext3D {
                 source_height,
                 dest,
                 layer,
+                mip_level,
             } => {
                 let dest = Rc::<dyn Any>::downcast::<TextureWrapper>(dest).unwrap();
 
@@ -1022,78 +1191,121 @@ impl Context3D for WgpuContext3D {
                 // BitmapData's gpu texture might be modified before we actually submit
                 // `buffer_command_encoder` to the device.
                 let dest_format = dest.texture.format();
-                let src_bytes_per_row = dest_format.block_copy_size(None).unwrap()
-                    * (source_width / dest_format.block_dimensions().0);
+                let (block_width, block_height) = dest_format.block_dimensions();
+                // Compressed copies use the physical mip size, rounded up to whole
+                // blocks. In particular, a 2x2 DXT5 mip still occupies one 4x4 block.
+                let copy_width = source_width.div_ceil(block_width) * block_width;
+                let copy_height = source_height.div_ceil(block_height) * block_height;
+                let blocks_wide = copy_width / block_width;
+                let rows_per_image = copy_height / block_height;
+                let src_bytes_per_row = dest_format.block_copy_size(None).unwrap() * blocks_wide;
 
-                let rows_per_image = source_height / dest_format.block_dimensions().1;
-
-                // Wgpu requires us to pad the image rows to a multiple of COPY_BYTES_PER_ROW_ALIGNMENT
-                let dest_bytes_per_row =
-                    if matches!(dest.texture.format(), wgpu::TextureFormat::Rgba8Unorm) {
-                        (source_width * 4).next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT)
-                    } else {
-                        src_bytes_per_row
-                    };
-                let dest_size = dest_bytes_per_row as u64 * rows_per_image as u64;
-                assert!(
-                    dest_bytes_per_row >= src_bytes_per_row && dest_size >= source.len() as u64
-                );
-
-                let texture_buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
-                    label: None,
-                    size: dest_size,
-                    usage: BufferUsages::COPY_SRC,
-                    mapped_at_creation: true,
-                });
-
-                let mut texture_buffer_view = texture_buffer
-                    .slice(..)
-                    .get_mapped_range_mut()
-                    .expect("Texture buffer must be mappable");
-                if dest_bytes_per_row == src_bytes_per_row {
-                    // No padding, we can copy everything in one go.
-                    texture_buffer_view.copy_from_slice(source);
-                } else {
-                    // Copy row by row.
-                    for (row, src) in source.chunks_exact(src_bytes_per_row as usize).enumerate() {
-                        let row_start = row * dest_bytes_per_row as usize;
-                        let (mut dest, mut padding) = texture_buffer_view
-                            .slice(row_start..row_start + dest_bytes_per_row as usize)
-                            .split_at(src_bytes_per_row as usize);
-                        dest.copy_from_slice(src);
-                        padding.fill(0);
-                    }
-                }
-                drop(texture_buffer_view);
-                texture_buffer.unmap();
-
-                self.buffer_command_encoder.copy_buffer_to_texture(
-                    wgpu::TexelCopyBufferInfo {
-                        buffer: &texture_buffer,
-                        // The copy source uses the padded image data, with larger rows
-                        layout: wgpu::TexelCopyBufferLayout {
+                let is_webgl_compressed = cfg!(target_family = "wasm")
+                    && dest_format.is_compressed()
+                    && self.descriptors.backend == wgpu::Backend::Gl;
+                if is_webgl_compressed {
+                    // WebGL requires the exact compressed byte count and does not
+                    // support row padding in compressed uploads. Queue::write_texture
+                    // accepts an unpadded layout and stages it using the GL backend's
+                    // actual alignment instead of COPY_BYTES_PER_ROW_ALIGNMENT.
+                    self.descriptors.queue.write_texture(
+                        wgpu::TexelCopyTextureInfo {
+                            texture: &dest.texture,
+                            mip_level,
+                            origin: wgpu::Origin3d {
+                                x: 0,
+                                y: 0,
+                                z: layer,
+                            },
+                            aspect: wgpu::TextureAspect::All,
+                        },
+                        source,
+                        wgpu::TexelCopyBufferLayout {
                             offset: 0,
-                            bytes_per_row: Some(dest_bytes_per_row),
+                            bytes_per_row: Some(src_bytes_per_row),
                             rows_per_image: Some(rows_per_image),
                         },
-                    },
-                    wgpu::TexelCopyTextureInfo {
-                        texture: &dest.texture,
-                        mip_level: 0,
-                        origin: wgpu::Origin3d {
-                            x: 0,
-                            y: 0,
-                            z: layer,
+                        wgpu::Extent3d {
+                            width: copy_width,
+                            height: copy_height,
+                            depth_or_array_layers: 1,
                         },
-                        aspect: wgpu::TextureAspect::All,
-                    },
-                    // The copy size uses the original image, with the original row size
-                    wgpu::Extent3d {
-                        width: source_width,
-                        height: source_height,
-                        depth_or_array_layers: 1,
-                    },
-                );
+                    );
+                } else {
+                    // Wgpu requires us to pad the image rows to a multiple of
+                    // COPY_BYTES_PER_ROW_ALIGNMENT on the other backends.
+                    let dest_bytes_per_row =
+                        src_bytes_per_row.next_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT);
+                    let dest_size = dest_bytes_per_row as u64 * rows_per_image as u64;
+                    assert!(
+                        dest_bytes_per_row >= src_bytes_per_row && dest_size >= source.len() as u64
+                    );
+
+                    let texture_buffer = self.descriptors.device.create_buffer(&BufferDescriptor {
+                        label: None,
+                        size: dest_size,
+                        usage: BufferUsages::COPY_SRC | BufferUsages::COPY_DST,
+                        mapped_at_creation: false,
+                    });
+
+                    // Chrome/Dawn fails `createBuffer` with `mappedAtCreation == true`
+                    // even for small buffers, so upload through `writeBuffer` instead
+                    // of mapping the buffer. `dest_bytes_per_row` is a multiple of
+                    // COPY_BYTES_PER_ROW_ALIGNMENT (256), hence `dest_size` satisfies
+                    // writeBuffer's 4-byte alignment requirement.
+                    let mut padded_source = vec![0; dest_size as usize];
+                    if dest_bytes_per_row == src_bytes_per_row {
+                        // No padding, we can copy everything in one go.
+                        padded_source[..source.len()].copy_from_slice(source);
+                    } else {
+                        // Copy row by row.
+                        for (row, src) in
+                            source.chunks_exact(src_bytes_per_row as usize).enumerate()
+                        {
+                            let row_start = row * dest_bytes_per_row as usize;
+                            padded_source[row_start..row_start + src_bytes_per_row as usize]
+                                .copy_from_slice(src);
+                        }
+                    }
+                    self.descriptors
+                        .queue
+                        .write_buffer(&texture_buffer, 0, &padded_source);
+
+                    self.buffer_command_encoder.copy_buffer_to_texture(
+                        wgpu::TexelCopyBufferInfo {
+                            buffer: &texture_buffer,
+                            // The copy source uses the padded image data, with larger rows
+                            layout: wgpu::TexelCopyBufferLayout {
+                                offset: 0,
+                                bytes_per_row: Some(dest_bytes_per_row),
+                                rows_per_image: Some(rows_per_image),
+                            },
+                        },
+                        wgpu::TexelCopyTextureInfo {
+                            texture: &dest.texture,
+                            mip_level,
+                            origin: wgpu::Origin3d {
+                                x: 0,
+                                y: 0,
+                                z: layer,
+                            },
+                            aspect: wgpu::TextureAspect::All,
+                        },
+                        // The copy size uses the physical image extent.
+                        wgpu::Extent3d {
+                            width: copy_width,
+                            height: copy_height,
+                            depth_or_array_layers: 1,
+                        },
+                    );
+                }
+
+                if dest.update_uploaded_mip_level(mip_level) {
+                    let texture_id: Rc<dyn Context3DTexture> = dest.clone();
+                    self.current_pipeline
+                        .update_texture_views(&texture_id, |cube| dest.create_view(cube));
+                    self.bind_group = None;
+                }
             }
             Context3DCommand::SetTextureAt {
                 sampler,
@@ -1104,14 +1316,8 @@ impl Context3D for WgpuContext3D {
                     let texture_wrapper =
                         <dyn Any>::downcast_ref::<TextureWrapper>(texture.as_ref()).unwrap();
 
-                    let mut view: wgpu::TextureViewDescriptor = Default::default();
-                    if cube {
-                        view.dimension = Some(wgpu::TextureViewDimension::Cube);
-                        view.array_layer_count = Some(6);
-                    }
-
                     Some(BoundTextureData {
-                        view: texture_wrapper.texture.create_view(&view),
+                        view: texture_wrapper.create_view(cube),
                         id: texture,
                         cube,
                     })
@@ -1121,6 +1327,17 @@ impl Context3D for WgpuContext3D {
 
                 self.current_pipeline
                     .update_texture_at(sampler as usize, bound_texture);
+            }
+            Context3DCommand::DisposeTexture { texture } => {
+                self.current_pipeline.remove_texture(&texture);
+                self.bind_group = None;
+                if self
+                    .current_render_texture
+                    .as_ref()
+                    .is_some_and(|render_texture| Rc::ptr_eq(render_texture, &texture))
+                {
+                    self.set_render_to_back_buffer();
+                }
             }
             Context3DCommand::SetColorMask {
                 red,
@@ -1209,9 +1426,14 @@ impl Context3D for WgpuContext3D {
                 sampler,
                 wrap,
                 filter,
+                mip_filter,
             } => {
-                self.current_pipeline
-                    .update_sampler_state_at(sampler as usize, wrap, filter);
+                self.current_pipeline.update_sampler_state_at(
+                    sampler as usize,
+                    wrap,
+                    filter,
+                    mip_filter,
+                );
             }
             Context3DCommand::SetScissorRectangle { rect } => {
                 self.scissor_rectangle = rect;
@@ -1243,6 +1465,87 @@ impl Context3D for WgpuContext3D {
                 );
             }
         }
+    }
+
+    fn copy_bitmap_handle_to_texture(
+        &mut self,
+        source: BitmapHandle,
+        source_width: u32,
+        source_height: u32,
+        dest: Rc<dyn Context3DTexture>,
+        layer: u32,
+        mip_level: u32,
+    ) -> bool {
+        let source = crate::as_texture(&source);
+        let Ok(dest) = Rc::<dyn Any>::downcast::<TextureWrapper>(dest) else {
+            return false;
+        };
+        if source.texture.format() != dest.texture.format() || dest.texture.format().is_compressed()
+        {
+            return false;
+        }
+        self.buffer_command_encoder.copy_texture_to_texture(
+            wgpu::TexelCopyTextureInfo {
+                texture: &source.texture,
+                mip_level: 0,
+                origin: wgpu::Origin3d::ZERO,
+                aspect: wgpu::TextureAspect::All,
+            },
+            wgpu::TexelCopyTextureInfo {
+                texture: &dest.texture,
+                mip_level,
+                origin: wgpu::Origin3d {
+                    x: 0,
+                    y: 0,
+                    z: layer,
+                },
+                aspect: wgpu::TextureAspect::All,
+            },
+            Extent3d {
+                width: source_width,
+                height: source_height,
+                depth_or_array_layers: 1,
+            },
+        );
+        if dest.update_uploaded_mip_level(mip_level) {
+            let texture_id: Rc<dyn Context3DTexture> = dest.clone();
+            self.current_pipeline
+                .update_texture_views(&texture_id, |cube| dest.create_view(cube));
+            self.bind_group = None;
+        }
+        true
+    }
+
+    fn flush(&mut self) {
+        // DrawTriangles submits its commands immediately, but a clear is
+        // deferred until the next render pass. Flush both the buffer uploads
+        // and that pending clear before another operation reads the target.
+        self.buffer_staging_belt.finish();
+        let new_encoder =
+            self.descriptors
+                .device
+                .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                    label: create_debug_label!("Buffer command encoder").as_deref(),
+                });
+        let finished_buffer_command_encoder =
+            std::mem::replace(&mut self.buffer_command_encoder, new_encoder);
+
+        let mut render_command_encoder =
+            self.descriptors
+                .device
+                .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                    label: create_debug_label!("Render command encoder").as_deref(),
+                });
+        if self.clear_color.is_some() && self.current_texture_view.is_some() {
+            let render_pass = self.make_render_pass(&mut render_command_encoder);
+            drop(render_pass);
+        }
+
+        self.descriptors.queue.submit([
+            finished_buffer_command_encoder.finish(),
+            render_command_encoder.finish(),
+        ]);
+        self.buffer_staging_belt.recall();
     }
 
     #[instrument(level = "debug", skip_all)]

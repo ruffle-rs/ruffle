@@ -2,13 +2,13 @@ use crate::buffer_builder::BufferBuilder;
 use crate::filters::{FilterVertex, Filters};
 use crate::layouts::BindLayouts;
 use crate::shaders::Shaders;
+use crate::utils::create_buffer_with_data;
 use crate::{BitmapSamplers, Pipelines, PosColorVertex, PosUvVertex, PosVertex};
 use fnv::FnvHashMap;
 use std::fmt::Debug;
 use std::ops::Range;
 use std::sync::{Arc, Mutex};
 use wgpu::Backend;
-use wgpu::util::DeviceExt;
 
 pub struct Descriptors {
     pub wgpu_instance: wgpu::Instance,
@@ -43,7 +43,7 @@ impl Descriptors {
         let bind_layouts = BindLayouts::new(&device);
         let bitmap_samplers = BitmapSamplers::new(&device);
         let shaders = Shaders::new(&device);
-        let quad = Quad::new(&device);
+        let quad = Quad::new(&device, &queue);
         let filters = Filters::new(&device);
         let backend = adapter.get_info().backend;
 
@@ -162,7 +162,7 @@ pub struct Quad {
 }
 
 impl Quad {
-    pub fn new(device: &wgpu::Device) -> Self {
+    pub fn new(device: &wgpu::Device, queue: &wgpu::Queue) -> Self {
         let mut vertex_buffer = BufferBuilder::new(&device.limits(), 0);
         let vertices_pos = vertex_buffer
             .add(&[
@@ -243,15 +243,18 @@ impl Quad {
 
         let vbo = vertex_buffer.finish(
             device,
+            queue,
             Some("Quad vertices".to_string()),
             wgpu::BufferUsages::VERTEX,
         );
 
-        let index_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("Quad indices"),
-            contents: bytemuck::cast_slice(&[0, 1, 2, 0, 2, 3, 0, 1, 2, 3, 0]),
-            usage: wgpu::BufferUsages::INDEX,
-        });
+        let index_buffer = create_buffer_with_data(
+            device,
+            queue,
+            bytemuck::cast_slice(&[0, 1, 2, 0, 2, 3, 0, 1, 2, 3, 0]),
+            wgpu::BufferUsages::INDEX,
+            Some("Quad indices".to_string()),
+        );
         let indices_quad = 0..6;
         let indices_line = 0..2;
         let indices_line_rect = 6..11;

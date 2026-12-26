@@ -113,7 +113,20 @@ impl NagaBuilder<'_> {
     pub fn build_output_expr(&mut self, return_ty: Handle<Type>) -> Handle<Expression> {
         // Load the 'main' output (a position or color) from our temporary location.
         let dest_load = self.evaluate_expr(Expression::Load { pointer: self.dest });
+        let dest_load = if self.convert_vertex_z
+            && matches!(self.shader_config.shader_type, ShaderType::Vertex)
+        {
+            self.convert_vertex_position_to_webgpu(dest_load)
+        } else {
+            dest_load
+        };
         let mut components = vec![Some(dest_load)];
+
+        if let Some(depth_pointer) = self.fragment_depth_dest {
+            components.push(Some(self.evaluate_expr(Expression::Load {
+                pointer: depth_pointer,
+            })));
+        }
 
         // If the vertex shader wrote to any varying registers, we need to
         // return them as well.

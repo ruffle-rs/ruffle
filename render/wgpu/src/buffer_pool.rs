@@ -74,6 +74,7 @@ impl TexturePool {
             .or_insert_with(|| {
                 Arc::new(Globals::new(
                     &descriptors.device,
+                    &descriptors.queue,
                     &descriptors.bind_layouts.globals,
                     viewport_width,
                     viewport_height,

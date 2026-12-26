@@ -1,0 +1,13 @@
+num_ticks = 8
+
+[subtests.renderer]
+output_path = "output.txt"
+
+[subtests.renderer.player_options]
+with_renderer = { optional = false, quality = "low" }
+
+[subtests.renderer.required_features]
+jpegxr = true
+
+[subtests.no_renderer]
+output_path = "output.error.txt"

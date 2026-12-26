@@ -25,6 +25,17 @@ pub enum VertexAttributeFormat {
 #[derive(Debug)]
 pub enum AgalError {
     EmptyProgram,
+    DepthOutputIndexOutOfBounds {
+        token: usize,
+        shader_type: ShaderType,
+    },
+    DepthOutputOnlyFragment {
+        shader_type: ShaderType,
+    },
+    DepthOutputInvalidWriteMask {
+        token: usize,
+        shader_type: ShaderType,
+    },
     FragmentRegisterAsSource {
         operand: u8,
         token: usize,
@@ -39,6 +50,10 @@ pub enum AgalError {
         operand: u8,
         token: usize,
         shader_type: ShaderType,
+    },
+    InvalidTokenField {
+        field: &'static str,
+        value: u64,
     },
     InvalidHeader,
     InvalidOpcode {
@@ -68,10 +83,6 @@ pub enum AgalError {
         shader_type: ShaderType,
     },
     WriteConstantRegister {
-        token: usize,
-        shader_type: ShaderType,
-    },
-    WriteFragmentRegister {
         token: usize,
         shader_type: ShaderType,
     },
@@ -174,6 +185,16 @@ pub fn agal_to_naga(
     vertex_attributes: &[Option<VertexAttributeFormat>; MAX_VERTEX_ATTRIBUTES],
 ) -> Result<Module, Error> {
     NagaBuilder::build_module(parsed, vertex_attributes)
+}
+
+/// Compiles a shader with Flash clip-space Z converted to WebGPU clip space.
+/// This is intended for the wgpu renderer; the WebGL renderer keeps the
+/// original Flash coordinate space.
+pub fn agal_to_naga_with_webgpu_clip_space(
+    parsed: &ParsedBytecode,
+    vertex_attributes: &[Option<VertexAttributeFormat>; MAX_VERTEX_ATTRIBUTES],
+) -> Result<Module, Error> {
+    NagaBuilder::build_module_with_options(parsed, vertex_attributes, true)
 }
 
 pub fn extract_sampler_configs(

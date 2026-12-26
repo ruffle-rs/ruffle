@@ -10,8 +10,8 @@ use crate::target::{MaybeOwnedBuffer, TextureTarget};
 use crate::target::{RenderTargetFrame, TextureBufferInfo};
 use crate::utils::{BufferDimensions, run_copy_pipeline};
 use crate::{
-    Descriptors, Error, QueueSyncHandle, RenderTarget, SwapChainTarget, Texture, as_texture,
-    format_list, get_backend_names,
+    Descriptors, Error, QueueSyncHandle, RenderTarget, SwapChainTarget, Texture, TryCaptureResult,
+    as_texture, format_list, get_backend_names,
 };
 use image::imageops::FilterType;
 use ruffle_render::backend::{
@@ -330,16 +330,19 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
 
         let uniform_buffer = uniform_buffer.finish(
             &self.descriptors.device,
+            &self.descriptors.queue,
             create_debug_label!("Shape {} uniforms", shape_id),
             wgpu::BufferUsages::UNIFORM,
         );
         let vertex_buffer = vertex_buffer.finish(
             &self.descriptors.device,
+            &self.descriptors.queue,
             create_debug_label!("Shape {} vertices", shape_id),
             wgpu::BufferUsages::VERTEX,
         );
         let index_buffer = index_buffer.finish(
             &self.descriptors.device,
+            &self.descriptors.queue,
             create_debug_label!("Shape {} indices", shape_id),
             wgpu::BufferUsages::INDEX,
         );
@@ -842,6 +845,10 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
         Some(self.make_queue_sync_handle(target, None, handle, bounds))
     }
 
+    fn flush(&mut self) {
+        self.active_frame.submit_direct(&self.descriptors);
+    }
+
     fn is_filter_supported(&self, filter: &Filter) -> bool {
         matches!(
             filter,
@@ -1169,9 +1176,44 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
         handle: Box<dyn SyncHandle>,
         with_rgba: RgbaBufRead,
     ) -> Result<(), ruffle_render::error::Error> {
+        if self.descriptors.backend == wgpu::Backend::BrowserWebGpu {
+            let mut handle = Some(handle);
+            return match self.try_resolve_sync_handle(&mut handle, with_rgba) {
+                Ok(true) => Ok(()),
+                Ok(false) => Err(ruffle_render::error::Error::Unimplemented(
+                    "GPU readback is still pending on WebGPU".into(),
+                )),
+                Err(error) => Err(error),
+            };
+        }
+
         let handle = Box::<dyn Any>::downcast::<QueueSyncHandle>(handle).unwrap();
         handle.capture(with_rgba, &mut self.active_frame);
         Ok(())
+    }
+
+    fn try_resolve_sync_handle(
+        &mut self,
+        handle: &mut Option<Box<dyn SyncHandle>>,
+        with_rgba: RgbaBufRead,
+    ) -> Result<bool, ruffle_render::error::Error> {
+        if self.descriptors.backend != wgpu::Backend::BrowserWebGpu {
+            let handle = handle.take().expect("Sync handle must be present");
+            self.resolve_sync_handle(handle, with_rgba)?;
+            return Ok(true);
+        }
+
+        let queue_handle = Box::<dyn Any>::downcast::<QueueSyncHandle>(
+            handle.take().expect("Sync handle must be present"),
+        )
+        .unwrap();
+        match queue_handle.try_capture(with_rgba, &mut self.active_frame)? {
+            TryCaptureResult::Ready => Ok(true),
+            TryCaptureResult::Pending(queue_handle) => {
+                *handle = Some(Box::new(queue_handle));
+                Ok(false)
+            }
+        }
     }
 }
 

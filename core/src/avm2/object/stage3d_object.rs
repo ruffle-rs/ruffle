@@ -4,6 +4,8 @@ use crate::avm2::Avm2;
 use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::object::{Context3DObject, EventObject, TObject};
 use crate::context::UpdateContext;
+use crate::display_object::TDisplayObject;
+use crate::string::AvmString;
 use core::fmt;
 use gc_arena::barrier::unlock;
 use gc_arena::lock::Lock;
@@ -36,6 +38,7 @@ impl<'gc> Stage3DObject<'gc> {
             Stage3DObjectData {
                 base: ScriptObjectData::new(class),
                 context3d_status: Lock::new(Context3DStatus::None),
+                avm1_object: Lock::new(None),
                 visible: Cell::new(true),
                 x: Cell::new(0.0),
                 y: Cell::new(0.0),
@@ -64,7 +67,20 @@ impl<'gc> Stage3DObject<'gc> {
                 Ok(context3d) => context3d,
                 Err(err) => {
                     tracing::error!("Failed to create Context3d: {}", err);
-                    // TODO the docs say FP dispatches an "error" event here
+                    self.set_status(context.gc(), Context3DStatus::None);
+                    if !context.stage.movie().is_action_script_3()
+                        && let Some(avm1_stage3d) = self.avm1_object()
+                        && let Some(root_clip) = context.stage.root_clip()
+                    {
+                        let error_text = AvmString::new_utf8(context.gc(), err.to_string());
+                        crate::avm1::Avm1::run_stack_frame_for_method(
+                            root_clip,
+                            avm1_stage3d,
+                            AvmString::new_utf8(context.gc(), "_dispatchContext3DError"),
+                            &[error_text.into()],
+                            context,
+                        );
+                    }
                     return;
                 }
             };
@@ -72,10 +88,36 @@ impl<'gc> Stage3DObject<'gc> {
             let context3d_obj = Context3DObject::from_context(context, context3d, self);
             self.set_status(context.gc(), Context3DStatus::Ready(context3d_obj));
 
-            let event = EventObject::bare_default_event(context, "context3DCreate");
-
-            Avm2::dispatch_event(context, event, self.into());
+            if context.stage.movie().is_action_script_3() {
+                let event = EventObject::bare_default_event(context, "context3DCreate");
+                Avm2::dispatch_event(context, event, self.into());
+            } else if let Some(avm1_stage3d) = self.avm1_object()
+                && let Some(root_clip) = context.stage.root_clip()
+            {
+                crate::avm1::Avm1::run_stack_frame_for_method(
+                    root_clip,
+                    avm1_stage3d,
+                    AvmString::new_utf8(context.gc(), "_dispatchContext3DCreate"),
+                    &[],
+                    context,
+                );
+                crate::avm1::Avm1::run_stack_frame_for_method(
+                    root_clip,
+                    avm1_stage3d,
+                    AvmString::new_utf8(context.gc(), "onContext3DCreate"),
+                    &[],
+                    context,
+                );
+            }
         }
+    }
+
+    pub fn avm1_object(self) -> Option<crate::avm1::Object<'gc>> {
+        self.0.avm1_object.get()
+    }
+
+    pub fn set_avm1_object(self, mc: &Mutation<'gc>, object: crate::avm1::Object<'gc>) {
+        unlock!(Gc::write(mc, self.0), Stage3DObjectData, avm1_object).set(Some(object));
     }
 
     fn set_status(self, mc: &Mutation<'gc>, status: Context3DStatus<'gc>) {
@@ -116,6 +158,8 @@ pub struct Stage3DObjectData<'gc> {
 
     /// The state context3D object associated with this Stage3D object.
     context3d_status: Lock<Context3DStatus<'gc>>,
+
+    avm1_object: Lock<Option<crate::avm1::Object<'gc>>>,
 
     visible: Cell<bool>,
 

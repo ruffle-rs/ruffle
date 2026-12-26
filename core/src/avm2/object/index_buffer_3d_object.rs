@@ -33,6 +33,7 @@ impl<'gc> IndexBuffer3DObject<'gc> {
                 context3d,
                 handle: RefCell::new(handle),
                 count: Cell::new(0),
+                disposed: Cell::new(false),
             },
         ))
         .into()
@@ -53,6 +54,22 @@ impl<'gc> IndexBuffer3DObject<'gc> {
     pub fn context3d(self) -> Context3DObject<'gc> {
         self.0.context3d
     }
+
+    pub fn is_disposed(self) -> bool {
+        self.0.disposed.get() || self.context3d().is_disposed()
+    }
+
+    pub fn dispose(self) {
+        if self.is_disposed() {
+            return;
+        }
+        let disposed_handle = self
+            .context3d()
+            .with_context_3d(|ctx| ctx.disposed_index_buffer_handle());
+        *self.0.handle.borrow_mut() = disposed_handle;
+        self.0.count.set(0);
+        self.0.disposed.set(true);
+    }
 }
 
 #[derive(Collect, HasPrefixField)]
@@ -67,6 +84,8 @@ pub struct IndexBuffer3DObjectData<'gc> {
     count: Cell<usize>,
 
     context3d: Context3DObject<'gc>,
+
+    disposed: Cell<bool>,
 }
 
 impl<'gc> TObject<'gc> for IndexBuffer3DObject<'gc> {

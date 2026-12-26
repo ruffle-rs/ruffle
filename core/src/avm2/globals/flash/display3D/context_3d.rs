@@ -239,7 +239,9 @@ pub fn draw_to_bitmap_data<'gc>(
             .unwrap();
 
         // Before the back buffer is configured, Flash silently does nothing.
-        let Some(source_handle) = context.with_context_3d(|ctx| ctx.back_buffer_handle()) else {
+        let Some((source_width, source_height)) =
+            context.with_context_3d(|ctx| ctx.back_buffer_size())
+        else {
             return Ok(Value::Undefined);
         };
 
@@ -250,13 +252,18 @@ pub fn draw_to_bitmap_data<'gc>(
             return Err(make_error_3692(activation));
         }
 
+        // A clear may still be waiting for its render pass. Submit it before
+        // capturing the back buffer, then keep the offscreen copy ordered
+        // before any subsequent Stage3D submission.
+        context.with_context_3d(|ctx| ctx.flush());
+        let Some(source_handle) = context.with_context_3d(|ctx| ctx.back_buffer_handle()) else {
+            return Ok(Value::Undefined);
+        };
+
         // Read the current back buffer (the content rendered since the last
         // `present`), matching Flash's `drawToBitmapData`. Blit it into the
         // destination BitmapData's GPU target, then mark it dirty so the pixels
         // are read back on next access.
-        let (source_width, source_height) = context
-            .with_context_3d(|ctx| ctx.back_buffer_size())
-            .unwrap_or_default();
 
         let mut commands = CommandList::new();
         commands.render_bitmap(
@@ -280,6 +287,7 @@ pub fn draw_to_bitmap_data<'gc>(
             StageQuality::High,
             dirty_region,
         );
+        activation.context.renderer.flush();
 
         if let Some(sync_handle) = image {
             write.set_gpu_dirty(activation.gc(), sync_handle, dirty_region);

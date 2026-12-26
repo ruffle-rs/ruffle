@@ -113,6 +113,15 @@ Testing _global.flash.external.ExternalInterface.prototype
   constructor, DONT_DELETE
 Testing _global.flash.external
   __proto__, DONT_DELETE
+Testing _global.flash.utils.ByteArray
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.utils.ByteArray.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.utils
+  __proto__, DONT_DELETE
 Testing _global.flash.net.FileReferenceList
   prototype, DONT_DELETE
   __proto__, DONT_DELETE
@@ -249,6 +258,141 @@ Testing _global.flash.filters.BitmapFilter.prototype
   constructor, DONT_DELETE
 Testing _global.flash.filters
   __proto__, DONT_DELETE
+Testing _global.flash.display3D.Context3DWrapMode
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DWrapMode.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DVertexBufferFormat
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DVertexBufferFormat.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DTriangleFace
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DTriangleFace.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DTextureFormat
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DTextureFormat.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DTextureFilter
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DTextureFilter.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DStencilAction
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DStencilAction.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DRenderMode
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DRenderMode.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DProgramType
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DProgramType.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DProfile
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DProfile.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DMipFilter
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DMipFilter.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DCompareMode
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DCompareMode.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DClearMask
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DClearMask.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DBufferUsage
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DBufferUsage.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3DBlendFactor
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3DBlendFactor.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.VertexBuffer3D
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.VertexBuffer3D.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Program3D
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Program3D.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.IndexBuffer3D
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.IndexBuffer3D.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D.Context3D
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display3D.Context3D.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+Testing _global.flash.display3D
+  __proto__, DONT_DELETE
+Testing _global.flash.display.Stage3D
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
+  prototype, DONT_DELETE
+Testing _global.flash.display.Stage3D.prototype
+  __proto__, DONT_DELETE
+  constructor, DONT_DELETE
 Testing _global.flash.display.BitmapData
   __proto__, DONT_DELETE
   constructor, DONT_DELETE
@@ -437,6 +581,83 @@ Testing _global.Stage.addListener
 Testing _global.Stage.addListener.prototype
   __proto__, DONT_DELETE
 Testing _global.Stage.broadcastMessage
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.length
+Testing _global.Stage.stage3Ds.3.visible
+Testing _global.Stage.stage3Ds.3.y
+Testing _global.Stage.stage3Ds.3.x
+Testing _global.Stage.stage3Ds.3._dispatchContext3DError
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3._dispatchContext3DCreate
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3.removeEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3.addEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3.requestContext3DMatchingProfiles
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3.requestContext3D
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.3.context3D
+Testing _global.Stage.stage3Ds.3
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.visible
+Testing _global.Stage.stage3Ds.2.y
+Testing _global.Stage.stage3Ds.2.x
+Testing _global.Stage.stage3Ds.2._dispatchContext3DError
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2._dispatchContext3DCreate
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.removeEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.addEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.requestContext3DMatchingProfiles
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.requestContext3D
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.2.context3D
+Testing _global.Stage.stage3Ds.2
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.visible
+Testing _global.Stage.stage3Ds.1.y
+Testing _global.Stage.stage3Ds.1.x
+Testing _global.Stage.stage3Ds.1._dispatchContext3DError
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1._dispatchContext3DCreate
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.removeEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.addEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.requestContext3DMatchingProfiles
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.requestContext3D
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.1.context3D
+Testing _global.Stage.stage3Ds.1
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.visible
+Testing _global.Stage.stage3Ds.0.y
+Testing _global.Stage.stage3Ds.0.x
+Testing _global.Stage.stage3Ds.0._dispatchContext3DError
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0._dispatchContext3DCreate
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.removeEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.addEventListener
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.requestContext3DMatchingProfiles
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.requestContext3D
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds.0.context3D
+Testing _global.Stage.stage3Ds.0
+  __proto__, DONT_DELETE
+Testing _global.Stage.stage3Ds
+  length, DONT_DELETE
+  constructor, DONT_DELETE
   __proto__, DONT_DELETE
 Testing _global.Stage.displayState
 Testing _global.Stage.showMenu

@@ -35,11 +35,13 @@ if (edge) {
     if (headless) {
         args.push("--headless", "--no-sandbox");
     }
+    const binary = process.env["EDGE_BINARY"];
     capabilities.push({
         "wdio:maxInstances": maxInstances,
         browserName: "MicrosoftEdge",
         "ms:edgeOptions": {
             args,
+            ...(binary ? { binary } : {}),
         },
     });
 }
@@ -48,12 +50,29 @@ if (firefox) {
     const args = [];
     if (headless) {
         args.push("-headless");
+        if (process.platform === "linux") {
+            // Allow headless Firefox to create EGL contexts without a display.
+            process.env["MOZ_WEBGL_FORCE_EGL"] ??= "1";
+        }
     }
+    const binary = process.env["FIREFOX_BINARY"];
     capabilities.push({
         "wdio:maxInstances": maxInstances,
         browserName: "firefox",
         "moz:firefoxOptions": {
             args,
+            ...(binary ? { binary } : {}),
+            prefs: {
+                // WebGPU is still preference-gated on Linux Firefox.
+                "dom.webgpu.enabled": true,
+                // Use the readback swapchain so canvas snapshots work in
+                // headless environments without a shared texture compositor.
+                "dom.webgpu.allow-present-without-readback": false,
+                // Enable WebGPU and WebGL in headless environments where
+                // Firefox's blocklist disables them by default.
+                "gfx.webgpu.ignore-blocklist": true,
+                "webgl.force-enabled": true,
+            },
         },
     });
 }

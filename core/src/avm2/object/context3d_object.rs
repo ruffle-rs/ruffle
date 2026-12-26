@@ -1,21 +1,29 @@
 //! Object representation for Context3D objects
 
+use crate::avm1::ExecutionReason;
+use crate::avm1::NativeObject;
+use crate::avm1::{Object as Avm1Object, Value as Avm1Value};
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::object::TObject;
 use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::value::Value;
 use crate::avm2_stub_method;
-use crate::bitmap::bitmap_data::BitmapRawData;
+use crate::bitmap::bitmap_data::{BitmapData, BitmapRawData, DirtyState};
 use crate::context::{RenderContext, UpdateContext};
-use gc_arena::{Collect, Gc, GcWeak};
+use crate::string::AvmString;
+use crate::timer::TimerCallback;
+use gc_arena::barrier::unlock;
+use gc_arena::lock::{GcRefLock, Lock, RefLock};
+use gc_arena::{Collect, Gc, GcWeak, Mutation};
 use naga_agal::AgalError;
 use ruffle_common::utils::HasPrefixField;
 use ruffle_render::backend::{
     BufferUsage, Context3D, Context3DBlendFactor, Context3DCommand, Context3DCompareMode,
-    Context3DStencilAction, Context3DTextureFormat, Context3DTriangleFace,
-    Context3DVertexBufferFormat, ProgramType, Texture,
+    Context3DMipFilter, Context3DStencilAction, Context3DTextureFormat, Context3DTriangleFace,
+    Context3DVertexBufferFormat, ProgramType, RenderBackend, Texture, VertexBuffer,
 };
+use ruffle_render::bitmap::PixelRegion;
 use ruffle_render::commands::CommandHandler;
 use ruffle_render::matrix::Matrix;
 use std::cell::Cell;
@@ -48,12 +56,44 @@ impl<'gc> Context3DObject<'gc> {
                 base: ScriptObjectData::new(class),
                 render_context: Cell::new(Some(context3d)),
                 stage3d,
+                avm1_object: Lock::new(None),
+                enable_error_checking: Cell::new(false),
+                disposed: Cell::new(false),
+                deferred_avm1_calls: Gc::new(context.gc(), RefLock::new(Vec::new())),
+                avm1_blocked_bitmaps: Gc::new(context.gc(), RefLock::new(Vec::new())),
+                avm1_process_scheduled: Cell::new(false),
+                replaying_avm1_call: Cell::new(false),
             },
         ))
     }
 
     pub fn stage3d(self) -> Stage3DObject<'gc> {
         self.0.stage3d
+    }
+
+    pub fn avm1_object(self) -> Option<crate::avm1::Object<'gc>> {
+        self.0.avm1_object.get()
+    }
+
+    pub fn set_avm1_object(self, mc: &Mutation<'gc>, object: crate::avm1::Object<'gc>) {
+        unlock!(Gc::write(mc, self.0), Context3DData, avm1_object).set(Some(object));
+    }
+
+    pub fn enable_error_checking(self) -> bool {
+        self.0.enable_error_checking.get()
+    }
+
+    pub fn is_disposed(self) -> bool {
+        self.0.disposed.get()
+    }
+
+    pub fn dispose(self) {
+        self.0.disposed.set(true);
+        self.0.render_context.set(None);
+    }
+
+    pub fn set_enable_error_checking(self, enable: bool) {
+        self.0.enable_error_checking.set(enable);
     }
 
     pub fn with_context_3d<R>(self, f: impl FnOnce(&mut dyn Context3D) -> R) -> R {
@@ -124,7 +164,7 @@ impl<'gc> Context3DObject<'gc> {
         })?;
 
         Ok(Value::Object(TextureObject::from_handle(
-            activation, self, texture, format, class,
+            activation, self, texture, format, false, class,
         )))
     }
 
@@ -192,6 +232,18 @@ impl<'gc> Context3DObject<'gc> {
                 buffer: buffer.map(|(b, format)| (b.handle(), format)),
                 buffer_offset,
             })
+        });
+    }
+
+    pub fn dispose_vertex_buffer(self, buffer: Rc<dyn VertexBuffer>) {
+        self.with_context_3d(|ctx| {
+            ctx.process_command(Context3DCommand::DisposeVertexBuffer { buffer })
+        });
+    }
+
+    pub fn dispose_texture(self, texture: Rc<dyn Texture>) {
+        self.with_context_3d(|ctx| {
+            ctx.process_command(Context3DCommand::DisposeTexture { texture })
         });
     }
 
@@ -294,8 +346,302 @@ impl<'gc> Context3DObject<'gc> {
         self.with_context_3d(|ctx| ctx.process_command(Context3DCommand::SetRenderToBackBuffer));
     }
 
+    /// Copies a BitmapData to a Stage3D texture. If its GPU readback is still
+    /// pending on a non-blocking backend, uses a GPU copy when the backend
+    /// supports it; otherwise retains the source and retries later instead of
+    /// uploading stale CPU pixels.
+    pub fn upload_bitmapdata_to_texture(
+        self,
+        source: BitmapData<'gc>,
+        dest: Rc<dyn Texture>,
+        layer: u32,
+        mip_level: u32,
+        mc: &Mutation<'gc>,
+        renderer: &mut dyn RenderBackend,
+    ) {
+        let region = PixelRegion::for_whole_size(source.width(), source.height());
+        let read = source.read_area(region, renderer);
+        if matches!(read.dirty_state(), DirtyState::GpuModified(_, _)) {
+            drop(read);
+            let width = source.width();
+            let height = source.height();
+            let handle = source.bitmap_handle(mc, renderer);
+            let copied = self.with_context_3d(|ctx| {
+                let copied = ctx.copy_bitmap_handle_to_texture(
+                    handle,
+                    width,
+                    height,
+                    dest.clone(),
+                    layer,
+                    mip_level,
+                );
+                if copied {
+                    // Submit the copy now so later source writes or Stage3D
+                    // commands cannot change what this upload reads.
+                    ctx.flush();
+                }
+                copied
+            });
+            if !copied {
+                // Defering only the upload would reorder later Stage3D commands.
+                // Keep the previous strict behavior for unsupported copy formats.
+                let read = source.sync(renderer);
+                let borrowed = read.borrow();
+                self.copy_bitmapdata_to_texture(&borrowed, dest, layer, mip_level);
+            }
+        } else {
+            self.copy_bitmapdata_to_texture(&read, dest, layer, mip_level);
+        }
+    }
+
     pub fn present(self) {
         self.with_context_3d(|ctx| ctx.present())
+    }
+
+    fn avm1_context(native: NativeObject<'gc>) -> Option<Self> {
+        match native {
+            NativeObject::Context3D(context) => Some(context),
+            NativeObject::Texture(texture) => Some(texture.context3d()),
+            NativeObject::IndexBuffer3D(buffer) => Some(buffer.context3d()),
+            NativeObject::VertexBuffer3D(buffer) => Some(buffer.context3d()),
+            NativeObject::Program3D(program) => Some(program.context3d()),
+            _ => None,
+        }
+    }
+
+    fn avm1_method_is_void(native: NativeObject<'gc>, method: AvmString<'gc>) -> bool {
+        match native {
+            NativeObject::Context3D(_) => {
+                method.as_wstr() == b"configureBackBuffer"
+                    || method.as_wstr() == b"clear"
+                    || method.as_wstr() == b"present"
+                    || method.as_wstr() == b"dispose"
+                    || method.as_wstr() == b"drawToBitmapData"
+                    || method.as_wstr() == b"setProgram"
+                    || method.as_wstr() == b"setProgramConstantsFromVector"
+                    || method.as_wstr() == b"setProgramConstantsFromByteArray"
+                    || method.as_wstr() == b"setProgramConstantsFromMatrix"
+                    || method.as_wstr() == b"setVertexBufferAt"
+                    || method.as_wstr() == b"setTextureAt"
+                    || method.as_wstr() == b"setSamplerStateAt"
+                    || method.as_wstr() == b"setRenderToTexture"
+                    || method.as_wstr() == b"setRenderToBackBuffer"
+                    || method.as_wstr() == b"setScissorRectangle"
+                    || method.as_wstr() == b"setStencilActions"
+                    || method.as_wstr() == b"setStencilReferenceValue"
+                    || method.as_wstr() == b"setCulling"
+                    || method.as_wstr() == b"setColorMask"
+                    || method.as_wstr() == b"setDepthTest"
+                    || method.as_wstr() == b"setBlendFactors"
+                    || method.as_wstr() == b"drawTriangles"
+            }
+            NativeObject::Texture(_) => {
+                method.as_wstr() == b"uploadFromBitmapData"
+                    || method.as_wstr() == b"uploadFromByteArray"
+                    || method.as_wstr() == b"uploadCompressedTextureFromByteArray"
+                    || method.as_wstr() == b"dispose"
+            }
+            NativeObject::IndexBuffer3D(_) | NativeObject::VertexBuffer3D(_) => {
+                method.as_wstr() == b"uploadFromVector"
+                    || method.as_wstr() == b"uploadFromByteArray"
+                    || method.as_wstr() == b"dispose"
+            }
+            NativeObject::Program3D(_) => {
+                method.as_wstr() == b"upload" || method.as_wstr() == b"dispose"
+            }
+            _ => false,
+        }
+    }
+
+    fn pending_avm1_upload(
+        native: NativeObject<'gc>,
+        method: AvmString<'gc>,
+        args: &[Avm1Value<'gc>],
+    ) -> Option<BitmapData<'gc>> {
+        if method.as_wstr() != b"uploadFromBitmapData" {
+            return None;
+        }
+        if !matches!(native, NativeObject::Texture(_)) {
+            return None;
+        }
+        let Some(Avm1Value::Object(object)) = args.first() else {
+            return None;
+        };
+        let NativeObject::BitmapData(source) = object.native() else {
+            return None;
+        };
+        source.has_pending_gpu_readback().then_some(source)
+    }
+
+    /// Defers an AVM1 Stage3D call when a dependent bitmap readback is pending.
+    /// Returns true when the call was queued instead of executed.
+    pub fn defer_avm1_call_if_needed(
+        this: Avm1Object<'gc>,
+        method: AvmString<'gc>,
+        args: &[Avm1Value<'gc>],
+        activation: &mut crate::avm1::Activation<'_, 'gc>,
+    ) -> bool {
+        let native = this.native();
+        let Some(context) = Self::avm1_context(native) else {
+            return false;
+        };
+        if context.is_disposed() || context.0.replaying_avm1_call.get() {
+            return false;
+        }
+        // A read performed by the script may have resolved the GPU readback.
+        // Poll before deciding to defer so resolved dependencies do not stall
+        // unrelated Stage3D calls.
+        context.poll_avm1_blockers(activation);
+        let pending_upload = Self::pending_avm1_upload(native, method, args);
+        let has_work = context.has_avm1_work();
+        if !has_work && pending_upload.is_none() {
+            return false;
+        }
+        if has_work && !Self::avm1_method_is_void(native, method) {
+            return false;
+        }
+        context.defer_avm1_call(this, method, args, pending_upload, activation);
+        true
+    }
+
+    fn defer_avm1_call(
+        self,
+        this: Avm1Object<'gc>,
+        method: AvmString<'gc>,
+        args: &[Avm1Value<'gc>],
+        source: Option<BitmapData<'gc>>,
+        activation: &mut crate::avm1::Activation<'_, 'gc>,
+    ) {
+        self.0
+            .deferred_avm1_calls
+            .borrow_mut(activation.gc())
+            .push(DeferredAvm1Call {
+                this,
+                method,
+                args: args.to_vec(),
+            });
+        if let Some(source) = source {
+            let mut blockers = self.0.avm1_blocked_bitmaps.borrow_mut(activation.gc());
+            if !blockers.iter().any(|blocker| blocker.ptr_eq(source)) {
+                blockers.push(source);
+            }
+        }
+        self.schedule_avm1_processor(activation);
+    }
+
+    fn has_avm1_blockers(self) -> bool {
+        !self.0.avm1_blocked_bitmaps.borrow().is_empty()
+    }
+
+    fn has_avm1_work(self) -> bool {
+        !self.0.deferred_avm1_calls.borrow().is_empty() || self.has_avm1_blockers()
+    }
+
+    fn schedule_avm1_processor(self, activation: &mut crate::avm1::Activation<'_, 'gc>) {
+        if self.0.avm1_process_scheduled.get() {
+            return;
+        }
+        let Some(this) = self.avm1_object() else {
+            return;
+        };
+        self.0.avm1_process_scheduled.set(true);
+        let callback = TimerCallback::Avm1Method {
+            this,
+            method_name: AvmString::new_utf8(activation.gc(), "_processDeferredStage3D"),
+            params: Vec::new(),
+        };
+        activation
+            .context
+            .timers
+            .add_timer_with_id(activation.gc(), callback, 0, true);
+    }
+
+    /// Registers a newly pending drawToBitmapData destination as a dependency.
+    pub fn register_avm1_blocker(
+        self,
+        bitmap: BitmapData<'gc>,
+        activation: &mut crate::avm1::Activation<'_, 'gc>,
+    ) {
+        let region = PixelRegion::for_whole_size(bitmap.width(), bitmap.height());
+        let read = bitmap.read_area(region, activation.context.renderer);
+        let pending = matches!(read.dirty_state(), DirtyState::GpuModified(_, _));
+        drop(read);
+        if !pending {
+            return;
+        }
+        {
+            let mut blockers = self.0.avm1_blocked_bitmaps.borrow_mut(activation.gc());
+            if !blockers.iter().any(|blocker| blocker.ptr_eq(bitmap)) {
+                blockers.push(bitmap);
+            }
+        }
+        self.schedule_avm1_processor(activation);
+    }
+
+    fn poll_avm1_blockers(self, activation: &mut crate::avm1::Activation<'_, 'gc>) {
+        let mut blockers = self.0.avm1_blocked_bitmaps.borrow_mut(activation.gc());
+        blockers.retain(|bitmap| {
+            let region = PixelRegion::for_whole_size(bitmap.width(), bitmap.height());
+            let read = bitmap.read_area(region, activation.context.renderer);
+            matches!(read.dirty_state(), DirtyState::GpuModified(_, _))
+        });
+    }
+
+    /// Runs queued AVM1 calls in order whenever their bitmap dependencies are ready.
+    pub fn process_deferred_avm1_calls(
+        self,
+        activation: &mut crate::avm1::Activation<'_, 'gc>,
+    ) -> Result<(), crate::avm1::Error<'gc>> {
+        self.0.avm1_process_scheduled.set(false);
+        if self.is_disposed() {
+            self.0
+                .deferred_avm1_calls
+                .borrow_mut(activation.gc())
+                .clear();
+            self.0
+                .avm1_blocked_bitmaps
+                .borrow_mut(activation.gc())
+                .clear();
+            return Ok(());
+        }
+        self.poll_avm1_blockers(activation);
+        loop {
+            if self.has_avm1_blockers() {
+                break;
+            }
+            let call = {
+                let mut calls = self.0.deferred_avm1_calls.borrow_mut(activation.gc());
+                if calls.is_empty() {
+                    None
+                } else {
+                    Some(calls.remove(0))
+                }
+            };
+            let Some(call) = call else {
+                break;
+            };
+            self.0.replaying_avm1_call.set(true);
+            let result = call.this.call_method(
+                call.method,
+                &call.args,
+                activation,
+                ExecutionReason::Special,
+            );
+            self.0.replaying_avm1_call.set(false);
+            if let Err(error) = result {
+                if self.has_avm1_work() {
+                    self.schedule_avm1_processor(activation);
+                }
+                return Err(error);
+            }
+            if self.has_avm1_blockers() {
+                break;
+            }
+        }
+        if self.has_avm1_work() {
+            self.schedule_avm1_processor(activation);
+        }
+        Ok(())
     }
 
     // Renders our finalized frame to the screen, as part of the Ruffle rendering process.
@@ -346,21 +692,24 @@ impl<'gc> Context3DObject<'gc> {
         source: &BitmapRawData<'gc>,
         dest: Rc<dyn Texture>,
         layer: u32,
+        mip_level: u32,
     ) {
+        let mip_width = (dest.width() >> mip_level).max(1);
+        let mip_height = (dest.height() >> mip_level).max(1);
         // Note - Flash appears to allow a source that's larger than the destination.
         // Let's leave in this assertion to see if there any real SWFS relying on this
         // behavior.
         assert!(
-            source.width() <= dest.width(),
-            "Source width {:?} larger than dest width {:?}",
+            source.width() <= mip_width,
+            "Source width {:?} larger than dest mip width {:?}",
             source.width(),
-            dest.width()
+            mip_width
         );
         assert!(
-            source.height() <= dest.height(),
-            "Source height {:?} larger than dest height {:?}",
+            source.height() <= mip_height,
+            "Source height {:?} larger than dest mip height {:?}",
             source.height(),
-            dest.height()
+            mip_height
         );
 
         self.with_context_3d(|ctx| {
@@ -370,19 +719,27 @@ impl<'gc> Context3DObject<'gc> {
                 source_height: source.height(),
                 dest,
                 layer,
+                mip_level,
             })
         });
     }
 
     #[cfg_attr(not(feature = "jpegxr"), allow(unused))]
-    pub(crate) fn copy_pixels_to_texture(self, source: Vec<u8>, dest: Rc<dyn Texture>, layer: u32) {
+    pub(crate) fn copy_pixels_to_texture(
+        self,
+        source: Vec<u8>,
+        dest: Rc<dyn Texture>,
+        layer: u32,
+        mip_level: u32,
+    ) {
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::CopyBitmapToTexture {
                 source: &source,
-                source_width: dest.width(),
-                source_height: dest.height(),
+                source_width: (dest.width() >> mip_level).max(1),
+                source_height: (dest.height() >> mip_level).max(1),
                 dest,
                 layer,
+                mip_level,
             })
         });
     }
@@ -438,7 +795,7 @@ impl<'gc> Context3DObject<'gc> {
         let class = activation.avm2().classes().cubetexture;
 
         Ok(Value::Object(TextureObject::from_handle(
-            activation, self, texture, format, class,
+            activation, self, texture, format, true, class,
         )))
     }
 
@@ -448,11 +805,22 @@ impl<'gc> Context3DObject<'gc> {
         wrap: ruffle_render::backend::Context3DWrapMode,
         filter: ruffle_render::backend::Context3DTextureFilter,
     ) {
+        self.set_sampler_state_at_with_mip_filter(sampler, wrap, filter, Context3DMipFilter::None);
+    }
+
+    pub(crate) fn set_sampler_state_at_with_mip_filter(
+        self,
+        sampler: u32,
+        wrap: ruffle_render::backend::Context3DWrapMode,
+        filter: ruffle_render::backend::Context3DTextureFilter,
+        mip_filter: Context3DMipFilter,
+    ) {
         self.with_context_3d(|ctx| {
             ctx.process_command(Context3DCommand::SetSamplerStateAt {
                 sampler,
                 wrap,
                 filter,
+                mip_filter,
             })
         });
     }
@@ -498,6 +866,14 @@ impl<'gc> Context3DObject<'gc> {
     }
 }
 
+#[derive(Clone, Collect)]
+#[collect(no_drop)]
+struct DeferredAvm1Call<'gc> {
+    this: Avm1Object<'gc>,
+    method: AvmString<'gc>,
+    args: Vec<Avm1Value<'gc>>,
+}
+
 #[derive(Collect, HasPrefixField)]
 #[collect(no_drop)]
 #[repr(C, align(8))]
@@ -509,6 +885,17 @@ pub struct Context3DData<'gc> {
     render_context: Cell<Option<Box<dyn Context3D>>>,
 
     stage3d: Stage3DObject<'gc>,
+
+    avm1_object: Lock<Option<crate::avm1::Object<'gc>>>,
+
+    enable_error_checking: Cell<bool>,
+
+    disposed: Cell<bool>,
+
+    deferred_avm1_calls: GcRefLock<'gc, Vec<DeferredAvm1Call<'gc>>>,
+    avm1_blocked_bitmaps: GcRefLock<'gc, Vec<BitmapData<'gc>>>,
+    avm1_process_scheduled: Cell<bool>,
+    replaying_avm1_call: Cell<bool>,
 }
 
 impl<'gc> TObject<'gc> for Context3DObject<'gc> {
