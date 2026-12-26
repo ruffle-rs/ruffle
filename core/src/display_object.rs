@@ -2487,11 +2487,15 @@ pub trait TDisplayObject<'gc>:
         render_base(self.into(), context, options)
     }
 
-    fn avm1_unload(self, context: &mut UpdateContext<'gc>) {
+    fn avm1_unload(self, context: &mut UpdateContext<'gc>, dispatch_unload_events: bool) {
+        // Children added after delayed removal was queued must not receive
+        // unload events of their own.
+        let dispatch_child_unload_events = dispatch_unload_events && !self.avm1_pending_removal();
+
         // Unload children.
         if let Some(ctr) = self.as_container() {
             for child in ctr.iter_render_list() {
-                child.avm1_unload(context);
+                child.avm1_unload(context, dispatch_child_unload_events);
             }
         }
 

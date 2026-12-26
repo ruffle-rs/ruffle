@@ -371,9 +371,12 @@ impl<'gc> TDisplayObject<'gc> for Avm1Button<'gc> {
         !self.is_empty()
     }
 
-    fn avm1_unload(self, context: &mut UpdateContext<'gc>) {
+    fn avm1_unload(self, context: &mut UpdateContext<'gc>, dispatch_unload_events: bool) {
+        // Children added after delayed removal was queued must not receive
+        // unload events of their own.
+        let dispatch_child_unload_events = dispatch_unload_events && !self.avm1_pending_removal();
         for child in self.iter_render_list() {
-            child.avm1_unload(context);
+            child.avm1_unload(context, dispatch_child_unload_events);
         }
 
         self.drop_focus(context);

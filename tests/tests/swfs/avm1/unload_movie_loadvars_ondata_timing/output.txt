@@ -1,0 +1,7 @@
+LoadVars.onData: value=loaded
+
+target before unload: t
+target immediately after unloadMovie: t
+onEnterFrame 1: t
+onEnterFrame 2: undefined
+LOADVARS_ONDATA_UNLOAD_TIMING_COMPLETE

@@ -1,0 +1,9 @@
+unloadMovie returned
+removeMovieClip returned
+old clip onUnload
+replacement clip onUnload
+old clip onUnload calls: 1
+replacement clip onUnload calls: 1
+replacement onEnterFrame: undefined
+replacement remains at depth: true
+UNLOAD_MOVIE_REPLACED_TARGET_COMPLETE

@@ -40,7 +40,7 @@ use crate::string::{AvmString, StringContext};
 use crate::tag_utils::{SwfMovie, SwfMovieData};
 use crate::vminterface::Instantiator;
 use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
-use encoding_rs::{UTF_8, WINDOWS_1252};
+use encoding_rs::{Encoding, UTF_8, WINDOWS_1252};
 use gc_arena::Collect;
 use indexmap::IndexMap;
 use memchr::memmem;
@@ -243,6 +243,32 @@ impl<'gc> LoadManager<'gc> {
         self.0.insert(loader)
     }
 
+    /// Cancel outstanding AVM1 movie loads targeting the given clip.
+    ///
+    /// Keep the loader registered until onLoadStart has been dispatched.
+    pub fn cancel_avm1_loads_into(&mut self, target_clip: DisplayObject<'gc>) {
+        for loader in self.0.values_mut() {
+            if DisplayObject::ptr_eq(loader.target_clip, target_clip)
+                && matches!(&loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                && !loader.load_start_dispatched
+            {
+                loader.cancelled = true;
+            }
+        }
+    }
+
+    pub fn cancel_started_avm1_loads_into(&mut self, target_clip: DisplayObject<'gc>) {
+        for loader in self.0.values_mut() {
+            if DisplayObject::ptr_eq(loader.target_clip, target_clip)
+                && matches!(&loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                && loader.load_start_dispatched
+                && loader.movie.is_none()
+            {
+                loader.cancelled = true;
+            }
+        }
+    }
+
     /// Remove a completed loader.
     /// This is used to remove a loader after the loading or unloading process has completed.
     pub fn remove_loader(&mut self, handle: LoaderHandle) {
@@ -322,11 +348,19 @@ impl<'gc> LoadManager<'gc> {
             }
         }
 
+        if matches!(&vm_data, MovieLoaderVMData::Avm1 { .. })
+            && let Some(mc) = target_clip.as_movie_clip()
+        {
+            mc.cancel_avm1_unload_movie();
+        }
+
         let loader = MovieLoader {
             target_clip,
             vm_data,
             loader_status: LoaderStatus::Pending,
             movie: None,
+            cancelled: false,
+            load_start_dispatched: false,
         };
 
         let handle = self.add_loader(loader);
@@ -419,6 +453,8 @@ impl<'gc> LoadManager<'gc> {
             vm_data,
             loader_status: LoaderStatus::Pending,
             movie: None,
+            cancelled: false,
+            load_start_dispatched: false,
         };
         let handle = context.load_manager.add_loader(loader);
         MovieLoader::movie_loader_bytes(handle, context, loader_url, bytes)
@@ -463,9 +499,13 @@ impl<'gc> LoadManager<'gc> {
         let handles: Vec<_> = context.load_manager.0.iter().map(|(h, _)| h).collect();
 
         for handle in handles {
-            let status = match context.load_manager.get_loader(handle) {
-                Some(MovieLoader { loader_status, .. }) => Some(loader_status),
-                _ => None,
+            let status = match context.load_manager.get_loader_mut(handle) {
+                Some(loader) if loader.cancelled => {
+                    loader.loader_status = LoaderStatus::Failed;
+                    Some(LoaderStatus::Failed)
+                }
+                Some(loader) => Some(loader.loader_status),
+                None => None,
             };
 
             if matches!(status, Some(LoaderStatus::Parsing)) {
@@ -600,6 +640,13 @@ pub struct MovieLoader<'gc> {
     /// completed and we expect the Player to periodically tick preload
     /// until loading completes.
     movie: Option<SwfMovie<'gc>>,
+
+    /// Whether this AVM1 load was canceled before onLoadStart was dispatched.
+    cancelled: bool,
+
+    /// Whether the onLoadStart callback has begun. Flash does not cancel the load
+    /// when unloadMovie is called from inside that callback.
+    load_start_dispatched: bool,
 }
 
 impl<'gc> MovieLoader<'gc> {
@@ -660,14 +707,27 @@ impl<'gc> MovieLoader<'gc> {
 
         let did_finish = mc.preload(context, limit);
 
-        MovieLoader::movie_loader_progress(
-            handle,
-            context,
-            mc.compressed_loaded_bytes() as usize,
-            mc.compressed_total_bytes() as usize,
-        )?;
+        let loaded_bytes = mc.compressed_loaded_bytes() as usize;
+        let total_bytes = mc.compressed_total_bytes() as usize;
+        MovieLoader::movie_loader_progress(handle, context, loaded_bytes, total_bytes)?;
 
         if did_finish {
+            // Flash reports a final progress notification as well as the
+            // preload progress when unloadMovie was requested from onLoadStart.
+            let unload_during_load_start =
+                context
+                    .load_manager
+                    .get_loader(handle)
+                    .is_some_and(|loader| {
+                        loader.load_start_dispatched
+                            && matches!(loader.vm_data, MovieLoaderVMData::Avm1 { .. })
+                    })
+                    && mc.is_avm1_unload_pending();
+
+            if unload_during_load_start {
+                MovieLoader::movie_loader_progress(handle, context, loaded_bytes, total_bytes)?;
+            }
+
             MovieLoader::movie_loader_complete(
                 handle,
                 context,
@@ -694,56 +754,105 @@ impl<'gc> MovieLoader<'gc> {
             let request_url = request.url().to_string();
             let resolved_url = player.lock().unwrap().navigator().resolve_url(&request_url);
 
-            let fetch = player.lock().unwrap().fetch(request, FetchReason::LoadSwf);
-
             let mut replacing_root_movie = false;
-            player.lock().unwrap().update(|uc| -> Result<(), Error> {
-                let clip = match uc.load_manager.get_loader(handle) {
-                    Some(MovieLoader { target_clip, .. }) => *target_clip,
-                    None => return Err(Error::Cancelled),
-                };
+            let cancelled_before_start =
+                player.lock().unwrap().update(|uc| -> Result<bool, Error> {
+                    let (clip, cancelled) = match uc.load_manager.get_loader(handle) {
+                        Some(loader) => (loader.target_clip, loader.cancelled),
+                        None => return Err(Error::Cancelled),
+                    };
 
-                if uc.load_manager.load_cancelled_avm1(handle) {
-                    tracing::warn!("movie_loader: Target clip was already AVM1 removed");
-                    return Err(Error::Cancelled);
-                }
+                    if cancelled {
+                        // Flash still dispatches onLoadStart for a load that
+                        // is subsequently canceled by unloadClip/unloadMovie.
+                        MovieLoader::movie_loader_start(handle, uc)?;
 
-                replacing_root_movie = uc
-                    .stage
-                    .root_clip()
-                    .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
-
-                if let Some(mc) = clip.as_movie_clip() {
-                    if !mc.movie().is_action_script_3() {
-                        mc.avm1_unload(uc);
-
-                        // Clear deletable properties on the target before loading.
-                        // Properties written during the subsequent onLoad events will persist.
-                        // Note: skip this step when we can't execute code (swf_version is 0).
-                        //   This will happen in case we're replacing an error movie.
-                        if let Some(clip_object) = mc.object1()
-                            && mc.swf_version() > 0
-                        {
-                            let mut activation = Activation::from_nothing(
-                                uc,
-                                ActivationIdentifier::root("unknown"),
-                                clip,
-                            );
-
-                            for key in clip_object.get_keys(&mut activation, true) {
-                                clip_object.delete(&mut activation, key);
-                            }
+                        if let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+                            loader.loader_status = LoaderStatus::Failed;
                         }
+
+                        return Ok(true);
                     }
 
-                    // Before the actual SWF is loaded, an initial loading state is entered.
-                    MovieLoader::load_initial_loading_swf(mc, uc, &request_url, resolved_url);
-                }
+                    if uc.load_manager.load_cancelled_avm1(handle) {
+                        tracing::warn!("movie_loader: Target clip was already AVM1 removed");
+                        return Err(Error::Cancelled);
+                    }
 
-                MovieLoader::movie_loader_start(handle, uc)
-            })?;
+                    replacing_root_movie = uc
+                        .stage
+                        .root_clip()
+                        .is_some_and(|root| DisplayObject::ptr_eq(clip, root));
+
+                    if let Some(mc) = clip.as_movie_clip() {
+                        if !mc.movie().is_action_script_3() {
+                            mc.avm1_unload(uc, true);
+                            // Run onUnload before clearing properties or replacing the movie,
+                            // which would otherwise discard the old object's queued handler.
+                            Player::run_actions(uc);
+                            mc.reset_avm1_unload_event();
+
+                            // Clear deletable properties on the target before loading.
+                            // Properties written during the subsequent onLoad events will persist.
+                            // Note: skip this step when we can't execute code (swf_version is 0).
+                            //   This will happen in case we're replacing an error movie.
+                            if let Some(clip_object) = mc.object1()
+                                && mc.swf_version() > 0
+                            {
+                                let mut activation = Activation::from_nothing(
+                                    uc,
+                                    ActivationIdentifier::root("unknown"),
+                                    clip,
+                                );
+
+                                for key in clip_object.get_keys(&mut activation, true) {
+                                    clip_object.delete(&mut activation, key);
+                                }
+                            }
+                        }
+
+                        // Before the actual SWF is loaded, an initial loading state is entered.
+                        MovieLoader::load_initial_loading_swf(mc, uc, &request_url, resolved_url);
+                    }
+
+                    MovieLoader::movie_loader_start(handle, uc)?;
+
+                    // onLoadStart itself can call unloadClip/unloadMovie.
+                    let cancelled = uc
+                        .load_manager
+                        .get_loader(handle)
+                        .is_some_and(|loader| loader.cancelled);
+
+                    if cancelled && let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+                        loader.loader_status = LoaderStatus::Failed;
+                    }
+
+                    Ok(cancelled)
+                })?;
+
+            if cancelled_before_start {
+                return Ok(());
+            }
+
+            let fetch = player.lock().unwrap().fetch(request, FetchReason::LoadSwf);
 
             let response = wait_for_full_response(fetch).await;
+            let cancelled = player.lock().unwrap().update(|uc| {
+                let Some(loader) = uc.load_manager.get_loader_mut(handle) else {
+                    return true;
+                };
+
+                if loader.cancelled {
+                    loader.loader_status = LoaderStatus::Failed;
+                    true
+                } else {
+                    false
+                }
+            });
+
+            if cancelled {
+                return Ok(());
+            }
             let player = player.lock().unwrap();
             match response {
                 Ok((body, url, status, redirected)) if replacing_root_movie => {
@@ -889,7 +998,7 @@ impl<'gc> MovieLoader<'gc> {
 
         if let Some(mc) = clip.as_movie_clip() {
             if !mc.movie().is_action_script_3() {
-                mc.avm1_unload(uc);
+                mc.avm1_unload(uc, true);
             }
             mc.replace_with_movie(uc, None, false, None);
         }
@@ -979,10 +1088,13 @@ pub fn load_root_movie<'gc>(
 pub fn load_form_into_object<'gc>(
     uc: &UpdateContext<'gc>,
     target_object: Object<'gc>,
+    target_movie_clip: Option<MovieClip<'gc>>,
     request: Request,
 ) -> OwnedFuture<(), Error> {
     let player = uc.player_handle();
     let target_object = ObjectHandle::stash(uc, target_object);
+    let target_movie_clip =
+        target_movie_clip.map(|movie_clip| MovieClipHandle::stash(uc, movie_clip));
 
     Box::pin(async move {
         let fetch = player.lock().unwrap().fetch(request, FetchReason::Other);
@@ -991,59 +1103,118 @@ pub fn load_form_into_object<'gc>(
         let response_encoding = response.text_encoding();
         let body = response.body().await?;
 
-        // Fire the load handler.
+        // The MovieClip's AVM1 script object may be replaced while the form data
+        // is loading. Apply the response to its current script object. If an
+        // unloadMovie operation is still in progress, defer application until its
+        // new script object has been published.
         player.lock().unwrap().update(|uc| {
-            let that = target_object.fetch(uc);
+            let original_object = target_object.fetch(uc);
 
-            let mut activation =
-                Activation::from_stub(uc, ActivationIdentifier::root("[Form Loader]"));
+            if let Some(movie_clip_handle) = target_movie_clip.as_ref() {
+                let movie_clip = movie_clip_handle.fetch(uc);
+                if movie_clip.is_avm1_unload_pending() {
+                    apply_form_data_when_clip_is_ready(
+                        uc,
+                        movie_clip_handle.clone(),
+                        target_object.clone(),
+                        body.clone(),
+                        response_encoding,
+                    );
+                    return Ok(());
+                }
 
-            let utf8_string;
-            let utf8_body = if activation.context.system.use_codepage {
-                // Determine the encoding
-                let encoding = if let Some(encoding) = response_encoding {
-                    encoding
-                } else {
-                    let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
-                    encoding_detector.feed(&body, true);
-                    encoding_detector.guess(None, Utf8Detection::Allow)
-                };
-
-                // Convert the text into UTF-8
-                utf8_string = encoding.decode(&body).0;
-                utf8_string.as_bytes()
-            } else if activation.context.root_swf.version() <= 5 {
-                utf8_string = WINDOWS_1252.decode(&body).0;
-                utf8_string.as_bytes()
+                let that = movie_clip.object1().unwrap_or(original_object);
+                apply_form_data_to_object(uc, that, &body, response_encoding)
             } else {
-                &body
-            };
-
-            for (k, v) in form_urlencoded::parse(utf8_body) {
-                let k = AvmString::new_utf8(activation.gc(), k);
-                let v = AvmString::new_utf8(activation.gc(), v);
-                that.set(k, v, &mut activation)?;
+                apply_form_data_to_object(uc, original_object, &body, response_encoding)
             }
-
-            // Fire the onData method and event.
-            if let Some(display_object) = that.as_display_object()
-                && let Some(movie_clip) = display_object.as_movie_clip()
-            {
-                activation.context.action_queue.queue_action(
-                    movie_clip.into(),
-                    ActionType::Method {
-                        object: that,
-                        name: istr!("onData"),
-                        args: vec![],
-                    },
-                    false,
-                );
-                movie_clip.event_dispatch(activation.context, ClipEvent::Data);
-            }
-
-            Ok(())
         })
     })
+}
+
+fn apply_form_data_when_clip_is_ready(
+    uc: &mut UpdateContext<'_>,
+    movie_clip: MovieClipHandle,
+    original_object: ObjectHandle,
+    body: Vec<u8>,
+    response_encoding: Option<&'static Encoding>,
+) {
+    let clip = movie_clip.fetch(uc);
+
+    if clip.is_avm1_unload_pending() {
+        uc.post_frame_callbacks.push(PostFrameCallback {
+            callback: Box::new(move |uc, _| {
+                apply_form_data_when_clip_is_ready(
+                    uc,
+                    movie_clip,
+                    original_object,
+                    body,
+                    response_encoding,
+                );
+            }),
+            data: clip.into(),
+        });
+        return;
+    }
+
+    let that = clip.object1().unwrap_or_else(|| original_object.fetch(uc));
+    if let Err(error) = apply_form_data_to_object(uc, that, &body, response_encoding) {
+        tracing::error!("Error applying loadVariables data to MovieClip: {error:?}");
+    }
+}
+
+fn apply_form_data_to_object<'gc>(
+    uc: &mut UpdateContext<'gc>,
+    that: Object<'gc>,
+    body: &[u8],
+    response_encoding: Option<&'static Encoding>,
+) -> Result<(), Error> {
+    let mut activation = Activation::from_stub(uc, ActivationIdentifier::root("[Form Loader]"));
+
+    let utf8_string;
+    let utf8_body = if activation.context.system.use_codepage {
+        // Determine the encoding.
+        let encoding = if let Some(encoding) = response_encoding {
+            encoding
+        } else {
+            let mut encoding_detector = EncodingDetector::new(Iso2022JpDetection::Allow);
+            encoding_detector.feed(body, true);
+            encoding_detector.guess(None, Utf8Detection::Allow)
+        };
+
+        // Convert the text into UTF-8.
+        utf8_string = encoding.decode(body).0;
+        utf8_string.as_bytes()
+    } else if activation.context.root_swf.version() <= 5 {
+        utf8_string = WINDOWS_1252.decode(body).0;
+        utf8_string.as_bytes()
+    } else {
+        body
+    };
+
+    for (k, v) in form_urlencoded::parse(utf8_body) {
+        let k = AvmString::new_utf8(activation.gc(), k);
+        let v = AvmString::new_utf8(activation.gc(), v);
+        that.set(k, v, &mut activation)?;
+    }
+
+    // Fire the onData method and event.
+    if let Some(display_object) = that.as_display_object()
+        && let Some(movie_clip) = display_object.as_movie_clip()
+    {
+        activation.context.action_queue.queue_action(
+            movie_clip.into(),
+            ActionType::Method {
+                object: that,
+                name: istr!("onData"),
+                args: vec![],
+            },
+            false,
+        );
+        movie_clip.event_dispatch(activation.context, ClipEvent::Data);
+    }
+
+    Ok(())
 }
 
 /// Kick off a form data load into an `LoadVars` AVM1 object.
@@ -1614,6 +1785,12 @@ impl<'gc> MovieLoader<'gc> {
             None => return Err(Error::Cancelled),
         };
 
+        if let Some(loader) = uc.load_manager.get_loader_mut(handle) {
+            // Once onLoadStart begins, Flash allows the load to continue even if
+            // the callback calls unloadMovie on its target.
+            loader.load_start_dispatched = true;
+        }
+
         match vm_data {
             MovieLoaderVMData::Avm1 {
                 broadcaster,
@@ -1625,6 +1802,7 @@ impl<'gc> MovieLoader<'gc> {
                         broadcaster,
                         istr!(uc, "broadcastMessage"),
                         &[istr!(uc, "onLoadStart").into(), clip.object1_or_undef()],
+                        false,
                         uc,
                     );
                 }
@@ -2045,6 +2223,7 @@ impl<'gc> MovieLoader<'gc> {
                             Value::from_usize_lossy(cur_len),
                             Value::from_usize_lossy(total_len),
                         ],
+                        false,
                         uc,
                     );
                 }
@@ -2207,6 +2386,7 @@ impl<'gc> MovieLoader<'gc> {
                             target_clip.object1_or_undef(),
                             status.into(),
                         ],
+                        false,
                         uc,
                     );
                 }
@@ -2281,6 +2461,7 @@ impl<'gc> MovieLoader<'gc> {
                             clip.object1_or_undef(),
                             error_message.into(),
                         ],
+                        false,
                         uc,
                     );
                 }

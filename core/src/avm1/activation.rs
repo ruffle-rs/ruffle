@@ -223,6 +223,9 @@ impl<'gc> HasStringContext<'gc> for Activation<'_, 'gc> {
 }
 
 impl<'a, 'gc> Activation<'a, 'gc> {
+    pub(crate) fn is_unload_target(&self, display_object: DisplayObject<'gc>) -> bool {
+        self.context.avm1.is_unload_target(display_object)
+    }
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]
@@ -1298,7 +1301,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                         let level = self.get_level(level_id);
                         // Blank URL on movie loads = unload!
                         if let Some(mc) = level.and_then(|o| o.as_movie_clip()) {
-                            mc.avm1_unload_movie(self.context);
+                            mc.avm1_unload_movie(self);
                         }
                     } else {
                         let level = self.get_or_create_level(level_id);
@@ -1404,8 +1407,12 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                         url,
                         NavigationMethod::from_send_vars_method(action.send_vars_method()),
                     );
-                    let future =
-                        crate::loader::load_form_into_object(self.context, target_obj, request);
+                    let future = crate::loader::load_form_into_object(
+                        self.context,
+                        target_obj,
+                        clip_target.as_movie_clip(),
+                        request,
+                    );
                     self.context.navigator.spawn_future(future);
                 }
                 return Ok(FrameControl::Continue);
@@ -1415,7 +1422,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             if url.is_empty() {
                 // Blank URL on movie loads = unload!
                 if let Some(mc) = clip_target.and_then(|o| o.as_movie_clip()) {
-                    mc.avm1_unload_movie(self.context);
+                    mc.avm1_unload_movie(self);
                 }
             } else {
                 if clip_target.is_none() && level_target > -1 {
@@ -1453,7 +1460,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
                 if url.is_empty() {
                     // Blank URL on movie loads = unload!
                     if let Some(mc) = clip_target.as_movie_clip() {
-                        mc.avm1_unload_movie(self.context);
+                        mc.avm1_unload_movie(self);
                     }
                 } else {
                     let future = self.context.load_manager.load_movie_into_clip(
@@ -3164,7 +3171,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     /// If the clip executing a script is removed during execution, return from this activation.
     /// Should be called after any action that could potentially destroy a clip (gotos, etc.)
     fn continue_if_base_clip_exists(&self) -> Result<FrameControl<'gc>, Error<'gc>> {
-        if self.base_clip.avm1_removed() {
+        if self.base_clip.avm1_removed() && !self.is_unload_target(self.base_clip) {
             Ok(FrameControl::Return(ReturnType::Explicit(Value::Undefined)))
         } else {
             Ok(FrameControl::Continue)

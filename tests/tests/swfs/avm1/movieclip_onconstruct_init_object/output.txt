@@ -1,0 +1,5 @@
+onConstruct attached before init value=undefined
+attachMovie final value: attach init
+onConstruct duplicated before init value=undefined
+duplicateMovieClip final value: duplicate init
+INIT_OBJECT_ORDER_COMPLETE

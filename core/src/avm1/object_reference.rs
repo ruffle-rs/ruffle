@@ -74,7 +74,7 @@ impl<'gc> MovieClipReference<'gc> {
         // We can't use as_display_object here as we explicitly don't want to convert `SuperObjects`
         let display_object = object.as_display_object_no_super()?;
         let (path, cached) = if let DisplayObject::MovieClip(mc) = display_object {
-            (mc.path(), display_object.object1()?)
+            (mc.path(), object)
         } else if activation.swf_version() <= 5 {
             let display_object = Self::process_swf5_references(activation, display_object)?;
 
@@ -133,8 +133,11 @@ impl<'gc> MovieClipReference<'gc> {
             .and_then(|c| c.upgrade(activation.gc()))
             && let Some(display_object) = cache.as_display_object_no_super()
         {
-            // We have to fallback to manual path-walking if the object is removed
-            if !display_object.avm1_removed() {
+            // Replaced AVM1 state is no longer a valid cached reference, even
+            // when another object keeps it alive. Fall back to the original path.
+            if (!display_object.avm1_removed() || activation.is_unload_target(display_object))
+                && cache.is_valid_movie_clip_reference_target()
+            {
                 let display_object = Self::process_swf5_references(activation, display_object)?;
 
                 // Note that there is a bug here but this *is* how it works in Flash:
@@ -181,6 +184,37 @@ impl<'gc> MovieClipReference<'gc> {
         } else {
             None
         }
+    }
+
+    /// Resolve this reference for a deferred AVM1 unloadMovie operation.
+    ///
+    /// Unlike ordinary reference resolution, this skips cached or path-resolved
+    /// targets that are pending AVM1 removal, allowing a replacement at the
+    /// original path to be found.
+    pub fn resolve_reference_for_deferred_unload(
+        self,
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Option<DisplayObject<'gc>> {
+        // Resolve the saved path at execution time. A renamed original target
+        // must not shadow a replacement now occupying its former path.
+        self.0.cached_object.take();
+
+        let mut start = Some(activation.get_or_create_level(self.0.path.level));
+
+        // Traverse the saved path, skipping pending-removal children at
+        // every segment, not just at the final target.
+        for part in self.0.path.path_segments.iter() {
+            start = start.and_then(|parent| {
+                parent.as_container().and_then(|container| {
+                    container
+                        .child_by_name_excluding_avm1_removals(part, activation.is_case_sensitive())
+                })
+            });
+        }
+
+        let start = start?;
+
+        Self::process_swf5_references(activation, start)
     }
 
     /// Convert this reference to an `Object`

@@ -1,0 +1,2 @@
+nested child helper result: helper result
+NESTED_CHILD_HELPER_COMPLETE

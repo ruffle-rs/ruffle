@@ -352,7 +352,20 @@ pub fn broadcast_internal<'gc>(
 
         has_listeners = true;
         if method_name.is_empty() {
-            listener_object.call(method_name, activation, listener, call_args)?;
+            // Calling a broadcaster listener as a function does not go through
+            // Object::call_method_inner, so retain the current-clip redirect here.
+            let (listener_object, listener_value) = if !listener_object
+                .is_valid_movie_clip_reference_target()
+                && let Some(current_object) = listener_object
+                    .as_display_object()
+                    .and_then(|display_object| display_object.as_movie_clip())
+                    .and_then(|movie_clip| movie_clip.object1())
+            {
+                (current_object, Value::Object(current_object))
+            } else {
+                (listener_object, listener)
+            };
+            listener_object.call(method_name, activation, listener_value, call_args)?;
         } else {
             listener_object.call_method(
                 method_name,

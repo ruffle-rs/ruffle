@@ -87,6 +87,9 @@ pub struct Avm1<'gc> {
     /// The list of all movie clips in execution order.
     clip_exec_list: Option<MovieClip<'gc>>,
 
+    /// The display object whose AVM1 onUnload handler is currently executing.
+    current_unload_target: Option<DisplayObject<'gc>>,
+
     /// If getBounds / getRect is called on a MovieClip with invalid bounds and the
     /// target space is identical to the origin space, but the target is not the
     /// MovieClip itself, the call can return either the default invalid rectangle
@@ -111,6 +114,18 @@ pub struct Avm1<'gc> {
 }
 
 impl<'gc> Avm1<'gc> {
+    pub(crate) fn is_unload_target(&self, display_object: DisplayObject<'gc>) -> bool {
+        self.current_unload_target
+            .is_some_and(|target| DisplayObject::ptr_eq(target, display_object))
+    }
+
+    pub(crate) fn replace_unload_target(
+        &mut self,
+        target: Option<DisplayObject<'gc>>,
+    ) -> Option<DisplayObject<'gc>> {
+        std::mem::replace(&mut self.current_unload_target, target)
+    }
+
     pub fn new(context: &mut StringContext<'gc>, player_version: u8) -> Self {
         let gc_context = context.gc();
 
@@ -126,6 +141,7 @@ impl<'gc> Avm1<'gc> {
             max_recursion_depth: 255,
             has_mouse_listener: false,
             clip_exec_list: None,
+            current_unload_target: None,
 
             use_new_invalid_bounds_value: false,
             lazy_initialized_prototypes: Vec::new(),
@@ -143,6 +159,7 @@ impl<'gc> Avm1<'gc> {
         active_clip: DisplayObject<'gc>,
         name: &str,
         code: SwfSlice,
+        is_unload: bool,
         context: &mut UpdateContext<'gc>,
     ) {
         if context.avm1.halted {
@@ -171,8 +188,20 @@ impl<'gc> Avm1<'gc> {
             None,
             &[],
         );
+        let previous_unload_target = is_unload.then(|| {
+            child_activation
+                .context
+                .avm1
+                .replace_unload_target(Some(active_clip))
+        });
         if let Err(e) = child_activation.run_actions(code) {
             Self::handle_error(&mut child_activation, e);
+        }
+        if let Some(previous_unload_target) = previous_unload_target {
+            child_activation
+                .context
+                .avm1
+                .replace_unload_target(previous_unload_target);
         }
     }
 
@@ -291,6 +320,7 @@ impl<'gc> Avm1<'gc> {
         obj: Object<'gc>,
         name: AvmString<'gc>,
         args: &[Value<'gc>],
+        is_unload: bool,
         context: &mut UpdateContext<'gc>,
     ) {
         if context.avm1.halted {
@@ -301,8 +331,25 @@ impl<'gc> Avm1<'gc> {
         let name_utf8 = &name.to_utf8_lossy();
         let mut activation =
             Activation::from_nothing(context, ActivationIdentifier::root(name_utf8), active_clip);
+        let previous_unload_target = is_unload.then(|| {
+            activation
+                .context
+                .avm1
+                .replace_unload_target(Some(active_clip))
+        });
 
-        let _ = obj.call_method(name, args, &mut activation, ExecutionReason::Special);
+        if is_unload {
+            let _ = obj.call_method_for_unload(name, args, &mut activation);
+        } else {
+            let _ = obj.call_method(name, args, &mut activation, ExecutionReason::Special);
+        }
+
+        if let Some(previous_unload_target) = previous_unload_target {
+            activation
+                .context
+                .avm1
+                .replace_unload_target(previous_unload_target);
+        }
     }
 
     pub fn notify_system_listeners(

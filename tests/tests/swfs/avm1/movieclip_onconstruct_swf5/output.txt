@@ -1,0 +1,3 @@
+duplicate exists: true
+SWF5 onConstruct calls: 0
+SWF5_ONCONSTRUCT_COMPLETE

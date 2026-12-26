@@ -788,7 +788,7 @@ fn attach_movie<'gc>(
     if let Some(new_clip) = activation
         .context
         .library
-        .library_for_movie(movie_clip.movie())
+        .library_for_movie(movie_clip.avm1_library_movie())
         .and_then(|l| l.instantiate_by_export_name(&export_name, activation.gc()))
     {
         new_clip.set_placed_by_avm1_script(true);
@@ -836,8 +836,7 @@ fn create_empty_movie_clip<'gc>(
     movie_clip.replace_at_depth(activation.context, new_clip.into(), depth);
     new_clip.post_instantiation(activation.context, None, Instantiator::Avm1, true);
 
-    new_clip.call_on_construct_handler(activation.context);
-
+    // post_instantiation invokes onConstruct for AVM1-script-created clips.
     Ok(new_clip.object1_or_undef())
 }
 
@@ -965,13 +964,12 @@ pub fn clone_sprite<'gc>(
     }
 
     let movie = parent.movie();
+    let library_movie = parent.avm1_library_movie();
     #[allow(clippy::question_mark)]
     let cloned_sprite = if sprite.id() != 0 {
-        // Clip from SWF; instantiate a new copy.
-        let library = context.library.library_for_movie(movie).unwrap();
-        library
-            .instantiate_by_id(sprite.id(), context.gc())
-            .unwrap()
+        // Clip from SWF; instantiate a new copy from the parent's movie library.
+        let library = context.library.library_for_movie(library_movie)?;
+        library.instantiate_by_id(sprite.id(), context.gc())?
     } else if sprite.as_movie_clip().is_some() {
         // Dynamically created MovieClip; create a new empty movie clip.
         MovieClip::new(movie, context.gc()).as_displayobject()
@@ -1626,9 +1624,14 @@ fn load_variables<'gc>(
     let url = url_val.coerce_to_string(activation)?;
     let method = args.get(1).cloned().unwrap_or(Value::Undefined);
     let method = NavigationMethod::from_method_str(&method.coerce_to_string(activation)?);
-    let target = target.object1_or_bare(activation.gc());
-    let request = activation.object_into_request(target, url, method);
-    let future = crate::loader::load_form_into_object(activation.context, target, request);
+    let target_object = target.object1_or_bare(activation.gc());
+    let request = activation.object_into_request(target_object, url, method);
+    let future = crate::loader::load_form_into_object(
+        activation.context,
+        target_object,
+        Some(target),
+        request,
+    );
     activation.context.navigator.spawn_future(future);
 
     Ok(Value::Undefined)
@@ -1639,7 +1642,7 @@ fn unload_movie<'gc>(
     activation: &mut Activation<'_, 'gc>,
     _args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    target.avm1_unload_movie(activation.context);
+    target.avm1_unload_movie(activation);
 
     Ok(Value::Undefined)
 }

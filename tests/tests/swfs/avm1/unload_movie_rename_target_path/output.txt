@@ -1,0 +1,7 @@
+rename target test started
+onUnload C
+renamed original exists=true
+renamed original mark=A
+replacement exists=true
+replacement mark=undefined
+UNLOAD_MOVIE_RENAME_TARGET_PATH_COMPLETE

@@ -1,0 +1,15 @@
+num_ticks = 90
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+frame_rate = 12.0
+
+[[compilers]]
+type = "Rascal"
+target = "loaded.swf"
+scripts = ["loaded.as"]
+swf_version = 8
+frame_rate = 12.0

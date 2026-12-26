@@ -2042,6 +2042,10 @@ impl Player {
             for cb in std::mem::take(context.post_frame_callbacks) {
                 (cb.callback)(context, cb.data);
             }
+
+            // Unloads queued during frame callbacks run after those callbacks.
+            // Unloads queued while frame-end actions run are deferred to the next frame.
+            Self::run_actions_at_frame_end(context);
         });
 
         self.needs_render = true;
@@ -2186,8 +2190,18 @@ impl Player {
     }
 
     pub fn run_actions(context: &mut UpdateContext<'_>) {
+        Self::run_actions_inner(context, false);
+    }
+
+    fn run_actions_at_frame_end(context: &mut UpdateContext<'_>) {
+        context.action_queue.set_frame_end_actions_running(true);
+        Self::run_actions_inner(context, true);
+        context.action_queue.set_frame_end_actions_running(false);
+    }
+
+    pub fn run_actions_inner(context: &mut UpdateContext<'_>, include_unload: bool) {
         // Note that actions can queue further actions, so a while loop is necessary here.
-        while let Some(action) = context.action_queue.pop_action() {
+        while let Some(action) = context.action_queue.pop_action(include_unload) {
             // We don't run frame actions if the clip was removed (or scheduled to be removed) after it queued the action.
             if !action.is_unload
                 && (!action.clip.movie().is_action_script_3()
@@ -2200,18 +2214,33 @@ impl Player {
                 // DoAction/clip event code.
                 ActionType::Normal { bytecode, name }
                 | ActionType::Initialize { bytecode, name } => {
-                    Avm1::run_stack_frame_for_action(action.clip, name, bytecode, context);
+                    context.action_queue.begin_frame_action();
+                    Avm1::run_stack_frame_for_action(
+                        action.clip,
+                        name,
+                        bytecode,
+                        action.is_unload,
+                        context,
+                    );
+                    context.action_queue.end_frame_action();
                 }
                 // Change the prototype of a MovieClip and run constructor events.
                 ActionType::Construct {
                     constructor: Some(constructor),
                     events,
+                    call_on_construct,
                 } => {
                     let mut activation = Activation::from_nothing(
                         context,
                         ActivationIdentifier::root("[Construct]"),
                         action.clip,
                     );
+                    let previous_unload_target = action.is_unload.then(|| {
+                        activation
+                            .context
+                            .avm1
+                            .replace_unload_target(Some(action.clip))
+                    });
                     // TODO(moulins): should this use `Object::prototype`?
                     if let Ok(prototype) = constructor.get(istr!("prototype"), &mut activation)
                         && let Some(object) = action.clip.object1()
@@ -2230,29 +2259,88 @@ impl Player {
                             );
                         }
 
+                        if call_on_construct && let Some(clip) = action.clip.as_movie_clip() {
+                            clip.call_on_construct_handler_with_activation(&mut activation);
+                        }
+
                         let _ = constructor.construct_on_existing(&mut activation, object, &[]);
+                    }
+                    if let Some(previous_unload_target) = previous_unload_target {
+                        activation
+                            .context
+                            .avm1
+                            .replace_unload_target(previous_unload_target);
                     }
                 }
                 // Run constructor events without changing the prototype.
                 ActionType::Construct {
                     constructor: None,
                     events,
+                    call_on_construct,
                 } => {
                     for event in events {
                         Avm1::run_stack_frame_for_action(
                             action.clip,
                             "[Construct]",
                             event,
+                            action.is_unload,
                             context,
                         );
+                    }
+
+                    if call_on_construct && let Some(clip) = action.clip.as_movie_clip() {
+                        clip.call_on_construct_handler(context);
                     }
                 }
                 // Event handler method call (e.g. onEnterFrame).
                 ActionType::Method { object, name, args } => {
-                    Avm1::run_stack_frame_for_method(action.clip, object, name, &args, context);
+                    Avm1::run_stack_frame_for_method(
+                        action.clip,
+                        object,
+                        name,
+                        &args,
+                        action.is_unload,
+                        context,
+                    );
                 }
 
-                // Event handler method call (e.g. onEnterFrame).
+                // Reconstruct and publish fresh AVM1 state during unloadMovie.
+                ActionType::ConstructAvm1UnloadedMovieClip { movie, generation } => {
+                    if let Some(clip) = action.clip.as_movie_clip() {
+                        clip.construct_avm1_unloaded_movie(context, movie, generation);
+                    }
+                }
+
+                ActionType::FinishAvm1Unload {
+                    movie,
+                    object,
+                    generation,
+                } => {
+                    if let Some(clip) = action.clip.as_movie_clip() {
+                        clip.finish_avm1_unload(context, movie, object, generation);
+                    }
+                }
+
+                ActionType::PerformAvm1UnloadMovie {
+                    generation,
+                    target,
+                    resolver_base_clip,
+                } => {
+                    if let Some(clip) = action.clip.as_movie_clip() {
+                        clip.perform_avm1_unload_movie(
+                            context,
+                            generation,
+                            target,
+                            resolver_base_clip,
+                        );
+                    }
+                }
+
+                ActionType::ClearAvm1UnloadEvent => {
+                    if let Some(clip) = action.clip.as_movie_clip() {
+                        clip.reset_avm1_unload_event();
+                    }
+                }
                 ActionType::NotifyListeners {
                     listener,
                     method,
