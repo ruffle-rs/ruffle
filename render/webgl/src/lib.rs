@@ -34,6 +34,8 @@ use web_sys::{
     WebGlTexture, WebGlUniformLocation, WebGlVertexArrayObject, WebglDebugRendererInfo,
 };
 
+mod context3d;
+
 #[derive(Error, Debug)]
 pub enum Error {
     #[error("Couldn't create GL context")]
@@ -173,6 +175,14 @@ impl BitmapHandleImpl for RegistryData {}
 fn as_registry_data(handle: &BitmapHandle) -> &RegistryData {
     <dyn Any>::downcast_ref(&*handle.0).expect("Bitmap handle must be webgl RegistryData")
 }
+
+#[derive(Debug)]
+struct WebGlSyncHandle {
+    handle: BitmapHandle,
+    area: PixelRegion,
+}
+
+impl SyncHandle for WebGlSyncHandle {}
 
 const MAX_GRADIENT_COLORS: usize = 15;
 
@@ -794,6 +804,9 @@ impl WebGlRenderBackend {
         self.mult_color = None;
         self.add_color = None;
 
+        // Context3D may have left its own framebuffer bound after present().
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
+
         // Bind to MSAA render buffer if using MSAA.
         if let Some(msaa_buffers) = &self.msaa_buffers {
             let gl = &self.gl;
@@ -994,15 +1007,134 @@ fn same_blend_mode(first: Option<&RenderBlendMode>, second: &RenderBlendMode) ->
     }
 }
 
+impl WebGlRenderBackend {
+    fn create_texture_framebuffer(
+        &self,
+        handle: &BitmapHandle,
+    ) -> Result<(WebGlFramebuffer, Option<WebGlFramebuffer>), BitmapError> {
+        let previous = self
+            .gl
+            .get_parameter(Gl::FRAMEBUFFER_BINDING)
+            .ok()
+            .and_then(|value| value.dyn_into::<WebGlFramebuffer>().ok());
+        let framebuffer = self.gl.create_framebuffer().ok_or_else(|| {
+            BitmapError::Unimplemented("Unable to create WebGL framebuffer".into())
+        })?;
+        self.gl
+            .bind_framebuffer(Gl::FRAMEBUFFER, Some(&framebuffer));
+        self.gl.framebuffer_texture_2d(
+            Gl::FRAMEBUFFER,
+            Gl::COLOR_ATTACHMENT0,
+            Gl::TEXTURE_2D,
+            Some(&as_registry_data(handle).texture),
+            0,
+        );
+        let complete =
+            self.gl.check_framebuffer_status(Gl::FRAMEBUFFER) == Gl::FRAMEBUFFER_COMPLETE;
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, previous.as_ref());
+        if !complete {
+            self.gl.delete_framebuffer(Some(&framebuffer));
+            return Err(BitmapError::Unimplemented(
+                "WebGL framebuffer is incomplete".into(),
+            ));
+        }
+        Ok((framebuffer, previous))
+    }
+
+    fn read_pixels_rgba(
+        &self,
+        handle: &BitmapHandle,
+        area: PixelRegion,
+    ) -> Result<Vec<u8>, BitmapError> {
+        let width = area.width();
+        let height = area.height();
+        if width == 0 || height == 0 {
+            return Ok(Vec::new());
+        }
+
+        let (framebuffer, previous) = self.create_texture_framebuffer(handle)?;
+        self.gl
+            .bind_framebuffer(Gl::FRAMEBUFFER, Some(&framebuffer));
+        let result = (|| -> Result<Vec<u8>, BitmapError> {
+            let texture_height = as_registry_data(handle).height;
+            let mut pixels = vec![0; (width * height * 4) as usize];
+            self.gl
+                .read_pixels_with_opt_u8_array(
+                    area.x_min as i32,
+                    texture_height as i32 - area.y_max as i32,
+                    width as i32,
+                    height as i32,
+                    Gl::RGBA,
+                    Gl::UNSIGNED_BYTE,
+                    Some(pixels.as_mut_slice()),
+                )
+                .into_js_result()
+                .map_err(|error| BitmapError::JavascriptError(error.into()))?;
+
+            // WebGL returns rows from bottom to top; BitmapData uses top to bottom.
+            let row_bytes = (width * 4) as usize;
+            for y in 0..(height / 2) as usize {
+                let opposite = height as usize - y - 1;
+                for byte in 0..row_bytes {
+                    pixels.swap(y * row_bytes + byte, opposite * row_bytes + byte);
+                }
+            }
+            Ok(pixels)
+        })();
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, previous.as_ref());
+        self.gl.delete_framebuffer(Some(&framebuffer));
+        result
+    }
+}
+
 impl RenderBackend for WebGlRenderBackend {
     fn render_offscreen(
         &mut self,
-        _handle: BitmapHandle,
-        _commands: CommandList,
+        handle: BitmapHandle,
+        commands: CommandList,
         _quality: StageQuality,
-        _bounds: PixelRegion,
+        bounds: PixelRegion,
     ) -> Option<Box<dyn SyncHandle>> {
-        None
+        let (framebuffer, previous) = match self.create_texture_framebuffer(&handle) {
+            Ok(value) => value,
+            Err(error) => {
+                log::error!("Unable to create offscreen WebGL framebuffer: {error}");
+                return None;
+            }
+        };
+        self.gl
+            .bind_framebuffer(Gl::FRAMEBUFFER, Some(&framebuffer));
+
+        let texture = as_registry_data(&handle);
+        let width = texture.width;
+        let height = texture.height;
+        let previous_view_matrix = self.view_matrix;
+        self.view_matrix = [
+            [2.0 / width as f32, 0.0, 0.0, 0.0],
+            [0.0, -2.0 / height as f32, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [-1.0, 1.0, 0.0, 1.0],
+        ];
+        self.gl.viewport(0, 0, width as i32, height as i32);
+        self.active_program = std::ptr::null();
+        self.mult_color = None;
+        self.add_color = None;
+
+        commands.execute(self);
+
+        self.view_matrix = previous_view_matrix;
+        self.active_program = std::ptr::null();
+        self.mult_color = None;
+        self.add_color = None;
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, previous.as_ref());
+        self.gl
+            .viewport(0, 0, self.renderbuffer_width, self.renderbuffer_height);
+        self.gl.delete_framebuffer(Some(&framebuffer));
+
+        Some(Box::new(WebGlSyncHandle {
+            handle,
+            area: bounds,
+        }))
     }
 
     fn viewport_dimensions(&self) -> ViewportDimensions {
@@ -1163,9 +1295,13 @@ impl RenderBackend for WebGlRenderBackend {
 
     fn create_context3d(
         &mut self,
-        _profile: Context3DProfile,
+        profile: Context3DProfile,
     ) -> Result<Box<dyn Context3D>, BitmapError> {
-        Err(BitmapError::Unimplemented("createContext3D".into()))
+        Ok(Box::new(context3d::WebGlContext3D::new(
+            self.gl.clone(),
+            self.gl2.clone(),
+            profile,
+        )?))
     }
 
     fn debug_info(&self) -> Cow<'static, str> {
@@ -1216,12 +1352,14 @@ impl RenderBackend for WebGlRenderBackend {
 
     fn resolve_sync_handle(
         &mut self,
-        _handle: Box<dyn SyncHandle>,
-        _with_rgba: RgbaBufRead,
+        handle: Box<dyn SyncHandle>,
+        with_rgba: RgbaBufRead,
     ) -> Result<(), ruffle_render::error::Error> {
-        Err(ruffle_render::error::Error::Unimplemented(
-            "Sync handle resolution".into(),
-        ))
+        let handle = Box::<dyn Any>::downcast::<WebGlSyncHandle>(handle)
+            .map_err(|_| BitmapError::Unimplemented("Invalid WebGL sync handle".into()))?;
+        let pixels = self.read_pixels_rgba(&handle.handle, handle.area)?;
+        with_rgba(&pixels, handle.area.width() * 4);
+        Ok(())
     }
 
     fn run_pixelbender_shader(
@@ -1312,7 +1450,42 @@ impl CommandHandler for WebGlRenderBackend {
         let mult_color = transform.color_transform.mult_rgba_normalized();
         let add_color = transform.color_transform.add_rgba_normalized();
 
+        // Context3D shares the GL context; restore the renderer-owned quad VAO
+        // and its buffers before drawing.
         self.bind_vertex_array(Some(&draw.vao));
+        self.gl
+            .bind_buffer(Gl::ARRAY_BUFFER, Some(&draw.vertex_buffer.buffer));
+        self.gl.vertex_attrib_pointer_with_i32(
+            self.bitmap_program.vertex_position_location,
+            2,
+            Gl::FLOAT,
+            false,
+            12,
+            0,
+        );
+        self.gl
+            .enable_vertex_attrib_array(self.bitmap_program.vertex_position_location);
+        if self.bitmap_program.vertex_color_location != 0xffff_ffff {
+            self.gl.vertex_attrib_pointer_with_i32(
+                self.bitmap_program.vertex_color_location,
+                4,
+                Gl::UNSIGNED_BYTE,
+                true,
+                12,
+                8,
+            );
+            self.gl
+                .enable_vertex_attrib_array(self.bitmap_program.vertex_color_location);
+        }
+        for attribute in 0..NUM_VERTEX_ATTRIBUTES {
+            if attribute != self.bitmap_program.vertex_position_location
+                && attribute != self.bitmap_program.vertex_color_location
+            {
+                self.gl.disable_vertex_attrib_array(attribute);
+            }
+        }
+        self.gl
+            .bind_buffer(Gl::ELEMENT_ARRAY_BUFFER, Some(&draw.index_buffer.buffer));
 
         let program = &self.bitmap_program;
 
@@ -1363,6 +1536,7 @@ impl CommandHandler for WebGlRenderBackend {
         self.gl
             .tex_parameteri(Gl::TEXTURE_2D, Gl::TEXTURE_WRAP_T, wrap);
 
+        // Snapshot all bindings and attribute state immediately before the draw.
         // Draw the triangles.
         self.gl
             .draw_elements_with_i32(Gl::TRIANGLE_FAN, draw.num_indices, Gl::UNSIGNED_INT, 0);
@@ -1516,8 +1690,29 @@ impl CommandHandler for WebGlRenderBackend {
         }
     }
 
-    fn render_stage3d(&mut self, _bitmap: BitmapHandle, _transform: Transform) {
-        panic!("Stage3D should not have been created on WebGL backend")
+    fn render_stage3d(&mut self, bitmap: BitmapHandle, transform: Transform) {
+        let texture = as_registry_data(&bitmap);
+        // Context3D shares this WebGL context and may leave its own framebuffer,
+        // viewport, program, and blend functions active. Restore the main stage target.
+        self.gl.bind_framebuffer(Gl::FRAMEBUFFER, None);
+        if let Some(msaa_buffers) = &self.msaa_buffers {
+            self.gl
+                .bind_framebuffer(Gl::FRAMEBUFFER, Some(&msaa_buffers.render_framebuffer));
+        }
+        self.gl
+            .viewport(0, 0, self.renderbuffer_width, self.renderbuffer_height);
+        self.active_program = std::ptr::null();
+        self.mult_color = None;
+        self.add_color = None;
+        self.apply_blend_mode(
+            self.blend_modes
+                .last()
+                .cloned()
+                .unwrap_or(RenderBlendMode::Builtin(BlendMode::Normal)),
+        );
+
+        let region = PixelRegion::for_region(0, 0, texture.width, texture.height);
+        self.render_bitmap(bitmap, transform, true, PixelSnapping::Never, region);
     }
 
     fn draw_rect(&mut self, color: Color, matrix: Matrix) {
@@ -1690,9 +1885,7 @@ impl Drop for Buffer {
 #[derive(Debug)]
 struct Draw {
     draw_type: DrawType,
-    #[expect(dead_code)]
     vertex_buffer: Buffer,
-    #[expect(dead_code)]
     index_buffer: Buffer,
     vao: WebGlVertexArrayObject,
     num_indices: i32,

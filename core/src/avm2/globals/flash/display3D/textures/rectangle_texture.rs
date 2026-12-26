@@ -32,10 +32,13 @@ pub fn upload_from_bitmap_data<'gc>(
         let source_obj = args.get_object(activation, 0, "source")?;
 
         if let Some(source) = source_obj.as_bitmap_data() {
-            texture.context3d().copy_bitmapdata_to_texture(
-                &source.sync(activation.context.renderer).borrow(),
+            texture.context3d().upload_bitmapdata_to_texture(
+                source,
                 texture.handle(),
                 0,
+                0,
+                activation.gc(),
+                activation.context.renderer,
             );
         } else {
             unreachable!("Argument is BitmapData-typed");

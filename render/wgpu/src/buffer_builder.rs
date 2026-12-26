@@ -1,7 +1,8 @@
 use bytemuck::{AnyBitPattern, NoUninit};
 use std::ops::Range;
 use wgpu::BufferAddress;
-use wgpu::util::DeviceExt;
+
+use crate::utils::create_buffer_with_data;
 
 pub struct BufferBuilder {
     inner: Vec<u8>,
@@ -62,14 +63,11 @@ impl BufferBuilder {
     pub fn finish(
         self,
         device: &wgpu::Device,
+        queue: &wgpu::Queue,
         label: Option<String>,
         usage: wgpu::BufferUsages,
     ) -> wgpu::Buffer {
-        device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: label.as_deref(),
-            contents: &self.inner,
-            usage,
-        })
+        create_buffer_with_data(device, queue, &self.inner, usage, label)
     }
 
     pub fn copy_to(

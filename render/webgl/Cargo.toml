@@ -15,6 +15,8 @@ workspace = true
 bytemuck = { workspace = true, features = ["derive"] }
 js-sys = { workspace = true }
 log = { workspace = true }
+naga = { workspace = true, features = ["glsl-out"] }
+naga-agal = { path = "../naga-agal" }
 ruffle_render = { path = "..", features = ["tessellator", "web"] }
 ruffle_web_common = { path = "../../web/common" }
 swf = { path = "../../swf" }
@@ -25,6 +27,6 @@ wasm-bindgen = { workspace = true }
 workspace = true
 features = [
     "HtmlCanvasElement", "OesVertexArrayObject", "WebGl2RenderingContext", "WebGlBuffer", "WebglDebugRendererInfo",
-    "WebGlFramebuffer", "WebGlProgram", "WebGlRenderbuffer", "WebGlRenderingContext", "WebGlShader", "WebGlTexture",
-    "WebGlUniformLocation", "WebGlVertexArrayObject",
+    "WebGlFramebuffer", "WebGlProgram", "WebGlRenderbuffer", "WebGlRenderingContext", "WebGlSampler", "WebGlShader",
+    "WebGlTexture", "WebGlUniformLocation", "WebGlVertexArrayObject",
 ]

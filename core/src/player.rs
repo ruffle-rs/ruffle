@@ -2032,8 +2032,12 @@ impl Player {
 
         self.update(|context| {
             // TODO: Is this order correct?
+            let stage = context.stage;
             run_all_phases_avm2(context);
             Avm1::run_frame(context);
+            if !stage.movie().is_action_script_3() {
+                stage.check_requested_context3ds(context);
+            }
             AudioManager::update_sounds(context);
             LocalConnections::update_connections(context);
 

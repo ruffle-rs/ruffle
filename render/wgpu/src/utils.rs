@@ -1,6 +1,7 @@
 use crate::buffer_pool::BufferDescription;
 use crate::descriptors::Descriptors;
 use std::borrow::Cow;
+#[cfg(not(target_family = "wasm"))]
 use wgpu::util::DeviceExt;
 use wgpu::{CommandEncoder, TextureFormat};
 
@@ -72,17 +73,46 @@ pub fn get_backend_names(backends: wgpu::Backends) -> Vec<&'static str> {
     names
 }
 
+/// Creates a buffer initialized with `data`.
+///
+/// On the webgpu backend we cannot use `create_buffer_init`: Chrome/Dawn fails
+/// `GPUDevice.createBuffer` with `mappedAtCreation == true` even for small
+/// buffers ("size is too large for the implementation when mappedAtCreation
+/// == true"). Instead we create the buffer unmapped and upload the data with
+/// `writeBuffer`, which requires 4-byte aligned sizes, so both the buffer and
+/// the data are padded up to a multiple of 4 bytes.
 pub fn create_buffer_with_data(
     device: &wgpu::Device,
+    queue: &wgpu::Queue,
     data: &[u8],
     usage: wgpu::BufferUsages,
     label: Option<String>,
 ) -> wgpu::Buffer {
-    device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-        usage,
-        label: label.as_deref(),
-        contents: data,
-    })
+    #[cfg(target_family = "wasm")]
+    {
+        let padded_len = data.len().next_multiple_of(4);
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: label.as_deref(),
+            size: padded_len as wgpu::BufferAddress,
+            usage: usage | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        if padded_len > 0 {
+            let mut padded = data.to_vec();
+            padded.resize(padded_len, 0);
+            queue.write_buffer(&buffer, 0, &padded);
+        }
+        buffer
+    }
+    #[cfg(not(target_family = "wasm"))]
+    {
+        let _ = queue;
+        device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            usage,
+            label: label.as_deref(),
+            contents: data,
+        })
+    }
 }
 
 // Based off wgpu example 'capture'

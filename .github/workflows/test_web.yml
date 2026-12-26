@@ -177,6 +177,17 @@ jobs:
           name: selfhosted-dist
           path: web/packages/selfhosted/dist
 
+      - name: Install graphics libraries for headless Firefox
+        if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
+          {
+            echo "LIBGL_ALWAYS_SOFTWARE=1"
+            echo "GALLIUM_DRIVER=llvmpipe"
+          } >> "$GITHUB_ENV"
+
       - name: Run browser-based tests
         working-directory: web
         shell: bash -l {0}

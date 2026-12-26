@@ -11,12 +11,13 @@ use crate::utils::{BufferDimensions, capture_image, format_list, get_backend_nam
 use bytemuck::{Pod, Zeroable};
 use descriptors::Descriptors;
 use ruffle_render::backend::RawTexture;
-use ruffle_render::bitmap::{BitmapHandle, BitmapHandleImpl, PixelRegion, SyncHandle};
+use ruffle_render::bitmap::{BitmapHandle, BitmapHandleImpl, PixelRegion, RgbaBufRead, SyncHandle};
 use ruffle_render::shape_utils::GradientType;
 use ruffle_render::tessellator::{Gradient as TessGradient, Vertex as TessVertex};
 use std::any::Any;
 use std::cell::{Cell, OnceCell};
-use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use swf::GradientSpread;
 pub use wgpu;
 pub use wgpu_profiler;
@@ -157,6 +158,116 @@ impl From<TessGradient> for GradientUniforms {
 }
 
 #[derive(Debug)]
+pub struct PendingQueueSyncHandle {
+    // Keeps the pooled buffer alive until the map callback has finished.
+    _buffer: Arc<PoolEntry<wgpu::Buffer, BufferDimensions>>,
+    buffer_handle: wgpu::Buffer,
+    copy_dimensions: BufferDimensions,
+    result: Arc<Mutex<Option<Result<(), wgpu::BufferAsyncError>>>>,
+    cancelled: Arc<AtomicBool>,
+    cleaned_up: Arc<AtomicBool>,
+}
+
+fn finish_readback(buffer: &wgpu::Buffer, cleaned_up: &AtomicBool, unmap: bool) {
+    if cleaned_up.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    if unmap {
+        buffer.unmap();
+    }
+}
+
+impl PendingQueueSyncHandle {
+    fn new(
+        buffer: PoolEntry<wgpu::Buffer, BufferDimensions>,
+        copy_dimensions: BufferDimensions,
+    ) -> Self {
+        let buffer_handle = buffer.clone();
+        let buffer = Arc::new(buffer);
+        let result = Arc::new(Mutex::new(None));
+        let cancelled = Arc::new(AtomicBool::new(false));
+        let cleaned_up = Arc::new(AtomicBool::new(false));
+
+        let callback_buffer = buffer_handle.clone();
+        let callback_pool_entry = buffer.clone();
+        let callback_result = result.clone();
+        let callback_cancelled = cancelled.clone();
+        let callback_cleaned_up = cleaned_up.clone();
+        buffer_handle
+            .slice(..)
+            .map_async(wgpu::MapMode::Read, move |result| {
+                let unmap = result.is_ok();
+                *callback_result.lock().expect("Readback result lock failed") = Some(result);
+                if callback_cancelled.load(Ordering::Acquire) {
+                    finish_readback(&callback_buffer, &callback_cleaned_up, unmap);
+                }
+                // Keep the pool entry alive until this callback has completed.
+                drop(callback_pool_entry);
+            });
+
+        Self {
+            _buffer: buffer,
+            buffer_handle,
+            copy_dimensions,
+            result,
+            cancelled,
+            cleaned_up,
+        }
+    }
+
+    fn try_capture(
+        self,
+        with_rgba: RgbaBufRead<'_>,
+    ) -> Result<Option<Self>, ruffle_render::error::Error> {
+        let result = self
+            .result
+            .lock()
+            .expect("Readback result lock failed")
+            .take();
+        let Some(result) = result else {
+            return Ok(Some(self));
+        };
+
+        match result {
+            Ok(()) => {
+                let buffer_slice = self.buffer_handle.slice(..);
+                let map = buffer_slice
+                    .get_mapped_range()
+                    .expect("Buffer slice must be mappable");
+                with_rgba(&map, self.copy_dimensions.padded_bytes_per_row);
+                drop(map);
+                finish_readback(&self.buffer_handle, &self.cleaned_up, true);
+                Ok(None)
+            }
+            Err(error) => {
+                finish_readback(&self.buffer_handle, &self.cleaned_up, false);
+                Err(ruffle_render::error::Error::Unimplemented(
+                    format!("WebGPU readback failed: {error}").into(),
+                ))
+            }
+        }
+    }
+}
+
+impl Drop for PendingQueueSyncHandle {
+    fn drop(&mut self) {
+        self.cancelled.store(true, Ordering::Release);
+        let result = self.result.lock().expect("Readback result lock failed");
+        if result.is_some() {
+            let unmap = matches!(&*result, Some(Ok(())));
+            drop(result);
+            finish_readback(&self.buffer_handle, &self.cleaned_up, unmap);
+        }
+    }
+}
+
+#[derive(Debug)]
+pub enum TryCaptureResult {
+    Ready,
+    Pending(QueueSyncHandle),
+}
+
+#[derive(Debug)]
 pub enum QueueSyncHandle {
     AlreadyCopied {
         index: Option<wgpu::SubmissionIndex>,
@@ -170,6 +281,7 @@ pub enum QueueSyncHandle {
         descriptors: Arc<Descriptors>,
         pool: Arc<BufferPool<wgpu::Buffer, BufferDimensions>>,
     },
+    Pending(PendingQueueSyncHandle),
 }
 
 impl SyncHandle for QueueSyncHandle {}
@@ -250,6 +362,75 @@ impl QueueSyncHandle {
                     .set(texture.copy_count.get().saturating_add(1));
 
                 image
+            }
+            QueueSyncHandle::Pending(_) => {
+                panic!("Pending WebGPU readback cannot be captured synchronously")
+            }
+        }
+    }
+
+    pub fn try_capture(
+        self,
+        with_rgba: RgbaBufRead<'_>,
+        frame: &mut ActiveFrame,
+    ) -> Result<TryCaptureResult, ruffle_render::error::Error> {
+        match self {
+            QueueSyncHandle::Pending(pending) => match pending.try_capture(with_rgba)? {
+                Some(pending) => Ok(TryCaptureResult::Pending(QueueSyncHandle::Pending(pending))),
+                None => Ok(TryCaptureResult::Ready),
+            },
+            QueueSyncHandle::AlreadyCopied {
+                buffer,
+                copy_dimensions,
+                ..
+            } => Ok(TryCaptureResult::Pending(QueueSyncHandle::Pending(
+                PendingQueueSyncHandle::new(buffer, copy_dimensions),
+            ))),
+            QueueSyncHandle::NotCopied {
+                handle,
+                copy_area,
+                descriptors,
+                pool,
+            } => {
+                let texture = as_texture(&handle);
+                let buffer_dimensions = BufferDimensions::new(
+                    copy_area.width() as usize,
+                    copy_area.height() as usize,
+                    texture.texture.format(),
+                );
+                let buffer = pool.take(&descriptors, buffer_dimensions.clone());
+                frame.command_encoder.copy_texture_to_buffer(
+                    wgpu::TexelCopyTextureInfo {
+                        texture: &texture.texture,
+                        mip_level: 0,
+                        origin: wgpu::Origin3d {
+                            x: copy_area.x_min,
+                            y: copy_area.y_min,
+                            z: 0,
+                        },
+                        aspect: wgpu::TextureAspect::All,
+                    },
+                    wgpu::TexelCopyBufferInfo {
+                        buffer: &buffer,
+                        layout: wgpu::TexelCopyBufferLayout {
+                            offset: 0,
+                            bytes_per_row: Some(buffer_dimensions.padded_bytes_per_row),
+                            rows_per_image: None,
+                        },
+                    },
+                    wgpu::Extent3d {
+                        width: copy_area.width(),
+                        height: copy_area.height(),
+                        depth_or_array_layers: 1,
+                    },
+                );
+                let _ = frame.submit_direct(&descriptors);
+                texture
+                    .copy_count
+                    .set(texture.copy_count.get().saturating_add(1));
+                Ok(TryCaptureResult::Pending(QueueSyncHandle::Pending(
+                    PendingQueueSyncHandle::new(buffer, buffer_dimensions),
+                )))
             }
         }
     }

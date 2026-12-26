@@ -6,6 +6,7 @@ use crate::avm2::object::{Object, TObject};
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_render::backend::{Context3DTextureFormat, Texture};
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use super::{ClassObject, Context3DObject};
@@ -24,6 +25,7 @@ impl<'gc> TextureObject<'gc> {
         context3d: Context3DObject<'gc>,
         handle: Rc<dyn Texture>,
         original_format: Context3DTextureFormat,
+        is_cube: bool,
         class: ClassObject<'gc>,
     ) -> Object<'gc> {
         TextureObject(Gc::new(
@@ -32,7 +34,9 @@ impl<'gc> TextureObject<'gc> {
                 base: ScriptObjectData::new(class),
                 context3d,
                 original_format,
-                handle,
+                is_cube,
+                handle: RefCell::new(handle),
+                disposed: Cell::new(false),
             },
         ))
         .into()
@@ -42,12 +46,33 @@ impl<'gc> TextureObject<'gc> {
         self.0.original_format
     }
 
+    pub fn is_cube(self) -> bool {
+        self.0.is_cube
+    }
+
     pub fn handle(self) -> Rc<dyn Texture> {
-        self.0.handle.clone()
+        self.0.handle.borrow().clone()
     }
 
     pub fn context3d(self) -> Context3DObject<'gc> {
         self.0.context3d
+    }
+
+    pub fn is_disposed(self) -> bool {
+        self.0.disposed.get() || self.context3d().is_disposed()
+    }
+
+    pub fn dispose(self) {
+        if self.is_disposed() {
+            return;
+        }
+        let handle = self.handle();
+        self.context3d().dispose_texture(handle);
+        let disposed_handle = self
+            .context3d()
+            .with_context_3d(|ctx| ctx.disposed_texture_handle());
+        *self.0.handle.borrow_mut() = disposed_handle;
+        self.0.disposed.set(true);
     }
 }
 
@@ -63,8 +88,12 @@ pub struct TextureObjectData<'gc> {
     #[collect(require_static)]
     original_format: Context3DTextureFormat,
 
+    is_cube: bool,
+
     #[collect(require_static)]
-    handle: Rc<dyn Texture>,
+    handle: RefCell<Rc<dyn Texture>>,
+
+    disposed: Cell<bool>,
 }
 
 impl<'gc> TObject<'gc> for TextureObject<'gc> {

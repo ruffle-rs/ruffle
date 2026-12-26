@@ -1,4 +1,4 @@
-use std::io::Read;
+use std::io::{Error as IoError, ErrorKind, Read};
 
 use byteorder::{BigEndian, ReadBytesExt};
 use num_derive::FromPrimitive;
@@ -61,13 +61,16 @@ impl ATFTexture {
         let _length;
         let mut actual_mip_count = None;
 
-        if bytes[3] == 0xFF {
-            actual_mip_count = Some(bytes[2] >> 1);
+        if bytes.get(3) == Some(&0xFF) {
+            let header = *bytes;
+            actual_mip_count = Some(header[2] >> 1);
             if actual_mip_count == Some(0) {
                 actual_mip_count = None;
             }
-            version = bytes[4];
-            *bytes = &bytes[5..];
+            version = *header
+                .get(4)
+                .ok_or_else(|| IoError::from(ErrorKind::UnexpectedEof))?;
+            *bytes = &header[5..];
             _length = bytes.read_u32::<byteorder::LittleEndian>()?;
         } else {
             version = 0;
@@ -84,8 +87,14 @@ impl ATFTexture {
                 version = version
             )
         })?;
-        let width = 1 << bytes.read_u8()?;
-        let height = 1 << bytes.read_u8()?;
+        let width_exponent = bytes.read_u8()? as u32;
+        let height_exponent = bytes.read_u8()? as u32;
+        let width = 1u32
+            .checked_shl(width_exponent)
+            .ok_or_else(|| IoError::new(ErrorKind::InvalidData, "Invalid ATF width"))?;
+        let height = 1u32
+            .checked_shl(height_exponent)
+            .ok_or_else(|| IoError::new(ErrorKind::InvalidData, "Invalid ATF height"))?;
 
         let mip_count = bytes.read_u8()?;
         let mip_count = actual_mip_count.unwrap_or(mip_count);
@@ -107,30 +116,25 @@ impl ATFTexture {
                 match format {
                     ATFFormat::RGB888 | ATFFormat::RGBA8888 => {
                         let len = read_len(bytes)?;
-                        let mut data = vec![0; len as usize];
-                        bytes.read_exact(&mut data)?;
+                        let data = take_bytes(bytes, len)?;
                         face_mip_data[face].push(ATFTextureData::JpegXR(data));
                     }
                     ATFFormat::CompressedAlpha => {
-                        let dxt1_alpha_len = read_len(bytes)? as usize;
-                        let mut dxt1_alpha_compressed = vec![0; dxt1_alpha_len];
-                        bytes.read_exact(&mut dxt1_alpha_compressed)?;
+                        let dxt1_alpha_len = read_len(bytes)?;
+                        let dxt1_alpha_compressed = take_bytes(bytes, dxt1_alpha_len)?;
 
-                        let alpha_jpegxr_len = read_len(bytes)? as usize;
-                        let mut alpha_jpegxr = vec![0; alpha_jpegxr_len];
-                        bytes.read_exact(&mut alpha_jpegxr)?;
+                        let alpha_jpegxr_len = read_len(bytes)?;
+                        let alpha_jpegxr = take_bytes(bytes, alpha_jpegxr_len)?;
 
-                        let dxt5_rgb = read_len(bytes)? as usize;
-                        let mut dxt5_rgb_compressed = vec![0; dxt5_rgb];
-                        bytes.read_exact(&mut dxt5_rgb_compressed)?;
+                        let dxt5_rgb_len = read_len(bytes)?;
+                        let dxt5_rgb_compressed = take_bytes(bytes, dxt5_rgb_len)?;
 
-                        let bgr_jpegxr_len = read_len(bytes)? as usize;
-                        let mut bgr_jpegxr = vec![0; bgr_jpegxr_len];
-                        bytes.read_exact(&mut bgr_jpegxr)?;
+                        let bgr_jpegxr_len = read_len(bytes)?;
+                        let bgr_jpegxr = take_bytes(bytes, bgr_jpegxr_len)?;
 
                         for _ in 0..12 {
-                            let len = read_len(bytes)? as usize;
-                            *bytes = &bytes[len..];
+                            let len = read_len(bytes)?;
+                            skip_bytes(bytes, len)?;
                         }
 
                         face_mip_data[face].push(ATFTextureData::CompressedAlpha {
@@ -141,21 +145,17 @@ impl ATFTexture {
                         });
                     }
                     ATFFormat::RawCompressedAlpha => {
-                        let dxt5_len = read_len(bytes)? as usize;
-                        let mut dxt5 = vec![0; dxt5_len];
-                        bytes.read_exact(&mut dxt5)?;
+                        let dxt5_len = read_len(bytes)?;
+                        let dxt5 = take_bytes(bytes, dxt5_len)?;
 
-                        let pvrtc_len = read_len(bytes)? as usize;
-                        let mut pvrtc = vec![0; pvrtc_len];
-                        bytes.read_exact(&mut pvrtc)?;
+                        let pvrtc_len = read_len(bytes)?;
+                        let pvrtc = take_bytes(bytes, pvrtc_len)?;
 
-                        let etc1_len = read_len(bytes)? as usize;
-                        let mut etc1 = vec![0; etc1_len];
-                        bytes.read_exact(&mut etc1)?;
+                        let etc1_len = read_len(bytes)?;
+                        let etc1 = take_bytes(bytes, etc1_len)?;
 
-                        let etc2_len = read_len(bytes)? as usize;
-                        let mut etc2 = vec![0; etc2_len];
-                        bytes.read_exact(&mut etc2)?;
+                        let etc2_len = read_len(bytes)?;
+                        let etc2 = take_bytes(bytes, etc2_len)?;
 
                         face_mip_data[face].push(ATFTextureData::CompressedRawAlpha {
                             dxt5,
@@ -179,10 +179,8 @@ impl ATFTexture {
 
                         let mut all_data = vec![];
                         for _ in 0..num_records {
-                            let len = read_len(bytes)? as usize;
-                            let orig_len = all_data.len();
-                            all_data.resize(orig_len + len, 0);
-                            bytes.read_exact(&mut all_data[orig_len..])?;
+                            let len = read_len(bytes)?;
+                            all_data.extend(take_bytes(bytes, len)?);
                         }
                         face_mip_data[face].push(ATFTextureData::Unknown(all_data));
                     }
@@ -205,4 +203,48 @@ fn read_uint24<R: Read>(data: &mut R) -> Result<u32, Box<dyn std::error::Error>>
     let ch2 = data.read_u8()? as u32;
     let ch3 = data.read_u8()? as u32;
     Ok(ch3 | (ch2 << 8) | (ch1 << 16))
+}
+
+fn take_bytes(data: &mut &[u8], len: u32) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    let len = len as usize;
+    if len > data.len() {
+        return Err(IoError::from(ErrorKind::UnexpectedEof).into());
+    }
+
+    let remaining = *data;
+    let (taken, rest) = remaining.split_at(len);
+    *data = rest;
+    Ok(taken.to_vec())
+}
+
+fn skip_bytes(data: &mut &[u8], len: u32) -> Result<(), Box<dyn std::error::Error>> {
+    let len = len as usize;
+    if len > data.len() {
+        return Err(IoError::from(ErrorKind::UnexpectedEof).into());
+    }
+
+    let remaining = *data;
+    *data = &remaining[len..];
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ATFTexture;
+
+    #[test]
+    fn malformed_atf_data_returns_errors() {
+        let inputs: &[&[u8]] = &[
+            b"",
+            b"ATF",
+            b"ATF\xFF",
+            b"ATF\xFF\x00\x00",
+            b"ATF\x00\x00\x00\x01\xFF",
+            b"ATF\x00\x00\x00\x01\x00\x00\x01\xFF\xFF\xFF",
+        ];
+
+        for input in inputs {
+            assert!(ATFTexture::from_bytes(input).is_err());
+        }
+    }
 }

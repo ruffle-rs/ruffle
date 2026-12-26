@@ -1257,6 +1257,11 @@ pub fn make_agal_upload_error<'gc>(
 ) -> Error<'gc> {
     make_error!(match e {
         AgalError::EmptyProgram => argument_error(activation, error_message!(3615, ""), 3615),
+        AgalError::InvalidTokenField { field, value } => argument_error(
+            activation,
+            format!("AGAL validation failed: invalid {field} value {value}."),
+            0,
+        ),
         AgalError::InvalidHeader => argument_error(activation, error_message!(3612), 3612),
         AgalError::ReadError => argument_error(activation, error_message!(3612), 3612),
         AgalError::InvalidVersion => error(activation, error_message!(3615, "fragment"), 3615),
@@ -1313,10 +1318,18 @@ pub fn make_agal_upload_error<'gc>(
             error_message!(3649, shader_type, "destination operand", token),
             3649
         ),
-        AgalError::WriteFragmentRegister { token, shader_type } => error(
+        AgalError::DepthOutputIndexOutOfBounds { token, shader_type } => error(
             activation,
             error_message!(3749, shader_type, "destination operand", token),
             3749
+        ),
+        AgalError::DepthOutputOnlyFragment { shader_type: _ } => {
+            error(activation, error_message!(3750), 3750)
+        }
+        AgalError::DepthOutputInvalidWriteMask { token, shader_type } => error(
+            activation,
+            error_message!(3756, shader_type, "", token),
+            3756
         ),
         AgalError::FragmentRegisterAsSource {
             operand,

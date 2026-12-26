@@ -270,6 +270,32 @@ impl<'gc> BitmapData<'gc> {
         self.0.sync(renderer)
     }
 
+    pub fn set_pixel32(
+        &self,
+        mc: &Mutation<'gc>,
+        renderer: &mut dyn RenderBackend,
+        x: u32,
+        y: u32,
+        color: u32,
+    ) {
+        self.0.set_pixel32(mc, renderer, x, y, Color::from(color));
+    }
+
+    pub fn set_pixel(
+        &self,
+        mc: &Mutation<'gc>,
+        renderer: &mut dyn RenderBackend,
+        x: u32,
+        y: u32,
+        color: Color,
+    ) {
+        self.0.set_pixel(mc, renderer, x, y, color);
+    }
+
+    pub fn has_pending_gpu_readback(&self) -> bool {
+        self.0.has_pending_gpu_readback()
+    }
+
     pub fn bitmap_handle(
         &self,
         gc_context: &Mutation<'gc>,
@@ -363,6 +389,22 @@ impl<'gc> BitmapData<'gc> {
     }
 }
 
+/// A pixel operation deferred while a GPU -> CPU readback is pending.
+/// Operations are replayed in FIFO order after the fresh GPU pixels arrive.
+#[derive(Clone, Debug)]
+pub enum PendingOperation {
+    SetPixel32 { x: u32, y: u32, color: Color },
+    SetPixelPreserveAlpha { x: u32, y: u32, color: Color },
+}
+
+impl PendingOperation {
+    fn pixel(&self) -> (u32, u32) {
+        match self {
+            Self::SetPixel32 { x, y, .. } | Self::SetPixelPreserveAlpha { x, y, .. } => (*x, *y),
+        }
+    }
+}
+
 #[derive(Collect)]
 #[collect(no_drop)]
 pub struct BitmapRawData<'gc> {
@@ -398,6 +440,11 @@ pub struct BitmapRawData<'gc> {
     #[collect(require_static)]
     dirty_state: DirtyState,
 
+    /// Operations made while a GPU -> CPU readback is pending. They are
+    /// replayed in FIFO order after the fresh GPU pixels arrive.
+    #[collect(require_static)]
+    pending_ops: Vec<PendingOperation>,
+
     /// Holds an egui texture handle, used for rendering this Bitmap in the debug ui.
     /// This is automatically set to `None` when the texture is updated (either from
     /// marking the CPU side dirty, or from performing a GPU -> CPU sync).
@@ -429,7 +476,7 @@ mod wrapper {
     use ruffle_render::commands::CommandHandler;
     use std::cell::Ref;
 
-    use super::{BitmapRawData, DirtyState, copy_pixels_to_bitmapdata};
+    use super::{BitmapRawData, Color, DirtyState, PendingOperation, copy_pixels_to_bitmapdata};
 
     /// A wrapper type that ensures that we always wait for a pending
     /// GPU -> CPU sync to complete (using `sync_handle`) before accessing
@@ -485,6 +532,7 @@ mod wrapper {
                     avm2_object: None,
                     display_objects: vec![],
                     dirty_state: DirtyState::Clean,
+                    pending_ops: Vec::new(),
                     #[cfg(feature = "egui")]
                     egui_texture: Default::default(),
                 }
@@ -509,14 +557,20 @@ mod wrapper {
                 display_objects: vec![],
                 // We have no GPU texture, so there's no need to mark as dirty
                 dirty_state: DirtyState::Clean,
+                pending_ops: Vec::new(),
                 #[cfg(feature = "egui")]
                 egui_texture: Default::default(),
             }
         }
 
         // Provides access to the underlying `BitmapData`. If a GPU -> CPU sync
-        // is in progress, waits for it to complete
-        pub fn sync(&self, renderer: &mut dyn RenderBackend) -> GcRefLock<'gc, BitmapRawData<'gc>> {
+        // is in progress, waits for it to complete on backends where blocking
+        // is supported. WebGPU readbacks can instead remain pending.
+        fn sync_impl(
+            self,
+            renderer: &mut dyn RenderBackend,
+            allow_pending: bool,
+        ) -> GcRefLock<'gc, BitmapRawData<'gc>> {
             // SAFETY: The only fields that can store gc pointers are `avm2_object` and `dirty_callbacks`,
             // which we don't update here. Ideally, we would refactor this so that
             // `BitmapData` doesn't contain any gc pointers, allowing us to use a normal
@@ -526,21 +580,105 @@ mod wrapper {
                 .borrow_mut();
             match std::mem::replace(&mut write.dirty_state, DirtyState::Clean) {
                 DirtyState::GpuModified(sync_handle, bounds) => {
-                    renderer
-                        .resolve_sync_handle(
-                            sync_handle,
+                    let mut sync_handle = Some(sync_handle);
+                    let resolved = renderer
+                        .try_resolve_sync_handle(
+                            &mut sync_handle,
                             Box::new(|buffer, buffer_width| {
                                 copy_pixels_to_bitmapdata(&mut write, buffer, buffer_width, bounds)
                             }),
                         )
                         .expect("Failed to sync BitmapData");
-                    write.dirty_state = DirtyState::Clean;
-                    #[cfg(feature = "egui")]
-                    write.egui_texture.borrow_mut().take();
+                    if resolved {
+                        write.dirty_state = DirtyState::Clean;
+                        let ops = std::mem::take(&mut write.pending_ops);
+                        write.replay_pending_ops(&ops);
+                        if !write.flush_operation_regions(renderer, &ops) {
+                            write.dirty_state = DirtyState::CpuModified(bounds);
+                        }
+                        #[cfg(feature = "egui")]
+                        write.egui_texture.borrow_mut().take();
+                    } else {
+                        write.dirty_state = DirtyState::GpuModified(
+                            sync_handle
+                                .take()
+                                .expect("Pending sync handle must be retained"),
+                            bounds,
+                        );
+                        if !allow_pending {
+                            panic!("Synchronous GPU readback is pending on WebGPU");
+                        }
+                    }
                 }
                 old_state => write.dirty_state = old_state,
             }
             self.0
+        }
+
+        pub fn sync(&self, renderer: &mut dyn RenderBackend) -> GcRefLock<'gc, BitmapRawData<'gc>> {
+            self.sync_impl(renderer, false)
+        }
+
+        fn try_sync(self, renderer: &mut dyn RenderBackend) -> GcRefLock<'gc, BitmapRawData<'gc>> {
+            self.sync_impl(renderer, true)
+        }
+
+        /// Writes a pixel without waiting for an in-progress GPU readback.
+        /// The CPU pixel is updated immediately; the write is also kept in an
+        /// overlay so a later readback cannot overwrite it with stale pixels.
+        pub fn set_pixel32(
+            &self,
+            mc: &Mutation<'gc>,
+            _renderer: &mut dyn RenderBackend,
+            x: u32,
+            y: u32,
+            color: Color,
+        ) {
+            let mut write = self.0.borrow_mut(mc);
+            let color = color.to_premultiplied_alpha(write.transparency);
+            let readback_pending = matches!(write.dirty_state, DirtyState::GpuModified(_, _));
+            write.set_pixel32_raw(x, y, color);
+            if readback_pending {
+                write
+                    .pending_ops
+                    .push(PendingOperation::SetPixel32 { x, y, color });
+                #[cfg(feature = "egui")]
+                write.egui_texture.borrow_mut().take();
+                write.inform_display_objects(mc);
+            } else {
+                write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
+            }
+        }
+
+        /// Writes a pixel while preserving its current alpha. If a readback is
+        /// pending, the operation is queued and replayed with the fresh alpha.
+        pub fn set_pixel(
+            &self,
+            mc: &Mutation<'gc>,
+            _renderer: &mut dyn RenderBackend,
+            x: u32,
+            y: u32,
+            color: Color,
+        ) {
+            let mut write = self.0.borrow_mut(mc);
+            let readback_pending = matches!(write.dirty_state, DirtyState::GpuModified(_, _));
+            let new_color = if write.transparency {
+                let alpha = write.get_pixel32_raw(x, y).alpha();
+                color.with_alpha(alpha).to_premultiplied_alpha(true)
+            } else {
+                color.with_alpha(0xFF)
+            };
+            write.set_pixel32_raw(x, y, new_color);
+            if readback_pending {
+                write
+                    .pending_ops
+                    .push(PendingOperation::SetPixelPreserveAlpha { x, y, color });
+                #[cfg(feature = "egui")]
+                write.egui_texture.borrow_mut().take();
+                write.inform_display_objects(mc);
+            } else {
+                write.set_cpu_dirty(mc, PixelRegion::for_pixel(x, y));
+            }
         }
 
         /// Provides access to the underlying `BitmapHandle`.
@@ -568,6 +706,7 @@ mod wrapper {
             mc: &Mutation<'gc>,
         ) -> (GcRefLock<'gc, BitmapRawData<'gc>>, Option<PixelRegion>) {
             let mut write = self.0.borrow_mut(mc);
+            write.pending_ops.clear();
             let dirty_rect = match write.dirty_state {
                 DirtyState::GpuModified(_, rect) => {
                     write.dirty_state = DirtyState::Clean;
@@ -595,7 +734,7 @@ mod wrapper {
                 false
             };
             if needs_update {
-                self.sync(renderer);
+                self.try_sync(renderer);
             }
             self.0.borrow()
         }
@@ -618,6 +757,10 @@ mod wrapper {
 
         pub fn disposed(&self) -> bool {
             self.0.borrow().disposed
+        }
+
+        pub fn has_pending_gpu_readback(&self) -> bool {
+            matches!(self.0.borrow().dirty_state(), DirtyState::GpuModified(_, _))
         }
 
         pub fn transparency(&self) -> bool {
@@ -669,6 +812,8 @@ mod wrapper {
 
             // Note - we do a CPU -> GPU sync, but we do *not* do a GPU -> CPU sync
             // (rendering is done on the GPU, so the CPU pixels don't need to be up-to-date).
+            // Pending readback overlay operations are uploaded only after the
+            // readback resolves and they have been replayed.
             inner_bitmap_data.update_dirty_texture(context.renderer);
             let handle = inner_bitmap_data.bitmap_handle(context.renderer);
 
@@ -744,6 +889,7 @@ impl<'gc> BitmapRawData<'gc> {
             avm2_object: None,
             display_objects: vec![],
             dirty_state: DirtyState::Clean,
+            pending_ops: Vec::new(),
             #[cfg(feature = "egui")]
             egui_texture: Default::default(),
         }
@@ -764,6 +910,7 @@ impl<'gc> BitmapRawData<'gc> {
             avm2_object: None,
             disposed: false,
             dirty_state: DirtyState::Clean,
+            pending_ops: Vec::new(),
             display_objects: vec![],
             #[cfg(feature = "egui")]
             egui_texture: Default::default(),
@@ -778,6 +925,7 @@ impl<'gc> BitmapRawData<'gc> {
         self.width = 0;
         self.height = 0;
         self.pixels = Vec::new(); // free the CPU pixel buffer
+        self.pending_ops.clear();
         self.bitmap_handle = None;
         // There's no longer a handle to update
         self.dirty_state = DirtyState::Clean;
@@ -908,27 +1056,98 @@ impl<'gc> BitmapRawData<'gc> {
         &self.pixels
     }
 
+    /// Replays deferred operations on top of the freshly read GPU pixels.
+    fn replay_pending_ops(&mut self, ops: &[PendingOperation]) {
+        for op in ops {
+            let (x, y) = op.pixel();
+            if x >= self.width || y >= self.height {
+                continue;
+            }
+            match op {
+                PendingOperation::SetPixel32 { color, .. } => {
+                    self.set_pixel32_raw(x, y, *color);
+                }
+                PendingOperation::SetPixelPreserveAlpha { color, .. } => {
+                    if self.transparency {
+                        let alpha = self.get_pixel32_raw(x, y).alpha();
+                        self.set_pixel32_raw(
+                            x,
+                            y,
+                            color.with_alpha(alpha).to_premultiplied_alpha(true),
+                        );
+                    } else {
+                        self.set_pixel32_raw(x, y, color.with_alpha(0xFF));
+                    }
+                }
+            }
+        }
+    }
+
+    fn flush_pending_ops(&self, renderer: &mut dyn RenderBackend) -> bool {
+        let ops = self.pending_ops.clone();
+        self.flush_operation_regions(renderer, &ops)
+    }
+
+    /// Uploads the affected pixels without reading them back to the CPU.
+    fn flush_operation_regions(
+        &self,
+        renderer: &mut dyn RenderBackend,
+        ops: &[PendingOperation],
+    ) -> bool {
+        if ops.is_empty() {
+            return true;
+        }
+        let Some(handle) = self.bitmap_handle.clone() else {
+            // Registering the bitmap later will upload the current CPU pixels.
+            return true;
+        };
+        for op in ops {
+            let (x, y) = op.pixel();
+            if let Err(error) = renderer.update_texture(
+                &handle,
+                Bitmap::new(
+                    self.width(),
+                    self.height(),
+                    BitmapFormat::Rgba,
+                    self.pixels_rgba(),
+                ),
+                PixelRegion::for_pixel(x, y),
+            ) {
+                tracing::error!("Failed to flush pending bitmap writes: {:?}", error);
+                return false;
+            }
+        }
+        true
+    }
+
     // Updates the data stored with our `BitmapHandle` if this `BitmapRawData`
     // is dirty
     pub fn update_dirty_texture(&mut self, renderer: &mut dyn RenderBackend) {
         let handle = self.bitmap_handle(renderer);
-        match &self.dirty_state {
-            DirtyState::CpuModified(region) => {
-                if let Err(e) = renderer.update_texture(
-                    &handle,
-                    Bitmap::new(
-                        self.width(),
-                        self.height(),
-                        BitmapFormat::Rgba,
-                        self.pixels_rgba(),
-                    ),
-                    *region,
-                ) {
-                    tracing::error!("Failed to update dirty bitmap {:?}: {:?}", handle, e);
-                }
-                self.dirty_state = DirtyState::Clean
+        let cpu_region = match &self.dirty_state {
+            DirtyState::CpuModified(region) => Some(*region),
+            DirtyState::Clean | DirtyState::GpuModified(_, _) => None,
+        };
+        if let Some(region) = cpu_region {
+            if let Err(e) = renderer.update_texture(
+                &handle,
+                Bitmap::new(
+                    self.width(),
+                    self.height(),
+                    BitmapFormat::Rgba,
+                    self.pixels_rgba(),
+                ),
+                region,
+            ) {
+                tracing::error!("Failed to update dirty bitmap {:?}: {:?}", handle, e);
+                return;
             }
-            DirtyState::Clean | DirtyState::GpuModified(_, _) => {}
+            self.dirty_state = DirtyState::Clean;
+            if self.flush_pending_ops(renderer) {
+                self.pending_ops.clear();
+            } else {
+                self.dirty_state = DirtyState::CpuModified(region);
+            }
         }
     }
 

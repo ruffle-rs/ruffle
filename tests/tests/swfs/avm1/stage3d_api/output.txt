@@ -1,0 +1,182 @@
+Stage3D classes: true
+Context3D constants: true
+Stage3D count: 4
+Stage3D[0] type: object
+Stage3D[4] is undefined: true
+Stage3D constructor exists: true
+Stage3D constructor rejected: true
+Context3DBlendFactor constants: true
+Context3DBufferUsage constants: true
+Context3DClearMask constants: true
+Context3DCompareMode constants: true
+Context3DMipFilter constants: true
+Context3DProfile constants: true
+Context3DProgramType constants: true
+Context3DRenderMode constants: true
+Context3DStencilAction constants: true
+Context3DTextureFilter constants: true
+Context3DTextureFormat constants: true
+Context3DTriangleFace constants: true
+Context3DVertexBufferFormat constants: true
+Context3DWrapMode constants: true
+Context3D supportsVideoTexture: false
+requestContext3D type: function
+Stage3D prototype: true
+Stage3D error event fields: true
+Stage3D error event count: true
+Context3D before request is null: true
+Stage3D identity preserved: true
+Stage3D properties: true
+Invalid Stage3D coordinate rejected: true
+Invalid Context3D profile rejected: true
+Empty matching profiles rejected: true
+Invalid matching profile entry rejected: true
+Stage3D EventDispatcher methods available: true
+Stage3D context3DCreate event fields: true
+onContext3DCreate fired: true
+Context3D after request: object
+Context3D identity preserved: true
+Context3D enableErrorChecking: true
+Context3D profile: baseline
+Context3D driverInfo is available: true
+Max back buffer size is sufficient: true
+Back buffer size: 550x400
+Context3D createVideoTexture type: function
+Context3D createVideoTexture returns null: true
+Invalid back buffer size rejected: true
+VertexBuffer3D: object
+IndexBuffer3D: object
+Program3D: object
+Program3D upload: function
+Context3D prototypes: true
+Buffer uploads: ok
+ByteArray buffer uploads: ok
+ByteArray primitive reads, endian, and position: true
+ByteArray default big endian read: true
+ByteArray readBytes offset and position: true
+ByteArray readBytes supports overlapping self-copy: true
+ByteArray readBytes reads remaining bytes by default: true
+ByteArray out-of-range read rejected: true
+ByteArray position preserved after failed read: true
+ByteArray UTF strings and bytesAvailable: true
+ByteArray incomplete UTF read rejected: true
+ByteArray position after incomplete UTF read: true
+ByteArray short UTFBytes read rejected: true
+ByteArray bytesAvailable property is read-only: true
+ByteArray Windows-1252 multi-byte round trip: true
+ByteArray UTF-16LE multi-byte round trip: true
+ByteArray UTF-16BE multi-byte round trip: true
+ByteArray out-of-range multi-byte read rejected: true
+ByteArray boolean and unsigned short writes: true
+ByteArray clear resets length, position, and bytesAvailable: true
+ByteArray remains writable after clear: true
+ByteArray zlib compress/uncompress round trip: true
+ByteArray invalid compression algorithm rejected: true
+ByteArray invalid compressed data rejected: true
+ByteArray preserved after failed decompression: true
+Invalid vertex buffer stride rejected: true
+Invalid index buffer size rejected: true
+Short vertex buffer upload rejected: true
+Short ByteArray vertex upload rejected: true
+Dynamic buffer creation and dispose: ok
+Upload to disposed VertexBuffer3D rejected: true
+Upload to disposed IndexBuffer3D rejected: true
+Binding disposed VertexBuffer3D rejected: true
+Drawing with disposed IndexBuffer3D rejected: true
+Invalid buffer usage rejected: true
+Program3D shaders uploaded: ok
+Program3D accepts ByteArray shaders: true
+Program constants: ok
+ByteArray program constants: ok
+Short ByteArray program constants rejected: true
+Short program constants rejected: true
+Out-of-range program constants rejected: true
+Program matrix constants: ok
+Out-of-range matrix constants rejected: true
+Texture upload and binding: ok
+ByteArray texture upload: ok
+ByteArray texture mip upload: ok
+BitmapData texture mip upload: ok
+Short ByteArray texture upload rejected: true
+Short ByteArray mip upload rejected: true
+Invalid texture mip level rejected: true
+Invalid compressed texture upload rejected: true
+Malformed compressed texture upload rejected: true
+Valid compressed ATF upload succeeded: true
+Compressed ATF upload with nonzero offset succeeded: true
+Out-of-range compressed ATF offset rejected: true
+Compressed ATF dimension mismatch rejected: true
+Invalid compressed ATF mip count rejected: true
+Valid compressed cube ATF upload succeeded: true
+Oversized texture upload rejected: true
+Invalid texture sampler rejected: true
+Invalid sampler state index rejected: true
+Invalid texture format rejected: true
+Invalid program type rejected: true
+Invalid matrix rejected: true
+Invalid culling mode rejected: true
+Invalid depth compare mode rejected: true
+Invalid blend factor rejected: true
+Invalid stencil face rejected: true
+Rectangle texture has no compressed upload method: true
+Rectangle texture creation, upload, and binding: ok
+Cube texture mip uploads: ok
+Invalid cube upload side rejected: true
+Invalid cube surface rejected: true
+Invalid 2D texture surface rejected: true
+Cube texture creation, face uploads, and binding: ok
+Sampler state: ok
+Anisotropic sampler state: ok
+Invalid sampler wrap rejected: true
+Invalid sampler mipfilter rejected: true
+Nearest mip sampler state: ok
+Linear mip sampler state: ok
+Cube texture sampled: ok
+ATF cubemap samples all six face colors: true
+Malformed async ATF upload returns before parsing: true
+Async upload can be disposed before callback: true
+Async 2D upload returns before textureReady: true
+Async 6-face, 2-mip cube upload returns before textureReady: true
+Scissor rectangle: ok
+Render target: ok
+Program, vertex binding, and triangle draw: ok
+Invalid scissor rejected with error checking: true
+Missing vertex attribute rejected with error checking: true
+Negative vertex attribute index rejected: true
+Out-of-range vertex attribute index rejected: true
+Out-of-range vertex buffer offset rejected: true
+Invalid vertex format rejected: true
+Vertex buffer unbinding: ok
+Scissor reset: ok
+Back buffer restored: ok
+Stencil state: ok
+Vertex color shader draw: ok
+Render texture sampled: ok
+Invalid AGAL upload throws: true
+Selecting invalid Program3D throws: true
+Selecting disposed Program3D throws: true
+Upload to disposed Program3D rejected: true
+Texture dispose: ok
+Upload to disposed Texture rejected: true
+Binding disposed Texture rejected: true
+Draw after invalid upload: ok
+Out-of-range triangle draw rejected: true
+drawToBitmapData captures magenta triangle: true
+Context3D state and frame calls: ok
+Draw without clear rejected: true
+Async 2D textureReady event: true
+Async cube textureReady event: true
+Failed async uploads do not dispatch textureReady: true
+Default Context3D dispose requests recreation: true
+Old Context3D rejects calls after dispose: true
+Texture use after Context3D dispose rejected: true
+Program3D use after Context3D dispose rejected: true
+Default dispose recreated Context3D: true
+Context3D recreated by dispose() is usable: true
+dispose(true) requests recreation: true
+Context3D disposed with true rejects calls: true
+dispose(true) created a fresh Context3D: true
+Context3D recreated by dispose(true) is usable: true
+Stage3D listeners fire once per context creation: true
+Removed Stage3D listener was not called: true
+Final dispose(false) clears Stage3D context: true

@@ -13,7 +13,7 @@ use ruffle_render::pixel_bender::{
 };
 use ruffle_render::pixel_bender_support::{ImageInputTexture, PixelBenderShaderArgument};
 use smallvec::{SmallVec, smallvec_inline};
-use wgpu::util::{DeviceExt, StagingBelt};
+use wgpu::util::StagingBelt;
 use wgpu::{
     BindGroupEntry, BindingResource, BlendComponent, BufferDescriptor, BufferUsages,
     ColorTargetState, ColorWrites, CommandEncoder, PipelineLayout, RenderPipeline,
@@ -23,6 +23,7 @@ use wgpu::{
 
 use crate::filters::{FilterSource, VERTEX_BUFFERS_DESCRIPTION_FILTERS};
 use crate::raw_texture_as_texture;
+use crate::utils::create_buffer_with_data;
 use crate::{
     Texture, as_texture, backend::WgpuRenderBackend, descriptors::Descriptors, target::RenderTarget,
 };
@@ -635,13 +636,13 @@ pub(super) fn run_pixelbender_shader_impl(
 
     staging_belt.finish();
 
-    let vertices = descriptors
-        .device
-        .create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: create_debug_label!("Filter vertices").as_deref(),
-            contents: bytemuck::cast_slice(&[source.vertices()]),
-            usage: BufferUsages::VERTEX,
-        });
+    let vertices = create_buffer_with_data(
+        &descriptors.device,
+        &descriptors.queue,
+        bytemuck::cast_slice(&[source.vertices()]),
+        BufferUsages::VERTEX,
+        create_debug_label!("Filter vertices"),
+    );
 
     let pipeline = compiled_shader.get_pipeline(descriptors, sample_count, target.format());
 
