@@ -1872,6 +1872,7 @@ pub fn draw<'gc>(
         IBitmapDrawable::DisplayObject(object) => {
             let options = RenderOptions {
                 apply_transform: false,
+                apply_blend_mode: false,
                 ..Default::default()
             };
             object.render_with_options(&mut render_context, options);
