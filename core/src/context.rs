@@ -734,6 +734,11 @@ pub enum ActionType<'gc> {
     Construct {
         constructor: Option<Avm1Object<'gc>>,
         events: Vec<SwfSlice>,
+        /// Whether to call onConstruct after the construct event handlers.
+        ///
+        /// Timeline-instantiated clips use this. AVM1-script-created clips
+        /// invoke onConstruct synchronously during instantiation instead.
+        call_on_construct: bool,
     },
 
     /// Construct fresh AVM1 state before the old unload handlers run.
@@ -803,10 +808,12 @@ impl fmt::Debug for ActionType<'_> {
             ActionType::Construct {
                 constructor,
                 events,
+                call_on_construct,
             } => f
                 .debug_struct("ActionType::Construct")
                 .field("constructor", constructor)
                 .field("events", events)
+                .field("call_on_construct", call_on_construct)
                 .finish(),
             ActionType::ConstructAvm1UnloadedMovieClip { .. } => {
                 f.write_str("ActionType::ConstructAvm1UnloadedMovieClip")

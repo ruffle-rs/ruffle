@@ -2224,6 +2224,7 @@ impl Player {
                 ActionType::Construct {
                     constructor: Some(constructor),
                     events,
+                    call_on_construct,
                 } => {
                     let mut activation = Activation::from_nothing(
                         context,
@@ -2254,6 +2255,10 @@ impl Player {
                             );
                         }
 
+                        if call_on_construct && let Some(clip) = action.clip.as_movie_clip() {
+                            clip.call_on_construct_handler_with_activation(&mut activation);
+                        }
+
                         let _ = constructor.construct_on_existing(&mut activation, object, &[]);
                     }
                     if let Some(previous_unload_target) = previous_unload_target {
@@ -2267,6 +2272,7 @@ impl Player {
                 ActionType::Construct {
                     constructor: None,
                     events,
+                    call_on_construct,
                 } => {
                     for event in events {
                         Avm1::run_stack_frame_for_action(
@@ -2276,6 +2282,10 @@ impl Player {
                             action.is_unload,
                             context,
                         );
+                    }
+
+                    if call_on_construct && let Some(clip) = action.clip.as_movie_clip() {
+                        clip.call_on_construct_handler(context);
                     }
                 }
                 // Event handler method call (e.g. onEnterFrame).
