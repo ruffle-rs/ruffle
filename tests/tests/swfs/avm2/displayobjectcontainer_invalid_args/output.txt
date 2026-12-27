@@ -1,0 +1,2163 @@
+// getChildAt(index), 0 children
+getChildAt(0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(4294967297) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(1.9) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(-0.9) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(NaN) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(Infinity) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt(undefined) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt("1") -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+getChildAt("foo") -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+// removeChildAt(index), 0 children
+removeChildAt(0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(4294967297) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(1.9) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(-0.9) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(NaN) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(Infinity) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt(undefined) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt("1") -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildAt("foo") -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+// removeChildren(index), 0 children
+removeChildren(0) -> undefined
+  children: 
+removeChildren(2) -> undefined
+  children: 
+removeChildren(3) -> undefined
+  children: 
+removeChildren(4) -> undefined
+  children: 
+removeChildren(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildren(2147483647) -> undefined
+  children: 
+removeChildren(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildren(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+removeChildren(4294967297) -> undefined
+  children: 
+removeChildren(1.9) -> undefined
+  children: 
+removeChildren(-0.9) -> undefined
+  children: 
+removeChildren(NaN) -> undefined
+  children: 
+removeChildren(Infinity) -> undefined
+  children: 
+removeChildren(null) -> undefined
+  children: 
+removeChildren(undefined) -> undefined
+  children: 
+removeChildren("1") -> undefined
+  children: 
+removeChildren("foo") -> undefined
+  children: 
+// addChildAt(new child, index), 0 children
+addChildAt([new], 0) -> [new]
+  children: new
+addChildAt([new], 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], -2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 4294967297) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], 1.9) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], -0.9) -> [new]
+  children: new
+addChildAt([new], NaN) -> [new]
+  children: new
+addChildAt([new], Infinity) -> [new]
+  children: new
+addChildAt([new], null) -> [new]
+  children: new
+addChildAt([new], undefined) -> [new]
+  children: new
+addChildAt([new], "1") -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: 
+addChildAt([new], "foo") -> [new]
+  children: new
+// getChildAt(index), 3 children
+getChildAt(0) -> [a]
+  children: a b c
+getChildAt(2) -> [c]
+  children: a b c
+getChildAt(3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/getChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+getChildAt(4294967297) -> [b]
+  children: a b c
+getChildAt(1.9) -> [b]
+  children: a b c
+getChildAt(-0.9) -> [a]
+  children: a b c
+getChildAt(NaN) -> [a]
+  children: a b c
+getChildAt(Infinity) -> [a]
+  children: a b c
+getChildAt(null) -> [a]
+  children: a b c
+getChildAt(undefined) -> [a]
+  children: a b c
+getChildAt("1") -> [b]
+  children: a b c
+getChildAt("foo") -> [a]
+  children: a b c
+// removeChildAt(index), 3 children
+removeChildAt(0) -> [a]
+  children: b c
+removeChildAt(2) -> [c]
+  children: a b
+removeChildAt(3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildAt(4294967297) -> [b]
+  children: a c
+removeChildAt(1.9) -> [b]
+  children: a c
+removeChildAt(-0.9) -> [a]
+  children: b c
+removeChildAt(NaN) -> [a]
+  children: b c
+removeChildAt(Infinity) -> [a]
+  children: b c
+removeChildAt(null) -> [a]
+  children: b c
+removeChildAt(undefined) -> [a]
+  children: b c
+removeChildAt("1") -> [b]
+  children: a c
+removeChildAt("foo") -> [a]
+  children: b c
+// removeChildren(index), 3 children
+removeChildren(0) -> undefined
+  children: 
+removeChildren(2) -> undefined
+  children: a b
+removeChildren(3) -> undefined
+  children: a b c
+removeChildren(4) -> undefined
+  children: a b c
+removeChildren(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildren(2147483647) -> undefined
+  children: a b c
+removeChildren(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildren(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+removeChildren(4294967297) -> undefined
+  children: a
+removeChildren(1.9) -> undefined
+  children: a
+removeChildren(-0.9) -> undefined
+  children: 
+removeChildren(NaN) -> undefined
+  children: 
+removeChildren(Infinity) -> undefined
+  children: 
+removeChildren(null) -> undefined
+  children: 
+removeChildren(undefined) -> undefined
+  children: 
+removeChildren("1") -> undefined
+  children: a
+removeChildren("foo") -> undefined
+  children: 
+// addChildAt(new child, index), 3 children
+addChildAt([new], 0) -> [new]
+  children: new a b c
+addChildAt([new], 2) -> [new]
+  children: a b new c
+addChildAt([new], 3) -> [new]
+  children: a b c new
+addChildAt([new], 4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([new], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([new], 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([new], -2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([new], 4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([new], 4294967297) -> [new]
+  children: a new b c
+addChildAt([new], 1.9) -> [new]
+  children: a new b c
+addChildAt([new], -0.9) -> [new]
+  children: new a b c
+addChildAt([new], NaN) -> [new]
+  children: new a b c
+addChildAt([new], Infinity) -> [new]
+  children: new a b c
+addChildAt([new], null) -> [new]
+  children: new a b c
+addChildAt([new], undefined) -> [new]
+  children: new a b c
+addChildAt([new], "1") -> [new]
+  children: a new b c
+addChildAt([new], "foo") -> [new]
+  children: new a b c
+// addChildAt(existing child, index)
+addChildAt([b], 0) -> [b]
+  children: b a c
+addChildAt([b], 2) -> [b]
+  children: a c b
+addChildAt([b], 3) -> [b]
+  children: a c b
+addChildAt([b], 4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([b], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([b], 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([b], -2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([b], 4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+addChildAt([b], 4294967297) -> [b]
+  children: a b c
+addChildAt([b], 1.9) -> [b]
+  children: a b c
+addChildAt([b], -0.9) -> [b]
+  children: b a c
+addChildAt([b], NaN) -> [b]
+  children: b a c
+addChildAt([b], Infinity) -> [b]
+  children: b a c
+addChildAt([b], null) -> [b]
+  children: b a c
+addChildAt([b], undefined) -> [b]
+  children: b a c
+addChildAt([b], "1") -> [b]
+  children: a b c
+addChildAt([b], "foo") -> [b]
+  children: b a c
+// setChildIndex(existing child, index)
+setChildIndex([b], 0) -> undefined
+  children: b a c
+setChildIndex([b], 2) -> undefined
+  children: a c b
+setChildIndex([b], 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], 4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], -2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], 4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
+  children: a b c
+setChildIndex([b], 4294967297) -> undefined
+  children: a b c
+setChildIndex([b], 1.9) -> undefined
+  children: a b c
+setChildIndex([b], -0.9) -> undefined
+  children: b a c
+setChildIndex([b], NaN) -> undefined
+  children: b a c
+setChildIndex([b], Infinity) -> undefined
+  children: b a c
+setChildIndex([b], null) -> undefined
+  children: b a c
+setChildIndex([b], undefined) -> undefined
+  children: b a c
+setChildIndex([b], "1") -> undefined
+  children: a b c
+setChildIndex([b], "foo") -> undefined
+  children: b a c
+// swapChildrenAt(index, index), 3 children
+swapChildrenAt(-1, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(-1, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(-1, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(-1, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(-1, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(-1, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(0, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(0, 0) -> undefined
+  children: a b c
+swapChildrenAt(0, 1) -> undefined
+  children: b a c
+swapChildrenAt(0, 2) -> undefined
+  children: c b a
+swapChildrenAt(0, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(0, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(1, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(1, 0) -> undefined
+  children: b a c
+swapChildrenAt(1, 1) -> undefined
+  children: a b c
+swapChildrenAt(1, 2) -> undefined
+  children: a c b
+swapChildrenAt(1, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(1, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2, 0) -> undefined
+  children: c b a
+swapChildrenAt(2, 1) -> undefined
+  children: a c b
+swapChildrenAt(2, 2) -> undefined
+  children: a b c
+swapChildrenAt(2, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(3, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+swapChildrenAt(2147483647, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+// swapChildrenAt(0, index), 0 children
+swapChildrenAt(0, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+swapChildrenAt(0, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+swapChildrenAt(0, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+swapChildrenAt(0, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+swapChildrenAt(0, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+swapChildrenAt(0, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/swapChildrenAt()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+// removeChildren(index, index), 3 children
+removeChildren(-1, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(-1, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(-1, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(-1, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(-1, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(-1, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(0, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(0, 0) -> undefined
+  children: b c
+removeChildren(0, 1) -> undefined
+  children: c
+removeChildren(0, 2) -> undefined
+  children: 
+removeChildren(0, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(0, 2147483647) -> undefined
+  children: 
+removeChildren(1, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(1, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(1, 1) -> undefined
+  children: a c
+removeChildren(1, 2) -> undefined
+  children: a
+removeChildren(1, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(1, 2147483647) -> undefined
+  children: a
+removeChildren(2, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2, 2) -> undefined
+  children: a b
+removeChildren(2, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2, 2147483647) -> undefined
+  children: a b
+removeChildren(3, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(3, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(3, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(3, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(3, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(3, 2147483647) -> undefined
+  children: a b c
+removeChildren(2147483647, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2147483647, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2147483647, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2147483647, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2147483647, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: a b c
+removeChildren(2147483647, 2147483647) -> undefined
+  children: a b c
+// removeChildren(0, index), 0 children
+removeChildren(0, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+removeChildren(0, 0) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+removeChildren(0, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+removeChildren(0, 2) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+removeChildren(0, 3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
+  children: 
+removeChildren(0, 2147483647) -> undefined
+  children: 
+// addChild(child)
+addChild(null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChild([container]) -> [class ArgumentError]
+ArgumentError: Error #2024: An object cannot be added as a child of itself.
+	at flash.display::DisplayObjectContainer/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChild([parent]) -> [class ArgumentError]
+ArgumentError: Error #2150: An object cannot be added as a child to one of it's children (or children's children, etc.).
+	at flash.display::DisplayObjectContainer/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChild([grandparent]) -> [class ArgumentError]
+ArgumentError: Error #2150: An object cannot be added as a child to one of it's children (or children's children, etc.).
+	at flash.display::DisplayObjectContainer/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChild([stage]) -> [class ArgumentError]
+ArgumentError: Error #3783: A Stage object cannot be added as the child of another object.
+	at flash.display::DisplayObjectContainer/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChild([a]) -> [a]
+  children: b c a
+addChild([c]) -> [c]
+  children: a b c
+addChild([grandchild]) -> [grandchild]
+  children: a b c grandchild
+addChild([sibling]) -> [sibling]
+  children: a b c sibling
+addChild([orphan]) -> [orphan]
+  children: a b c orphan
+// contains(child)
+contains(null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/contains()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+contains([container]) -> true
+  children: a b c
+contains([parent]) -> false
+  children: a b c
+contains([grandparent]) -> false
+  children: a b c
+contains([stage]) -> false
+  children: a b c
+contains([a]) -> true
+  children: a b c
+contains([c]) -> true
+  children: a b c
+contains([grandchild]) -> true
+  children: a b c
+contains([sibling]) -> false
+  children: a b c
+contains([orphan]) -> false
+  children: a b c
+// getChildIndex(child)
+getChildIndex(null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([container]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([parent]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([grandparent]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([stage]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([a]) -> 0
+  children: a b c
+getChildIndex([c]) -> 2
+  children: a b c
+getChildIndex([grandchild]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([sibling]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+getChildIndex([orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// removeChild(child)
+removeChild(null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([container]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([parent]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([grandparent]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([stage]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([a]) -> [a]
+  children: b c
+removeChild([c]) -> [c]
+  children: a b
+removeChild([grandchild]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([sibling]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+removeChild([orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// addChildAt(child, 0)
+addChildAt(null, 0) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([container], 0) -> [class ArgumentError]
+ArgumentError: Error #2024: An object cannot be added as a child of itself.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([parent], 0) -> [class ArgumentError]
+ArgumentError: Error #2150: An object cannot be added as a child to one of it's children (or children's children, etc.).
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([grandparent], 0) -> [class ArgumentError]
+ArgumentError: Error #2150: An object cannot be added as a child to one of it's children (or children's children, etc.).
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([stage], 0) -> [class ArgumentError]
+ArgumentError: Error #3783: A Stage object cannot be added as the child of another object.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([a], 0) -> [a]
+  children: a b c
+addChildAt([c], 0) -> [c]
+  children: c a b
+addChildAt([grandchild], 0) -> [grandchild]
+  children: grandchild a b c
+addChildAt([sibling], 0) -> [sibling]
+  children: sibling a b c
+addChildAt([orphan], 0) -> [orphan]
+  children: orphan a b c
+// addChildAt(child, -1)
+addChildAt(null, -1) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([container], -1) -> [class ArgumentError]
+ArgumentError: Error #2024: An object cannot be added as a child of itself.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([parent], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([grandparent], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([stage], -1) -> [class ArgumentError]
+ArgumentError: Error #3783: A Stage object cannot be added as the child of another object.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([a], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([c], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([grandchild], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([sibling], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([orphan], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// addChildAt(child, 100)
+addChildAt(null, 100) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([container], 100) -> [class ArgumentError]
+ArgumentError: Error #2024: An object cannot be added as a child of itself.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([parent], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([grandparent], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([stage], 100) -> [class ArgumentError]
+ArgumentError: Error #3783: A Stage object cannot be added as the child of another object.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([a], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([c], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([grandchild], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([sibling], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+addChildAt([orphan], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/addChildAt()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// setChildIndex(child, 0)
+setChildIndex(null, 0) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([container], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([parent], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([grandparent], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([stage], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([a], 0) -> undefined
+  children: a b c
+setChildIndex([c], 0) -> undefined
+  children: c a b
+setChildIndex([grandchild], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([sibling], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([orphan], 0) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// setChildIndex(child, -1)
+setChildIndex(null, -1) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([container], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([parent], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([grandparent], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([stage], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([a], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([c], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([grandchild], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([sibling], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([orphan], -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// setChildIndex(child, 100)
+setChildIndex(null, 100) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([container], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([parent], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([grandparent], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([stage], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([a], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([c], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([grandchild], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([sibling], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+setChildIndex([orphan], 100) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/setChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+  children: a b c
+// called on the stage
+addChild([stage]) -> [class ArgumentError]
+ArgumentError: Error #3783: A Stage object cannot be added as the child of another object.
+	at flash.display::DisplayObjectContainer/addChild()
+	at flash.display::Stage/addChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+contains([stage]) -> true
+getChildIndex([stage]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/getChildIndex()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+removeChild([stage]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/removeChild()
+	at Test$/call()
+	at Test/testChildren()
+	at Test()
+// swapChildren(child, child)
+null, null
+swapChildren(null, null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+null, child
+swapChildren(null, [a]) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+null, last child
+swapChildren(null, [c]) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+null, orphan
+swapChildren(null, [orphan]) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+self, null
+swapChildren([container], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+self, child
+swapChildren([container], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+self, last child
+swapChildren([container], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+self, orphan
+swapChildren([container], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+parent, null
+swapChildren([parent], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+parent, child
+swapChildren([parent], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+parent, last child
+swapChildren([parent], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+parent, orphan
+swapChildren([parent], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandparent, null
+swapChildren([grandparent], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandparent, child
+swapChildren([grandparent], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandparent, last child
+swapChildren([grandparent], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandparent, orphan
+swapChildren([grandparent], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+stage, null
+swapChildren([stage], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+stage, child
+swapChildren([stage], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+stage, last child
+swapChildren([stage], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+stage, orphan
+swapChildren([stage], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+child, null
+swapChildren([a], null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+child, child
+swapChildren([a], [a]) -> undefined
+  children: a b c
+child, last child
+swapChildren([a], [c]) -> undefined
+  children: c b a
+child, orphan
+swapChildren([a], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+last child, null
+swapChildren([c], null) -> [class TypeError]
+TypeError: Error #2007: Parameter child must be non-null.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+last child, child
+swapChildren([c], [a]) -> undefined
+  children: c b a
+last child, last child
+swapChildren([c], [c]) -> undefined
+  children: a b c
+last child, orphan
+swapChildren([c], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandchild, null
+swapChildren([grandchild], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandchild, child
+swapChildren([grandchild], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandchild, last child
+swapChildren([grandchild], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+grandchild, orphan
+swapChildren([grandchild], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+sibling, null
+swapChildren([sibling], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+sibling, child
+swapChildren([sibling], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+sibling, last child
+swapChildren([sibling], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+sibling, orphan
+swapChildren([sibling], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+orphan, null
+swapChildren([orphan], null) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+orphan, child
+swapChildren([orphan], [a]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+orphan, last child
+swapChildren([orphan], [c]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+orphan, orphan
+swapChildren([orphan], [orphan]) -> [class ArgumentError]
+ArgumentError: Error #2025: The supplied DisplayObject must be a child of the caller.
+	at flash.display::DisplayObjectContainer/swapChildren()
+	at Test$/call()
+	at Test/testSwapChildren()
+	at Test()
+  children: a b c
+// getChildByName(name)
+getChildByName("a") -> [a]
+  children: a b c a  5
+getChildByName("A") -> null
+  children: a b c a  5
+getChildByName("b") -> [b]
+  children: a b c a  5
+getChildByName("") -> []
+  children: a b c a  5
+getChildByName("missing") -> null
+  children: a b c a  5
+getChildByName(5) -> [5]
+  children: a b c a  5
+getChildByName(null) -> [class TypeError]
+TypeError: Error #2007: Parameter name must be non-null.
+	at flash.display::DisplayObjectContainer/getChildByName()
+	at Test$/call()
+	at Test/testNames()
+	at Test()
+  children: a b c a  5
+getChildByName(undefined) -> [class TypeError]
+TypeError: Error #2007: Parameter name must be non-null.
+	at flash.display::DisplayObjectContainer/getChildByName()
+	at Test$/call()
+	at Test/testNames()
+	at Test()
+  children: a b c a  5
+index of a: 0
+// Done
