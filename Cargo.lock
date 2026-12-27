@@ -4870,7 +4870,6 @@ dependencies = [
  "ruffle_render",
  "ruffle_video",
  "ruffle_wstr",
- "scopeguard",
  "serde",
  "serde_json",
  "slotmap",
