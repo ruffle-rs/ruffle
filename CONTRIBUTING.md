@@ -377,29 +377,7 @@ If you are adding a new test, commit both your SWF source (`.fla` and/or `.as` f
 
 ## Commit Message Guidelines
 
-Here is a sample commit message:
-
-```
-web: Fix incorrect rendering of gradients
-```
-
-* If applicable, prefix the first line with a tag indicating the relevant area of changes:
-  * `core:`
-  * `desktop:`
-  * `web:`
-  * `avm1:`
-  * `avm2:`
-  * `docs:`
-  * `chore:`
-  * `tests:`
-* Capitalize the first letter following the tag.
-* Limit line length to 72 characters.
-* Use the present tense and imperative mood ("fix", not "fixed" nor "fixes").
-* Write more detailed info on following lines when applicable.
-  **Note: it's usually applicable.**
-  Please describe your changes and add all required context so that people working on it in the future can see the big picture of your changes.
-* Prefer referencing issues, PRs, or commits in the description, not in the first line.
-* Do not use keywords to close/address issues ("close #23"), do it in the PR description instead.
+See [docs/contributing/commit-messages.md](docs/contributing/commit-messages.md).
 
 ## Pull Requests
 
