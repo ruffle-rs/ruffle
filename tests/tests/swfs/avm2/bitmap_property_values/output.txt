@@ -1,0 +1,354 @@
+// pixelSnapping, initially never
+"never"
+  never
+"always"
+  always
+"auto"
+  auto
+"Never"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+"ALWAYS"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+"Auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+" auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+"foo"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+0
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+null
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+undefined
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  never
+object
+toString called
+  always
+// pixelSnapping, initially auto
+"never"
+  never
+"always"
+  always
+"auto"
+  auto
+"Never"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+"ALWAYS"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+"Auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+" auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+"foo"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+0
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+null
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+undefined
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/set pixelSnapping()
+	at Test$/testPixelSnapping()
+	at Test()
+  auto
+object
+toString called
+  always
+// new Bitmap(null, pixelSnapping)
+"never"
+  never
+"always"
+  always
+"auto"
+  auto
+"Never"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+"ALWAYS"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+"Auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+" auto"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+"foo"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+0
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+null
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+undefined
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
+	at flash.display::Bitmap/ctor()
+	at flash.display::Bitmap()
+	at Test$/testPixelSnapping()
+	at Test()
+object
+toString called
+  always
+// smoothing
+true: true true
+false: false false
+1: true true
+0: false false
+NaN: false false
+"": false false
+"false": true true
+null: false false
+undefined: false false
+[object Object]: true true
+// bitmapData = null, initially null
+  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: true
+// bitmapData = undefined, initially null
+  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: false
+// bitmapData = bitmap data, initially null
+  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
+same: true
+// bitmapData = disposed, initially null
+  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: true
+// bitmapData = null, initially [object BitmapData]
+  [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: true
+// bitmapData = undefined, initially [object BitmapData]
+  [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: false
+// bitmapData = bitmap data, initially [object BitmapData]
+  [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
+same: true
+// bitmapData = disposed, initially [object BitmapData]
+  [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+same: true
+// assigning the same bitmapData again
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+// two bitmaps with the same bitmapData
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+same: true
+// width = 0
+  [object BitmapData], auto, smoothing false, size 0x6, scale 0 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 0x30, scale 0 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = 0, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = 8
+  [object BitmapData], auto, smoothing false, size 8x6, scale 2 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 40x30, scale 2 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = 8, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = -8
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = -8, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = 0.5
+  [object BitmapData], auto, smoothing false, size 0.5x6, scale 0.125 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 2.5x30, scale 0.125 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = 0.5, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = NaN
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// width = NaN, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 0
+  [object BitmapData], auto, smoothing false, size 4x0, scale 1 0, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x0, scale 1 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 0, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 8
+  [object BitmapData], auto, smoothing false, size 4x8, scale 1 1.333, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x40, scale 1 1.333, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 8, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = -8
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = -8, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 0.5
+  [object BitmapData], auto, smoothing false, size 4x0.5, scale 1 0.083, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x2.5, scale 1 0.083, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = 0.5, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 0 0, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = NaN
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// height = NaN, without bitmapData
+  null, auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// disposing the bitmapData
+same: true
+  [object BitmapData], never, smoothing true, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+// Done
