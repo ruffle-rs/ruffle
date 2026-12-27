@@ -119,31 +119,33 @@ impl Turbulence {
         vec: (f64, f64),
         stitch_info: Option<StitchInfo>,
     ) -> f64 {
+        // Positions can be arbitrarily large, so lattice points and stitch
+        // values may overflow.
         let t = vec.0 + PERLIN_N as f64;
         let mut bx0 = t as i32;
-        let mut bx1 = bx0 + 1;
+        let mut bx1 = bx0.wrapping_add(1);
         let rx0 = t - (t as i32) as f64;
         let rx1 = rx0 - 1.0;
 
         let t = vec.1 + PERLIN_N as f64;
         let mut by0 = t as i32;
-        let mut by1 = by0 + 1;
+        let mut by1 = by0.wrapping_add(1);
         let ry0 = t - (t as i32) as f64;
         let ry1 = ry0 - 1.0;
 
         // If stitching, adjust lattice points accordingly.
         if let Some(stitch_info) = stitch_info {
             if bx0 >= stitch_info.wrap_x {
-                bx0 -= stitch_info.width;
+                bx0 = bx0.wrapping_sub(stitch_info.width);
             }
             if bx1 >= stitch_info.wrap_x {
-                bx1 -= stitch_info.width;
+                bx1 = bx1.wrapping_sub(stitch_info.width);
             }
             if by0 >= stitch_info.wrap_y {
-                by0 -= stitch_info.height;
+                by0 = by0.wrapping_sub(stitch_info.height);
             }
             if by1 >= stitch_info.wrap_y {
-                by1 -= stitch_info.height;
+                by1 = by1.wrapping_sub(stitch_info.height);
             }
         }
 
@@ -219,8 +221,12 @@ impl Turbulence {
             stitch_info = Some(StitchInfo {
                 width: w,
                 height: h,
-                wrap_x: (tile_pos.0 * base_freq.0) as i32 + PERLIN_N + w,
-                wrap_y: (tile_pos.1 * base_freq.1) as i32 + PERLIN_N + h,
+                wrap_x: ((tile_pos.0 * base_freq.0) as i32)
+                    .wrapping_add(PERLIN_N)
+                    .wrapping_add(w),
+                wrap_y: ((tile_pos.1 * base_freq.1) as i32)
+                    .wrapping_add(PERLIN_N)
+                    .wrapping_add(h),
             });
         }
         let mut sum = 0.0;
@@ -237,10 +243,10 @@ impl Turbulence {
             if let Some(ref mut stitch_info) = stitch_info {
                 // Update stitch values. Subtracting PerlinN before the multiplication and
                 // adding it afterward simplifies to subtracting it once.
-                stitch_info.width *= 2;
-                stitch_info.wrap_x = 2 * stitch_info.wrap_x - PERLIN_N;
-                stitch_info.height *= 2;
-                stitch_info.wrap_y = 2 * stitch_info.wrap_y - PERLIN_N;
+                stitch_info.width = stitch_info.width.wrapping_mul(2);
+                stitch_info.wrap_x = stitch_info.wrap_x.wrapping_mul(2).wrapping_sub(PERLIN_N);
+                stitch_info.height = stitch_info.height.wrapping_mul(2);
+                stitch_info.wrap_y = stitch_info.wrap_y.wrapping_mul(2).wrapping_sub(PERLIN_N);
             }
         }
         sum
