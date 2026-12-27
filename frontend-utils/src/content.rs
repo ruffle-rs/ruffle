@@ -86,7 +86,7 @@ impl PlayingContent {
     pub fn name(&self) -> String {
         match self {
             PlayingContent::DirectFile(desc) => crate::url_to_readable_name(&desc.url).to_string(),
-            PlayingContent::Bundle(_, bundle) => bundle.information().name.to_string(),
+            PlayingContent::Bundle(_, bundle) => bundle.information().name.clone(),
         }
     }
 

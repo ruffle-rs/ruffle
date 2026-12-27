@@ -401,7 +401,7 @@ impl NetConnection<'_> {
     pub fn uri(&self) -> Option<String> {
         match &self.protocol {
             NetConnectionProtocol::Local => Some("null".to_string()), // Yes, it's a string "null", not a real null.
-            NetConnectionProtocol::FlashRemoting(remoting) => Some(remoting.url.to_string()),
+            NetConnectionProtocol::FlashRemoting(remoting) => Some(remoting.url.clone()),
         }
     }
 

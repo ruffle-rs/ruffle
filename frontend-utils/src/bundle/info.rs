@@ -73,7 +73,7 @@ impl BundleInformation {
 
     pub fn serialize<W: Write>(&self, writer: &mut W) -> Result<(), std::io::Error> {
         let mut document = DocumentMut::new();
-        document["bundle"]["name"] = self.name.to_string().into();
+        document["bundle"]["name"] = self.name.clone().into();
         document["bundle"]["url"] = self.url.to_string().into();
 
         let mut player_document: DocumentHolder<PlayerOptions> = Default::default();

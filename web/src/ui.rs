@@ -229,7 +229,7 @@ impl UiBackend for WebUiBackend {
     fn clipboard_content(&mut self) -> String {
         // On web, clipboard content is not directly accessible due to security restrictions,
         // but pasting from the clipboard is supported via the JS `paste` event
-        self.clipboard_content.to_owned()
+        self.clipboard_content.clone()
     }
 
     fn clipboard_available(&mut self) -> bool {
@@ -239,7 +239,7 @@ impl UiBackend for WebUiBackend {
     }
 
     fn set_clipboard_content(&mut self, content: String) {
-        self.set_clipboard_content_buffer(content.to_owned());
+        self.set_clipboard_content_buffer(content.clone());
 
         // We use `document.execCommand("copy")` as `navigator.clipboard.writeText("string")`
         // is available only in secure contexts (HTTPS).

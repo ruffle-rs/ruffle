@@ -47,10 +47,10 @@ fn object_to_index_map<'gc>(
 
 fn parse_data<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    url: &String,
+    url: &str,
     data: &Value<'gc>,
 ) -> Result<(String, IndexMap<String, String>), Error<'gc>> {
-    let mut url = url.to_string();
+    let mut url = url.to_owned();
     let mut vars = IndexMap::new();
     let urlvariables = activation
         .avm2()

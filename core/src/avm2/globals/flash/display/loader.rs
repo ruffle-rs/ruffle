@@ -241,7 +241,7 @@ pub fn request_from_url_request<'gc>(
         method = NavigationMethod::Get;
     }
 
-    let mut request = Request::request(method, url.to_string(), body);
+    let mut request = Request::request(method, url.clone(), body);
     request.set_headers(string_headers);
 
     Ok(request)

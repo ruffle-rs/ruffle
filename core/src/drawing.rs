@@ -206,14 +206,14 @@ impl Drawing {
                 DrawingPath::Fill(fill) => {
                     paths.push(DrawPath::Fill {
                         style: Cow::Borrowed(&fill.style),
-                        commands: fill.commands.to_owned(),
+                        commands: fill.commands.clone(),
                         winding_rule: fill.rule,
                     });
                 }
                 DrawingPath::Line(line) => {
                     paths.push(DrawPath::Stroke {
                         style: Cow::Borrowed(&line.style),
-                        commands: line.commands.to_owned(),
+                        commands: line.commands.clone(),
                         is_closed: line.is_closed,
                     });
                 }
@@ -223,13 +223,13 @@ impl Drawing {
         if let Some(fill) = &self.current_fill {
             paths.push(DrawPath::Fill {
                 style: Cow::Borrowed(&fill.style),
-                commands: fill.commands.to_owned(),
+                commands: fill.commands.clone(),
                 winding_rule: fill.rule,
             })
         }
 
         for line in &self.pending_lines {
-            let mut commands = line.commands.to_owned();
+            let mut commands = line.commands.clone();
             let is_closed = if self.current_fill.is_some() {
                 commands.push(DrawCommand::LineTo(self.fill_start));
                 true
@@ -244,7 +244,7 @@ impl Drawing {
         }
 
         if let Some(line) = &self.current_line {
-            let mut commands = line.commands.to_owned();
+            let mut commands = line.commands.clone();
             let is_closed = if self.current_fill.is_some() {
                 commands.push(DrawCommand::LineTo(self.fill_start));
                 true

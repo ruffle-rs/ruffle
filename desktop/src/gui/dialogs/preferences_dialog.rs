@@ -473,7 +473,7 @@ impl PreferencesDialog {
             .show_ui(ui, |ui| {
                 ui.selectable_value(&mut self.output_device, None, default);
                 for device in &self.available_output_devices {
-                    ui.selectable_value(&mut self.output_device, Some(device.to_string()), device);
+                    ui.selectable_value(&mut self.output_device, Some(device.clone()), device);
                 }
             });
         if self.output_device != previous {

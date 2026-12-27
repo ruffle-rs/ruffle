@@ -152,7 +152,7 @@ impl UiBackend for TestUiBackend {
         match self.device_font_renderer {
             FontRendererKind::Embedded => {
                 register(FontDefinition::FontFile {
-                    name: font.family.to_owned(),
+                    name: font.family.clone(),
                     is_bold: font.bold,
                     is_italic: font.italic,
                     data: FontFileData::new(font.bytes.clone()),
@@ -166,7 +166,7 @@ impl UiBackend for TestUiBackend {
                         panic!("Couldn't create FreeType renderer for {}: {e}", font.family)
                     });
                 register(FontDefinition::ExternalRenderer {
-                    name: font.family.to_owned(),
+                    name: font.family.clone(),
                     is_bold: font.bold,
                     is_italic: font.italic,
                     font_renderer: Box::new(font_renderer),

@@ -203,7 +203,7 @@ impl<'gc> Value<'gc> {
             Value::Object(object) if object.as_display_object().is_none() => {
                 object.call_method(istr!("valueOf"), &[], activation, ExecutionReason::Special)?
             }
-            val => val.to_owned(),
+            val => val,
         })
     }
 

@@ -836,7 +836,7 @@ impl<'gc> MovieLoader<'gc> {
                 handle,
                 uc,
                 &body,
-                url.to_string(),
+                url.clone(),
                 status,
                 redirected,
                 loader_url,

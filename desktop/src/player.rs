@@ -223,10 +223,7 @@ impl ActivePlayer {
         let readable_name = content.name();
         let initial_allow_list = PathAllowList::new(content_descriptor);
         let navigator = ExternalNavigatorBackend::new(
-            opt.player
-                .base
-                .to_owned()
-                .unwrap_or_else(|| movie_url.clone()),
+            opt.player.base.clone().unwrap_or_else(|| movie_url.clone()),
             opt.player.referer.clone(),
             opt.player.cookie.clone(),
             future_spawner,
@@ -367,7 +364,7 @@ impl ActivePlayer {
             });
             player_lock.fetch_root_movie(
                 movie_url.to_string(),
-                opt.player.parameters.to_owned(),
+                opt.player.parameters.clone(),
                 Box::new(on_metadata),
             );
 

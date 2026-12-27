@@ -26,7 +26,7 @@ impl ZipWriter {
         let mut buffer = Vec::new();
         let mut zip = zip::ZipWriter::new(std::io::Cursor::new(&mut buffer));
         for (name, content) in &self.files {
-            zip.start_file(name.to_string(), SimpleFileOptions::default())
+            zip.start_file(name.clone(), SimpleFileOptions::default())
                 .map_err(|e| e.to_string())?;
             zip.write_all(content).map_err(|e| e.to_string())?;
         }

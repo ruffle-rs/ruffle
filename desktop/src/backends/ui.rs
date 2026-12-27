@@ -371,7 +371,7 @@ impl UiBackend for DesktopUiBackend {
             );
 
             match load_fontdb_font(
-                name.to_string(),
+                name.clone(),
                 face,
                 self.device_font_renderer,
                 &self.font_atlases,

@@ -76,7 +76,7 @@ impl DomainListWindow {
 
                 for (class_index, (_, _, class)) in classes.iter().enumerate() {
                     let name = class_name(context.gc(), **class);
-                    if !name.to_string().to_ascii_lowercase().contains(search) {
+                    if !name.clone().to_ascii_lowercase().contains(search) {
                         continue;
                     }
 

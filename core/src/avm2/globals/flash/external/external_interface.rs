@@ -16,7 +16,7 @@ pub fn call<'gc>(
     let external_args = args
         .iter()
         .skip(1)
-        .map(|arg| ExternalValue::from_avm2(activation, arg.to_owned()))
+        .map(|arg| ExternalValue::from_avm2(activation, arg))
         .collect::<Result<Vec<ExternalValue>, Error>>()?;
 
     let result =

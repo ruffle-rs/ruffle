@@ -114,8 +114,8 @@ impl Test {
                 Ok((
                     font.to_font_query(),
                     Font {
-                        bytes: read_bytes(&self.root_path.join(&font.path)?)?.to_vec(),
-                        family: font.family.to_owned(),
+                        bytes: read_bytes(&self.root_path.join(&font.path)?)?,
+                        family: font.family.clone(),
                         bold: font.bold,
                         italic: font.italic,
                     },

@@ -476,7 +476,7 @@ impl RuffleInstanceBuilder {
             full_name
         } else {
             tracing::warn!("Font {url} at index {index} has no full name, using URL as font name");
-            url.to_string()
+            url.clone()
         };
 
         player.register_device_font(FontDefinition::FontFile {

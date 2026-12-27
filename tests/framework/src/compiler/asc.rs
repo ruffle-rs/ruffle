@@ -54,7 +54,7 @@ impl AscOptions {
     pub fn create_compiler(&self) -> anyhow::Result<Box<dyn SwfCompiler>> {
         Ok(Box::new(AscCompiler {
             target: self.target.clone(),
-            class: self.class.as_ref().unwrap().to_string(),
+            class: self.class.as_ref().unwrap().clone(),
             scripts: self.scripts.clone(),
             swf_version: self.swf_version.unwrap(),
             stage_transform: self.stage_transform,
