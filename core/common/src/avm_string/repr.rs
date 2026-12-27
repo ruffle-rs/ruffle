@@ -122,7 +122,7 @@ impl<'gc> AvmStringRepr<'gc> {
             }
             if chars_available >= right.len() {
                 let first_available = first_available as *mut u8;
-                let right_ptr = right as *const WStr as *const () as *const u8;
+                let right_ptr = (right as *const WStr).cast();
                 std::ptr::copy_nonoverlapping(right_ptr, first_available, char_size * right.len());
 
                 let new_chars_used: usize = left_origin.chars_used.get() as usize + right.len();
@@ -139,7 +139,7 @@ impl<'gc> AvmStringRepr<'gc> {
                 }
 
                 let new_wstr = wptr::from_raw_parts(
-                    left_ptr as *const (),
+                    left_ptr.cast(),
                     wptr::WStrMetadata::new(new_len, left.is_wide()),
                 );
                 // Dependent strings are never interned.

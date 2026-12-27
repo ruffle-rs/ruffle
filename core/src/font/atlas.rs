@@ -33,7 +33,7 @@ impl FontAtlas {
     /// A pointer uniquely identifying this atlas instance, for debug/inspection
     /// purposes.
     pub fn as_ptr(&self) -> *const () {
-        Rc::as_ptr(&self.0) as *const ()
+        Rc::as_ptr(&self.0).cast()
     }
 
     /// Allocates space for `bitmap` in the atlas and copies it in, starting a

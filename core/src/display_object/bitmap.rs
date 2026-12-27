@@ -33,7 +33,7 @@ impl<'gc> BitmapWeak<'gc> {
     }
 
     pub fn as_ptr(self) -> *const DisplayObjectPtr {
-        self.0.as_ptr() as *const DisplayObjectPtr
+        self.0.as_ptr().cast::<DisplayObjectPtr>()
     }
 }
 

@@ -147,8 +147,8 @@ pub fn from_raw_parts_mut(data: *mut (), metadata: WStrMetadata) -> *mut WStr {
 #[inline]
 pub const unsafe fn from_units(units: Units<*const [u8], *const [u16]>) -> *const WStr {
     let (data, len, is_wide) = match units {
-        Units::Bytes(us) => (us as *const (), us.len(), false),
-        Units::Wide(us) => (us as *const (), us.len(), true),
+        Units::Bytes(us) => (us.cast(), us.len(), false),
+        Units::Wide(us) => (us.cast(), us.len(), true),
     };
 
     // SAFETY: delegated to the caller.
@@ -174,11 +174,11 @@ pub const unsafe fn from_units_mut(units: Units<*mut [u8], *mut [u16]>) -> *mut 
 #[inline]
 pub const unsafe fn units(ptr: *const WStr) -> Units<*const [u8], *const [u16]> {
     // SAFETY: delegated to the caller.
-    let (data, meta) = (ptr as *const (), unsafe { WStrMetadata::of(ptr) });
+    let meta = unsafe { WStrMetadata::of(ptr) };
     if meta.is_wide() {
-        Units::Wide(slice_from_raw_parts(data as *const u16, meta.len()))
+        Units::Wide(slice_from_raw_parts(ptr.cast(), meta.len()))
     } else {
-        Units::Bytes(slice_from_raw_parts(data as *const u8, meta.len()))
+        Units::Bytes(slice_from_raw_parts(ptr.cast(), meta.len()))
     }
 }
 
@@ -247,8 +247,8 @@ pub const unsafe fn slice(ptr: *const WStr, range: Range<usize>) -> *const WStr 
     let len = range.end - range.start;
     // SAFETY: the offset is guaranteed in-bounds by the caller.
     let (data, is_wide) = match unsafe { offset(ptr, range.start) } {
-        Units::Bytes(p) => (p as *const (), false),
-        Units::Wide(p) => (p as *const (), true),
+        Units::Bytes(p) => (p.cast(), false),
+        Units::Wide(p) => (p.cast(), true),
     };
     // SAFETY: because the offset is is-bounds, `len` is necessarily valid.
     from_raw_parts(data, unsafe { WStrMetadata::new(len, is_wide) })

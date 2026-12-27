@@ -334,7 +334,7 @@ impl VideoDecoder for H264Decoder {
             }
 
             //output: [0~2] for Y,U,V buffer
-            let mut output = [ptr::null_mut() as *mut c_uchar; 3];
+            let mut output = [ptr::null_mut(); 3];
             let mut dest_buf_info = SBufferInfo::default();
 
             let _ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(
@@ -394,7 +394,7 @@ impl VideoDecoder for H264Decoder {
             }
 
             // output: [0~2] for Y,U,V buffer
-            let mut output = [ptr::null_mut() as *mut c_uchar; 3];
+            let mut output = [ptr::null_mut(); 3];
             let mut dest_buf_info = SBufferInfo::default();
 
             let ret = decoder_vtbl.DecodeFrameNoDelay.unwrap()(

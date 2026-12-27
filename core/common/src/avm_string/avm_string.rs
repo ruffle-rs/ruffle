@@ -107,7 +107,7 @@ impl<'gc> AvmString<'gc> {
 
     #[inline]
     pub fn as_ptr(self) -> *const () {
-        Gc::as_ptr(self.0) as *const ()
+        Gc::as_ptr(self.0).cast()
     }
 
     /// Like [`WStr::split`], but yields dependent `AvmString`s

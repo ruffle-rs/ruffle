@@ -429,7 +429,7 @@ impl<'gc> Domain<'gc> {
     }
 
     pub fn as_ptr(self) -> *const DomainPtr {
-        Gc::as_ptr(self.0) as _
+        Gc::as_ptr(self.0).cast()
     }
 }
 

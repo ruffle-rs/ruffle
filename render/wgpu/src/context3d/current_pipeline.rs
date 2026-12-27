@@ -224,10 +224,7 @@ impl CurrentPipeline {
         for i in 0..self.bound_textures.len() {
             if let Some(bound_texture) = &self.bound_textures[i] {
                 // Ignore the vtable pointer
-                if std::ptr::eq(
-                    Rc::as_ptr(&bound_texture.id) as *const (),
-                    Rc::as_ptr(texture) as *const (),
-                ) {
+                if std::ptr::addr_eq(Rc::as_ptr(&bound_texture.id), Rc::as_ptr(texture)) {
                     self.update_texture_at(i, None);
                 }
             }
