@@ -382,7 +382,7 @@ impl UiBackend for DesktopUiBackend {
         }
     }
 
-    #[allow(unused_variables)]
+    #[cfg_attr(not(all(unix, feature = "fontconfig")), expect(unused_variables))]
     fn sort_device_fonts(
         &self,
         query: &FontQuery,
@@ -470,7 +470,11 @@ fn load_font_from_file(
     is_bold: bool,
     is_italic: bool,
     device_font_renderer: DeviceFontRenderer,
-    #[allow(unused_variables)] atlases: &FontAtlases,
+    #[cfg_attr(
+        not(all(target_os = "linux", feature = "freetype")),
+        expect(unused_variables)
+    )]
+    atlases: &FontAtlases,
 ) -> Result<FontDefinition<'static>> {
     match device_font_renderer {
         #[cfg(all(target_os = "linux", feature = "freetype"))]

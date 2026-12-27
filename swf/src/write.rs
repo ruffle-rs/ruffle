@@ -1638,6 +1638,7 @@ pub(crate) fn count_fbits(n: Fixed16) -> u32 {
 }
 
 #[cfg(test)]
+#[expect(clippy::allow_attributes)]
 #[allow(clippy::unusual_byte_groupings)]
 mod tests {
     use super::*;

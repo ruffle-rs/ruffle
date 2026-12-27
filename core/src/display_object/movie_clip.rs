@@ -4177,7 +4177,10 @@ impl<'gc, 'a> MovieClipShared<'gc> {
     }
 
     #[inline]
-    fn show_frame(&self, #[allow(unused)] reader: &mut SwfStream<'a>) -> Result<(), Error> {
+    fn show_frame(
+        &self,
+        #[cfg_attr(not(feature = "timeline_debug"), expect(unused))] reader: &mut SwfStream<'a>,
+    ) -> Result<(), Error> {
         let progress = &self.preload_progress;
 
         #[cfg(feature = "timeline_debug")]

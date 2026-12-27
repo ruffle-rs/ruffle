@@ -7,7 +7,6 @@ use crate::parser::{
 };
 
 /// Pixel Bender disassembler for debugging purposes.
-#[allow(unused)]
 pub struct PixelBenderShaderDisassembly<'a>(pub &'a PixelBenderShader);
 
 impl Display for PixelBenderShaderDisassembly<'_> {

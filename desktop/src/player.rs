@@ -3,6 +3,7 @@ use crate::backends::{
     DesktopUiBackend, PathAllowList,
 };
 use crate::cli::FilesystemAccessMode;
+#[cfg(target_os = "linux")]
 use crate::cli::GameModePreference;
 use crate::custom_event::RuffleEvent;
 use crate::gui::{FilePicker, MovieView};
@@ -25,6 +26,7 @@ use ruffle_frontend_utils::recents::Recent;
 use ruffle_render::backend::RenderBackend;
 use ruffle_render::quality::StageQuality;
 use ruffle_render_wgpu::backend::WgpuRenderBackend;
+#[cfg(target_os = "linux")]
 use ruffle_render_wgpu::clap::PowerPreference;
 use ruffle_render_wgpu::descriptors::Descriptors;
 use std::borrow::Cow;
@@ -269,7 +271,7 @@ impl ActivePlayer {
             }
         }
 
-        #[cfg_attr(not(target_os = "linux"), allow(unused))]
+        #[cfg(target_os = "linux")]
         let gamemode_enable = match preferences.gamemode_preference() {
             GameModePreference::Default => {
                 preferences.graphics_power_preference() == PowerPreference::High

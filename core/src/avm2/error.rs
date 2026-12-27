@@ -227,10 +227,10 @@ pub enum XmlErrorCode {
     /// Error #1094: XML parser failure: Unterminated comment.
     UnterminatedComment = 1094,
     /// Error #1095: XML parser failure: Unterminated attribute value.
-    #[allow(unused)]
+    #[expect(unused)]
     UnterminatedAttribute = 1095,
     /// Error #1096: XML parser failure: Unterminated element.
-    #[allow(unused)]
+    #[expect(unused)]
     UnterminatedElement = 1096,
     /// Error #1097: XML parser failure: Unterminated processing instruction.
     UnterminatedProcessingInstruction = 1097,
