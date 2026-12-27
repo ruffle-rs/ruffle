@@ -1,0 +1,19 @@
+num_ticks = 1
+known_failure = true
+
+# Trigonometric functions may differ slightly between platforms, and Flash
+# Player rounds the components to 32-bit floats. Only the first match of
+# a pattern is compared, so each pattern has to match a whole vector.
+[approximations]
+number_patterns = [
+    '^  \w+: (\S+) (\S+) (\S+) (\S+)$',
+    '^  \w+: (\S+) (\S+) (\S+)$',
+]
+epsilon = 0.000001
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43

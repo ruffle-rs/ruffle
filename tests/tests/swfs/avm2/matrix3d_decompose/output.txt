@@ -1,0 +1,1394 @@
+// axes 1,0,0,0,1,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0 0
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0 1
+  scale: 1 1 1 0
+// axes -1,0,0,0,1,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 3.1415927410125732
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 1 0 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 1 0 0
+  scale: 1 1 -1 0
+// axes 1,0,0,0,-1,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 1 0 0 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 1 0 0 0
+  scale: 1 1 -1 0
+// axes -1,0,0,0,-1,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 1 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 1 0
+  scale: 1 1 1 0
+// axes 1,0,0,0,1,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0 0
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0 1
+  scale: 1 1 -1 0
+// axes -1,0,0,0,1,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 1 0 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 1 0 0
+  scale: 1 1 1 0
+// axes 1,0,0,0,-1,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 1 0 0 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 1 0 0 0
+  scale: 1 1 1 0
+// axes -1,0,0,0,-1,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 3.1415927410125732
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 1 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 1 0
+  scale: 1 1 -1 0
+// axes 0,1,0,0,0,1,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 0.5773502588272095 2.094395160675049
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 0.5 0.5
+  scale: 1 1 1 0
+// axes 0,-1,0,0,0,1,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 -1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 -0.5773502588272095 2.094395160675049
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 -0.5 0.5
+  scale: 1 1 -1 0
+// axes 0,1,0,0,0,-1,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 -0.5773502588272095 4.188790321350098
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 -0.5 -0.5
+  scale: 1 1 -1 0
+// axes 0,-1,0,0,0,-1,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 -1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 0.5773502588272095 4.188790321350098
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 0.5 -0.5
+  scale: 1 1 1 0
+// axes 0,1,0,0,0,1,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 0.5773502588272095 2.094395160675049
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 0.5 0.5
+  scale: 1 1 -1 0
+// axes 0,-1,0,0,0,1,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 -1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 -0.5773502588272095 2.094395160675049
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 -0.5 0.5
+  scale: 1 1 1 0
+// axes 0,1,0,0,0,-1,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 -0.5773502588272095 4.188790321350098
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 -0.5 -0.5
+  scale: 1 1 1 0
+// axes 0,-1,0,0,0,-1,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 -1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 0.5773502588272095 4.188790321350098
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 0.5 -0.5
+  scale: 1 1 -1 0
+// axes 0,0,1,1,0,0,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 -1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 0.5773502588272095 4.188790321350098
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 0.5 -0.5
+  scale: 1 1 1 0
+// axes 0,0,-1,1,0,0,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 -0.5773502588272095 2.094395160675049
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 -0.5 0.5
+  scale: 1 1 -1 0
+// axes 0,0,1,-1,0,0,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 -1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 0.5773502588272095 2.094395160675049
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 0.5 0.5
+  scale: 1 1 -1 0
+// axes 0,0,-1,-1,0,0,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 -0.5773502588272095 4.188790321350098
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 -0.5 -0.5
+  scale: 1 1 1 0
+// axes 0,0,1,1,0,0,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 -1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 0.5773502588272095 4.188790321350098
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 0.5 -0.5
+  scale: 1 1 -1 0
+// axes 0,0,-1,1,0,0,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 0.5773502588272095 -0.5773502588272095 2.094395160675049
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 0.5 -0.5 0.5
+  scale: 1 1 1 0
+// axes 0,0,1,-1,0,0,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 -1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 0.5773502588272095 2.094395160675049
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 0.5 0.5
+  scale: 1 1 1 0
+// axes 0,0,-1,-1,0,0,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.5773502588272095 -0.5773502588272095 -0.5773502588272095 4.188790321350098
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5 -0.5 -0.5 -0.5
+  scale: 1 1 -1 0
+// axes 1,0,0,0,0,1,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.9999999403953552 0 0 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0 0.7071067690849304
+  scale: 1 1 -1 0
+// axes -1,0,0,0,0,1,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0.7071067690849304 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0.7071067690849304 0
+  scale: 1 1 1 0
+// axes 1,0,0,0,0,-1,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: -0.9999999403953552 0 0 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: -0.7071067690849304 0 0 0.7071067690849304
+  scale: 1 1 1 0
+// axes -1,0,0,0,0,-1,0,1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 3.1415927410125732
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 -0.7071067690849304 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 -0.7071067690849304 0
+  scale: 1 1 -1 0
+// axes 1,0,0,0,0,1,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.9999999403953552 0 0 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0 0.7071067690849304
+  scale: 1 1 1 0
+// axes -1,0,0,0,0,1,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.5707963705062866 0 3.1415927410125732
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0.7071067690849304 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0.7071067690849304 0
+  scale: 1 1 -1 0
+// axes 1,0,0,0,0,-1,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: -0.9999999403953552 0 0 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: -0.7071067690849304 0 0 0.7071067690849304
+  scale: 1 1 -1 0
+// axes -1,0,0,0,0,-1,0,-1,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: -1.5707963705062866 0 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 -0.7071067690849304 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 -0.7071067690849304 0
+  scale: 1 1 1 0
+// axes 0,1,0,1,0,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0.7071067690849304 0 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0.7071067690849304 0 0
+  scale: 1 1 -1 0
+// axes 0,-1,0,1,0,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 -1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 -0.9999999403953552 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 -0.7071067690849304 0.7071067690849304
+  scale: 1 1 1 0
+// axes 0,1,0,-1,0,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0.9999999403953552 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0.7071067690849304 0.7071067690849304
+  scale: 1 1 1 0
+// axes 0,-1,0,-1,0,0,0,0,1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 -1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 -0.7071067690849304 0 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 -0.7071067690849304 0 0
+  scale: 1 1 -1 0
+// axes 0,1,0,1,0,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0.7071067690849304 0 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0.7071067690849304 0 0
+  scale: 1 1 1 0
+// axes 0,-1,0,1,0,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 -1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 -0.9999999403953552 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 -0.7071067690849304 0.7071067690849304
+  scale: 1 1 -1 0
+// axes 0,1,0,-1,0,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 1.5707963705062866
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0.9999999403953552 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0.7071067690849304 0.7071067690849304
+  scale: 1 1 -1 0
+// axes 0,-1,0,-1,0,0,0,0,-1
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 0 -1.5707963705062866
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 -0.7071067690849304 0 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 -0.7071067690849304 0 0
+  scale: 1 1 1 0
+// axes 0,0,1,0,1,0,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 -1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 -0.9999999403953552 0 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 -0.7071067690849304 0 0.7071067690849304
+  scale: 1 1 -1 0
+// axes 0,0,-1,0,1,0,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.9999999403953552 0 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0 0.7071067690849304
+  scale: 1 1 1 0
+// axes 0,0,1,0,-1,0,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 -1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0.7071067690849304 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0.7071067690849304 0
+  scale: 1 1 1 0
+// axes 0,0,-1,0,-1,0,1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 -0.7071067690849304 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 -0.7071067690849304 0
+  scale: 1 1 -1 0
+// axes 0,0,1,0,1,0,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 -1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 -0.9999999403953552 0 1.5707963705062866
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 -0.7071067690849304 0 0.7071067690849304
+  scale: 1 1 1 0
+// axes 0,0,-1,0,1,0,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0.9999999403953552 0 1.5707963705062866
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0.7071067690849304 0 0.7071067690849304
+  scale: 1 1 -1 0
+// axes 0,0,1,0,-1,0,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 3.1415927410125732 -1.5707963705062866 0
+  scale: 1 1 -1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0.7071067690849304 3.1415927410125732
+  scale: 1 1 -1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 0.7071067690849304 0
+  scale: 1 1 -1 0
+// axes 0,0,-1,0,-1,0,-1,0,0
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 1.5707963705062866 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 -0.7071067690849304 3.1415927410125732
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.7071067690849304 0 -0.7071067690849304 0
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(1, 0, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.5235987901687622 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.9999998211860657 0 0 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.258819043636322 0 0 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(1, 0, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.7453292608261108 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 1.0000001192092896 0 0 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.7660444974899292 0 0 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(1, 0, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 2.6179938316345215 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 1 0 0 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.9659258127212524 0 0 0.258819043636322
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(1, 0, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -2.7925267219543457 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 1 0 0 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.9848077297210693 0 0 -0.1736481934785843
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(1, 0, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -0.7853981852531433 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -1.000000238418579 0 0 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.3826834559440613 0 0 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(0, 1, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0.5235987901687622 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0.9999998211860657 0 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0.258819043636322 0 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(0, 1, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 3.1415927410125732 1.3962639570236206 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 1.0000001192092896 0 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0.7660444974899292 0 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(0, 1, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 3.1415927410125732 0.5235987901687622 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 1 0 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0.9659258127212524 0 0.258819043636322
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(0, 1, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 3.1415927410125732 -0.3490658700466156 3.1415927410125732
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 1 0 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0.9848077297210693 0 -0.1736481934785843
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(0, 1, 0)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 -0.7853982448577881 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 -1.000000238418579 0 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 -0.3826834559440613 0 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(0, 0, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0 0.5235987901687622
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0 0.9999998211860657 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0 0.258819043636322 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(0, 0, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0 1.7453292608261108
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0 1.0000001192092896 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0 0.7660444974899292 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(0, 0, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0 2.6179938316345215
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0 1 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0 0.9659258127212524 0.258819043636322
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(0, 0, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0 -2.7925267219543457
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0 1 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0 0.9848077297210693 -0.1736481934785843
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(0, 0, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0 0 -0.7853981852531433
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0 0 -1.000000238418579 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0 0 -0.3826834559440613 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(1, 1, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.35087940096855164 0.24650588631629944 0.35087940096855164
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5773507356643677 0.5773507356643677 0.5773507356643677 0.5235984325408936
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.14942926168441772 0.14942926168441772 0.14942926168441772 0.9659258723258972
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(1, 1, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.3478819131851196 0.17830631136894226 1.3478819131851196
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5773503184318542 0.5773503184318542 0.5773503184318542 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.4422760009765625 0.4422760009765625 0.4422760009765625 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(1, 1, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.832595705986023 -0.3398369252681732 1.832595705986023
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5773503184318542 0.577350378036499 0.5773503184318542 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.5576775670051575 0.5576776266098022 0.5576775670051575 0.2588190734386444
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(1, 1, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 2.1490697860717773 -1.0047533512115479 2.1490700244903564
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5773502588272095 0.5773502588272095 0.5773503184318542 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.5685790181159973 0.5685790181159973 0.5685790777206421 -0.1736481487751007
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(1, 1, 1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -0.36836689710617065 -0.5304010510444641 -0.36836689710617065
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.577350378036499 -0.577350378036499 -0.577350378036499 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.22094237804412842 -0.22094237804412842 -0.22094237804412842 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(-1, 2, 3)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -0.07987253367900848 0.3004709780216217 0.4111441969871521
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.26726123690605164 0.5345224738121033 0.801783561706543 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.06917230784893036 0.13834461569786072 0.2075168937444687 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(-1, 2, 3)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.3915219306945801 0.8913138508796692 1.714218020439148
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.2672612965106964 0.534522533416748 0.8017837405204773 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.20473402738571167 0.40946799516677856 0.6142019629478455 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(-1, 2, 3)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.1065303087234497 0.7303411364555359 2.9602973461151123
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.26726120710372925 0.5345224142074585 0.8017837405204773 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.2581545114517212 0.5163090229034424 0.7744636535644531 0.25881901383399963
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(-1, 2, 3)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.2493538856506348 0.23498764634132385 -2.538848400115967
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.26726123690605164 0.534522533416748 0.8017838001251221 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.26320093870162964 0.526401937007904 0.7896028757095337 -0.1736481785774231
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(-1, 2, 3)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.33778831362724304 -0.32066914439201355 -0.6964372396469116
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.2672613263130188 -0.5345226526260376 -0.8017839193344116 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.10227645933628082 -0.20455291867256165 -0.3068293631076813 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(3, -1, 2)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.39945489168167114 -0.19223003089427948 0.24548709392547607
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.8017835021018982 -0.26726123690605164 0.5345224738121033 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.2075168788433075 -0.06917230784893036 0.13834461569786072 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(3, -1, 2)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.3164646625518799 -0.8728958964347839 0.44205242395401
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.8017837405204773 -0.26726123690605164 0.534522533416748 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.6142019629478455 -0.2047339826822281 0.40946799516677856 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(3, -1, 2)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 2.758068561553955 -1.2036510705947876 -0.3783761262893677
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.8017836213111877 -0.267261266708374 0.534522533416748 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.7744635343551636 -0.25815457105636597 0.5163091421127319 0.258819043636322
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(3, -1, 2)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -2.180994987487793 -0.832904040813446 -1.0964860916137695
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.8017837405204773 -0.267261266708374 0.534522533416748 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.7896028161048889 -0.263200968503952 0.526401937007904 -0.1736481785774231
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(3, -1, 2)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -0.656083345413208 0.06349924206733704 -0.45740050077438354
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.8017839193344116 0.2672612965106964 -0.5345226526260376 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.3068293631076813 0.10227644443511963 -0.20455291867256165 0.9238795638084412
+  scale: 1 1 1 0
+// rotation by 30 around Vector3D(2, 3, -1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 0.265990287065506 0.43347954750061035 -0.0840793251991272
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5345224738121033 0.8017835021018982 -0.26726123690605164 0.5235989093780518
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.13834461569786072 0.2075168788433075 -0.06917230784893036 0.9659258127212524
+  scale: 1 1 1 0
+// rotation by 100 around Vector3D(2, 3, -1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: 1.8865796327590942 1.2773991823196411 0.9775601029396057
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.534522533416748 0.8017837405204773 -0.267261266708374 1.7453291416168213
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.40946799516677856 0.6142019629478455 -0.20473399758338928 0.6427876353263855
+  scale: 1 1 1 0
+// rotation by 150 around Vector3D(2, 3, -1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -2.9625630378723145 0.7308018207550049 2.0342373847961426
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5345224142074585 0.8017837405204773 -0.26726123690605164 2.6179938316345215
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.5163090229034424 0.7744636535644531 -0.2581545412540436 0.25881901383399963
+  scale: 1 1 1 0
+// rotation by 200 around Vector3D(2, 3, -1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -2.500004768371582 0.0028727641329169273 1.9665420055389404
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: 0.5345224738121033 0.8017838001251221 -0.267261266708374 3.4906585216522217
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: 0.5264018774032593 0.7896028757095337 -0.263200968503952 -0.1736481934785843
+  scale: 1 1 1 0
+// rotation by -45 around Vector3D(2, 3, -1)
+  eulerAngles
+  translation: 0 0 0 0
+  rotation: -0.5443598031997681 -0.5528382658958435 0.3785335123538971
+  scale: 1 1 1 0
+  axisAngle
+  translation: 0 0 0 0
+  rotation: -0.5345225930213928 -0.8017839193344116 0.2672612965106964 0.785398006439209
+  scale: 1 1 1 0
+  quaternion
+  translation: 0 0 0 0
+  rotation: -0.20455290377140045 -0.3068293631076813 0.10227645188570023 0.9238795638084412
+  scale: 1 1 1 0
+// scale 2,3,4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 0 0 0
+  scale: 2 3 4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 0 0 0
+  scale: 2 3 4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 0 0 1
+  scale: 2 3 4 0
+// scale 2,3,4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 1.832595705986023 -0.3398369252681732 1.832595705986023
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0.5773503184318542 0.5773503184318542 0.5773503184318542 2.6179938316345215
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0.5576775670051575 0.5576775670051575 0.5576775670051575 0.2588190734386444
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+// scale 0.5,0.25,0.125, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 0 0 0
+  scale: 0.5 0.25 0.125 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 0 0 0
+  scale: 0.5 0.25 0.125 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 0 0 1
+  scale: 0.5 0.25 0.125 0
+// scale 0.5,0.25,0.125, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 1.832595705986023 -0.3398369252681732 1.832595705986023
+  scale: 0.4999999701976776 0.2499999850988388 0.1249999925494194 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0.5773503184318542 0.577350378036499 0.5773503184318542 2.6179938316345215
+  scale: 0.4999999701976776 0.2499999850988388 0.1249999925494194 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0.5576775670051575 0.5576776266098022 0.5576775670051575 0.2588190734386444
+  scale: 0.4999999701976776 0.2499999850988388 0.1249999925494194 0
+// scale -2,3,4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 3.1415927410125732 0 3.1415927410125732
+  scale: 2 3 -4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 1 0 3.1415927410125732
+  scale: 2 3 -4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 1 0 0
+  scale: 2 3 -4 0
+// scale -2,3,4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 1.3089969158172607 0.3398369252681732 -1.3089969158172607
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0.6718540191650391 -0.3118085563182831 -0.6718540191650391 1.9584221839904785
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0.5576775670051575 -0.2588190734386444 -0.5576775670051575 0.5576775670051575
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+// scale 2,-3,4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 3.1415927410125732 0 0
+  scale: 2 3 -4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 1 0 0 3.1415927410125732
+  scale: 2 3 -4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 1 0 0 0
+  scale: 2 3 -4 0
+// scale 2,-3,4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: -1.3089969158172607 -0.3398369252681732 1.832595705986023
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: -0.3118084967136383 -0.6718539595603943 0.6718539595603943 1.958422303199768
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: -0.258819043636322 -0.5576775670051575 0.5576775670051575 0.5576775074005127
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+// scale 2,3,-4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 0 0 0
+  scale: 2 3 -4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 0 0 0
+  scale: 2 3 -4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 0 0 1
+  scale: 2 3 -4 0
+// scale 2,3,-4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 1.832595705986023 -0.3398369252681732 1.832595705986023
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0.5773503184318542 0.5773503184318542 0.5773503184318542 2.6179938316345215
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0.5576775670051575 0.5576775670051575 0.5576775670051575 0.2588190734386444
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+// scale -2,-3,4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 0 0 3.1415927410125732
+  scale: 2 3 4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 0 1 3.1415927410125732
+  scale: 2 3 4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 0 1 0
+  scale: 2 3 4 0
+// scale -2,-3,4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: -1.832595705986023 0.3398369252681732 -1.3089969158172607
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: -0.6718540191650391 0.6718540191650391 -0.3118085563182831 1.9584221839904785
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: -0.5576775670051575 0.5576775670051575 -0.2588190734386444 0.5576775670051575
+  scale: 1.9999998807907104 2.999999761581421 3.999999761581421 0
+// scale -2,-3,-4, rotation by 0
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: 0 0 3.1415927410125732
+  scale: 2 3 -4 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: 0 0 1 3.1415927410125732
+  scale: 2 3 -4 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: 0 0 1 0
+  scale: 2 3 -4 0
+// scale -2,-3,-4, rotation by 150
+  eulerAngles
+  translation: 10 -20 30 0
+  rotation: -1.832595705986023 0.3398369252681732 -1.3089969158172607
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  axisAngle
+  translation: 10 -20 30 0
+  rotation: -0.6718540191650391 0.6718540191650391 -0.3118085563182831 1.9584221839904785
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+  quaternion
+  translation: 10 -20 30 0
+  rotation: -0.5576775670051575 0.5576775670051575 -0.2588190734386444 0.5576775670051575
+  scale: 1.9999998807907104 2.999999761581421 -3.999999761581421 0
+// skewed x
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0 0
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0 1
+  scale: 1 1 1 0
+// skewed y
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0.7853981852531433
+  scale: 1.4142135381698608 0.7071067690849304 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 1.0000001192092896 0.785398006439209
+  scale: 1.4142135381698608 0.7071067690849304 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0.3826833963394165 0.9238795638084412
+  scale: 1.4142135381698608 0.7071067690849304 1 0
+// skewed z
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0 0
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0 1
+  scale: 1 1 1 0
+// skewed and mirrored
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 1.4228148460388184 0 1.1071487665176392
+  scale: 2.2360680103302 3.0331501960754395 3.391165018081665 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0.72623211145401 0.4488361179828644 0.5207043290138245 1.741324782371521
+  scale: 2.2360680103302 3.0331501960754395 3.391165018081665 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0.5553902983665466 0.3432500660419464 0.3982117176055908 0.6443201303482056
+  scale: 2.2360680103302 3.0331501960754395 3.391165018081665 0
+// NaN
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: NaN NaN 0
+  scale: NaN NaN NaN 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: NaN NaN NaN NaN
+  scale: NaN NaN NaN 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: NaN NaN NaN NaN
+  scale: NaN NaN NaN 0
+// Infinity
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: NaN 0 0
+  scale: 1 NaN NaN 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: NaN NaN NaN NaN
+  scale: 1 NaN NaN 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: NaN NaN NaN NaN
+  scale: 1 NaN NaN 0
+// last column
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 30.01666259765625 68.57911682128906 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: -0.008159027434885502 -0.5000237226486206 0.4998657703399658 1.54684579372406
+  scale: 1 30.01666259765625 68.57911682128906 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: -0.005699802655726671 -0.34931081533432007 0.3492004871368408 0.7155236601829529
+  scale: 1 30.01666259765625 68.57911682128906 0
+// last element is zero
+  eulerAngles
+  translation: 1 2 3 0
+  rotation: 0 0 0
+  scale: 1 1 1 0
+  axisAngle
+  translation: 1 2 3 0
+  rotation: 0 0 0 0
+  scale: 1 1 1 0
+  quaternion
+  translation: 1 2 3 0
+  rotation: 0 0 0 1
+  scale: 1 1 1 0
+// singular 0,0,0,0,1,0,0,0,1
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// singular 1,0,0,0,0,0,0,0,1
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// singular 1,0,0,0,1,0,0,0,0
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// singular 0,0,0,0,0,0,0,0,0
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// singular 1,1,1,1,1,1,1,1,1
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// singular 1,2,3,4,5,6,7,8,9
+  eulerAngles: 3 vectors
+  axisAngle: 3 vectors
+  quaternion: 3 vectors
+// default style
+  rotation: 0.19801948964595795 0.24087493121623993 0.44728368520736694
+fixed: false, length: 3
+same vector: false
+// Done
