@@ -62,11 +62,11 @@ pub enum PlayingContent {
 impl Debug for PlayingContent {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
-            PlayingContent::DirectFile(desc) => f
+            Self::DirectFile(desc) => f
                 .debug_tuple("PlayingContent::DirectFile")
                 .field(desc)
                 .finish(),
-            PlayingContent::Bundle(desc, _) => f
+            Self::Bundle(desc, _) => f
                 .debug_tuple("PlayingContent::Bundle")
                 .field(desc)
                 .field(&"_")
@@ -78,15 +78,15 @@ impl Debug for PlayingContent {
 impl PlayingContent {
     pub fn initial_swf_url(&self) -> &Url {
         match self {
-            PlayingContent::DirectFile(desc) => &desc.url,
-            PlayingContent::Bundle(_, bundle) => &bundle.information().url,
+            Self::DirectFile(desc) => &desc.url,
+            Self::Bundle(_, bundle) => &bundle.information().url,
         }
     }
 
     pub fn name(&self) -> String {
         match self {
-            PlayingContent::DirectFile(desc) => crate::url_to_readable_name(&desc.url).to_string(),
-            PlayingContent::Bundle(_, bundle) => bundle.information().name.to_string(),
+            Self::DirectFile(desc) => crate::url_to_readable_name(&desc.url).to_string(),
+            Self::Bundle(_, bundle) => bundle.information().name.to_string(),
         }
     }
 
@@ -100,7 +100,7 @@ impl PlayingContent {
         use std::io::{ErrorKind, Read};
 
         match self {
-            PlayingContent::DirectFile(_) => {
+            Self::DirectFile(_) => {
                 let path = url
                     .to_local_file_path()
                     .ok_or_else(|| std::io::Error::other("Could not turn url into file path"))?;
@@ -109,7 +109,7 @@ impl PlayingContent {
                 file.read_to_end(&mut result)?;
                 Ok(result)
             }
-            PlayingContent::Bundle(_, bundle) => {
+            Self::Bundle(_, bundle) => {
                 if url.scheme() != "file" {
                     return Err(ErrorKind::NotFound.into());
                 }

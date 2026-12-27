@@ -57,26 +57,26 @@ impl PixelBenderTypeExt for PixelBenderType {
         };
 
         match kind {
-            PixelBenderTypeOpcode::TFloat => Ok(PixelBenderType::TFloat(
+            PixelBenderTypeOpcode::TFloat => Ok(Self::TFloat(
                 //
                 next_val(activation, &mut vals)? as f32,
             )),
-            PixelBenderTypeOpcode::TFloat2 => Ok(PixelBenderType::TFloat2(
+            PixelBenderTypeOpcode::TFloat2 => Ok(Self::TFloat2(
                 next_val(activation, &mut vals)? as f32,
                 next_val(activation, &mut vals)? as f32,
             )),
-            PixelBenderTypeOpcode::TFloat3 => Ok(PixelBenderType::TFloat3(
-                next_val(activation, &mut vals)? as f32,
-                next_val(activation, &mut vals)? as f32,
-                next_val(activation, &mut vals)? as f32,
-            )),
-            PixelBenderTypeOpcode::TFloat4 => Ok(PixelBenderType::TFloat4(
-                next_val(activation, &mut vals)? as f32,
+            PixelBenderTypeOpcode::TFloat3 => Ok(Self::TFloat3(
                 next_val(activation, &mut vals)? as f32,
                 next_val(activation, &mut vals)? as f32,
                 next_val(activation, &mut vals)? as f32,
             )),
-            PixelBenderTypeOpcode::TFloat2x2 => Ok(PixelBenderType::TFloat2x2(
+            PixelBenderTypeOpcode::TFloat4 => Ok(Self::TFloat4(
+                next_val(activation, &mut vals)? as f32,
+                next_val(activation, &mut vals)? as f32,
+                next_val(activation, &mut vals)? as f32,
+                next_val(activation, &mut vals)? as f32,
+            )),
+            PixelBenderTypeOpcode::TFloat2x2 => Ok(Self::TFloat2x2(
                 // TODO use core::array::try_from_fn when it's stable
                 (0..4)
                     .map(|_| next_val(activation, &mut vals).map(|v| v as f32))
@@ -84,7 +84,7 @@ impl PixelBenderTypeExt for PixelBenderType {
                     .try_into()
                     .unwrap(),
             )),
-            PixelBenderTypeOpcode::TFloat3x3 => Ok(PixelBenderType::TFloat3x3(
+            PixelBenderTypeOpcode::TFloat3x3 => Ok(Self::TFloat3x3(
                 // TODO use core::array::try_from_fn when it's stable
                 (0..9)
                     .map(|_| next_val(activation, &mut vals).map(|v| v as f32))
@@ -92,7 +92,7 @@ impl PixelBenderTypeExt for PixelBenderType {
                     .try_into()
                     .unwrap(),
             )),
-            PixelBenderTypeOpcode::TFloat4x4 => Ok(PixelBenderType::TFloat4x4(
+            PixelBenderTypeOpcode::TFloat4x4 => Ok(Self::TFloat4x4(
                 // TODO use core::array::try_from_fn when it's stable
                 (0..16)
                     .map(|_| next_val(activation, &mut vals).map(|v| v as f32))
@@ -100,44 +100,44 @@ impl PixelBenderTypeExt for PixelBenderType {
                     .try_into()
                     .unwrap(),
             )),
-            PixelBenderTypeOpcode::TInt => Ok(PixelBenderType::TInt(
+            PixelBenderTypeOpcode::TInt => Ok(Self::TInt(
                 //
                 next_val(activation, &mut vals)? as i16,
             )),
-            PixelBenderTypeOpcode::TInt2 => Ok(PixelBenderType::TInt2(
+            PixelBenderTypeOpcode::TInt2 => Ok(Self::TInt2(
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
             )),
-            PixelBenderTypeOpcode::TInt3 => Ok(PixelBenderType::TInt3(
-                next_val(activation, &mut vals)? as i16,
-                next_val(activation, &mut vals)? as i16,
-                next_val(activation, &mut vals)? as i16,
-            )),
-            PixelBenderTypeOpcode::TInt4 => Ok(PixelBenderType::TInt4(
-                next_val(activation, &mut vals)? as i16,
+            PixelBenderTypeOpcode::TInt3 => Ok(Self::TInt3(
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
             )),
-            PixelBenderTypeOpcode::TString => Ok(PixelBenderType::TString(
+            PixelBenderTypeOpcode::TInt4 => Ok(Self::TInt4(
+                next_val(activation, &mut vals)? as i16,
+                next_val(activation, &mut vals)? as i16,
+                next_val(activation, &mut vals)? as i16,
+                next_val(activation, &mut vals)? as i16,
+            )),
+            PixelBenderTypeOpcode::TString => Ok(Self::TString(
                 vals.next()
                     .and_then(|v| v.coerce_to_string(activation).ok())
                     .map(|s| s.to_string())
                     .unwrap_or_default(),
             )),
-            PixelBenderTypeOpcode::TBool => Ok(PixelBenderType::TBool(next_val(
-                activation, &mut vals,
-            )? as i16)),
-            PixelBenderTypeOpcode::TBool2 => Ok(PixelBenderType::TBool2(
+            PixelBenderTypeOpcode::TBool => {
+                Ok(Self::TBool(next_val(activation, &mut vals)? as i16))
+            }
+            PixelBenderTypeOpcode::TBool2 => Ok(Self::TBool2(
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
             )),
-            PixelBenderTypeOpcode::TBool3 => Ok(PixelBenderType::TBool3(
+            PixelBenderTypeOpcode::TBool3 => Ok(Self::TBool3(
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
             )),
-            PixelBenderTypeOpcode::TBool4 => Ok(PixelBenderType::TBool4(
+            PixelBenderTypeOpcode::TBool4 => Ok(Self::TBool4(
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
                 next_val(activation, &mut vals)? as i16,
@@ -161,37 +161,37 @@ impl PixelBenderTypeExt for PixelBenderType {
         };
 
         let values_vec = match self {
-            PixelBenderType::TString(string) => {
+            Self::TString(string) => {
                 return Ok(AvmString::new_utf8(context.gc(), string).into());
             }
-            &PixelBenderType::TInt(i) => {
+            &Self::TInt(i) => {
                 if tint_as_int {
                     return Ok(i.into());
                 } else {
                     vec![i.into()]
                 }
             }
-            &PixelBenderType::TFloat(f) => vec![cv(f)],
-            &PixelBenderType::TFloat2(f1, f2) => vec![cv(f1), cv(f2)],
-            &PixelBenderType::TFloat3(f1, f2, f3) => {
+            &Self::TFloat(f) => vec![cv(f)],
+            &Self::TFloat2(f1, f2) => vec![cv(f1), cv(f2)],
+            &Self::TFloat3(f1, f2, f3) => {
                 vec![cv(f1), cv(f2), cv(f3)]
             }
-            &PixelBenderType::TFloat4(f1, f2, f3, f4) => {
+            &Self::TFloat4(f1, f2, f3, f4) => {
                 vec![cv(f1), cv(f2), cv(f3), cv(f4)]
             }
-            &PixelBenderType::TFloat2x2(floats) => floats.map(cv).to_vec(),
-            &PixelBenderType::TFloat3x3(floats) => floats.map(cv).to_vec(),
-            &PixelBenderType::TFloat4x4(floats) => floats.map(cv).to_vec(),
-            &PixelBenderType::TInt2(i1, i2) | &PixelBenderType::TBool2(i1, i2) => {
+            &Self::TFloat2x2(floats) => floats.map(cv).to_vec(),
+            &Self::TFloat3x3(floats) => floats.map(cv).to_vec(),
+            &Self::TFloat4x4(floats) => floats.map(cv).to_vec(),
+            &Self::TInt2(i1, i2) | &Self::TBool2(i1, i2) => {
                 vec![i1.into(), i2.into()]
             }
-            &PixelBenderType::TInt3(i1, i2, i3) | &PixelBenderType::TBool3(i1, i2, i3) => {
+            &Self::TInt3(i1, i2, i3) | &Self::TBool3(i1, i2, i3) => {
                 vec![i1.into(), i2.into(), i3.into()]
             }
-            &PixelBenderType::TInt4(i1, i2, i3, i4) | &PixelBenderType::TBool4(i1, i2, i3, i4) => {
+            &Self::TInt4(i1, i2, i3, i4) | &Self::TBool4(i1, i2, i3, i4) => {
                 vec![i1.into(), i2.into(), i3.into(), i4.into()]
             }
-            &PixelBenderType::TBool(b) => vec![b.into()],
+            &Self::TBool(b) => vec![b.into()],
         };
 
         // FIXME: This is a bit inefficient, is there a better way to do it?

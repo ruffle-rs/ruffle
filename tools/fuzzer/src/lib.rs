@@ -15,15 +15,15 @@ pub enum Fuzzer {
 impl Fuzzer {
     pub fn cargo_tool_name(self) -> &'static str {
         match self {
-            Fuzzer::Afl => "cargo-afl",
-            Fuzzer::Libfuzzer => "cargo-fuzz",
+            Self::Afl => "cargo-afl",
+            Self::Libfuzzer => "cargo-fuzz",
         }
     }
 
     pub fn cargo_tool_command(self) -> &'static str {
         match self {
-            Fuzzer::Afl => "afl",
-            Fuzzer::Libfuzzer => "fuzz",
+            Self::Afl => "afl",
+            Self::Libfuzzer => "fuzz",
         }
     }
 }
@@ -31,8 +31,8 @@ impl Fuzzer {
 impl std::fmt::Display for Fuzzer {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Fuzzer::Afl => write!(f, "AFL++"),
-            Fuzzer::Libfuzzer => write!(f, "libFuzzer"),
+            Self::Afl => write!(f, "AFL++"),
+            Self::Libfuzzer => write!(f, "libFuzzer"),
         }
     }
 }
@@ -58,11 +58,11 @@ impl RunStats {
 impl std::iter::Sum for RunStats {
     fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
         iter.fold(
-            RunStats {
+            Self {
                 crashes: 0,
                 hangs: 0,
             },
-            |a, b| RunStats {
+            |a, b| Self {
                 crashes: a.crashes + b.crashes,
                 hangs: a.hangs + b.hangs,
             },

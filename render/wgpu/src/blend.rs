@@ -29,35 +29,27 @@ pub enum BlendType {
 }
 
 impl BlendType {
-    pub fn from(mode: RenderBlendMode) -> BlendType {
+    pub fn from(mode: RenderBlendMode) -> Self {
         match mode {
-            RenderBlendMode::Builtin(BlendMode::Normal) => BlendType::Trivial(TrivialBlend::Normal),
-            RenderBlendMode::Builtin(BlendMode::Layer) => BlendType::Trivial(TrivialBlend::Normal),
-            RenderBlendMode::Builtin(BlendMode::Multiply) => {
-                BlendType::Complex(ComplexBlend::Multiply)
-            }
-            RenderBlendMode::Builtin(BlendMode::Screen) => BlendType::Trivial(TrivialBlend::Screen),
-            RenderBlendMode::Builtin(BlendMode::Lighten) => {
-                BlendType::Complex(ComplexBlend::Lighten)
-            }
-            RenderBlendMode::Builtin(BlendMode::Darken) => BlendType::Complex(ComplexBlend::Darken),
+            RenderBlendMode::Builtin(BlendMode::Normal) => Self::Trivial(TrivialBlend::Normal),
+            RenderBlendMode::Builtin(BlendMode::Layer) => Self::Trivial(TrivialBlend::Normal),
+            RenderBlendMode::Builtin(BlendMode::Multiply) => Self::Complex(ComplexBlend::Multiply),
+            RenderBlendMode::Builtin(BlendMode::Screen) => Self::Trivial(TrivialBlend::Screen),
+            RenderBlendMode::Builtin(BlendMode::Lighten) => Self::Complex(ComplexBlend::Lighten),
+            RenderBlendMode::Builtin(BlendMode::Darken) => Self::Complex(ComplexBlend::Darken),
             RenderBlendMode::Builtin(BlendMode::Difference) => {
-                BlendType::Complex(ComplexBlend::Difference)
+                Self::Complex(ComplexBlend::Difference)
             }
-            RenderBlendMode::Builtin(BlendMode::Add) => BlendType::Trivial(TrivialBlend::Add),
-            RenderBlendMode::Builtin(BlendMode::Subtract) => {
-                BlendType::Trivial(TrivialBlend::Subtract)
-            }
-            RenderBlendMode::Builtin(BlendMode::Invert) => BlendType::Complex(ComplexBlend::Invert),
-            RenderBlendMode::Builtin(BlendMode::Alpha) => BlendType::Complex(ComplexBlend::Alpha),
-            RenderBlendMode::Builtin(BlendMode::Erase) => BlendType::Complex(ComplexBlend::Erase),
-            RenderBlendMode::Builtin(BlendMode::Overlay) => {
-                BlendType::Complex(ComplexBlend::Overlay)
-            }
+            RenderBlendMode::Builtin(BlendMode::Add) => Self::Trivial(TrivialBlend::Add),
+            RenderBlendMode::Builtin(BlendMode::Subtract) => Self::Trivial(TrivialBlend::Subtract),
+            RenderBlendMode::Builtin(BlendMode::Invert) => Self::Complex(ComplexBlend::Invert),
+            RenderBlendMode::Builtin(BlendMode::Alpha) => Self::Complex(ComplexBlend::Alpha),
+            RenderBlendMode::Builtin(BlendMode::Erase) => Self::Complex(ComplexBlend::Erase),
+            RenderBlendMode::Builtin(BlendMode::Overlay) => Self::Complex(ComplexBlend::Overlay),
             RenderBlendMode::Builtin(BlendMode::HardLight) => {
-                BlendType::Complex(ComplexBlend::HardLight)
+                Self::Complex(ComplexBlend::HardLight)
             }
-            RenderBlendMode::Shader(shader) => BlendType::Shader(shader),
+            RenderBlendMode::Shader(shader) => Self::Shader(shader),
         }
     }
 
@@ -78,8 +70,8 @@ impl TrivialBlend {
     pub fn blend_state(self) -> wgpu::BlendState {
         // out = <src_factor> * src <operation> <dst_factor> * dst
         match self {
-            TrivialBlend::Normal => wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING,
-            TrivialBlend::Add => wgpu::BlendState {
+            Self::Normal => wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING,
+            Self::Add => wgpu::BlendState {
                 color: wgpu::BlendComponent {
                     src_factor: wgpu::BlendFactor::One,
                     dst_factor: wgpu::BlendFactor::One,
@@ -87,7 +79,7 @@ impl TrivialBlend {
                 },
                 alpha: wgpu::BlendComponent::OVER,
             },
-            TrivialBlend::Screen => wgpu::BlendState {
+            Self::Screen => wgpu::BlendState {
                 color: wgpu::BlendComponent {
                     src_factor: wgpu::BlendFactor::One,
                     dst_factor: wgpu::BlendFactor::OneMinusSrc,
@@ -95,7 +87,7 @@ impl TrivialBlend {
                 },
                 alpha: wgpu::BlendComponent::OVER,
             },
-            TrivialBlend::Subtract => wgpu::BlendState {
+            Self::Subtract => wgpu::BlendState {
                 color: wgpu::BlendComponent {
                     src_factor: wgpu::BlendFactor::One,
                     dst_factor: wgpu::BlendFactor::One,

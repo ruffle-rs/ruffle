@@ -39,7 +39,7 @@ impl<T: Send + 'static> SerBridgeImpl<T> {
         std::thread::spawn(move || {
             let _ = par_iter.try_for_each(|item| tx.send(item));
         });
-        SerBridgeImpl { rx }
+        Self { rx }
     }
 }
 

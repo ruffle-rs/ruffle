@@ -59,10 +59,7 @@ impl<'gc> EventObject<'gc> {
     /// It's just slightly faster and doesn't require an Activation.
     /// This is equivalent to
     /// classes.event.construct(activation, &[event_type, false, false])
-    pub fn bare_default_event(
-        context: &mut UpdateContext<'gc>,
-        event_type: &str,
-    ) -> EventObject<'gc> {
+    pub fn bare_default_event(context: &mut UpdateContext<'gc>, event_type: &str) -> Self {
         Self::bare_event(context, event_type, false, false)
     }
 
@@ -74,7 +71,7 @@ impl<'gc> EventObject<'gc> {
         event_type: &str,
         bubbles: bool,
         cancelable: bool,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let class = context.avm2.classes().event;
         let base = ScriptObjectData::new(class);
 
@@ -98,7 +95,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         class: ClassObject<'gc>,
         args: &[Value<'gc>],
-    ) -> EventObject<'gc> {
+    ) -> Self {
         // We don't expect Event classes to error in their constructors or to
         // return anything other than an EventObject
         class
@@ -118,7 +115,7 @@ impl<'gc> EventObject<'gc> {
         delta: i32,
         bubbles: bool,
         button: MouseButton,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let local = target.local_mouse_position(activation.context);
 
         let mouse_event_cls = activation.avm2().classes().mouseevent;
@@ -161,7 +158,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         target: DisplayObject<'gc>,
         button: MouseButton,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_name = match button {
             MouseButton::Left => istr!("mouseDown"),
             MouseButton::Right => istr!("rightMouseDown"),
@@ -176,7 +173,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         target: DisplayObject<'gc>,
         button: MouseButton,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_name = match button {
             MouseButton::Left => istr!("mouseUp"),
             MouseButton::Right => istr!("rightMouseUp"),
@@ -191,7 +188,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         target: DisplayObject<'gc>,
         button: MouseButton,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_name = match button {
             MouseButton::Left => istr!("click"),
             MouseButton::Right => istr!("rightClick"),
@@ -208,7 +205,7 @@ impl<'gc> EventObject<'gc> {
         text: AvmString<'gc>,
         bubbles: bool,
         cancelable: bool,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_type = AvmString::new_utf8(activation.gc(), event_type);
 
         let text_event_cls = activation.avm2().classes().textevent;
@@ -230,7 +227,7 @@ impl<'gc> EventObject<'gc> {
     pub fn net_status_event<'a>(
         activation: &mut Activation<'_, 'gc>,
         info: impl IntoIterator<Item = (&'a str, &'a str)>,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let info_object = ScriptObject::new_object(activation.context);
         for (key, value) in info {
             let key = AvmString::new_utf8(activation.gc(), key);
@@ -260,7 +257,7 @@ impl<'gc> EventObject<'gc> {
         event_type: &str,
         bytes_loaded: usize,
         bytes_total: usize,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_type = AvmString::new_utf8(activation.gc(), event_type);
 
         let progress_event_cls = activation.avm2().classes().progressevent;
@@ -287,7 +284,7 @@ impl<'gc> EventObject<'gc> {
         cancelable: bool,
         related_object: Option<InteractiveObject<'gc>>,
         key_code: u32,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_type = AvmString::new_utf8(activation.gc(), event_type);
         let shift_key = activation.context.input.is_key_down(KeyCode::SHIFT);
 
@@ -315,7 +312,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         error_msg: &str,
         error_code: u32,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_name = istr!("ioError");
         let error_msg = AvmString::new_utf8(activation.gc(), error_msg);
         let io_error_event_cls = activation.avm2().classes().ioerrorevent;
@@ -336,7 +333,7 @@ impl<'gc> EventObject<'gc> {
         activation: &mut Activation<'_, 'gc>,
         status: u16,
         redirected: bool,
-    ) -> EventObject<'gc> {
+    ) -> Self {
         let event_name = istr!("httpStatus");
         let http_status_event_cls = activation.avm2().classes().httpstatusevent;
         Self::from_class_and_args(

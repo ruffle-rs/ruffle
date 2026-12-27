@@ -36,8 +36,8 @@ pub enum DeviceFontRenderer {
 impl DeviceFontRenderer {
     pub fn as_str(self) -> &'static str {
         match self {
-            DeviceFontRenderer::Embedded => "embedded",
-            DeviceFontRenderer::Freetype => "freetype",
+            Self::Embedded => "embedded",
+            Self::Freetype => "freetype",
         }
     }
 }
@@ -47,8 +47,8 @@ impl FromStr for DeviceFontRenderer {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "embedded" => Ok(DeviceFontRenderer::Embedded),
-            "freetype" => Ok(DeviceFontRenderer::Freetype),
+            "embedded" => Ok(Self::Embedded),
+            "freetype" => Ok(Self::Freetype),
             _ => Err(()),
         }
     }

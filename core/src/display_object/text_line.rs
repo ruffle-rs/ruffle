@@ -248,19 +248,19 @@ impl<'gc> TextLine<'gc> {
         self.0.line_index.set(value);
     }
 
-    pub fn previous_line(self) -> Option<TextLine<'gc>> {
+    pub fn previous_line(self) -> Option<Self> {
         self.0.previous_line.get()
     }
 
-    pub fn set_previous_line(self, value: Option<TextLine<'gc>>, mc: &Mutation<'gc>) {
+    pub fn set_previous_line(self, value: Option<Self>, mc: &Mutation<'gc>) {
         unlock!(Gc::write(mc, self.0), TextLineData, previous_line).set(value);
     }
 
-    pub fn next_line(self) -> Option<TextLine<'gc>> {
+    pub fn next_line(self) -> Option<Self> {
         self.0.next_line.get()
     }
 
-    pub fn set_next_line(self, value: Option<TextLine<'gc>>, mc: &Mutation<'gc>) {
+    pub fn set_next_line(self, value: Option<Self>, mc: &Mutation<'gc>) {
         unlock!(Gc::write(mc, self.0), TextLineData, next_line).set(value);
     }
 

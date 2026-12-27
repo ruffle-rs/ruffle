@@ -25,8 +25,8 @@ impl Default for BlurFilterData {
 }
 
 impl From<&BlurFilterData> for swf::BlurFilter {
-    fn from(filter: &BlurFilterData) -> swf::BlurFilter {
-        swf::BlurFilter {
+    fn from(filter: &BlurFilterData) -> Self {
+        Self {
             blur_x: Fixed16::from_f64(filter.blur_x.get()),
             blur_y: Fixed16::from_f64(filter.blur_y.get()),
             flags: BlurFilterFlags::from_passes(filter.quality.get() as u8),
@@ -35,7 +35,7 @@ impl From<&BlurFilterData> for swf::BlurFilter {
 }
 
 impl From<swf::BlurFilter> for BlurFilterData {
-    fn from(filter: swf::BlurFilter) -> BlurFilterData {
+    fn from(filter: swf::BlurFilter) -> Self {
         Self {
             quality: Cell::new(filter.num_passes().into()),
             blur_x: Cell::new(filter.blur_x.into()),

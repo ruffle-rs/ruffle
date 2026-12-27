@@ -122,7 +122,7 @@ impl PendingDraw {
             } => PendingDrawType::gradient(gradient, shape_id, draw_id),
             TessDrawType::Bitmap(bitmap) => PendingDrawType::bitmap(bitmap, source, backend)?,
         };
-        Some(PendingDraw {
+        Some(Self {
             draw_type,
             vertices,
             index_offset,
@@ -159,13 +159,13 @@ fn lerp(a: f32, b: f32, t: f32) -> f32 {
 
 impl PendingDrawType {
     pub fn color() -> Self {
-        PendingDrawType::Color
+        Self::Color
     }
 
     pub fn gradient(gradient_index: usize, shape_id: CharacterId, draw_id: usize) -> Self {
         let bind_group_label =
             create_debug_label!("Shape {} (gradient) draw {} bindgroup", shape_id, draw_id);
-        PendingDrawType::Gradient {
+        Self::Gradient {
             gradient_index,
             bind_group_label,
         }
@@ -187,7 +187,7 @@ impl PendingDrawType {
             &backend.descriptors.bitmap_samplers,
         );
 
-        Some(PendingDrawType::Bitmap {
+        Some(Self::Bitmap {
             binds: binds.clone(),
         })
     }
@@ -199,8 +199,8 @@ impl PendingDrawType {
         gradients: &[CommonGradient],
     ) -> DrawType {
         match self {
-            PendingDrawType::Color => DrawType::Color,
-            PendingDrawType::Gradient {
+            Self::Color => DrawType::Color,
+            Self::Gradient {
                 gradient_index,
                 bind_group_label,
             } => {
@@ -235,7 +235,7 @@ impl PendingDrawType {
                     });
                 DrawType::Gradient { bind_group }
             }
-            PendingDrawType::Bitmap { binds } => DrawType::Bitmap { binds },
+            Self::Bitmap { binds } => DrawType::Bitmap { binds },
         }
     }
 }

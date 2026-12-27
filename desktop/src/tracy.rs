@@ -149,7 +149,7 @@ impl PooledBuffer {
             usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
             mapped_at_creation: false,
         });
-        PooledBuffer {
+        Self {
             texture,
             view,
             buffer,

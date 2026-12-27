@@ -1799,7 +1799,7 @@ impl ShaderProgram {
             0
         };
 
-        Ok(ShaderProgram {
+        Ok(Self {
             program,
             uniforms,
             vertex_position_location,

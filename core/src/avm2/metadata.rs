@@ -31,7 +31,7 @@ impl<'gc> Metadata<'gc> {
         activation: &mut Activation<'_, 'gc>,
         translation_unit: TranslationUnit<'gc>,
         metadata: &[AbcIndex<AbcMetadata>],
-    ) -> Result<Option<Box<[Metadata<'gc>]>>, Error<'gc>> {
+    ) -> Result<Option<Box<[Self]>>, Error<'gc>> {
         if metadata.is_empty() {
             return Ok(None);
         }

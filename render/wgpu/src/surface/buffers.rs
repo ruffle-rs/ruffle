@@ -92,7 +92,7 @@ pub struct DrawOffsets {
 }
 
 impl DrawOffsets {
-    pub fn try_merge(&mut self, other: &DrawOffsets) -> bool {
+    pub fn try_merge(&mut self, other: &Self) -> bool {
         if self.vertex_buffer == other.vertex_buffer
             && self.index_buffer == other.index_buffer
             && self.vertices == other.vertices

@@ -106,7 +106,7 @@ pub fn as_cache_holder(handle: &PixelBenderShaderHandle) -> &PixelBenderWgpuShad
 }
 
 impl PixelBenderWgpuShader {
-    pub fn new(descriptors: &Descriptors, shader: PixelBenderShader) -> PixelBenderWgpuShader {
+    pub fn new(descriptors: &Descriptors, shader: PixelBenderShader) -> Self {
         let mut layout_entries = vec![
             // One sampler per filter/wrapping combination - see BitmapFilters
             // An AGAL shader can use any of these samplers, so
@@ -243,7 +243,7 @@ impl PixelBenderWgpuShader {
                 source: wgpu::ShaderSource::Naga(Cow::Owned(shaders.fragment)),
             });
 
-        PixelBenderWgpuShader {
+        Self {
             bind_group_layout,
             pipeline_layout,
             pipelines: Default::default(),
@@ -519,8 +519,8 @@ pub(super) fn run_pixelbender_shader_impl(
                 impl FloatOrInt {
                     fn vec4_count(&self) -> usize {
                         match self {
-                            FloatOrInt::Float(v) => v.len(),
-                            FloatOrInt::Int(_) => 1,
+                            Self::Float(v) => v.len(),
+                            Self::Int(_) => 1,
                         }
                     }
                 }

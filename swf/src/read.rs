@@ -432,7 +432,7 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn read_raw_tag(&mut self) -> Result<(u16, Reader<'a>)> {
+    fn read_raw_tag(&mut self) -> Result<(u16, Self)> {
         let (tag_code, length) = self.read_tag_code_and_length()?;
         match self.read_slice(length) {
             Ok(tag_data) => Ok((tag_code, Reader::new(tag_data, self.version))),

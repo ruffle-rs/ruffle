@@ -91,9 +91,9 @@ pub enum LoadBehavior {
 impl fmt::Display for LoadBehavior {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            LoadBehavior::Streaming => "streaming",
-            LoadBehavior::Delayed => "delayed",
-            LoadBehavior::Blocking => "blocking",
+            Self::Streaming => "streaming",
+            Self::Delayed => "delayed",
+            Self::Blocking => "blocking",
         })
     }
 }
@@ -105,9 +105,9 @@ impl FromStr for LoadBehavior {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let behavior = match s {
-            "streaming" => LoadBehavior::Streaming,
-            "delayed" => LoadBehavior::Delayed,
-            "blocking" => LoadBehavior::Blocking,
+            "streaming" => Self::Streaming,
+            "delayed" => Self::Delayed,
+            "blocking" => Self::Blocking,
             _ => return Err(ParseEnumError),
         };
         Ok(behavior)
@@ -153,9 +153,9 @@ impl fmt::Display for ContentType {
 }
 
 impl ContentType {
-    fn sniff(data: &[u8]) -> ContentType {
+    fn sniff(data: &[u8]) -> Self {
         if read_compression_type(data).is_ok() {
-            ContentType::Swf
+            Self::Swf
         } else {
             determine_jpeg_tag_format(data).into()
         }
@@ -215,7 +215,7 @@ pub enum Error {
 
 impl From<crate::avm1::Error<'_>> for Error {
     fn from(error: crate::avm1::Error<'_>) -> Self {
-        Error::Avm1Error(error.to_string())
+        Self::Avm1Error(error.to_string())
     }
 }
 

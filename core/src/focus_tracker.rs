@@ -42,11 +42,11 @@ pub enum Highlight {
 
 impl Highlight {
     pub fn is_active(self) -> bool {
-        matches!(self, Highlight::ActiveVisible | Highlight::ActiveHidden)
+        matches!(self, Self::ActiveVisible | Self::ActiveHidden)
     }
 
     pub fn is_visible(self) -> bool {
-        matches!(self, Highlight::ActiveVisible)
+        matches!(self, Self::ActiveVisible)
     }
 }
 

@@ -85,7 +85,7 @@ impl<'gc> Domain<'gc> {
     /// Note: the global domain will be created without valid domain memory.
     /// You must initialize domain memory later on after the ByteArray class is
     /// instantiated but before user code runs.
-    pub fn uninitialized_domain(mc: &Mutation<'gc>, parent: Option<Domain<'gc>>) -> Domain<'gc> {
+    pub fn uninitialized_domain(mc: &Mutation<'gc>, parent: Option<Self>) -> Self {
         let this = Self(Gc::new(
             mc,
             DomainData {
@@ -120,7 +120,7 @@ impl<'gc> Domain<'gc> {
     }
 
     #[cfg(feature = "egui")]
-    pub fn children(self, mc: &Mutation<'gc>) -> Vec<Domain<'gc>> {
+    pub fn children(self, mc: &Mutation<'gc>) -> Vec<Self> {
         // Take this opportunity to clean up dead children.
         let mut output = Vec::new();
         self.cell_mut(mc).children.retain(|child| {
@@ -138,7 +138,7 @@ impl<'gc> Domain<'gc> {
     ///
     /// This function must not be called before the player globals have been
     /// fully allocated.
-    pub fn movie_domain(context: &mut UpdateContext<'gc>, parent: Domain<'gc>) -> Domain<'gc> {
+    pub fn movie_domain(context: &mut UpdateContext<'gc>, parent: Self) -> Self {
         let domain_memory = Self::create_default_domain_memory(context);
         let this = Self(Gc::new(
             context.gc(),
@@ -167,7 +167,7 @@ impl<'gc> Domain<'gc> {
     }
 
     /// Get the parent of this domain
-    pub fn parent_domain(self) -> Option<Domain<'gc>> {
+    pub fn parent_domain(self) -> Option<Self> {
         self.0.parent
     }
 

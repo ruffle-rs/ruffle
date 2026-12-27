@@ -31,7 +31,7 @@ pub struct Bundle {
 }
 
 impl Bundle {
-    pub fn from_path(path: impl AsRef<Path>) -> Result<Bundle, BundleError> {
+    pub fn from_path(path: impl AsRef<Path>) -> Result<Self, BundleError> {
         let path = path.as_ref();
         if !path.exists() {
             return Err(BundleError::BundleDoesntExist);
@@ -39,7 +39,7 @@ impl Bundle {
         Self::from_source(BundleSource::from_path(path)?)
     }
 
-    pub fn from_source(source: BundleSource) -> Result<Bundle, BundleError> {
+    pub fn from_source(source: BundleSource) -> Result<Self, BundleError> {
         let info_file = source
             .read_file(BUNDLE_INFORMATION_FILENAME)
             .map_err(|_| BundleError::MissingBundleInformation)?;
@@ -47,7 +47,7 @@ impl Bundle {
             String::from_utf8(info_file).map_err(|_| BundleError::MissingBundleInformation)?;
         let information = BundleInformation::parse(&info_text)?;
 
-        Ok(Bundle {
+        Ok(Self {
             source,
             information: information.result.take(),
             warnings: information.warnings,

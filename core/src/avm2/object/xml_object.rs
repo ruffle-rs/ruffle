@@ -224,7 +224,7 @@ impl<'gc> XmlObject<'gc> {
         self.0.node.get()
     }
 
-    pub fn deep_copy(self, activation: &mut Activation<'_, 'gc>) -> XmlObject<'gc> {
+    pub fn deep_copy(self, activation: &mut Activation<'_, 'gc>) -> Self {
         let node = self.node();
         XmlObject::new(node.deep_copy(activation.gc()), activation)
     }

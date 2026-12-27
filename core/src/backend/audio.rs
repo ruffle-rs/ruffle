@@ -77,8 +77,8 @@ pub struct SoundStreamInfo {
 }
 
 impl From<swf::SoundStreamHead> for SoundStreamInfo {
-    fn from(swfhead: swf::SoundStreamHead) -> SoundStreamInfo {
-        SoundStreamInfo {
+    fn from(swfhead: swf::SoundStreamHead) -> Self {
+        Self {
             wrapping: SoundStreamWrapping::Swf,
             stream_format: swfhead.stream_format,
             num_samples_per_block: swfhead.num_samples_per_block,
@@ -223,8 +223,8 @@ pub struct NullAudioBackend {
 }
 
 impl NullAudioBackend {
-    pub fn new() -> NullAudioBackend {
-        NullAudioBackend {
+    pub fn new() -> Self {
+        Self {
             sounds: SlotMap::with_key(),
             volume: 1.0,
         }
@@ -337,7 +337,7 @@ impl AudioBackend for NullAudioBackend {
 
 impl Default for NullAudioBackend {
     fn default() -> Self {
-        NullAudioBackend::new()
+        Self::new()
     }
 }
 

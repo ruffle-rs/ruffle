@@ -30,7 +30,7 @@ impl LocalStoresInfo {
         self.contributing_stores.push(store_index);
     }
 
-    pub fn merge_with(&mut self, other: &LocalStoresInfo) -> bool {
+    pub fn merge_with(&mut self, other: &Self) -> bool {
         let mut changed = false;
 
         for other_store_index in &other.contributing_stores {
@@ -58,7 +58,7 @@ impl Locals {
         Self(vec![LocalStoresInfo::new(); size])
     }
 
-    fn merge_with(&mut self, other: &Locals) -> bool {
+    fn merge_with(&mut self, other: &Self) -> bool {
         let mut changed = false;
 
         assert_eq!(self.len(), other.len());

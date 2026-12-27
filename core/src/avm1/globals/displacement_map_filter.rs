@@ -28,10 +28,8 @@ struct DisplacementMapFilterData<'gc> {
     color: Cell<Color>,
 }
 
-impl<'gc> From<ruffle_render::filters::DisplacementMapFilter> for DisplacementMapFilterData<'gc> {
-    fn from(
-        filter: ruffle_render::filters::DisplacementMapFilter,
-    ) -> DisplacementMapFilterData<'gc> {
+impl From<ruffle_render::filters::DisplacementMapFilter> for DisplacementMapFilterData<'_> {
+    fn from(filter: ruffle_render::filters::DisplacementMapFilter) -> Self {
         Self {
             map_bitmap: Lock::new(None), // TODO: We can't store this object yet
             map_point: Cell::new(Point::new(filter.map_point.0, filter.map_point.1)),

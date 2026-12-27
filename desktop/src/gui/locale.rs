@@ -111,9 +111,9 @@ pub enum LocalizableText {
 impl LocalizableText {
     pub fn localize(&self, locale: &LanguageIdentifier) -> Cow<'_, str> {
         match self {
-            LocalizableText::NonLocalizedText(Cow::Borrowed(text)) => Cow::Borrowed(text),
-            LocalizableText::NonLocalizedText(Cow::Owned(text)) => Cow::Borrowed(text),
-            LocalizableText::LocalizedText(id) => text(locale, id),
+            Self::NonLocalizedText(Cow::Borrowed(text)) => Cow::Borrowed(text),
+            Self::NonLocalizedText(Cow::Owned(text)) => Cow::Borrowed(text),
+            Self::LocalizedText(id) => text(locale, id),
         }
     }
 }

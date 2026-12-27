@@ -93,7 +93,7 @@ impl<'gc> ClassObject<'gc> {
     fn allocate_prototype(
         self,
         context: &mut UpdateContext<'gc>,
-        superclass_object: Option<ClassObject<'gc>>,
+        superclass_object: Option<Self>,
     ) -> Object<'gc> {
         let proto = ScriptObject::new_object(context);
 
@@ -116,7 +116,7 @@ impl<'gc> ClassObject<'gc> {
     pub fn from_class(
         activation: &mut Activation<'_, 'gc>,
         class: Class<'gc>,
-        superclass_object: Option<ClassObject<'gc>>,
+        superclass_object: Option<Self>,
     ) -> Result<Self, Error<'gc>> {
         let class_object = Self::from_class_partial(activation, class, superclass_object);
 
@@ -135,7 +135,7 @@ impl<'gc> ClassObject<'gc> {
     fn from_class_partial(
         activation: &mut Activation<'_, 'gc>,
         class: Class<'gc>,
-        superclass_object: Option<ClassObject<'gc>>,
+        superclass_object: Option<Self>,
     ) -> Self {
         let class_object = Self::from_class_minimal(activation, class, superclass_object);
 
@@ -165,7 +165,7 @@ impl<'gc> ClassObject<'gc> {
     pub fn from_class_minimal(
         activation: &mut Activation<'_, 'gc>,
         class: Class<'gc>,
-        superclass_object: Option<ClassObject<'gc>>,
+        superclass_object: Option<Self>,
     ) -> Self {
         let c_class = class
             .c_class()
@@ -651,12 +651,7 @@ impl<'gc> ClassObject<'gc> {
         )
     }
 
-    pub fn add_application(
-        &self,
-        mc: &Mutation<'gc>,
-        param: Option<Class<'gc>>,
-        cls: ClassObject<'gc>,
-    ) {
+    pub fn add_application(&self, mc: &Mutation<'gc>, param: Option<Class<'gc>>, cls: Self) {
         unlock!(Gc::write(mc, self.0), ClassObjectData, applications)
             .borrow_mut()
             .insert(param, cls);
@@ -667,7 +662,7 @@ impl<'gc> ClassObject<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         class_param: Option<Class<'gc>>,
-    ) -> ClassObject<'gc> {
+    ) -> Self {
         let self_class = self.inner_class_definition();
 
         if let Some(application) = self.0.applications.borrow().get(&class_param) {
@@ -775,7 +770,7 @@ impl<'gc> ClassObject<'gc> {
         self.0.instance_scope.get()
     }
 
-    pub fn superclass_object(self) -> Option<ClassObject<'gc>> {
+    pub fn superclass_object(self) -> Option<Self> {
         self.0.superclass_object
     }
 
@@ -809,7 +804,7 @@ impl<'gc> TObject<'gc> for ClassObject<'gc> {
         &self,
         activation: &mut Activation<'_, 'gc>,
         nullable_params: &[Value<'gc>],
-    ) -> Result<ClassObject<'gc>, Error<'gc>> {
+    ) -> Result<Self, Error<'gc>> {
         let self_class = self.inner_class_definition();
 
         if !self_class.is_generic() {

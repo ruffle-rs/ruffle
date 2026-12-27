@@ -57,10 +57,10 @@ pub enum Stub {
 impl Stub {
     pub fn avm2_class(&self) -> Option<Cow<'static, str>> {
         match self {
-            Stub::Avm2Method { class, .. } => Some(class.clone()),
-            Stub::Avm2Getter { class, .. } => Some(class.clone()),
-            Stub::Avm2Setter { class, .. } => Some(class.clone()),
-            Stub::Avm2Constructor { class, .. } => Some(class.clone()),
+            Self::Avm2Method { class, .. } => Some(class.clone()),
+            Self::Avm2Getter { class, .. } => Some(class.clone()),
+            Self::Avm2Setter { class, .. } => Some(class.clone()),
+            Self::Avm2Constructor { class, .. } => Some(class.clone()),
             _ => None,
         }
     }
@@ -69,62 +69,62 @@ impl Stub {
 impl Display for Stub {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
-            Stub::Avm1Method {
+            Self::Avm1Method {
                 class,
                 method,
                 specifics: None,
             } => {
                 write!(f, "AVM1 {class}.{method}()")
             }
-            Stub::Avm1Constructor { class } => {
+            Self::Avm1Constructor { class } => {
                 write!(f, "AVM1 {class}() constructor")
             }
-            Stub::Avm1Method {
+            Self::Avm1Method {
                 class,
                 method,
                 specifics: Some(specifics),
             } => {
                 write!(f, "AVM1 {class}.{method}() {specifics}")
             }
-            Stub::Avm2Method {
+            Self::Avm2Method {
                 class,
                 method,
                 specifics: None,
             } => {
                 write!(f, "AVM2 {class}.{method}()")
             }
-            Stub::Avm2Method {
+            Self::Avm2Method {
                 class,
                 method,
                 specifics: Some(specifics),
             } => {
                 write!(f, "AVM2 {class}.{method}() {specifics}")
             }
-            Stub::Avm2Getter {
+            Self::Avm2Getter {
                 class,
                 property: field,
             } => {
                 write!(f, "AVM2 {class}.{field} getter")
             }
-            Stub::Avm2Setter {
+            Self::Avm2Setter {
                 class,
                 property: field,
             } => {
                 write!(f, "AVM2 {class}.{field} setter")
             }
-            Stub::Avm2Constructor {
+            Self::Avm2Constructor {
                 class,
                 specifics: None,
             } => {
                 write!(f, "AVM2 {class} constructor")
             }
-            Stub::Avm2Constructor {
+            Self::Avm2Constructor {
                 class,
                 specifics: Some(specifics),
             } => {
                 write!(f, "AVM2 {class} constructor {specifics}")
             }
-            Stub::Other(text) => write!(f, "{text}"),
+            Self::Other(text) => write!(f, "{text}"),
         }
     }
 }
