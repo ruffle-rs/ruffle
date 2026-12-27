@@ -7,9 +7,7 @@ impl BundleSourceImpl for Path {
     type Read = File;
 
     fn read_file(&self, path: &str) -> Result<Self::Read, Error> {
-        let potential_path = self
-            .join(path.strip_prefix('/').unwrap_or(path))
-            .canonicalize()?;
+        let potential_path = self.join(path.trim_prefix('/')).canonicalize()?;
         if !potential_path.starts_with(self.canonicalize()?) {
             return Err(Error::from(ErrorKind::NotFound));
         }
@@ -18,9 +16,7 @@ impl BundleSourceImpl for Path {
 
     fn read_content(&self, path: &str) -> Result<Self::Read, Error> {
         let root = self.canonicalize()?.join("content");
-        let potential_path = root
-            .join(path.strip_prefix('/').unwrap_or(path))
-            .canonicalize()?;
+        let potential_path = root.join(path.trim_prefix('/')).canonicalize()?;
         if !potential_path.starts_with(root) {
             return Err(Error::from(ErrorKind::NotFound));
         }

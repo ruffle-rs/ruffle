@@ -45,7 +45,7 @@ impl LocalFileToExport {
 
     fn to_displayed_path(path: &Path, base: Option<&Path>) -> String {
         let relative_path = if let Some(base) = base {
-            path.strip_prefix(base).ok().unwrap_or(path)
+            path.trim_prefix(base)
         } else {
             path.file_name().map(Path::new).unwrap_or(path)
         };

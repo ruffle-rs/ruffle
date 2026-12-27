@@ -110,7 +110,7 @@ impl fmt::Display for NavigationMethod {
 /// <https://github.com/ruffle-rs/ruffle/issues/21416>. The other reserved
 /// targets (`_self`, `_parent`, `_top`) are left untouched.
 pub fn normalize_navigate_target(target: &str) -> &str {
-    let stripped = target.strip_prefix('_').unwrap_or(target);
+    let stripped = target.trim_prefix('_');
     if stripped.eq_ignore_ascii_case("blank") {
         "_blank"
     } else {

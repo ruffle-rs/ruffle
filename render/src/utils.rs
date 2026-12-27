@@ -91,9 +91,7 @@ fn glue_tables_to_jpeg<'a>(jpeg_data: &'a [u8], jpeg_tables: Option<&'a [u8]>) -
     {
         // The tables usually end with an EOI marker, which must not end up in
         // the middle of the glued JPEG.
-        let jpeg_tables = jpeg_tables
-            .strip_suffix(&[0xFF, EOI])
-            .unwrap_or(jpeg_tables);
+        let jpeg_tables = jpeg_tables.trim_suffix(&[0xFF, EOI]);
         let mut full_jpeg = Vec::with_capacity(jpeg_tables.len() + jpeg_data.len());
         full_jpeg.extend_from_slice(jpeg_tables);
         if jpeg_data.len() >= 2 {
