@@ -130,11 +130,7 @@ pub fn scan_main(opt: ScanOpt) -> Result<(), std::io::Error> {
     let result_iter = to_scan
         .into_par_iter()
         .map(move |file| {
-            let name = file
-                .path()
-                .strip_prefix(&opt.input_path)
-                .unwrap_or_else(|_| file.path())
-                .to_slash_lossy();
+            let name = file.path().trim_prefix(&opt.input_path).to_slash_lossy();
             let result = scan_file(&binary_path, &file, &name);
 
             progress.inc(1);

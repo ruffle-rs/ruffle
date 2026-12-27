@@ -18,7 +18,7 @@ impl<R: Read + Seek> BundleSourceImpl for ZipSource<R> {
     fn read_file(&self, path: &str) -> Result<Self::Read, Error> {
         let mut self_ref = self.0.borrow_mut();
         let mut result = self_ref
-            .by_name(path.strip_prefix('/').unwrap_or(path))
+            .by_name(path.trim_prefix('/'))
             .map_err(|e| match e {
                 ZipError::Io(e) => e,
                 ZipError::InvalidArchive(_) => e.into(),
@@ -33,7 +33,7 @@ impl<R: Read + Seek> BundleSourceImpl for ZipSource<R> {
     }
 
     fn read_content(&self, path: &str) -> Result<Self::Read, Error> {
-        let path = path.strip_prefix('/').unwrap_or(path);
+        let path = path.trim_prefix('/');
         self.read_file(&format!("content/{path}"))
     }
 }

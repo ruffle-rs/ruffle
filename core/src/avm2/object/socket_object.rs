@@ -120,10 +120,8 @@ impl<'gc> SocketObject<'gc> {
     /// - cuts the result at the first null byte to recreate a bug in FP
     /// - strips off an optional UTF8 BOM at the beginning
     pub fn read_utf_bytes(self, amnt: usize) -> Result<Vec<u8>, ByteArrayError> {
-        let mut bytes = &*self.read_bytes(amnt)?;
-        if let Some(without_bom) = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]) {
-            bytes = without_bom;
-        }
+        let bytes = self.read_bytes(amnt)?;
+        let mut bytes = bytes.trim_prefix(&[0xEF, 0xBB, 0xBF]);
         if let Some(null) = bytes.iter().position(|b| *b == b'\0') {
             bytes = &bytes[..null];
         }

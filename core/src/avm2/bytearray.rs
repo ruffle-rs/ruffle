@@ -118,10 +118,7 @@ impl ByteArrayStorage {
     /// - cuts the result at the first null byte to recreate a bug in FP
     /// - strips off an optional UTF8 BOM at the beginning
     pub fn read_utf_bytes(&self, amnt: usize) -> Result<&[u8], ByteArrayError> {
-        let mut bytes = self.read_bytes(amnt)?;
-        if let Some(without_bom) = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]) {
-            bytes = without_bom;
-        }
+        let mut bytes = self.read_bytes(amnt)?.trim_prefix(&[0xEF, 0xBB, 0xBF]);
         if let Some(null) = bytes.iter().position(|b| *b == b'\0') {
             bytes = &bytes[..null];
         }

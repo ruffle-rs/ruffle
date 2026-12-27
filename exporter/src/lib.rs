@@ -171,11 +171,7 @@ fn capture_multiple_swfs(exporter: &Exporter, opt: &Opt) -> Result<()> {
         if let Ok(frames) =
             take_screenshot(exporter, file.path(), opt.frames, opt.skipframes, &progress)
         {
-            let mut relative_path = file
-                .path()
-                .strip_prefix(&opt.swf)
-                .unwrap_or_else(|_| file.path())
-                .to_path_buf();
+            let mut relative_path = file.path().trim_prefix(&opt.swf).to_path_buf();
 
             if frames.len() == 1 {
                 let mut destination: PathBuf = (&output).into();
