@@ -535,10 +535,11 @@ impl RuffleHandle {
             .append_child(&player.canvas.clone().into())
             .into_js_result()?;
 
-        let mut callstack = None;
-        if let Ok(core) = player.core.try_lock() {
-            callstack = Some(core.callstack());
-        }
+        let callstack = if let Ok(core) = player.core.try_lock() {
+            Some(core.callstack())
+        } else {
+            None
+        };
 
         // Create instance.
         let instance = RuffleInstance {

@@ -113,13 +113,13 @@ impl<'gc> AvmStringRepr<'gc> {
                 left_origin_ptr.add(char_size * left_origin.chars_used.get() as usize);
             let first_requested = left_ptr.add(char_size * left.len());
 
-            let mut chars_available = 0;
-            if std::ptr::eq(first_available, first_requested) {
+            let chars_available = if std::ptr::eq(first_available, first_requested) {
                 let left_capacity_end =
                     left_origin_ptr.add(char_size * left_origin.capacity.get().len());
-                chars_available =
-                    ((left_capacity_end as usize) - (first_available as usize)) / char_size;
-            }
+                ((left_capacity_end as usize) - (first_available as usize)) / char_size
+            } else {
+                0
+            };
             if chars_available >= right.len() {
                 let first_available = first_available as *mut u8;
                 let right_ptr = right as *const WStr as *const () as *const u8;

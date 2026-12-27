@@ -564,13 +564,13 @@ impl ApplicationHandler<RuffleEvent> for App {
                 gui.show_open_dialog();
             }
 
-            let mut loaded = LoadingState::Loading;
-
-            if movie_url.is_none() {
+            let loaded = if movie_url.is_none() {
                 // No SWF provided on command line; show window with dummy movie immediately.
                 window.set_visible(true);
-                loaded = LoadingState::Loaded;
-            }
+                LoadingState::Loaded
+            } else {
+                LoadingState::Loading
+            };
 
             self.main_window = Some(MainWindow {
                 preferences,
