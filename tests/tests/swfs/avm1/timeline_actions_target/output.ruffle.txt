@@ -1,0 +1,595 @@
+// nextFrame, target "child", stopped
+  immediately: 3 3 4
+  next frame: 3 3 4
+// nextFrame, target "", stopped
+  immediately: 3 4 3
+  next frame: 3 4 3
+// nextFrame, target "/", stopped
+  immediately: 4 3 3
+  next frame: 4 3 3
+// nextFrame, target "..", stopped
+  immediately: 4 3 3
+  next frame: 4 3 3
+// nextFrame, target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// nextFrame, target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// nextFrame, target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// nextFrame, target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// nextFrame, target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// prevFrame, target "child", stopped
+  immediately: 3 3 2
+  next frame: 3 3 2
+// prevFrame, target "", stopped
+  immediately: 3 2 3
+  next frame: 3 2 3
+// prevFrame, target "/", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// prevFrame, target "..", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// prevFrame, target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// prevFrame, target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// prevFrame, target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// prevFrame, target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// prevFrame, target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// play, target "child", stopped
+  immediately: 3 3 3
+  next frame: 3 3 4
+// play, target "", stopped
+  immediately: 3 3 3
+  next frame: 3 4 3
+// play, target "/", stopped
+  immediately: 3 3 3
+  next frame: 4 3 3
+// play, target "..", stopped
+  immediately: 3 3 3
+  next frame: 4 3 3
+// play, target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// play, target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// play, target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// play, target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// play, target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "child", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "/", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "..", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// stop, target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(5), target "child", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(5), target "", stopped
+  immediately: 3 5 3
+  next frame: 3 5 3
+// gotoAndStop(5), target "/", stopped
+  immediately: 5 3 3
+  next frame: 5 3 3
+// gotoAndStop(5), target "..", stopped
+  immediately: 5 3 3
+  next frame: 5 3 3
+// gotoAndStop(5), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(5), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(5), target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(5), target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(5), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "child", stopped
+  immediately: 3 3 2
+  next frame: 3 3 3
+// gotoAndPlay(2), target "", stopped
+  immediately: 3 2 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "/", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "..", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(2), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("label"), target "child", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop("label"), target "", stopped
+  immediately: 3 5 3
+  next frame: 3 5 3
+// gotoAndStop("label"), target "/", stopped
+  immediately: 5 3 3
+  next frame: 5 3 3
+// gotoAndStop("label"), target "..", stopped
+  immediately: 5 3 3
+  next frame: 5 3 3
+// gotoAndStop("label"), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("label"), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("label"), target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("label"), target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("label"), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "child", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "/", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "..", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "child/missing", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop("missing"), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(frame), target "child", stopped
+  immediately: 3 3 2
+  next frame: 3 3 2
+// gotoAndStop(frame), target "", stopped
+  immediately: 3 2 3
+  next frame: 3 2 3
+// gotoAndStop(frame), target "/", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// gotoAndStop(frame), target "..", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// gotoAndStop(frame), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(frame), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(frame), target "missing", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// gotoAndStop(frame), target "child/missing", stopped
+  immediately: 2 3 3
+  next frame: 2 3 3
+// gotoAndStop(frame), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "child", stopped
+  immediately: 3 3 2
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "", stopped
+  immediately: 3 2 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "/", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "..", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "missing", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "child/missing", stopped
+  immediately: 2 3 3
+  next frame: 3 3 3
+// gotoAndPlay(frame), target "removed", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(path), target "child", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "/", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "..", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "button", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(path), target "field", stopped
+  immediately: 3 3 3
+  next frame: 3 3 3
+// gotoAndStop(path), target "missing", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "child/missing", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// gotoAndStop(path), target "removed", stopped
+  immediately: 3 3 5
+  next frame: 3 3 5
+// nextFrame, target "child", playing
+  immediately: 3 3 4
+  next frame: 4 4 4
+// nextFrame, target "", playing
+  immediately: 3 4 3
+  next frame: 4 4 4
+// nextFrame, target "/", playing
+  immediately: 4 3 3
+  next frame: 4 4 4
+// nextFrame, target "..", playing
+  immediately: 4 3 3
+  next frame: 4 4 4
+// nextFrame, target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// nextFrame, target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// nextFrame, target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// nextFrame, target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// nextFrame, target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// prevFrame, target "child", playing
+  immediately: 3 3 2
+  next frame: 4 4 2
+// prevFrame, target "", playing
+  immediately: 3 2 3
+  next frame: 4 2 4
+// prevFrame, target "/", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// prevFrame, target "..", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// prevFrame, target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// prevFrame, target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// prevFrame, target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// prevFrame, target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// prevFrame, target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "child", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "/", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "..", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// play, target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// stop, target "child", playing
+  immediately: 3 3 3
+  next frame: 4 4 3
+// stop, target "", playing
+  immediately: 3 3 3
+  next frame: 4 3 4
+// stop, target "/", playing
+  immediately: 3 3 3
+  next frame: 3 4 4
+// stop, target "..", playing
+  immediately: 3 3 3
+  next frame: 3 4 4
+// stop, target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// stop, target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// stop, target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// stop, target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// stop, target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(5), target "child", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(5), target "", playing
+  immediately: 3 5 3
+  next frame: 4 5 4
+// gotoAndStop(5), target "/", playing
+  immediately: 5 3 3
+  next frame: 5 4 4
+// gotoAndStop(5), target "..", playing
+  immediately: 5 3 3
+  next frame: 5 4 4
+// gotoAndStop(5), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(5), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(5), target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(5), target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(5), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(2), target "child", playing
+  immediately: 3 3 2
+  next frame: 4 4 3
+// gotoAndPlay(2), target "", playing
+  immediately: 3 2 3
+  next frame: 4 3 4
+// gotoAndPlay(2), target "/", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(2), target "..", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(2), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(2), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(2), target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(2), target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(2), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("label"), target "child", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop("label"), target "", playing
+  immediately: 3 5 3
+  next frame: 4 5 4
+// gotoAndStop("label"), target "/", playing
+  immediately: 5 3 3
+  next frame: 5 4 4
+// gotoAndStop("label"), target "..", playing
+  immediately: 5 3 3
+  next frame: 5 4 4
+// gotoAndStop("label"), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("label"), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("label"), target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("label"), target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("label"), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "child", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "/", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "..", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "child/missing", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop("missing"), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(frame), target "child", playing
+  immediately: 3 3 2
+  next frame: 4 4 2
+// gotoAndStop(frame), target "", playing
+  immediately: 3 2 3
+  next frame: 4 2 4
+// gotoAndStop(frame), target "/", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// gotoAndStop(frame), target "..", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// gotoAndStop(frame), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(frame), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(frame), target "missing", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// gotoAndStop(frame), target "child/missing", playing
+  immediately: 2 3 3
+  next frame: 2 4 4
+// gotoAndStop(frame), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(frame), target "child", playing
+  immediately: 3 3 2
+  next frame: 4 4 3
+// gotoAndPlay(frame), target "", playing
+  immediately: 3 2 3
+  next frame: 4 3 4
+// gotoAndPlay(frame), target "/", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(frame), target "..", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(frame), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(frame), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndPlay(frame), target "missing", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(frame), target "child/missing", playing
+  immediately: 2 3 3
+  next frame: 3 4 4
+// gotoAndPlay(frame), target "removed", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(path), target "child", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "/", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "..", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "button", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(path), target "field", playing
+  immediately: 3 3 3
+  next frame: 4 4 4
+// gotoAndStop(path), target "missing", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "child/missing", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// gotoAndStop(path), target "removed", playing
+  immediately: 3 3 5
+  next frame: 4 4 5
+// Done

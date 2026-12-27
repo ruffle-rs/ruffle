@@ -1,0 +1,67 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 60,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DefineShape(
+            id: 1,
+            bounds: (width: 20, height: 20),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 20),
+                    StraightEdge(dy: 20),
+                    StraightEdge(dx: -20),
+                    StraightEdge(dy: -20),
+                ],
+            ),
+        ),
+        DefineButton2(
+            id: 2,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+            ],
+        ),
+        DefineEditText(id: 3, bounds: (width: 20, height: 20)),
+
+        // A clip with five frames, the fifth one has a label.
+        DefineSprite(id: 4, tags: [
+            PlaceObject2(depth: 1, character: 1),
+            ShowFrame,
+            ShowFrame,
+            ShowFrame,
+            ShowFrame,
+            FrameLabel("label"),
+            ShowFrame,
+            End,
+        ]),
+
+        // The same, but it contains the clip above and runs the test.
+        DefineSprite(id: 5, tags: [
+            PlaceObject2(depth: 1, character: 4, name: "child"),
+            PlaceObject2(depth: 2, character: 2, name: "button"),
+            PlaceObject2(depth: 3, character: 3, name: "field"),
+            DoAction(Rascal(file: "test.as")),
+            ShowFrame,
+            ShowFrame,
+            ShowFrame,
+            ShowFrame,
+            FrameLabel("label"),
+            ShowFrame,
+            End,
+        ]),
+
+        PlaceObject2(depth: 1, character: 5, name: "runner"),
+        ShowFrame,
+        ShowFrame,
+        ShowFrame,
+        ShowFrame,
+        FrameLabel("label"),
+        ShowFrame,
+        End,
+    ],
+)
