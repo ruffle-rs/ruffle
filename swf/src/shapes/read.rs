@@ -256,7 +256,10 @@ impl<'a> Reader<'a> {
             }
         } else {
             let flags = ShapeRecordFlag::from_bits_truncate(bits.read_ubits_ct::<5>()? as u8);
-            if !flags.is_empty() {
+            if flags.is_empty() {
+                // EndShapeRecord
+                None
+            } else {
                 // StyleChange
                 let num_fill_bits = context.num_fill_bits as u32;
                 let num_line_bits = context.num_line_bits as u32;
@@ -305,9 +308,6 @@ impl<'a> Reader<'a> {
                     line_style,
                     new_styles,
                 })))
-            } else {
-                // EndShapeRecord
-                None
             }
         };
         Ok(shape_record)
@@ -691,7 +691,9 @@ impl<'a> Reader<'a> {
                 }
             }
 
-            let kerning_records = if !self.as_slice().is_empty() {
+            let kerning_records = if self.as_slice().is_empty() {
+                vec![]
+            } else {
                 let num_kerning_records = self.read_u16()? as usize;
 
                 let mut kerning_records = Vec::with_capacity(num_kerning_records);
@@ -700,8 +702,6 @@ impl<'a> Reader<'a> {
                         .push(self.read_kerning_record(flags.contains(FontFlag::HAS_WIDE_CODES))?);
                 }
                 kerning_records
-            } else {
-                vec![]
             };
 
             Some(FontLayout {

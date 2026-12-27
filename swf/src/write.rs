@@ -931,14 +931,14 @@ impl<W: Write> Writer<W> {
 
     fn write_button_record(&mut self, record: &ButtonRecord, tag_version: u8) -> Result<()> {
         // TODO: Validate version
-        let flags = if record.blend_mode != BlendMode::Normal {
+        let flags = if record.blend_mode == BlendMode::Normal {
+            0
+        } else {
             0b10_0000
-        } else {
+        } | if record.filters.is_empty() {
             0
-        } | if !record.filters.is_empty() {
+        } else {
             0b1_0000
-        } else {
-            0
         } | record.states.bits();
         self.write_u8(flags)?;
         self.write_u16(record.id)?;

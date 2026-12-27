@@ -842,7 +842,9 @@ impl dasp::signal::Signal for EventSoundStream {
     #[inline]
     fn next(&mut self) -> Self::Frame {
         // Loop the sound if necessary, and get the next frame.
-        if !self.is_exhausted {
+        if self.is_exhausted {
+            [0, 0]
+        } else {
             if let Some(frame) = self.decoder.next() {
                 self.cur_sample_frame += 1;
                 if let Some(end) = self.end_sample_frame
@@ -855,8 +857,6 @@ impl dasp::signal::Signal for EventSoundStream {
                 self.next_loop();
                 self.next()
             }
-        } else {
-            [0, 0]
         }
     }
 

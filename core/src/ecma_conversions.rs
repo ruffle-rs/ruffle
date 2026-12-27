@@ -3,20 +3,20 @@
 /// Converts an `f64` to a `u8` with ECMAScript `ToUInt8` wrapping behavior.
 /// The value will be wrapped modulo 2^8.
 pub fn f64_to_wrapping_u8(n: f64) -> u8 {
-    if !n.is_finite() {
-        0
-    } else {
+    if n.is_finite() {
         n.trunc().rem_euclid(256.0) as u8
+    } else {
+        0
     }
 }
 
 /// Converts an `f64` to a `u16` with ECMAScript `ToUInt16` wrapping behavior.
 /// The value will be wrapped modulo 2^16.
 pub fn f64_to_wrapping_u16(n: f64) -> u16 {
-    if !n.is_finite() {
-        0
-    } else {
+    if n.is_finite() {
         n.trunc().rem_euclid(65536.0) as u16
+    } else {
+        0
     }
 }
 
@@ -30,10 +30,10 @@ pub fn f64_to_wrapping_i16(n: f64) -> i16 {
 /// The value will be wrapped modulo 2^32.
 #[expect(clippy::unreadable_literal)]
 pub fn f64_to_wrapping_u32(n: f64) -> u32 {
-    if !n.is_finite() {
-        0
-    } else {
+    if n.is_finite() {
         n.trunc().rem_euclid(4294967296.0) as u32
+    } else {
+        0
     }
 }
 

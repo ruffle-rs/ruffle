@@ -949,10 +949,10 @@ pub fn render_base<'gc>(
     }
 
     let blend_mode = this.blend_mode();
-    let original_commands = if blend_mode != ExtendedBlendMode::Normal {
-        Some(std::mem::take(&mut context.commands))
-    } else {
+    let original_commands = if blend_mode == ExtendedBlendMode::Normal {
         None
+    } else {
+        Some(std::mem::take(&mut context.commands))
     };
 
     let cache_info = if context.use_bitmap_cache && this.is_bitmap_cached() {
@@ -1718,10 +1718,10 @@ pub trait TDisplayObject<'gc>:
         let object_height = object_bounds.height().to_pixels();
         let aspect_ratio = object_height / object_width;
 
-        let (target_scale_x, target_scale_y) = if object_width != 0.0 {
-            (value / object_width, value / object_height)
-        } else {
+        let (target_scale_x, target_scale_y) = if object_width == 0.0 {
             (0.0, 0.0)
+        } else {
+            (value / object_width, value / object_height)
         };
 
         // No idea about the derivation of this -- figured it out via lots of trial and error.
@@ -1765,10 +1765,10 @@ pub trait TDisplayObject<'gc>:
         let object_height = object_bounds.height().to_pixels();
         let aspect_ratio = object_width / object_height;
 
-        let (target_scale_x, target_scale_y) = if object_height != 0.0 {
-            (value / object_width, value / object_height)
-        } else {
+        let (target_scale_x, target_scale_y) = if object_height == 0.0 {
             (0.0, 0.0)
+        } else {
+            (value / object_width, value / object_height)
         };
 
         // No idea about the derivation of this -- figured it out via lots of trial and error.
@@ -2677,11 +2677,11 @@ pub trait TDisplayObject<'gc>:
                 break;
             }
             if let Some(parent) = root.avm1_parent() {
-                if !parent.movie().is_action_script_3() {
-                    root = parent;
-                } else {
+                if parent.movie().is_action_script_3() {
                     // We've traversed upwards into a loader AVM2 movie, so break.
                     break;
+                } else {
+                    root = parent;
                 }
             } else {
                 break;
@@ -2695,11 +2695,11 @@ pub trait TDisplayObject<'gc>:
     fn avm1_root_no_lock(self) -> DisplayObject<'gc> {
         let mut root = self;
         while let Some(parent) = root.avm1_parent() {
-            if !parent.movie().is_action_script_3() {
-                root = parent;
-            } else {
+            if parent.movie().is_action_script_3() {
                 // We've traversed upwards into a loader AVM2 movie, so break.
                 break;
+            } else {
+                root = parent;
             }
         }
         root
@@ -3162,10 +3162,10 @@ impl SoundTransform {
     pub fn pan(&self) -> i32 {
         // It's not clear why Flash has the weird `abs` behavior, but this
         // matches the values that Flash returns (see `sound` conformance test).
-        if self.left_to_left != Self::MAX_VOLUME {
-            Self::MAX_VOLUME - self.left_to_left.abs()
-        } else {
+        if self.left_to_left == Self::MAX_VOLUME {
             self.right_to_right.abs() - Self::MAX_VOLUME
+        } else {
+            Self::MAX_VOLUME - self.left_to_left.abs()
         }
     }
 

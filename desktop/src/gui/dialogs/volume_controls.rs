@@ -73,10 +73,10 @@ impl VolumeControls {
     /// Returns the volume between 0 and 1 (calculated out of the
     /// checkbox and the slider).
     pub fn get_volume(&self) -> f32 {
-        if !self.is_muted {
-            self.volume / 100.0
-        } else {
+        if self.is_muted {
             0.0
+        } else {
+            self.volume / 100.0
         }
     }
 }

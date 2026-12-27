@@ -1161,10 +1161,10 @@ impl<'a> Reader<'a> {
             action: PlaceObjectAction::Place(self.read_u16()?),
             depth: self.read_u16()?,
             matrix: Some(self.read_matrix()?),
-            color_transform: if !self.get_ref().is_empty() {
-                Some(self.read_color_transform(false)?)
-            } else {
+            color_transform: if self.get_ref().is_empty() {
                 None
+            } else {
+                Some(self.read_color_transform(false)?)
             },
             ratio: None,
             name: None,

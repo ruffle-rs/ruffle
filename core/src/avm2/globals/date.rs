@@ -208,7 +208,9 @@ pub fn init<'gc>(
     let this = this.as_date_object().unwrap();
 
     let timestamp = args.get_optional(0).unwrap_or(Value::Undefined);
-    if !matches!(timestamp, Value::Undefined) {
+    if matches!(timestamp, Value::Undefined) {
+        this.set_date_time(Some(activation.context.locale.get_current_date_time()))
+    } else {
         if args.len() > 1 {
             let timezone = activation.context.locale.get_timezone();
 
@@ -243,8 +245,6 @@ pub fn init<'gc>(
                 this.set_date_time(Some(time))
             }
         }
-    } else {
-        this.set_date_time(Some(activation.context.locale.get_current_date_time()))
     }
 
     Ok(Value::Undefined)

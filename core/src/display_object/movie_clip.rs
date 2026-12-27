@@ -968,10 +968,10 @@ impl<'gc> MovieClip<'gc> {
 
         // In AS3, no-op gotos have side effects that are visible to user
         // code. Hence, we have to run them anyway.
-        if goto_info.frame != self.current_frame() {
-            self.run_goto(context, goto_info.frame, false);
-        } else {
+        if goto_info.frame == self.current_frame() {
             self.no_op_goto(context);
+        } else {
+            self.run_goto(context, goto_info.frame, false);
         }
     }
 
@@ -1808,10 +1808,10 @@ impl<'gc> MovieClip<'gc> {
                 .collect();
 
             for child in children {
-                if !child.placed_by_avm2_script() {
-                    self.remove_child(context, child);
-                } else {
+                if child.placed_by_avm2_script() {
                     self.remove_child_from_depth_list(context, child);
+                } else {
+                    self.remove_child(context, child);
                 }
             }
         }
@@ -2229,10 +2229,10 @@ impl<'gc> MovieClip<'gc> {
 
             let child = self.child_by_depth(depth);
             if let Some(child) = child {
-                if !child.placed_by_avm2_script() {
-                    self.remove_child(context, child);
-                } else {
+                if child.placed_by_avm2_script() {
                     self.remove_child_from_depth_list(context, child);
+                } else {
+                    self.remove_child(context, child);
                 }
 
                 removed_frame_scripts.push(child);
@@ -2244,10 +2244,10 @@ impl<'gc> MovieClip<'gc> {
     }
 
     fn enabled(self, context: &mut UpdateContext<'gc>) -> bool {
-        if !self.movie().is_action_script_3() {
-            self.get_avm1_boolean_property(istr!(context, "enabled"), context, |_| true)
-        } else {
+        if self.movie().is_action_script_3() {
             self.avm2_enabled()
+        } else {
+            self.get_avm1_boolean_property(istr!(context, "enabled"), context, |_| true)
         }
     }
 
@@ -2260,10 +2260,10 @@ impl<'gc> MovieClip<'gc> {
     }
 
     fn use_hand_cursor(self, context: &mut UpdateContext<'gc>) -> bool {
-        if !self.movie().is_action_script_3() {
-            self.get_avm1_boolean_property(istr!(context, "useHandCursor"), context, |_| true)
-        } else {
+        if self.movie().is_action_script_3() {
             self.avm2_use_hand_cursor()
+        } else {
+            self.get_avm1_boolean_property(istr!(context, "useHandCursor"), context, |_| true)
         }
     }
 
@@ -3098,9 +3098,7 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                     }
                 } else if result.is_none() {
                     if let Some(child) = child.as_interactive() {
-                        result = if !child.as_displayobject().movie().is_action_script_3() {
-                            child.mouse_pick_avm1(context, point, require_button_mode)
-                        } else {
+                        result = if child.as_displayobject().movie().is_action_script_3() {
                             let avm2_result =
                                 child.mouse_pick_avm2(context, point, require_button_mode);
                             if let Avm2MousePick::Hit(result) = avm2_result {
@@ -3108,6 +3106,8 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
                             } else {
                                 None
                             }
+                        } else {
+                            child.mouse_pick_avm1(context, point, require_button_mode)
                         }
                     } else if check_non_interactive
                         && self.mouse_enabled()
@@ -4488,10 +4488,10 @@ impl<'gc, 'a> MovieClip<'gc> {
         }?;
 
         if let Some(child) = self.child_by_depth(remove_object.depth.into()) {
-            if !child.placed_by_avm2_script() {
-                self.remove_child(context, child);
-            } else {
+            if child.placed_by_avm2_script() {
                 self.remove_child_from_depth_list(context, child);
+            } else {
+                self.remove_child(context, child);
             }
         }
 

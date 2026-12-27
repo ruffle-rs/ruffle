@@ -1305,12 +1305,12 @@ fn create_bitmap_pattern(
 ) -> Option<CanvasBitmap> {
     if let Some(handle) = bitmap_source.bitmap_handle(id, backend) {
         let bitmap = as_bitmap_data(&handle);
-        let repeat = if !is_repeating {
+        let repeat = if is_repeating {
+            "repeat"
+        } else {
             // NOTE: The WebGL backend does clamping in this case, just like
             // Flash Player, but CanvasPattern has no such option...
             "no-repeat"
-        } else {
-            "repeat"
         };
 
         let Ok(Some(pattern)) = backend

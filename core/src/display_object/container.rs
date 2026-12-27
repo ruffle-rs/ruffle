@@ -276,14 +276,14 @@ pub trait TDisplayObjectContainer<'gc>:
     ) {
         let this: DisplayObject<'_> = (*self).into();
         let parent_changed = if let Some(old_parent) = child.parent() {
-            if !DisplayObject::ptr_eq(old_parent, this) {
+            if DisplayObject::ptr_eq(old_parent, this) {
+                false
+            } else {
                 if let Some(mut old_parent) = old_parent.as_container() {
                     old_parent.remove_child(context, child);
                 }
 
                 true
-            } else {
-                false
             }
         } else {
             true
@@ -774,12 +774,12 @@ impl<'gc> ChildContainer<'gc> {
                 .iter()
                 .position(|x| DisplayObject::ptr_eq(*x, prev_child))
             {
-                if !prev_child.placed_by_avm2_script() {
-                    self.replace_id(position, child);
-                    Some(prev_child)
-                } else {
+                if prev_child.placed_by_avm2_script() {
                     self.insert_id(position + 1, child);
                     None
+                } else {
+                    self.replace_id(position, child);
+                    Some(prev_child)
                 }
             } else {
                 tracing::error!(

@@ -810,7 +810,11 @@ impl Context3D for WgpuContext3D {
                     ..Default::default()
                 };
 
-                if sample_count != 1 {
+                if sample_count == 1 {
+                    self.current_texture_resolve_view = None;
+                    self.current_texture_view =
+                        Some(texture_wrapper.texture.create_view(&view_desc));
+                } else {
                     let texture_label = create_debug_label!("Render target texture MSAA");
 
                     let msaa_texture =
@@ -838,10 +842,6 @@ impl Context3D for WgpuContext3D {
                     self.current_texture_resolve_view =
                         Some(texture_wrapper.texture.create_view(&view_desc));
                     self.current_texture_view = Some(msaa_texture.create_view(&view_desc));
-                } else {
-                    self.current_texture_resolve_view = None;
-                    self.current_texture_view =
-                        Some(texture_wrapper.texture.create_view(&view_desc));
                 }
 
                 if enable_depth_and_stencil {

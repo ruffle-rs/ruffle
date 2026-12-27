@@ -457,10 +457,10 @@ impl<'gc> Method<'gc> {
             .get()
             .is_some_and(|a| a.bound_class.is_some());
 
-        if !has_bound_class {
-            Err(make_error_1107(activation))
-        } else {
+        if has_bound_class {
             Ok(())
+        } else {
+            Err(make_error_1107(activation))
         }
     }
 

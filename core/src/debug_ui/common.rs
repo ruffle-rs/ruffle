@@ -33,10 +33,10 @@ pub fn show_text_format(ui: &mut Ui, tf: &TextFormat, skip_none: bool) {
 
                 ui.label(key);
                 if let Some(value) = value {
-                    if !value.is_empty() {
-                        ui.label(value);
-                    } else {
+                    if value.is_empty() {
                         ui.weak("Empty");
+                    } else {
+                        ui.label(value);
                     }
                 } else {
                     ui.weak("None");

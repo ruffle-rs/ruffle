@@ -86,7 +86,10 @@ pub fn apply<'gc>(
     let this = args.get_value(0);
 
     let arg_array = args.get_value(1);
-    let resolved_args = if !matches!(arg_array, Value::Undefined | Value::Null) {
+    let resolved_args = if matches!(arg_array, Value::Undefined | Value::Null) {
+        // Passing null or undefined results in the function being called with no arguments passed
+        Vec::new()
+    } else {
         if let Some(array_object) = arg_array.as_object().and_then(|o| o.as_array_object()) {
             let arg_storage = array_object.storage();
 
@@ -99,9 +102,6 @@ pub fn apply<'gc>(
         } else {
             return Err(make_error_1116(activation));
         }
-    } else {
-        // Passing null or undefined results in the function being called with no arguments passed
-        Vec::new()
     };
 
     func.call(activation, this, FunctionArgs::from_slice(&resolved_args))

@@ -129,14 +129,14 @@ fn capture_single_swf(exporter: &Exporter, opt: &Opt) -> Result<()> {
     }
 
     let message = if frames.len() == 1 {
-        if !opt.silent {
+        if opt.silent {
+            None
+        } else {
             Some(format!(
                 "Saved first frame of {} to {}",
                 opt.swf.to_string_lossy(),
                 output.to_string_lossy()
             ))
-        } else {
-            None
         }
     } else {
         Some(format!(

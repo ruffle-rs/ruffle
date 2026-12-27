@@ -1850,7 +1850,11 @@ fn abstract_interpret_ops<'gc>(
                 // Then receiver.
                 let stack_value = stack.pop(activation)?;
 
-                if !multiname.has_lazy_component() {
+                if multiname.has_lazy_component() {
+                    // `stack_pop_multiname` handled lazy
+
+                    stack.push_any(activation)?;
+                } else {
                     let opt_result = optimize_call_property(
                         activation,
                         types,
@@ -1871,10 +1875,6 @@ fn abstract_interpret_ops<'gc>(
                     } else {
                         stack.push_any(activation)?;
                     }
-                } else {
-                    // `stack_pop_multiname` handled lazy
-
-                    stack.push_any(activation)?;
                 }
             }
             Op::CallPropVoid {
@@ -1915,7 +1915,9 @@ fn abstract_interpret_ops<'gc>(
                 stack.pop(activation)?;
 
                 // Push return value to the stack
-                if !multiname.has_lazy_component() {
+                if multiname.has_lazy_component() {
+                    stack.push_any(activation)?;
+                } else {
                     let vtable = bound_superclass_object.instance_vtable();
                     match vtable.get_trait(&multiname) {
                         Some(Property::Slot { slot_id } | Property::ConstSlot { slot_id }) => {
@@ -1953,8 +1955,6 @@ fn abstract_interpret_ops<'gc>(
                             stack.push_any(activation)?;
                         }
                     }
-                } else {
-                    stack.push_any(activation)?;
                 }
             }
             Op::SetSuper { multiname } => {
@@ -1988,7 +1988,9 @@ fn abstract_interpret_ops<'gc>(
                 stack.pop(activation)?;
 
                 // Push return value to the stack
-                if !multiname.has_lazy_component() {
+                if multiname.has_lazy_component() {
+                    stack.push_any(activation)?;
+                } else {
                     let vtable = bound_superclass_object.instance_vtable();
                     match vtable.get_trait(&multiname) {
                         Some(Property::Method { disp_id }) => {
@@ -2009,8 +2011,6 @@ fn abstract_interpret_ops<'gc>(
                             stack.push_any(activation)?;
                         }
                     }
-                } else {
-                    stack.push_any(activation)?;
                 }
             }
             Op::SetGlobalSlot { .. } => {

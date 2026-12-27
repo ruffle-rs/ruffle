@@ -439,7 +439,9 @@ impl RuffleHandle {
             return;
         };
 
-        if !clipboard.is_empty() {
+        if clipboard.is_empty() {
+            tracing::info!("Clipboard was empty");
+        } else {
             let _ = self.with_core_mut(|core| {
                 core.mutate_with_update_context(|context| {
                     <dyn Any>::downcast_mut::<WebUiBackend>(context.ui)
@@ -448,8 +450,6 @@ impl RuffleHandle {
                 });
                 core.run_context_menu_callback(index);
             });
-        } else {
-            tracing::info!("Clipboard was empty");
         }
     }
 

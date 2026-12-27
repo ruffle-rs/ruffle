@@ -149,7 +149,9 @@ impl<'gc> Timers<'gc> {
                         }
                     }
 
-                    if !removed {
+                    if removed {
+                        true
+                    } else {
                         if let Some(level0) = level0 {
                             let mut avm1_activation = Activation::from_nothing(
                                 context,
@@ -171,8 +173,6 @@ impl<'gc> Timers<'gc> {
                         }
 
                         false
-                    } else {
-                        true
                     }
                 }
                 TimerCallback::Avm2Callback { closure, params } => {

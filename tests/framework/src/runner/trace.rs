@@ -199,7 +199,9 @@ impl std::fmt::Debug for PrettyString<'_> {
 }
 
 fn assert_text_matches(ruffle: &str, expected: &str, expected_name: &str) -> anyhow::Result<()> {
-    if ruffle != expected {
+    if ruffle == expected {
+        Ok(())
+    } else {
         let left_pretty = PrettyString(ruffle);
         let right_pretty = PrettyString(expected);
         let comparison = Comparison::new(&left_pretty, &right_pretty);
@@ -210,8 +212,6 @@ fn assert_text_matches(ruffle: &str, expected: &str, expected_name: &str) -> any
                        \n{comparison}\
                        \n",
         ))
-    } else {
-        Ok(())
     }
 }
 

@@ -411,12 +411,7 @@ pub fn goto_frame<'gc>(
         frame_or_label => {
             let frame_or_label = frame_or_label.coerce_to_string(activation)?;
             let frame = crate::avm2::value::string_to_int(&frame_or_label, 10, true);
-            if !frame.is_nan() {
-                (frame as i32)
-                    .wrapping_sub(1)
-                    .wrapping_add(scene)
-                    .saturating_add(1)
-            } else {
+            if frame.is_nan() {
                 if let Some(scene_str) = scene_str {
                     //If the user specified a scene, we need to validate that
                     //the requested frame exists within that scene.
@@ -446,6 +441,11 @@ pub fn goto_frame<'gc>(
                 } else {
                     frame.unwrap_or(0) as i32 // Old swf versions silently jump to frame 1 for invalid labels.
                 }
+            } else {
+                (frame as i32)
+                    .wrapping_sub(1)
+                    .wrapping_add(scene)
+                    .saturating_add(1)
             }
         }
     };

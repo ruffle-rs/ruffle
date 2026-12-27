@@ -576,10 +576,10 @@ impl<'a> PixelBenderShaderAssembly<'a> {
         let id_base = reg_index.as_str().parse::<i16>().map_err(|_| {
             PbasmError::BadRegisterIndex(PbasmErrorLocation::from(line_col), reg_str.to_string())
         })? as u16;
-        let id_offset = if kind != PixelBenderRegKind::Float {
-            0x8000u16
-        } else {
+        let id_offset = if kind == PixelBenderRegKind::Float {
             0u16
+        } else {
+            0x8000u16
         };
         let id = id_base + id_offset;
 

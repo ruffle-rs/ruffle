@@ -1093,7 +1093,9 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                         let width = *width as usize;
                         let out_stride = output_channels * size_of::<f32>();
 
-                        if buffer_width as usize != width * out_stride {
+                        if buffer_width as usize == width * out_stride {
+                            output = Some(raw_pixels.to_vec());
+                        } else {
                             let mut new_pixels = Vec::new();
                             for row in raw_pixels.chunks(buffer_width as usize) {
                                 let actual_row = &row[0..(width * std::mem::size_of::<[f32; 4]>())];
@@ -1106,8 +1108,6 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                                 }
                             }
                             output = Some(new_pixels);
-                        } else {
-                            output = Some(raw_pixels.to_vec());
                         };
                     }),
                 )?;

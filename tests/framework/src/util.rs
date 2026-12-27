@@ -38,14 +38,14 @@ pub fn write_bytes_and_verify_if_changed(
         let mut new_hash = Sha256::new();
         new_hash.update(data);
 
-        if existing_hash.finalize() != new_hash.finalize() {
+        if existing_hash.finalize() == new_hash.finalize() {
+            Ok(())
+        } else {
             write_bytes(path, data)?;
             Err(anyhow::anyhow!(
                 "Output file '{}' has changed during compilation",
                 path.as_str()
             ))
-        } else {
-            Ok(())
         }
     } else {
         Ok(write_bytes(path, data)?)

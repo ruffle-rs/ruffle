@@ -583,10 +583,10 @@ impl<'gc> Value<'gc> {
                 }
             }
             Value::Integer(i) => {
-                if !fits_in_value_integer_i32(i) {
-                    Value::Number(i as f64)
-                } else {
+                if fits_in_value_integer_i32(i) {
                     self
+                } else {
+                    Value::Number(i as f64)
                 }
             }
             _ => self,

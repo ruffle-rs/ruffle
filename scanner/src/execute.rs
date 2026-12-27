@@ -168,10 +168,10 @@ pub fn execute_report_main(execute_report_opt: ExecuteReportOpt) -> Result<(), s
 
         log_buffer.borrow_mut().join("\n")
     });
-    if !errors.is_empty() {
-        file_result.error = Some(errors);
-    } else {
+    if errors.is_empty() {
         file_result.progress = Step::Complete;
+    } else {
+        file_result.error = Some(errors);
     }
 
     checkpoint(&mut file_result, &start, &mut writer)?;

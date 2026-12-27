@@ -445,11 +445,11 @@ impl<'gc> TextSnapshot<'gc> {
             full_text.push_str(chunk);
         }
 
-        let text = if !case_sensitive {
+        let text = if case_sensitive {
+            Cow::Borrowed(text)
+        } else {
             full_text.make_ascii_lowercase();
             Cow::Owned(text.to_ascii_lowercase())
-        } else {
-            Cow::Borrowed(text)
         };
 
         let Some(index) = full_text.find(text.as_ref()) else {

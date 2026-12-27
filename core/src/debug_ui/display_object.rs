@@ -1202,7 +1202,9 @@ impl DisplayObjectWindow {
                             }
                         });
                         row.col(|ui| {
-                            if object.current_frame() != frame {
+                            if object.current_frame() == frame {
+                                ui.label("(current)");
+                            } else {
                                 ui.horizontal(|ui| {
                                     if ui.button("Stop").clicked() {
                                         let goto_info = GotoInfo {
@@ -1221,8 +1223,6 @@ impl DisplayObjectWindow {
                                         object.goto_frame(context, goto_info);
                                     }
                                 });
-                            } else {
-                                ui.label("(current)");
                             }
                         });
                     });
@@ -1356,7 +1356,9 @@ impl DisplayObjectWindow {
                 ui.end_row();
 
                 ui.label("AVM1 Root");
-                if !std::ptr::eq(object.avm1_root().as_ptr(), object.as_ptr()) {
+                if std::ptr::eq(object.avm1_root().as_ptr(), object.as_ptr()) {
+                    ui.label("Self");
+                } else {
                     open_display_object_button(
                         ui,
                         context,
@@ -1364,14 +1366,14 @@ impl DisplayObjectWindow {
                         object.avm1_root(),
                         &mut self.hovered_debug_rect,
                     );
-                } else {
-                    ui.label("Self");
                 }
                 ui.end_row();
 
                 ui.label("AVM2 Root");
                 if let Some(other) = object.avm2_root() {
-                    if !std::ptr::eq(other.as_ptr(), object.as_ptr()) {
+                    if std::ptr::eq(other.as_ptr(), object.as_ptr()) {
+                        ui.label("Self");
+                    } else {
                         open_display_object_button(
                             ui,
                             context,
@@ -1379,8 +1381,6 @@ impl DisplayObjectWindow {
                             other,
                             &mut self.hovered_debug_rect,
                         );
-                    } else {
-                        ui.label("Self");
                     }
                 } else {
                     ui.colored_label(ui.style().visuals.error_fg_color, "None");

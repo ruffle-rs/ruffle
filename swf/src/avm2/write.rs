@@ -97,67 +97,67 @@ impl<W: Write> Writer<W> {
     }
 
     fn write_constant_pool(&mut self, constant_pool: &ConstantPool) -> Result<()> {
-        if !constant_pool.ints.is_empty() {
+        if constant_pool.ints.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.ints.len() as u32 + 1)?;
             for n in &constant_pool.ints {
                 self.write_i32(*n)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
-        if !constant_pool.uints.is_empty() {
+        if constant_pool.uints.is_empty() {
+            self.write_u30(0)?;
+        } else {
             self.write_u30(constant_pool.uints.len() as u32 + 1)?;
             for n in &constant_pool.uints {
                 self.write_u32(*n)?;
             }
-        } else {
-            self.write_u30(0)?;
         }
 
-        if !constant_pool.doubles.is_empty() {
+        if constant_pool.doubles.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.doubles.len() as u32 + 1)?;
             for n in &constant_pool.doubles {
                 self.write_f64(*n)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
-        if !constant_pool.strings.is_empty() {
+        if constant_pool.strings.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.strings.len() as u32 + 1)?;
             for s in &constant_pool.strings {
                 self.write_string(s)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
-        if !constant_pool.namespaces.is_empty() {
+        if constant_pool.namespaces.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.namespaces.len() as u32 + 1)?;
             for namespace in &constant_pool.namespaces {
                 self.write_namespace(*namespace)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
-        if !constant_pool.namespace_sets.is_empty() {
+        if constant_pool.namespace_sets.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.namespace_sets.len() as u32 + 1)?;
             for namespace_set in &constant_pool.namespace_sets {
                 self.write_namespace_set(namespace_set)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
-        if !constant_pool.multinames.is_empty() {
+        if constant_pool.multinames.is_empty() {
+            self.write_u32(0)?;
+        } else {
             self.write_u30(constant_pool.multinames.len() as u32 + 1)?;
             for multiname in &constant_pool.multinames {
                 self.write_multiname(multiname)?;
             }
-        } else {
-            self.write_u32(0)?;
         }
 
         Ok(())
@@ -427,7 +427,7 @@ impl<W: Write> Writer<W> {
 
     fn write_trait(&mut self, t: &Trait) -> Result<()> {
         self.write_index(t.name)?;
-        let flags = if !t.metadata.is_empty() {
+        let flags = if t.metadata.is_empty() {
             0b0100_0000
         } else {
             0

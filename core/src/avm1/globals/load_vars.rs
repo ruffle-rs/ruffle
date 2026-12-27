@@ -254,49 +254,49 @@ fn spawn_load_var_fetch<'gc>(
     // Create hidden properties on object.
     let loaded_string = istr!("loaded");
 
-    if !loader_object.has_property(activation, loaded_string) {
+    if loader_object.has_property(activation, loaded_string) {
+        loader_object.set(loaded_string, false, activation)?;
+    } else {
         loader_object.define_value(
             activation.gc(),
             loaded_string,
             false.into(),
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        loader_object.set(loaded_string, false, activation)?;
     }
 
     let bytes_loaded_string = istr!("_bytesLoaded");
 
-    if !loader_object.has_property(activation, bytes_loaded_string) {
+    if loader_object.has_property(activation, bytes_loaded_string) {
+        loader_object.set(bytes_loaded_string, 0, activation)?;
+    } else {
         loader_object.define_value(
             activation.gc(),
             bytes_loaded_string,
             0.into(),
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        loader_object.set(bytes_loaded_string, 0, activation)?;
     }
 
     let bytes_total_string = istr!("_bytesTotal");
 
-    if !loader_object.has_property(activation, bytes_total_string) {
+    if loader_object.has_property(activation, bytes_total_string) {
+        loader_object.set(bytes_total_string, Value::Undefined, activation)?;
+    } else {
         loader_object.define_value(
             activation.gc(),
             bytes_total_string,
             Value::Undefined,
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        loader_object.set(bytes_total_string, Value::Undefined, activation)?;
     }
 
-    if activation.context.allow_networking != NetworkingAccessMode::None {
+    if activation.context.allow_networking == NetworkingAccessMode::None {
+        tracing::warn!("Blocked LoadVars fetch because allowNetworking is set to none");
+    } else {
         let future =
             crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
         activation.context.navigator.spawn_future(future);
-    } else {
-        tracing::warn!("Blocked LoadVars fetch because allowNetworking is set to none");
     }
 
     Ok(())

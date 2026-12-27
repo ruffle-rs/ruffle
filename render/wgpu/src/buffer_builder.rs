@@ -34,7 +34,9 @@ impl BufferBuilder {
         &mut self,
         value: &[T],
     ) -> Result<Range<wgpu::BufferAddress>, BufferFull> {
-        let start_pos = if !self.inner.is_empty() {
+        let start_pos = if self.inner.is_empty() {
+            0
+        } else {
             if self.align_mask > 0 {
                 // Pad the internal buffer to match alignment requirements
                 // Pad on creation so that we don't wastefully pad the end of the buffer
@@ -42,8 +44,6 @@ impl BufferBuilder {
             } else {
                 self.inner.len()
             }
-        } else {
-            0
         };
 
         let slice = bytemuck::cast_slice(value);

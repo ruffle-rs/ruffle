@@ -24,14 +24,14 @@ impl ImageComparison {
             ));
         }
 
-        if !self.checks.is_empty() {
-            Ok(Cow::Borrowed(&self.checks))
-        } else {
+        if self.checks.is_empty() {
             Ok(Cow::Owned(vec![ImageComparisonCheck {
                 tolerance: self.tolerance.unwrap_or_default(),
                 max_outliers: self.max_outliers.unwrap_or_default(),
                 filter: None,
             }]))
+        } else {
+            Ok(Cow::Borrowed(&self.checks))
         }
     }
 }

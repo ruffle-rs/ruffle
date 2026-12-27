@@ -395,7 +395,9 @@ pub fn set_program_constants_from_vector<'gc>(
 
         let num_registers = args.get_i32(3);
 
-        let to_take = if num_registers != -1 {
+        let to_take = if num_registers == -1 {
+            vector.length()
+        } else {
             let required = num_registers as usize * 4;
 
             if vector.length() < required {
@@ -403,8 +405,6 @@ pub fn set_program_constants_from_vector<'gc>(
             }
 
             required
-        } else {
-            vector.length()
         };
 
         let raw_data = vector

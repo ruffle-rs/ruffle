@@ -297,11 +297,11 @@ impl<'gc> EditText<'gc> {
             AutoSizeMode::None
         };
 
-        let variable = if !swf_tag.variable_name().is_empty() {
+        let variable = if swf_tag.variable_name().is_empty() {
+            None
+        } else {
             let name = swf_tag.variable_name().decode(encoding);
             Some(context.strings.intern_wstr(name).into())
-        } else {
-            None
         };
 
         // We match the flags from the DefineEditText SWF tag.

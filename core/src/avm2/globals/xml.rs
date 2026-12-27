@@ -338,7 +338,20 @@ pub fn namespace_internal_impl<'gc>(
 
     // 4. If prefix was not specified
     let has_prefix = args.get_bool(0);
-    if !has_prefix {
+    if has_prefix {
+        // a. Let prefix = ToString(prefix)
+        let prefix = args.get_string(activation, 1);
+
+        // b. Find a Namespace ns ∈ inScopeNS, such that ns.prefix = prefix. If no such ns exists, let ns = undefined.
+        // c. Return ns
+        Ok(
+            if let Some(ns) = in_scope_ns.iter().find(|ns| ns.prefix == Some(prefix)) {
+                ns.as_namespace_object(activation)?.into()
+            } else {
+                Value::Undefined
+            },
+        )
+    } else {
         // a. If x.[[Class]] ∈ {"text", "comment", "processing-instruction"}, return null
         if matches!(
             &*node.kind(),
@@ -352,19 +365,6 @@ pub fn namespace_internal_impl<'gc>(
 
         // b. Return the result of calling the [[GetNamespace]] method of x.[[Name]] with argument inScopeNS
         Ok(xml.namespace_object(activation, &in_scope_ns)?.into())
-    } else {
-        // a. Let prefix = ToString(prefix)
-        let prefix = args.get_string(activation, 1);
-
-        // b. Find a Namespace ns ∈ inScopeNS, such that ns.prefix = prefix. If no such ns exists, let ns = undefined.
-        // c. Return ns
-        Ok(
-            if let Some(ns) = in_scope_ns.iter().find(|ns| ns.prefix == Some(prefix)) {
-                ns.as_namespace_object(activation)?.into()
-            } else {
-                Value::Undefined
-            },
-        )
     }
 }
 

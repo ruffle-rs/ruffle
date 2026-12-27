@@ -85,10 +85,10 @@ pub fn q_name_constructor<'gc>(
             qname_arg.coerce_to_string(activation)?
         };
 
-        if &*local != b"*" {
-            (Some(activation.avm2().find_public_namespace()), Some(local))
-        } else {
+        if &*local == b"*" {
             (None, None)
+        } else {
+            (Some(activation.avm2().find_public_namespace()), Some(local))
         }
     };
 

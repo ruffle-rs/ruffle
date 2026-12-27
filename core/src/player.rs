@@ -1593,7 +1593,9 @@ impl Player {
             }
 
             // Update the cursor if the object was removed from the stage.
-            if new_cursor != MouseCursor::Arrow {
+            if new_cursor == MouseCursor::Arrow {
+                mouse_cursor_needs_check = false;
+            } else {
                 let object_removed =
                     context.mouse_data.hovered.is_none() && context.mouse_data.pressed.is_none();
                 if !object_removed {
@@ -1612,8 +1614,6 @@ impl Player {
                     // In every other case, the cursor remains until the user interacts with the mouse again.
                     new_cursor = MouseCursor::Arrow;
                 }
-            } else {
-                mouse_cursor_needs_check = false;
             }
 
             let cur_over_object = context.mouse_data.hovered;

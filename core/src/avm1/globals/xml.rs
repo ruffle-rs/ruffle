@@ -642,41 +642,41 @@ fn spawn_xml_fetch<'gc>(
     // Create hidden properties on object.
     let bytes_loaded_string = istr!("_bytesLoaded");
 
-    if !this.has_property(activation, bytes_loaded_string) {
+    if this.has_property(activation, bytes_loaded_string) {
+        this.set(bytes_loaded_string, 0, activation)?;
+    } else {
         this.define_value(
             activation.gc(),
             bytes_loaded_string,
             0.into(),
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        this.set(bytes_loaded_string, 0, activation)?;
     }
 
     let bytes_total_string = istr!("_bytesTotal");
 
-    if !this.has_property(activation, bytes_total_string) {
+    if this.has_property(activation, bytes_total_string) {
+        this.set(bytes_total_string, Value::Undefined, activation)?;
+    } else {
         this.define_value(
             activation.gc(),
             bytes_total_string,
             Value::Undefined,
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        this.set(bytes_total_string, Value::Undefined, activation)?;
     }
 
     let loaded_string = istr!("loaded");
 
-    if !this.has_property(activation, loaded_string) {
+    if this.has_property(activation, loaded_string) {
+        this.set(loaded_string, false, activation)?;
+    } else {
         this.define_value(
             activation.gc(),
             loaded_string,
             false.into(),
             Attribute::DONT_DELETE | Attribute::DONT_ENUM,
         );
-    } else {
-        this.set(loaded_string, false, activation)?;
     }
 
     let future =

@@ -1798,16 +1798,7 @@ pub fn draw<'gc>(
             // Otherwise, continue as normal and do a full GPU draw
             // (blend_and_transform and copy_on_cpu are 100% identical to a GPU draw under the conditions checked above)
             if source_is_cpu && dest_is_cpu {
-                if transform.color_transform != ColorTransform::default() {
-                    blend_and_transform(
-                        context,
-                        *source,
-                        target,
-                        source_region,
-                        dest_region,
-                        &transform.color_transform,
-                    );
-                } else {
+                if transform.color_transform == ColorTransform::default() {
                     copy_on_cpu(
                         context.gc(),
                         context.renderer,
@@ -1816,6 +1807,15 @@ pub fn draw<'gc>(
                         source_region,
                         dest_region,
                         source.transparency(), // If transparent source, blend the pixels. Otherwise they'll be 0xFF alpha and nothing to blend.
+                    );
+                } else {
+                    blend_and_transform(
+                        context,
+                        *source,
+                        target,
+                        source_region,
+                        dest_region,
+                        &transform.color_transform,
                     );
                 }
                 return Ok(());

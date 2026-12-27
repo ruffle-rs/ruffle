@@ -132,9 +132,7 @@ impl<T: Coordinate> Rectangle<T> {
 
     #[must_use]
     pub fn union(mut self, other: &Self) -> Self {
-        if !self.is_valid() {
-            *other
-        } else {
+        if self.is_valid() {
             if other.is_valid() {
                 self.x_min = self.x_min.min(other.x_min);
                 self.x_max = self.x_max.max(other.x_max);
@@ -142,6 +140,8 @@ impl<T: Coordinate> Rectangle<T> {
                 self.y_max = self.y_max.max(other.y_max);
             }
             self
+        } else {
+            *other
         }
     }
 

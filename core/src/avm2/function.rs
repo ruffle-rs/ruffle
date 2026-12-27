@@ -431,10 +431,10 @@ pub fn display_function(output: &mut WString, method: Method) {
     {
         output.push_utf8("Function/");
 
-        if !method_name.is_empty() {
-            output.push_utf8(&method_name);
-        } else {
+        if method_name.is_empty() {
             output.push_utf8("<anonymous>");
+        } else {
+            output.push_utf8(&method_name);
         }
     } else {
         output.push_utf8("MethodInfo-");

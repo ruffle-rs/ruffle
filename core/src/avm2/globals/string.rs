@@ -63,7 +63,7 @@ pub fn char_at<'gc>(
             return Ok(istr!("").into());
         }
 
-        let index = if !n.is_nan() { n as usize } else { 0 };
+        let index = if n.is_nan() { 0 } else { n as usize };
         let ret = if let Some(c) = s.get(index) {
             activation.strings().make_char(c)
         } else {
@@ -89,7 +89,7 @@ pub fn char_code_at<'gc>(
             return Ok(f64::NAN.into());
         }
 
-        let index = if !n.is_nan() { n as usize } else { 0 };
+        let index = if n.is_nan() { 0 } else { n as usize };
         let ret = s.get(index).map(f64::from).unwrap_or(f64::NAN);
         return Ok(ret.into());
     }

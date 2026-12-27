@@ -10,7 +10,9 @@ pub struct ExporterProgress {
 
 impl ExporterProgress {
     pub fn new(opt: &Opt, files_count: u64) -> Self {
-        let progress = if !opt.silent {
+        let progress = if opt.silent {
+            None
+        } else {
             let progress = match opt.frames {
                 FrameSelection::Count(n) => ProgressBar::new(files_count * (n.get() as u64)),
                 _ => ProgressBar::new_spinner(), // TODO Once we figure out a way to get framecount before calling take_screenshot, then this can be changed back to a progress bar when using --frames all
@@ -23,8 +25,6 @@ impl ExporterProgress {
                 .progress_chars("##-"),
             );
             Some(progress)
-        } else {
-            None
         };
         Self { progress }
     }

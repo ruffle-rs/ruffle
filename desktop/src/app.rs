@@ -316,11 +316,11 @@ impl MainWindow {
             let mut window_resize_denied = false;
 
             if let Some(new_viewport_size) = self.gui.window().request_inner_size(window_size) {
-                if new_viewport_size != viewport_size {
-                    self.gui.resize(new_viewport_size);
-                } else {
+                if new_viewport_size == viewport_size {
                     tracing::warn!("Unable to resize window");
                     window_resize_denied = true;
+                } else {
+                    self.gui.resize(new_viewport_size);
                 }
             }
 

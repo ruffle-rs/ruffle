@@ -1126,11 +1126,11 @@ impl FormatSpans {
                     // Check for a mismatch.
                     match opened_starts.last() {
                         Some(start) => {
-                            if tag_name != &opened_buffer[*start..] {
-                                continue;
-                            } else {
+                            if tag_name == &opened_buffer[*start..] {
                                 opened_buffer.truncate(*start);
                                 opened_starts.pop();
+                            } else {
+                                continue;
                             }
                         }
                         None => continue,
@@ -1993,12 +1993,12 @@ impl<'a> FormatState<'a> {
 
         let mut first = true;
         for text in text.split(swf_is_newline) {
-            if !first {
+            if first {
+                first = false;
+            } else {
                 self.close_all_tags();
                 // Ensure that tags are open after closing them.
                 self.set_span(self.current_span);
-            } else {
-                first = false;
             }
             self.push_line(text);
         }
