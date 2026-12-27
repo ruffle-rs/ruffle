@@ -1,0 +1,459 @@
+// defaults
+type: dynamic
+antiAliasType: normal
+gridFitType: pixel
+textInteractionMode: normal
+sharpness: 0
+thickness: 0
+maxChars: 0
+backgroundColor: 16777215
+borderColor: 0
+textColor: 0
+// type, initially dynamic
+"dynamic": dynamic
+"input": input
+"Input": dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"DYNAMIC": dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+" dynamic": dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"foo": dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"": dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+0: dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+true: dynamic [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+null: dynamic [class TypeError]
+TypeError: Error #2007: Parameter type must be non-null.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: dynamic [class TypeError]
+TypeError: Error #2007: Parameter type must be non-null.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// type, initially input
+"dynamic": dynamic
+"input": input
+"Input": input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"DYNAMIC": input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+" dynamic": input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"foo": input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+"": input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+0: input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+true: input [class ArgumentError]
+ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+null: input [class TypeError]
+TypeError: Error #2007: Parameter type must be non-null.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: input [class TypeError]
+TypeError: Error #2007: Parameter type must be non-null.
+	at flash.text::TextField/set type()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// antiAliasType, initially normal
+"normal": normal
+"advanced": advanced
+"Normal": normal
+"ADVANCED": normal
+" normal": normal
+"foo": normal
+"": normal
+0: normal
+true: normal
+null: normal [class TypeError]
+TypeError: Error #2007: Parameter antiAliasType must be non-null.
+	at flash.text::TextField/set antiAliasType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: normal [class TypeError]
+TypeError: Error #2007: Parameter antiAliasType must be non-null.
+	at flash.text::TextField/set antiAliasType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// antiAliasType, initially advanced
+"normal": normal
+"advanced": advanced
+"Normal": normal
+"ADVANCED": normal
+" normal": normal
+"foo": normal
+"": normal
+0: normal
+true: normal
+null: advanced [class TypeError]
+TypeError: Error #2007: Parameter antiAliasType must be non-null.
+	at flash.text::TextField/set antiAliasType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: advanced [class TypeError]
+TypeError: Error #2007: Parameter antiAliasType must be non-null.
+	at flash.text::TextField/set antiAliasType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// gridFitType, initially none
+"none": none
+"pixel": pixel
+"subpixel": subpixel
+"None": none
+"Pixel": none
+"subPixel": none
+"SUBPIXEL": none
+" none": none
+"foo": none
+"": none
+0: none
+true: none
+null: none [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: none [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// gridFitType, initially pixel
+"none": none
+"pixel": pixel
+"subpixel": subpixel
+"None": none
+"Pixel": none
+"subPixel": none
+"SUBPIXEL": none
+" none": none
+"foo": none
+"": none
+0: none
+true: none
+null: pixel [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: pixel [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// gridFitType, initially subpixel
+"none": none
+"pixel": pixel
+"subpixel": subpixel
+"None": none
+"Pixel": none
+"subPixel": none
+"SUBPIXEL": none
+" none": none
+"foo": none
+"": none
+0: none
+true: none
+null: subpixel [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+undefined: subpixel [class TypeError]
+TypeError: Error #2007: Parameter gridFitType must be non-null.
+	at flash.text::TextField/set gridFitType()
+	at Test$/testValue()
+	at Test$/testEnum()
+	at Test()
+// sharpness
+0: 0
+1: 1
+-1: -1
+0.1: 0.10000000149011612
+1.9: 1.899999976158142
+-1.9: -1.899999976158142
+199.9: 199.89999389648438
+200: 200
+201: 201
+-200: -200
+-201: -201
+399.9: 399.8999938964844
+400: 400
+401: 400
+-400: -400
+-401: -400
+1000000: 400
+2147483647: 400
+2147483648: 400
+4294967295: 400
+78187493520: 400
+-2147483648: -400
+NaN: NaN
+Infinity: 400
+-Infinity: -400
+null: 0
+undefined: NaN
+true: 1
+"12": 12
+"0x10": 16
+"foo": NaN
+"": 0
+// thickness
+0: 0
+1: 1
+-1: -1
+0.1: 0.10000000149011612
+1.9: 1.899999976158142
+-1.9: -1.899999976158142
+199.9: 199.89999389648438
+200: 200
+201: 200
+-200: -200
+-201: -200
+399.9: 200
+400: 200
+401: 200
+-400: -200
+-401: -200
+1000000: 200
+2147483647: 200
+2147483648: 200
+4294967295: 200
+78187493520: 200
+-2147483648: -200
+NaN: NaN
+Infinity: 200
+-Infinity: -200
+null: 0
+undefined: NaN
+true: 1
+"12": 12
+"0x10": 16
+"foo": NaN
+"": 0
+// maxChars
+0: 0
+1: 1
+-1: -1
+0.1: 0
+1.9: 1
+-1.9: -1
+199.9: 199
+200: 200
+201: 201
+-200: -200
+-201: -201
+399.9: 399
+400: 400
+401: 401
+-400: -400
+-401: -401
+1000000: 1000000
+2147483647: 2147483647
+2147483648: -2147483648
+4294967295: -1
+78187493520: 878082192
+-2147483648: -2147483648
+NaN: 0
+Infinity: 0
+-Infinity: 0
+null: 0
+undefined: 0
+true: 1
+"12": 12
+"0x10": 16
+"foo": 0
+"": 0
+// backgroundColor
+0: 0
+1: 1
+-1: 16777215
+0.1: 0
+1.9: 1
+-1.9: 16777215
+199.9: 199
+200: 200
+201: 201
+-200: 16777016
+-201: 16777015
+399.9: 399
+400: 400
+401: 401
+-400: 16776816
+-401: 16776815
+1000000: 1000000
+2147483647: 16777215
+2147483648: 0
+4294967295: 16777215
+78187493520: 5666960
+-2147483648: 0
+NaN: 0
+Infinity: 0
+-Infinity: 0
+null: 0
+undefined: 0
+true: 1
+"12": 12
+"0x10": 16
+"foo": 0
+"": 0
+// borderColor
+0: 0
+1: 1
+-1: 16777215
+0.1: 0
+1.9: 1
+-1.9: 16777215
+199.9: 199
+200: 200
+201: 201
+-200: 16777016
+-201: 16777015
+399.9: 399
+400: 400
+401: 401
+-400: 16776816
+-401: 16776815
+1000000: 1000000
+2147483647: 16777215
+2147483648: 0
+4294967295: 16777215
+78187493520: 5666960
+-2147483648: 0
+NaN: 0
+Infinity: 0
+-Infinity: 0
+null: 0
+undefined: 0
+true: 1
+"12": 12
+"0x10": 16
+"foo": 0
+"": 0
+// textColor
+0: 0
+1: 1
+-1: 16777215
+0.1: 0
+1.9: 1
+-1.9: 16777215
+199.9: 199
+200: 200
+201: 201
+-200: 16777016
+-201: 16777015
+399.9: 399
+400: 400
+401: 401
+-400: 16776816
+-401: 16776815
+1000000: 1000000
+2147483647: 16777215
+2147483648: 0
+4294967295: 16777215
+78187493520: 5666960
+-2147483648: 0
+NaN: 0
+Infinity: 0
+-Infinity: 0
+null: 0
+undefined: 0
+true: 1
+"12": 12
+"0x10": 16
+"foo": 0
+"": 0
+// antiAliasType, gridFitType, sharpness, thickness
+normal subpixel 100 -50
+advanced subpixel 100 -50
+normal subpixel 100 -50
+advanced subpixel 100 -50
+advanced none 100 -50
+advanced none 0 -50
+normal none 0 -50
+normal none 0 10
+// type, selectable, tabEnabled, textInteractionMode
+dynamic true false normal
+input true true normal
+dynamic true false normal
+dynamic false false normal
+input false true normal
+dynamic false false normal
+// Done
