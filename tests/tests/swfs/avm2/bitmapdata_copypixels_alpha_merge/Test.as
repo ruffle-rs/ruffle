@@ -5,8 +5,7 @@ package {
     import flash.geom.Point;
 
     // copyPixels with alphaBitmapData across source/alpha transparency and
-    // mergeAlpha combinations. Ruffle still diverges from FP on some of these
-    // (premultiply rounding in the merge path).
+    // mergeAlpha combinations.
     public class Test extends Sprite {
         public function Test() {
             var rect:Rectangle = new Rectangle(0, 0, 1, 1);

@@ -1,0 +1,41 @@
+source transparent: false, target transparent: false, mergeAlpha: false
+0: ff000000 ff000000 ff000000 ff000000 ff000000
+80ffffff: ff000000 ff000000 ff404040 ff7f7f7f ff808080
+fe00ff00: ff000000 ff000000 ff007f00 ff00fc00 ff00fe00
+ffffffff: ff000000 ff000000 ff7f7f7f fffdfdfd ffffffff
+source transparent: false, target transparent: false, mergeAlpha: true
+0: ff000000 ff000000 ff000000 ff000000 ff000000
+80ffffff: ff000000 ff000000 ff404040 ff7f7f7f ff808080
+fe00ff00: ff000000 ff000000 ff007f00 ff00fc00 ff00fe00
+ffffffff: ff000000 ff000000 ff7f7f7f fffdfdfd ffffffff
+source transparent: false, target transparent: true, mergeAlpha: false
+0: 0 0 7f000000 fd000000 ff000000
+80ffffff: 0 0 7f808080 fd808080 ff808080
+fe00ff00: 0 0 7f00ff00 fd00fe00 ff00fe00
+ffffffff: 0 0 7fffffff fdffffff ffffffff
+source transparent: false, target transparent: true, mergeAlpha: true
+0: 0 0 7f000000 fd000000 ff000000
+80ffffff: 0 0 7f808080 fd808080 ff808080
+fe00ff00: 0 0 7f00ff00 fd00fe00 ff00fe00
+ffffffff: 0 0 7fffffff fdffffff ffffffff
+source transparent: true, target transparent: false, mergeAlpha: false
+0: ff000000 ff000000 ff000000 ff000000 ff000000
+80ffffff: ff000000 ff000000 ff404040 ff7f7f7f ff808080
+fe00ff00: ff000000 ff000000 ff007f00 ff00fc00 ff00fe00
+ffffffff: ff000000 ff000000 ff7f7f7f fffdfdfd ffffffff
+source transparent: true, target transparent: false, mergeAlpha: true
+0: ff000000 ff000000 ff000000 ff000000 ff000000
+80ffffff: ff000000 ff000000 ff404040 ff7f7f7f ff808080
+fe00ff00: ff000000 ff000000 ff007f00 ff00fc00 ff00fe00
+ffffffff: ff000000 ff000000 ff7f7f7f fffdfdfd ffffffff
+source transparent: true, target transparent: true, mergeAlpha: false
+0: 0 0 0 0 0
+80ffffff: 0 0 40ffffff 7fffffff 80ffffff
+fe00ff00: 0 0 7f00ff00 fc00ff00 fe00ff00
+ffffffff: 0 0 7fffffff fdffffff ffffffff
+source transparent: true, target transparent: true, mergeAlpha: true
+0: 0 0 0 0 0
+80ffffff: 0 0 40ffffff 7fffffff 80ffffff
+fe00ff00: 0 0 7f00ff00 fc00ff00 fe00ff00
+ffffffff: 0 0 7fffffff fdffffff ffffffff
+Done
