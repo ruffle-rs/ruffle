@@ -1,0 +1,999 @@
+// offsets: null, stitch false
+  ff7f7f7f ff9d7d80 ff89768d ff7f7f7f
+  ff7e8178 ff959163 ff988e5f ffa28e60
+  ff7d8b86 ff75ad6a ff86a44c ff91904f
+// offsets: empty, stitch false
+  ff7f7f7f ff9d7d80 ff89768d ff7f7f7f
+  ff7e8178 ff959163 ff988e5f ffa28e60
+  ff7d8b86 ff75ad6a ff86a44c ff91904f
+// offsets: zeros, stitch false
+  ff7f7f7f ff9d7d80 ff89768d ff7f7f7f
+  ff7e8178 ff959163 ff988e5f ffa28e60
+  ff7d8b86 ff75ad6a ff86a44c ff91904f
+// offsets: one point, stitch false
+  ff849277 ff87ab51 ff82806a ff917477
+  ff6fa97d ff70c642 ff81924e ffa58261
+  ff60b589 ff54ce59 ff778d5c ff957868
+// offsets: two points, stitch false
+  ff7c8477 ff7c9057 ffa09842 ff856d73
+  ff6ca383 ff60985b ff869a4a ff837a63
+  ff5da979 ff449f75 ff739774 ff967871
+// offsets: three points, stitch false
+  ff7c8477 ff7c9057 ffa09842 ff856d73
+  ff6ca383 ff60985b ff869a4a ff837a63
+  ff5da979 ff449f75 ff739774 ff967871
+// offsets: same point twice, stitch false
+  ff75ad6a ff86a44c ff91904f ff876e6b
+  ff71ac77 ff7fa75c ff739b51 ff868c69
+  ff6d9672 ff80a36b ff788a5a ff7f9276
+// offsets: fractional, stitch false
+  ff7e767f ff97877b ff859f57 ff94648f
+  ff8e687e ff879d70 ff7fa94c ff98756b
+  ff8f717e ff7ea155 ff8b9f4c ff977d60
+// offsets: large, stitch false
+  ff898a82 ff6c6e77 ff848792 ff619f9a
+  ff7e7d8c ff627c89 ff499396 ff44a99e
+  ff7c8f89 ff6b8d7e ff399484 ff59919a
+// offsets: huge, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: NaN, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: Infinity, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: null element, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: undefined element, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: hole, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: plain object, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: number, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: string, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: array element, stitch false
+  ff7f7f7f ffa07a7b ff7e887b ff7f7f7f
+  ff996880 ffa37a70 ff869b65 ff8fa177
+  ff8b787f ff948a72 ff7faa56 ff7fa35f
+// offsets: subclass, stitch false
+  ff7c8477 ff7c9057 ffa09842 ff856d73
+  ff6ca383 ff60985b ff869a4a ff837a63
+  ff5da979 ff449f75 ff739774 ff967871
+// offsets: null, stitch true
+  ff7f7f7f ff967586 ff7f7f7f ff698a78
+  ff7e827f ff7f8c76 ff7a8764 ff7a7d6c
+  ff807c80 ff858192 ff84779a ff7f7388
+// offsets: empty, stitch true
+  ff7f7f7f ff967586 ff7f7f7f ff698a78
+  ff7e827f ff7f8c76 ff7a8764 ff7a7d6c
+  ff807c80 ff858192 ff84779a ff7f7388
+// offsets: zeros, stitch true
+  ff7f7f7f ff967586 ff7f7f7f ff698a78
+  ff7e827f ff7f8c76 ff7a8764 ff7a7d6c
+  ff807c80 ff858192 ff84779a ff7f7388
+// offsets: one point, stitch true
+  ff8b778e ff898385 ff738e7e ff748287
+  ff8a7a8e ff739a76 ff6e9663 ff85767b
+  ff85767d ff798c80 ff7e7d89 ff8b6786
+// offsets: two points, stitch true
+  ff808482 ff7d878c ff859d99 ff88998f
+  ffaa7f95 ff7f7f7f ff54806a ff7f7f7f
+  ff9b6c69 ff85756d ff598f80 ff70877c
+// offsets: three points, stitch true
+  ff808482 ff7d878c ff859d99 ff88998f
+  ffaa7f95 ff7f7f7f ff54806a ff7f7f7f
+  ff9b6c69 ff85756d ff598f80 ff70877c
+// offsets: same point twice, stitch true
+  ff858192 ff84779a ff7f7388 ff807c80
+  ff967586 ff7f7f7f ff698a78 ff7f7f7f
+  ff78987a ff798e68 ff7e7f71 ff7d8983
+// offsets: fractional, stitch true
+  ff8b6881 ff818186 ff6a9f66 ff718866
+  ff97697b ff86747e ff758a80 ff7a758d
+  ff7a8e84 ff8d778e ff808f7c ff778982
+// offsets: large, stitch true
+  ff83817c ffa1657d ffbe3167 ffb42f6c
+  ff8b7d7e ffb77277 ffc86379 ffa86b6b
+  ffc03889 ffba3182 ffa94c8a ff8e7096
+// offsets: huge, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: NaN, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: Infinity, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// offsets: null element, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: undefined element, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: hole, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: plain object, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: number, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: string, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: array element, stitch true
+  ff7c818b ff88649d ff7a7c81 ff78887e
+  ff838c63 ff8f6f75 ff7b7e71 ff798a6f
+  ff779381 ff926793 ff8c7386 ff659e7f
+// offsets: subclass, stitch true
+  ff808482 ff7d878c ff859d99 ff88998f
+  ffaa7f95 ff7f7f7f ff54806a ff7f7f7f
+  ff9b6c69 ff85756d ff598f80 ff70877c
+// position 1000000, 0.25, stitch false
+  ff888065 ff948e70 ff858f66 ff6f885b
+  ff918855 ffa2845d ff957c54 ff76794b
+  ff8e8a61 ffa87667 ffa9685f ff8c6a58
+  ff7f7f7f ffa26884 ffb4617b ffa27075
+// position 0.25, 1000000, stitch false
+  ff6d7f96 ff6b899f ff768c91 ff7f7f7f
+  ff5d5a92 ff6968aa ff7f6eaf ff8d62a6
+  ff5c4a94 ff685aae ff7760bd ff8352b9
+  ff73618d ff75719c ff7272a8 ff7662a5
+// position -1000000, 0.25, stitch false
+  ff825b58 ff79635b ff806e72 ff887c8a
+  ff844943 ff83534f ff806b6e ff7c8289
+  ff835d57 ff8a6064 ff7f767c ff738788
+  ff7f7f7f ff8d7d89 ff828a95 ff769093
+// position 0.25, -1000000, stitch false
+  ff5f9b58 ff4ca145 ff5d905a ff7f7f7f
+  ff4ea456 ff52b54f ff73b16a ff96a88b
+  ff4daa5b ff63bd60 ff8abf7a ffa2bd8b
+  ff5fa368 ff76ac73 ff92a885 ff97a783
+// position 2147479551, 0.25, stitch false
+  ff56728c ff558882 ff589a71 ff67956c
+  ff417782 ff497780 ff5d7e7a ff73867a
+  ff578276 ff616b7c ff79637f ff867383
+  ff7f7f7f ff875d85 ff964c80 ff965e7b
+// position 0.25, 2147479551, stitch false
+  ff5c9ca6 ff4ca5ba ff5f94a5 ff7f7f7f
+  ff5e9fb0 ff569ab8 ff697e9e ff86647c
+  ff6e97b3 ff688eaf ff6c7797 ff795d85
+  ff8585a1 ff7f8698 ff73818a ff716e8a
+// position -2147479551, 0.25, stitch false
+  ff8a8c61 ff8e6f82 ff906697 ff96788f
+  ff7d9750 ff8a7e67 ff9d7675 ffac7e75
+  ff72925f ff818069 ff987c68 ffa57e69
+  ff7f7f7f ff887481 ff917c73 ff8e866e
+// position 0.25, -2147479551, stitch false
+  ff649f80 ff5fb078 ff70a075 ff7f7f7f
+  ff7c7e5f ff7d8868 ff927a79 ffa5628f
+  ff935e46 ff915a54 ffa2556e ffb6508b
+  ff8f5450 ff864650 ff8e4e62 ffa15f80
+// position 2147479552, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147479552, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147479552, 0.25, stitch false
+  ff7f7f79 ff8f7e7b ff918f6a ff8b9a5b
+  ff7d8985 ff7b9681 ff78a966 ff79ab4e
+  ff7d8b8d ff68a688 ff60b870 ff68ae5c
+  ff7f7f7f ff649f80 ff5fb078 ff70a075
+// position 0.25, -2147479552, stitch false
+  ff957586 ff94817d ff858c75 ff7f7f7f
+  ff8f7e7b ff918f6a ff8b9a5b ff8a8c61
+  ff7b9681 ff78a966 ff79ab4e ff7d9750
+  ff68a688 ff60b870 ff68ae5c ff72925f
+// position 2147483646, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483646, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483646, 0.25, stitch false
+  ffa18d75 ffa98755 ffa47341 ff96614f
+  ffb38570 ffaa7b61 ff976a4f ff865952
+  ffa17975 ff8c7078 ff766f6a ff6f6c64
+  ff7f7f7f ff6b798a ff63827e ff6e8a73
+// position 0.25, -2147483646, stitch false
+  ff745e70 ff685061 ff6c6366 ff7f7f7f
+  ff6a698a ff606678 ff617e78 ff6c9d88
+  ff7b7391 ff757786 ff6f8d84 ff69a987
+  ff8e7d83 ff927d84 ff8a8489 ff759880
+// position 2147483647, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483647, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483647, 0.25, stitch false
+  ff8a8c61 ff8e6f82 ff906697 ff96788f
+  ff7d9750 ff8a7e67 ff9d7675 ffac7e75
+  ff72925f ff818069 ff987c68 ffa57e69
+  ff7f7f7f ff887481 ff917c73 ff8e866e
+// position 0.25, -2147483647, stitch false
+  ff649f80 ff5fb078 ff70a075 ff7f7f7f
+  ff7c7e5f ff7d8868 ff927a79 ffa5628f
+  ff935e46 ff915a54 ffa2556e ffb6508b
+  ff8f5450 ff864650 ff8e4e62 ffa15f80
+// position 2147483648, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483648, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483648, 0.25, stitch false
+  ff7f7f79 ff8f7e7b ff918f6a ff8b9a5b
+  ff7d8985 ff7b9681 ff78a966 ff79ab4e
+  ff7d8b8d ff68a688 ff60b870 ff68ae5c
+  ff7f7f7f ff649f80 ff5fb078 ff70a075
+// position 0.25, -2147483648, stitch false
+  ff957586 ff94817d ff858c75 ff7f7f7f
+  ff8f7e7b ff918f6a ff8b9a5b ff8a8c61
+  ff7b9681 ff78a966 ff79ab4e ff7d9750
+  ff68a688 ff60b870 ff68ae5c ff72925f
+// position 4294967296, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 4294967296, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -4294967296, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -4294967296, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 10000000000, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 10000000000, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -10000000000, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -10000000000, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 1e+300, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 1e+300, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -1e+300, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -1e+300, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position Infinity, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, Infinity, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -Infinity, 0.25, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -Infinity, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 1000000, 0.25, stitch true
+  ff89798b ff898182 ff78766f ff6f6e69
+  ff7f7f7f ff81877a ff737c6c ff6e726c
+  ff768674 ff798e71 ff6e816a ff6c766f
+  ff7f7f7f ff81877a ff737c6c ff6e726c
+// position 0.25, 1000000, stitch true
+  ff81798b ff7f7f7f ff7e8573 ff7f7f7f
+  ffa59e93 ffa5a488 ffa5aa7d ffa5a488
+  ffb2b29e ffb6b894 ffb9bd89 ffb6b894
+  ff9ba09a ffa1a591 ffa8aa88 ffa1a591
+// position -1000000, 0.25, stitch true
+  ff807575 ff74786f ff807479 ff8d7787
+  ff7f7f7f ff738077 ff7e7678 ff8a727f
+  ff7f8a8a ff72887e ff7c7778 ff886d77
+  ff7f7f7f ff738077 ff7e7678 ff8a727f
+// position 0.25, -1000000, stitch true
+  ff778b74 ff7f7f7f ff88738b ff7f7f7f
+  ff5b9069 ff638475 ff6c7980 ff638475
+  ff4c9764 ff558b6f ff5e807b ff558b6f
+  ff5b9569 ff648a75 ff6d7f81 ff648a75
+// position 2147479551, 0.25, stitch true
+  ff747a82 ff73705c ff687c48 ff6a8758
+  ff7f7f7f ff7c755b ff6d814b ff6b8b5f
+  ff8a857d ff857b5a ff72864e ff6c9066
+  ff7f7f7f ff7c755b ff6d814b ff6b8b5f
+// position 0.25, 2147479551, stitch true
+  ff73777d ff7f7f7f ff8b8881 ff7f7f7f
+  ff7b6970 ff837170 ff8b7a70 ff837170
+  ff836a7b ff837477 ff837e74 ff837477
+  ff89738b ff807e85 ff78897e ff807e85
+// position -2147479551, 0.25, stitch true
+  ff8b8177 ff8a629b ff8159b1 ff7d6fa1
+  ff7f7f7f ff7f5fa2 ff7653b6 ff7466a5
+  ff747e87 ff745ca9 ff6c4dbb ff6a5ca8
+  ff7f7f7f ff7f5fa2 ff7653b6 ff7466a5
+// position 0.25, -2147479551, stitch true
+  ff738884 ff7f7f7f ff8b767b ff7f7f7f
+  ff876f5b ff916957 ff9b6354 ff916957
+  ff9d6044 ffa36142 ffa96240 ffa36142
+  ff9a6557 ff9c6e57 ff9e7656 ff9c6e57
+// position 2147479552, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147479552, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147479552, 0.25, stitch true
+  ff807b76 ff97727d ff9a8074 ff8f8c6d
+  ff7f7f7f ff957586 ff94817d ff858c75
+  ff7f8388 ff93788f ff8e8285 ff7c8b7d
+  ff7f7f7f ff957586 ff94817d ff858c75
+// position 0.25, -2147479552, stitch true
+  ff8b7487 ff7f7f7f ff738a77 ff7f7f7f
+  ff877781 ff7f7f79 ff778772 ff7f7f79
+  ff7d888b ff7d8985 ff7d8a7f ff7d8985
+  ff759192 ff7d8b8d ff858588 ff7d8b8d
+// position 2147483646, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483646, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483646, 0.25, stitch true
+  ff898a7d ff9b8a55 ffa07b40 ff967054
+  ff7f7f7f ff918258 ff957b44 ff8a7759
+  ff767482 ff877a5b ff8a7a48 ff7f7e5e
+  ff7f7f7f ff918258 ff957b44 ff8a7759
+// position 0.25, -2147483646, stitch true
+  ff7f747f ff7f7f7f ff7f8b80 ff7f7f7f
+  ff72779a ff737f9c ff74879f ff737f9c
+  ff7d769d ff7f77a3 ff8078aa ff7f77a3
+  ff897b88 ff8b7592 ff8d6e9c ff8b7592
+// position 2147483647, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483647, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483647, 0.25, stitch true
+  ff8b8177 ff8a629b ff8159b1 ff7d6fa1
+  ff7f7f7f ff7f5fa2 ff7653b6 ff7466a5
+  ff747e87 ff745ca9 ff6c4dbb ff6a5ca8
+  ff7f7f7f ff7f5fa2 ff7653b6 ff7466a5
+// position 0.25, -2147483647, stitch true
+  ff738884 ff7f7f7f ff8b767b ff7f7f7f
+  ff876f5b ff916957 ff9b6354 ff916957
+  ff9d6044 ffa36142 ffa96240 ffa36142
+  ff9a6557 ff9c6e57 ff9e7656 ff9c6e57
+// position 2147483648, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 2147483648, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -2147483648, 0.25, stitch true
+  ff807b76 ff97727d ff9a8074 ff8f8c6d
+  ff7f7f7f ff957586 ff94817d ff858c75
+  ff7f8388 ff93788f ff8e8285 ff7c8b7d
+  ff7f7f7f ff957586 ff94817d ff858c75
+// position 0.25, -2147483648, stitch true
+  ff8b7487 ff7f7f7f ff738a77 ff7f7f7f
+  ff877781 ff7f7f79 ff778772 ff7f7f79
+  ff7d888b ff7d8985 ff7d8a7f ff7d8985
+  ff759192 ff7d8b8d ff858588 ff7d8b8d
+// position 4294967296, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 4294967296, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -4294967296, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -4294967296, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 10000000000, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 10000000000, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -10000000000, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -10000000000, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 1e+300, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, 1e+300, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -1e+300, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -1e+300, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position Infinity, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, Infinity, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position -Infinity, 0.25, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// position 0.25, -Infinity, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX 0, stitch false
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7e78 ff7f7e78 ff7f7e78 ff7f7e78
+  ff7e8580 ff7e8580 ff7e8580 ff7e8580
+// baseY 0, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+// baseX 1, stitch false
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7e78 ff8a8967 ff9a8c77 ff8c6573
+  ff7e8580 ff839453 ffb08a71 ff87526b
+// baseY 1, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff689981 ff5ead7c ff64ad76
+  ff7f7f7f ff776474 ff6c5265 ff685460
+// baseX 2.5, stitch false
+  ff7f7f7f ff977b81 ff828c75 ff80649b
+  ff7f7e78 ff958374 ff8b965f ff8d7082
+  ff7e8580 ff849870 ff81a44e ff8b7e69
+// baseY 2.5, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7e8580 ff838981 ff849870 ff82a45b
+  ff7d8a8d ff6aa18b ff5eb57c ff60b76a
+// baseX -3, stitch false
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// baseY -3, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7e827c ff88837f ff8b9070 ff899d5e
+  ff7d8c8c ff709d8a ff68b077 ff67b661
+// baseX 1000, stitch false
+  ff7f7f7f ff7f7f7f ff807f7f ff807f80
+  ff7f7e78 ff7f7e78 ff7f7e78 ff807e78
+  ff7e8580 ff7e8580 ff7e8580 ff7e8580
+// baseY 1000, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937486 ff977b81 ff8f8779
+// baseX 0.00001, stitch false
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7e78 ff77867c ff867e6b ff776878
+  ff7e8580 ff7f7f6f ff8e8558 ff7c5b80
+// baseY 0.00001, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff849595 ff7b9fa4 ff719aa3
+  ff7f7f7f ff707d92 ff6a859e ff6e8b9b
+// baseX 1e-10, stitch false
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff7f7e78 ff000000 ff000000 ff000000
+  ff7e8580 ff000000 ff000000 ff000000
+// baseY 1e-10, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX -1e-10, stitch false
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff7f7e78 ff000000 ff000000 ff000000
+  ff7e8580 ff000000 ff000000 ff000000
+// baseY -1e-10, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX NaN, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseY NaN, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX Infinity, stitch false
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7e78 ff7f7e78 ff7f7e78 ff7f7e78
+  ff7e8580 ff7e8580 ff7e8580 ff7e8580
+// baseY Infinity, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+// baseX -Infinity, stitch false
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7e78 ff7f7e78 ff7f7e78 ff7f7e78
+  ff7e8580 ff7e8580 ff7e8580 ff7e8580
+// baseY -Infinity, stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+// baseX undefined, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseY undefined, stitch false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX "3", stitch false
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// baseY "3", stitch false
+  ff7f7f7f ff937487 ff977b81 ff8f8779
+  ff7e827c ff88837f ff8b9070 ff899d5e
+  ff7d8c8c ff709d8a ff68b077 ff67b661
+// baseX 0, stitch true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff807c78 ff807c78 ff807c78 ff807c78
+  ff7f8386 ff7f8386 ff7f8386 ff7f8386
+// baseY 0, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+// baseX 1, stitch true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff807c78 ff888079 ff87887d ff89777b
+  ff7f8386 ff767e86 ff787781 ff768784
+// baseY 1, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff738884 ff7f7f7f ff8b767b
+  ff7f7f7f ff7f747f ff7f7f7f ff7f8b80
+// baseX 2.5, stitch true
+  ff7f7f7f ff94817d ff7f7f7f ff6a7d82
+  ff807c78 ff998076 ff888079 ff6f7c7b
+  ff7f8386 ff908284 ff767e86 ff657f88
+// baseY 2.5, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseX -3, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseY -3, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseX 1000, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseY 1000, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseX 0.00001, stitch true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff807c78 ff778682 ff807c7b ff797678
+  ff7f8386 ff87787d ff7f8284 ff868887
+// baseY 0.00001, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff878a88 ff7f7f7f ff777477
+  ff7f7f7f ff777a88 ff7f7f7f ff888477
+// baseX 1e-10, stitch true
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff807c78 ff000000 ff000000 ff000000
+  ff7f8386 ff000000 ff000000 ff000000
+// baseY 1e-10, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX -1e-10, stitch true
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff807c78 ff000000 ff000000 ff000000
+  ff7f8386 ff000000 ff000000 ff000000
+// baseY -1e-10, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX NaN, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseY NaN, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX Infinity, stitch true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff807c78 ff807c78 ff807c78 ff807c78
+  ff7f8386 ff7f8386 ff7f8386 ff7f8386
+// baseY Infinity, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+// baseX -Infinity, stitch true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff807c78 ff807c78 ff807c78 ff807c78
+  ff7f8386 ff7f8386 ff7f8386 ff7f8386
+// baseY -Infinity, stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+// baseX undefined, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseY undefined, stitch true
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// baseX "3", stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// baseY "3", stitch true
+  ff7f7f7f ff8b7487 ff7f7f7f ff738a77
+  ff807c78 ff8c7180 ff807c78 ff748770
+  ff7f8386 ff8b778e ff7f8386 ff738e7e
+// octaves 0, fractal false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// octaves 0, fractal true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+// octaves 1, fractal false
+  ff000000 ff300f09 ff171511 ff000000
+  ff00020e ff2a020f ff202939 ff161330
+  ff030c01 ff092611 ff054d53 ff082a58
+// octaves 1, fractal true
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// octaves 1.9, fractal false
+  ff000000 ff300f09 ff171511 ff000000
+  ff00020e ff2a020f ff202939 ff161330
+  ff030c01 ff092611 ff054d53 ff082a58
+// octaves 1.9, fractal true
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// octaves 3, fractal false
+  ff000000 ff3d2e28 ff224157 ff000000
+  ff030e15 ff312a42 ff3c3a4d ff542746
+  ff17242b ff436c30 ff166671 ff283565
+// octaves 3, fractal true
+  ff7f7f7f ff9c738b ff8d7481 ff7f7f7f
+  ff7e847c ff98915e ff938b59 ff9b935c
+  ff868478 ff84a46d ff81af51 ff8f9351
+// octaves 40, fractal false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// octaves 40, fractal true
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// octaves NaN, fractal false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// octaves NaN, fractal true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+// octaves null, fractal false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// octaves null, fractal true
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+  ff7f7f7f ff7f7f7f ff7f7f7f ff7f7f7f
+// octaves "2", fractal false
+  ff000000 ff3c1a12 ff1a3d3e ff000000
+  ff02080f ff2c2839 ff323441 ff461d3f
+  ff05170e ff265b2b ff0d5067 ff243161
+// octaves "2", fractal true
+  ff7f7f7f ff9d7d80 ff89768d ff7f7f7f
+  ff7e8178 ff959163 ff988e5f ffa28e60
+  ff7d8b86 ff75ad6a ff86a44c ff91904f
+// octaves 2, stitch true
+  ff7f7f7f ff967586 ff7f7f7f ff698a78
+  ff7e827f ff7f8c76 ff7a8764 ff7a7d6c
+  ff807c80 ff858192 ff84779a ff7f7388
+// octaves 20, stitch true
+  ff7f7f7f ff967586 ff7f7f7f ff698a78
+  ff847a79 ff868378 ff7b875f ff7d8a71
+  ff7e798e ff86868e ff797996 ff847782
+// octaves 40, stitch true
+  ff7f7f7f ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// seed 0
+  ff7f7f7f ff84608e ff815d97 ff7f7f7f
+  ff948973 ff956282 ff904f8f ff8d677d
+  ff9d8179 ff945c82 ff8e428f ff8a5188
+// seed 1
+  ff7f7f7f ff84608e ff815d97 ff7f7f7f
+  ff948973 ff956282 ff904f8f ff8d677d
+  ff9d8179 ff945c82 ff8e428f ff8a5188
+// seed -1
+  ff7f7f7f ff874e74 ff754f68 ff7f7f7f
+  ff6e886f ff795a68 ff6e5f66 ff7a917f
+  ff5e8e6d ff6c6264 ff646c66 ff6ca077
+// seed 1.9
+  ff7f7f7f ff84608e ff815d97 ff7f7f7f
+  ff948973 ff956282 ff904f8f ff8d677d
+  ff9d8179 ff945c82 ff8e428f ff8a5188
+// seed 2147483646
+  ff7f7f7f ff738a80 ff857c70 ff7f7f7f
+  ff799285 ff789c88 ff948a7c ff95868b
+  ff6ea17c ff7dac87 ffa3928b ffaa809c
+// seed 2147483647
+  ff7f7f7f ff738a80 ff857c70 ff7f7f7f
+  ff799285 ff789c88 ff948a7c ff95868b
+  ff6ea17c ff7dac87 ffa3928b ffaa809c
+// seed -2147483647
+  ff7f7f7f ff874e74 ff754f68 ff7f7f7f
+  ff6e886f ff795a68 ff6e5f66 ff7a917f
+  ff5e8e6d ff6c6264 ff646c66 ff6ca077
+// seed -2147483648
+  ff7f7f7f ff8d645a ff7c6e5c ff7f7f7f
+  ff77928b ff846d5b ff6e5d4c ff6a6268
+  ff6ea58e ff7f7b56 ff69533e ff574d58
+// seed 2147483648
+  ff7f7f7f ff8d645a ff7c6e5c ff7f7f7f
+  ff77928b ff846d5b ff6e5d4c ff6a6268
+  ff6ea58e ff7f7b56 ff69533e ff574d58
+// seed 4294967295
+  ff7f7f7f ff874e74 ff754f68 ff7f7f7f
+  ff6e886f ff795a68 ff6e5f66 ff7a917f
+  ff5e8e6d ff6c6264 ff646c66 ff6ca077
+// seed 4294967297
+  ff7f7f7f ff84608e ff815d97 ff7f7f7f
+  ff948973 ff956282 ff904f8f ff8d677d
+  ff9d8179 ff945c82 ff8e428f ff8a5188
+// seed NaN
+  ff7f7f7f ff84608e ff815d97 ff7f7f7f
+  ff948973 ff956282 ff904f8f ff8d677d
+  ff9d8179 ff945c82 ff8e428f ff8a5188
+// channels 0, grayScale false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// channels 0, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// channels 1, grayScale false
+  ff7f0000 ff970000 ff8b0000 ff7f0000
+  ff7f0000 ff940000 ff8f0000 ff8a0000
+  ff7e0000 ff840000 ff820000 ff830000
+// channels 1, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// channels 8, grayScale false
+  7f000000 97000000 8b000000 7f000000
+  7f000000 94000000 8f000000 8a000000
+  7e000000 84000000 82000000 83000000
+// channels 8, grayScale true
+  7fffffff 78ffffff 8affffff 7fffffff
+  7effffff 7effffff 94f6f6f6 89ffffff
+  85f1f1f1 92e6e6e6 a6c8c8c8 94e2e2e2
+// channels 15, grayScale false
+  7fffffff 5dffffff 5affffff 7fffffff
+  89eceadf 6effffff 70ffffe1 95eceab0
+  82f7fffb 77ffffff 86f7ffa4 aac4de7c
+// channels 15, grayScale true
+  7fffffff 78ffffff 8affffff 7fffffff
+  7effffff 7effffff 94f6f6f6 89ffffff
+  85f1f1f1 92e6e6e6 a6c8c8c8 94e2e2e2
+// channels 16, grayScale false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// channels 16, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// channels 257, grayScale false
+  ff7f0000 ff970000 ff8b0000 ff7f0000
+  ff7f0000 ff940000 ff8f0000 ff8a0000
+  ff7e0000 ff840000 ff820000 ff830000
+// channels 257, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// channels -1, grayScale false
+  7fffffff 5dffffff 5affffff 7fffffff
+  89eceadf 6effffff 70ffffe1 95eceab0
+  82f7fffb 77ffffff 86f7ffa4 aac4de7c
+// channels -1, grayScale true
+  7fffffff 78ffffff 8affffff 7fffffff
+  7effffff 7effffff 94f6f6f6 89ffffff
+  85f1f1f1 92e6e6e6 a6c8c8c8 94e2e2e2
+// channels NaN, grayScale false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// channels NaN, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// opaque, channels 0, grayScale false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// opaque, channels 0, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// opaque, channels 7, grayScale false
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// opaque, channels 7, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// opaque, channels 8, grayScale false
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+  ff000000 ff000000 ff000000 ff000000
+// opaque, channels 8, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// opaque, channels 15, grayScale false
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// opaque, channels 15, grayScale true
+  ff7f7f7f ff979797 ff8b8b8b ff7f7f7f
+  ff7f7f7f ff949494 ff8f8f8f ff8a8a8a
+  ff7e7e7e ff848484 ff828282 ff838383
+// default arguments
+  ff7f7f7f ff977884 ff8b8a77 ff7f7f7f
+  ff7f7e78 ff947e78 ff8f9463 ff8a8967
+  ff7e8580 ff849277 ff82a656 ff839453
+// disposed
+[class ArgumentError]
+ArgumentError: Error #2015: Invalid BitmapData.
+	at flash.display::BitmapData/perlinNoise()
+	at Test$/testDisposed()
+	at Test()
+// Done
