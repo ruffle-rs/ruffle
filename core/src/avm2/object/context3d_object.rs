@@ -19,6 +19,7 @@ use ruffle_render::backend::{
 use ruffle_render::commands::CommandHandler;
 use ruffle_render::matrix::Matrix;
 use std::cell::Cell;
+use std::mem::DropGuard;
 use std::rc::Rc;
 use swf::{Rectangle, Twips};
 
@@ -59,7 +60,7 @@ impl<'gc> Context3DObject<'gc> {
     pub fn with_context_3d<R>(self, f: impl FnOnce(&mut dyn Context3D) -> R) -> R {
         // Temporarily take ownership of the Context3D instance.
         let cell = &self.0.render_context;
-        let mut guard = scopeguard::guard(cell.take(), |stolen| cell.set(stolen));
+        let mut guard = DropGuard::new(cell.take(), |stolen| cell.set(stolen));
         f(guard
             .as_deref_mut()
             .expect("Context3D is missing or already in use"))
