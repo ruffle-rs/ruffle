@@ -1,3 +1,10 @@
+//! AVM1 and AVM2 have a shared set of operations they can perform on BitmapDatas.
+//! Instead of directly manipulating the BitmapData in each place, they should call
+//! a shared method here which will do it.
+//!
+//! This will allow us to be able to optimize the implementations and share the
+//! same code between VMs.
+
 use crate::avm2::bytearray::{ByteArrayError, ByteArrayStorage};
 use crate::avm2::error::{Error2006Type, make_error_2006};
 use crate::avm2::vector::VectorStorage;
@@ -28,12 +35,6 @@ use swf::{BlendMode, ColorTransform, Fixed8, Fixed16, Rectangle, Twips};
 mod copy_on_cpu;
 mod threshold;
 
-/// AVM1 and AVM2 have a shared set of operations they can perform on BitmapDatas.
-/// Instead of directly manipulating the BitmapData in each place, they should call
-/// a shared method here which will do it.
-///
-/// This will allow us to be able to optimise the implementations and share the
-/// same code between VMs.
 #[expect(clippy::too_many_arguments)]
 pub fn fill_rect<'gc>(
     mc: &Mutation<'gc>,
@@ -1682,7 +1683,7 @@ pub fn draw<'gc>(
     // This can be a simple and efficient blit as long as:
     // - We are using a bitmapdata as a source
     // - We aren't using impactful blend modes
-    // - We don't have a scale component of the transform matrix
+    // - The transform matrix only translates
     if let IBitmapDrawable::BitmapData(source) = &source {
         // This seems to do nothing in Flash, regardless of the pixel contents
         // of the source BitmapData. Note - this is different from drawing a 'Bitmap'
@@ -1771,8 +1772,6 @@ pub fn draw<'gc>(
         stage: context.stage,
         player_runtime: context.avm2.player_runtime,
     };
-
-    // Make the screen opacity match the opacity of this bitmap
 
     let clip_mat = clip_rect.map(|clip_rect| {
         // Note - we do *not* apply the matrix to the clip rect,
@@ -2030,7 +2029,7 @@ pub fn pixel_dissolve<'gc>(
     ///
     /// # Arguments
     ///
-    /// * `raw_permutation_index` - Must obey '0 <= permutation_raw_index < permutation_length`.
+    /// * `raw_permutation_index` - Must obey `0 <= raw_permutation_index < permutation_length`.
     /// * `feistel_block_size` - See `get_feistel_block_size()`.
     fn pixel_dissolve_raw_to_feistel_index(
         raw_permutation_index: u32,

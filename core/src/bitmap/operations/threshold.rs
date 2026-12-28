@@ -65,14 +65,13 @@ pub fn threshold<'gc>(
     let source_stride = source.as_ref().map_or(dest_stride, |source| source.width());
     let pixels = Cell::from_mut(write.raw_pixels_mut().as_mut_slice()).as_slice_of_cells();
 
-    // Check each pixel
+    // Go through the pixels a row at a time
     for y in 0..dest_region.height() {
         let dest_y = dest_region.y_min + y;
         let dest_start = (dest_region.x_min + dest_y * dest_stride) as usize;
         let source_y = source_region.y_min + y;
         let source_start = (source_region.x_min + source_y * source_stride) as usize;
 
-        // Extract source color
         // If the test fails, but copy_source is true then take the color from the source
         // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
         let count = if let Some(source) = &source {
@@ -129,7 +128,7 @@ fn threshold_row<'a>(
     ) -> u32 {
         let mut modified_count = 0;
         for (source_color, other_color, dest) in row {
-            // If the test, as defined by the operation pass then set to input color
+            // If the test, as defined by the operation, passes then set to input color
             let passed = test(source_color.into());
             modified_count += u32::from(passed);
             dest.set(if passed { color } else { other_color });
