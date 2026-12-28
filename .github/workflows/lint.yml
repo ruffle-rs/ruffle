@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   editorconfig:
+    # Maintainers can add this label to a PR to save CI resources.
+    if: &ci_enabled ${{ !contains(github.event.pull_request.labels.*.name, 'ci-paused') }}
     name: EditorConfig
     runs-on: ubuntu-24.04
     env:
@@ -33,6 +35,7 @@ jobs:
           /tmp/bin/ec-$OS-$ARCH
 
   panache:
+    if: *ci_enabled
     name: Markdown formatting
     runs-on: ubuntu-24.04
     env:

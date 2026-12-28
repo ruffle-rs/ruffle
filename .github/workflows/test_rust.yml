@@ -35,6 +35,8 @@ env:
 
 jobs:
   changes:
+    # Maintainers can add this label to a PR to save CI resources.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci-paused') }}
     name: Paths filter
     runs-on: ubuntu-24.04
     outputs:
