@@ -152,6 +152,11 @@ fn replace_elements_impl<'gc>(
         return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
+    // TODO: Investigate what FP does when `begin_index` is greater than
+    // `end_index`. It inserts `null`s into the group and seems to crash for some
+    // indices. For now, only insert the new elements.
+    let begin_index = begin_index.min(end_index);
+
     let new_elements = new_elements.map(|o| o.storage());
 
     let new_elements = if let Some(new_elements) = new_elements {
