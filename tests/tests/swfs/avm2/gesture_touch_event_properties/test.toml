@@ -1,0 +1,12 @@
+num_ticks = 1
+known_failure = true
+
+# Linux Flash Player converts numbers out of the i32 range differently.
+player_options.platform = "windows"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
