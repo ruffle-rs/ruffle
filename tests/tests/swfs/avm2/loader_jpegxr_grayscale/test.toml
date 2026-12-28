@@ -1,0 +1,15 @@
+# image.jxr generated with JxrEncApp from jxrlib:
+# JxrEncApp -i image.bmp -o image.jxr -c 0 -d 0 -q 1
+
+num_ticks = 10
+known_failure = true
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 15
+
+[required_features]
+jpegxr = true
