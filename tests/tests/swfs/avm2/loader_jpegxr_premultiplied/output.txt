@@ -1,0 +1,13 @@
+// premultiplied in the codestream: false
+16x16, transparent: true
+8777ff00 af9fff55 d7c7fea9 fff0ffff
+5a4faa00 8278a954 aa9fa9a9 d2c7aafe
+2d285500 554e5454 7d7654a9 a59f55ff
+0 28260053 505000a9 787700ff
+// premultiplied in the codestream: true
+16x16, transparent: true
+8777ff00 af9fff55 d7c7fea9 fff0ffff
+5a4faa00 8278a954 aa9fa9a9 d2c7aafe
+2d285500 554e5454 7d7654a9 a59f55ff
+0 28260053 505000a9 787700ff
+// Done
