@@ -1,0 +1,598 @@
+// getElementAt
+getElementAt(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+getElementAt(0) -> aaaaa
+getElementAt(1) -> bbbbb
+getElementAt(2) -> ccccc
+getElementAt(3) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+getElementAt(4) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+getElementAt(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+getElementAt(2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+getElementAt(1.9) -> bbbbb
+getElementAt(-0.9) -> aaaaa
+getElementAt(NaN) -> aaaaa
+getElementAt(null) -> aaaaa
+getElementAt("1") -> bbbbb
+getElementAt(4294967297) -> bbbbb
+// replaceElements, no new elements
+replaceElements(-1, -1, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 0, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 1, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 2, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 3, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 4, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 0, null) -> null
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 1, null) -> Vector[aaaaa]
+  group: [bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 2, null) -> Vector[aaaaa, bbbbb]
+  group: [ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 3, null) -> Vector[aaaaa, bbbbb, ccccc]
+  group: [], other: [other text of null], block: block text
+replaceElements(0, 4, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 1, null) -> null
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 2, null) -> Vector[bbbbb]
+  group: [aaaaa of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 3, null) -> Vector[bbbbb, ccccc]
+  group: [aaaaa of null], other: [other text of null], block: block text
+replaceElements(1, 4, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(2, 2, null) -> null
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(2, 3, null) -> Vector[ccccc]
+  group: [aaaaa of null, bbbbb of null], other: [other text of null], block: block text
+replaceElements(2, 4, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(3, 3, null) -> null
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(3, 4, null) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(4, 4, null) -> null
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// replaceElements, new elements
+replaceElements(-1, -1, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 0, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 1, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 2, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 3, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(-1, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 0, Vector[new1, new2]) -> Vector[]
+  group: [new1 of null, new2 of null, aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 1, Vector[new1, new2]) -> Vector[aaaaa]
+  group: [new1 of null, new2 of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 2, Vector[new1, new2]) -> Vector[aaaaa, bbbbb]
+  group: [new1 of null, new2 of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(0, 3, Vector[new1, new2]) -> Vector[aaaaa, bbbbb, ccccc]
+  group: [new1 of null, new2 of null], other: [other text of null], block: block text
+replaceElements(0, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 1, Vector[new1, new2]) -> Vector[]
+  group: [aaaaa of null, new1 of null, new2 of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 2, Vector[new1, new2]) -> Vector[bbbbb]
+  group: [aaaaa of null, new1 of null, new2 of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(1, 3, Vector[new1, new2]) -> Vector[bbbbb, ccccc]
+  group: [aaaaa of null, new1 of null, new2 of null], other: [other text of null], block: block text
+replaceElements(1, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(2, 2, Vector[new1, new2]) -> Vector[]
+  group: [aaaaa of null, bbbbb of null, new1 of null, new2 of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(2, 3, Vector[new1, new2]) -> Vector[ccccc]
+  group: [aaaaa of null, bbbbb of null, new1 of null, new2 of null], other: [other text of null], block: block text
+replaceElements(2, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(3, 3, Vector[new1, new2]) -> Vector[]
+  group: [aaaaa of null, bbbbb of null, ccccc of null, new1 of null, new2 of null], other: [other text of null], block: block text
+replaceElements(3, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+replaceElements(4, 4, Vector[new1, new2]) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testPairs()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// splitTextElement
+splitTextElement(0, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(0, 0) -> aaaaa
+  group: [ of null, aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(0, 1) -> aaaa
+  group: [a of null, aaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(0, 4) -> a
+  group: [aaaa of null, a of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(0, 5) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(0, 6) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(2, -1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(2, 0) -> ccccc
+  group: [aaaaa of null, bbbbb of null,  of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(2, 1) -> cccc
+  group: [aaaaa of null, bbbbb of null, c of null, cccc of null], other: [other text of null], block: block text
+splitTextElement(2, 4) -> c
+  group: [aaaaa of null, bbbbb of null, cccc of null, c of null], other: [other text of null], block: block text
+splitTextElement(2, 5) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(2, 6) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(-1, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+splitTextElement(3, 1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text.engine::GroupElement/getElementAt()
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// splitTextElement, other kinds of elements
+splitTextElement(0, 0) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [graphic of null], other: [other text of null], block: block text
+splitTextElement(0, 0) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/splitTextElement()
+	at Test/call()
+	at Test/testIndices()
+	at Test()
+  group: [GroupElement[new1 of null] of null], other: [other text of null], block: block text
+// getElementIndex
+getElementIndex(aaaaa) -> 0
+getElementIndex(ccccc) -> 2
+getElementIndex(group) -> -1
+getElementIndex(other text) -> -1
+getElementIndex(null) -> -1
+// setElements, null
+setElements(null) -> undefined
+  group: [], other: [other text of null], block: block text
+// setElements, empty
+setElements(Vector[]) -> undefined
+  group: [], other: [other text of null], block: block text
+// setElements, new
+setElements(Vector[new1]) -> undefined
+  group: [new1 of null], other: [other text of null], block: block text
+passed new1 belongs to null
+// setElements, two new
+setElements(Vector[new1, new2]) -> undefined
+  group: [new1 of null, new2 of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed new2 belongs to null
+// setElements, graphic
+setElements(Vector[graphic]) -> undefined
+  group: [graphic of null], other: [other text of null], block: block text
+passed graphic belongs to null
+// setElements, group
+setElements(Vector[GroupElement[new1 of null]]) -> undefined
+  group: [GroupElement[new1 of null] of null], other: [other text of null], block: block text
+passed GroupElement[new1 of null] belongs to null
+// setElements, [null]
+setElements(Vector[null]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed null belongs to null
+// setElements, new and null
+setElements(Vector[new1, null]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed null belongs to null
+// setElements, same twice
+setElements(Vector[new1, new1]) -> undefined
+  group: [new1 of null, new1 of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed new1 belongs to null
+// setElements, own first
+setElements(Vector[aaaaa]) -> undefined
+  group: [aaaaa of null], other: [other text of null], block: block text
+passed aaaaa belongs to null
+// setElements, own second
+setElements(Vector[bbbbb]) -> undefined
+  group: [bbbbb of null], other: [other text of null], block: block text
+passed bbbbb belongs to null
+// setElements, own last
+setElements(Vector[ccccc]) -> undefined
+  group: [ccccc of null], other: [other text of null], block: block text
+passed ccccc belongs to null
+// setElements, own all reversed
+setElements(Vector[ccccc, bbbbb, aaaaa]) -> undefined
+  group: [ccccc of null, bbbbb of null, aaaaa of null], other: [other text of null], block: block text
+passed ccccc belongs to null
+passed bbbbb belongs to null
+passed aaaaa belongs to null
+// setElements, from another group
+setElements(Vector[other text]) -> undefined
+  group: [other text of null], other: [other text of null], block: block text
+passed other text belongs to null
+// setElements, from a text block
+setElements(Vector[block text]) -> undefined
+  group: [block text of null], other: [other text of null], block: block text
+passed block text belongs to null
+// setElements, from itself
+setElements(Vector[group]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed group belongs to null
+// setElements, custom class
+setElements(Vector[[object CustomElement]]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed [object CustomElement] belongs to null
+// replaceElements, null
+replaceElements(1, 2, null) -> Vector[bbbbb]
+  group: [aaaaa of null, ccccc of null], other: [other text of null], block: block text
+// replaceElements, empty
+replaceElements(1, 2, Vector[]) -> Vector[bbbbb]
+  group: [aaaaa of null, ccccc of null], other: [other text of null], block: block text
+// replaceElements, new
+replaceElements(1, 2, Vector[new1]) -> Vector[bbbbb]
+  group: [aaaaa of null, new1 of null, ccccc of null], other: [other text of null], block: block text
+passed new1 belongs to null
+// replaceElements, two new
+replaceElements(1, 2, Vector[new1, new2]) -> Vector[bbbbb]
+  group: [aaaaa of null, new1 of null, new2 of null, ccccc of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed new2 belongs to null
+// replaceElements, graphic
+replaceElements(1, 2, Vector[graphic]) -> Vector[bbbbb]
+  group: [aaaaa of null, graphic of null, ccccc of null], other: [other text of null], block: block text
+passed graphic belongs to null
+// replaceElements, group
+replaceElements(1, 2, Vector[GroupElement[new1 of null]]) -> Vector[bbbbb]
+  group: [aaaaa of null, GroupElement[new1 of null] of null, ccccc of null], other: [other text of null], block: block text
+passed GroupElement[new1 of null] belongs to null
+// replaceElements, [null]
+replaceElements(1, 2, Vector[null]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed null belongs to null
+// replaceElements, new and null
+replaceElements(1, 2, Vector[new1, null]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed null belongs to null
+// replaceElements, same twice
+replaceElements(1, 2, Vector[new1, new1]) -> Vector[bbbbb]
+  group: [aaaaa of null, new1 of null, new1 of null, ccccc of null], other: [other text of null], block: block text
+passed new1 belongs to null
+passed new1 belongs to null
+// replaceElements, own first
+replaceElements(1, 2, Vector[aaaaa]) -> Vector[bbbbb]
+  group: [aaaaa of null, aaaaa of null, ccccc of null], other: [other text of null], block: block text
+passed aaaaa belongs to null
+// replaceElements, own second
+replaceElements(1, 2, Vector[bbbbb]) -> Vector[bbbbb]
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed bbbbb belongs to null
+// replaceElements, own last
+replaceElements(1, 2, Vector[ccccc]) -> Vector[bbbbb]
+  group: [aaaaa of null, ccccc of null, ccccc of null], other: [other text of null], block: block text
+passed ccccc belongs to null
+// replaceElements, own all reversed
+replaceElements(1, 2, Vector[ccccc, bbbbb, aaaaa]) -> Vector[bbbbb]
+  group: [aaaaa of null, ccccc of null, bbbbb of null, aaaaa of null, ccccc of null], other: [other text of null], block: block text
+passed ccccc belongs to null
+passed bbbbb belongs to null
+passed aaaaa belongs to null
+// replaceElements, from another group
+replaceElements(1, 2, Vector[other text]) -> Vector[bbbbb]
+  group: [aaaaa of null, other text of null, ccccc of null], other: [other text of null], block: block text
+passed other text belongs to null
+// replaceElements, from a text block
+replaceElements(1, 2, Vector[block text]) -> Vector[bbbbb]
+  group: [aaaaa of null, block text of null, ccccc of null], other: [other text of null], block: block text
+passed block text belongs to null
+// replaceElements, from itself
+replaceElements(1, 2, Vector[group]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed group belongs to null
+// replaceElements, custom class
+replaceElements(1, 2, Vector[[object CustomElement]]) -> [class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/replaceElements()
+	at Test/call()
+	at Test/testVectors()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+passed [object CustomElement] belongs to null
+// removed elements
+fixed: false
+aaaaa belongs to null
+bbbbb belongs to null
+replaceElements(0, 0, Vector[aaaaa, bbbbb]) -> Vector[]
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// modifying the vector afterwards
+  group: [new1 of null, new2 of null], other: [other text of null], block: block text
+// constructor, null
+created
+  group: [], other: [other text of null], block: block text
+// constructor, empty
+created
+  group: [], other: [other text of null], block: block text
+// constructor, new
+created
+  group: [new1 of null], other: [other text of null], block: block text
+// constructor, two new
+created
+  group: [new1 of null, new2 of null], other: [other text of null], block: block text
+// constructor, graphic
+created
+  group: [graphic of null], other: [other text of null], block: block text
+// constructor, group
+created
+  group: [GroupElement[new1 of null] of null], other: [other text of null], block: block text
+// constructor, [null]
+[class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at flash.text.engine::GroupElement()
+	at Test/testConstructor()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// constructor, new and null
+[class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at flash.text.engine::GroupElement()
+	at Test/testConstructor()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// constructor, same twice
+created
+  group: [new1 of null, new1 of null], other: [other text of null], block: block text
+// constructor, own first
+created
+  group: [aaaaa of null], other: [other text of null], block: block text
+// constructor, own second
+created
+  group: [bbbbb of null], other: [other text of null], block: block text
+// constructor, own last
+created
+  group: [ccccc of null], other: [other text of null], block: block text
+// constructor, own all reversed
+created
+  group: [ccccc of null, bbbbb of null, aaaaa of null], other: [other text of null], block: block text
+// constructor, from another group
+created
+  group: [other text of null], other: [other text of null], block: block text
+// constructor, from a text block
+created
+  group: [block text of null], other: [other text of null], block: block text
+// constructor, custom class
+[class ArgumentError]
+ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::GroupElement/setElements()
+	at flash.text.engine::GroupElement()
+	at Test/testConstructor()
+	at Test()
+  group: [aaaaa of null, bbbbb of null, ccccc of null], other: [other text of null], block: block text
+// Done
