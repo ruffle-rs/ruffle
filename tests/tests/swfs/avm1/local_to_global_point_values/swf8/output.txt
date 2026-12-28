@@ -1,0 +1,302 @@
+// localToGlobal, numbers
+number 0 as x: x = number 107, y = number 47.5
+number 0 as y: x = number 109, y = number 47
+number 1.23 as x: x = number 109.4, y = number 47.5
+number 1.23 as y: x = number 109, y = number 47.6
+number 0.024 as x: x = number 107, y = number 47.5
+number 0.024 as y: x = number 109, y = number 47
+number 0.025 as x: x = number 107, y = number 47.5
+number 0.025 as y: x = number 109, y = number 47
+number 0.026 as x: x = number 107, y = number 47.5
+number 0.026 as y: x = number 109, y = number 47
+number 0.05 as x: x = number 107.1, y = number 47.5
+number 0.05 as y: x = number 109, y = number 47
+number -0.024 as x: x = number 107, y = number 47.5
+number -0.024 as y: x = number 109, y = number 47
+number -0.026 as x: x = number 107, y = number 47.5
+number -0.026 as y: x = number 109, y = number 47
+number -1.5 as x: x = number 104, y = number 47.5
+number -1.5 as y: x = number 109, y = number 46.25
+number 1000000 as x: x = number 2000107, y = number 47.5
+number 1000000 as y: x = number 109, y = number 500047
+number 53687091 as x: x = number -107374075.4, y = number 47.5
+number 53687091 as y: x = number 109, y = number 26843592.6
+number 107374182.35 as x: x = number -107374075.4, y = number 47.5
+number 107374182.35 as y: x = number 109, y = number 53687138.2
+number 107374182.4 as x: x = number -107374075.4, y = number 47.5
+number 107374182.4 as y: x = number 109, y = number -53687044.2
+number 214748364.8 as x: x = number -107374075.4, y = number 47.5
+number 214748364.8 as y: x = number 109, y = number -53687044.2
+number -107374182.4 as x: x = number -107374075.4, y = number 47.5
+number -107374182.4 as y: x = number 109, y = number -53687044.2
+number -10000000000 as x: x = number -107374075.4, y = number 47.5
+number -10000000000 as y: x = number 109, y = number -53687044.2
+number 9.99999999999999e+299 as x: x = number -107374075.4, y = number 47.5
+number 9.99999999999999e+299 as y: x = number 109, y = number -53687044.2
+number NaN as x: x = number -107374075.4, y = number 47.5
+number NaN as y: x = number 109, y = number -53687044.2
+number Infinity as x: x = number -107374075.4, y = number 47.5
+number Infinity as y: x = number 109, y = number -53687044.2
+number -Infinity as x: x = number -107374075.4, y = number 47.5
+number -Infinity as y: x = number 109, y = number -53687044.2
+// globalToLocal, numbers
+number 0 as x: x = number -53.5, y = number -92
+number 0 as y: x = number -53, y = number -94
+number 1.23 as x: x = number -52.9, y = number -92
+number 1.23 as y: x = number -53, y = number -91.6
+number 0.024 as x: x = number -53.5, y = number -92
+number 0.024 as y: x = number -53, y = number -94
+number 0.025 as x: x = number -53.5, y = number -92
+number 0.025 as y: x = number -53, y = number -94
+number 0.026 as x: x = number -53.5, y = number -92
+number 0.026 as y: x = number -53, y = number -94
+number 0.05 as x: x = number -53.5, y = number -92
+number 0.05 as y: x = number -53, y = number -93.9
+number -0.024 as x: x = number -53.5, y = number -92
+number -0.024 as y: x = number -53, y = number -94
+number -0.026 as x: x = number -53.5, y = number -92
+number -0.026 as y: x = number -53, y = number -94
+number -1.5 as x: x = number -54.25, y = number -92
+number -1.5 as y: x = number -53, y = number -97
+number 1000000 as x: x = number 499946.5, y = number -92
+number 1000000 as y: x = number -53, y = number 1999906
+number 53687091 as x: x = number 26843492.1, y = number -92
+number 53687091 as y: x = number -53, y = number 107374088.4
+number 107374182.35 as x: x = number 53687037.7, y = number -92
+number 107374182.35 as y: x = number -53, y = number 107374088.4
+number 107374182.4 as x: x = number -53687144.7, y = number -92
+number 107374182.4 as y: x = number -53, y = number 107374088.4
+number 214748364.8 as x: x = number -53687144.7, y = number -92
+number 214748364.8 as y: x = number -53, y = number 107374088.4
+number -107374182.4 as x: x = number -53687144.7, y = number -92
+number -107374182.4 as y: x = number -53, y = number 107374088.4
+number -10000000000 as x: x = number -53687144.7, y = number -92
+number -10000000000 as y: x = number -53, y = number 107374088.4
+number 9.99999999999999e+299 as x: x = number -53687144.7, y = number -92
+number 9.99999999999999e+299 as y: x = number -53, y = number 107374088.4
+number NaN as x: x = number -53687144.7, y = number -92
+number NaN as y: x = number -53, y = number 107374088.4
+number Infinity as x: x = number -53687144.7, y = number -92
+number Infinity as y: x = number -53, y = number 107374088.4
+number -Infinity as x: x = number -53687144.7, y = number -92
+number -Infinity as y: x = number -53, y = number 107374088.4
+// localToGlobal, other types
+undefined as x: x = undefined undefined, y = number 1
+undefined as y: x = number 1, y = undefined undefined
+null as x: x = null null, y = number 1
+null as y: x = number 1, y = null null
+true as x: x = boolean true, y = number 1
+true as y: x = number 1, y = boolean true
+"5" as x: x = "5", y = number 1
+"5" as y: x = number 1, y = "5"
+"text" as x: x = "text", y = number 1
+"text" as y: x = number 1, y = "text"
+"" as x: x = "", y = number 1
+"" as y: x = number 1, y = ""
+Number object as x: x = object, y = number 1
+Number object as y: x = number 1, y = object
+object as x: x = object, y = number 1
+object as y: x = number 1, y = object
+object with valueOf as x: x = object, y = number 1
+object with valueOf as y: x = number 1, y = object
+// globalToLocal, other types
+undefined as x: x = undefined undefined, y = number 1
+undefined as y: x = number 1, y = undefined undefined
+null as x: x = null null, y = number 1
+null as y: x = number 1, y = null null
+true as x: x = boolean true, y = number 1
+true as y: x = number 1, y = boolean true
+"5" as x: x = "5", y = number 1
+"5" as y: x = number 1, y = "5"
+"text" as x: x = "text", y = number 1
+"text" as y: x = number 1, y = "text"
+"" as x: x = "", y = number 1
+"" as y: x = number 1, y = ""
+Number object as x: x = object, y = number 1
+Number object as y: x = number 1, y = object
+object as x: x = object, y = number 1
+object as y: x = number 1, y = object
+object with valueOf as x: x = object, y = number 1
+object with valueOf as y: x = number 1, y = object
+// arguments
+localToGlobal() -> undefined undefined
+localToGlobal(undefined) -> undefined undefined
+localToGlobal(null) -> undefined undefined
+localToGlobal(5) -> undefined undefined
+localToGlobal("text") -> undefined undefined
+localToGlobal(point, point) -> undefined undefined
+first: x = number 1, y = number 1
+second: x = number 1, y = number 1
+globalToLocal() -> undefined undefined
+globalToLocal(undefined) -> undefined undefined
+globalToLocal(null) -> undefined undefined
+globalToLocal(5) -> undefined undefined
+globalToLocal("text") -> undefined undefined
+globalToLocal(point, point) -> undefined undefined
+first: x = number 1, y = number 1
+second: x = number 1, y = number 1
+// missing x
+localToGlobal -> undefined undefined
+point: x = undefined undefined, y = number 1
+globalToLocal -> undefined undefined
+point: x = undefined undefined, y = number 1
+// missing y
+localToGlobal -> undefined undefined
+point: x = number 1, y = undefined undefined
+globalToLocal -> undefined undefined
+point: x = number 1, y = undefined undefined
+// no properties
+localToGlobal -> undefined undefined
+point: x = undefined undefined, y = undefined undefined
+globalToLocal -> undefined undefined
+point: x = undefined undefined, y = undefined undefined
+// flash.geom.Point
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// array
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// function
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// Number object
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// movie clip
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// the clip itself
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// both are virtual
+localToGlobal -> undefined undefined
+get x
+get y
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+get x
+get y
+point: x = number 1, y = number 1
+// x is virtual
+localToGlobal -> undefined undefined
+get x
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+get x
+point: x = number 1, y = number 1
+// y is virtual
+localToGlobal -> undefined undefined
+get y
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+get y
+point: x = number 1, y = number 1
+// both are inherited
+localToGlobal -> undefined undefined
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+point: x = number 1, y = number 1
+// x is inherited
+localToGlobal -> undefined undefined
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+point: x = number 1, y = number 1
+// y is inherited
+localToGlobal -> undefined undefined
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+point: x = number 1, y = number 1
+// inherited virtual x
+localToGlobal -> undefined undefined
+get x
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+get x
+point: x = number 1, y = number 1
+// __resolve
+localToGlobal -> undefined undefined
+resolve x
+resolve y
+point: x = number 1, y = number 1
+globalToLocal -> undefined undefined
+resolve x
+resolve y
+point: x = number 1, y = number 1
+// watched
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// x is read-only
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// both are hidden
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// both require a newer SWF version
+localToGlobal -> undefined undefined
+point: x = number 109, y = number 47.5
+globalToLocal -> undefined undefined
+point: x = number -53, y = number -92
+// root
+localToGlobal: x = number 10, y = number 20
+globalToLocal: x = number 10, y = number 20
+// moved root
+localToGlobal: x = number 35, y = number 20
+globalToLocal: x = number -40, y = number 20
+localToGlobal: x = number 93.5, y = number 57
+globalToLocal: x = number -73.5, y = number -54
+// rotation
+localToGlobal: x = number 119.3, y = number 65.65
+globalToLocal: x = number -48.75, y = number 50.25
+// scaleX = 0
+localToGlobal: x = number 107, y = number 57
+globalToLocal: x = number 10, y = number 20
+// scaleX = 0, scaleY = 0
+localToGlobal: x = number 107, y = number 47
+globalToLocal: x = number 10, y = number 20
+// scaleX = 200, scaleY = 0
+localToGlobal: x = number 127, y = number 47
+globalToLocal: x = number 10, y = number 20
+// very small scale
+localToGlobal: x = number 127, y = number 47
+globalToLocal: x = number 10, y = number 20
+// negative scale
+localToGlobal: x = number 127, y = number 27
+globalToLocal: x = number -48.5, y = number 27
+// parent with scaleX = 0
+localToGlobal: x = number 100, y = number 57
+globalToLocal: x = number 10, y = number 20
+// invisible
+localToGlobal: x = number 127, y = number 57
+globalToLocal: x = number -48.5, y = number -54
+// other values of this
+localToGlobal on object -> undefined undefined: x = number 1, y = number 1
+localToGlobal on object with position -> undefined undefined: x = number 1, y = number 1
+localToGlobal on text field -> undefined undefined: x = number 111, y = number 61
+globalToLocal on object -> undefined undefined: x = number 1, y = number 1
+globalToLocal on object with position -> undefined undefined: x = number 1, y = number 1
+globalToLocal on text field -> undefined undefined: x = number -109, y = number -59
+// scrollRect, immediately
+localToGlobal: x = number 127, y = number 57
+globalToLocal: x = number -48.5, y = number -54
+// scrollRect, after rendering
+localToGlobal: x = number 117, y = number 54
+globalToLocal: x = number -43.5, y = number -48
+// Done
