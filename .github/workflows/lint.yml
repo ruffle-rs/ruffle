@@ -35,16 +35,21 @@ jobs:
   panache:
     name: Markdown formatting
     runs-on: ubuntu-24.04
+    env:
+      # Be sure to also update the panache version in CONTRIBUTING.md.
+      VERSION: "v3.20.0"
+      TARGET: "x86_64-unknown-linux-gnu"
+      SHA256: "27169068dcb21e88b850629bb8d4014ad3fc848b2f6bc88cdd098f7d4390b4db"
     steps:
       - uses: actions/checkout@v7
 
-      # panache isn't supported by install-action, so it falls back to
-      # cargo-binstall, which install-action authenticates with the job's token.
-      # Be sure to also update the panache version in CONTRIBUTING.md.
+      # install-action would compile panache from source, as cargo-binstall
+      # rejects its release archive for missing one of the crate's binaries.
       - name: Install panache
-        uses: taiki-e/install-action@v2
-        with:
-          tool: panache@3.20.0
+        run: |
+          curl -fLO https://github.com/jolars/panache/releases/download/$VERSION/panache-$TARGET.tar.gz
+          echo "$SHA256  panache-$TARGET.tar.gz" | sha256sum -c
+          tar xzf panache-$TARGET.tar.gz -C /tmp ./panache
 
       - name: Check Markdown formatting
-        run: panache format --check .
+        run: /tmp/panache format --check .
