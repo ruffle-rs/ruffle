@@ -4,6 +4,7 @@ use super::decoders::{
 use super::{SoundHandle, SoundInstanceHandle, SoundStreamInfo, SoundTransform};
 use crate::backend::audio::{DecodeError, RegisterError};
 use crate::tag_utils::SwfSlice;
+use dasp::sample::FromSample;
 use ruffle_common::buffer::Substream;
 use ruffle_common::duration::FloatDuration;
 use slotmap::SlotMap;
@@ -265,13 +266,9 @@ impl AudioMixer {
     ///
     /// All playing sound instances will be sampled and mixed to fill `output_buffer`.
     /// `output_buffer` is expected to be in 2-channel interleaved format.
-    pub fn mix<'a, T>(&mut self, output_buffer: &mut [T])
+    pub fn mix<T>(&mut self, output_buffer: &mut [T])
     where
-        T: 'a
-            + Default
-            + dasp::Sample<Signed = T>
-            + dasp::sample::ToSample<f32>
-            + dasp::sample::FromSample<i16>,
+        T: FromSample<f32>,
     {
         let mut sound_instances = self
             .sound_instances
@@ -432,18 +429,14 @@ impl AudioMixer {
     /// Callback to the audio thread.
     /// Refill the output buffer by stepping through all active sounds
     /// and mixing in their output.
-    fn mix_audio<'a, T>(
+    fn mix_audio<T>(
         sound_instances: &mut SlotMap<SoundInstanceHandle, SoundInstance>,
         volume: f32,
         num_channels: u8,
         mut output_buffer: &mut [T],
         output_memory: &mut CircBuf,
     ) where
-        T: 'a
-            + Default
-            + dasp::Sample<Signed = T>
-            + dasp::sample::ToSample<f32>
-            + dasp::sample::FromSample<i16>,
+        T: FromSample<f32>,
     {
         use dasp::{
             Sample,
@@ -452,30 +445,31 @@ impl AudioMixer {
         use std::ops::DerefMut;
 
         // Adapt the volume for logarithmic hearing.
-        let volume = ((10_f32.powf(81_f32.log10() * volume) - 1.0) / 80.0).to_sample();
+        let volume = (10_f32.powf(81_f32.log10() * volume) - 1.0) / 80.0;
 
         // For each sample, mix the samples from all active sound instances.
         for buf_frame in output_buffer
             .deref_mut()
             .chunks_exact_mut(num_channels.into())
         {
-            let mut output_frame = Stereo::<T::Signed>::EQUILIBRIUM;
+            let mut output_frame = Stereo::<f32>::EQUILIBRIUM;
             for (_, sound) in sound_instances.iter_mut() {
                 if sound.active && !sound.stream.is_exhausted() {
-                    let sound_frame = sound.stream.next();
-                    let [left_0, left_1] = sound_frame.mul_amp(sound.left_transform);
-                    let [right_0, right_1] = sound_frame.mul_amp(sound.right_transform);
-                    let mut sound_frame: Stereo<T> = [
-                        Sample::add_amp(left_0, left_1).to_sample(),
-                        Sample::add_amp(right_0, right_1).to_sample(),
-                    ];
-                    sound_frame = sound_frame.scale_amp(volume);
+                    let [left, right] = sound.stream.next().map(|s| s.to_sample::<f32>());
+                    let [left_to_left, right_to_left] = sound.left_transform;
+                    let [left_to_right, right_to_right] = sound.right_transform;
 
-                    sound.range.0[0] = sound.range.0[0].min(sound_frame[0].to_sample());
-                    sound.range.0[1] = sound.range.0[1].min(sound_frame[1].to_sample());
+                    let sound_frame = [
+                        left * left_to_left + right * right_to_left,
+                        left * left_to_right + right * right_to_right,
+                    ]
+                    .map(|sample| sample.clamp(-1.0, 1.0) * volume);
 
-                    sound.range.1[0] = sound.range.1[0].max(sound_frame[0].to_sample());
-                    sound.range.1[1] = sound.range.1[1].max(sound_frame[1].to_sample());
+                    sound.range.0[0] = sound.range.0[0].min(sound_frame[0]);
+                    sound.range.0[1] = sound.range.0[1].min(sound_frame[1]);
+
+                    sound.range.1[0] = sound.range.1[0].max(sound_frame[0]);
+                    sound.range.1[1] = sound.range.1[1].max(sound_frame[1]);
 
                     output_frame = output_frame.add_amp(sound_frame);
                 } else {
@@ -483,7 +477,7 @@ impl AudioMixer {
                 }
             }
 
-            output_memory.push([output_frame[0].to_sample(), output_frame[1].to_sample()]);
+            output_memory.push(output_frame);
 
             if output_memory.pos == 0 || output_memory.pos == 1024 {
                 for (_, sound) in sound_instances.iter_mut() {
@@ -492,7 +486,7 @@ impl AudioMixer {
             }
 
             for (buf_sample, output_sample) in buf_frame.iter_mut().zip(output_frame.iter()) {
-                *buf_sample = *output_sample;
+                *buf_sample = output_sample.to_sample();
             }
         }
 
@@ -738,13 +732,9 @@ impl AudioMixerProxy {
     ///
     /// All playing sound instances will be sampled and mixed to fill `output_buffer`.
     /// `output_buffer` is expected to be in 2-channel interleaved format.
-    pub fn mix<'a, T>(&self, output_buffer: &mut [T])
+    pub fn mix<T>(&self, output_buffer: &mut [T])
     where
-        T: 'a
-            + Default
-            + dasp::Sample<Signed = T>
-            + dasp::sample::ToSample<f32>
-            + dasp::sample::FromSample<i16>,
+        T: FromSample<f32>,
     {
         let mut sound_instances = self
             .sound_instances
@@ -1164,4 +1154,49 @@ macro_rules! impl_audio_mixer_backend {
             self.$mixer.get_sample_history()
         }
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mix_i16(samples: &[i16]) -> [i16; 2] {
+        let mut mixer = AudioMixer::new(2, 44100);
+        let settings = swf::SoundInfo {
+            event: swf::SoundEvent::Start,
+            in_sample: None,
+            out_sample: None,
+            num_loops: 1,
+            envelope: None,
+        };
+
+        for sample in samples {
+            let swf_sound = swf::Sound {
+                id: 1,
+                format: swf::SoundFormat {
+                    compression: AudioCompression::Uncompressed,
+                    sample_rate: 44100,
+                    is_stereo: false,
+                    is_16_bit: true,
+                },
+                num_samples: 16,
+                data: &sample.to_le_bytes().repeat(16),
+            };
+            let handle = mixer.register_sound(&swf_sound).unwrap();
+            mixer.start_sound(handle, &settings).unwrap();
+        }
+
+        let mut output = [0; 2];
+        mixer.mix::<i16>(&mut output);
+
+        output
+    }
+
+    #[test]
+    fn mix_i16_saturates_sum_of_sounds() {
+        assert_eq!(mix_i16(&[24576]), [24576; 2]);
+        assert_eq!(mix_i16(&[24576, 24576]), [i16::MAX; 2]);
+        assert_eq!(mix_i16(&[-24576, -24576]), [i16::MIN; 2]);
+        assert_eq!(mix_i16(&[24576, 24576, -24576]), [24576; 2]);
+    }
 }

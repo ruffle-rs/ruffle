@@ -1,5 +1,5 @@
 num_ticks = 200
-known_failure.panic = "attempt to add with overflow"
+known_failure = true
 
 [player_options]
 with_audio = true
