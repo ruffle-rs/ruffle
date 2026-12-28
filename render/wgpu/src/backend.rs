@@ -1086,10 +1086,8 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
         match target {
             PixelBenderTarget::Bitmap(_) => Ok(PixelBenderOutput::Bitmap(sync_handle)),
             PixelBenderTarget::Bytes { width, .. } => {
-                let mut output = None;
-                self.resolve_sync_handle(
-                    sync_handle,
-                    Box::new(|raw_pixels, buffer_width| {
+                let output = sync_handle.capture(
+                    |raw_pixels, buffer_width| {
                         let width = *width as usize;
                         let out_stride = output_channels * size_of::<f32>();
 
@@ -1105,13 +1103,16 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
                                     new_pixels.extend_from_slice(&pixel[0..out_stride]);
                                 }
                             }
-                            output = Some(new_pixels);
+
+                            new_pixels
                         } else {
-                            output = Some(raw_pixels.to_vec());
-                        };
-                    }),
-                )?;
-                Ok(PixelBenderOutput::Bytes(output.unwrap()))
+                            raw_pixels.to_vec()
+                        }
+                    },
+                    &mut self.active_frame,
+                );
+
+                Ok(PixelBenderOutput::Bytes(output))
             }
         }
     }
