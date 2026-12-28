@@ -23,7 +23,7 @@ env:
 jobs:
   create-release:
     name: Create Release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       enabled: ${{ steps.configure.outputs.enabled }}
       date: ${{ steps.current_time_underscores.outputs.formattedTime }}
@@ -124,16 +124,16 @@ jobs:
       matrix:
         include:
           - build_name: linux-x86_64
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             DESKTOP_FEATURES: jpegxr,fontconfig-dlopen
 
           - build_name: linux-i686
-            os: ubuntu-24.04
+            os: ubuntu-26.04
             target: i686-unknown-linux-gnu
             DESKTOP_FEATURES: jpegxr,fontconfig-dlopen
 
           - build_name: linux-aarch64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
             DESKTOP_FEATURES: jpegxr,fontconfig-dlopen
 
           # Mac does two Rust builds to make a universal binary
@@ -394,7 +394,7 @@ jobs:
     name: Build AVM2 stub repository
     needs: create-release
     if: needs.create-release.outputs.enabled == 'true' && needs.create-release.outputs.release_channel == 'nightly'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Clone Ruffle repo
         uses: actions/checkout@v7
@@ -419,7 +419,7 @@ jobs:
     name: Build web
     needs: create-release
     if: needs.create-release.outputs.enabled == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: read
       attestations: write
@@ -689,7 +689,7 @@ jobs:
   publish-aur-package:
     name: Publish AUR package
     needs: [ create-release, build ]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: github.repository == 'ruffle-rs/ruffle' && needs.create-release.outputs.release_channel == 'nightly'
     steps:
       - uses: actions/checkout@v7
