@@ -32,9 +32,7 @@ TEST: Sound.loadSound
 return: undefined
 END
 TEST: XMLSocket.connect
-Navigator::connect_socket
-    Host: localhost; Port: 8000
-return: true
+return: false
 END
 TEST: NetConnection.connect(null)
 return: undefined
