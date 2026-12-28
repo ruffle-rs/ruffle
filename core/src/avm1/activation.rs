@@ -62,7 +62,7 @@ pub struct ActivationIdentifier<'a> {
 }
 
 impl fmt::Display for ActivationIdentifier<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if let Some(parent) = self.parent {
             write!(f, "{parent} / ")?;
         }
@@ -169,7 +169,7 @@ impl<'a> ActivationIdentifier<'a> {
 }
 
 /// Represents a single activation of a given AVM1 function or keyframe.
-pub struct Activation<'a, 'gc: 'a> {
+pub struct Activation<'a, 'gc> {
     /// Represents the SWF version of a given function.
     ///
     /// Certain AVM1 operations change behavior based on the version of the SWF
@@ -925,7 +925,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_constant_pool(
         &mut self,
-        action: ConstantPoolStrings,
+        action: ConstantPoolStrings<'_>,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let encoding = self.encoding();
         let mut didnt_warn = true;
@@ -962,7 +962,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_define_function(
         &mut self,
-        action: DefineFunction2,
+        action: DefineFunction2<'_>,
         parent_data: &SwfSlice,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let swf_version = self.swf_version();
@@ -1287,7 +1287,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(FrameControl::Continue)
     }
 
-    fn action_get_url(&mut self, action: GetUrl) -> Result<FrameControl<'gc>, Error<'gc>> {
+    fn action_get_url(&mut self, action: GetUrl<'_>) -> Result<FrameControl<'gc>, Error<'gc>> {
         let target = action.target.decode(self.encoding());
         let url = action.url.decode(self.encoding());
         // TODO: Use `StageObject::get_level_by_path`.
@@ -1531,7 +1531,10 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(FrameControl::Continue)
     }
 
-    fn action_goto_label(&mut self, action: GotoLabel) -> Result<FrameControl<'gc>, Error<'gc>> {
+    fn action_goto_label(
+        &mut self,
+        action: GotoLabel<'_>,
+    ) -> Result<FrameControl<'gc>, Error<'gc>> {
         if let Some(clip) = self.target_clip() {
             if let Some(clip) = clip.as_movie_clip() {
                 let label = action.label.decode(self.encoding());
@@ -1911,7 +1914,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(FrameControl::Continue)
     }
 
-    fn action_push(&mut self, action: PushValues) -> Result<FrameControl<'gc>, Error<'gc>> {
+    fn action_push(&mut self, action: PushValues<'_>) -> Result<FrameControl<'gc>, Error<'gc>> {
         for value in action {
             use swf::avm1::types::Value as SwfValue;
             let value = match value? {
@@ -2073,7 +2076,10 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         Ok(FrameControl::Continue)
     }
 
-    fn action_set_target(&mut self, action: SetTarget) -> Result<FrameControl<'gc>, Error<'gc>> {
+    fn action_set_target(
+        &mut self,
+        action: SetTarget<'_>,
+    ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let target = action.target.decode(self.encoding());
         self.set_target(&target)
     }
@@ -2338,7 +2344,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_try(
         &mut self,
-        action: &Try,
+        action: &Try<'_>,
         parent_data: &SwfSlice,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let original_stack_size = self.context.avm1.stack_len();
@@ -2464,7 +2470,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_with(
         &mut self,
-        action: With,
+        action: With<'_>,
         parent_data: &SwfSlice,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         let code = parent_data.to_unbounded_subslice(action.actions);
@@ -2489,7 +2495,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
 
     fn action_unknown(
         &mut self,
-        unknown: swf::avm1::types::Unknown,
+        unknown: swf::avm1::types::Unknown<'_>,
     ) -> Result<FrameControl<'gc>, Error<'gc>> {
         avm_error!(self, "Unknown AVM1 opcode: {:?}", unknown);
         Ok(FrameControl::Continue)

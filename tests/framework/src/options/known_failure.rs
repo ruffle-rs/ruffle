@@ -28,7 +28,7 @@ struct KnownFailureVisitor;
 impl<'de> de::Visitor<'de> for KnownFailureVisitor {
     type Value = KnownFailure;
 
-    fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("a boolean, `.ruffle_check = false`, or `.panic = 'message'`")
     }
 

@@ -330,7 +330,7 @@ struct TextShared<'gc> {
 pub struct TextSnapshot<'gc>(Gc<'gc, TextSnapshotData<'gc>>);
 
 impl fmt::Debug for TextSnapshot<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("TextSnapshot")
             .field("ptr", &Gc::as_ptr(self.0))
             .finish()

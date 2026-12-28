@@ -20,7 +20,7 @@ pub fn core_text(language: &LanguageIdentifier, id: &str) -> String {
 pub fn core_text_with_args(
     language: &LanguageIdentifier,
     id: &str,
-    args: &HashMap<Cow<'static, str>, FluentValue>,
+    args: &HashMap<Cow<'static, str>, FluentValue<'_>>,
 ) -> String {
     TEXTS
         .try_lookup_with_args(language, id, args)

@@ -171,7 +171,7 @@ impl DisplacementMapFilter {
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
         staging_belt: &mut StagingBelt,
-        source: &FilterSource,
+        source: &FilterSource<'_>,
         filter: &DisplacementMapFilterArgs,
     ) -> Option<CommandTarget> {
         let sample_count = source.texture.sample_count();

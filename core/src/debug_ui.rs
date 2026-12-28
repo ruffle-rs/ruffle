@@ -64,7 +64,7 @@ impl DebugUi {
     pub(crate) fn show(
         &mut self,
         egui_ctx: &egui::Context,
-        context: &mut UpdateContext,
+        context: &mut UpdateContext<'_>,
         movie_offset: f64,
     ) {
         let mut messages = std::mem::take(&mut self.queued_messages);
@@ -274,7 +274,7 @@ impl Debug for ItemToSave {
 }
 
 fn draw_debug_rect(
-    context: &mut RenderContext,
+    context: &mut RenderContext<'_, '_>,
     color: Color,
     bounds: Rectangle<Twips>,
     thickness: f32,

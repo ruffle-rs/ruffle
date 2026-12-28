@@ -32,13 +32,13 @@ pub trait RenderBackend: Any {
     fn set_viewport_dimensions(&mut self, dimensions: ViewportDimensions);
     fn register_shape(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
     ) -> ShapeHandle;
 
     fn register_shape_with_scale(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         _scale: f32,
     ) -> ShapeHandle {
@@ -117,14 +117,14 @@ pub trait RenderBackend: Any {
     fn run_pixelbender_shader(
         &mut self,
         handle: PixelBenderShaderHandle,
-        arguments: &[PixelBenderShaderArgument],
+        arguments: &[PixelBenderShaderArgument<'_>],
         target: &PixelBenderTarget,
     ) -> Result<PixelBenderOutput, Error>;
 
     fn resolve_sync_handle(
         &mut self,
         handle: Box<dyn SyncHandle>,
-        with_rgba: RgbaBufRead,
+        with_rgba: RgbaBufRead<'_>,
     ) -> Result<(), Error>;
 }
 

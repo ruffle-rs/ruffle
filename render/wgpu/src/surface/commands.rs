@@ -41,7 +41,7 @@ pub fn chunk_blends<'encoder, 'global: 'encoder>(
     quality: StageQuality,
     width: u32,
     height: u32,
-    nearest_layer: LayerRef,
+    nearest_layer: LayerRef<'_>,
     texture_pool: &'encoder mut TexturePool,
 ) -> Vec<Chunk> {
     WgpuCommandHandler::new(
@@ -59,7 +59,7 @@ pub fn chunk_blends<'encoder, 'global: 'encoder>(
     .chunk_blends(commands)
 }
 
-struct WgpuCommandHandler<'encoder, 'global: 'encoder> {
+struct WgpuCommandHandler<'encoder, 'global> {
     descriptors: &'encoder Descriptors,
     quality: StageQuality,
     width: u32,
@@ -158,7 +158,7 @@ impl<'encoder, 'global: 'encoder> WgpuCommandHandler<'encoder, 'global> {
         &mut self,
         transform: &Transform,
         instance: &mut Option<u32>,
-        vertices: DrawVertices,
+        vertices: DrawVertices<'_>,
         command_builder: impl FnOnce(DrawOffsets) -> DrawCommand,
     ) {
         let result = match *instance {

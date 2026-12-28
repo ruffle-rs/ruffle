@@ -32,8 +32,8 @@ impl ExternalInterfaceProvider for JavascriptInterface {
     fn call_method(&self, context: &mut UpdateContext<'_>, name: &str, args: &[Value]) -> Value {
         let old_context = CURRENT_CONTEXT.with(|v| {
             v.replace(Some(unsafe {
-                std::mem::transmute::<&mut UpdateContext, &mut UpdateContext<'static>>(context)
-            } as *mut UpdateContext))
+                std::mem::transmute::<&mut UpdateContext<'_>, &mut UpdateContext<'static>>(context)
+            } as *mut UpdateContext<'_>))
         });
         let args = args
             .iter()

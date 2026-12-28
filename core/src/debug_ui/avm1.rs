@@ -119,7 +119,7 @@ impl Avm1ObjectWindow {
         &mut self,
         ui: &mut Ui,
         activation: &mut Activation<'_, 'gc>,
-        key: AvmString,
+        key: AvmString<'_>,
         value: Result<Value<'gc>, Error<'gc>>,
         messages: &mut Vec<Message>,
     ) -> Option<Value<'gc>> {
@@ -180,7 +180,7 @@ impl Avm1ObjectWindow {
         None
     }
 
-    fn num_edit_ui(&mut self, ui: &mut Ui, key: AvmString, num: f64) -> Option<f64> {
+    fn num_edit_ui(&mut self, ui: &mut Ui, key: AvmString<'_>, num: f64) -> Option<f64> {
         let mut new_val = None;
         if self
             .edited_key
@@ -226,7 +226,12 @@ impl Avm1ObjectWindow {
         new_val
     }
 
-    fn string_edit_ui(&mut self, ui: &mut Ui, key: AvmString, string: AvmString) -> Option<String> {
+    fn string_edit_ui(
+        &mut self,
+        ui: &mut Ui,
+        key: AvmString<'_>,
+        string: AvmString<'_>,
+    ) -> Option<String> {
         let mut new_val = None;
         ui.horizontal(|ui| {
             if self
@@ -320,7 +325,7 @@ fn show_value_type_combo_box<'gc>(
     new
 }
 
-fn value_label(value: &Value) -> &'static str {
+fn value_label(value: &Value<'_>) -> &'static str {
     match value {
         Value::Undefined => "Undefined",
         Value::Null => "Null",
@@ -354,7 +359,7 @@ impl UiExt for egui::Ui {
     }
 }
 
-fn object_name(object: Object) -> String {
+fn object_name(object: Object<'_>) -> String {
     // TODO: Find a way to give more meaningful names here.
     // Matching __proto__ to a constant and taking the constants name works, but is super expensive
     if object.as_function().is_some() {

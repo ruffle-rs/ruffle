@@ -152,7 +152,7 @@ impl BlurFilter {
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
         staging_belt: &mut StagingBelt,
-        source: &FilterSource,
+        source: &FilterSource<'_>,
         filter: &BlurFilterArgs,
     ) -> Option<CommandTarget> {
         let sample_count = source.texture.sample_count();
@@ -298,7 +298,7 @@ impl BlurFilter {
         pipeline: &RenderPipeline,
         destination: &CommandTarget,
         source: &TextureView,
-        vertices: BufferSlice,
+        vertices: BufferSlice<'_>,
     ) {
         let filter_group = descriptors
             .device

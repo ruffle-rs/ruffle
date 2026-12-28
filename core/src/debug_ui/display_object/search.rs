@@ -41,7 +41,7 @@ impl DisplayObjectSearchWindow {
     pub fn show(
         &mut self,
         egui_ctx: &egui::Context,
-        context: &mut UpdateContext,
+        context: &mut UpdateContext<'_>,
         messages: &mut Vec<Message>,
         movie_offset: f64,
     ) -> bool {
@@ -80,7 +80,7 @@ impl DisplayObjectSearchWindow {
     fn generate_results(
         &mut self,
         egui_ctx: &egui::Context,
-        context: &mut UpdateContext,
+        context: &mut UpdateContext<'_>,
         movie_offset: f64,
     ) {
         self.results.clear();
@@ -107,7 +107,7 @@ impl DisplayObjectSearchWindow {
         }
     }
 
-    fn object_matches(&self, object: DisplayObject, cursor: Point<Twips>) -> bool {
+    fn object_matches(&self, object: DisplayObject<'_>, cursor: Point<Twips>) -> bool {
         if self.only_mouse_enabled && !object.as_interactive().is_some_and(|i| i.mouse_enabled()) {
             return false;
         }
@@ -159,7 +159,7 @@ impl DisplayObjectSearchWindow {
 
 fn show_object_tree(
     ui: &mut Ui,
-    context: &mut UpdateContext,
+    context: &mut UpdateContext<'_>,
     tree: &DisplayObjectTree,
     messages: &mut Vec<Message>,
     hovered_debug_rect: &mut Option<DisplayObjectHandle>,
@@ -189,7 +189,7 @@ fn show_object_tree(
 
 fn show_item(
     ui: &mut Ui,
-    context: &mut UpdateContext,
+    context: &mut UpdateContext<'_>,
     tree: &DisplayObjectTree,
     messages: &mut Vec<Message>,
     hovered_debug_rect: &mut Option<DisplayObjectHandle>,

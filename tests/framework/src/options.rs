@@ -218,7 +218,7 @@ impl TestOptions {
 
         // Manually pull out shared options.
         let shared = Arc::new({
-            let shared: DeTable = TestSharedOptions::FIELD_NAMES
+            let shared: DeTable<'_> = TestSharedOptions::FIELD_NAMES
                 .iter()
                 .filter_map(|name| raw.get_mut().remove_entry(*name))
                 .collect();

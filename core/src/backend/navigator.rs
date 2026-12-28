@@ -89,7 +89,7 @@ impl NavigationMethod {
 }
 
 impl fmt::Display for NavigationMethod {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let method = match self {
             Self::Get => "GET",
             Self::Post => "POST",

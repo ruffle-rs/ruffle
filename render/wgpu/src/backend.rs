@@ -285,7 +285,7 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
 
     fn register_shape_internal(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         scale: f32,
     ) -> Mesh {
@@ -356,7 +356,7 @@ impl<T: RenderTarget> WgpuRenderBackend<T> {
         }
     }
 
-    fn clamp_bitmap(&self, bitmap: &mut Bitmap) -> bool {
+    fn clamp_bitmap(&self, bitmap: &mut Bitmap<'_>) -> bool {
         let max_size = self.descriptors.limits.max_texture_dimension_2d;
         if bitmap.width() > max_size || bitmap.height() > max_size {
             let image =
@@ -526,7 +526,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
     #[instrument(level = "debug", skip_all)]
     fn register_shape(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
     ) -> ShapeHandle {
         let mesh = self.register_shape_internal(shape, bitmap_source, 1.0);
@@ -536,7 +536,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
     #[instrument(level = "debug", skip_all)]
     fn register_shape_with_scale(
         &mut self,
-        shape: DistilledShape,
+        shape: DistilledShape<'_>,
         bitmap_source: &dyn BitmapSource,
         scale: f32,
     ) -> ShapeHandle {
@@ -962,7 +962,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
     fn run_pixelbender_shader(
         &mut self,
         shader: PixelBenderShaderHandle,
-        arguments: &[PixelBenderShaderArgument],
+        arguments: &[PixelBenderShaderArgument<'_>],
         target: &PixelBenderTarget,
     ) -> Result<PixelBenderOutput, BitmapError> {
         let output_channels = shader
@@ -1167,7 +1167,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
     fn resolve_sync_handle(
         &mut self,
         handle: Box<dyn SyncHandle>,
-        with_rgba: RgbaBufRead,
+        with_rgba: RgbaBufRead<'_>,
     ) -> Result<(), ruffle_render::error::Error> {
         let handle = Box::<dyn Any>::downcast::<QueueSyncHandle>(handle).unwrap();
         handle.capture(with_rgba, &mut self.active_frame);

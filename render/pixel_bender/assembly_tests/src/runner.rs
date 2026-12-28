@@ -85,7 +85,7 @@ fn main() {
     runner.run().exit()
 }
 
-fn load_test(params: TestLoaderParams) -> Trial {
+fn load_test(params: TestLoaderParams<'_>) -> Trial {
     let test_dir = params.test_dir.clone();
     let test_dir_real = params.test_dir_real.into_owned();
     let name = params.test_name;

@@ -970,7 +970,7 @@ impl IBitmapDrawable<'_> {
 
 #[instrument(level = "debug", skip_all)]
 fn copy_pixels_to_bitmapdata(
-    write: &mut BitmapRawData,
+    write: &mut BitmapRawData<'_>,
     buffer: &[u8],
     buffer_width: u32,
     area: PixelRegion,

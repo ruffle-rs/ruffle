@@ -1025,7 +1025,7 @@ mod test {
 
     #[test]
     fn to_primitive_num() {
-        with_avm(6, |activation, _this| -> Result<(), Error> {
+        with_avm(6, |activation, _this| -> Result<(), Error<'_>> {
             let true_value = Value::Bool(true);
             let undefined = Value::Undefined;
             let false_value = Value::Bool(false);
@@ -1070,7 +1070,7 @@ mod test {
 
     #[test]
     fn to_number_swf7() {
-        with_avm(7, |activation, _this| -> Result<(), Error> {
+        with_avm(7, |activation, _this| -> Result<(), Error<'_>> {
             let t = Value::Bool(true);
             let u = Value::Undefined;
             let f = Value::Bool(false);
@@ -1091,7 +1091,7 @@ mod test {
 
     #[test]
     fn to_number_swf6() {
-        with_avm(6, |activation, _this| -> Result<(), Error> {
+        with_avm(6, |activation, _this| -> Result<(), Error<'_>> {
             let t = Value::Bool(true);
             let u = Value::Undefined;
             let f = Value::Bool(false);
@@ -1112,7 +1112,7 @@ mod test {
 
     #[test]
     fn abstract_lt_num() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let a = Value::Number(1.0);
             let b = Value::Number(2.0);
 
@@ -1139,7 +1139,7 @@ mod test {
 
     #[test]
     fn abstract_gt_num() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let a = Value::Number(1.0);
             let b = Value::Number(2.0);
 
@@ -1166,7 +1166,7 @@ mod test {
 
     #[test]
     fn abstract_lt_str() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let a = Value::String(AvmString::new_utf8(activation.gc(), "a"));
             let b = Value::String(AvmString::new_utf8(activation.gc(), "b"));
 
@@ -1178,7 +1178,7 @@ mod test {
 
     #[test]
     fn abstract_gt_str() {
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let a = Value::String(AvmString::new_utf8(activation.gc(), "a"));
             let b = Value::String(AvmString::new_utf8(activation.gc(), "b"));
 
@@ -1192,7 +1192,7 @@ mod test {
     fn f64_to_string() {
         use super::f64_to_string as f64_to_avm_string;
 
-        with_avm(8, |activation, _this| -> Result<(), Error> {
+        with_avm(8, |activation, _this| -> Result<(), Error<'_>> {
             let mut f64_to_string = |value: f64| f64_to_avm_string(activation, value).to_string();
 
             assert_eq!(f64_to_string(0.0), "0");
