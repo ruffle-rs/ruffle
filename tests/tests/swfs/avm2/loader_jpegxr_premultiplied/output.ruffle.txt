@@ -1,2 +1,0 @@
-// premultiplied in the codestream: false
-RustError("Error in Loader.loadBytes: InvalidBitmap(InvalidJpegXr(JxrError { kind: InvalidSyntax, operation: \"parse compressed input\", byte_offset: None }))")

@@ -83,7 +83,7 @@ image = { version = "0.25.10", default-features = false }
 indexmap = "2.13.0"
 indicatif = "0.18"
 js-sys = "0.3.97"
-jxr = "0.5.3"
+jxr = "0.6.1"
 libtest-mimic = "0.8.2"
 log = "0.4"
 lzma-rs = "0.3.0"
