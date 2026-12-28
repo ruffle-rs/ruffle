@@ -1,0 +1,1142 @@
+// decodeURI, a single byte
+%00 -> "{0}"
+%01 -> "{1}"
+%02 -> "{2}"
+%03 -> "{3}"
+%04 -> "{4}"
+%05 -> "{5}"
+%06 -> "{6}"
+%07 -> "{7}"
+%08 -> "{8}"
+%09 -> "{9}"
+%0A -> "{a}"
+%0B -> "{b}"
+%0C -> "{c}"
+%0D -> "{d}"
+%0E -> "{e}"
+%0F -> "{f}"
+%10 -> "{10}"
+%11 -> "{11}"
+%12 -> "{12}"
+%13 -> "{13}"
+%14 -> "{14}"
+%15 -> "{15}"
+%16 -> "{16}"
+%17 -> "{17}"
+%18 -> "{18}"
+%19 -> "{19}"
+%1A -> "{1a}"
+%1B -> "{1b}"
+%1C -> "{1c}"
+%1D -> "{1d}"
+%1E -> "{1e}"
+%1F -> "{1f}"
+%20 -> " "
+%21 -> "!"
+%22 -> """
+%23 -> "%23"
+%24 -> "%24"
+%25 -> "%"
+%26 -> "%26"
+%27 -> "'"
+%28 -> "("
+%29 -> ")"
+%2A -> "*"
+%2B -> "%2B"
+%2C -> "%2C"
+%2D -> "-"
+%2E -> "."
+%2F -> "%2F"
+%30 -> "0"
+%31 -> "1"
+%32 -> "2"
+%33 -> "3"
+%34 -> "4"
+%35 -> "5"
+%36 -> "6"
+%37 -> "7"
+%38 -> "8"
+%39 -> "9"
+%3A -> "%3A"
+%3B -> "%3B"
+%3C -> "<"
+%3D -> "%3D"
+%3E -> ">"
+%3F -> "%3F"
+%40 -> "%40"
+%41 -> "A"
+%42 -> "B"
+%43 -> "C"
+%44 -> "D"
+%45 -> "E"
+%46 -> "F"
+%47 -> "G"
+%48 -> "H"
+%49 -> "I"
+%4A -> "J"
+%4B -> "K"
+%4C -> "L"
+%4D -> "M"
+%4E -> "N"
+%4F -> "O"
+%50 -> "P"
+%51 -> "Q"
+%52 -> "R"
+%53 -> "S"
+%54 -> "T"
+%55 -> "U"
+%56 -> "V"
+%57 -> "W"
+%58 -> "X"
+%59 -> "Y"
+%5A -> "Z"
+%5B -> "["
+%5C -> "\"
+%5D -> "]"
+%5E -> "^"
+%5F -> "_"
+%60 -> "`"
+%61 -> "a"
+%62 -> "b"
+%63 -> "c"
+%64 -> "d"
+%65 -> "e"
+%66 -> "f"
+%67 -> "g"
+%68 -> "h"
+%69 -> "i"
+%6A -> "j"
+%6B -> "k"
+%6C -> "l"
+%6D -> "m"
+%6E -> "n"
+%6F -> "o"
+%70 -> "p"
+%71 -> "q"
+%72 -> "r"
+%73 -> "s"
+%74 -> "t"
+%75 -> "u"
+%76 -> "v"
+%77 -> "w"
+%78 -> "x"
+%79 -> "y"
+%7A -> "z"
+%7B -> "{"
+%7C -> "|"
+%7D -> "}"
+%7E -> "~"
+%7F -> "{7f}"
+%80 -> [class URIError] #1052
+%81 -> [class URIError] #1052
+%82 -> [class URIError] #1052
+%83 -> [class URIError] #1052
+%84 -> [class URIError] #1052
+%85 -> [class URIError] #1052
+%86 -> [class URIError] #1052
+%87 -> [class URIError] #1052
+%88 -> [class URIError] #1052
+%89 -> [class URIError] #1052
+%8A -> [class URIError] #1052
+%8B -> [class URIError] #1052
+%8C -> [class URIError] #1052
+%8D -> [class URIError] #1052
+%8E -> [class URIError] #1052
+%8F -> [class URIError] #1052
+%90 -> [class URIError] #1052
+%91 -> [class URIError] #1052
+%92 -> [class URIError] #1052
+%93 -> [class URIError] #1052
+%94 -> [class URIError] #1052
+%95 -> [class URIError] #1052
+%96 -> [class URIError] #1052
+%97 -> [class URIError] #1052
+%98 -> [class URIError] #1052
+%99 -> [class URIError] #1052
+%9A -> [class URIError] #1052
+%9B -> [class URIError] #1052
+%9C -> [class URIError] #1052
+%9D -> [class URIError] #1052
+%9E -> [class URIError] #1052
+%9F -> [class URIError] #1052
+%A0 -> [class URIError] #1052
+%A1 -> [class URIError] #1052
+%A2 -> [class URIError] #1052
+%A3 -> [class URIError] #1052
+%A4 -> [class URIError] #1052
+%A5 -> [class URIError] #1052
+%A6 -> [class URIError] #1052
+%A7 -> [class URIError] #1052
+%A8 -> [class URIError] #1052
+%A9 -> [class URIError] #1052
+%AA -> [class URIError] #1052
+%AB -> [class URIError] #1052
+%AC -> [class URIError] #1052
+%AD -> [class URIError] #1052
+%AE -> [class URIError] #1052
+%AF -> [class URIError] #1052
+%B0 -> [class URIError] #1052
+%B1 -> [class URIError] #1052
+%B2 -> [class URIError] #1052
+%B3 -> [class URIError] #1052
+%B4 -> [class URIError] #1052
+%B5 -> [class URIError] #1052
+%B6 -> [class URIError] #1052
+%B7 -> [class URIError] #1052
+%B8 -> [class URIError] #1052
+%B9 -> [class URIError] #1052
+%BA -> [class URIError] #1052
+%BB -> [class URIError] #1052
+%BC -> [class URIError] #1052
+%BD -> [class URIError] #1052
+%BE -> [class URIError] #1052
+%BF -> [class URIError] #1052
+%C0 -> [class URIError] #1052
+%C1 -> [class URIError] #1052
+%C2 -> [class URIError] #1052
+%C3 -> [class URIError] #1052
+%C4 -> [class URIError] #1052
+%C5 -> [class URIError] #1052
+%C6 -> [class URIError] #1052
+%C7 -> [class URIError] #1052
+%C8 -> [class URIError] #1052
+%C9 -> [class URIError] #1052
+%CA -> [class URIError] #1052
+%CB -> [class URIError] #1052
+%CC -> [class URIError] #1052
+%CD -> [class URIError] #1052
+%CE -> [class URIError] #1052
+%CF -> [class URIError] #1052
+%D0 -> [class URIError] #1052
+%D1 -> [class URIError] #1052
+%D2 -> [class URIError] #1052
+%D3 -> [class URIError] #1052
+%D4 -> [class URIError] #1052
+%D5 -> [class URIError] #1052
+%D6 -> [class URIError] #1052
+%D7 -> [class URIError] #1052
+%D8 -> [class URIError] #1052
+%D9 -> [class URIError] #1052
+%DA -> [class URIError] #1052
+%DB -> [class URIError] #1052
+%DC -> [class URIError] #1052
+%DD -> [class URIError] #1052
+%DE -> [class URIError] #1052
+%DF -> [class URIError] #1052
+%E0 -> [class URIError] #1052
+%E1 -> [class URIError] #1052
+%E2 -> [class URIError] #1052
+%E3 -> [class URIError] #1052
+%E4 -> [class URIError] #1052
+%E5 -> [class URIError] #1052
+%E6 -> [class URIError] #1052
+%E7 -> [class URIError] #1052
+%E8 -> [class URIError] #1052
+%E9 -> [class URIError] #1052
+%EA -> [class URIError] #1052
+%EB -> [class URIError] #1052
+%EC -> [class URIError] #1052
+%ED -> [class URIError] #1052
+%EE -> [class URIError] #1052
+%EF -> [class URIError] #1052
+%F0 -> [class URIError] #1052
+%F1 -> [class URIError] #1052
+%F2 -> [class URIError] #1052
+%F3 -> [class URIError] #1052
+%F4 -> [class URIError] #1052
+%F5 -> [class URIError] #1052
+%F6 -> [class URIError] #1052
+%F7 -> [class URIError] #1052
+%F8 -> [class URIError] #1052
+%F9 -> [class URIError] #1052
+%FA -> [class URIError] #1052
+%FB -> [class URIError] #1052
+%FC -> [class URIError] #1052
+%FD -> [class URIError] #1052
+%FE -> [class URIError] #1052
+%FF -> [class URIError] #1052
+// decodeURI, truncated and malformed escapes
+"%" -> [class URIError] #1052
+"%4" -> [class URIError] #1052
+"%%" -> [class URIError] #1052
+"%41%" -> [class URIError] #1052
+"a%" -> [class URIError] #1052
+"%4%41" -> [class URIError] #1052
+"%G1" -> [class URIError] #1052
+"%1G" -> [class URIError] #1052
+"% 41" -> [class URIError] #1052
+"%+41" -> [class URIError] #1052
+"%-1" -> [class URIError] #1052
+"%0x41" -> [class URIError] #1052
+"%4a" -> "J"
+"%4A" -> "J"
+"%6a%6A" -> "jj"
+"%2f" -> "%2f"
+"%2F" -> "%2F"
+"%3a%3A" -> "%3a%3A"
+"%u0041" -> [class URIError] #1052
+"%2541" -> "%41"
+"%{661}{661}" -> [class URIError] #1052
+"%C3" -> [class URIError] #1052
+"%C3%" -> [class URIError] #1052
+"%C3%A" -> [class URIError] #1052
+"%C3a" -> [class URIError] #1052
+"%C3%G9" -> [class URIError] #1052
+"%C3{a9}" -> [class URIError] #1052
+"%c3%a9" -> "{e9}"
+"%C3%A9" -> "{e9}"
+"%C3%A9%" -> [class URIError] #1052
+"%E2%82" -> [class URIError] #1052
+"%E2%82%" -> [class URIError] #1052
+"%E2%82a" -> [class URIError] #1052
+"%E2a%82%AC" -> [class URIError] #1052
+"%E2%82%AC" -> "{20ac}"
+"%F0%9F%98" -> [class URIError] #1052
+"%F0%9F%98%AD" -> [class URIError] #1052
+"{e9}" -> "{e9}"
+"{20ac}%41" -> "{20ac}A"
+"{d83d}{de2d}" -> "{d83d}{de2d}"
+"{d83d}" -> "{d83d}"
+"{de2d}" -> "{de2d}"
+"{d83d}%41" -> "{d83d}A"
+"a{de2d}" -> "a{de2d}"
+"{de2d}{d83d}" -> "{de2d}{d83d}"
+// decodeURI, errors
+% -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+%GG -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+%C3%41 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+%F8%80%80%80%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+%C0%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/testErrors()
+	at Test()
+// decodeURIComponent, a single byte
+%00 -> "{0}"
+%01 -> "{1}"
+%02 -> "{2}"
+%03 -> "{3}"
+%04 -> "{4}"
+%05 -> "{5}"
+%06 -> "{6}"
+%07 -> "{7}"
+%08 -> "{8}"
+%09 -> "{9}"
+%0A -> "{a}"
+%0B -> "{b}"
+%0C -> "{c}"
+%0D -> "{d}"
+%0E -> "{e}"
+%0F -> "{f}"
+%10 -> "{10}"
+%11 -> "{11}"
+%12 -> "{12}"
+%13 -> "{13}"
+%14 -> "{14}"
+%15 -> "{15}"
+%16 -> "{16}"
+%17 -> "{17}"
+%18 -> "{18}"
+%19 -> "{19}"
+%1A -> "{1a}"
+%1B -> "{1b}"
+%1C -> "{1c}"
+%1D -> "{1d}"
+%1E -> "{1e}"
+%1F -> "{1f}"
+%20 -> " "
+%21 -> "!"
+%22 -> """
+%23 -> "#"
+%24 -> "$"
+%25 -> "%"
+%26 -> "&"
+%27 -> "'"
+%28 -> "("
+%29 -> ")"
+%2A -> "*"
+%2B -> "+"
+%2C -> ","
+%2D -> "-"
+%2E -> "."
+%2F -> "/"
+%30 -> "0"
+%31 -> "1"
+%32 -> "2"
+%33 -> "3"
+%34 -> "4"
+%35 -> "5"
+%36 -> "6"
+%37 -> "7"
+%38 -> "8"
+%39 -> "9"
+%3A -> ":"
+%3B -> ";"
+%3C -> "<"
+%3D -> "="
+%3E -> ">"
+%3F -> "?"
+%40 -> "@"
+%41 -> "A"
+%42 -> "B"
+%43 -> "C"
+%44 -> "D"
+%45 -> "E"
+%46 -> "F"
+%47 -> "G"
+%48 -> "H"
+%49 -> "I"
+%4A -> "J"
+%4B -> "K"
+%4C -> "L"
+%4D -> "M"
+%4E -> "N"
+%4F -> "O"
+%50 -> "P"
+%51 -> "Q"
+%52 -> "R"
+%53 -> "S"
+%54 -> "T"
+%55 -> "U"
+%56 -> "V"
+%57 -> "W"
+%58 -> "X"
+%59 -> "Y"
+%5A -> "Z"
+%5B -> "["
+%5C -> "\"
+%5D -> "]"
+%5E -> "^"
+%5F -> "_"
+%60 -> "`"
+%61 -> "a"
+%62 -> "b"
+%63 -> "c"
+%64 -> "d"
+%65 -> "e"
+%66 -> "f"
+%67 -> "g"
+%68 -> "h"
+%69 -> "i"
+%6A -> "j"
+%6B -> "k"
+%6C -> "l"
+%6D -> "m"
+%6E -> "n"
+%6F -> "o"
+%70 -> "p"
+%71 -> "q"
+%72 -> "r"
+%73 -> "s"
+%74 -> "t"
+%75 -> "u"
+%76 -> "v"
+%77 -> "w"
+%78 -> "x"
+%79 -> "y"
+%7A -> "z"
+%7B -> "{"
+%7C -> "|"
+%7D -> "}"
+%7E -> "~"
+%7F -> "{7f}"
+%80 -> [class URIError] #1052
+%81 -> [class URIError] #1052
+%82 -> [class URIError] #1052
+%83 -> [class URIError] #1052
+%84 -> [class URIError] #1052
+%85 -> [class URIError] #1052
+%86 -> [class URIError] #1052
+%87 -> [class URIError] #1052
+%88 -> [class URIError] #1052
+%89 -> [class URIError] #1052
+%8A -> [class URIError] #1052
+%8B -> [class URIError] #1052
+%8C -> [class URIError] #1052
+%8D -> [class URIError] #1052
+%8E -> [class URIError] #1052
+%8F -> [class URIError] #1052
+%90 -> [class URIError] #1052
+%91 -> [class URIError] #1052
+%92 -> [class URIError] #1052
+%93 -> [class URIError] #1052
+%94 -> [class URIError] #1052
+%95 -> [class URIError] #1052
+%96 -> [class URIError] #1052
+%97 -> [class URIError] #1052
+%98 -> [class URIError] #1052
+%99 -> [class URIError] #1052
+%9A -> [class URIError] #1052
+%9B -> [class URIError] #1052
+%9C -> [class URIError] #1052
+%9D -> [class URIError] #1052
+%9E -> [class URIError] #1052
+%9F -> [class URIError] #1052
+%A0 -> [class URIError] #1052
+%A1 -> [class URIError] #1052
+%A2 -> [class URIError] #1052
+%A3 -> [class URIError] #1052
+%A4 -> [class URIError] #1052
+%A5 -> [class URIError] #1052
+%A6 -> [class URIError] #1052
+%A7 -> [class URIError] #1052
+%A8 -> [class URIError] #1052
+%A9 -> [class URIError] #1052
+%AA -> [class URIError] #1052
+%AB -> [class URIError] #1052
+%AC -> [class URIError] #1052
+%AD -> [class URIError] #1052
+%AE -> [class URIError] #1052
+%AF -> [class URIError] #1052
+%B0 -> [class URIError] #1052
+%B1 -> [class URIError] #1052
+%B2 -> [class URIError] #1052
+%B3 -> [class URIError] #1052
+%B4 -> [class URIError] #1052
+%B5 -> [class URIError] #1052
+%B6 -> [class URIError] #1052
+%B7 -> [class URIError] #1052
+%B8 -> [class URIError] #1052
+%B9 -> [class URIError] #1052
+%BA -> [class URIError] #1052
+%BB -> [class URIError] #1052
+%BC -> [class URIError] #1052
+%BD -> [class URIError] #1052
+%BE -> [class URIError] #1052
+%BF -> [class URIError] #1052
+%C0 -> [class URIError] #1052
+%C1 -> [class URIError] #1052
+%C2 -> [class URIError] #1052
+%C3 -> [class URIError] #1052
+%C4 -> [class URIError] #1052
+%C5 -> [class URIError] #1052
+%C6 -> [class URIError] #1052
+%C7 -> [class URIError] #1052
+%C8 -> [class URIError] #1052
+%C9 -> [class URIError] #1052
+%CA -> [class URIError] #1052
+%CB -> [class URIError] #1052
+%CC -> [class URIError] #1052
+%CD -> [class URIError] #1052
+%CE -> [class URIError] #1052
+%CF -> [class URIError] #1052
+%D0 -> [class URIError] #1052
+%D1 -> [class URIError] #1052
+%D2 -> [class URIError] #1052
+%D3 -> [class URIError] #1052
+%D4 -> [class URIError] #1052
+%D5 -> [class URIError] #1052
+%D6 -> [class URIError] #1052
+%D7 -> [class URIError] #1052
+%D8 -> [class URIError] #1052
+%D9 -> [class URIError] #1052
+%DA -> [class URIError] #1052
+%DB -> [class URIError] #1052
+%DC -> [class URIError] #1052
+%DD -> [class URIError] #1052
+%DE -> [class URIError] #1052
+%DF -> [class URIError] #1052
+%E0 -> [class URIError] #1052
+%E1 -> [class URIError] #1052
+%E2 -> [class URIError] #1052
+%E3 -> [class URIError] #1052
+%E4 -> [class URIError] #1052
+%E5 -> [class URIError] #1052
+%E6 -> [class URIError] #1052
+%E7 -> [class URIError] #1052
+%E8 -> [class URIError] #1052
+%E9 -> [class URIError] #1052
+%EA -> [class URIError] #1052
+%EB -> [class URIError] #1052
+%EC -> [class URIError] #1052
+%ED -> [class URIError] #1052
+%EE -> [class URIError] #1052
+%EF -> [class URIError] #1052
+%F0 -> [class URIError] #1052
+%F1 -> [class URIError] #1052
+%F2 -> [class URIError] #1052
+%F3 -> [class URIError] #1052
+%F4 -> [class URIError] #1052
+%F5 -> [class URIError] #1052
+%F6 -> [class URIError] #1052
+%F7 -> [class URIError] #1052
+%F8 -> [class URIError] #1052
+%F9 -> [class URIError] #1052
+%FA -> [class URIError] #1052
+%FB -> [class URIError] #1052
+%FC -> [class URIError] #1052
+%FD -> [class URIError] #1052
+%FE -> [class URIError] #1052
+%FF -> [class URIError] #1052
+// decodeURIComponent, truncated and malformed escapes
+"%" -> [class URIError] #1052
+"%4" -> [class URIError] #1052
+"%%" -> [class URIError] #1052
+"%41%" -> [class URIError] #1052
+"a%" -> [class URIError] #1052
+"%4%41" -> [class URIError] #1052
+"%G1" -> [class URIError] #1052
+"%1G" -> [class URIError] #1052
+"% 41" -> [class URIError] #1052
+"%+41" -> [class URIError] #1052
+"%-1" -> [class URIError] #1052
+"%0x41" -> [class URIError] #1052
+"%4a" -> "J"
+"%4A" -> "J"
+"%6a%6A" -> "jj"
+"%2f" -> "/"
+"%2F" -> "/"
+"%3a%3A" -> "::"
+"%u0041" -> [class URIError] #1052
+"%2541" -> "%41"
+"%{661}{661}" -> [class URIError] #1052
+"%C3" -> [class URIError] #1052
+"%C3%" -> [class URIError] #1052
+"%C3%A" -> [class URIError] #1052
+"%C3a" -> [class URIError] #1052
+"%C3%G9" -> [class URIError] #1052
+"%C3{a9}" -> [class URIError] #1052
+"%c3%a9" -> "{e9}"
+"%C3%A9" -> "{e9}"
+"%C3%A9%" -> [class URIError] #1052
+"%E2%82" -> [class URIError] #1052
+"%E2%82%" -> [class URIError] #1052
+"%E2%82a" -> [class URIError] #1052
+"%E2a%82%AC" -> [class URIError] #1052
+"%E2%82%AC" -> "{20ac}"
+"%F0%9F%98" -> [class URIError] #1052
+"%F0%9F%98%AD" -> [class URIError] #1052
+"{e9}" -> "{e9}"
+"{20ac}%41" -> "{20ac}A"
+"{d83d}{de2d}" -> "{d83d}{de2d}"
+"{d83d}" -> "{d83d}"
+"{de2d}" -> "{de2d}"
+"{d83d}%41" -> "{d83d}A"
+"a{de2d}" -> "a{de2d}"
+"{de2d}{d83d}" -> "{de2d}{d83d}"
+// decodeURIComponent, errors
+% -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+%GG -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+%C3%41 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+%F8%80%80%80%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+%C0%80 -> [class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURIComponent function.
+	at global/decodeURIComponent()
+	at Test/testErrors()
+	at Test()
+// decodeURI, first byte
+%80%80 to %C1%80 -> [class URIError] #1052
+%C2%80 -> "{80}"
+%C3%80 -> "{c0}"
+%C4%80 -> "{100}"
+%C5%80 -> "{140}"
+%C6%80 -> "{180}"
+%C7%80 -> "{1c0}"
+%C8%80 -> "{200}"
+%C9%80 -> "{240}"
+%CA%80 -> "{280}"
+%CB%80 -> "{2c0}"
+%CC%80 -> "{300}"
+%CD%80 -> "{340}"
+%CE%80 -> "{380}"
+%CF%80 -> "{3c0}"
+%D0%80 -> "{400}"
+%D1%80 -> "{440}"
+%D2%80 -> "{480}"
+%D3%80 -> "{4c0}"
+%D4%80 -> "{500}"
+%D5%80 -> "{540}"
+%D6%80 -> "{580}"
+%D7%80 -> "{5c0}"
+%D8%80 -> "{600}"
+%D9%80 -> "{640}"
+%DA%80 -> "{680}"
+%DB%80 -> "{6c0}"
+%DC%80 -> "{700}"
+%DD%80 -> "{740}"
+%DE%80 -> "{780}"
+%DF%80 -> "{7c0}"
+%E0%80 to %FF%80 -> [class URIError] #1052
+%80%80%80 to %E0%80%80 -> [class URIError] #1052
+%E1%80%80 -> "{1000}"
+%E2%80%80 -> "{2000}"
+%E3%80%80 -> "{3000}"
+%E4%80%80 -> "{4000}"
+%E5%80%80 -> "{5000}"
+%E6%80%80 -> "{6000}"
+%E7%80%80 -> "{7000}"
+%E8%80%80 -> "{8000}"
+%E9%80%80 -> "{9000}"
+%EA%80%80 -> "{a000}"
+%EB%80%80 -> "{b000}"
+%EC%80%80 -> "{c000}"
+%ED%80%80 -> "{d000}"
+%EE%80%80 -> "{e000}"
+%EF%80%80 -> "{f000}"
+%F0%80%80 to %FF%80%80 -> [class URIError] #1052
+%80%90%80%80 to %FF%90%80%80 -> [class URIError] #1052
+%80%BF%BF%BF to %FF%BF%BF%BF -> [class URIError] #1052
+%80%80%80%80%80 to %FF%80%80%80%80 -> [class URIError] #1052
+// decodeURI, second byte
+%C0%00 to %C0%FA -> [class URIError] #1052
+%C1%00 to %C1%FA -> [class URIError] #1052
+%C2%00 to %C2%7F -> [class URIError] #1052
+%C2%80 -> "{80}"
+%C2%81 -> "{81}"
+%C2%82 -> "{82}"
+%C2%83 -> "{83}"
+%C2%84 -> "{84}"
+%C2%85 -> "{85}"
+%C2%86 -> "{86}"
+%C2%87 -> "{87}"
+%C2%88 -> "{88}"
+%C2%89 -> "{89}"
+%C2%8A -> "{8a}"
+%C2%8B -> "{8b}"
+%C2%8C -> "{8c}"
+%C2%8D -> "{8d}"
+%C2%8E -> "{8e}"
+%C2%8F -> "{8f}"
+%C2%90 -> "{90}"
+%C2%91 -> "{91}"
+%C2%92 -> "{92}"
+%C2%93 -> "{93}"
+%C2%94 -> "{94}"
+%C2%95 -> "{95}"
+%C2%96 -> "{96}"
+%C2%97 -> "{97}"
+%C2%98 -> "{98}"
+%C2%99 -> "{99}"
+%C2%9A -> "{9a}"
+%C2%9B -> "{9b}"
+%C2%9C -> "{9c}"
+%C2%9D -> "{9d}"
+%C2%9E -> "{9e}"
+%C2%9F -> "{9f}"
+%C2%A0 -> "{a0}"
+%C2%A1 -> "{a1}"
+%C2%A2 -> "{a2}"
+%C2%A3 -> "{a3}"
+%C2%A4 -> "{a4}"
+%C2%A5 -> "{a5}"
+%C2%A6 -> "{a6}"
+%C2%A7 -> "{a7}"
+%C2%A8 -> "{a8}"
+%C2%A9 -> "{a9}"
+%C2%AA -> "{aa}"
+%C2%AB -> "{ab}"
+%C2%AC -> "{ac}"
+%C2%AD -> "{ad}"
+%C2%AE -> "{ae}"
+%C2%AF -> "{af}"
+%C2%B0 -> "{b0}"
+%C2%B1 -> "{b1}"
+%C2%B2 -> "{b2}"
+%C2%B3 -> "{b3}"
+%C2%B4 -> "{b4}"
+%C2%B5 -> "{b5}"
+%C2%B6 -> "{b6}"
+%C2%B7 -> "{b7}"
+%C2%B8 -> "{b8}"
+%C2%B9 -> "{b9}"
+%C2%BA -> "{ba}"
+%C2%BB -> "{bb}"
+%C2%BC -> "{bc}"
+%C2%BD -> "{bd}"
+%C2%BE -> "{be}"
+%C2%BF -> "{bf}"
+%C2%C0 to %C2%FA -> [class URIError] #1052
+%DF%00 to %DF%7F -> [class URIError] #1052
+%DF%80 -> "{7c0}"
+%DF%81 -> "{7c1}"
+%DF%82 -> "{7c2}"
+%DF%83 -> "{7c3}"
+%DF%84 -> "{7c4}"
+%DF%85 -> "{7c5}"
+%DF%86 -> "{7c6}"
+%DF%87 -> "{7c7}"
+%DF%88 -> "{7c8}"
+%DF%89 -> "{7c9}"
+%DF%8A -> "{7ca}"
+%DF%8B -> "{7cb}"
+%DF%8C -> "{7cc}"
+%DF%8D -> "{7cd}"
+%DF%8E -> "{7ce}"
+%DF%8F -> "{7cf}"
+%DF%90 -> "{7d0}"
+%DF%91 -> "{7d1}"
+%DF%92 -> "{7d2}"
+%DF%93 -> "{7d3}"
+%DF%94 -> "{7d4}"
+%DF%95 -> "{7d5}"
+%DF%96 -> "{7d6}"
+%DF%97 -> "{7d7}"
+%DF%98 -> "{7d8}"
+%DF%99 -> "{7d9}"
+%DF%9A -> "{7da}"
+%DF%9B -> "{7db}"
+%DF%9C -> "{7dc}"
+%DF%9D -> "{7dd}"
+%DF%9E -> "{7de}"
+%DF%9F -> "{7df}"
+%DF%A0 -> "{7e0}"
+%DF%A1 -> "{7e1}"
+%DF%A2 -> "{7e2}"
+%DF%A3 -> "{7e3}"
+%DF%A4 -> "{7e4}"
+%DF%A5 -> "{7e5}"
+%DF%A6 -> "{7e6}"
+%DF%A7 -> "{7e7}"
+%DF%A8 -> "{7e8}"
+%DF%A9 -> "{7e9}"
+%DF%AA -> "{7ea}"
+%DF%AB -> "{7eb}"
+%DF%AC -> "{7ec}"
+%DF%AD -> "{7ed}"
+%DF%AE -> "{7ee}"
+%DF%AF -> "{7ef}"
+%DF%B0 -> "{7f0}"
+%DF%B1 -> "{7f1}"
+%DF%B2 -> "{7f2}"
+%DF%B3 -> "{7f3}"
+%DF%B4 -> "{7f4}"
+%DF%B5 -> "{7f5}"
+%DF%B6 -> "{7f6}"
+%DF%B7 -> "{7f7}"
+%DF%B8 -> "{7f8}"
+%DF%B9 -> "{7f9}"
+%DF%BA -> "{7fa}"
+%DF%BB -> "{7fb}"
+%DF%BC -> "{7fc}"
+%DF%BD -> "{7fd}"
+%DF%BE -> "{7fe}"
+%DF%BF -> "{7ff}"
+%DF%C0 to %DF%FA -> [class URIError] #1052
+%E0%00%80 to %E0%9F%80 -> [class URIError] #1052
+%E0%A0%80 -> "{800}"
+%E0%A1%80 -> "{840}"
+%E0%A2%80 -> "{880}"
+%E0%A3%80 -> "{8c0}"
+%E0%A4%80 -> "{900}"
+%E0%A5%80 -> "{940}"
+%E0%A6%80 -> "{980}"
+%E0%A7%80 -> "{9c0}"
+%E0%A8%80 -> "{a00}"
+%E0%A9%80 -> "{a40}"
+%E0%AA%80 -> "{a80}"
+%E0%AB%80 -> "{ac0}"
+%E0%AC%80 -> "{b00}"
+%E0%AD%80 -> "{b40}"
+%E0%AE%80 -> "{b80}"
+%E0%AF%80 -> "{bc0}"
+%E0%B0%80 -> "{c00}"
+%E0%B1%80 -> "{c40}"
+%E0%B2%80 -> "{c80}"
+%E0%B3%80 -> "{cc0}"
+%E0%B4%80 -> "{d00}"
+%E0%B5%80 -> "{d40}"
+%E0%B6%80 -> "{d80}"
+%E0%B7%80 -> "{dc0}"
+%E0%B8%80 -> "{e00}"
+%E0%B9%80 -> "{e40}"
+%E0%BA%80 -> "{e80}"
+%E0%BB%80 -> "{ec0}"
+%E0%BC%80 -> "{f00}"
+%E0%BD%80 -> "{f40}"
+%E0%BE%80 -> "{f80}"
+%E0%BF%80 -> "{fc0}"
+%E0%C0%80 to %E0%FA%80 -> [class URIError] #1052
+%E1%00%80 to %E1%7F%80 -> [class URIError] #1052
+%E1%80%80 -> "{1000}"
+%E1%81%80 -> "{1040}"
+%E1%82%80 -> "{1080}"
+%E1%83%80 -> "{10c0}"
+%E1%84%80 -> "{1100}"
+%E1%85%80 -> "{1140}"
+%E1%86%80 -> "{1180}"
+%E1%87%80 -> "{11c0}"
+%E1%88%80 -> "{1200}"
+%E1%89%80 -> "{1240}"
+%E1%8A%80 -> "{1280}"
+%E1%8B%80 -> "{12c0}"
+%E1%8C%80 -> "{1300}"
+%E1%8D%80 -> "{1340}"
+%E1%8E%80 -> "{1380}"
+%E1%8F%80 -> "{13c0}"
+%E1%90%80 -> "{1400}"
+%E1%91%80 -> "{1440}"
+%E1%92%80 -> "{1480}"
+%E1%93%80 -> "{14c0}"
+%E1%94%80 -> "{1500}"
+%E1%95%80 -> "{1540}"
+%E1%96%80 -> "{1580}"
+%E1%97%80 -> "{15c0}"
+%E1%98%80 -> "{1600}"
+%E1%99%80 -> "{1640}"
+%E1%9A%80 -> "{1680}"
+%E1%9B%80 -> "{16c0}"
+%E1%9C%80 -> "{1700}"
+%E1%9D%80 -> "{1740}"
+%E1%9E%80 -> "{1780}"
+%E1%9F%80 -> "{17c0}"
+%E1%A0%80 -> "{1800}"
+%E1%A1%80 -> "{1840}"
+%E1%A2%80 -> "{1880}"
+%E1%A3%80 -> "{18c0}"
+%E1%A4%80 -> "{1900}"
+%E1%A5%80 -> "{1940}"
+%E1%A6%80 -> "{1980}"
+%E1%A7%80 -> "{19c0}"
+%E1%A8%80 -> "{1a00}"
+%E1%A9%80 -> "{1a40}"
+%E1%AA%80 -> "{1a80}"
+%E1%AB%80 -> "{1ac0}"
+%E1%AC%80 -> "{1b00}"
+%E1%AD%80 -> "{1b40}"
+%E1%AE%80 -> "{1b80}"
+%E1%AF%80 -> "{1bc0}"
+%E1%B0%80 -> "{1c00}"
+%E1%B1%80 -> "{1c40}"
+%E1%B2%80 -> "{1c80}"
+%E1%B3%80 -> "{1cc0}"
+%E1%B4%80 -> "{1d00}"
+%E1%B5%80 -> "{1d40}"
+%E1%B6%80 -> "{1d80}"
+%E1%B7%80 -> "{1dc0}"
+%E1%B8%80 -> "{1e00}"
+%E1%B9%80 -> "{1e40}"
+%E1%BA%80 -> "{1e80}"
+%E1%BB%80 -> "{1ec0}"
+%E1%BC%80 -> "{1f00}"
+%E1%BD%80 -> "{1f40}"
+%E1%BE%80 -> "{1f80}"
+%E1%BF%80 -> "{1fc0}"
+%E1%C0%80 to %E1%FA%80 -> [class URIError] #1052
+%ED%00%80 to %ED%7F%80 -> [class URIError] #1052
+%ED%80%80 -> "{d000}"
+%ED%81%80 -> "{d040}"
+%ED%82%80 -> "{d080}"
+%ED%83%80 -> "{d0c0}"
+%ED%84%80 -> "{d100}"
+%ED%85%80 -> "{d140}"
+%ED%86%80 -> "{d180}"
+%ED%87%80 -> "{d1c0}"
+%ED%88%80 -> "{d200}"
+%ED%89%80 -> "{d240}"
+%ED%8A%80 -> "{d280}"
+%ED%8B%80 -> "{d2c0}"
+%ED%8C%80 -> "{d300}"
+%ED%8D%80 -> "{d340}"
+%ED%8E%80 -> "{d380}"
+%ED%8F%80 -> "{d3c0}"
+%ED%90%80 -> "{d400}"
+%ED%91%80 -> "{d440}"
+%ED%92%80 -> "{d480}"
+%ED%93%80 -> "{d4c0}"
+%ED%94%80 -> "{d500}"
+%ED%95%80 -> "{d540}"
+%ED%96%80 -> "{d580}"
+%ED%97%80 -> "{d5c0}"
+%ED%98%80 -> "{d600}"
+%ED%99%80 -> "{d640}"
+%ED%9A%80 -> "{d680}"
+%ED%9B%80 -> "{d6c0}"
+%ED%9C%80 -> "{d700}"
+%ED%9D%80 -> "{d740}"
+%ED%9E%80 -> "{d780}"
+%ED%9F%80 -> "{d7c0}"
+%ED%A0%80 -> "{d800}"
+%ED%A1%80 -> "{d840}"
+%ED%A2%80 -> "{d880}"
+%ED%A3%80 -> "{d8c0}"
+%ED%A4%80 -> "{d900}"
+%ED%A5%80 -> "{d940}"
+%ED%A6%80 -> "{d980}"
+%ED%A7%80 -> "{d9c0}"
+%ED%A8%80 -> "{da00}"
+%ED%A9%80 -> "{da40}"
+%ED%AA%80 -> "{da80}"
+%ED%AB%80 -> "{dac0}"
+%ED%AC%80 -> "{db00}"
+%ED%AD%80 -> "{db40}"
+%ED%AE%80 -> "{db80}"
+%ED%AF%80 -> "{dbc0}"
+%ED%B0%80 -> "{dc00}"
+%ED%B1%80 -> "{dc40}"
+%ED%B2%80 -> "{dc80}"
+%ED%B3%80 -> "{dcc0}"
+%ED%B4%80 -> "{dd00}"
+%ED%B5%80 -> "{dd40}"
+%ED%B6%80 -> "{dd80}"
+%ED%B7%80 -> "{ddc0}"
+%ED%B8%80 -> "{de00}"
+%ED%B9%80 -> "{de40}"
+%ED%BA%80 -> "{de80}"
+%ED%BB%80 -> "{dec0}"
+%ED%BC%80 -> "{df00}"
+%ED%BD%80 -> "{df40}"
+%ED%BE%80 -> "{df80}"
+%ED%BF%80 -> "{dfc0}"
+%ED%C0%80 to %ED%FA%80 -> [class URIError] #1052
+%EF%00%80 to %EF%7F%80 -> [class URIError] #1052
+%EF%80%80 -> "{f000}"
+%EF%81%80 -> "{f040}"
+%EF%82%80 -> "{f080}"
+%EF%83%80 -> "{f0c0}"
+%EF%84%80 -> "{f100}"
+%EF%85%80 -> "{f140}"
+%EF%86%80 -> "{f180}"
+%EF%87%80 -> "{f1c0}"
+%EF%88%80 -> "{f200}"
+%EF%89%80 -> "{f240}"
+%EF%8A%80 -> "{f280}"
+%EF%8B%80 -> "{f2c0}"
+%EF%8C%80 -> "{f300}"
+%EF%8D%80 -> "{f340}"
+%EF%8E%80 -> "{f380}"
+%EF%8F%80 -> "{f3c0}"
+%EF%90%80 -> "{f400}"
+%EF%91%80 -> "{f440}"
+%EF%92%80 -> "{f480}"
+%EF%93%80 -> "{f4c0}"
+%EF%94%80 -> "{f500}"
+%EF%95%80 -> "{f540}"
+%EF%96%80 -> "{f580}"
+%EF%97%80 -> "{f5c0}"
+%EF%98%80 -> "{f600}"
+%EF%99%80 -> "{f640}"
+%EF%9A%80 -> "{f680}"
+%EF%9B%80 -> "{f6c0}"
+%EF%9C%80 -> "{f700}"
+%EF%9D%80 -> "{f740}"
+%EF%9E%80 -> "{f780}"
+%EF%9F%80 -> "{f7c0}"
+%EF%A0%80 -> "{f800}"
+%EF%A1%80 -> "{f840}"
+%EF%A2%80 -> "{f880}"
+%EF%A3%80 -> "{f8c0}"
+%EF%A4%80 -> "{f900}"
+%EF%A5%80 -> "{f940}"
+%EF%A6%80 -> "{f980}"
+%EF%A7%80 -> "{f9c0}"
+%EF%A8%80 -> "{fa00}"
+%EF%A9%80 -> "{fa40}"
+%EF%AA%80 -> "{fa80}"
+%EF%AB%80 -> "{fac0}"
+%EF%AC%80 -> "{fb00}"
+%EF%AD%80 -> "{fb40}"
+%EF%AE%80 -> "{fb80}"
+%EF%AF%80 -> "{fbc0}"
+%EF%B0%80 -> "{fc00}"
+%EF%B1%80 -> "{fc40}"
+%EF%B2%80 -> "{fc80}"
+%EF%B3%80 -> "{fcc0}"
+%EF%B4%80 -> "{fd00}"
+%EF%B5%80 -> "{fd40}"
+%EF%B6%80 -> "{fd80}"
+%EF%B7%80 -> "{fdc0}"
+%EF%B8%80 -> "{fe00}"
+%EF%B9%80 -> "{fe40}"
+%EF%BA%80 -> "{fe80}"
+%EF%BB%80 -> "{fec0}"
+%EF%BC%80 -> "{ff00}"
+%EF%BD%80 -> "{ff40}"
+%EF%BE%80 -> "{ff80}"
+%EF%BF%80 -> "{ffc0}"
+%EF%C0%80 to %EF%FA%80 -> [class URIError] #1052
+%F0%00%80%80 to %F0%FA%80%80 -> [class URIError] #1052
+%F1%00%80%80 to %F1%FA%80%80 -> [class URIError] #1052
+%F4%00%80%80 to %F4%FA%80%80 -> [class URIError] #1052
+%F5%00%80%80 to %F5%FA%80%80 -> [class URIError] #1052
+%F7%00%80%80 to %F7%FA%80%80 -> [class URIError] #1052
+// decodeURI, third byte of four
+%F0%9F%00%80 to %F0%9F%FF%80 -> [class URIError] #1052
+%F4%8F%00%BF to %F4%8F%FF%BF -> [class URIError] #1052
+// decodeURI, last byte
+%E2%82%00 -> [class URIError] #1052
+%E2%82%41 -> [class URIError] #1052
+%E2%82%7F -> [class URIError] #1052
+%E2%82%80 -> "{2080}"
+%E2%82%BD -> "{20bd}"
+%E2%82%BE -> "{20be}"
+%E2%82%BF -> "{20bf}"
+%E2%82%C0 -> [class URIError] #1052
+%E2%82%FF -> [class URIError] #1052
+%EF%BF%00 -> [class URIError] #1052
+%EF%BF%41 -> [class URIError] #1052
+%EF%BF%7F -> [class URIError] #1052
+%EF%BF%80 -> "{ffc0}"
+%EF%BF%BD -> "{fffd}"
+%EF%BF%BE -> "{fffe}"
+%EF%BF%BF -> "{ffff}"
+%EF%BF%C0 -> [class URIError] #1052
+%EF%BF%FF -> [class URIError] #1052
+%F0%9F%98%00 -> [class URIError] #1052
+%F0%9F%98%41 -> [class URIError] #1052
+%F0%9F%98%7F -> [class URIError] #1052
+%F0%9F%98%80 -> [class URIError] #1052
+%F0%9F%98%BD -> [class URIError] #1052
+%F0%9F%98%BE -> [class URIError] #1052
+%F0%9F%98%BF -> [class URIError] #1052
+%F0%9F%98%C0 -> [class URIError] #1052
+%F0%9F%98%FF -> [class URIError] #1052
+%F4%8F%BF%00 -> [class URIError] #1052
+%F4%8F%BF%41 -> [class URIError] #1052
+%F4%8F%BF%7F -> [class URIError] #1052
+%F4%8F%BF%80 -> [class URIError] #1052
+%F4%8F%BF%BD -> [class URIError] #1052
+%F4%8F%BF%BE -> [class URIError] #1052
+%F4%8F%BF%BF -> [class URIError] #1052
+%F4%8F%BF%C0 -> [class URIError] #1052
+%F4%8F%BF%FF -> [class URIError] #1052
+// decodeURI, encoded surrogates
+%ED%9F%BF -> "{d7ff}"
+%ED%A0%80 -> "{d800}"
+%ED%AF%BF -> "{dbff}"
+%ED%B0%80 -> "{dc00}"
+%ED%BF%BF -> "{dfff}"
+%EE%80%80 -> "{e000}"
+%ED%A0%BD%ED%B8%AD -> "{d83d}{de2d}"
+// Done
