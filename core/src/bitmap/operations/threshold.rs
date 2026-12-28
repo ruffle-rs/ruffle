@@ -2,6 +2,7 @@ use crate::bitmap::bitmap_data::{BitmapData, Color, ThresholdOperation};
 use gc_arena::Mutation;
 use ruffle_render::backend::RenderBackend;
 use ruffle_render::bitmap::PixelRegion;
+use std::cell::Cell;
 
 #[expect(clippy::too_many_arguments)]
 pub fn threshold<'gc>(
@@ -62,7 +63,7 @@ pub fn threshold<'gc>(
     let width = dest_region.width() as usize;
     let dest_stride = write.width();
     let source_stride = source.as_ref().map_or(dest_stride, |source| source.width());
-    let pixels = write.raw_pixels_mut();
+    let pixels = Cell::from_mut(write.raw_pixels_mut().as_mut_slice()).as_slice_of_cells();
 
     // Check each pixel
     for y in 0..dest_region.height() {
@@ -76,22 +77,25 @@ pub fn threshold<'gc>(
         // [NA] Spot the bug? We don't set the alpha to 0xFF for opaque BMDs. Yay flash.
         let count = if let Some(source) = &source {
             let source = &source.raw_pixels()[source_start..][..width];
-            let row = source.iter().zip(&mut pixels[dest_start..][..width]);
-            let row = row.map(|(&src, dest)| (src, if copy_source { src } else { *dest }, dest));
+            let row = source.iter().zip(&pixels[dest_start..][..width]);
+            let row =
+                row.map(|(&src, dest)| (src, if copy_source { src } else { dest.get() }, dest));
             threshold_row(row, operation, masked_threshold, color, mask)
         } else if in_place {
-            let row = pixels[dest_start..][..width].iter_mut();
-            let row = row.map(|pixel| (*pixel, *pixel, pixel));
+            // The branch below would give the same result, but it's only vectorized when
+            // the rows don't overlap. Here, each pixel only depends on itself.
+            let row = pixels[dest_start..][..width].iter();
+            let row = row.map(|pixel| (pixel.get(), pixel.get(), pixel));
             threshold_row(row, operation, masked_threshold, color, mask)
         } else {
             // The regions can overlap, so a pixel that was just set can be read again
-            let set_pixel = |x| {
-                let src = pixels[source_start + x];
-                let dest = &mut pixels[dest_start + x];
-                let row = std::iter::once((src, if copy_source { src } else { *dest }, dest));
-                threshold_row(row, operation, masked_threshold, color, mask)
-            };
-            (0..width).map(set_pixel).sum()
+            let source = &pixels[source_start..][..width];
+            let row = source.iter().zip(&pixels[dest_start..][..width]);
+            let row = row.map(|(src, dest)| {
+                let src = src.get();
+                (src, if copy_source { src } else { dest.get() }, dest)
+            });
+            threshold_row(row, operation, masked_threshold, color, mask)
         };
 
         modified_count += count;
@@ -112,14 +116,14 @@ pub fn threshold<'gc>(
 ///
 /// Each item is the color to test, the color to use if the test fails, and the pixel to set.
 fn threshold_row<'a>(
-    row: impl Iterator<Item = (Color, Color, &'a mut Color)>,
+    row: impl Iterator<Item = (Color, Color, &'a Cell<Color>)>,
     operation: ThresholdOperation,
     masked_threshold: u32,
     color: Color,
     mask: u32,
 ) -> u32 {
     fn set_pixels<'a>(
-        row: impl Iterator<Item = (Color, Color, &'a mut Color)>,
+        row: impl Iterator<Item = (Color, Color, &'a Cell<Color>)>,
         color: Color,
         test: impl Fn(u32) -> bool,
     ) -> u32 {
@@ -128,7 +132,7 @@ fn threshold_row<'a>(
             // If the test, as defined by the operation pass then set to input color
             let passed = test(source_color.into());
             modified_count += u32::from(passed);
-            *dest = if passed { color } else { other_color };
+            dest.set(if passed { color } else { other_color });
         }
         modified_count
     }
