@@ -266,7 +266,7 @@ mod legacy_raw_atf_tests {
     fn legacy_and_modern_compressed_alpha_records() {
         for version in [0, 1, 2, 3] {
             let data = fixture(version, 4, 2);
-            let parsed = ATFTexture::from_bytes(&data).unwrap();
+            let parsed = ATFTexture::from_bytes(&data).expect("valid legacy ATF texture");
             assert_eq!(parsed.face_mip_data[0].len(), 2);
             for (i, mip) in parsed.face_mip_data[0].iter().enumerate() {
                 match mip {
@@ -297,7 +297,7 @@ mod legacy_raw_atf_tests {
         for version in [0, 1, 2, 3] {
             for format in [3, 5] {
                 let data = fixture(version, format, 2);
-                let parsed = ATFTexture::from_bytes(&data).unwrap();
+                let parsed = ATFTexture::from_bytes(&data).expect("valid legacy ATF texture");
                 assert_eq!(parsed.face_mip_data[0].len(), 2);
                 for (i, mip) in parsed.face_mip_data[0].iter().enumerate() {
                     match mip {
