@@ -93,6 +93,9 @@ fn test(
             ));
         }
 
+        // Compiling regexes is expensive, so do it only once.
+        let number_patterns = approx.number_patterns();
+
         for (line_number, (actual, expected)) in actual_output
             .lines()
             .zip(expected_output.lines())
@@ -117,7 +120,7 @@ fn test(
                 let mut found = false;
 
                 // Check each of the user-provided regexes for a match
-                for pattern in approx.number_patterns() {
+                for pattern in &number_patterns {
                     if let (Some(actual_captures), Some(expected_captures)) =
                         (pattern.captures(actual), pattern.captures(expected))
                     {
