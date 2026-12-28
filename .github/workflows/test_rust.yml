@@ -63,11 +63,12 @@ jobs:
       matrix:
         rust_version: [stable]
         os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-26]
-        include:
-          - rust_version: nightly
-            os: ubuntu-24.04
-          - rust_version: beta
-            os: ubuntu-24.04
+        # Test nightly and beta only on master.
+        include: >-
+          ${{ fromJSON(github.event_name == 'pull_request' && '[]' || '[
+            { "rust_version": "nightly", "os": "ubuntu-24.04" },
+            { "rust_version": "beta", "os": "ubuntu-24.04" }
+          ]') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -357,11 +358,6 @@ jobs:
       matrix:
         rust_version: [stable]
         os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, windows-11-arm, macos-26]
-        include:
-          - rust_version: nightly
-            os: ubuntu-24.04
-          - rust_version: beta
-            os: ubuntu-24.04
 
     steps:
       - name: No-op
