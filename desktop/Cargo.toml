@@ -30,7 +30,7 @@ chrono = { workspace = true }
 clap = { workspace = true }
 clap_complete = { workspace = true, optional = true }
 cpal = { workspace = true }
-dirs = "6.0"
+dirs = "7.0"
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
 egui-wgpu = { workspace = true, features = ["winit"] }
 egui-winit = { workspace = true }
