@@ -1,0 +1,787 @@
+// fieldOfView, attached: false
+fieldOfView = 0 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -0 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 1e-300
+  fieldOfView: 9.999999999999999e-301
+  focalLength: Infinity
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,0,1,1,0,0,0,0
+fieldOfView = 1e-10
+  fieldOfView: 1e-10
+  focalLength: 286478882045952
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 286478882045952,0,0,0,0,286478882045952,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 0.001
+  fieldOfView: 0.001
+  focalLength: 28647890
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 28647890,0,0,0,0,28647890,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 0.01
+  fieldOfView: 0.01
+  focalLength: 2864789
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 2864789,0,0,0,0,2864789,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 1
+  fieldOfView: 1
+  focalLength: 28647.1640625
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 28647.1640625,0,0,0,0,28647.1640625,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 90
+  fieldOfView: 90
+  focalLength: 250
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 250,0,0,0,0,250,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 179
+  fieldOfView: 179
+  focalLength: 2.1817169189453125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 2.1817169189453125,0,0,0,0,2.1817169189453125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 179.99
+  fieldOfView: 179.99000000000004
+  focalLength: 0.021816615015268326
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 0.021816615015268326,0,0,0,0,0.021816615015268326,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 179.9999999
+  fieldOfView: 179.9999999
+  focalLength: 2.1816616424530366e-7
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 2.1816616424530366e-7,0,0,0,0,2.1816616424530366e-7,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 180 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 180.0001 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 360 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -1e-10 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -1 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -90 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -180 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 10000000000 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 1e+39 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 1.79769313486231e+308 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = NaN -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = Infinity -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -Infinity -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = null -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = undefined -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = true
+  fieldOfView: 1
+  focalLength: 28647.1640625
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 28647.1640625,0,0,0,0,28647.1640625,0,0,0,0,1,1,0,0,0,0
+fieldOfView = "90"
+  fieldOfView: 90
+  focalLength: 250
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 250,0,0,0,0,250,0,0,0,0,1,1,0,0,0,0
+fieldOfView = "text" -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+fieldOfView = "" -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+valueOf()
+fieldOfView = [Noisy]
+  fieldOfView: 45
+  focalLength: 603.5534057617188
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 603.5534057617188,0,0,0,0,603.5534057617188,0,0,0,0,1,1,0,0,0,0
+// focalLength, attached: false
+focalLength = 0 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength 0.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = -0 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength 0.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = 1e-300 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = 1e-10
+  fieldOfView: 179.99999999995418
+  focalLength: 9.993537941621611e-11
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 9.993537941621611e-11,0,0,0,0,9.993537941621611e-11,0,0,0,0,1,1,0,0,0,0
+focalLength = 0.001
+  fieldOfView: 179.99954163374213
+  focalLength: 0.0010000000474974513
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 0.0010000000474974513,0,0,0,0,0.0010000000474974513,0,0,0,0,1,1,0,0,0,0
+focalLength = 0.01
+  fieldOfView: 179.99541633774385
+  focalLength: 0.009999999776482582
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 0.009999999776482582,0,0,0,0,0.009999999776482582,0,0,0,0,1,1,0,0,0,0
+focalLength = 1
+  fieldOfView: 179.54163620849178
+  focalLength: 1
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0
+focalLength = 90
+  fieldOfView: 140.40224729095016
+  focalLength: 90
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 90,0,0,0,0,90,0,0,0,0,1,1,0,0,0,0
+focalLength = 179
+  fieldOfView: 108.79467294925996
+  focalLength: 179
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 179,0,0,0,0,179,0,0,0,0,1,1,0,0,0,0
+focalLength = 179.99
+  fieldOfView: 108.49524263504448
+  focalLength: 179.99000549316406
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 179.99000549316406,0,0,0,0,179.99000549316406,0,0,0,0,1,1,0,0,0,0
+focalLength = 179.9999999
+  fieldOfView: 108.49222549112649
+  focalLength: 180
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 180,0,0,0,0,180,0,0,0,0,1,1,0,0,0,0
+focalLength = 180
+  fieldOfView: 108.49222549112649
+  focalLength: 180
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 180,0,0,0,0,180,0,0,0,0,1,1,0,0,0,0
+focalLength = 180.0001
+  fieldOfView: 108.49219324745813
+  focalLength: 180.00010681152344
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 180.00010681152344,0,0,0,0,180.00010681152344,0,0,0,0,1,1,0,0,0,0
+focalLength = 360
+  fieldOfView: 69.55566273272775
+  focalLength: 360
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 360,0,0,0,0,360,0,0,0,0,1,1,0,0,0,0
+focalLength = -1e-10 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -1e-10.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = -1 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -1.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = -90 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -90.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = -180 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -180.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = 10000000000
+  fieldOfView: 0.0000028647889582434445
+  focalLength: 10000000000
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 10000000000,0,0,0,0,10000000000,0,0,0,0,1,1,0,0,0,0
+focalLength = 1e+39 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = 1.79769313486231e+308 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = NaN -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength NaN.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = Infinity -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength Infinity.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = -Infinity -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -Infinity.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = null -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength 0.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = undefined -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength NaN.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = true
+  fieldOfView: 179.54163620849178
+  focalLength: 1
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0
+focalLength = "90"
+  fieldOfView: 140.40224729095016
+  focalLength: 90
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 90,0,0,0,0,90,0,0,0,0,1,1,0,0,0,0
+focalLength = "text" -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength NaN.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+focalLength = "" -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength 0.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+valueOf()
+focalLength = [Noisy]
+  fieldOfView: 159.59205255653663
+  focalLength: 45
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 45,0,0,0,0,45,0,0,0,0,1,1,0,0,0,0
+// projectionCenter, attached: false
+projectionCenter = null -> [class TypeError]
+TypeError: Error #2007: Parameter point must be non-null.
+	at flash.geom::PerspectiveProjection/set projectionCenter()
+	at Test/assign()
+	at Test/testCenter()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = undefined -> [class TypeError]
+TypeError: Error #2007: Parameter point must be non-null.
+	at flash.geom::PerspectiveProjection/set projectionCenter()
+	at Test/assign()
+	at Test/testCenter()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=0, y=0)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=0, y=0)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=-1.5, y=10000000000)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=-1.5, y=10000000000)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=NaN, y=1)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=NaN, y=1)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=1, y=NaN)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=1, y=NaN)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=Infinity, y=-Infinity)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=Infinity, y=-Infinity)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=5, y=6)
+  fieldOfView: 59.99999999999999
+  focalLength: 433.0126953125
+  projectionCenter: (x=5, y=6)
+  toMatrix3D: 433.0126953125,0,0,0,0,433.0126953125,0,0,0,0,1,1,0,0,0,0
+// fieldOfView, attached: true
+fieldOfView = 0.001
+  fieldOfView: 0.001
+  focalLength: 31512680
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 31512680,0,0,0,0,31512682,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 0.001
+  focalLength: 31512680
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 31512680,0,0,0,0,31512682,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 1
+  fieldOfView: 1
+  focalLength: 31511.87890625
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 31511.87890625,0,0,0,0,31511.880859375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 1
+  focalLength: 31511.87890625
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 31511.87890625,0,0,0,0,31511.880859375,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 90
+  fieldOfView: 90
+  focalLength: 275
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 275,0,0,0,0,275,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 90
+  focalLength: 275
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 275,0,0,0,0,275,0,0,0,0,1,1,0,0,0,0
+fieldOfView = 180 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+fieldOfView = -1 -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+fieldOfView = NaN -> [class ArgumentError]
+ArgumentError: Error #2182: Invalid fieldOfView value.  The value must be greater than 0 and less than 180.
+	at flash.geom::PerspectiveProjection/set fieldOfView()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+// focalLength, attached: true
+focalLength = 0.001
+  fieldOfView: 179.99958330340192
+  focalLength: 0.0010000000474974513
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 0.0010000000474974513,0,0,0,0,0.0010000000474974513,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 179.99958330340192
+  focalLength: 0.0010000000474974513
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 0.0010000000474974513,0,0,0,0,0.0010000000474974513,0,0,0,0,1,1,0,0,0,0
+focalLength = 1
+  fieldOfView: 179.58330525838758
+  focalLength: 1
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 179.58330525838758
+  focalLength: 1
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0
+focalLength = 90
+  fieldOfView: 143.7562795041973
+  focalLength: 89.99999237060547
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 89.99999237060547,0,0,0,0,90,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 143.7562795041973
+  focalLength: 89.99999237060547
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 89.99999237060547,0,0,0,0,90,0,0,0,0,1,1,0,0,0,0
+focalLength = 180
+  fieldOfView: 113.58685936982093
+  focalLength: 179.99998474121094
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 179.99998474121094,0,0,0,0,180,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 113.58685936982093
+  focalLength: 179.99998474121094
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 179.99998474121094,0,0,0,0,180,0,0,0,0,1,1,0,0,0,0
+focalLength = -1 -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength -1.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+focalLength = NaN -> [class ArgumentError]
+ArgumentError: Error #2186: Invalid focalLength NaN.
+	at flash.geom::PerspectiveProjection/set focalLength()
+	at Test/assign()
+	at Test/testNumbers()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+// projectionCenter, attached: true
+projectionCenter = null -> [class TypeError]
+TypeError: Error #2007: Parameter point must be non-null.
+	at flash.geom::PerspectiveProjection/set projectionCenter()
+	at Test/assign()
+	at Test/testCenter()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = undefined -> [class TypeError]
+TypeError: Error #2007: Parameter point must be non-null.
+	at flash.geom::PerspectiveProjection/set projectionCenter()
+	at Test/assign()
+	at Test/testCenter()
+	at Test()
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=10, y=20)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=0, y=0)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=0, y=0)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=0, y=0)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=-1.5, y=10000000000)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=-1.5, y=10000000000)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=-1.5, y=10000000000)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=NaN, y=1)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=NaN, y=1)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=NaN, y=1)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=1, y=NaN)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=1, y=NaN)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=1, y=NaN)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=Infinity, y=-Infinity)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=Infinity, y=-Infinity)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=Infinity, y=-Infinity)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+projectionCenter = (x=5, y=6)
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=5, y=6)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+  from the display object:
+  fieldOfView: 59.99999999999999
+  focalLength: 476.31396484375
+  projectionCenter: (x=5, y=6)
+  toMatrix3D: 476.31396484375,0,0,0,0,476.31396484375,0,0,0,0,1,1,0,0,0,0
+// projectionCenter reference, attached: false
+same object: false
+getter's result changed: (x=10, y=20)
+setter's argument changed: (x=1, y=2)
+// projectionCenter reference, attached: true
+same object: false
+getter's result changed: (x=10, y=20)
+setter's argument changed: (x=1, y=2)
+// Done
