@@ -1,0 +1,2334 @@
+// get
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "toString" -> function Function() {}
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "constructor" -> [class Number]
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "onPrototype" -> function Function() {}
+int, "onObjectPrototype" -> "value"
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "toString" -> function Function() {}
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "constructor" -> [class Number]
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "onPrototype" -> function Function() {}
+Number, "onObjectPrototype" -> "value"
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "toString" -> function Function() {}
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "constructor" -> [class Boolean]
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> function Function() {}
+Boolean, "onObjectPrototype" -> "value"
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "length" -> 4
+String, "toString" -> function Function() {}
+String, "charAt" -> function Function() {}
+String, "constructor" -> [class String]
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "onPrototype" -> function Function() {}
+String, "onObjectPrototype" -> "value"
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+sealed, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> function Function() {}
+sealed, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> [class Sealed]
+sealed, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> function Function() {}
+sealed, "onObjectPrototype" -> "value"
+sealed, "own" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> "variable"
+sealed, "constant" -> "constant"
+sealed, "getter" -> "getter"
+sealed, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> function Function() {}
+sealed, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> undefined
+dynamic, "length" -> undefined
+dynamic, "toString" -> function Function() {}
+dynamic, "charAt" -> undefined
+dynamic, "constructor" -> [class Dynamic]
+dynamic, "prototype" -> undefined
+dynamic, "onPrototype" -> function Function() {}
+dynamic, "onObjectPrototype" -> "value"
+dynamic, "own" -> "own"
+dynamic, "variable" -> "variable"
+dynamic, "constant" -> "constant"
+dynamic, "getter" -> "getter"
+dynamic, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> function Function() {}
+dynamic, "0" -> undefined
+dynamic, "" -> undefined
+// set
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Number.
+	at Function/<anonymous>()
+int, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property charAt on Number.
+	at Function/<anonymous>()
+int, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Number.
+	at Function/<anonymous>()
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property prototype on Number.
+	at Function/<anonymous>()
+int, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+int, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Number.
+	at Function/<anonymous>()
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Number.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Number.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Number.
+	at Function/<anonymous>()
+Number, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property charAt on Number.
+	at Function/<anonymous>()
+Number, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Number.
+	at Function/<anonymous>()
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property prototype on Number.
+	at Function/<anonymous>()
+Number, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+Number, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Number.
+	at Function/<anonymous>()
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Number.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Number.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Boolean.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Boolean.
+	at Function/<anonymous>()
+Boolean, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Boolean.
+	at Function/<anonymous>()
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property charAt on Boolean.
+	at Function/<anonymous>()
+Boolean, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Boolean.
+	at Function/<anonymous>()
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property prototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Boolean.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Boolean.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on String.
+	at Function/<anonymous>()
+String, "length" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property length on String.
+	at Function/<anonymous>()
+String, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on String.
+	at Function/<anonymous>()
+String, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method charAt on String.
+	at Function/<anonymous>()
+String, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on String.
+	at Function/<anonymous>()
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property prototype on String.
+	at Function/<anonymous>()
+String, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on String.
+	at Function/<anonymous>()
+String, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on String.
+	at Function/<anonymous>()
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on String.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on String.
+	at Function/<anonymous>()
+sealed, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property charAt on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class Sealed]
+sealed, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property prototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "value"
+sealed, "own" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> 5
+  afterwards -> 5
+sealed, "constant" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "constant"
+sealed, "getter" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "getter"
+sealed, "setter" -> 5
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "0" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> 5
+  afterwards -> 5
+dynamic, "length" -> 5
+  afterwards -> 5
+dynamic, "toString" -> 5
+  afterwards -> 5
+dynamic, "charAt" -> 5
+  afterwards -> 5
+dynamic, "constructor" -> 5
+  afterwards -> 5
+dynamic, "prototype" -> 5
+  afterwards -> 5
+dynamic, "onPrototype" -> 5
+  afterwards -> 5
+dynamic, "onObjectPrototype" -> 5
+  afterwards -> 5
+dynamic, "own" -> 5
+  afterwards -> 5
+dynamic, "variable" -> 5
+  afterwards -> 5
+dynamic, "constant" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> "constant"
+dynamic, "getter" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> "getter"
+dynamic, "setter" -> 5
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+dynamic, "0" -> 5
+  afterwards -> 5
+dynamic, "" -> 5
+  afterwards -> 5
+// delete
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Number.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Number.
+	at Function/<anonymous>()
+int, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property toString on Number.
+	at Function/<anonymous>()
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property charAt on Number.
+	at Function/<anonymous>()
+int, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constructor on Number.
+	at Function/<anonymous>()
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property prototype on Number.
+	at Function/<anonymous>()
+int, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onPrototype on Number.
+	at Function/<anonymous>()
+int, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onObjectPrototype on Number.
+	at Function/<anonymous>()
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on Number.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on Number.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Number.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Number.
+	at Function/<anonymous>()
+Number, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property toString on Number.
+	at Function/<anonymous>()
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property charAt on Number.
+	at Function/<anonymous>()
+Number, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constructor on Number.
+	at Function/<anonymous>()
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property prototype on Number.
+	at Function/<anonymous>()
+Number, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onPrototype on Number.
+	at Function/<anonymous>()
+Number, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onObjectPrototype on Number.
+	at Function/<anonymous>()
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on Number.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on Number.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Boolean.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Boolean.
+	at Function/<anonymous>()
+Boolean, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property toString on Boolean.
+	at Function/<anonymous>()
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property charAt on Boolean.
+	at Function/<anonymous>()
+Boolean, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constructor on Boolean.
+	at Function/<anonymous>()
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property prototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onObjectPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on Boolean.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on Boolean.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on String.
+	at Function/<anonymous>()
+String, "length" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on String.
+	at Function/<anonymous>()
+String, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property toString on String.
+	at Function/<anonymous>()
+String, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property charAt on String.
+	at Function/<anonymous>()
+String, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constructor on String.
+	at Function/<anonymous>()
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property prototype on String.
+	at Function/<anonymous>()
+String, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onPrototype on String.
+	at Function/<anonymous>()
+String, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property onObjectPrototype on String.
+	at Function/<anonymous>()
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on String.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on String.
+	at Function/<anonymous>()
+sealed, "missing" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> false
+  afterwards -> function Function() {}
+sealed, "charAt" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> false
+  afterwards -> [class Sealed]
+sealed, "prototype" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> false
+  afterwards -> function Function() {}
+sealed, "onObjectPrototype" -> false
+  afterwards -> "value"
+sealed, "own" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> false
+  afterwards -> "variable"
+sealed, "constant" -> false
+  afterwards -> "constant"
+sealed, "getter" -> false
+  afterwards -> "getter"
+sealed, "setter" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> false
+  afterwards -> function Function() {}
+sealed, "0" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> true
+  afterwards -> undefined
+dynamic, "length" -> true
+  afterwards -> undefined
+dynamic, "toString" -> true
+  afterwards -> function Function() {}
+dynamic, "charAt" -> true
+  afterwards -> undefined
+dynamic, "constructor" -> true
+  afterwards -> [class Dynamic]
+dynamic, "prototype" -> true
+  afterwards -> undefined
+dynamic, "onPrototype" -> true
+  afterwards -> function Function() {}
+dynamic, "onObjectPrototype" -> true
+  afterwards -> "value"
+dynamic, "own" -> true
+  afterwards -> undefined
+dynamic, "variable" -> false
+  afterwards -> "variable"
+dynamic, "constant" -> false
+  afterwards -> "constant"
+dynamic, "getter" -> false
+  afterwards -> "getter"
+dynamic, "setter" -> false
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> false
+  afterwards -> function Function() {}
+dynamic, "0" -> true
+  afterwards -> undefined
+dynamic, "" -> true
+  afterwards -> undefined
+// in
+int, "missing" -> false
+int, "length" -> false
+int, "toString" -> true
+int, "charAt" -> false
+int, "constructor" -> true
+int, "prototype" -> false
+int, "onPrototype" -> true
+int, "onObjectPrototype" -> true
+int, "0" -> false
+int, "" -> false
+Number, "missing" -> false
+Number, "length" -> false
+Number, "toString" -> true
+Number, "charAt" -> false
+Number, "constructor" -> true
+Number, "prototype" -> false
+Number, "onPrototype" -> true
+Number, "onObjectPrototype" -> true
+Number, "0" -> false
+Number, "" -> false
+Boolean, "missing" -> false
+Boolean, "length" -> false
+Boolean, "toString" -> true
+Boolean, "charAt" -> false
+Boolean, "constructor" -> true
+Boolean, "prototype" -> false
+Boolean, "onPrototype" -> true
+Boolean, "onObjectPrototype" -> true
+Boolean, "0" -> false
+Boolean, "" -> false
+String, "missing" -> false
+String, "length" -> true
+String, "toString" -> true
+String, "charAt" -> true
+String, "constructor" -> true
+String, "prototype" -> false
+String, "onPrototype" -> true
+String, "onObjectPrototype" -> true
+String, "0" -> false
+String, "" -> false
+sealed, "missing" -> false
+sealed, "length" -> false
+sealed, "toString" -> true
+sealed, "charAt" -> false
+sealed, "constructor" -> true
+sealed, "prototype" -> false
+sealed, "onPrototype" -> true
+sealed, "onObjectPrototype" -> true
+sealed, "own" -> false
+sealed, "variable" -> true
+sealed, "constant" -> true
+sealed, "getter" -> true
+sealed, "setter" -> true
+sealed, "method" -> true
+sealed, "0" -> false
+sealed, "" -> false
+dynamic, "missing" -> false
+dynamic, "length" -> false
+dynamic, "toString" -> true
+dynamic, "charAt" -> false
+dynamic, "constructor" -> true
+dynamic, "prototype" -> false
+dynamic, "onPrototype" -> true
+dynamic, "onObjectPrototype" -> true
+dynamic, "own" -> true
+dynamic, "variable" -> true
+dynamic, "constant" -> true
+dynamic, "getter" -> true
+dynamic, "setter" -> true
+dynamic, "method" -> true
+dynamic, "0" -> false
+dynamic, "" -> false
+// call
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "toString" -> [class RangeError]
+  RangeError: Error #1003: The radix argument must be between 2 and 36; got 1.
+	at Number$/_numberToString()
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "constructor" -> 1
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "onPrototype" -> "onPrototype(1)"
+int, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "toString" -> [class RangeError]
+  RangeError: Error #1003: The radix argument must be between 2 and 36; got 1.
+	at Number$/_numberToString()
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "constructor" -> 1
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "onPrototype" -> "onPrototype(1)"
+Number, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "toString" -> [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on Boolean/http://adobe.com/AS3/2006/builtin::toString(). Expected 0, got 1.
+	at Function/<anonymous>()
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "constructor" -> true
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> "onPrototype(1)"
+Boolean, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "length" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+String, "toString" -> [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on String/http://adobe.com/AS3/2006/builtin::toString(). Expected 0, got 1.
+	at Function/<anonymous>()
+String, "charAt" -> "e"
+String, "constructor" -> "1"
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "onPrototype" -> "onPrototype(1)"
+String, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+sealed, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> "[object Sealed]"
+sealed, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 1 to Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> "onPrototype(1)"
+sealed, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+sealed, "own" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+sealed, "constant" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+sealed, "getter" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+sealed, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> "method(1)"
+sealed, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "length" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "toString" -> "[object Dynamic]"
+dynamic, "charAt" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "constructor" -> [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 1 to Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "prototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "onPrototype" -> "onPrototype(1)"
+dynamic, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "own" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "variable" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "constant" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "getter" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> "method(1)"
+dynamic, "0" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+dynamic, "" -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+// construct
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "toString" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Number/http://adobe.com/AS3/2006/builtin::toString() as constructor.
+	at Function/<anonymous>()
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "constructor" -> 1
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "onPrototype" -> [object Object]
+int, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "toString" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Number/http://adobe.com/AS3/2006/builtin::toString() as constructor.
+	at Function/<anonymous>()
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "constructor" -> 1
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "onPrototype" -> [object Object]
+Number, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "toString" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Boolean/http://adobe.com/AS3/2006/builtin::toString() as constructor.
+	at Function/<anonymous>()
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "constructor" -> true
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> [object Object]
+Boolean, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "length" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+String, "toString" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method String/http://adobe.com/AS3/2006/builtin::toString() as constructor.
+	at Function/<anonymous>()
+String, "charAt" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method String/http://adobe.com/AS3/2006/builtin::charAt() as constructor.
+	at Function/<anonymous>()
+String, "constructor" -> "1"
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "onPrototype" -> [object Object]
+String, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+sealed, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> [object Object]
+sealed, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on Sealed(). Expected 0, got 1.
+	at Function/<anonymous>()
+sealed, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> [object Object]
+sealed, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+sealed, "own" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+sealed, "constant" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+sealed, "getter" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+sealed, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Sealed/method() as constructor.
+	at Function/<anonymous>()
+sealed, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "length" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "toString" -> [object Object]
+dynamic, "charAt" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "constructor" -> [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on Dynamic(). Expected 0, got 1.
+	at Function/<anonymous>()
+dynamic, "prototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "onPrototype" -> [object Object]
+dynamic, "onObjectPrototype" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "own" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "variable" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "constant" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "getter" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Sealed/method() as constructor.
+	at Function/<anonymous>()
+dynamic, "0" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+dynamic, "" -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+// increment
+int, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+int, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Number.
+	at Function/<anonymous>()
+int, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+int, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Number.
+	at Function/<anonymous>()
+int, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+int, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+Number, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Number.
+	at Function/<anonymous>()
+Number, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+Number, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Number.
+	at Function/<anonymous>()
+Number, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+Number, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+Boolean, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Boolean.
+	at Function/<anonymous>()
+Boolean, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Boolean.
+	at Function/<anonymous>()
+Boolean, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Boolean.
+	at Function/<anonymous>()
+Boolean, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+Boolean, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+String, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "length" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property length on String.
+	at Function/<anonymous>()
+String, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on String.
+	at Function/<anonymous>()
+String, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method charAt on String.
+	at Function/<anonymous>()
+String, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on String.
+	at Function/<anonymous>()
+String, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on String.
+	at Function/<anonymous>()
+String, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on String.
+	at Function/<anonymous>()
+String, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+String, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+sealed, "missing" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "length" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "toString" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "charAt" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property charAt not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "constructor" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constructor on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class Sealed]
+sealed, "prototype" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property prototype not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "onPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "onObjectPrototype" -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onObjectPrototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "value"
+sealed, "own" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property own not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "variable" -> NaN
+  afterwards -> NaN
+sealed, "constant" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "constant"
+sealed, "getter" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> "getter"
+sealed, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+sealed, "method" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Sealed.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+sealed, "0" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+sealed, "" -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+dynamic, "missing" -> NaN
+  afterwards -> NaN
+dynamic, "length" -> NaN
+  afterwards -> NaN
+dynamic, "toString" -> NaN
+  afterwards -> NaN
+dynamic, "charAt" -> NaN
+  afterwards -> NaN
+dynamic, "constructor" -> NaN
+  afterwards -> NaN
+dynamic, "prototype" -> NaN
+  afterwards -> NaN
+dynamic, "onPrototype" -> NaN
+  afterwards -> NaN
+dynamic, "onObjectPrototype" -> NaN
+  afterwards -> NaN
+dynamic, "own" -> NaN
+  afterwards -> NaN
+dynamic, "variable" -> NaN
+  afterwards -> NaN
+dynamic, "constant" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> "constant"
+dynamic, "getter" -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> "getter"
+dynamic, "setter" -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+dynamic, "method" -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+  afterwards -> function Function() {}
+dynamic, "0" -> NaN
+  afterwards -> NaN
+dynamic, "" -> NaN
+  afterwards -> NaN
+// hasOwnProperty
+int, "missing" -> false
+int, "length" -> false
+int, "toString" -> false
+int, "charAt" -> false
+int, "constructor" -> false
+int, "prototype" -> false
+int, "onPrototype" -> false
+int, "onObjectPrototype" -> false
+int, "0" -> false
+int, "" -> false
+Number, "missing" -> false
+Number, "length" -> false
+Number, "toString" -> false
+Number, "charAt" -> false
+Number, "constructor" -> false
+Number, "prototype" -> false
+Number, "onPrototype" -> false
+Number, "onObjectPrototype" -> false
+Number, "0" -> false
+Number, "" -> false
+Boolean, "missing" -> false
+Boolean, "length" -> false
+Boolean, "toString" -> false
+Boolean, "charAt" -> false
+Boolean, "constructor" -> false
+Boolean, "prototype" -> false
+Boolean, "onPrototype" -> false
+Boolean, "onObjectPrototype" -> false
+Boolean, "0" -> false
+Boolean, "" -> false
+String, "missing" -> false
+String, "length" -> true
+String, "toString" -> false
+String, "charAt" -> false
+String, "constructor" -> false
+String, "prototype" -> false
+String, "onPrototype" -> false
+String, "onObjectPrototype" -> false
+String, "0" -> false
+String, "" -> false
+sealed, "missing" -> false
+sealed, "length" -> false
+sealed, "toString" -> false
+sealed, "charAt" -> false
+sealed, "constructor" -> false
+sealed, "prototype" -> false
+sealed, "onPrototype" -> false
+sealed, "onObjectPrototype" -> false
+sealed, "own" -> false
+sealed, "variable" -> true
+sealed, "constant" -> true
+sealed, "getter" -> true
+sealed, "setter" -> true
+sealed, "method" -> true
+sealed, "0" -> false
+sealed, "" -> false
+dynamic, "missing" -> false
+dynamic, "length" -> false
+dynamic, "toString" -> false
+dynamic, "charAt" -> false
+dynamic, "constructor" -> false
+dynamic, "prototype" -> false
+dynamic, "onPrototype" -> false
+dynamic, "onObjectPrototype" -> false
+dynamic, "own" -> true
+dynamic, "variable" -> true
+dynamic, "constant" -> true
+dynamic, "getter" -> true
+dynamic, "setter" -> true
+dynamic, "method" -> true
+dynamic, "0" -> false
+dynamic, "" -> false
+// propertyIsEnumerable
+int, "missing" -> false
+int, "length" -> false
+int, "toString" -> false
+int, "charAt" -> false
+int, "constructor" -> false
+int, "prototype" -> false
+int, "onPrototype" -> false
+int, "onObjectPrototype" -> false
+int, "0" -> false
+int, "" -> false
+Number, "missing" -> false
+Number, "length" -> false
+Number, "toString" -> false
+Number, "charAt" -> false
+Number, "constructor" -> false
+Number, "prototype" -> false
+Number, "onPrototype" -> false
+Number, "onObjectPrototype" -> false
+Number, "0" -> false
+Number, "" -> false
+Boolean, "missing" -> false
+Boolean, "length" -> false
+Boolean, "toString" -> false
+Boolean, "charAt" -> false
+Boolean, "constructor" -> false
+Boolean, "prototype" -> false
+Boolean, "onPrototype" -> false
+Boolean, "onObjectPrototype" -> false
+Boolean, "0" -> false
+Boolean, "" -> false
+String, "missing" -> false
+String, "length" -> false
+String, "toString" -> false
+String, "charAt" -> false
+String, "constructor" -> false
+String, "prototype" -> false
+String, "onPrototype" -> false
+String, "onObjectPrototype" -> false
+String, "0" -> false
+String, "" -> false
+sealed, "missing" -> false
+sealed, "length" -> false
+sealed, "toString" -> false
+sealed, "charAt" -> false
+sealed, "constructor" -> false
+sealed, "prototype" -> false
+sealed, "onPrototype" -> false
+sealed, "onObjectPrototype" -> false
+sealed, "own" -> false
+sealed, "variable" -> false
+sealed, "constant" -> false
+sealed, "getter" -> false
+sealed, "setter" -> false
+sealed, "method" -> false
+sealed, "0" -> false
+sealed, "" -> false
+dynamic, "missing" -> false
+dynamic, "length" -> false
+dynamic, "toString" -> false
+dynamic, "charAt" -> false
+dynamic, "constructor" -> false
+dynamic, "prototype" -> false
+dynamic, "onPrototype" -> false
+dynamic, "onObjectPrototype" -> false
+dynamic, "own" -> true
+dynamic, "variable" -> false
+dynamic, "constant" -> false
+dynamic, "getter" -> false
+dynamic, "setter" -> false
+dynamic, "method" -> false
+dynamic, "0" -> false
+dynamic, "" -> false
+// static names, int
+get missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+get length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+set missing -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+set length -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Number.
+	at Function/<anonymous>()
+set toString -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+set onPrototype -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on Number.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on Number.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Number and there is no default value.
+	at Function/<anonymous>()
+call missing -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call length -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call setter -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct length -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct setter -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Number.
+	at Function/<anonymous>()
+delete length -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Number.
+	at Function/<anonymous>()
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Number.
+	at Function/<anonymous>()
+// static names, Number
+get missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+get length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Number and there is no default value.
+	at Function/<anonymous>()
+set missing -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+set length -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Number.
+	at Function/<anonymous>()
+set toString -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Number.
+	at Function/<anonymous>()
+set onPrototype -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Number.
+	at Function/<anonymous>()
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on Number.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on Number.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Number and there is no default value.
+	at Function/<anonymous>()
+call missing -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call length -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call setter -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct length -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct setter -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Number.
+	at Function/<anonymous>()
+delete length -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Number.
+	at Function/<anonymous>()
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Number.
+	at Function/<anonymous>()
+// static names, Boolean
+get missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+get length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+set missing -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Boolean.
+	at Function/<anonymous>()
+set length -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Boolean.
+	at Function/<anonymous>()
+set toString -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on Boolean.
+	at Function/<anonymous>()
+set onPrototype -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Boolean.
+	at Function/<anonymous>()
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on Boolean.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on Boolean.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+call missing -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call length -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call setter -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct length -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct setter -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Boolean.
+	at Function/<anonymous>()
+delete length -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on Boolean.
+	at Function/<anonymous>()
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Boolean.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Boolean.
+	at Function/<anonymous>()
+// static names, String
+get missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+get length -> 4
+set missing -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on String.
+	at Function/<anonymous>()
+set length -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property length on String.
+	at Function/<anonymous>()
+set toString -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method toString on String.
+	at Function/<anonymous>()
+set onPrototype -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on String.
+	at Function/<anonymous>()
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on String.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on String.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on String and there is no default value.
+	at Function/<anonymous>()
+call missing -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call length -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call setter -> [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct length -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct setter -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on String.
+	at Function/<anonymous>()
+delete length -> [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property length on String.
+	at Function/<anonymous>()
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on String.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type String.
+	at Function/<anonymous>()
+// static names, sealed
+get missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+get length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+set missing -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Function/<anonymous>()
+set length -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Test.as$1.Sealed.
+	at Function/<anonymous>()
+set toString -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on Test.as$1.Sealed.
+	at Function/<anonymous>()
+set onPrototype -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property onPrototype on Test.as$1.Sealed.
+	at Function/<anonymous>()
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Sealed.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Sealed.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+call missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+call length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+call setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+construct length -> [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+construct setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Sealed/method() as constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> false
+delete length -> false
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1081: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.Sealed.
+	at Function/<anonymous>()
+// static names, dynamic
+get missing -> undefined
+get length -> undefined
+set missing -> 5
+set length -> 5
+set toString -> 5
+set onPrototype -> 5
+set constant -> [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+set method -> [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+get setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+call missing -> [class TypeError]
+  TypeError: Error #1006: missing is not a function.
+	at Function/<anonymous>()
+call length -> [class TypeError]
+  TypeError: Error #1006: length is not a function.
+	at Function/<anonymous>()
+call setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+call onPrototype -> "onPrototype(1,2)"
+construct missing -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct length -> [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+construct setter -> [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+construct method -> [class TypeError]
+  TypeError: Error #1064: Cannot call method Sealed/method() as constructor.
+	at Function/<anonymous>()
+construct onPrototype -> function Function() {}
+delete missing -> true
+delete length -> true
+get attribute -> [class ReferenceError]
+  ReferenceError: Error #1081: Property missing not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+set attribute -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+get descendants -> [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.Dynamic.
+	at Function/<anonymous>()
+// setPropertyIsEnumerable, int
+set "missing" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "own" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "length" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "length" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set "" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set null false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set null true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set undefined false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set undefined true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set 0 false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+set 0 true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, Number
+set "missing" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "own" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "length" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "length" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set "" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set null false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set null true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set undefined false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set undefined true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set 0 false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+set 0 true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, Boolean
+set "missing" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "own" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "length" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "length" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set "" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set null false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set null true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set undefined false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set undefined true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set 0 false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+set 0 true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, String
+set "missing" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "own" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "length" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "length" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set "" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set null false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set null true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set undefined false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set undefined true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set 0 false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+set 0 true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on class Object.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, sealed
+set "missing" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "own" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property own on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "own" -> false
+get "own" directly -> false
+set "length" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "length" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property length on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property toString on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set "" true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get "" -> false
+get "" directly -> false
+set null false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set null true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get null -> false
+get null directly -> false
+set undefined false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set undefined true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get undefined -> false
+get undefined directly -> false
+set 0 false -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+set 0 true -> [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Test.as$1.Sealed.
+	at Object$/_setPropertyIsEnumerable()
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, dynamic
+set "missing" false -> undefined
+get "missing" -> false
+get "missing" directly -> false
+set "missing" true -> undefined
+get "missing" -> false
+get "missing" directly -> false
+set "own" false -> undefined
+get "own" -> false
+get "own" directly -> false
+set "own" true -> undefined
+get "own" -> false
+get "own" directly -> true
+set "length" false -> undefined
+get "length" -> false
+get "length" directly -> false
+set "length" true -> undefined
+get "length" -> false
+get "length" directly -> false
+set "toString" false -> undefined
+get "toString" -> false
+get "toString" directly -> false
+set "toString" true -> undefined
+get "toString" -> false
+get "toString" directly -> false
+set "" false -> undefined
+get "" -> false
+get "" directly -> false
+set "" true -> undefined
+get "" -> false
+get "" directly -> false
+set null false -> undefined
+get null -> false
+get null directly -> false
+set null true -> undefined
+get null -> false
+get null directly -> false
+set undefined false -> undefined
+get undefined -> false
+get undefined directly -> false
+set undefined true -> undefined
+get undefined -> false
+get undefined directly -> false
+set 0 false -> undefined
+get 0 -> false
+get 0 directly -> false
+set 0 true -> undefined
+get 0 -> false
+get 0 directly -> false
+// setPropertyIsEnumerable, null
+set "missing" false -> undefined
+get "missing" -> false
+set "missing" true -> undefined
+get "missing" -> false
+set "own" false -> undefined
+get "own" -> false
+set "own" true -> undefined
+get "own" -> false
+set "length" false -> undefined
+get "length" -> false
+set "length" true -> undefined
+get "length" -> false
+set "toString" false -> undefined
+get "toString" -> false
+set "toString" true -> undefined
+get "toString" -> false
+set "" false -> undefined
+get "" -> false
+set "" true -> undefined
+get "" -> false
+set null false -> undefined
+get null -> false
+set null true -> undefined
+get null -> false
+set undefined false -> undefined
+get undefined -> false
+set undefined true -> undefined
+get undefined -> false
+set 0 false -> undefined
+get 0 -> false
+set 0 true -> undefined
+get 0 -> false
+// setPropertyIsEnumerable, undefined
+set "missing" false -> undefined
+get "missing" -> false
+set "missing" true -> undefined
+get "missing" -> false
+set "own" false -> undefined
+get "own" -> false
+set "own" true -> undefined
+get "own" -> false
+set "length" false -> undefined
+get "length" -> false
+set "length" true -> undefined
+get "length" -> false
+set "toString" false -> undefined
+get "toString" -> false
+set "toString" true -> undefined
+get "toString" -> false
+set "" false -> undefined
+get "" -> false
+set "" true -> undefined
+get "" -> false
+set null false -> undefined
+get null -> false
+set null true -> undefined
+get null -> false
+set undefined false -> undefined
+get undefined -> false
+set undefined true -> undefined
+get undefined -> false
+set 0 false -> undefined
+get 0 -> false
+set 0 true -> undefined
+get 0 -> false
+// enumeration, int
+for in -> ""onPrototype""
+for each -> 1
+// enumeration, Number
+for in -> ""onPrototype""
+for each -> 1
+// enumeration, Boolean
+for in -> ""onPrototype""
+for each -> 1
+// enumeration, String
+for in -> ""onPrototype""
+for each -> 1
+// enumeration, sealed
+for in -> ""onPrototype""
+for each -> 1
+// enumeration, dynamic
+for in -> ""onPrototype" "onPrototype" "own""
+for each -> 3
+// enumeration, null
+for in -> ""
+for each -> 0
+// enumeration, undefined
+for in -> ""
+for each -> 0
+// Done
