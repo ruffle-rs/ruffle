@@ -1,0 +1,1936 @@
+// GestureEvent, arguments: default
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+// GestureEvent, clone
+same object: false
+class: [class GestureEvent]
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+// GestureEvent, toString
+toString() -> "[GestureEvent type="a" bubbles=true cancelable=false phase=null localX=0 localY=0 stageX=0 stageY=0 ctrlKey=false altKey=false shiftKey=false]"
+// GestureEvent, arguments: custom
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+// GestureEvent, clone
+same object: false
+class: [class GestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+// GestureEvent, toString
+toString() -> "[GestureEvent type="b" bubbles=false cancelable=true phase="phase" localX=1.5 localY=2.5 stageX=0 stageY=0 ctrlKey=true altKey=false shiftKey=true]"
+// GestureEvent, arguments: custom with other modifiers
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+// GestureEvent, clone
+same object: false
+class: [class GestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+// GestureEvent, toString
+toString() -> "[GestureEvent type="b" bubbles=false cancelable=true phase="phase" localX=1.5 localY=2.5 stageX=0 stageY=0 ctrlKey=true altKey=true shiftKey=false]"
+// GestureEvent, setters
+type = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property type on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+bubbles = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property bubbles on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+cancelable = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property cancelable on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+eventPhase = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property eventPhase on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+target = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property target on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+localX = 1.5 -> 1.5
+localX = -1 -> -1
+localX = NaN -> NaN
+localX = Infinity -> Infinity
+localX = 4294967296 -> 4294967296
+localX = true -> 1
+localX = null -> 0
+localX = undefined -> NaN
+localX = "2" -> 2
+localX = "text" -> NaN
+localX = [object Test] -> NaN
+localY = 1.5 -> 1.5
+localY = -1 -> -1
+localY = NaN -> NaN
+localY = Infinity -> Infinity
+localY = 4294967296 -> 4294967296
+localY = true -> 1
+localY = null -> 0
+localY = undefined -> NaN
+localY = "2" -> 2
+localY = "text" -> NaN
+localY = [object Test] -> NaN
+stageX = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property stageX on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+stageY = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property stageY on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+ctrlKey = 1.5 -> true
+ctrlKey = -1 -> true
+ctrlKey = NaN -> false
+ctrlKey = Infinity -> true
+ctrlKey = 4294967296 -> true
+ctrlKey = true -> true
+ctrlKey = null -> false
+ctrlKey = undefined -> false
+ctrlKey = "2" -> true
+ctrlKey = "text" -> true
+ctrlKey = [object Test] -> true
+altKey = 1.5 -> true
+altKey = -1 -> true
+altKey = NaN -> false
+altKey = Infinity -> true
+altKey = 4294967296 -> true
+altKey = true -> true
+altKey = null -> false
+altKey = undefined -> false
+altKey = "2" -> true
+altKey = "text" -> true
+altKey = [object Test] -> true
+shiftKey = 1.5 -> true
+shiftKey = -1 -> true
+shiftKey = NaN -> false
+shiftKey = Infinity -> true
+shiftKey = 4294967296 -> true
+shiftKey = true -> true
+shiftKey = null -> false
+shiftKey = undefined -> false
+shiftKey = "2" -> true
+shiftKey = "text" -> true
+shiftKey = [object Test] -> true
+commandKey = 1.5 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = -1 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = NaN -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = Infinity -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = 4294967296 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = true -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = null -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = undefined -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = "2" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = "text" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = [object Test] -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = 1.5 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = -1 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = NaN -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = Infinity -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = 4294967296 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = true -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = null -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = undefined -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = "2" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = "text" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = [object Test] -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.GestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+phase = 1.5 -> "1.5"
+phase = -1 -> "-1"
+phase = NaN -> "NaN"
+phase = Infinity -> "Infinity"
+phase = 4294967296 -> "4294967296"
+phase = true -> "true"
+phase = null -> null
+phase = undefined -> null
+phase = "2" -> "2"
+phase = "text" -> "text"
+phase = [object Test] -> "[object Test]"
+// GestureEvent, target rotated, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
+// GestureEvent, target flat, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
+// GestureEvent, target rotated, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
+// GestureEvent, target flat, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
+// GestureEvent, target removed from the stage after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// GestureEvent, target moved after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// GestureEvent, clone of the dispatched event
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// GestureEvent, target is the stage
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 3.3
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 0, -107374182.4
+local -1.26, 0 -> stage -1.25, 0
+local -1.26, 3.33 -> stage -1.25, 3.3
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -1.25, -107374182.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage -107374182.4, 0
+local Infinity, 3.33 -> stage -107374182.4, 3.3
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374182.4, -107374182.4
+local 10000000000, 0 -> stage -107374182.4, 0
+local 10000000000, 3.33 -> stage -107374182.4, 3.3
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374182.4, -107374182.4
+// GestureEvent, target isn't a display object
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 0
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 0, 0
+local -1.26, 0 -> stage 0, 0
+local -1.26, 3.33 -> stage 0, 0
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 0, 0
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 0, 0
+local Infinity, 3.33 -> stage 0, 0
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0
+local 10000000000, 0 -> stage 0, 0
+local 10000000000, 3.33 -> stage 0, 0
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 0, 0
+// GestureEvent, updateAfterEvent
+not dispatched -> undefined
+in the listener -> undefined
+// PressAndTapGestureEvent, arguments: default
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+tapLocalX -> 0
+tapLocalY -> 0
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, clone
+same object: false
+class: [class PressAndTapGestureEvent]
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+tapLocalX -> 0
+tapLocalY -> 0
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.PressAndTapGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::PressAndTapGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// PressAndTapGestureEvent, arguments: custom
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, clone
+same object: false
+class: [class PressAndTapGestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.PressAndTapGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::PressAndTapGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// PressAndTapGestureEvent, arguments: custom with other modifiers
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, clone
+same object: false
+class: [class PressAndTapGestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.PressAndTapGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::PressAndTapGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// PressAndTapGestureEvent, setters
+tapLocalX = 1.5 -> 1.5
+tapLocalX = -1 -> -1
+tapLocalX = NaN -> NaN
+tapLocalX = Infinity -> Infinity
+tapLocalX = 4294967296 -> 4294967296
+tapLocalX = true -> 1
+tapLocalX = null -> 0
+tapLocalX = undefined -> NaN
+tapLocalX = "2" -> 2
+tapLocalX = "text" -> NaN
+tapLocalX = [object Test] -> NaN
+tapLocalY = 1.5 -> 1.5
+tapLocalY = -1 -> -1
+tapLocalY = NaN -> NaN
+tapLocalY = Infinity -> Infinity
+tapLocalY = 4294967296 -> 4294967296
+tapLocalY = true -> 1
+tapLocalY = null -> 0
+tapLocalY = undefined -> NaN
+tapLocalY = "2" -> 2
+tapLocalY = "text" -> NaN
+tapLocalY = [object Test] -> NaN
+tapStageX = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property tapStageX on flash.events.PressAndTapGestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+tapStageY = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property tapStageY on flash.events.PressAndTapGestureEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+// PressAndTapGestureEvent, target rotated, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 111
+tapStageY -> 211.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 111
+tapStageY -> 211.75
+local 0, 0 -> stage 120, 210, tap stage 120, 210
+local 0, 3.33 -> stage 113.4, 210, tap stage 113.4, 210
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210, tap stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4, tap stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4, tap stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4, tap stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2, tap stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2, tap stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2, tap stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2, tap stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2, tap stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2, tap stage -107374062.4, -53686881.2
+// PressAndTapGestureEvent, target flat, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 110
+tapStageY -> 205.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 110
+tapStageY -> 205.25
+local 0, 0 -> stage 110, 203, tap stage 110, 203
+local 0, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203, tap stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage 110, 203, tap stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203, tap stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+// PressAndTapGestureEvent, target rotated, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 111
+tapStageY -> 211.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 111
+tapStageY -> 211.75
+local 0, 0 -> stage 120, 210, tap stage 120, 210
+local 0, 3.33 -> stage 113.4, 210, tap stage 113.4, 210
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210, tap stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4, tap stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4, tap stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4, tap stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2, tap stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2, tap stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2, tap stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2, tap stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2, tap stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2, tap stage -107374062.4, -53686881.2
+// PressAndTapGestureEvent, target flat, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 110
+tapStageY -> 205.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 110
+tapStageY -> 205.25
+local 0, 0 -> stage 110, 203, tap stage 110, 203
+local 0, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203, tap stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage 110, 203, tap stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203, tap stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
+// PressAndTapGestureEvent, target removed from the stage after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, target moved after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, clone of the dispatched event
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+// PressAndTapGestureEvent, target is the stage
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 3.5
+tapStageY -> 4.5
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 3.5
+tapStageY -> 4.5
+local 0, 0 -> stage 0, 0, tap stage 0, 0
+local 0, 3.33 -> stage 0, 3.3, tap stage 0, 3.3
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage 0, -107374182.4, tap stage 0, -107374182.4
+local -1.26, 0 -> stage -1.25, 0, tap stage -1.25, 0
+local -1.26, 3.33 -> stage -1.25, 3.3, tap stage -1.25, 3.3
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage -1.25, -107374182.4, tap stage -1.25, -107374182.4
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage -107374182.4, 0, tap stage -107374182.4, 0
+local Infinity, 3.33 -> stage -107374182.4, 3.3, tap stage -107374182.4, 3.3
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage -107374182.4, -107374182.4, tap stage -107374182.4, -107374182.4
+local 10000000000, 0 -> stage -107374182.4, 0, tap stage -107374182.4, 0
+local 10000000000, 3.33 -> stage -107374182.4, 3.3, tap stage -107374182.4, 3.3
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374182.4, -107374182.4, tap stage -107374182.4, -107374182.4
+// PressAndTapGestureEvent, target isn't a display object
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+tapLocalX -> 3.5
+tapLocalY -> 4.5
+tapStageX -> 0
+tapStageY -> 0
+local 0, 0 -> stage 0, 0, tap stage 0, 0
+local 0, 3.33 -> stage 0, 0, tap stage 0, 0
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 0, -Infinity -> stage 0, 0, tap stage 0, 0
+local -1.26, 0 -> stage 0, 0, tap stage 0, 0
+local -1.26, 3.33 -> stage 0, 0, tap stage 0, 0
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local -1.26, -Infinity -> stage 0, 0, tap stage 0, 0
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, 0 -> stage 0, 0, tap stage 0, 0
+local Infinity, 3.33 -> stage 0, 0, tap stage 0, 0
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0, tap stage 0, 0
+local 10000000000, 0 -> stage 0, 0, tap stage 0, 0
+local 10000000000, 3.33 -> stage 0, 0, tap stage 0, 0
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
+local 10000000000, -Infinity -> stage 0, 0, tap stage 0, 0
+// PressAndTapGestureEvent, updateAfterEvent
+not dispatched -> undefined
+in the listener -> undefined
+// TransformGestureEvent, arguments: default
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+scaleX -> 1
+scaleY -> 1
+rotation -> 0
+offsetX -> 0
+offsetY -> 0
+velocity -> NaN
+// TransformGestureEvent, clone
+same object: false
+class: [class TransformGestureEvent]
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> 0
+localY -> 0
+stageX -> 0
+stageY -> 0
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> null
+scaleX -> 1
+scaleY -> 1
+rotation -> 0
+offsetX -> 0
+offsetY -> 0
+velocity -> NaN
+// TransformGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.TransformGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::TransformGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// TransformGestureEvent, arguments: custom
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+scaleX -> 3.5
+scaleY -> 4.5
+rotation -> 5.5
+offsetX -> 6.5
+offsetY -> 7.5
+velocity -> NaN
+// TransformGestureEvent, clone
+same object: false
+class: [class TransformGestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+scaleX -> 3.5
+scaleY -> 4.5
+rotation -> 5.5
+offsetX -> 6.5
+offsetY -> 7.5
+velocity -> NaN
+// TransformGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.TransformGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::TransformGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// TransformGestureEvent, arguments: custom with other modifiers
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+scaleX -> 3.5
+scaleY -> 4.5
+rotation -> 5.5
+offsetX -> 6.5
+offsetY -> 7.5
+velocity -> NaN
+// TransformGestureEvent, clone
+same object: false
+class: [class TransformGestureEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+phase -> "phase"
+scaleX -> 3.5
+scaleY -> 4.5
+rotation -> 5.5
+offsetX -> 6.5
+offsetY -> 7.5
+velocity -> NaN
+// TransformGestureEvent, toString
+toString() -> [class ReferenceError]
+ReferenceError: Error #1069: Property args not found on flash.events.TransformGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::TransformGestureEvent/toString()
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testConstructor()
+	at Test()
+// TransformGestureEvent, setters
+scaleX = 1.5 -> 1.5
+scaleX = -1 -> -1
+scaleX = NaN -> NaN
+scaleX = Infinity -> Infinity
+scaleX = 4294967296 -> 4294967296
+scaleX = true -> 1
+scaleX = null -> 0
+scaleX = undefined -> NaN
+scaleX = "2" -> 2
+scaleX = "text" -> NaN
+scaleX = [object Test] -> NaN
+scaleY = 1.5 -> 1.5
+scaleY = -1 -> -1
+scaleY = NaN -> NaN
+scaleY = Infinity -> Infinity
+scaleY = 4294967296 -> 4294967296
+scaleY = true -> 1
+scaleY = null -> 0
+scaleY = undefined -> NaN
+scaleY = "2" -> 2
+scaleY = "text" -> NaN
+scaleY = [object Test] -> NaN
+rotation = 1.5 -> 1.5
+rotation = -1 -> -1
+rotation = NaN -> NaN
+rotation = Infinity -> Infinity
+rotation = 4294967296 -> 4294967296
+rotation = true -> 1
+rotation = null -> 0
+rotation = undefined -> NaN
+rotation = "2" -> 2
+rotation = "text" -> NaN
+rotation = [object Test] -> NaN
+offsetX = 1.5 -> 1.5
+offsetX = -1 -> -1
+offsetX = NaN -> NaN
+offsetX = Infinity -> Infinity
+offsetX = 4294967296 -> 4294967296
+offsetX = true -> 1
+offsetX = null -> 0
+offsetX = undefined -> NaN
+offsetX = "2" -> 2
+offsetX = "text" -> NaN
+offsetX = [object Test] -> NaN
+offsetY = 1.5 -> 1.5
+offsetY = -1 -> -1
+offsetY = NaN -> NaN
+offsetY = Infinity -> Infinity
+offsetY = 4294967296 -> 4294967296
+offsetY = true -> 1
+offsetY = null -> 0
+offsetY = undefined -> NaN
+offsetY = "2" -> 2
+offsetY = "text" -> NaN
+offsetY = [object Test] -> NaN
+velocity = 1.5 -> 1.5
+velocity = -1 -> -1
+velocity = NaN -> NaN
+velocity = Infinity -> Infinity
+velocity = 4294967296 -> 4294967296
+velocity = true -> 1
+velocity = null -> 0
+velocity = undefined -> NaN
+velocity = "2" -> 2
+velocity = "text" -> NaN
+velocity = [object Test] -> NaN
+// TransformGestureEvent, updateAfterEvent
+not dispatched -> undefined
+in the listener -> undefined
+// TouchEvent, arguments: default
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> NaN
+localY -> NaN
+stageX -> NaN
+stageY -> NaN
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+touchPointID -> 0
+isPrimaryTouchPoint -> false
+sizeX -> NaN
+sizeY -> NaN
+pressure -> NaN
+relatedObject -> null
+isRelatedObjectInaccessible -> false
+// TouchEvent, clone
+same object: false
+class: [class TouchEvent]
+type -> "a"
+bubbles -> true
+cancelable -> false
+eventPhase -> 2
+target -> null
+localX -> NaN
+localY -> NaN
+stageX -> NaN
+stageY -> NaN
+ctrlKey -> false
+altKey -> false
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+touchPointID -> 0
+isPrimaryTouchPoint -> false
+sizeX -> NaN
+sizeY -> NaN
+pressure -> NaN
+relatedObject -> null
+isRelatedObjectInaccessible -> false
+// TouchEvent, toString
+toString() -> "[TouchEvent type="a" bubbles=true cancelable=false eventPhase=2 touchPointID=0 isPrimaryTouchPoint=false localX=NaN localY=NaN stageX=NaN stageY=NaN sizeX=NaN sizeY=NaN pressure=NaN relatedObject=null ctrlKey=false altKey=false shiftKey=false]"
+// TouchEvent, arguments: custom
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+touchPointID -> 3
+isPrimaryTouchPoint -> true
+sizeX -> 3.5
+sizeY -> 4.5
+pressure -> 5.5
+relatedObject -> [object Test]
+isRelatedObjectInaccessible -> false
+// TouchEvent, clone
+same object: false
+class: [class TouchEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> false
+shiftKey -> true
+commandKey is missing
+controlKey is missing
+touchPointID -> 3
+isPrimaryTouchPoint -> true
+sizeX -> 3.5
+sizeY -> 4.5
+pressure -> 5.5
+relatedObject -> [object Test]
+isRelatedObjectInaccessible -> false
+// TouchEvent, toString
+toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=false shiftKey=true]"
+// TouchEvent, arguments: custom with other modifiers
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+touchPointID -> 3
+isPrimaryTouchPoint -> true
+sizeX -> 3.5
+sizeY -> 4.5
+pressure -> 5.5
+relatedObject -> [object Test]
+isRelatedObjectInaccessible -> false
+// TouchEvent, clone
+same object: false
+class: [class TouchEvent]
+type -> "b"
+bubbles -> false
+cancelable -> true
+eventPhase -> 2
+target -> null
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+ctrlKey -> true
+altKey -> true
+shiftKey -> false
+commandKey is missing
+controlKey is missing
+touchPointID -> 3
+isPrimaryTouchPoint -> true
+sizeX -> 3.5
+sizeY -> 4.5
+pressure -> 5.5
+relatedObject -> [object Test]
+isRelatedObjectInaccessible -> false
+// TouchEvent, toString
+toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=true shiftKey=false]"
+// TouchEvent, setters
+type = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property type on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+bubbles = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property bubbles on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+cancelable = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property cancelable on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+eventPhase = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property eventPhase on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+target = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property target on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+localX = 1.5 -> 1.5
+localX = -1 -> -1
+localX = NaN -> NaN
+localX = Infinity -> Infinity
+localX = 4294967296 -> 4294967296
+localX = true -> 1
+localX = null -> 0
+localX = undefined -> NaN
+localX = "2" -> 2
+localX = "text" -> NaN
+localX = [object Test] -> NaN
+localY = 1.5 -> 1.5
+localY = -1 -> -1
+localY = NaN -> NaN
+localY = Infinity -> Infinity
+localY = 4294967296 -> 4294967296
+localY = true -> 1
+localY = null -> 0
+localY = undefined -> NaN
+localY = "2" -> 2
+localY = "text" -> NaN
+localY = [object Test] -> NaN
+stageX = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property stageX on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+stageY = 5 -> [class ReferenceError]
+ReferenceError: Error #1074: Illegal write to read-only property stageY on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+ctrlKey = 1.5 -> true
+ctrlKey = -1 -> true
+ctrlKey = NaN -> false
+ctrlKey = Infinity -> true
+ctrlKey = 4294967296 -> true
+ctrlKey = true -> true
+ctrlKey = null -> false
+ctrlKey = undefined -> false
+ctrlKey = "2" -> true
+ctrlKey = "text" -> true
+ctrlKey = [object Test] -> true
+altKey = 1.5 -> true
+altKey = -1 -> true
+altKey = NaN -> false
+altKey = Infinity -> true
+altKey = 4294967296 -> true
+altKey = true -> true
+altKey = null -> false
+altKey = undefined -> false
+altKey = "2" -> true
+altKey = "text" -> true
+altKey = [object Test] -> true
+shiftKey = 1.5 -> true
+shiftKey = -1 -> true
+shiftKey = NaN -> false
+shiftKey = Infinity -> true
+shiftKey = 4294967296 -> true
+shiftKey = true -> true
+shiftKey = null -> false
+shiftKey = undefined -> false
+shiftKey = "2" -> true
+shiftKey = "text" -> true
+shiftKey = [object Test] -> true
+commandKey = 1.5 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = -1 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = NaN -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = Infinity -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = 4294967296 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = true -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = null -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = undefined -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = "2" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = "text" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+commandKey = [object Test] -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property commandKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = 1.5 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = -1 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = NaN -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = Infinity -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = 4294967296 -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = true -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = null -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = undefined -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = "2" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = "text" -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+controlKey = [object Test] -> [class ReferenceError]
+ReferenceError: Error #1056: Cannot create property controlKey on flash.events.TouchEvent.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+touchPointID = 1.5 -> 1
+touchPointID = -1 -> -1
+touchPointID = NaN -> 0
+touchPointID = Infinity -> 0
+touchPointID = 4294967296 -> 0
+touchPointID = true -> 1
+touchPointID = null -> 0
+touchPointID = undefined -> 0
+touchPointID = "2" -> 2
+touchPointID = "text" -> 0
+touchPointID = [object Test] -> 0
+isPrimaryTouchPoint = 1.5 -> true
+isPrimaryTouchPoint = -1 -> true
+isPrimaryTouchPoint = NaN -> false
+isPrimaryTouchPoint = Infinity -> true
+isPrimaryTouchPoint = 4294967296 -> true
+isPrimaryTouchPoint = true -> true
+isPrimaryTouchPoint = null -> false
+isPrimaryTouchPoint = undefined -> false
+isPrimaryTouchPoint = "2" -> true
+isPrimaryTouchPoint = "text" -> true
+isPrimaryTouchPoint = [object Test] -> true
+sizeX = 1.5 -> 1.5
+sizeX = -1 -> -1
+sizeX = NaN -> NaN
+sizeX = Infinity -> Infinity
+sizeX = 4294967296 -> 4294967296
+sizeX = true -> 1
+sizeX = null -> 0
+sizeX = undefined -> NaN
+sizeX = "2" -> 2
+sizeX = "text" -> NaN
+sizeX = [object Test] -> NaN
+sizeY = 1.5 -> 1.5
+sizeY = -1 -> -1
+sizeY = NaN -> NaN
+sizeY = Infinity -> Infinity
+sizeY = 4294967296 -> 4294967296
+sizeY = true -> 1
+sizeY = null -> 0
+sizeY = undefined -> NaN
+sizeY = "2" -> 2
+sizeY = "text" -> NaN
+sizeY = [object Test] -> NaN
+pressure = 1.5 -> 1.5
+pressure = -1 -> -1
+pressure = NaN -> NaN
+pressure = Infinity -> Infinity
+pressure = 4294967296 -> 4294967296
+pressure = true -> 1
+pressure = null -> 0
+pressure = undefined -> NaN
+pressure = "2" -> 2
+pressure = "text" -> NaN
+pressure = [object Test] -> NaN
+relatedObject = 1.5 -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert 1.5 to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = -1 -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = NaN -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = Infinity -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = 4294967296 -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296 to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = true -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = null -> null
+relatedObject = undefined -> null
+relatedObject = "2" -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert "2" to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = "text" -> [class TypeError]
+TypeError: Error #1034: Type Coercion failed: cannot convert "text" to flash.display.InteractiveObject.
+	at Function/<anonymous>()
+	at Test$/attempt()
+	at Test/testSetters()
+	at Test()
+relatedObject = [object Test] -> [object Test]
+isRelatedObjectInaccessible = 1.5 -> true
+isRelatedObjectInaccessible = -1 -> true
+isRelatedObjectInaccessible = NaN -> false
+isRelatedObjectInaccessible = Infinity -> true
+isRelatedObjectInaccessible = 4294967296 -> true
+isRelatedObjectInaccessible = true -> true
+isRelatedObjectInaccessible = null -> false
+isRelatedObjectInaccessible = undefined -> false
+isRelatedObjectInaccessible = "2" -> true
+isRelatedObjectInaccessible = "text" -> true
+isRelatedObjectInaccessible = [object Test] -> true
+// TouchEvent, target rotated, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
+// TouchEvent, target flat, on stage: false
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
+// TouchEvent, target rotated, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
+// TouchEvent, target flat, on stage: true
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
+// TouchEvent, target removed from the stage after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// TouchEvent, target moved after dispatching
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// TouchEvent, clone of the dispatched event
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+// TouchEvent, target is the stage
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 1.5
+stageY -> 2.5
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 3.3
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 0, -107374182.4
+local -1.26, 0 -> stage -1.25, 0
+local -1.26, 3.33 -> stage -1.25, 3.3
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage -1.25, -107374182.4
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage -107374182.4, 0
+local Infinity, 3.33 -> stage -107374182.4, 3.3
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374182.4, -107374182.4
+local 10000000000, 0 -> stage -107374182.4, 0
+local 10000000000, 3.33 -> stage -107374182.4, 3.3
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374182.4, -107374182.4
+// TouchEvent, target isn't a display object
+in the listener:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+after dispatching:
+localX -> 1.5
+localY -> 2.5
+stageX -> 0
+stageY -> 0
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 0
+local 0, NaN -> stage NaN, NaN
+local 0, -Infinity -> stage 0, 0
+local -1.26, 0 -> stage 0, 0
+local -1.26, 3.33 -> stage 0, 0
+local -1.26, NaN -> stage NaN, NaN
+local -1.26, -Infinity -> stage 0, 0
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
+local NaN, NaN -> stage NaN, NaN
+local NaN, -Infinity -> stage NaN, NaN
+local Infinity, 0 -> stage 0, 0
+local Infinity, 3.33 -> stage 0, 0
+local Infinity, NaN -> stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0
+local 10000000000, 0 -> stage 0, 0
+local 10000000000, 3.33 -> stage 0, 0
+local 10000000000, NaN -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 0, 0
+// TouchEvent, updateAfterEvent
+not dispatched -> undefined
+in the listener -> undefined
+// Done
