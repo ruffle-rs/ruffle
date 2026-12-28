@@ -315,6 +315,11 @@ fn decode<'gc>(
 
                 bytes.push(byte);
             }
+
+            // Code points above U+10FFFF are invalid.
+            if n == 4 && (bytes[0], bytes[1]) >= (0xF4, 0x90) {
+                return Err(make_error_1052(activation, func_name));
+            }
         }
 
         let is_reserved = if bytes.len() == 1 {
