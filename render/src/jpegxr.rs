@@ -13,6 +13,8 @@ use jxr::{
 pub struct JpegXrImage {
     pub width: u32,
     pub height: u32,
+    pub alpha_mode: AlphaMode,
+    pub premultiplied_alpha: bool,
     pub data: Vec<u8>,
 }
 
@@ -31,13 +33,13 @@ pub fn is_gray8(data: &[u8]) -> Result<bool, Error> {
         && info.alpha_mode == AlphaMode::None)
 }
 
-/// Decodes any grayscale or RGB JPEG-XR image (with or without alpha) to
-/// straight (non-premultiplied) 8-bit RGBA.
+/// Decodes any grayscale or RGB JPEG-XR image to 8-bit RGBA, or to 8-bit RGB
+/// if it has no alpha. The colors are only premultiplied if they are stored
+/// that way, see [`JpegXrImage::premultiplied_alpha`].
 ///
-/// Images without alpha get an opaque alpha channel, and grayscale is
-/// replicated into the R, G and B channels. Samples wider than 8 bits are
-/// rounded down to 8 bits.
-pub fn decode_rgba8(data: &[u8]) -> Result<JpegXrImage, Error> {
+/// Grayscale is replicated into the R, G and B channels. Samples wider than
+/// 8 bits are rounded down to 8 bits.
+pub fn decode_rgb8_or_rgba8(data: &[u8]) -> Result<JpegXrImage, Error> {
     let view = JxrView::parse(data)?;
     let info = view.info();
     let (width, height) = info.dimensions();
@@ -70,18 +72,12 @@ pub fn decode_rgba8(data: &[u8]) -> Result<JpegXrImage, Error> {
     };
 
     let data = match channels {
-        1 => samples.iter().flat_map(|&l| [l, l, l, 255]).collect(),
+        1 => samples.iter().flat_map(|&l| [l, l, l]).collect(),
         2 => samples
             .as_chunks::<2>()
             .0
             .iter()
             .flat_map(|&[l, a]| [l, l, l, a])
-            .collect(),
-        3 => samples
-            .as_chunks::<3>()
-            .0
-            .iter()
-            .flat_map(|&[r, g, b]| [r, g, b, 255])
             .collect(),
         _ => samples,
     };
@@ -89,8 +85,28 @@ pub fn decode_rgba8(data: &[u8]) -> Result<JpegXrImage, Error> {
     Ok(JpegXrImage {
         width,
         height,
+        alpha_mode: info.alpha_mode,
+        premultiplied_alpha: info.premultiplied_alpha,
         data,
     })
+}
+
+/// Like [`decode_rgb8_or_rgba8`], but images without alpha get an opaque alpha
+/// channel.
+pub fn decode_rgba8(data: &[u8]) -> Result<JpegXrImage, Error> {
+    let mut image = decode_rgb8_or_rgba8(data)?;
+
+    if image.alpha_mode == AlphaMode::None {
+        image.data = image
+            .data
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .flat_map(|&[r, g, b]| [r, g, b, 255])
+            .collect();
+    }
+
+    Ok(image)
 }
 
 /// Decodes a JPEG-XR image to packed 16-bit RGB565 pixels, as little-endian
@@ -113,6 +129,8 @@ pub fn decode_rgb565(data: &[u8]) -> Result<JpegXrImage, Error> {
     Ok(JpegXrImage {
         width,
         height,
+        alpha_mode: AlphaMode::None,
+        premultiplied_alpha: false,
         data,
     })
 }

@@ -7,7 +7,6 @@
 # printf '\xce\x00\x00\x00' | dd of=image_alpha.jxr bs=1 seek=150 conv=notrunc
 
 num_ticks = 10
-known_failure = true
 
 [[compilers]]
 type = "Asc"
