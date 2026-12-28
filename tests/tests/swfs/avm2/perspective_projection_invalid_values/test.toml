@@ -1,0 +1,14 @@
+num_ticks = 1
+known_failure = true
+
+# Angles differ slightly between Flash Player for Linux and Windows.
+[approximations]
+number_patterns = ['fieldOfView: (\S+)']
+epsilon = 0.0000000000001
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
