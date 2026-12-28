@@ -5,6 +5,13 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+    paths:
+      - 'swf/**'
+      - 'fuzz/**'
+      - 'tools/fuzzer/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/quick_fuzz.yml'
   workflow_dispatch:
 
 concurrency:
