@@ -1,0 +1,33 @@
+source transparent: true, target transparent: true, mergeAlpha: false
+ffc86414: 0 3fca6514 7fc96414 c7c86413 fdc86413 ffc86414
+80c86414: 0 20c76010 40c76414 64c76312 7fc76212 80c76414
+14b9de3: 0 0 0 0 0 100ffff
+source transparent: true, target transparent: true, mergeAlpha: true
+ffc86414: 9030506f ab68564d c7915c35 e7b26120 fec76313 ffc86414
+80c86414: 9030506f 9e4d525c ac68564d bb805a3d c78f5b33 c8905c34
+14b9de3: 9030506f 9030506f 9030506f 9030506f 9030506f 902e506f
+source transparent: true, target transparent: false, mergeAlpha: false
+ffc86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+80c86414: ff305070 ff435264 ff565559 ff6b574b ff7b5941 ff7c5a42
+14b9de3: ff305070 ff305070 ff305070 ff305070 ff305070 ff2f5070
+source transparent: true, target transparent: false, mergeAlpha: true
+ffc86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+80c86414: ff305070 ff435264 ff565559 ff6b574b ff7b5941 ff7c5a42
+14b9de3: ff305070 ff305070 ff305070 ff305070 ff305070 ff2f5070
+source transparent: false, target transparent: true, mergeAlpha: false
+ffc86414: 0 3fca6514 7fc96414 c7c86413 fdc86413 ffc86414
+80c86414: 0 3fca6514 7fc96414 c7c86413 fdc86413 ffc86414
+14b9de3: 0 3f499ee3 7f4a9de3 c74a9ce3 fd4b9ce3 ff4b9de3
+source transparent: false, target transparent: true, mergeAlpha: true
+ffc86414: 9030506f ab68564d c7915c35 e7b26120 fec76313 ffc86414
+80c86414: 9030506f ab68564d c7915c35 e7b26120 fec76313 ffc86414
+14b9de3: 9030506f ab396b99 c74080b8 e74691d2 fe4a9ce2 ff4b9de3
+source transparent: false, target transparent: false, mergeAlpha: false
+ffc86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+80c86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+14b9de3: ff305070 ff36638c ff3d76a9 ff448bc9 ff4a9be2 ff4b9de3
+source transparent: false, target transparent: false, mergeAlpha: true
+ffc86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+80c86414: ff305070 ff565559 ff7c5a42 ffa65f27 ffc66314 ffc86414
+14b9de3: ff305070 ff36638c ff3d76a9 ff448bc9 ff4a9be2 ff4b9de3
+Done
