@@ -2738,9 +2738,9 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "j2k-core"
-version = "0.14.0"
+version = "0.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc87cbba1b8db392e32554cf48ca9bdb24f6d4eca6a4ee7c96515b1b022adb08"
+checksum = "e952c7cb66087bfd152dd7e91a0e0e168f79cff1db2367b008e2b306518e0e55"
 dependencies = [
  "libc",
  "thiserror 2.0.21",
@@ -2879,9 +2879,9 @@ dependencies = [
 
 [[package]]
 name = "jxr"
-version = "0.5.3"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e679c4f5499f4b02558daa128a79aa64e6808136fd3fc80fa8803afd1684532"
+checksum = "91c79f20c45e4643af2e7e8e8416eecdf17860714005e0e1d5bd710de1405d6c"
 dependencies = [
  "jxr-core",
  "jxr-native",
@@ -2891,9 +2891,9 @@ dependencies = [
 
 [[package]]
 name = "jxr-core"
-version = "0.5.1"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ebbbaa060c5cc23ae03b32d24aeeaf9fe2ed96da319c6f74f8454f249c29845"
+checksum = "6fcff8f73aae35a7a561f6082099d63936001211abdf385c8191c496c588bcea"
 dependencies = [
  "j2k-core",
 ]
@@ -2906,9 +2906,9 @@ checksum = "b24234c8ebcf37523036973859f2cf7cbb931a654ff1d24fcb72e30e1ff0591a"
 
 [[package]]
 name = "jxr-native"
-version = "0.5.3"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ccef39b5547cc60b84be2082d88747f23b44b4cfeb3ebb2ad16a46ba28a0170"
+checksum = "3dbbfca41c085ad175157adfb82f7970dde53dd55aea7642bb7e527e8dce52a0"
 dependencies = [
  "fearless_simd",
  "jxr-core",
