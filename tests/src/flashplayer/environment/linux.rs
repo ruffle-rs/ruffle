@@ -1,5 +1,7 @@
 use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, anyhow};
+use std::collections::HashMap;
+use std::ffi::OsString;
 use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
@@ -9,16 +11,14 @@ use temp_dir::TempDir;
 
 #[derive(Debug)]
 pub struct PlayerEnvironment {
-    root: TempDir,
     log_file: PathBuf,
-    display: Option<Xvfb>,
+    env: HashMap<&'static str, OsString>,
+    _display: Option<Xvfb>,
+    _root: TempDir,
 }
 
 impl PlayerEnvironment {
     pub fn new(log_warnings: bool, player: &FlashPlayerDefinition) -> Self {
-        let root = TempDir::new().unwrap();
-        let log_file = root.child(".macromedia/Flash_Player/Logs/flashlog.txt");
-
         let mut config = "TraceOutputFileEnable=1\n".to_string();
         if log_warnings {
             config.push_str("ErrorReportingEnable=1\n");
@@ -28,11 +28,28 @@ impl PlayerEnvironment {
         // interaction.
         config.push_str("SuppressDebuggerExceptionDialogs=1\n");
 
+        let root = TempDir::new().unwrap();
+        let display = player.xvfb.then(|| Xvfb::start().unwrap());
+        let mut env = HashMap::from([
+            ("HOME", root.path().into()),
+            ("LC_ALL", "C".into()),
+            // Some VDPAU drivers (e.g. NVIDIA's) kill Flash Player's X
+            // connection on displays without DRI3, such as Xvfb. Flash Player
+            // works fine without VDPAU, so don't load any driver.
+            ("VDPAU_DRIVER", "none".into()),
+        ]);
+        if let Some(display) = &display {
+            env.insert("DISPLAY", display.name.clone().into());
+        }
+
+        let log_file = root.child(".macromedia/Flash_Player/Logs/flashlog.txt");
         fs::write(root.child("mm.cfg"), config).unwrap();
+
         Self {
-            root,
             log_file,
-            display: player.xvfb.then(|| Xvfb::start().unwrap()),
+            env,
+            _display: display,
+            _root: root,
         }
     }
 
@@ -45,15 +62,7 @@ impl PlayerEnvironment {
     }
 
     pub fn configure(&self, command: &mut Command) {
-        command.env("HOME", self.root.path().to_str().unwrap());
-        command.env("LC_ALL", "C");
-        if let Some(display) = &self.display {
-            command.env("DISPLAY", &display.name);
-        }
-        // Some VDPAU drivers (e.g. NVIDIA's) kill Flash Player's X connection
-        // on displays without DRI3, such as Xvfb. Flash Player works fine
-        // without VDPAU, so don't load any driver.
-        command.env("VDPAU_DRIVER", "none");
+        command.envs(&self.env);
     }
 }
 
