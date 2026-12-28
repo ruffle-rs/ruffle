@@ -29,7 +29,8 @@ struct MainWindow {
     player: PlayerController,
     minimized: bool,
     /// Set from `WindowEvent::Occluded`, which winit only reports on macOS and X11
-    /// (and on X11 only without a compositor). Always false elsewhere.
+    /// (and on X11 only without a compositor), and by `GuiController::render`
+    /// when the surface is occluded. Always false elsewhere.
     occluded: bool,
     mouse_pos: PhysicalPosition<f64>,
 
@@ -58,7 +59,7 @@ impl MainWindow {
             // surface also keeps the size it had before, as `GuiController::resize`
             // refuses to reconfigure it to a zero size.
             if !self.minimized && !self.occluded {
-                self.gui.render(self.player.get());
+                self.gui.render(self.player.get(), &mut self.occluded);
             }
 
             // Important that we return here, or we'll get a feedback loop with egui
@@ -420,13 +421,14 @@ impl MainWindow {
     }
 
     fn render_movie_if_needed(&self) {
+        // The redraw would be skipped, so asking for it would keep the event loop awake.
+        if self.minimized || self.occluded {
+            return;
+        }
+
         let mut player = self.player.get();
         let player_needs_render = player.as_ref().is_some_and(|p| p.needs_render());
-        if player_needs_render
-            && !self.minimized
-            && !self.occluded
-            && let Some(player) = player.as_deref_mut()
-        {
+        if player_needs_render && let Some(player) = player.as_deref_mut() {
             player.render();
         }
         if player_needs_render || self.gui.needs_render() {

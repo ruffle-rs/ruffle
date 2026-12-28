@@ -315,7 +315,7 @@ impl GuiController {
         PhysicalPosition::new(x, y)
     }
 
-    pub fn render(&mut self, mut player: Option<MutexGuard<Player>>) {
+    pub fn render(&mut self, mut player: Option<MutexGuard<Player>>, occluded: &mut bool) {
         let surface_texture = match self.surface.get_current_texture() {
             wgpu::CurrentSurfaceTexture::Success(surface_texture) => surface_texture,
             wgpu::CurrentSurfaceTexture::Suboptimal(surface_texture) => {
@@ -354,6 +354,8 @@ impl GuiController {
                 // Unlike `Timeout`, this returns immediately, so it would repeat
                 // at the movie's frame rate: keep it quiet, it's not an error.
                 tracing::trace!("Surface is occluded, skipping a frame");
+                // winit only reports changes, so not that a window starts out occluded.
+                *occluded = true;
                 return;
             }
             wgpu::CurrentSurfaceTexture::Validation => {
