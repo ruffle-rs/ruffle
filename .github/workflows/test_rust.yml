@@ -296,6 +296,21 @@ jobs:
         if: always()
         run: $COVERAGE_SCRIPT raise_warnings "target/diff-cover/report.json"
 
+  known-failures:
+    needs: changes
+    if: needs.changes.outputs.should_run == 'true' && github.event_name == 'pull_request'
+    name: Compare known failures with Flash Player
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # For PRs, GitHub checks out a temporary merge of the PR into the
+          # base branch. We need its first parent (the base) to compare with.
+          fetch-depth: 2
+
+      - name: Compare outputs of known failures
+        run: ./.github/scripts/known_failures.py HEAD^1 HEAD
+
   dependencies:
     needs: changes
     if: needs.changes.outputs.should_run == 'true'
