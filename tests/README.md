@@ -65,6 +65,9 @@ known_failure = false
 # Path (relative to the directory containing test.toml) to the expected output
 output_path = "output.txt"
 
+# Path (relative to the directory containing test.toml) to the socket events, if the test uses a socket
+socket_path = "socket.json"
+
 # If true, all network requests will be included in the output.
 log_fetch = false
 
