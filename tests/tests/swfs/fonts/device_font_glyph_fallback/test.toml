@@ -1,5 +1,8 @@
 num_ticks = 1
 
+[default_fonts]
+sans = ["TestFontA"]
+
 [fonts.a]
 family = "TestFontA"
 path = "TestFontA.ttf"

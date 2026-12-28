@@ -26,6 +26,12 @@ public class Test extends Sprite {
         tf.defaultTextFormat = new TextFormat("TestFontA", 10);
         tf.text = "b";
         testTextField(tf, 0);
+
+        // The configured default and the named font should both use B for "b".
+        tf = new TextField();
+        tf.defaultTextFormat = new TextFormat("_sans", 10);
+        tf.text = "ab";
+        testTextField(tf, 1);
     }
 
     private function testTextField(tf: TextField, fallbackGlyph: int) {
