@@ -1,0 +1,212 @@
+<x>text</x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x>text</x></root>
+<x>text</a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</b:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</c:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</d:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</a:y> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</A:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</a:X> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</a:> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</a> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x>text</a:a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</b:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</c:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</d:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a:y> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</A:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a:X> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a:> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x>text</a:a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+// nested tags
+<a:x><b:x></a:x></b:x> -> [class TypeError]
+TypeError: Error #1085: The element type "b:x" must be terminated by the matching end-tag "</b:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x><b:y></a:x></b:y> -> [class TypeError]
+TypeError: Error #1085: The element type "b:y" must be terminated by the matching end-tag "</b:y>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x><x></a:x></x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x><a:x></x></x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+// redeclared prefixes
+<a:x xmlns:a='new'></a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x xmlns:a="new"/></root>
+<a:x xmlns:a='new'></b:x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x xmlns='same'></a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x xmlns='same'></x> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x xmlns='new'></x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x xmlns="new"/></root>
+<x xmlns='new'></a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<x xmlns='new'></y> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+// other characters in the end tag
+<a:x></b:x > -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x></b:x/> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+<a:x></b:x y='z'> -> [class TypeError]
+TypeError: Error #1085: The element type "a:x" must be terminated by the matching end-tag "</a:x>".
+	at XML/init()
+	at XML()
+	at Test/parse()
+	at Test()
+// Done

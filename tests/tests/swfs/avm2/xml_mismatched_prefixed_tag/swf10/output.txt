@@ -1,0 +1,90 @@
+<x>text</x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x>text</x></root>
+<x>text</a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</b:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</c:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</d:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</a:y> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</A:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</a:X> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</a:> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</a> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x>text</a:a:x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<a:x>text</x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</b:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</c:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</d:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a:y> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</A:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a:X> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a:> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+<a:x>text</a:a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x>text</a:x></root>
+// nested tags
+<a:x><b:x></a:x></b:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x><a:x/></a:x></root>
+<a:x><b:y></a:x></b:y> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x><a:y/></a:x></root>
+<a:x><x></a:x></x> -> [class TypeError]
+TypeError: Error #1085: The element type "x" must be terminated by the matching end-tag "</x>".
+
+	at Test/parse()
+	at Test()
+<x><a:x></x></x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x><a:x/></x></root>
+// redeclared prefixes
+<a:x xmlns:a='new'></a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x xmlns:a="new"/></root>
+<a:x xmlns:a='new'></b:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x xmlns:a="new"/></root>
+<x xmlns='same'></a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x xmlns="same"/></root>
+<a:x xmlns='same'></x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x xmlns="same"/></root>
+<x xmlns='new'></x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x xmlns="new"/></root>
+<x xmlns='new'></a:x> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x xmlns="new"/></root>
+<x xmlns='new'></y> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><x xmlns="new"/></root>
+// other characters in the end tag
+<a:x></b:x > -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x/></root>
+<a:x></b:x/> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x/></root>
+<a:x></b:x y='z'> -> <root xmlns:a="same" xmlns:b="same" xmlns:c="other"><a:x/></root>
+// Done
