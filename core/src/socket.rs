@@ -153,13 +153,35 @@ impl<'gc> Sockets<'gc> {
         }
     }
 
-    pub fn send(&mut self, handle: SocketHandle, data: Vec<u8>) {
-        if let Some(Socket { sender, .. }) = self.sockets.get_mut(handle) {
+    pub fn send(&self, handle: SocketHandle, data: Vec<u8>) {
+        if let Some(Socket { sender, .. }) = self.sockets.get(handle) {
             // We use an unbounded socket, so this should only ever error if the channel is closed
             // (the receiver was dropped)
             if let Err(e) = sender.borrow().try_send(data) {
                 tracing::error!("Failed to send data to socket: {:?}", e);
             }
+        }
+    }
+
+    /// Sends the data written to an AVM2 socket since it was last flushed.
+    pub fn flush(&self, handle: SocketHandle) {
+        let Some(&Socket {
+            target: SocketKind::Avm2(target),
+            ..
+        }) = self.sockets.get(handle)
+        else {
+            return;
+        };
+
+        let data = std::mem::take(&mut *target.write_buffer());
+        if !data.is_empty() {
+            self.send(handle, data);
+        }
+    }
+
+    pub fn flush_all(&self) {
+        for handle in self.sockets.keys() {
+            self.flush(handle);
         }
     }
 
@@ -224,6 +246,9 @@ impl<'gc> Sockets<'gc> {
                             let connect_evt =
                                 EventObject::bare_default_event(activation.context, "connect");
                             Avm2::dispatch_event(activation.context, connect_evt, target.into());
+
+                            // What the event's listeners wrote is sent even without a flush.
+                            context.sockets.flush(handle);
                         }
                         SocketKind::Avm1(target) => {
                             let mut activation = Avm1Activation::from_stub(

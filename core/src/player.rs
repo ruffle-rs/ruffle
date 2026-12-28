@@ -636,6 +636,12 @@ impl Player {
             StreamManager::tick(context, dt);
         });
         self.audio.tick();
+
+        // On macOS, sockets are flushed once the code of a tick has run,
+        // including timers that fired between frames.
+        if self.platform == EmulatedPlatform::Macos {
+            self.mutate_with_update_context(|context| context.sockets.flush_all());
+        }
     }
 
     pub fn time_til_next_timer(&self) -> Option<f64> {
