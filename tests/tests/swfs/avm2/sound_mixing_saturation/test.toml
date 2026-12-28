@@ -1,0 +1,10 @@
+num_ticks = 200
+known_failure.panic = "attempt to add with overflow"
+
+[player_options]
+with_audio = true
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf"
+source = "test.swfasm"
