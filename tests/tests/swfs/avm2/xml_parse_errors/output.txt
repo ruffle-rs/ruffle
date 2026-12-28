@@ -1,0 +1,861 @@
+// XML, unterminated
+`<` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`< ` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a ` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a/` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b=` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b="` -> [class TypeError]
+TypeError: Error #1095: XML parser failure: Unterminated attribute.
+
+	at Test/testSources()
+	at Test()
+`<a b="c` -> [class TypeError]
+TypeError: Error #1095: XML parser failure: Unterminated attribute.
+
+	at Test/testSources()
+	at Test()
+`<a b="c"` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b='c` -> [class TypeError]
+TypeError: Error #1095: XML parser failure: Unterminated attribute.
+
+	at Test/testSources()
+	at Test()
+`<a b='c"` -> [class TypeError]
+TypeError: Error #1095: XML parser failure: Unterminated attribute.
+
+	at Test/testSources()
+	at Test()
+`<a>` -> [class TypeError]
+TypeError: Error #1085: The element type "a" must be terminated by the matching end-tag "</a>".
+
+	at Test/testSources()
+	at Test()
+`<a><` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></a` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></a ` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a>text` -> [class TypeError]
+TypeError: Error #1085: The element type "a" must be terminated by the matching end-tag "</a>".
+
+	at Test/testSources()
+	at Test()
+`<a><b/>` -> [class TypeError]
+TypeError: Error #1085: The element type "a" must be terminated by the matching end-tag "</a>".
+
+	at Test/testSources()
+	at Test()
+`<!` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<!-` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<!--` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<!-- a` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<!-- a -` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<!-- a --` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!-- a` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!-- </a>` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<![` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<![CDATA` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<![CDATA[` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<![CDATA[ a` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<![CDATA[ a ]` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<![CDATA[ a ]]` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<a><![CDATA[ a` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<a><![CDATA[</a>` -> [class TypeError]
+TypeError: Error #1091: XML parser failure: Unterminated CDATA section.
+
+	at Test/testSources()
+	at Test()
+`<?` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<?a` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<?a b` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<?a b ?` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<a><?a b` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<a><?a b ></a>` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<?xml` -> [class TypeError]
+TypeError: Error #1097: XML parser failure: Unterminated processing instruction.
+
+	at Test/testSources()
+	at Test()
+`<?xml version="1.0"` -> [class TypeError]
+TypeError: Error #1092: XML parser failure: Unterminated XML declaration.
+
+	at Test/testSources()
+	at Test()
+`<?xml version="1.0" ?` -> [class TypeError]
+TypeError: Error #1092: XML parser failure: Unterminated XML declaration.
+
+	at Test/testSources()
+	at Test()
+`<?xml version="1.0" ><a/>` -> [class TypeError]
+TypeError: Error #1092: XML parser failure: Unterminated XML declaration.
+
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE` -> [class TypeError]
+TypeError: Error #1093: XML parser failure: Unterminated DOCTYPE declaration.
+
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE a` -> [class TypeError]
+TypeError: Error #1093: XML parser failure: Unterminated DOCTYPE declaration.
+
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE a [` -> [class TypeError]
+TypeError: Error #1093: XML parser failure: Unterminated DOCTYPE declaration.
+
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE a [ <!ELEMENT a ANY>` -> [class TypeError]
+TypeError: Error #1093: XML parser failure: Unterminated DOCTYPE declaration.
+
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE a [ <!ELEMENT a ANY> ]` -> [class TypeError]
+TypeError: Error #1093: XML parser failure: Unterminated DOCTYPE declaration.
+
+	at Test/testSources()
+	at Test()
+// XML, tags
+`<>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`</>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`< a/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a / >` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a//>` -> 1: element(`a/`)
+`<a/ >` -> [class TypeError]
+TypeError: Error #1085: The element type "a/" must be terminated by the matching end-tag "</a/>".
+
+	at Test/testSources()
+	at Test()
+`<a></ a>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></a></a>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+
+	at Test/testSources()
+	at Test()
+`</a>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+
+	at Test/testSources()
+	at Test()
+`<a/></a>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+
+	at Test/testSources()
+	at Test()
+`<a/></b>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+
+	at Test/testSources()
+	at Test()
+`<a></b></a>` -> [class TypeError]
+TypeError: Error #1085: The element type "a" must be terminated by the matching end-tag "</a>".
+
+	at Test/testSources()
+	at Test()
+`<a><b></a></b>` -> [class TypeError]
+TypeError: Error #1085: The element type "b" must be terminated by the matching end-tag "</b>".
+
+	at Test/testSources()
+	at Test()
+`<a><b></a>` -> [class TypeError]
+TypeError: Error #1085: The element type "b" must be terminated by the matching end-tag "</b>".
+
+	at Test/testSources()
+	at Test()
+`<1/>` -> 1: element(`1`)
+`<-a/>` -> 1: element(`-a`)
+`<.a/>` -> 1: element(`.a`)
+`<_a/>` -> 1: element(`_a`)
+`<a1-._/>` -> 1: element(`a1-._`)
+`<a!/>` -> 1: element(`a!`)
+`<a$/>` -> 1: element(`a$`)
+`<{105}/>` -> 1: element(`{105}`)
+`<a<b/>` -> 1: element(`a<b`)
+`<a<b></a<b>` -> 1: element(`a<b`)
+`<a>></a>` -> 1: element(`a`, text `>`)
+`<a>]]></a>` -> 1: element(`a`, text `]]>`)
+`<a{a}/>` -> 1: element(`a`)
+`<a{9}b='c'/>` -> 1: element(`a`, @`b`=`c`)
+// XML, attributes
+`<a b/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b c='d'/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b=c/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b=/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a =''/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a ='b'/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a 'b'/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b=''/>` -> 1: element(`a`, @`b`=``)
+`<a b = 'c'/>` -> 1: element(`a`, @`b`=`c`)
+`<a b{a}={a}'c'/>` -> 1: element(`a`, @`b`=`c`)
+`<a b='c'd='e'/>` -> 1: element(`a`, @`b`=`c`, @`d`=`e`)
+`<a b='c' b='d'/>` -> [class TypeError]
+TypeError: Error #1104: Attribute "b" was already specified for element "a".
+
+	at Test/testSources()
+	at Test()
+`<a b='c' B='d'/>` -> 1: element(`a`, @`b`=`c`, @`B`=`d`)
+`<a b='"'/>` -> 1: element(`a`, @`b`=`"`)
+`<a b="'"/>` -> 1: element(`a`, @`b`=`'`)
+`<a b='<'/>` -> [class TypeError]
+TypeError: Error #1095: XML parser failure: Unterminated attribute.
+
+	at Test/testSources()
+	at Test()
+`<a b='>'/>` -> 1: element(`a`, @`b`=`>`)
+`<a b='{a}{9}'/>` -> 1: element(`a`, @`b`=`{a}{9}`)
+`<a 1='b'/>` -> 1: element(`a`, @`1`=`b`)
+`<a b='c' / d='e'/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b=='c'/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a b='c''/>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a></a b='c'>` -> 1: element(`a`)
+// XML, namespaces
+`<a:b/>` -> [class TypeError]
+TypeError: Error #1083: The prefix "a" for element "b" is not bound.
+
+	at Test/testSources()
+	at Test()
+`<a:b xmlns:a='c'/>` -> 1: element(`c::b`, xmlns:a=`c`)
+`<a:b xmlns:a='c'></b>` -> [class TypeError]
+TypeError: Error #1085: The element type "b" must be terminated by the matching end-tag "</b>".
+
+	at Test/testSources()
+	at Test()
+`<a:b xmlns:a='c'></a:b>` -> 1: element(`c::b`, xmlns:a=`c`)
+`<a:b xmlns:a='c'></d:b>` -> [class TypeError]
+TypeError: Error #1085: The element type "b" must be terminated by the matching end-tag "</b>".
+
+	at Test/testSources()
+	at Test()
+`<b a:c='d'/>` -> [class TypeError]
+TypeError: Error #1083: The prefix "a" for element "c" is not bound.
+
+	at Test/testSources()
+	at Test()
+`<b a:c='d' xmlns:a='e'/>` -> 1: element(`b`, xmlns:a=`e`, @`e::c`=`d`)
+`<:a/>` -> [class TypeError]
+TypeError: Error #1084: Element or attribute (":a") does not match QName production: QName::=(NCName':')?NCName.
+
+	at Test/testSources()
+	at Test()
+`<a:/>` -> [class TypeError]
+TypeError: Error #1083: The prefix "a" for element "" is not bound.
+
+	at Test/testSources()
+	at Test()
+`<a:b:c xmlns:a='d'/>` -> 1: element(`d::b:c`, xmlns:a=`d`)
+`<a xmlns=''/>` -> 1: element(`a`)
+`<a xmlns:b=''/>` -> 1: element(`a`)
+`<a xmlns:='b'/>` -> [class TypeError]
+TypeError: Error #1084: Element or attribute ("xmlns:") does not match QName production: QName::=(NCName':')?NCName.
+
+	at Test/testSources()
+	at Test()
+`<a xmlns:b='c' xmlns:b='d'/>` -> 1: element(`a`, xmlns:b=`d`)
+`<a xmlns:b='c' xmlns:d='c' b:e='1' d:e='2'/>` -> [class TypeError]
+TypeError: Error #1104: Attribute "e" was already specified for element "a".
+
+	at Test/testSources()
+	at Test()
+`<xml:a/>` -> 1: element(`http://www.w3.org/XML/1998/namespace::a`)
+`<a xml:b='c'/>` -> 1: element(`a`, @`http://www.w3.org/XML/1998/namespace::b`=`c`)
+`<a xmlns:xml='b'/>` -> 1: element(`a`, xmlns:xml=`b`)
+`<xmlns:a/>` -> [class TypeError]
+TypeError: Error #1083: The prefix "xmlns" for element "a" is not bound.
+
+	at Test/testSources()
+	at Test()
+`<a xmlns:b='c'><b:d/></a>` -> 1: element(`a`, xmlns:b=`c`, element(`c::d`))
+`<a><b xmlns:c='d'/><c:e/></a>` -> [class TypeError]
+TypeError: Error #1083: The prefix "c" for element "e" is not bound.
+
+	at Test/testSources()
+	at Test()
+// XML, entities
+`<a>&amp;&lt;&gt;&quot;&apos;</a>` -> 1: element(`a`, text `&<>"'`)
+`<a>&</a>` -> 1: element(`a`, text `&`)
+`<a>&;</a>` -> 1: element(`a`, text `&;`)
+`<a>&amp</a>` -> 1: element(`a`, text `&amp`)
+`<a>&foo;</a>` -> 1: element(`a`, text `&foo;`)
+`<a>&AMP;</a>` -> 1: element(`a`, text `&AMP;`)
+`<a>& amp;</a>` -> 1: element(`a`, text `& amp;`)
+`<a>&nbsp;</a>` -> 1: element(`a`, text `{ffa0}`)
+`<a>&#65;</a>` -> 1: element(`a`, text `A`)
+`<a>&#x41;</a>` -> 1: element(`a`, text `A`)
+`<a>&#X41;</a>` -> 1: element(`a`, text `&#X41;`)
+`<a>&#x4g;</a>` -> 1: element(`a`, text `&#x4g;`)
+`<a>&#;</a>` -> 1: element(`a`, text `&#;`)
+`<a>&#x;</a>` -> 1: element(`a`, text `&#x;`)
+`<a>&#65</a>` -> 1: element(`a`, text `&#65`)
+`<a>&#-65;</a>` -> 1: element(`a`, text `&#-65;`)
+`<a>&#+65;</a>` -> 1: element(`a`, text `&#+65;`)
+`<a>&# 65;</a>` -> 1: element(`a`, text `&# 65;`)
+`<a>&#065;</a>` -> 1: element(`a`, text `A`)
+`<a>&#65536;</a>` -> 1: element(`a`, text `&#65536;`)
+`<a>&#x10FFFF;</a>` -> 1: element(`a`, text `&#x10FFFF;`)
+`<a>&#x110000;</a>` -> 1: element(`a`, text `&#x110000;`)
+`<a>&#99999999999;</a>` -> 1: element(`a`, text `&#99999999999;`)
+`<a>&#xD800;</a>` -> 1: element(`a`, text `{d800}`)
+`<a>&#1;</a>` -> 1: element(`a`, text `{1}`)
+`<a b='&amp;&lt;'/>` -> 1: element(`a`, @`b`=`&<`)
+`<a b='&'/>` -> 1: element(`a`, @`b`=`&`)
+`<a b='&foo;'/>` -> 1: element(`a`, @`b`=`&foo;`)
+`<a b='&#65;'/>` -> 1: element(`a`, @`b`=`A`)
+`<a b='&#x;'/>` -> 1: element(`a`, @`b`=`&#x;`)
+`<a b='&amp'/>` -> 1: element(`a`, @`b`=`&amp`)
+`<a><![CDATA[&amp;&foo;]]></a>` -> 1: element(`a`, cdata `&amp;&foo;`)
+`<a><!--&foo;--></a>` -> 1: element(`a`)
+// XML, special
+`<a><!----></a>` -> 1: element(`a`)
+`<a><!---></a>` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!--></a>` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!-- a -- b --></a>` -> 1: element(`a`)
+`<a><!--a---></a>` -> 1: element(`a`)
+`<a><! --a--></a>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a><!foo></a>` -> [class TypeError]
+TypeError: Error #1085: The element type "!foo" must be terminated by the matching end-tag "</!foo>".
+
+	at Test/testSources()
+	at Test()
+`<!foo><a/>` -> [class TypeError]
+TypeError: Error #1085: The element type "!foo" must be terminated by the matching end-tag "</!foo>".
+
+	at Test/testSources()
+	at Test()
+`<a><![CDATA[]]></a>` -> 1: element(`a`, cdata ``)
+`<a><![CDATA[]]]></a>` -> 1: element(`a`, cdata `]`)
+`<a><![CDATA[ ]]> ]]></a>` -> 1: element(`a`, cdata ` `, text `]]>`)
+`<a><![cdata[b]]></a>` -> 1: element(`a`, cdata `b`)
+`<a><![CDATA[b]]><![CDATA[c]]></a>` -> 1: element(`a`, cdata `b`, cdata `c`)
+`<a>b<![CDATA[c]]>d</a>` -> 1: element(`a`, text `b`, cdata `c`, text `d`)
+`<a><??></a>` -> 1: element(`a`)
+`<a><? b?></a>` -> 1: element(`a`)
+`<a><?b?></a>` -> 1: element(`a`)
+`<a><?b  c ?></a>` -> 1: element(`a`)
+`<a><?b?c?></a>` -> 1: element(`a`)
+`<a><?xml?></a>` -> 1: element(`a`)
+`<a><?xml version='1.0'?></a>` -> 1: element(`a`)
+`<a><?xmlb c?></a>` -> 1: element(`a`)
+`<?xml?><a/>` -> 1: element(`a`)
+`<?xml version='9'?><a/>` -> 1: element(`a`)
+` <?xml version='1.0'?><a/>` -> 1: element(`a`)
+`<?xml version='1.0'?><?xml version='1.0'?><a/>` -> 1: element(`a`)
+`<?XML version='1.0'?><a/>` -> 1: element(`a`)
+`<?xml version='1.0' encoding='foo'?><a/>` -> 1: element(`a`)
+`<!DOCTYPE a><a/>` -> 1: element(`a`)
+`<!doctype a><a/>` -> 1: element(`a`)
+`<a><!DOCTYPE a></a>` -> 1: element(`a`)
+`<a/><!DOCTYPE a>` -> 1: element(`a`)
+`<!DOCTYPE a [ <!ENTITY b 'c'> ]><a>&b;</a>` -> 1: element(`a`, text `&b;`)
+`<!DOCTYPE a SYSTEM 'b>c'><a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE><a/>` -> 1: element(`a`)
+// XML, top level
+`` -> 1: text ``
+` ` -> 1: text ``
+`{a}` -> 1: text ``
+`text` -> 1: text `text`
+` text ` -> 1: text `text`
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<a/>text` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`text<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+` <a/> ` -> 1: element(`a`)
+`<a/>{a}<b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<!--a-->` -> 1: text ``
+`<!--a--><a/>` -> 1: element(`a`)
+`<a/><!--a-->` -> 1: element(`a`)
+`<!--a--><!--b-->` -> 1: text ``
+`<?a b?>` -> 1: text ``
+`<?a b?><a/>` -> 1: element(`a`)
+`<a/><?a b?>` -> 1: element(`a`)
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 1: element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<?xml version='1.0'?>` -> 1: text ``
+`<!DOCTYPE a>` -> 1: text ``
+`text<!--a-->` -> 1: text `text`
+`a&amp;b` -> 1: text `a&b`
+// XMLList, top level
+`` -> 0: 
+` ` -> 0: 
+`{a}` -> 0: 
+`text` -> 1: text `text`
+` text ` -> 1: text `text`
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> 2: element(`a`), element(`b`)
+`<a/>text` -> 2: element(`a`), text `text`
+`text<a/>` -> 2: text `text`, element(`a`)
+` <a/> ` -> 1: element(`a`)
+`<a/>{a}<b/>` -> 2: element(`a`), element(`b`)
+`<!--a-->` -> 0: 
+`<!--a--><a/>` -> 1: element(`a`)
+`<a/><!--a-->` -> 1: element(`a`)
+`<!--a--><!--b-->` -> 0: 
+`<?a b?>` -> 0: 
+`<?a b?><a/>` -> 1: element(`a`)
+`<a/><?a b?>` -> 1: element(`a`)
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 2: cdata `a`, element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> 2: text `{feff}`, element(`a`)
+`<?xml version='1.0'?>` -> 0: 
+`<!DOCTYPE a>` -> 0: 
+`text<!--a-->` -> 1: text `text`
+`a&amp;b` -> 1: text `a&b`
+// XML with comments and PIs, special
+`<a><!----></a>` -> 1: element(`a`, comment `<!---->`)
+`<a><!---></a>` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!--></a>` -> [class TypeError]
+TypeError: Error #1094: XML parser failure: Unterminated comment.
+
+	at Test/testSources()
+	at Test()
+`<a><!-- a -- b --></a>` -> 1: element(`a`, comment `<!-- a -- b -->`)
+`<a><!--a---></a>` -> 1: element(`a`, comment `<!--a--->`)
+`<a><! --a--></a>` -> [class TypeError]
+TypeError: Error #1090: XML parser failure: element is malformed.
+
+	at Test/testSources()
+	at Test()
+`<a><!foo></a>` -> [class TypeError]
+TypeError: Error #1085: The element type "!foo" must be terminated by the matching end-tag "</!foo>".
+
+	at Test/testSources()
+	at Test()
+`<!foo><a/>` -> [class TypeError]
+TypeError: Error #1085: The element type "!foo" must be terminated by the matching end-tag "</!foo>".
+
+	at Test/testSources()
+	at Test()
+`<a><![CDATA[]]></a>` -> 1: element(`a`, cdata ``)
+`<a><![CDATA[]]]></a>` -> 1: element(`a`, cdata `]`)
+`<a><![CDATA[ ]]> ]]></a>` -> 1: element(`a`, cdata ` `, text `]]>`)
+`<a><![cdata[b]]></a>` -> 1: element(`a`, cdata `b`)
+`<a><![CDATA[b]]><![CDATA[c]]></a>` -> 1: element(`a`, cdata `b`, cdata `c`)
+`<a>b<![CDATA[c]]>d</a>` -> 1: element(`a`, text `b`, cdata `c`, text `d`)
+`<a><??></a>` -> 1: element(`a`, processing-instruction `` `<? ?>`)
+`<a><? b?></a>` -> 1: element(`a`, processing-instruction `` `<? b?>`)
+`<a><?b?></a>` -> 1: element(`a`, processing-instruction `b` `<?b ?>`)
+`<a><?b  c ?></a>` -> 1: element(`a`, processing-instruction `b` `<?b c ?>`)
+`<a><?b?c?></a>` -> 1: element(`a`, processing-instruction `b?c` `<?b?c ?>`)
+`<a><?xml?></a>` -> 1: element(`a`, processing-instruction `xml` `<?xml ?>`)
+`<a><?xml version='1.0'?></a>` -> 1: element(`a`)
+`<a><?xmlb c?></a>` -> 1: element(`a`, processing-instruction `xmlb` `<?xmlb c?>`)
+`<?xml?><a/>` -> 1: element(`a`)
+`<?xml version='9'?><a/>` -> 1: element(`a`)
+` <?xml version='1.0'?><a/>` -> 1: element(`a`)
+`<?xml version='1.0'?><?xml version='1.0'?><a/>` -> 1: element(`a`)
+`<?XML version='1.0'?><a/>` -> 1: element(`a`)
+`<?xml version='1.0' encoding='foo'?><a/>` -> 1: element(`a`)
+`<!DOCTYPE a><a/>` -> 1: element(`a`)
+`<!doctype a><a/>` -> 1: element(`a`)
+`<a><!DOCTYPE a></a>` -> 1: element(`a`)
+`<a/><!DOCTYPE a>` -> 1: element(`a`)
+`<!DOCTYPE a [ <!ENTITY b 'c'> ]><a>&b;</a>` -> 1: element(`a`, text `&b;`)
+`<!DOCTYPE a SYSTEM 'b>c'><a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<!DOCTYPE><a/>` -> 1: element(`a`)
+// XML with comments and PIs, top level
+`` -> 1: text ``
+` ` -> 1: text ``
+`{a}` -> 1: text ``
+`text` -> 1: text `text`
+` text ` -> 1: text `text`
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<a/>text` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`text<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+` <a/> ` -> 1: element(`a`)
+`<a/>{a}<b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<!--a-->` -> 1: comment `<!--a-->`
+`<!--a--><a/>` -> 1: element(`a`)
+`<a/><!--a-->` -> 1: element(`a`)
+`<!--a--><!--b-->` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<?a b?>` -> 1: processing-instruction `a` `<?a b?>`
+`<?a b?><a/>` -> 1: element(`a`)
+`<a/><?a b?>` -> 1: element(`a`)
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 1: element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<?xml version='1.0'?>` -> 1: text ``
+`<!DOCTYPE a>` -> 1: text ``
+`text<!--a-->` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`a&amp;b` -> 1: text `a&b`
+// XMLList with comments and PIs, top level
+`` -> 0: 
+` ` -> 0: 
+`{a}` -> 0: 
+`text` -> 1: text `text`
+` text ` -> 1: text `text`
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> 2: element(`a`), element(`b`)
+`<a/>text` -> 2: element(`a`), text `text`
+`text<a/>` -> 2: text `text`, element(`a`)
+` <a/> ` -> 1: element(`a`)
+`<a/>{a}<b/>` -> 2: element(`a`), element(`b`)
+`<!--a-->` -> 1: comment `<!--a-->`
+`<!--a--><a/>` -> 2: comment `<!--a-->`, element(`a`)
+`<a/><!--a-->` -> 2: element(`a`), comment `<!--a-->`
+`<!--a--><!--b-->` -> 2: comment `<!--a-->`, comment `<!--b-->`
+`<?a b?>` -> 1: processing-instruction `a` `<?a b?>`
+`<?a b?><a/>` -> 2: processing-instruction `a` `<?a b?>`, element(`a`)
+`<a/><?a b?>` -> 2: element(`a`), processing-instruction `a` `<?a b?>`
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 2: cdata `a`, element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> 2: text `{feff}`, element(`a`)
+`<?xml version='1.0'?>` -> 0: 
+`<!DOCTYPE a>` -> 0: 
+`text<!--a-->` -> 2: text `text`, comment `<!--a-->`
+`a&amp;b` -> 1: text `a&b`
+// XML with whitespace, top level
+`` -> 1: text ``
+` ` -> 1: text ` `
+`{a}` -> 1: text `{a}`
+`text` -> 1: text `text`
+` text ` -> 1: text ` text `
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<a/>text` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`text<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+` <a/> ` -> 1: element(`a`)
+`<a/>{a}<b/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<!--a-->` -> 1: comment `<!--a-->`
+`<!--a--><a/>` -> 1: element(`a`)
+`<a/><!--a-->` -> 1: element(`a`)
+`<!--a--><!--b-->` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<?a b?>` -> 1: processing-instruction `a` `<?a b?>`
+`<?a b?><a/>` -> 1: element(`a`)
+`<a/><?a b?>` -> 1: element(`a`)
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 1: element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`<?xml version='1.0'?>` -> 1: text ``
+`<!DOCTYPE a>` -> 1: text ``
+`text<!--a-->` -> [class TypeError]
+TypeError: Error #1088: The markup in the document following the root element must be well-formed.
+	at Test/testSources()
+	at Test()
+`a&amp;b` -> 1: text `a&b`
+// XMLList with whitespace, top level
+`` -> 0: 
+` ` -> 1: text ` `
+`{a}` -> 1: text `{a}`
+`text` -> 1: text `text`
+` text ` -> 1: text ` text `
+`&amp;` -> 1: text `&`
+`&foo;` -> 1: text `&foo;`
+`]]>` -> 1: text `]]>`
+`>` -> 1: text `>`
+`<a/><b/>` -> 2: element(`a`), element(`b`)
+`<a/>text` -> 2: element(`a`), text `text`
+`text<a/>` -> 2: text `text`, element(`a`)
+` <a/> ` -> 3: text ` `, element(`a`), text ` `
+`<a/>{a}<b/>` -> 3: element(`a`), text `{a}`, element(`b`)
+`<!--a-->` -> 1: comment `<!--a-->`
+`<!--a--><a/>` -> 2: comment `<!--a-->`, element(`a`)
+`<a/><!--a-->` -> 2: element(`a`), comment `<!--a-->`
+`<!--a--><!--b-->` -> 2: comment `<!--a-->`, comment `<!--b-->`
+`<?a b?>` -> 1: processing-instruction `a` `<?a b?>`
+`<?a b?><a/>` -> 2: processing-instruction `a` `<?a b?>`, element(`a`)
+`<a/><?a b?>` -> 2: element(`a`), processing-instruction `a` `<?a b?>`
+`<![CDATA[a]]>` -> 1: cdata `a`
+`<![CDATA[a]]><a/>` -> 2: cdata `a`, element(`a`)
+`<![CDATA[]]>` -> 1: cdata ``
+`{feff}<a/>` -> 2: text `{feff}`, element(`a`)
+`<?xml version='1.0'?>` -> 0: 
+`<!DOCTYPE a>` -> 0: 
+`text<!--a-->` -> 2: text `text`, comment `<!--a-->`
+`a&amp;b` -> 1: text `a&b`
+// Done
