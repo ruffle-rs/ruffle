@@ -156,6 +156,9 @@ struct Sound {
     /// This does not include `skip_sample_frames`.
     num_sample_frames: u32,
 
+    /// Whether the declared sample count is authoritative for extraction.
+    extract_sample_count_exact: bool,
+
     /// The number of sample frames to skip to reach the start of the audio.
     ///
     /// MP3 encoders introduce some silence at the beginning of the audio due to encoder delay.
@@ -526,6 +529,7 @@ impl AudioMixer {
             format: swf_sound.format.clone(),
             data: Arc::from(data),
             num_sample_frames: swf_sound.num_samples,
+            extract_sample_count_exact: true,
             skip_sample_frames,
         };
         Ok(self.sounds.insert(sound))
@@ -546,6 +550,7 @@ impl AudioMixer {
             },
             data,
             num_sample_frames: metadata.num_sample_frames,
+            extract_sample_count_exact: false,
             skip_sample_frames: 0,
         };
         Ok(self.sounds.insert(sound))
@@ -554,6 +559,67 @@ impl AudioMixer {
     #[cfg(not(feature = "mp3"))]
     pub fn register_mp3(&mut self, _data: &[u8]) -> Result<SoundHandle, DecodeError> {
         Err(decoders::Error::UnhandledCompression(AudioCompression::Mp3))
+    }
+
+    /// Extract decoded stereo samples at the Flash API sample rate.
+    pub fn extract_sound_pcm(
+        &self,
+        handle: SoundHandle,
+        start: usize,
+        length: usize,
+        emit: &mut dyn FnMut([f32; 2]) -> bool,
+    ) -> Option<usize> {
+        let sound = self.sounds.get(handle)?;
+        let mut decoder =
+            Self::make_seekable_decoder(&sound.format, Cursor::new(ArcAsRef(sound.data.clone())))
+                .map_err(|e| tracing::warn!("Sound.extract decoder: {e:?}"))
+                .ok()?;
+        let rate = decoder.sample_rate() as usize;
+        if rate == 0 {
+            return None;
+        }
+        let length = if sound.extract_sample_count_exact {
+            let total = usize::try_from((sound.num_sample_frames as u64 * 44100) / rate as u64)
+                .unwrap_or(usize::MAX);
+            length.min(total.saturating_sub(start))
+        } else {
+            length
+        };
+        if length == 0 {
+            return Some(0);
+        }
+        // Large ActionScript positions must not overflow on native 64-bit builds.
+        let Ok(source) = usize::try_from(start as u128 * rate as u128 / 44100) else {
+            return Some(0);
+        };
+        let Some(skip) = source.checked_add(sound.skip_sample_frames as usize) else {
+            return Some(0);
+        };
+        // Use exact byte seeking only for decoders with a verified fixed-width
+        // seek implementation. Preserve linear decoding for compressed MP3/ADPCM
+        // (MP3 bit reservoirs can affect samples following a seek), and for
+        // 8-bit PCM, whose existing seek implementation assumes 16-bit samples.
+        let direct = match sound.format.compression {
+            AudioCompression::Uncompressed | AudioCompression::UncompressedUnknownEndian => {
+                sound.format.is_16_bit
+            }
+            AudioCompression::G711ALawPCM | AudioCompression::G711MuLawPCM => true,
+            _ => false,
+        };
+        let skip = if direct && let Ok(frame) = u32::try_from(skip) {
+            decoder.seek_to_sample_frame(frame);
+            0
+        } else {
+            skip
+        };
+        let mut frames = decoder.by_ref().skip(skip);
+        Some(visit_resampled_frames(
+            &mut frames,
+            rate,
+            start,
+            length,
+            emit,
+        ))
     }
 
     /// Starts a timeline audio stream.
@@ -1066,9 +1132,254 @@ impl dasp::signal::Signal for EnvelopeSignal {
     }
 }
 
+// The decoder is positioned at floor(start * rate / 44100).
+fn visit_resampled_frames(
+    frames: &mut impl Iterator<Item = [i16; 2]>,
+    rate: usize,
+    start: usize,
+    length: usize,
+    emit: &mut dyn FnMut([f32; 2]) -> bool,
+) -> usize {
+    if length == 0 || rate == 0 {
+        return 0;
+    }
+    let mut output = 0;
+    let Some(mut left) = frames.next() else {
+        return 0;
+    };
+    let mut right = frames.next();
+    let mut phase = (start % 44100) * (rate % 44100) % 44100;
+    for _ in 0..length {
+        let next = right.unwrap_or(left);
+        let t = phase as f32 / 44100.0;
+        let frame = std::array::from_fn(|ch| {
+            (left[ch] as f32 + (next[ch] as f32 - left[ch] as f32) * t) / 32768.0
+        });
+        if !emit(frame) {
+            return output;
+        }
+        output += 1;
+        if output == length {
+            break;
+        }
+        phase += rate;
+        while phase >= 44100 {
+            phase -= 44100;
+            let Some(frame) = right else {
+                return output;
+            };
+            left = frame;
+            right = frames.next();
+        }
+    }
+    output
+}
+
+#[cfg(test)]
+mod experimental_extract_tests {
+    use super::{AudioMixer, visit_resampled_frames};
+
+    fn extract_resampled_frames(
+        frames: &mut impl Iterator<Item = [i16; 2]>,
+        rate: usize,
+        start: usize,
+        length: usize,
+    ) -> Vec<[f32; 2]> {
+        let mut output = Vec::new();
+        let count = visit_resampled_frames(frames, rate, start, length, &mut |frame| {
+            output.push(frame);
+            true
+        });
+        assert_eq!(count, output.len());
+        output
+    }
+
+    #[test]
+    fn sink_rejection_stops_decoding() {
+        let mut reads = 0;
+        let mut input = std::iter::from_fn(|| {
+            reads += 1;
+            Some([16384, -16384])
+        });
+        let mut emitted = 0;
+        let count = visit_resampled_frames(&mut input, 44100, 0, 1000000, &mut |_| {
+            if emitted == 3 {
+                return false;
+            }
+            emitted += 1;
+            true
+        });
+        assert_eq!(count, 3);
+        assert!(reads <= 5);
+    }
+
+    #[test]
+    fn zero_length_does_not_read_decoder() {
+        let mut input =
+            std::iter::from_fn(|| -> Option<[i16; 2]> { panic!("unexpected decoder read") });
+        assert_eq!(
+            visit_resampled_frames(&mut input, 44100, 0, 0, &mut |_| true),
+            0
+        );
+    }
+
+    #[test]
+    fn registered_pcm_direct_seek_matches_expected_frames() {
+        let mut mixer = AudioMixer::new(2, 44100);
+        let data: Vec<u8> = [0i16, 16384, -16384, 32767]
+            .into_iter()
+            .flat_map(i16::to_le_bytes)
+            .collect();
+        let sound = swf::Sound {
+            id: 1,
+            format: swf::SoundFormat {
+                compression: swf::AudioCompression::Uncompressed,
+                sample_rate: 44100,
+                is_stereo: false,
+                is_16_bit: true,
+            },
+            num_samples: 4,
+            data: &data,
+        };
+        let handle = mixer.register_sound(&sound).unwrap();
+        let mut output = Vec::new();
+        let count = mixer.extract_sound_pcm(handle, 1, usize::MAX, &mut |frame| {
+            output.push(frame);
+            true
+        });
+        assert_eq!(count, Some(3));
+        assert_eq!(output, vec![[0.5; 2], [-0.5; 2], [32767.0 / 32768.0; 2]]);
+    }
+    // Model an externally loaded sound whose duration metadata is unavailable
+    // or inaccurate, with PCM so that this test is independent of MP3 encoders.
+    #[test]
+    fn estimated_sample_count_does_not_truncate_extraction() {
+        let mut mixer = AudioMixer::new(2, 44100);
+        let data: Vec<u8> = [0i16, 16384, -16384, 32767]
+            .into_iter()
+            .flat_map(i16::to_le_bytes)
+            .collect();
+        let sound = swf::Sound {
+            id: 1,
+            format: swf::SoundFormat {
+                compression: swf::AudioCompression::Uncompressed,
+                sample_rate: 44100,
+                is_stereo: false,
+                is_16_bit: true,
+            },
+            num_samples: 4,
+            data: &data,
+        };
+        let handle = mixer.register_sound(&sound).unwrap();
+        for estimated_count in [0, 1, 100] {
+            let registered = mixer.sounds.get_mut(handle).unwrap();
+            registered.num_sample_frames = estimated_count;
+            registered.extract_sample_count_exact = false;
+            let mut output = Vec::new();
+            let count = mixer.extract_sound_pcm(handle, 1, 8, &mut |frame| {
+                output.push(frame);
+                true
+            });
+            assert_eq!(count, Some(3));
+            assert_eq!(output, vec![[0.5; 2], [-0.5; 2], [32767.0 / 32768.0; 2]]);
+        }
+        assert_eq!(
+            mixer.extract_sound_pcm(handle, 100, 8, &mut |_| panic!("past EOF")),
+            Some(0)
+        );
+    }
+
+    #[test]
+    fn declared_embedded_sample_count_still_limits_extraction() {
+        let mut mixer = AudioMixer::new(2, 44100);
+        let data: Vec<u8> = [0i16, 16384, -16384, 32767]
+            .into_iter()
+            .flat_map(i16::to_le_bytes)
+            .collect();
+        let sound = swf::Sound {
+            id: 1,
+            format: swf::SoundFormat {
+                compression: swf::AudioCompression::Uncompressed,
+                sample_rate: 44100,
+                is_stereo: false,
+                is_16_bit: true,
+            },
+            num_samples: 2,
+            data: &data,
+        };
+        let handle = mixer.register_sound(&sound).unwrap();
+        let mut output = Vec::new();
+        assert_eq!(
+            mixer.extract_sound_pcm(handle, 0, 8, &mut |frame| {
+                output.push(frame);
+                true
+            }),
+            Some(2)
+        );
+        assert_eq!(output, vec![[0.0; 2], [0.5; 2]]);
+        assert_eq!(
+            mixer.extract_sound_pcm(handle, 2, 8, &mut |_| panic!("past declared EOF")),
+            Some(0)
+        );
+        mixer.sounds.get_mut(handle).unwrap().num_sample_frames = 0;
+        assert_eq!(
+            mixer.extract_sound_pcm(handle, 0, 8, &mut |_| panic!("empty declared sound")),
+            Some(0)
+        );
+    }
+
+    #[test]
+    fn stereo_and_eof() {
+        let mut input = [[-32768, 16384], [0, -16384]].into_iter();
+        assert_eq!(
+            extract_resampled_frames(&mut input, 44100, 0, 5),
+            vec![[-1.0, 0.5], [0.0, -0.5]]
+        );
+    }
+    #[test]
+    fn interpolate_22050() {
+        let mut input = [[0, 0], [16384, 16384]].into_iter();
+        assert_eq!(
+            extract_resampled_frames(&mut input, 22050, 0, 4),
+            vec![[0.0; 2], [0.25; 2], [0.5; 2], [0.5; 2]]
+        );
+    }
+    #[test]
+    fn empty_input_and_zero_length() {
+        assert!(extract_resampled_frames(&mut std::iter::empty(), 44100, 0, 4).is_empty());
+        assert!(extract_resampled_frames(&mut [[0, 0]].into_iter(), 44100, 0, 0).is_empty());
+    }
+    #[test]
+    fn stereo_interpolation_keeps_channels_separate() {
+        let mut input = [[-16384, 16384], [16384, -16384]].into_iter();
+        assert_eq!(
+            extract_resampled_frames(&mut input, 22050, 0, 4),
+            vec![[-0.5, 0.5], [0.0, 0.0], [0.5, -0.5], [0.5, -0.5]]
+        );
+    }
+    #[test]
+    fn fractional_start_11025() {
+        let mut input = [[0, 0], [16384, 16384]].into_iter();
+        assert_eq!(
+            extract_resampled_frames(&mut input, 11025, 1, 2),
+            vec![[0.125; 2], [0.25; 2]]
+        );
+    }
+}
+
 #[macro_export]
 macro_rules! impl_audio_mixer_backend {
     ($mixer:ident) => {
+        fn extract_sound_pcm(
+            &self,
+            sound: $crate::backend::audio::SoundHandle,
+            start: usize,
+            length: usize,
+            emit: &mut dyn FnMut([f32; 2]) -> bool,
+        ) -> Option<usize> {
+            self.$mixer.extract_sound_pcm(sound, start, length, emit)
+        }
+
         #[inline]
         fn register_sound(&mut self, swf_sound: &swf::Sound) -> Result<SoundHandle, RegisterError> {
             self.$mixer.register_sound(swf_sound)

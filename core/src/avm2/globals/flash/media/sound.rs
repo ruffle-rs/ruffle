@@ -190,26 +190,57 @@ pub fn play<'gc>(
     Ok(Value::Null)
 }
 
-/// `Sound.extract`
+/// `Sound.extract` (experimental: registered sounds only).
 pub fn extract<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    _this: Value<'gc>,
+    this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    avm2_stub_method!(activation, "flash.media.Sound", "extract");
-
-    let bytearray = args.try_get_object(0);
+    let target = args.get_object(activation, 0, "target")?;
     let length = args.get_f64(1);
-
-    if let Some(bytearray) = bytearray
-        && let Some(mut bytearray) = bytearray.as_bytearray_mut()
-    {
-        bytearray
-            .write_bytes(vec![0u8; length.ceil() as usize].as_slice())
-            .map_err(|e| e.to_avm(activation))?;
+    let position = args.get_f64(2);
+    let Some(sound) = this.as_object().and_then(|o| o.as_sound_object()) else {
+        return Ok(0.into());
+    };
+    let Some(handle) = sound.sound_handle() else {
+        return Ok(0.into());
+    };
+    if !length.is_finite() || length <= 0.0 || !position.is_finite() {
+        return Ok(0.into());
     }
-
-    Ok(Value::Undefined)
+    let start = if position < 0.0 {
+        sound.extract_position()
+    } else {
+        position as usize
+    };
+    let Some(mut target) = target.as_bytearray_mut() else {
+        return Ok(0.into());
+    };
+    // Stream into the destination instead of allocating a second full PCM buffer.
+    // Keep ByteArray endian handling and error behavior from the previous patch.
+    let mut write_error = None;
+    let extracted =
+        activation
+            .context
+            .audio
+            .extract_sound_pcm(handle, start, length as usize, &mut |frame| {
+                for sample in frame {
+                    if let Err(error) = target.write_float(sample) {
+                        write_error = Some(error);
+                        return false;
+                    }
+                }
+                true
+            });
+    if let Some(error) = write_error {
+        return Err(error.to_avm(activation));
+    }
+    let Some(extracted) = extracted else {
+        tracing::warn!("Sound.extract: registered sound could not be decoded");
+        return Ok(0.into());
+    };
+    sound.set_extract_position(start.saturating_add(extracted));
+    Ok((extracted as f64).into())
 }
 
 /// `Sound.close`

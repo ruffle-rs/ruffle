@@ -104,6 +104,17 @@ pub trait AudioBackend: Any {
     /// Registers MP3 audio from an external source.
     fn register_mp3(&mut self, data: &[u8]) -> Result<SoundHandle, DecodeError>;
 
+    /// Decode registered sound frames at 44.1 kHz, without starting playback.
+    fn extract_sound_pcm(
+        &self,
+        _sound: SoundHandle,
+        _start: usize,
+        _length: usize,
+        _emit: &mut dyn FnMut([f32; 2]) -> bool,
+    ) -> Option<usize> {
+        None
+    }
+
     /// Plays a sound.
     fn start_sound(
         &mut self,

@@ -1,0 +1,11 @@
+num_ticks = 2
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 30
+
+[player_options]
+with_audio = true

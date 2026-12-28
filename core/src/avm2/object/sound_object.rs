@@ -41,6 +41,7 @@ pub fn sound_allocator<'gc>(
                 queued_plays: Vec::new(),
             }),
             id3: Lock::new(None),
+            extract_position: Cell::new(0),
         },
     ))
     .into())
@@ -90,6 +91,7 @@ pub struct SoundObjectData<'gc> {
 
     /// ID3Info Object
     id3: Lock<Option<Object<'gc>>>,
+    extract_position: Cell<usize>,
 }
 
 #[derive(Collect)]
@@ -123,6 +125,13 @@ pub enum SoundLoadingState {
 }
 
 impl<'gc> SoundObject<'gc> {
+    pub fn extract_position(self) -> usize {
+        self.0.extract_position.get()
+    }
+    pub fn set_extract_position(self, position: usize) {
+        self.0.extract_position.set(position);
+    }
+
     pub fn sound_handle(self) -> Option<SoundHandle> {
         let sound_data = self.0.sound_data.borrow();
         match &*sound_data {
