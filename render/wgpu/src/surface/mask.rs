@@ -60,6 +60,6 @@ impl MaskState {
             self.mode = MaskMode::NoMask;
         } else {
             self.mode = MaskMode::DrawMaskedContent;
-        };
+        }
     }
 }

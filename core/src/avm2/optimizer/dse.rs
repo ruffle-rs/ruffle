@@ -230,7 +230,7 @@ fn process_jump(
         }
     } else {
         abstract_states[target_block_id] = Some(current_state.clone());
-    };
+    }
 
     if !worklist.contains(&target_block_id) {
         worklist.push(target_block_id);

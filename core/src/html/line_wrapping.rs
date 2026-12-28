@@ -143,7 +143,7 @@ pub fn wrap_line<'gc, T: FontLike<'gc>>(
                     // If result has <= 1 char, give up on wrapping.
                     if line_end <= 1 {
                         return None;
-                    };
+                    }
                 }
             }
             return Some(line_end);
@@ -164,7 +164,7 @@ fn find_allowed_breaks(text: &WStr, swf8: bool) -> Vec<usize> {
     let mut ret = vec![];
     if text.is_empty() {
         return ret;
-    };
+    }
     for ((_, prev), (i, curr)) in text.char_indices().tuple_windows() {
         let prev = prev.unwrap_or(FALLBACK);
         let curr = curr.unwrap_or(FALLBACK);

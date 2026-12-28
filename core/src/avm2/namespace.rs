@@ -192,7 +192,7 @@ impl<'gc> Namespace<'gc> {
                     api_version.to_valid_playerglobals_version(activation.avm2().player_runtime);
             } else if is_public {
                 api_version = translation_unit.api_version(activation.avm2());
-            };
+            }
             api_version
         } else {
             // Note - avmplus walks the (user) call stack to determine the API version.

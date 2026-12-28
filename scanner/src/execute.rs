@@ -144,7 +144,7 @@ pub fn execute_report_main(execute_report_opt: ExecuteReportOpt) -> Result<(), s
                 checkpoint(&mut file_result, &start, &mut writer)?;
             }
         },
-    };
+    }
 
     checkpoint(&mut file_result, &start, &mut writer)?;
     file_result.progress = Step::Execute;
