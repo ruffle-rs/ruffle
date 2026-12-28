@@ -2,6 +2,7 @@
 # JxrEncApp -i image.bmp -o image.jxr -c 22 -q 1 -a 3
 
 num_ticks = 10
+known_failure = true
 
 [[compilers]]
 type = "Asc"

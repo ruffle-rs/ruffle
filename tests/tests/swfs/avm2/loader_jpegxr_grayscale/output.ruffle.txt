@@ -1,0 +1,13 @@
+// image.jxr
+16x16, transparent: true
+ff878787 ffafafaf ffd7d7d7 ffffffff
+ff5a5a5a ff828282 ffaaaaaa ffd2d2d2
+ff2d2d2d ff555555 ff7d7d7d ffa5a5a5
+ff000000 ff282828 ff505050 ff787878
+// image_alpha.jxr
+16x16, transparent: true
+879d9d9d afbcbcbc d7dbdbdb fffbfbfb
+5a696969 82878787 aaa6a6a6 d2c5c5c5
+2d333333 55515151 7d727272 a5919191
+0 28202020 503d3d3d 785d5d5d
+// Done
