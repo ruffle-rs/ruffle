@@ -1,0 +1,8 @@
+num_ticks = 5
+known_failure = true
+
+[[compilers]]
+type = "Rascal"
+scripts = ["test.as"]
+target = "test.swf"
+swf_version = 7
