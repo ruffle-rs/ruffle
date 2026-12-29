@@ -49,6 +49,10 @@ fn validate_add_operation<'gc>(
         return Err(make_error_2024(activation));
     }
 
+    if proposed_index > ctr.num_children() {
+        return Err(make_error_2006(activation, Error2006Type::RangeError));
+    }
+
     let mut checking_parent = Some(new_parent);
 
     while let Some(tp) = checking_parent {
@@ -57,10 +61,6 @@ fn validate_add_operation<'gc>(
         }
 
         checking_parent = tp.parent();
-    }
-
-    if proposed_index > ctr.num_children() {
-        return Err(make_error_2006(activation, Error2006Type::RangeError));
     }
 
     Ok(())
@@ -409,13 +409,13 @@ pub fn set_child_index<'gc>(
             .expect("Child must be a display object");
         let target_index = args.get_u32(1) as usize;
 
+        if target_index >= ctr.num_children() {
+            return Err(make_error_2006(activation, Error2006Type::RangeError));
+        }
+
         let child_parent = child.parent();
         if child_parent.is_none_or(|child_parent| !DisplayObject::ptr_eq(child_parent, parent)) {
             return Err(make_error_2025(activation));
-        }
-
-        if target_index >= ctr.num_children() {
-            return Err(make_error_2006(activation, Error2006Type::RangeError));
         }
 
         validate_add_operation(activation, parent, child, target_index)?;
