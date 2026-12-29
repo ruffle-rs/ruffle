@@ -43,33 +43,56 @@ package flash.display {
             this.matrix = matrix;
             this.ratios = ratios;
 
-            this.interpolationMethod = interpolationMethod;
-            this.spreadMethod = spreadMethod;
-            this.type = type;
+            // It's converted to a string once, before other arguments are validated.
+            var spreadMethodString:String = spreadMethod;
+
+            if (type != GradientType.LINEAR && type != GradientType.RADIAL) {
+                Error.throwError(ArgumentError, 2008, "type");
+            }
+            this._type = type;
+
+            if (spreadMethodString != SpreadMethod.PAD && spreadMethodString != SpreadMethod.REFLECT && spreadMethodString != SpreadMethod.REPEAT) {
+                Error.throwError(ArgumentError, 2008, "spreadMethod");
+            }
+            this._spreadMethod = spreadMethodString;
+
+            if (interpolationMethod != InterpolationMethod.RGB && interpolationMethod != InterpolationMethod.LINEAR_RGB) {
+                Error.throwError(ArgumentError, 2008, "interpolationMethod");
+            }
+            this._interpolationMethod = interpolationMethod;
         }
 
         public function get type():String {
             return this._type;
         }
         public function set type(value:String):* {
-            // TODO do validation
-            this._type = value;
+            if (value != GradientType.LINEAR && value != GradientType.RADIAL) {
+                Error.throwError(ArgumentError, 2008, "type");
+            } else {
+                this._type = value;
+            }
         }
 
         public function get spreadMethod():String {
             return this._spreadMethod;
         }
         public function set spreadMethod(value:String):* {
-            // TODO do validation
-            this._spreadMethod = value;
+            if (value != SpreadMethod.PAD && value != SpreadMethod.REFLECT && value != SpreadMethod.REPEAT) {
+                Error.throwError(ArgumentError, 2008, "spreadMethod");
+            } else {
+                this._spreadMethod = value;
+            }
         }
 
         public function get interpolationMethod():String {
             return this._interpolationMethod;
         }
         public function set interpolationMethod(value:String):* {
-            // TODO do validation
-            this._interpolationMethod = value;
+            if (value != InterpolationMethod.RGB && value != InterpolationMethod.LINEAR_RGB) {
+                Error.throwError(ArgumentError, 2008, "interpolationMethod");
+            } else {
+                this._interpolationMethod = value;
+            }
         }
     }
 }
