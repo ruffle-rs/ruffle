@@ -1,0 +1,94 @@
+// reading
+id: undefined undefined, own: true, enumerable: true
+name: string Middle, own: true, enumerable: true
+onTop: undefined undefined, own: false, enumerable: false
+onMiddle: string on Middle, own: false, enumerable: false
+onBase: string on Base, own: false, enumerable: false
+missing: undefined undefined, own: false, enumerable: false
+getter called on instance
+virtual: string virtual, own: false, enumerable: false
+__proto__: Base.prototype, own: true, enumerable: false
+constructor: Base, own: false, enumerable: false
+__constructor__: Base, own: true, enumerable: false
+// types and operators
+typeof: object
+string: [instance]
+number: NaN
+boolean: null
+== this: false
+=== this: false
+== itself: true
+=== itself: true
+== Top.prototype: false
+instanceof Top: false
+instanceof Middle: true
+instanceof Base: true
+instanceof Object: true
+Top.prototype.isPrototypeOf: false
+Middle.prototype.isPrototypeOf: true
+super.isPrototypeOf: false
+// enumeration
+super: 
+this: toString, onBase, virtual, onMiddle, run, onTop, name, id
+// writing
+id: super undefined, this instance, Top.prototype undefined, Middle.prototype undefined
+name: super Middle, this instance, Top.prototype Top, Middle.prototype Middle
+onTop: super undefined, this on Top, Top.prototype on Top, Middle.prototype undefined
+onMiddle: super on Middle, this on Middle, Top.prototype on Middle, Middle.prototype on Middle
+onBase: super on Base, this on Base, Top.prototype on Base, Middle.prototype on Base
+missing: super undefined, this undefined, Top.prototype undefined, Middle.prototype undefined
+setter called on instance with written
+getter called on instance
+getter called on instance
+getter called on undefined
+getter called on undefined
+virtual: super virtual, this virtual, Top.prototype virtual, Middle.prototype virtual
+super: 
+this: toString, onBase, virtual, onMiddle, run, onTop, name, id
+// deleting
+id: false, super undefined, this instance
+name: false, super Middle, this instance
+onTop: false, super undefined, this on Top
+onMiddle: false, super on Middle, this on Middle
+onBase: false, super on Base, this on Base
+missing: false, super undefined, this undefined
+getter called on instance
+getter called on instance
+virtual: false, super virtual, this virtual
+// addProperty
+true
+super undefined, this getter, Top.prototype undefined
+// watch
+true
+watcher called: id, instance, through super
+watcher called: id, instance, through this
+super undefined, this through this
+true
+false
+// ASSetPropFlags
+this: toString, onBase, virtual, onMiddle, run, onTop, name, id
+this: toString, onBase, virtual, onMiddle, run, onTop, name, id
+super: 
+// valueOf and toString
+valueOf: this
+toString: [instance]
+toLocaleString: [instance]
+// changing __proto__
+super.name: Middle, this.name: instance
+super.onOther: undefined, this.onOther: undefined
+this.__proto__: Top.prototype
+super.__proto__: Base.prototype
+// changing __proto__ of this
+super.name: other parent, this.name: instance
+super.__proto__: Object.prototype
+// array methods
+length: undefined
+2
+super undefined undefined, this undefined undefined
+// super of other objects
+object: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: undefined undefined, this.marker: object
+array: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: string object prototype, this.marker: array
+date: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: string object prototype, this.marker: date
+_root: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: string object prototype, this.marker: _root
+string: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: string object prototype, this.marker: string
+function: object, __proto__: undefined, length: undefined undefined, getSuper: undefined, marker: string object prototype, this.marker: function
