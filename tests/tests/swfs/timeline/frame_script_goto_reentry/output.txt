@@ -1,0 +1,16 @@
+control ARRIVED: 2
+control after goto A: 2
+control stop: 2
+control finished: 5
+subject ARRIVED: 2
+subject after goto A: 2
+subject after goto B: 2
+subject stop: 2
+subject finished: 5
+reverse ARRIVED: 2
+reverse B frame script: 2
+reverse after goto A: 2
+reverse after goto B: 2
+reverse stop: 2
+reverse finished: 5
+DONE
