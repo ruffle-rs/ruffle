@@ -1,0 +1,86 @@
+// decode
+[]: undefined, {}, 
+[a]: undefined, {[a]: []}, a=
+[a%3D]: undefined, {[a]: []}, a=
+[%3Da]: undefined, {}, 
+[%3D]: undefined, {}, 
+[%26]: undefined, {}, 
+[%26%26]: undefined, {}, 
+[a%26b]: undefined, {[a]: [], [b]: []}, b=&a=
+[a%3D1%26b%3D2]: undefined, {[a]: [1], [b]: [2]}, b=2&a=1
+[%26a%3D1%26]: undefined, {[a]: [1]}, a=1
+[a%3D1%26%26b%3D2]: undefined, {[a]: [1], [b]: [2]}, b=2&a=1
+[a%3D%3D1]: undefined, {[a]: [%3D1]}, a=%3D1
+[a%3D1%3D2]: undefined, {[a]: [1%3D2]}, a=1%3D2
+[a%3D1%26a%3D2]: undefined, {[a]: [2]}, a=2
+[a%3D1%3Bb%3D2]: undefined, {[a]: [1%3Bb%3D2]}, a=1%3Bb%3D2
+[%3Fa%3D1]: undefined, {[%3Fa]: [1]}, %3Fa=1
+[a%20b%3Dc%20d]: undefined, {[a%20b]: [c%20d]}, a%20b=c%20d
+[%20a%20%3D%201%20]: undefined, {[%20a%20]: [%201%20]}, %20a%20=%201%20
+[a%2Bb%3Dc%2Bd]: undefined, {[a%20b]: [c%20d]}, a%20b=c%20d
+[a%2520b%3Dc%2520d]: undefined, {[a%20b]: [c%20d]}, a%20b=c%20d
+[a%252Bb%3D%252B]: undefined, {[a%2Bb]: [%2B]}, a%2Bb=%2B
+[%2561%3D%2562]: undefined, {[a]: [b]}, a=b
+[a%3D%2526b%253D1]: undefined, {[a]: [%26b%3D1]}, a=%26b%3D1
+[a%3D%25]: undefined, {[a]: []}, a=
+[a%3D%254]: undefined, {[a]: []}, a=
+[a%3D%254g]: undefined, {[a]: []}, a=
+[a%3D%25zz1]: undefined, {[a]: [z1]}, a=z1
+[a%3D%25%2541]: undefined, {[a]: [41]}, a=41
+[a%3D%2500]: undefined, {[a]: []}, a=
+[a%3D%2500b]: undefined, {[a]: []}, a=
+[a%3Db%2500c]: undefined, {[a]: [b]}, a=b
+[a%2500b%3Dc]: undefined, {[a]: [c]}, a=c
+[a%3D%25C3%25A9]: undefined, {[a]: [%C3%A9]}, a=%C3%A9
+[a%3D%25c3%25a9]: undefined, {[a]: [%C3%A9]}, a=%C3%A9
+[a%3D%25E9]: undefined, {[a]: []}, a=
+[a%3D%25C3]: undefined, {[a]: []}, a=
+[a%3D%25F0%259F%2598%2580]: undefined, {[a]: [%F0%9F%98%80]}, a=%F0%9F%98%80
+[a%3D%25u0105]: undefined, {[a]: [0105]}, a=0105
+[a%3D%C4%85]: undefined, {[a]: [%C4%85]}, a=%C4%85
+[a%3D1%0D%0Ab%3D2]: undefined, {[a]: [1%0D%0Ab%3D2]}, a=1%0D%0Ab%3D2
+[a%3D1%0A%26b%3D2]: undefined, {[a]: [1%0A], [b]: [2]}, b=2&a=1%0A
+[%0Aa%3D1]: undefined, {[%0Aa]: [1]}, %0Aa=1
+[a%3D%250D%250A]: undefined, {[a]: [%0D%0A]}, a=%0D%0A
+[a%2Eb%3D1]: undefined, {[a%2Eb]: [1]}, a%2Eb=1
+[a%5B0%5D%3D1]: undefined, {[a%5B0%5D]: [1]}, a%5B0%5D=1
+[0%3Da%261%3Db]: undefined, {[0]: [a], [1]: [b]}, 1=b&0=a
+[a%3D%22b%22]: undefined, {[a]: [%22b%22]}, a=%22b%22
+[a%3D%27b%27]: undefined, {[a]: [%27b%27]}, a=%27b%27
+[a%3D%3Cb%3E]: undefined, {[a]: [%3Cb%3E]}, a=%3Cb%3E
+[a%3Dundefined]: undefined, {[a]: [undefined]}, a=undefined
+[toString%3D1%26a%3D1]: undefined, {[toString]: [1], [a]: [1]}, a=1&toString=1
+[loaded%3D1]: undefined, {[loaded]: [1]}, loaded=1
+// arguments
+undefined: undefined, {}
+null: undefined, {[null]: []}
+5: undefined, {[5]: []}
+true: undefined, {[true]: []}
+{}: undefined, {[%5Bobject%20Object%5D]: []}
+["a=1", "b=2"]: undefined, {[a]: [1%2Cb%3D2]}
+toString called
+noisy: undefined, {[a]: [1]}
+no arguments: boolean, {}
+// existing properties
+setter called with new
+watcher called with new
+{[a]: [new], [b]: [old], [c]: [getter], [d]: [watched]}
+__proto__ before: object, true
+__proto__ after: string, false, {[a]: [1]}
+// other objects
+object: undefined, 1
+clip: undefined, 1, 5
+// toString
+toString called
+noisy=noisy&fun=%5Btype%20Function%5D&nul=null&undef=&object=%5Bobject%20Object%5D&array=1%2C2&number=1%2E5&special=%2B%25%C4%85%0A%2A%2D%2E%5F%7E%21%27%28%29&%26=%3D&a%20b=c%20d
+// onData
+onLoad: true, loaded: boolean
+a=1: {[onLoad]: function, [a]: [1], [loaded]: boolean}, loaded: boolean
+onLoad: true, loaded: boolean
+empty: {[onLoad]: function, [loaded]: boolean}, loaded: boolean
+onLoad: false, loaded: undefined
+undefined: {[onLoad]: function}, loaded: undefined
+onLoad: false, loaded: undefined
+null: {[onLoad]: function}, loaded: undefined
+onLoad: true, loaded: boolean
+5: {[onLoad]: function, [5]: [], [loaded]: boolean}, loaded: boolean
