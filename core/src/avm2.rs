@@ -13,7 +13,7 @@ use crate::avm2::globals::{
     init_native_system_classes,
 };
 use crate::avm2::method::{Method, NativeMethodImpl};
-use crate::avm2::object::{FunctionObject, WorkerObject};
+use crate::avm2::object::{FunctionObject, NamespaceObject, WorkerObject};
 use crate::avm2::scope::ScopeChain;
 use crate::avm2::script::{Script, TranslationUnit};
 use crate::avm2::stack::Stack;
@@ -625,6 +625,18 @@ impl<'gc> Avm2<'gc> {
         // The scopes must be correct before we run the script initializer from
         // `init_builtin_system_classes`.
         init_builtin_system_classes(&mut activation);
+
+        // The toplevel global has to exist before the `Namespace` class can be
+        // created, so the namespaces in its slots (i.e. `AS3`) were created as
+        // instances of `Object`. Replace them with instances of `Namespace`.
+        for slot_id in 0..toplevel_global.vtable().slot_count() {
+            if let Some(object) = toplevel_global.get_slot(slot_id).as_object()
+                && let Some(ns) = object.as_namespace_object()
+            {
+                let ns = NamespaceObject::from_namespace(&mut activation, ns.namespace());
+                toplevel_global.set_slot_no_coerce(slot_id, ns.into(), mc);
+            }
+        }
 
         // The first script (script #0) is globals.as, and includes other builtin
         // classes that are less critical for the AVM to load.
