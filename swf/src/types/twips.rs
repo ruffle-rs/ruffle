@@ -103,6 +103,30 @@ impl Twips {
         Self((pixels * Self::TWIPS_PER_PIXEL as f64) as i32)
     }
 
+    /// Converts the given number of `pixels` into twips, the same way as
+    /// [`Twips::from_pixels`], but values that are out of range and NaN become
+    /// the lowest value, regardless of their sign.
+    ///
+    /// # Examples
+    ///
+    /// ```rust
+    /// use swf::Twips;
+    ///
+    /// assert_eq!(Twips::from_pixels_or_min(40.018).get(), 800);
+    /// assert_eq!(Twips::from_pixels_or_min(1e10).get(), i32::MIN);
+    /// assert_eq!(Twips::from_pixels_or_min(-1e10).get(), i32::MIN);
+    /// assert_eq!(Twips::from_pixels_or_min(f64::NAN).get(), i32::MIN);
+    /// ```
+    #[inline]
+    pub fn from_pixels_or_min(pixels: f64) -> Self {
+        let twips = pixels * Self::TWIPS_PER_PIXEL as f64;
+        if twips < i32::MAX as f64 + 1.0 {
+            Self(twips as i32)
+        } else {
+            Self(i32::MIN)
+        }
+    }
+
     /// Converts the given number of `pixels` into twips.
     #[inline]
     pub const fn from_pixels_i32(pixels: i32) -> Self {
