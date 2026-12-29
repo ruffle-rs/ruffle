@@ -251,38 +251,38 @@ undefined: false false
 [object Object]: true true
 // bitmapData = null, initially null
   null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
-  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: true
 // bitmapData = undefined, initially null
   null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
-  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: false
 // bitmapData = bitmap data, initially null
   null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
-  [object BitmapData], never, smoothing true, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
+  [object BitmapData], auto, smoothing false, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
 same: true
 // bitmapData = disposed, initially null
   null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
-  [object BitmapData], never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: true
 // bitmapData = null, initially [object BitmapData]
   [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
-  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: true
 // bitmapData = undefined, initially [object BitmapData]
   [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
-  null, never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  null, auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: false
 // bitmapData = bitmap data, initially [object BitmapData]
   [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
-  [object BitmapData], never, smoothing true, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
+  [object BitmapData], auto, smoothing false, size 30x40, scale 2 1, rotation 90, bounds (x=0, y=0, w=20, h=30)
 same: true
 // bitmapData = disposed, initially [object BitmapData]
   [object BitmapData], never, smoothing true, size 6x8, scale 2 1, rotation 90, bounds (x=0, y=0, w=4, h=6)
-  [object BitmapData], never, smoothing true, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 2 1, rotation 90, bounds (x=0, y=0, w=0, h=0)
 same: true
 // assigning the same bitmapData again
-  [object BitmapData], always, smoothing true, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
+  [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
 // two bitmaps with the same bitmapData
   [object BitmapData], auto, smoothing false, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
 same: true
@@ -349,6 +349,6 @@ same: true
 // disposing the bitmapData
 same: true
   [object BitmapData], never, smoothing true, size 4x6, scale 1 1, rotation 0, bounds (x=0, y=0, w=4, h=6)
-  [object BitmapData], never, smoothing true, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
-  [object BitmapData], never, smoothing true, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
+  [object BitmapData], auto, smoothing false, size 0x0, scale 1 1, rotation 0, bounds (x=0, y=0, w=0, h=0)
+  [object BitmapData], auto, smoothing false, size 20x30, scale 1 1, rotation 0, bounds (x=0, y=0, w=20, h=30)
 // Done
