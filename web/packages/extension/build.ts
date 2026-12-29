@@ -151,6 +151,7 @@ await esbuild.build({
         onboard: "./src/onboard.ts",
         content: "./src/content.ts",
         ruffle: "./src/ruffle.ts",
+        ruffleIgnoreOptout: "./src/ruffle-ignore-optout.ts",
         background: "./src/background.ts",
         player: "./src/player.ts",
         pluginPolyfill: "./src/plugin-polyfill.ts",

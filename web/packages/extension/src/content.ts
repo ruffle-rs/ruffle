@@ -163,7 +163,10 @@ function isXMLDocument(): boolean {
             ?.filename !== "ruffle.js"
     ) {
         injectScriptRaw("%PLUGIN_POLYFILL_SOURCE%");
-        await injectScriptURL(browser.runtime.getURL("dist/ruffle.js"));
+        const ruffleScript = options.ignoreOptout
+            ? "dist/ruffleIgnoreOptout.js"
+            : "dist/ruffle.js";
+        await injectScriptURL(browser.runtime.getURL(ruffleScript));
     }
 
     window.addEventListener("message", (event) => {
