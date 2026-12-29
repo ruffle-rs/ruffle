@@ -1,0 +1,169 @@
+Swf(
+    version: 32,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "01 00", // id
+            "05", // 32 bits per pixel
+            "02 00 02 00", // 2x2
+            "78 01 01 10 00 ef ff", // zlib and deflate headers
+            "00 c8 64 32 01 01 00 01",
+            "80 80 40 00 ff 0a 14 1e",
+            "21 4a 03 dd", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "02 00", // id
+            "03", // 8 bits per pixel, with a palette
+            "01 00 02 00", // 1x2
+            "02", // number of colors, minus one
+            "78 01 01 11 00 ee ff", // zlib and deflate headers
+            "0a 14 1e", // color
+            "40 20 00", // color
+            "c8 64 32", // color
+            "00 02 02 02", // row and padding
+            "01 02 02 02", // row and padding
+            "17 53 02 08", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "03 00", // id
+            "03", // 8 bits per pixel, with a palette
+            "02 00 02 00", // 2x2
+            "02", // number of colors, minus one
+            "78 01 01 11 00 ee ff", // zlib and deflate headers
+            "0a 14 1e", // color
+            "40 20 00", // color
+            "c8 64 32", // color
+            "00 01 02 02", // row and padding
+            "01 00 02 02", // row and padding
+            "17 46 02 05", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "04 00", // id
+            "03", // 8 bits per pixel, with a palette
+            "03 00 02 00", // 3x2
+            "02", // number of colors, minus one
+            "78 01 01 11 00 ee ff", // zlib and deflate headers
+            "0a 14 1e", // color
+            "40 20 00", // color
+            "c8 64 32", // color
+            "00 01 03 02", // row and padding
+            "ff 02 01 02", // row and padding
+            "1b 48 03 05", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "05 00", // id
+            "03", // 8 bits per pixel, with a palette
+            "04 00 02 00", // 4x2
+            "02", // number of colors, minus one
+            "78 01 01 11 00 ee ff", // zlib and deflate headers
+            "0a 14 1e", // color
+            "40 20 00", // color
+            "c8 64 32", // color
+            "00 01 02 03", // row
+            "01 00 ff 02", // row
+            "19 45 03 03", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "06 00", // id
+            "04", // 15 bits per pixel
+            "02 00 02 00", // 2x2
+            "78 01 01 08 00 f7 ff", // zlib and deflate headers
+            "7c 00 83 e0", // row
+            "00 1f ff ff", // row
+            "0e b4 03 fd", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "07 00", // id
+            "04", // 15 bits per pixel
+            "03 00 02 00", // 3x2
+            "78 01 01 10 00 ef ff", // zlib and deflate headers
+            "7c 00 83 e0 00 1f 2a aa", // row and padding
+            "ff ff 00 00 85 90 2a aa", // row and padding
+            "37 00 06 ba", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "08 00", // id
+            "04", // 15 bits per pixel
+            "08 00 04 00", // 8x4
+            "78 01 01 40 00 bf ff", // zlib and deflate headers
+            "01 76 05 97 09 b8 0d d9 11 fa 16 1b 1a 3c 1e 5d",
+            "22 7e 26 9f 2a a0 2e c1 32 e2 37 03 3b 24 3f 45",
+            "43 66 47 87 4b a8 4f c9 53 ea 54 0b 58 2c 5c 4d",
+            "60 6e 64 8f 68 b0 6c d1 70 f2 75 13 79 34 7d 55",
+            "c8 1e 17 e1", // checksum
+        ])),
+        // DefineBitsLossless2
+        Raw(code: 36, force_long: true, data: InlineBytes([
+            "09 00", // id
+            "05", // 32 bits per pixel
+            "02 00 02 00", // 2x2
+            "78 01 01 10 00 ef ff", // zlib and deflate headers
+            "00 c8 64 32 01 01 00 01",
+            "80 80 40 00 ff 0a 14 1e",
+            "21 4a 03 dd", // checksum
+        ])),
+        // DefineBitsLossless2
+        Raw(code: 36, force_long: true, data: InlineBytes([
+            "0a 00", // id
+            "03", // 8 bits per pixel, with a palette
+            "03 00 02 00", // 3x2
+            "02", // number of colors, minus one
+            "78 01 01 14 00 eb ff", // zlib and deflate headers
+            "0a 14 1e ff", // color
+            "40 20 00 80", // color
+            "c8 64 32 ff", // color
+            "00 01 03 02", // row and padding
+            "ff 02 01 02", // row and padding
+            "3e 83 05 83", // checksum
+        ])),
+        // DefineBitsLossless2
+        Raw(code: 36, force_long: true, data: InlineBytes([
+            "0b 00", // id
+            "04", // 15 bits per pixel
+            "03 00 02 00", // 3x2
+            "78 01 01 10 00 ef ff", // zlib and deflate headers
+            "7c 00 83 e0 00 1f 2a aa", // row and padding
+            "ff ff 00 00 85 90 2a aa", // row and padding
+            "37 00 06 ba", // checksum
+        ])),
+        // DefineBitsLossless
+        Raw(code: 20, force_long: true, data: InlineBytes([
+            "0c 00", // id
+            "05", // 32 bits per pixel
+            "02 00 01 00", // 2x1
+            "78 01 01 0c 00 f3 ff", // zlib and deflate headers
+            "ff 01 02 03",
+            "ff 04 05 06",
+            "ff 07 08 09",
+            "18 b4 03 2b", // checksum
+        ])),
+        DoAbc(Asc(file: "Test.as", scripts: ["Bitmaps.as"])),
+        SymbolClass([
+            (character: 1, name: "Rgb32"),
+            (character: 2, name: "ColorMap8Width1"),
+            (character: 3, name: "ColorMap8Width2"),
+            (character: 4, name: "ColorMap8Width3"),
+            (character: 5, name: "ColorMap8Width4"),
+            (character: 6, name: "Rgb15Width2"),
+            (character: 7, name: "Rgb15Width3"),
+            (character: 8, name: "Rgb15Levels"),
+            (character: 9, name: "Rgb32Alpha"),
+            (character: 10, name: "ColorMap8Alpha"),
+            (character: 11, name: "Rgb15Alpha"),
+            (character: 12, name: "Rgb32TooLong"),
+            (character: 0, name: "Test"),
+        ]),
+        ShowFrame,
+        End,
+    ],
+)
