@@ -1,4 +1,4 @@
-Date || TypeError: Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 03:04:05 GMT+0100 2009>@ADDRESS to flash.geom.Point.
+Date || TypeError: Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 03:04:05 GMT+0545 2009>@ADDRESS to flash.geom.Point.
 invalid Date || TypeError: Error #1034: Type Coercion failed: cannot convert <Invalid Date>@ADDRESS to flash.geom.Point.
 Date class || TypeError: Error #1034: Type Coercion failed: cannot convert Date$ to flash.geom.Point.
 Point class || TypeError: Error #1034: Type Coercion failed: cannot convert flash.geom::Point$ to flash.geom.Point.
