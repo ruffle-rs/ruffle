@@ -29,7 +29,7 @@ package flash.events {
             altKey:Boolean = false,
             shiftKey:Boolean = false,
             controlKey:Boolean = false,
-            velocity:Number = 0
+            velocity:Number = NaN
         ) {
             super(type, bubbles, cancelable, phase, localX, localY, ctrlKey, altKey, shiftKey, controlKey);
             this._offsetX = offsetX
