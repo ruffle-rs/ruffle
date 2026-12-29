@@ -1,0 +1,925 @@
+// insertChildAfter: reference child
+insertChildAfter, null
+  returned the same XML
+  <r x="1"><new/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, undefined
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, first child
+  returned the same XML
+  <r x="1"><a/><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, text child
+  returned the same XML
+  <r x="1"><a/>text<new/><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, last child
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+insertChildAfter, comment child
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><new/><?pi data?></r>
+  length: 7
+insertChildAfter, grandchild
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, attribute
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, the XML itself
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, copy of a child
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, list of one child
+  returned the same XML
+  <r x="1"><a/><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, list of two children
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, empty list
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, "a"
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, 0
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, QName
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, {}
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, Noisy
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// insertChildBefore: reference child
+insertChildBefore, null
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+insertChildBefore, undefined
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, first child
+  returned the same XML
+  <r x="1"><new/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, text child
+  returned the same XML
+  <r x="1"><a/><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, last child
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><new/><?pi data?></r>
+  length: 7
+insertChildBefore, comment child
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><new/><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, grandchild
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, attribute
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, the XML itself
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, copy of a child
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, list of one child
+  returned the same XML
+  <r x="1"><new/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, list of two children
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, empty list
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, "a"
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, 0
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, QName
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, {}
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, Noisy
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// replace: property
+replace, "a"
+  returned the same XML
+  <r x="1"><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "b"
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+replace, "missing"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "*"
+  returned the same XML
+  <r x="1"><new/></r>
+  length: 1
+replace, ""
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "@x"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "@missing"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "0"
+  returned the same XML
+  <r x="1"><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "1"
+  returned the same XML
+  <r x="1"><a/><new/><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "5"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><new/></r>
+  length: 6
+replace, "6"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+replace, "7"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+replace, "-1"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "1.5"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "01"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, "4294967295"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, 0
+  returned the same XML
+  <r x="1"><new/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, 5
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><new/></r>
+  length: 6
+replace, 6
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+replace, 1.5
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, -1
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, NaN
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, null
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, undefined
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, true
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, QName(b)
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+replace, QName(b)
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+replace, QName(uri::b)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, QName(uri::*)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, XML(element)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, [object Object]
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, b
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+replace, Noisy
+  toString called
+  toString called
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+// insertChildAfter: value
+insertChildAfter, null
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>null<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, undefined
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>undefined<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, ""
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, "text"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>text<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, "<new/>"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>&lt;new/&gt;<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, "a < b & c"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>a &lt; b &amp; c<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, 1.5
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>1.5<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, true
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>true<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, [object Object]
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>[object Object]<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, 1,2
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>1,2<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, QName(uri::name)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>uri::name<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XML(element)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><new/><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>text<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XMLList(2)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><n1/><n2/><b>2</b><!--com--><?pi data?></r>
+  length: 8
+insertChildAfter, XMLList(3)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><n1/>text<n2/><b>2</b><!--com--><?pi data?></r>
+  length: 9
+insertChildAfter, XMLList(0)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>value<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XML(attribute)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>value<b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XML(comment)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><!--new--><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, XML(processing-instruction)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><?new data?><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildAfter, Noisy
+  toString called
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b>value<b>2</b><!--com--><?pi data?></r>
+  length: 7
+// insertChildAfter: receiver
+insertChildAfter, text
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, attribute
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, comment
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, processing instruction
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, list of one child
+  returned XML(element)
+  <r x="1"><a><new/></a>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, list of two children
+  [class TypeError]
+  TypeError: Error #1086: The insertChildAfter method only works on lists containing one item.
+	at XMLList/http://adobe.com/AS3/2006/builtin::insertChildAfter()
+	at Test/call()
+	at Test/run()
+	at Test/testReceivers()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// insertChildBefore: value
+insertChildBefore, null
+  returned the same XML
+  <r x="1"><a/>textnull<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, undefined
+  returned the same XML
+  <r x="1"><a/>textundefined<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, ""
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, "text"
+  returned the same XML
+  <r x="1"><a/>texttext<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, "<new/>"
+  returned the same XML
+  <r x="1"><a/>text&lt;new/&gt;<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, "a < b & c"
+  returned the same XML
+  <r x="1"><a/>texta &lt; b &amp; c<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, 1.5
+  returned the same XML
+  <r x="1"><a/>text1.5<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, true
+  returned the same XML
+  <r x="1"><a/>texttrue<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, [object Object]
+  returned the same XML
+  <r x="1"><a/>text[object Object]<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, 1,2
+  returned the same XML
+  <r x="1"><a/>text1,2<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, QName(uri::name)
+  returned the same XML
+  <r x="1"><a/>texturi::name<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XML(element)
+  returned the same XML
+  <r x="1"><a/>text<new/><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>texttext<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XMLList(2)
+  returned the same XML
+  <r x="1"><a/>text<n1/><n2/><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 8
+insertChildBefore, XMLList(3)
+  returned the same XML
+  <r x="1"><a/>text<n1/>text<n2/><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 9
+insertChildBefore, XMLList(0)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>textvalue<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XML(attribute)
+  returned the same XML
+  <r x="1"><a/>textvalue<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XML(comment)
+  returned the same XML
+  <r x="1"><a/>text<!--new--><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, XML(processing-instruction)
+  returned the same XML
+  <r x="1"><a/>text<?new data?><b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+insertChildBefore, Noisy
+  toString called
+  returned the same XML
+  <r x="1"><a/>textvalue<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+// insertChildBefore: receiver
+insertChildBefore, text
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, attribute
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, comment
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, processing instruction
+  returned undefined
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, list of one child
+  returned XML(element)
+  <r x="1"><a><new/></a>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, list of two children
+  [class TypeError]
+  TypeError: Error #1086: The insertChildBefore method only works on lists containing one item.
+	at XMLList/http://adobe.com/AS3/2006/builtin::insertChildBefore()
+	at Test/call()
+	at Test/run()
+	at Test/testReceivers()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// prependChild: value
+prependChild, null
+  returned the same XML
+  <r x="1">null<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, undefined
+  returned the same XML
+  <r x="1">undefined<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, ""
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, "text"
+  returned the same XML
+  <r x="1">text<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, "<new/>"
+  returned the same XML
+  <r x="1">&lt;new/&gt;<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, "a < b & c"
+  returned the same XML
+  <r x="1">a &lt; b &amp; c<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, 1.5
+  returned the same XML
+  <r x="1">1.5<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, true
+  returned the same XML
+  <r x="1">true<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, [object Object]
+  returned the same XML
+  <r x="1">[object Object]<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, 1,2
+  returned the same XML
+  <r x="1">1,2<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, QName(uri::name)
+  returned the same XML
+  <r x="1">uri::name<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XML(element)
+  returned the same XML
+  <r x="1"><new/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XMLList(1)
+  returned the same XML
+  <r x="1">text<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XMLList(2)
+  returned the same XML
+  <r x="1"><n1/><n2/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 8
+prependChild, XMLList(3)
+  returned the same XML
+  <r x="1"><n1/>text<n2/><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 9
+prependChild, XMLList(0)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, XMLList(1)
+  returned the same XML
+  <r x="1">value<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XML(attribute)
+  returned the same XML
+  <r x="1">value<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XML(comment)
+  returned the same XML
+  <r x="1"><!--new--><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, XML(processing-instruction)
+  returned the same XML
+  <r x="1"><?new data?><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, Noisy
+  toString called
+  returned the same XML
+  <r x="1">value<a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+// prependChild: receiver
+prependChild, text
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, attribute
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, comment
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, processing instruction
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, list of one child
+  returned XML(element)
+  <r x="1"><a><new/></a>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+prependChild, list of two children
+  [class TypeError]
+  TypeError: Error #1086: The prependChild method only works on lists containing one item.
+	at XMLList/http://adobe.com/AS3/2006/builtin::prependChild()
+	at Test/call()
+	at Test/run()
+	at Test/testReceivers()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// appendChild: value
+appendChild, null
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>null</r>
+  length: 7
+appendChild, undefined
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>undefined</r>
+  length: 7
+appendChild, ""
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+appendChild, "text"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>text</r>
+  length: 7
+appendChild, "<new/>"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>&lt;new/&gt;</r>
+  length: 7
+appendChild, "a < b & c"
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>a &lt; b &amp; c</r>
+  length: 7
+appendChild, 1.5
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>1.5</r>
+  length: 7
+appendChild, true
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>true</r>
+  length: 7
+appendChild, [object Object]
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>[object Object]</r>
+  length: 7
+appendChild, 1,2
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>1,2</r>
+  length: 7
+appendChild, QName(uri::name)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>uri::name</r>
+  length: 7
+appendChild, XML(element)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><new/></r>
+  length: 7
+appendChild, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>text</r>
+  length: 7
+appendChild, XMLList(2)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><n1/><n2/></r>
+  length: 8
+appendChild, XMLList(3)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><n1/>text<n2/></r>
+  length: 9
+appendChild, XMLList(0)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>value</r>
+  length: 7
+appendChild, XML(attribute)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>value</r>
+  length: 7
+appendChild, XML(comment)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><!--new--></r>
+  length: 7
+appendChild, XML(processing-instruction)
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><?new data?></r>
+  length: 7
+appendChild, Noisy
+  toString called
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?>value</r>
+  length: 7
+// appendChild: receiver
+appendChild, text
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, attribute
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, comment
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, processing instruction
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, list of one child
+  returned XML(element)
+  <r x="1"><a><new/></a>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, list of two children
+  [class TypeError]
+  TypeError: Error #1086: The appendChild method only works on lists containing one item.
+	at XMLList/http://adobe.com/AS3/2006/builtin::appendChild()
+	at Test/call()
+	at Test/run()
+	at Test/testReceivers()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// replace: value
+replace, null
+  returned the same XML
+  <r x="1"><a/>textnull<!--com--><?pi data?></r>
+  length: 5
+replace, undefined
+  returned the same XML
+  <r x="1"><a/>textundefined<!--com--><?pi data?></r>
+  length: 5
+replace, ""
+  returned the same XML
+  <r x="1"><a/>text<!--com--><?pi data?></r>
+  length: 5
+replace, "text"
+  returned the same XML
+  <r x="1"><a/>texttext<!--com--><?pi data?></r>
+  length: 5
+replace, "<new/>"
+  returned the same XML
+  <r x="1"><a/>text&lt;new/&gt;<!--com--><?pi data?></r>
+  length: 5
+replace, "a < b & c"
+  returned the same XML
+  <r x="1"><a/>texta &lt; b &amp; c<!--com--><?pi data?></r>
+  length: 5
+replace, 1.5
+  returned the same XML
+  <r x="1"><a/>text1.5<!--com--><?pi data?></r>
+  length: 5
+replace, true
+  returned the same XML
+  <r x="1"><a/>texttrue<!--com--><?pi data?></r>
+  length: 5
+replace, [object Object]
+  returned the same XML
+  <r x="1"><a/>text[object Object]<!--com--><?pi data?></r>
+  length: 5
+replace, 1,2
+  returned the same XML
+  <r x="1"><a/>text1,2<!--com--><?pi data?></r>
+  length: 5
+replace, QName(uri::name)
+  returned the same XML
+  <r x="1"><a/>texturi::name<!--com--><?pi data?></r>
+  length: 5
+replace, XML(element)
+  returned the same XML
+  <r x="1"><a/>text<new/><!--com--><?pi data?></r>
+  length: 5
+replace, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>texttext<!--com--><?pi data?></r>
+  length: 5
+replace, XMLList(2)
+  returned the same XML
+  <r x="1"><a/>text<n1/><n2/><!--com--><?pi data?></r>
+  length: 6
+replace, XMLList(3)
+  returned the same XML
+  <r x="1"><a/>text<n1/>text<n2/><!--com--><?pi data?></r>
+  length: 7
+replace, XMLList(0)
+  returned the same XML
+  <r x="1"><a/>text<!--com--><?pi data?></r>
+  length: 4
+replace, XMLList(1)
+  returned the same XML
+  <r x="1"><a/>textvalue<!--com--><?pi data?></r>
+  length: 5
+replace, XML(attribute)
+  returned the same XML
+  <r x="1"><a/>textvalue<!--com--><?pi data?></r>
+  length: 5
+replace, XML(comment)
+  returned the same XML
+  <r x="1"><a/>text<!--new--><!--com--><?pi data?></r>
+  length: 5
+replace, XML(processing-instruction)
+  returned the same XML
+  <r x="1"><a/>text<?new data?><!--com--><?pi data?></r>
+  length: 5
+replace, Noisy
+  toString called
+  returned the same XML
+  <r x="1"><a/>textvalue<!--com--><?pi data?></r>
+  length: 5
+// replace: receiver
+replace, text
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, attribute
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, comment
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, processing instruction
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, list of one child
+  returned XML(element)
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, list of two children
+  [class TypeError]
+  TypeError: Error #1086: The replace method only works on lists containing one item.
+	at XMLList/http://adobe.com/AS3/2006/builtin::replace()
+	at Test/call()
+	at Test/run()
+	at Test/testReceivers()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+// existing nodes
+insertChildAfter, child after another child
+  returned the same XML
+  <r x="1">text<b y="2"><c/></b><b>2</b><a/><!--com--><?pi data?></r>
+  length: 6
+insertChildBefore, child before itself
+  returned undefined
+  <r x="1">text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 5
+prependChild, list of children
+  returned the same XML
+  <r x="1"><b y="2"><c/></b><b>2</b><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 8
+appendChild, all children
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 12
+appendChild, the XML itself
+  [class TypeError]
+  TypeError: Error #1118: Illegal cyclical loop between nodes.
+	at XML/http://adobe.com/AS3/2006/builtin::appendChild()
+	at Test/call()
+	at Test/run()
+	at Test/testExistingNodes()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 7
+prependChild, the XML itself
+  [class TypeError]
+  TypeError: Error #1118: Illegal cyclical loop between nodes.
+	at XML/http://adobe.com/AS3/2006/builtin::prependChild()
+	at Test/call()
+	at Test/run()
+	at Test/testExistingNodes()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+replace, the XML itself
+  returned the same XML
+  <r x="1"><r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+insertChildAfter, ancestor
+  [class TypeError]
+  TypeError: Error #1118: Illegal cyclical loop between nodes.
+	at XML/http://adobe.com/AS3/2006/builtin::insertChildAfter()
+	at Test/call()
+	at Test/run()
+	at Test/testExistingNodes()
+	at Test()
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?></r>
+  length: 6
+appendChild, child of other XML
+  returned the same XML
+  <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><child/></r>
+  length: 7
+  other: <other/>
+  parent changed: true
+  other: <other/>
+  root: <r x="1"><a/>text<b y="2"><c/></b><b>2</b><!--com--><?pi data?><child added="1"/></r>
