@@ -1,5 +1,6 @@
 //! `flash.display.Stage` builtin/prototype
 
+use crate::avm2::Avm2StrRepresentable;
 use crate::avm2::Error;
 use crate::avm2::activation::Activation;
 use crate::avm2::error::make_error_2008;
@@ -147,11 +148,8 @@ pub fn get_display_state<'gc>(
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let display_state = AvmString::new_utf8(
-        activation.gc(),
-        activation.context.stage.display_state().to_string(),
-    );
-    Ok(display_state.into())
+    let display_state = activation.context.stage.display_state();
+    Ok(display_state.as_avm2_str(activation).into())
 }
 
 /// Implement `displayState`'s setter
@@ -271,11 +269,8 @@ pub fn get_scale_mode<'gc>(
     _this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let scale_mode = AvmString::new_utf8(
-        activation.gc(),
-        activation.context.stage.scale_mode().to_avm_string(),
-    );
-    Ok(scale_mode.into())
+    let scale_mode = activation.context.stage.scale_mode();
+    Ok(scale_mode.as_avm2_str(activation).into())
 }
 
 /// Implement `scaleMode`'s setter
