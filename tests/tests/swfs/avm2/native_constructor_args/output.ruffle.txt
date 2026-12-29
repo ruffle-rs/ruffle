@@ -1,0 +1,1242 @@
+// flash.filters::BevelFilter
+null: angle=0 blurX=0 blurY=0 distance=0 highlightAlpha=0 highlightColor=0 knockout=false quality=0 shadowAlpha=0 shadowColor=0 strength=0 type=null
+-1: angle=-1 blurX=-1 blurY=-1 distance=-1 highlightAlpha=-1 highlightColor=4294967295 knockout=true quality=-1 shadowAlpha=-1 shadowColor=4294967295 strength=-1 type='-1'
+0.5: angle=0.5 blurX=0.5 blurY=0.5 distance=0.5 highlightAlpha=0.5 highlightColor=0 knockout=true quality=0 shadowAlpha=0.5 shadowColor=0 strength=0.5 type='0.5'
+1e10: angle=10000000000 blurX=10000000000 blurY=10000000000 distance=10000000000 highlightAlpha=10000000000 highlightColor=1410065408 knockout=true quality=1410065408 shadowAlpha=10000000000 shadowColor=1410065408 strength=10000000000 type='10000000000'
+NaN: angle=NaN blurX=NaN blurY=NaN distance=NaN highlightAlpha=NaN highlightColor=0 knockout=false quality=0 shadowAlpha=NaN shadowColor=0 strength=NaN type='NaN'
+Infinity: angle=Infinity blurX=Infinity blurY=Infinity distance=Infinity highlightAlpha=Infinity highlightColor=0 knockout=true quality=0 shadowAlpha=Infinity shadowColor=0 strength=Infinity type='Infinity'
+'a': angle=NaN blurX=NaN blurY=NaN distance=NaN highlightAlpha=NaN highlightColor=0 knockout=true quality=0 shadowAlpha=NaN shadowColor=0 strength=NaN type='a'
+true: angle=1 blurX=1 blurY=1 distance=1 highlightAlpha=1 highlightColor=1 knockout=true quality=1 shadowAlpha=1 shadowColor=1 strength=1 type='true'
+no arguments: angle=45 blurX=4 blurY=4 distance=4 highlightAlpha=1 highlightColor=16777215 knockout=false quality=1 shadowAlpha=1 shadowColor=0 strength=1 type='inner'
+// flash.filters::BlurFilter
+null: blurX=0 blurY=0 quality=0
+-1: blurX=-1 blurY=-1 quality=-1
+0.5: blurX=0.5 blurY=0.5 quality=0
+1e10: blurX=10000000000 blurY=10000000000 quality=1410065408
+NaN, 'a': blurX=NaN blurY=NaN quality=0
+Infinity: blurX=Infinity blurY=Infinity quality=0
+true: blurX=1 blurY=1 quality=1
+no arguments: blurX=4 blurY=4 quality=1
+// flash.filters::ColorMatrixFilter
+null, no arguments: matrix=[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0]
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.filters::ConvolutionFilter
+null: alpha=0 bias=0 clamp=false color=0 divisor=0 matrix=null matrixX=0 matrixY=0 preserveAlpha=false
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alpha=0 bias=0 clamp=true color=0 divisor=1 matrix=null matrixX=0 matrixY=0 preserveAlpha=true
+// flash.filters::DisplacementMapFilter
+null: alpha=0 color=0 componentX=0 componentY=0 mapBitmap=null mapPoint=null mode=null scaleX=0 scaleY=0
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alpha=0 color=0 componentX=0 componentY=0 mapBitmap=null mapPoint=null mode='wrap' scaleX=0 scaleY=0
+// flash.filters::DropShadowFilter
+null: alpha=0 angle=0 blurX=0 blurY=0 color=0 distance=0 hideObject=false inner=false knockout=false quality=0 strength=0
+-1: alpha=-1 angle=-1 blurX=-1 blurY=-1 color=4294967295 distance=-1 hideObject=true inner=true knockout=true quality=-1 strength=-1
+0.5: alpha=0.5 angle=0.5 blurX=0.5 blurY=0.5 color=0 distance=0.5 hideObject=true inner=true knockout=true quality=0 strength=0.5
+1e10: alpha=10000000000 angle=10000000000 blurX=10000000000 blurY=10000000000 color=1410065408 distance=10000000000 hideObject=true inner=true knockout=true quality=1410065408 strength=10000000000
+NaN: alpha=NaN angle=NaN blurX=NaN blurY=NaN color=0 distance=NaN hideObject=false inner=false knockout=false quality=0 strength=NaN
+Infinity: alpha=Infinity angle=Infinity blurX=Infinity blurY=Infinity color=0 distance=Infinity hideObject=true inner=true knockout=true quality=0 strength=Infinity
+'a': alpha=NaN angle=NaN blurX=NaN blurY=NaN color=0 distance=NaN hideObject=true inner=true knockout=true quality=0 strength=NaN
+true: alpha=1 angle=1 blurX=1 blurY=1 color=1 distance=1 hideObject=true inner=true knockout=true quality=1 strength=1
+no arguments: alpha=1 angle=45 blurX=4 blurY=4 color=0 distance=4 hideObject=false inner=false knockout=false quality=1 strength=1
+// flash.filters::GlowFilter
+null: alpha=0 blurX=0 blurY=0 color=0 inner=false knockout=false quality=0 strength=0
+-1: alpha=-1 blurX=-1 blurY=-1 color=4294967295 inner=true knockout=true quality=-1 strength=-1
+0.5: alpha=0.5 blurX=0.5 blurY=0.5 color=0 inner=true knockout=true quality=0 strength=0.5
+1e10: alpha=10000000000 blurX=10000000000 blurY=10000000000 color=1410065408 inner=true knockout=true quality=1410065408 strength=10000000000
+NaN: alpha=NaN blurX=NaN blurY=NaN color=0 inner=false knockout=false quality=0 strength=NaN
+Infinity: alpha=Infinity blurX=Infinity blurY=Infinity color=0 inner=true knockout=true quality=0 strength=Infinity
+'a': alpha=NaN blurX=NaN blurY=NaN color=0 inner=true knockout=true quality=0 strength=NaN
+true: alpha=1 blurX=1 blurY=1 color=1 inner=true knockout=true quality=1 strength=1
+no arguments: alpha=1 blurX=6 blurY=6 color=16711680 inner=false knockout=false quality=1 strength=2
+// flash.filters::GradientBevelFilter
+null: [class TypeError]
+  TypeError: Error #2007: Parameter type must be non-null.
+	at flash.filters::GradientBevelFilter/set type()
+	at flash.filters::GradientBevelFilter()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alphas=null angle=45 blurX=4 blurY=4 colors=null distance=4 knockout=false quality=1 ratios=null strength=1 type='inner'
+// flash.filters::GradientGlowFilter
+null: [class TypeError]
+  TypeError: Error #2007: Parameter type must be non-null.
+	at flash.filters::GradientGlowFilter/set type()
+	at flash.filters::GradientGlowFilter()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alphas=null angle=45 blurX=4 blurY=4 colors=null distance=4 knockout=false quality=1 ratios=null strength=1 type='inner'
+// flash.geom::ColorTransform
+null: alphaMultiplier=0 alphaOffset=0 blueMultiplier=0 blueOffset=0 color=0 greenMultiplier=0 greenOffset=0 redMultiplier=0 redOffset=0
+-1: alphaMultiplier=-1 alphaOffset=-1 blueMultiplier=-1 blueOffset=-1 color=4294967295 greenMultiplier=-1 greenOffset=-1 redMultiplier=-1 redOffset=-1
+0.5: alphaMultiplier=0.5 alphaOffset=0.5 blueMultiplier=0.5 blueOffset=0.5 color=0 greenMultiplier=0.5 greenOffset=0.5 redMultiplier=0.5 redOffset=0.5
+1e10: alphaMultiplier=10000000000 alphaOffset=10000000000 blueMultiplier=10000000000 blueOffset=10000000000 color=4293911552 greenMultiplier=10000000000 greenOffset=10000000000 redMultiplier=10000000000 redOffset=10000000000
+NaN, 'a': alphaMultiplier=NaN alphaOffset=NaN blueMultiplier=NaN blueOffset=NaN color=0 greenMultiplier=NaN greenOffset=NaN redMultiplier=NaN redOffset=NaN
+Infinity: alphaMultiplier=Infinity alphaOffset=Infinity blueMultiplier=Infinity blueOffset=Infinity color=0 greenMultiplier=Infinity greenOffset=Infinity redMultiplier=Infinity redOffset=Infinity
+true: alphaMultiplier=1 alphaOffset=1 blueMultiplier=1 blueOffset=1 color=65793 greenMultiplier=1 greenOffset=1 redMultiplier=1 redOffset=1
+no arguments: alphaMultiplier=1 alphaOffset=0 blueMultiplier=1 blueOffset=0 color=0 greenMultiplier=1 greenOffset=0 redMultiplier=1 redOffset=0
+// flash.geom::Matrix
+null: a=0 b=0 c=0 d=0 tx=0 ty=0
+-1: a=-1 b=-1 c=-1 d=-1 tx=-1 ty=-1
+0.5: a=0.5 b=0.5 c=0.5 d=0.5 tx=0.5 ty=0.5
+1e10: a=10000000000 b=10000000000 c=10000000000 d=10000000000 tx=10000000000 ty=10000000000
+NaN, 'a': a=NaN b=NaN c=NaN d=NaN tx=NaN ty=NaN
+Infinity: a=Infinity b=Infinity c=Infinity d=Infinity tx=Infinity ty=Infinity
+true: a=1 b=1 c=1 d=1 tx=1 ty=1
+no arguments: a=1 b=0 c=0 d=1 tx=0 ty=0
+// flash.geom::Point
+null, no arguments: length=0 x=0 y=0
+-1: length=1.4142135623730951 x=-1 y=-1
+0.5: length=0.7071067811865476 x=0.5 y=0.5
+1e10: length=14142135623.730951 x=10000000000 y=10000000000
+NaN, 'a': length=NaN x=NaN y=NaN
+Infinity: length=Infinity x=Infinity y=Infinity
+true: length=1.4142135623730951 x=1 y=1
+// flash.geom::Rectangle
+null, no arguments: bottom=0 bottomRight=flash.geom::Point height=0 left=0 right=0 size=flash.geom::Point top=0 topLeft=flash.geom::Point width=0 x=0 y=0
+-1: bottom=-2 bottomRight=flash.geom::Point height=-1 left=-1 right=-2 size=flash.geom::Point top=-1 topLeft=flash.geom::Point width=-1 x=-1 y=-1
+0.5: bottom=1 bottomRight=flash.geom::Point height=0.5 left=0.5 right=1 size=flash.geom::Point top=0.5 topLeft=flash.geom::Point width=0.5 x=0.5 y=0.5
+1e10: bottom=20000000000 bottomRight=flash.geom::Point height=10000000000 left=10000000000 right=20000000000 size=flash.geom::Point top=10000000000 topLeft=flash.geom::Point width=10000000000 x=10000000000 y=10000000000
+NaN, 'a': bottom=NaN bottomRight=flash.geom::Point height=NaN left=NaN right=NaN size=flash.geom::Point top=NaN topLeft=flash.geom::Point width=NaN x=NaN y=NaN
+Infinity: bottom=Infinity bottomRight=flash.geom::Point height=Infinity left=Infinity right=Infinity size=flash.geom::Point top=Infinity topLeft=flash.geom::Point width=Infinity x=Infinity y=Infinity
+true: bottom=2 bottomRight=flash.geom::Point height=1 left=1 right=2 size=flash.geom::Point top=1 topLeft=flash.geom::Point width=1 x=1 y=1
+// flash.geom::Vector3D
+null, no arguments: length=0 lengthSquared=0 w=0 x=0 y=0 z=0
+-1: length=1.7320508075688772 lengthSquared=3 w=-1 x=-1 y=-1 z=-1
+0.5: length=0.8660254037844386 lengthSquared=0.75 w=0.5 x=0.5 y=0.5 z=0.5
+1e10: length=17320508075.688774 lengthSquared=300000000000000000000 w=10000000000 x=10000000000 y=10000000000 z=10000000000
+NaN, 'a': length=NaN lengthSquared=NaN w=NaN x=NaN y=NaN z=NaN
+Infinity: length=Infinity lengthSquared=Infinity w=Infinity x=Infinity y=Infinity z=Infinity
+true: length=1.7320508075688772 lengthSquared=3 w=1 x=1 y=1 z=1
+// flash.media::SoundTransform
+null: leftToLeft=1 leftToRight=0 pan=0 rightToLeft=0 rightToRight=1 volume=0
+-1: leftToLeft=1.4142135623730951 leftToRight=0 pan=-1.0000000000000004 rightToLeft=0 rightToRight=0 volume=-1
+0.5: leftToLeft=0.7071067811865476 leftToRight=0 pan=0.4999999999999999 rightToLeft=0 rightToRight=1.224744871391589 volume=0.5
+1e10: leftToLeft=NaN leftToRight=0 pan=NaN rightToLeft=0 rightToRight=100000.000005 volume=10000000000
+NaN, 'a': leftToLeft=NaN leftToRight=0 pan=NaN rightToLeft=0 rightToRight=NaN volume=NaN
+Infinity: leftToLeft=NaN leftToRight=0 pan=NaN rightToLeft=0 rightToRight=Infinity volume=Infinity
+true: leftToLeft=0 leftToRight=0 pan=1 rightToLeft=0 rightToRight=1.4142135623730951 volume=1
+no arguments: leftToLeft=1 leftToRight=0 pan=0 rightToLeft=0 rightToRight=1 volume=1
+// flash.display::Bitmap
+null: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+	at flash.display::Bitmap/init()
+	at flash.display::Bitmap()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: bitmapData=null pixelSnapping='auto' smoothing=false
+// flash.display::SimpleButton
+null, no arguments: downState=null enabled=true hitTestState=null overState=null soundTransform=flash.media::SoundTransform trackAsMenu=false upState=null useHandCursor=true
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.display::GraphicsBitmapFill
+null: bitmapData=null matrix=null repeat=false smooth=false
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.BitmapData.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: bitmapData=null matrix=null repeat=true smooth=false
+// flash.display::GraphicsEndFill
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true, no arguments: 
+// flash.display::GraphicsGradientFill
+null: alphas=null colors=null focalPointRatio=0 interpolationMethod=null matrix=null ratios=null spreadMethod=null type=null
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Array.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alphas=null colors=null focalPointRatio=0 interpolationMethod='rgb' matrix=null ratios=null spreadMethod='pad' type='linear'
+// flash.display::GraphicsPath
+null: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to __AS3__.vec.Vector.<int>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: commands=null data=null winding='evenOdd'
+// flash.display::GraphicsSolidFill
+null: alpha=0 color=0
+-1: alpha=-1 color=4294967295
+0.5: alpha=0.5 color=0
+1e10: alpha=10000000000 color=1410065408
+NaN, 'a': alpha=NaN color=0
+Infinity: alpha=Infinity color=0
+true: alpha=1 color=1
+no arguments: alpha=1 color=0
+// flash.display::GraphicsStroke
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on flash.display::GraphicsStroke(). Expected 0, got 8.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: caps='none' fill=null joints='round' miterLimit=3 pixelHinting=false scaleMode='normal' thickness=NaN
+// flash.display::GraphicsTrianglePath
+null: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to __AS3__.vec.Vector.<Number>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: culling='none' indices=null uvtData=null vertices=null
+// flash.events::Event
+null: bubbles=false cancelable=false currentTarget=null eventPhase=2 target=null type='null'
+-1: bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='-1'
+0.5: bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='0.5'
+1e10: bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='10000000000'
+NaN: bubbles=false cancelable=false currentTarget=null eventPhase=2 target=null type='NaN'
+Infinity: bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='Infinity'
+'a': bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='a'
+true: bubbles=true cancelable=true currentTarget=null eventPhase=2 target=null type='true'
+// flash.events::MouseEvent
+null: altKey=false buttonDown=false ctrlKey=false delta=0 isRelatedObjectInaccessible=false localX=0 localY=0 movementX=0 movementY=0 relatedObject=null shiftKey=false stageX=0 stageY=0
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.events::KeyboardEvent
+null, NaN: altKey=false charCode=0 ctrlKey=false keyCode=0 keyLocation=0 shiftKey=false
+-1: altKey=true charCode=4294967295 ctrlKey=true keyCode=4294967295 keyLocation=4294967295 shiftKey=true
+0.5, Infinity, 'a': altKey=true charCode=0 ctrlKey=true keyCode=0 keyLocation=0 shiftKey=true
+1e10: altKey=true charCode=1410065408 ctrlKey=true keyCode=1410065408 keyLocation=1410065408 shiftKey=true
+true: altKey=true charCode=1 ctrlKey=true keyCode=1 keyLocation=1 shiftKey=true
+// flash.events::FocusEvent
+null: isRelatedObjectInaccessible=false keyCode=0 relatedObject=null shiftKey=false
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.InteractiveObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.events::ProgressEvent
+null: bytesLoaded=0 bytesTotal=0
+-1: bytesLoaded=-1 bytesTotal=-1
+0.5: bytesLoaded=0.5 bytesTotal=0.5
+1e10: bytesLoaded=10000000000 bytesTotal=10000000000
+NaN, 'a': bytesLoaded=NaN bytesTotal=NaN
+Infinity: bytesLoaded=Infinity bytesTotal=Infinity
+true: bytesLoaded=1 bytesTotal=1
+// flash.events::TextEvent
+null: text=null
+-1: text='-1'
+0.5: text='0.5'
+1e10: text='10000000000'
+NaN: text='NaN'
+Infinity: text='Infinity'
+'a': text='a'
+true: text='true'
+// flash.events::TimerEvent
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true: 
+// flash.events::ErrorEvent
+null, 0.5, NaN, Infinity, 'a': errorID=0
+-1: errorID=-1
+1e10: errorID=1410065408
+true: errorID=1
+// flash.events::HTTPStatusEvent
+null, 0.5, NaN, Infinity, 'a': redirected=false status=0
+-1: redirected=false status=-1
+1e10: redirected=false status=1410065408
+true: redirected=false status=1
+// flash.events::NetStatusEvent
+null: info=null
+-1: info=-1
+0.5: info=0.5
+1e10: info=10000000000
+NaN: info=NaN
+Infinity: info=Infinity
+'a': info='a'
+true: info=true
+// flash.events::StatusEvent
+null: code=null level=null
+-1: code='-1' level='-1'
+0.5: code='0.5' level='0.5'
+1e10: code='10000000000' level='10000000000'
+NaN: code='NaN' level='NaN'
+Infinity: code='Infinity' level='Infinity'
+'a': code='a' level='a'
+true: code='true' level='true'
+// flash.events::ActivityEvent
+null, NaN: activating=false
+-1, 0.5, 1e10, Infinity, 'a', true: activating=true
+// flash.events::FullScreenEvent
+null, NaN: fullScreen=false interactive=false
+-1, 0.5, 1e10, Infinity, 'a', true: fullScreen=true interactive=true
+// flash.net::URLRequest
+null, no arguments: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url=null
+-1: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='-1'
+0.5: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='0.5'
+1e10: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='10000000000'
+NaN: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='NaN'
+Infinity: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='Infinity'
+'a': contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='a'
+true: contentType='application/x-www-form-urlencoded' data=null digest=null method='GET' requestHeaders=[] url='true'
+// flash.net::URLRequestHeader
+null: name=null value=null
+-1: name='-1' value='-1'
+0.5: name='0.5' value='0.5'
+1e10: name='10000000000' value='10000000000'
+NaN: name='NaN' value='NaN'
+Infinity: name='Infinity' value='Infinity'
+'a': name='a' value='a'
+true: name='true' value='true'
+no arguments: name='' value=''
+// flash.net::URLVariables
+null, no arguments: 
+-1, 0.5, 1e10, NaN, Infinity, 'a', true: [class Error]
+  Error: Error #2101: The String passed to URLVariables.decode() must be a URL-encoded query string containing name/value pairs.
+	at flash.net::URLVariables/decode()
+	at flash.net::URLVariables()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.system::LoaderContext
+null, no arguments: allowCodeImport=true applicationDomain=null checkPolicyFile=false imageDecodingPolicy='onDemand' parameters=null requestedContentParent=null securityDomain=null
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.system.ApplicationDomain.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.text::TextFormat
+null, no arguments: align=null blockIndent=null bold=null bullet=null color=null display='block' font=null indent=null italic=null kerning=null leading=null leftMargin=null letterSpacing=null rightMargin=null size=null tabStops=null target=null underline=null url=null
+-1, 0.5, 1e10, NaN, Infinity, 'a', true: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter align must be one of the accepted values.
+	at flash.text::TextFormat/set align()
+	at flash.text::TextFormat()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.text::TextField
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true, no arguments: alwaysShowSelection=false antiAliasType='normal' autoSize='none' background=false backgroundColor=16777215 border=false borderColor=0 bottomScrollV=1 caretIndex=0 condenseWhite=false defaultTextFormat=flash.text::TextFormat displayAsPassword=false embedFonts=false gridFitType='pixel' htmlText='' length=0 maxChars=0 maxScrollH=0 maxScrollV=1 mouseWheelEnabled=true multiline=false numLines=1 restrict=null scrollH=0 scrollV=1 selectable=true selectedText='' selectionBeginIndex=0 selectionEndIndex=0 sharpness=0 styleSheet=null text='' textColor=0 textHeight=0 textInteractionMode='normal' textWidth=0 thickness=0 type='dynamic' useRichTextClipboard=false wordWrap=false
+// flash.text.engine::ElementFormat
+null: [class TypeError]
+  TypeError: Error #2007: Parameter textRotation must be non-null.
+	at flash.text.engine::ElementFormat/set textRotation()
+	at flash.text.engine::ElementFormat()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.text.engine.FontDescription.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alignmentBaseline='useDominantBaseline' alpha=1 baselineShift=0 breakOpportunity='auto' color=0 digitCase='default' digitWidth='default' dominantBaseline='roman' fontDescription=flash.text.engine::FontDescription fontSize=12 kerning='on' ligatureLevel='common' locale='en' locked=false textRotation='auto' trackingLeft=0 trackingRight=0 typographicCase='default'
+// flash.text.engine::FontDescription
+null: [class TypeError]
+  TypeError: Error #2007: Parameter fontName must be non-null.
+	at flash.text.engine::FontDescription/set fontName()
+	at flash.text.engine::FontDescription()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1, 0.5, 1e10, NaN, Infinity, 'a', true: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter fontWeight must be one of the accepted values.
+	at flash.text.engine::FontDescription/set fontWeight()
+	at flash.text.engine::FontDescription()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: cffHinting='horizontalStem' fontLookup='device' fontName='_serif' fontPosture='normal' fontWeight='normal' locked=false renderingMode='cff'
+// flash.text.engine::EastAsianJustifier
+null: [class TypeError]
+  TypeError: Error #2007: Parameter locale must be non-null.
+	at flash.text.engine::TextJustifier/setLocale()
+	at flash.text.engine::TextJustifier()
+	at flash.text.engine::EastAsianJustifier()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1, 0.5, 1e10, NaN, Infinity, true, no arguments: composeTrailingIdeographicSpaces=false justificationStyle='pushInKinsoku'
+'a': [class ArgumentError]
+  ArgumentError: Error #2004: One of the parameters is invalid.
+	at flash.text.engine::TextJustifier/setLocale()
+	at flash.text.engine::TextJustifier()
+	at flash.text.engine::EastAsianJustifier()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.text.engine::SpaceJustifier
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on flash.text.engine::SpaceJustifier(). Expected 0, got 6.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: letterSpacing=false maximumSpacing=1.5 minimumSpacing=0.5 optimumSpacing=1
+// flash.text.engine::TabStop
+null: [class TypeError]
+  TypeError: Error #2007: Parameter alignment must be non-null.
+	at flash.text.engine::TabStop/set alignment()
+	at flash.text.engine::TabStop()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1, 0.5, 1e10, NaN, Infinity, 'a', true: [class ArgumentError]
+  ArgumentError: Error #2008: Parameter alignment must be one of the accepted values.
+	at flash.text.engine::TabStop/set alignment()
+	at flash.text.engine::TabStop()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: alignment='start' decimalAlignmentToken='' position=0
+// flash.text.engine::TextBlock
+null: [class TypeError]
+  TypeError: Error #2007: Parameter lineRotation must be non-null.
+	at flash.text.engine::TextBlock/set lineRotation()
+	at flash.text.engine::TextBlock()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.text.engine.ContentElement.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+no arguments: applyNonLinearFontScaling=true baselineFontDescription=null baselineFontSize=12 baselineZero='roman' bidiLevel=0 content=null firstInvalidLine=null firstLine=null lastLine=null lineRotation='rotate0' tabStops=null textJustifier=flash.text.engine::SpaceJustifier textLineCreationResult=null userData=undefined
+// flash.text.engine::TextElement
+null, no arguments: userData=undefined
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.text.engine.ElementFormat.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.text.engine::GraphicElement
+null, no arguments: elementHeight=15 elementWidth=15 graphic=null userData=undefined
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.display.DisplayObject.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.text.engine::GroupElement
+null, no arguments: elementCount=0 userData=undefined
+-1: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1 to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0.5 to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+1e10: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 10000000000 to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Infinity to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+'a': [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "a" to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to __AS3__.vec.Vector.<flash.text.engine::ContentElement>.
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+// flash.ui::ContextMenuItem
+null: caption=null separatorBefore=false visible=false
+-1: caption='-1' separatorBefore=true visible=true
+0.5: caption='0.5' separatorBefore=true visible=true
+1e10: caption='10000000000' separatorBefore=true visible=true
+NaN: caption='NaN' separatorBefore=false visible=false
+Infinity: caption='Infinity' separatorBefore=true visible=true
+'a': caption='a' separatorBefore=true visible=true
+true: caption='true' separatorBefore=true visible=true
+// flash.utils::Dictionary
+null, -1, 0.5, 1e10, NaN, Infinity, 'a', true, no arguments: 
+// flash.utils::Timer
+null: currentCount=0 delay=0 repeatCount=0 running=false
+-1, NaN, Infinity, 'a': [class RangeError]
+  RangeError: Error #2066: The Timer delay specified is out of range.
+	at Error$/throwError()
+	at flash.utils::Timer()
+	at Test/construct()
+	at Test/run()
+	at Test/test()
+	at Test()
+0.5: currentCount=0 delay=0.5 repeatCount=0 running=false
+1e10: currentCount=0 delay=10000000000 repeatCount=1410065408 running=false
+true: currentCount=0 delay=1 repeatCount=1 running=false
+// Namespace
+null: prefix=undefined uri='null'
+-1: prefix=undefined uri='-1'
+0.5: prefix=undefined uri='0.5'
+1e10: prefix=undefined uri='10000000000'
+NaN: prefix='NaN' uri='NaN'
+Infinity: prefix='Infinity' uri='Infinity'
+'a': prefix='a' uri='a'
+true: prefix='true' uri='true'
+no arguments: prefix='' uri=''
+// QName
+null: localName='null' uri=null
+-1: localName='-1' uri='-1'
+0.5: localName='0.5' uri='0.5'
+1e10: localName='10000000000' uri='10000000000'
+NaN: localName='NaN' uri='NaN'
+Infinity: localName='Infinity' uri='Infinity'
+'a': localName='a' uri='a'
+true: localName='true' uri='true'
+no arguments: localName='' uri=''
+// RegExp
+null: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='null'
+-1: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='-1'
+0.5: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='0.5'
+1e10: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='10000000000'
+NaN: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='NaN'
+Infinity: dotall=false extended=false global=false ignoreCase=true lastIndex=0 multiline=false source='Infinity'
+'a': dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='a'
+true: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source='true'
+no arguments: dotall=false extended=false global=false ignoreCase=false lastIndex=0 multiline=false source=''
+// Error
+null: errorID=0 message=null name='Error'
+-1: errorID=-1 message=-1 name='Error'
+0.5: errorID=0 message=0.5 name='Error'
+1e10: errorID=1410065408 message=10000000000 name='Error'
+NaN: errorID=0 message=NaN name='Error'
+Infinity: errorID=0 message=Infinity name='Error'
+'a': errorID=0 message='a' name='Error'
+true: errorID=1 message=true name='Error'
+no arguments: errorID=0 message='' name='Error'
