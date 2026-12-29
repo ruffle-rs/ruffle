@@ -4,6 +4,7 @@ import {
     isFallbackElement,
     isYoutubeFlashSource,
     workaroundYoutubeMixedContent,
+    updateDocumentNamedAccessors,
 } from "./inner.js";
 import { FLASH_ACTIVEX_CLASSID } from "../../flash-identifiers.js";
 import { registerElement } from "../register-element.js";
@@ -72,6 +73,7 @@ export class RuffleObjectElement extends RufflePlayerElement {
      */
     override connectedCallback(): void {
         super.connectedCallback();
+        updateDocumentNamedAccessors(this);
 
         this.params = paramsOf(this);
 
@@ -94,6 +96,15 @@ export class RuffleObjectElement extends RufflePlayerElement {
             // Kick off the SWF download.
             this.load(options, true);
         }
+    }
+
+    /**
+     * @ignore
+     * @internal
+     */
+    override disconnectedCallback(): void {
+        updateDocumentNamedAccessors(this);
+        super.disconnectedCallback();
     }
 
     protected override debugPlayerInfo(): string {
@@ -334,5 +345,49 @@ export class RuffleObjectElement extends RufflePlayerElement {
      */
     set type(typeVal: string) {
         this.setAttribute("type", typeVal);
+    }
+
+    /**
+     * @ignore
+     * @internal
+     */
+    static override get observedAttributes(): string[] {
+        return [...RufflePlayerElement.observedAttributes, "name", "id"];
+    }
+
+    /**
+     * @ignore
+     * @internal
+     */
+    override attributeChangedCallback(
+        name: string,
+        oldValue: string | undefined,
+        newValue: string | undefined,
+    ): void {
+        super.attributeChangedCallback(name, oldValue, newValue);
+        if ((name === "name" || name === "id") && oldValue !== newValue) {
+            updateDocumentNamedAccessors(this);
+            return;
+        }
+    }
+
+    /**
+     * Polyfill of name getter
+     *
+     * @ignore
+     * @internal
+     */
+    get name(): string {
+        return this.getAttribute("name") ?? "";
+    }
+
+    /**
+     * Polyfill of name setter
+     *
+     * @ignore
+     * @internal
+     */
+    set name(name: string) {
+        this.setAttribute("name", name);
     }
 }
