@@ -256,13 +256,15 @@ pub fn decode_uri_component<'gc>(
     decode(activation, args, "", "decodeURIComponent")
 }
 
-fn handle_percent<I>(chars: &mut I) -> Option<u8>
+/// Reads two hexadecimal digits, returns them together with the encoded byte.
+fn handle_percent<I>(chars: &mut I) -> Option<([char; 2], u8)>
 where
     I: Iterator<Item = Result<char, std::char::DecodeUtf16Error>>,
 {
-    let high = chars.next()?.ok()?.to_digit(16)?;
-    let low = chars.next()?.ok()?.to_digit(16)?;
-    Some(low as u8 | ((high as u8) << 4))
+    let digits = [chars.next()?.ok()?, chars.next()?.ok()?];
+    let high = digits[0].to_digit(16)?;
+    let low = digits[1].to_digit(16)?;
+    Some((digits, low as u8 | ((high as u8) << 4)))
 }
 
 // code derived from flash.utils.unescapeMultiByte
@@ -289,7 +291,7 @@ fn decode<'gc>(
         }
 
         bytes.clear();
-        let Some(byte) = handle_percent(&mut chars) else {
+        let Some((digits, byte)) = handle_percent(&mut chars) else {
             return Err(make_error_1052(activation, func_name));
         };
         bytes.push(byte);
@@ -305,7 +307,7 @@ fn decode<'gc>(
                     return Err(make_error_1052(activation, func_name));
                 }; // consume %
 
-                let Some(byte) = handle_percent(&mut chars) else {
+                let Some((_, byte)) = handle_percent(&mut chars) else {
                     return Err(make_error_1052(activation, func_name));
                 };
 
@@ -330,8 +332,9 @@ fn decode<'gc>(
         };
 
         if is_reserved {
-            for byte in &bytes {
-                write!(output, "%{byte:02X}").unwrap();
+            output.push_byte(b'%');
+            for digit in digits {
+                output.push_char(digit);
             }
         } else {
             output.push_utf8_bytes(&bytes);
