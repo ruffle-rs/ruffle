@@ -1,0 +1,53 @@
+last frame2
+-- frameConstructed A=null B=null C=null D=null
+Test frame1
+Inner constructor (parent dkA)
+-- frameConstructed A=[object Inner] B=null C=null D=null
+dkA frame3, inner = [object Inner]
+Inner frame1 (parent dkA)
+dkB frame1, inner = null
+dkC frame1, inner = null
+dkD frame1, inner = null
+dkE frame1, inner = null
+caller frame1
+Inner constructor (parent dkE)
+-- frameConstructed A=[object Inner] B=null C=null D=null
+dkE frame3, inner = [object Inner]
+Inner frame1 (parent dkE)
+dkF frame1, inner = null
+-- exitFrame A=[object Inner] B=null C=null D=null
+after dkE.gotoAndStop(3): E=[object Inner]
+Inner constructor (parent dkF)
+-- frameConstructed A=[object Inner] B=null C=null D=null
+dkF frame3, inner = [object Inner]
+Inner frame1 (parent dkF)
+-- exitFrame A=[object Inner] B=null C=null D=null
+after dkF.gotoAndStop(3): F=[object Inner]
+-- frameConstructed A=[object Inner] B=null C=null D=null
+-- exitFrame A=[object Inner] B=null C=null D=null
+after last.gotoAndStop(9999): last.currentFrame=2
+-- exitFrame A=[object Inner] B=null C=null D=null
+after dkA.gotoAndStop(3): A=[object Inner] B=null C=null D=null
+Inner constructor (parent dkB)
+-- frameConstructed A=[object Inner] B=[object Inner] C=null D=null
+Inner frame1 (parent dkB)
+-- exitFrame A=[object Inner] B=[object Inner] C=null D=null
+after dkB.gotoAndStop(3): A=[object Inner] B=[object Inner] C=null D=null
+Inner constructor (parent dkD)
+-- frameConstructed A=[object Inner] B=[object Inner] C=null D=[object Inner]
+dkD frame3, inner = [object Inner]
+Inner frame1 (parent dkD)
+-- exitFrame A=[object Inner] B=[object Inner] C=null D=[object Inner]
+after dkD.gotoAndPlay(3): A=[object Inner] B=[object Inner] C=null D=[object Inner]
+-- exitFrame A=[object Inner] B=[object Inner] C=null D=[object Inner]
+-- enterFrame 0
+Inner constructor (parent dkC)
+-- frameConstructed A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+Test frame2 A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+dkC frame3, inner = [object Inner]
+Inner frame1 (parent dkC)
+-- exitFrame A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+after dkC.gotoAndStop(3): A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+-- frameConstructed A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+-- exitFrame A=[object Inner] B=[object Inner] C=[object Inner] D=[object Inner]
+Done
