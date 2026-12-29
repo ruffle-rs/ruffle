@@ -1294,8 +1294,8 @@ eventPhase -> 2
 target -> null
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 ctrlKey -> true
 altKey -> false
 shiftKey -> true
@@ -1318,8 +1318,8 @@ eventPhase -> 2
 target -> null
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 ctrlKey -> true
 altKey -> false
 shiftKey -> true
@@ -1333,7 +1333,7 @@ pressure -> 5.5
 relatedObject -> [object Test]
 isRelatedObjectInaccessible -> false
 // TouchEvent, toString
-toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=NaN stageY=NaN sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=false shiftKey=true]"
+toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=false shiftKey=true]"
 // TouchEvent, arguments: custom with other modifiers
 type -> "b"
 bubbles -> false
@@ -1342,8 +1342,8 @@ eventPhase -> 2
 target -> null
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 ctrlKey -> true
 altKey -> true
 shiftKey -> false
@@ -1366,8 +1366,8 @@ eventPhase -> 2
 target -> null
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 ctrlKey -> true
 altKey -> true
 shiftKey -> false
@@ -1381,7 +1381,7 @@ pressure -> 5.5
 relatedObject -> [object Test]
 isRelatedObjectInaccessible -> false
 // TouchEvent, toString
-toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=NaN stageY=NaN sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=true shiftKey=false]"
+toString() -> "[TouchEvent type="b" bubbles=false cancelable=true eventPhase=2 touchPointID=3 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Test] ctrlKey=true altKey=true shiftKey=false]"
 // TouchEvent, setters
 type = 5 -> [class ReferenceError]
 ReferenceError: Error #1074: Illegal write to read-only property type on flash.events.TouchEvent.
@@ -1733,203 +1733,203 @@ isRelatedObjectInaccessible = [object Test] -> true
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 115
+stageY -> 210.75
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
 // TouchEvent, target flat, on stage: false
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 110
+stageY -> 204.25
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
 // TouchEvent, target rotated, on stage: true
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 115
+stageY -> 210.75
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 115
+stageY -> 210.75
+local 0, 0 -> stage 120, 210
+local 0, 3.33 -> stage 113.4, 210
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage -107374062.4, 210
+local -1.26, 0 -> stage 120, 209.4
+local -1.26, 3.33 -> stage 113.4, 209.4
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage -107374062.4, 209.4
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage 120, -53686881.2
+local Infinity, 3.33 -> stage 113.4, -53686881.2
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374062.4, -53686881.2
+local 10000000000, 0 -> stage 120, -53686881.2
+local 10000000000, 3.33 -> stage 113.4, -53686881.2
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374062.4, -53686881.2
 // TouchEvent, target flat, on stage: true
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 110
+stageY -> 204.25
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 110
+stageY -> 204.25
+local 0, 0 -> stage 110, 203
+local 0, 3.33 -> stage 110, 204.65
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage 110, -53686888.2
+local -1.26, 0 -> stage 110, 203
+local -1.26, 3.33 -> stage 110, 204.65
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage 110, -53686888.2
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage 110, 203
+local Infinity, 3.33 -> stage 110, 204.65
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage 110, -53686888.2
+local 10000000000, 0 -> stage 110, 203
+local 10000000000, 3.33 -> stage 110, 204.65
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 110, -53686888.2
 // TouchEvent, target removed from the stage after dispatching
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 // TouchEvent, target moved after dispatching
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 // TouchEvent, clone of the dispatched event
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 // TouchEvent, target is the stage
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 1.5
+stageY -> 2.5
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 1.5
+stageY -> 2.5
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 3.3
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage 0, -107374182.4
+local -1.26, 0 -> stage -1.25, 0
+local -1.26, 3.33 -> stage -1.25, 3.3
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage -1.25, -107374182.4
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage -107374182.4, 0
+local Infinity, 3.33 -> stage -107374182.4, 3.3
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage -107374182.4, -107374182.4
+local 10000000000, 0 -> stage -107374182.4, 0
+local 10000000000, 3.33 -> stage -107374182.4, 3.3
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage -107374182.4, -107374182.4
 // TouchEvent, target isn't a display object
 in the listener:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
+stageX -> 0
+stageY -> 0
 after dispatching:
 localX -> 1.5
 localY -> 2.5
-stageX -> NaN
-stageY -> NaN
-local 0, 0 -> stage NaN, NaN
-local 0, 3.33 -> stage NaN, NaN
+stageX -> 0
+stageY -> 0
+local 0, 0 -> stage 0, 0
+local 0, 3.33 -> stage 0, 0
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage NaN, NaN
-local -1.26, 0 -> stage NaN, NaN
-local -1.26, 3.33 -> stage NaN, NaN
+local 0, -Infinity -> stage 0, 0
+local -1.26, 0 -> stage 0, 0
+local -1.26, 3.33 -> stage 0, 0
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage NaN, NaN
+local -1.26, -Infinity -> stage 0, 0
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, NaN
-local Infinity, 3.33 -> stage NaN, NaN
+local Infinity, 0 -> stage 0, 0
+local Infinity, 3.33 -> stage 0, 0
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
-local 10000000000, 0 -> stage NaN, NaN
-local 10000000000, 3.33 -> stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0
+local 10000000000, 0 -> stage 0, 0
+local 10000000000, 3.33 -> stage 0, 0
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage NaN, NaN
+local 10000000000, -Infinity -> stage 0, 0
 // TouchEvent, updateAfterEvent
 not dispatched -> undefined
 in the listener -> undefined
