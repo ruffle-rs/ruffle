@@ -1834,6 +1834,10 @@ impl<'gc> Value<'gc> {
             (Value::String(a), Value::String(b)) => Ok(a == b),
             (Value::Bool(a), Value::Bool(b)) => Ok(a == b),
             (Value::Object(a), Value::Object(b)) => Ok(Object::ptr_eq(*a, *b)),
+            // Unlike other objects, namespaces aren't converted to primitives.
+            (Value::Object(o), _) | (_, Value::Object(o)) if o.as_namespace_object().is_some() => {
+                Ok(false)
+            }
             (Value::Undefined, Value::Null) => Ok(true),
             (Value::Null, Value::Undefined) => Ok(true),
             (Value::Number(_) | Value::Integer(_), Value::String(_)) => {
