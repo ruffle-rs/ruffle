@@ -1,0 +1,127 @@
+=== access ===
+-- public
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- private
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- protected
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- internal
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- namespace
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- public static
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- private static
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- with arguments
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- getter that returns a function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- getter that returns a method
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- script function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- package function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+=== classes ===
+-- public class in a package
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- internal class in a package
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- static, public class in a package
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- static, internal class in a package
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- base
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- inherited
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- overridden
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- super
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- interface
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- static of a base class
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+=== receivers ===
+-- array
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- array subclass
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- date
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- invalid date
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- class
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- noisy object
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- string
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- string with quotes
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- empty string
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- int
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- negative int
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- large int
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Number
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- NaN
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Boolean
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- XML
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- XMLList
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- QName
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Namespace
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- RegExp
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- vector
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Error
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+=== builtins ===
+-- trace
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- getTimer
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- parseInt
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Math.sin
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- String.fromCharCode
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Point.distance
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Point.add
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- ByteArray.readInt
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Sprite.addChild
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Object.hasOwnProperty
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- prototype function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- hasOwnProperty from the prototype
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+=== nested ===
+-- call
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- call of call
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- call of a static method
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- call of a method of an array
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
