@@ -11,7 +11,7 @@ use crate::avm2::value::Value;
 use crate::avm2::vector::VectorStorage;
 use crate::avm2_stub_getter;
 use crate::display_object::{
-    StageDisplayState, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
+    StageDisplayState, StageScaleMode, TDisplayObject, TDisplayObjectContainer, TInteractiveObject,
 };
 use crate::string::{AvmString, WString};
 use swf::Color;
@@ -158,22 +158,20 @@ pub fn set_display_state<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Ok(mut display_state) = args
-        .get_string_non_null(activation, 0, "displayState")?
-        .parse()
-    {
-        // It's not entirely clear why when setting to FullScreen, desktop flash player at least will
-        // set its value to FullScreenInteractive. Overriding until flash logic is clearer.
-        if display_state == StageDisplayState::FullScreen {
-            display_state = StageDisplayState::FullScreenInteractive;
-        }
-        activation
-            .context
-            .stage
-            .set_display_state(activation.context, display_state);
-    } else {
+    let display_state = args.get_string_non_null(activation, 0, "displayState")?;
+    let Some(mut display_state) = StageDisplayState::from_avm2_str(&display_state) else {
         return Err(make_error_2008(activation, "displayState"));
+    };
+
+    // It's not entirely clear why when setting to FullScreen, desktop flash player at least will
+    // set its value to FullScreenInteractive. Overriding until flash logic is clearer.
+    if display_state == StageDisplayState::FullScreen {
+        display_state = StageDisplayState::FullScreenInteractive;
     }
+    activation
+        .context
+        .stage
+        .set_display_state(activation.context, display_state);
     Ok(Value::Undefined)
 }
 
@@ -279,17 +277,15 @@ pub fn set_scale_mode<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Ok(scale_mode) = args
-        .get_string_non_null(activation, 0, "scaleMode")?
-        .parse()
-    {
-        activation
-            .context
-            .stage
-            .set_scale_mode(activation.context, scale_mode, true);
-    } else {
+    let scale_mode = args.get_string_non_null(activation, 0, "scaleMode")?;
+    let Some(scale_mode) = StageScaleMode::from_avm2_str(&scale_mode) else {
         return Err(make_error_2008(activation, "scaleMode"));
-    }
+    };
+
+    activation
+        .context
+        .stage
+        .set_scale_mode(activation.context, scale_mode, true);
     Ok(Value::Undefined)
 }
 

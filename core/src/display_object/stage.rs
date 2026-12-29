@@ -1080,22 +1080,6 @@ impl FromStr for StageDisplayState {
     }
 }
 
-impl FromWStr for StageDisplayState {
-    type Err = ParseEnumError;
-
-    fn from_wstr(s: &WStr) -> Result<Self, Self::Err> {
-        if s.eq_ignore_case(WStr::from_units(b"fullscreen")) {
-            Ok(StageDisplayState::FullScreen)
-        } else if s.eq_ignore_case(WStr::from_units(b"fullscreeninteractive")) {
-            Ok(StageDisplayState::FullScreenInteractive)
-        } else if s.eq_ignore_case(WStr::from_units(b"normal")) {
-            Ok(StageDisplayState::Normal)
-        } else {
-            Err(ParseEnumError)
-        }
-    }
-}
-
 bitflags! {
     /// The alignment of the stage.
     /// This controls the position of the movie after scaling to fill the viewport.
