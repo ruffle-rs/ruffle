@@ -217,9 +217,10 @@ fn decode_jpeg(
 
     // Decompress the alpha data (DEFLATE compression).
     if let Some(alpha_data) = alpha_data {
-        let alpha_data = decompress_zlib(alpha_data)?;
+        let num_pixels = decoded_data.len() / 3;
+        let alpha_data = decompress_zlib(alpha_data, num_pixels)?;
 
-        if alpha_data.len() == decoded_data.len() / 3 {
+        if alpha_data.len() == num_pixels {
             let rgba: Vec<_> = decoded_data
                 .as_chunks::<3>()
                 .0
@@ -267,15 +268,31 @@ pub fn decode_define_bits_lossless(
 ) -> Result<Bitmap<'static>, Error> {
     validate_size(swf_tag.width.into(), swf_tag.height.into())?;
 
-    // Decompress the image data (DEFLATE compression).
-    let mut decoded_data = decompress_zlib(swf_tag.data.as_ref())?;
-
     let has_alpha = swf_tag.version == 2;
+
+    let width = usize::from(swf_tag.width);
+    let height = usize::from(swf_tag.height);
+
+    let (palette_size, bytes_per_pixel) = match swf_tag.format {
+        swf::BitmapFormat::Rgb15 => (0, 2),
+        swf::BitmapFormat::Rgb32 => (0, 4),
+        swf::BitmapFormat::ColorMap8 { num_colors } => {
+            let color_size = if has_alpha { 4 } else { 3 };
+            ((usize::from(num_colors) + 1) * color_size, 1)
+        }
+    };
+
+    // Rows are padded to a multiple of 4 bytes.
+    let row_size = (width * bytes_per_pixel).next_multiple_of(4);
+    let padding = row_size - width * bytes_per_pixel;
+    let expected_size = palette_size + row_size * height;
+
+    // Decompress the image data (DEFLATE compression).
+    let mut decoded_data = decompress_zlib(swf_tag.data.as_ref(), expected_size)?;
 
     // Swizzle/de-palettize the bitmap.
     let out_data = match swf_tag.format {
         swf::BitmapFormat::Rgb15 => {
-            let padded_width = (swf_tag.width + 0b1) & !0b1;
             let mut out_data =
                 Vec::with_capacity(swf_tag.width as usize * swf_tag.height as usize * 4);
             let mut i = 0;
@@ -294,7 +311,7 @@ pub fn decode_define_bits_lossless(
                     ]);
                     i += 2;
                 }
-                i += (padded_width - swf_tag.width) as usize * 2;
+                i += padding;
             }
             out_data
         }
@@ -309,7 +326,6 @@ pub fn decode_define_bits_lossless(
         }
         swf::BitmapFormat::ColorMap8 { num_colors } => {
             let mut i = 0;
-            let padded_width = (swf_tag.width + 0b11) & !0b11;
 
             let mut palette = Vec::with_capacity(num_colors as usize + 1);
             for _ in 0..=num_colors {
@@ -340,7 +356,7 @@ pub fn decode_define_bits_lossless(
                     out_data.extend([color.r, color.g, color.b, color.a]);
                     i += 1;
                 }
-                i += (padded_width - swf_tag.width) as usize;
+                i += padding;
             }
             out_data
         }
@@ -514,9 +530,9 @@ pub fn unmultiply_alpha_rgba(rgba: &mut [u8]) {
     })
 }
 
-/// Decodes zlib-compressed data.
-fn decompress_zlib(data: &[u8]) -> Result<Vec<u8>, Error> {
-    let mut out_data = Vec::new();
+/// Decodes zlib-compressed data. The output can be shorter or longer than `expected_size`.
+fn decompress_zlib(data: &[u8], expected_size: usize) -> Result<Vec<u8>, Error> {
+    let mut out_data = Vec::with_capacity(expected_size);
     let mut decoder = flate2::bufread::ZlibDecoder::new(data);
     decoder
         .read_to_end(&mut out_data)
