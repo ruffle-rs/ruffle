@@ -400,7 +400,9 @@ pub fn set_child_index<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
-    if let Some(parent) = this.as_display_object() {
+    if let Some(parent) = this.as_display_object()
+        && let Some(ctr) = parent.as_container()
+    {
         let child = args
             .get_object(activation, 0, "child")?
             .as_display_object()
@@ -410,6 +412,10 @@ pub fn set_child_index<'gc>(
         let child_parent = child.parent();
         if child_parent.is_none_or(|child_parent| !DisplayObject::ptr_eq(child_parent, parent)) {
             return Err(make_error_2025(activation));
+        }
+
+        if target_index >= ctr.num_children() {
+            return Err(make_error_2006(activation, Error2006Type::RangeError));
         }
 
         validate_add_operation(activation, parent, child, target_index)?;
