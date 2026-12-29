@@ -1,5 +1,12 @@
 num_ticks = 2
 
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 15
+stage_rect = { x_max = 900.0, y_max = 900.0 }
+
 [image_comparisons.output]
 tolerance = 2
 
