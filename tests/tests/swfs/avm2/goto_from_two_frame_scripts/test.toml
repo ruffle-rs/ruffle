@@ -1,0 +1,20 @@
+num_ticks = 5
+
+[subtests.swf9]
+swf_path = "test.swf9.swf"
+output_path = "output.swf9.txt"
+known_failure = true
+
+[subtests.swf10]
+swf_path = "test.swf10.swf"
+output_path = "output.swf10.txt"
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf9.swf"
+source = "test.swf9.swfasm"
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf10.swf"
+source = "test.swf10.swfasm"
