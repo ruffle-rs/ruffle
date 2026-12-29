@@ -50,7 +50,10 @@ pub fn set_align<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let align = args.get_string(activation, 0).parse().unwrap_or_default();
+    let align = args
+        .get_string_non_null(activation, 0, "align")?
+        .parse()
+        .unwrap_or_default();
     activation
         .context
         .stage
@@ -157,7 +160,10 @@ pub fn set_display_state<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Ok(mut display_state) = args.get_string(activation, 0).parse() {
+    if let Ok(mut display_state) = args
+        .get_string_non_null(activation, 0, "displayState")?
+        .parse()
+    {
         // It's not entirely clear why when setting to FullScreen, desktop flash player at least will
         // set its value to FullScreenInteractive. Overriding until flash logic is clearer.
         if display_state == StageDisplayState::FullScreen {
@@ -278,7 +284,10 @@ pub fn set_scale_mode<'gc>(
     _this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    if let Ok(scale_mode) = args.get_string(activation, 0).parse() {
+    if let Ok(scale_mode) = args
+        .get_string_non_null(activation, 0, "scaleMode")?
+        .parse()
+    {
         activation
             .context
             .stage
