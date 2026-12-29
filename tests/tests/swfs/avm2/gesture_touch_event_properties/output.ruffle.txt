@@ -360,23 +360,23 @@ stageX -> 115
 stageY -> 210.75
 local 0, 0 -> stage 120, 210
 local 0, 3.33 -> stage 113.4, 210
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage -107374062.4, 210
 local -1.26, 0 -> stage 120, 209.4
 local -1.26, 3.33 -> stage 113.4, 209.4
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage -107374062.4, 209.4
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage 120, 53687301.2
 local Infinity, 3.33 -> stage 113.4, 53687301.2
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage -107374062.4, 53687301.2
 local 10000000000, 0 -> stage 120, 53687301.2
 local 10000000000, 3.33 -> stage 113.4, 53687301.2
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374062.4, 53687301.2
 // GestureEvent, target flat, on stage: false
 in the listener:
@@ -391,23 +391,23 @@ stageX -> 110
 stageY -> 204.25
 local 0, 0 -> stage 110, 203
 local 0, 3.33 -> stage 110, 204.65
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage 110, -53686888.2
 local -1.26, 0 -> stage 110, 203
 local -1.26, 3.33 -> stage 110, 204.65
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage 110, -53686888.2
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage 110, 203
 local Infinity, 3.33 -> stage 110, 204.65
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage 110, -53686888.2
 local 10000000000, 0 -> stage 110, 203
 local 10000000000, 3.33 -> stage 110, 204.65
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage 110, -53686888.2
 // GestureEvent, target rotated, on stage: true
 in the listener:
@@ -422,23 +422,23 @@ stageX -> 115
 stageY -> 210.75
 local 0, 0 -> stage 120, 210
 local 0, 3.33 -> stage 113.4, 210
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage -107374062.4, 210
 local -1.26, 0 -> stage 120, 209.4
 local -1.26, 3.33 -> stage 113.4, 209.4
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage -107374062.4, 209.4
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage 120, 53687301.2
 local Infinity, 3.33 -> stage 113.4, 53687301.2
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage -107374062.4, 53687301.2
 local 10000000000, 0 -> stage 120, 53687301.2
 local 10000000000, 3.33 -> stage 113.4, 53687301.2
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374062.4, 53687301.2
 // GestureEvent, target flat, on stage: true
 in the listener:
@@ -453,23 +453,23 @@ stageX -> 110
 stageY -> 204.25
 local 0, 0 -> stage 110, 203
 local 0, 3.33 -> stage 110, 204.65
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage 110, -53686888.2
 local -1.26, 0 -> stage 110, 203
 local -1.26, 3.33 -> stage 110, 204.65
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage 110, -53686888.2
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage 110, 203
 local Infinity, 3.33 -> stage 110, 204.65
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage 110, -53686888.2
 local 10000000000, 0 -> stage 110, 203
 local 10000000000, 3.33 -> stage 110, 204.65
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage 110, -53686888.2
 // GestureEvent, target removed from the stage after dispatching
 localX -> 1.5
@@ -499,23 +499,23 @@ stageX -> 1.5
 stageY -> 2.5
 local 0, 0 -> stage 0, 0
 local 0, 3.33 -> stage 0, 3.3
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage 0, -107374182.4
 local -1.26, 0 -> stage -1.25, 0
 local -1.26, 3.33 -> stage -1.25, 3.3
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage -1.25, -107374182.4
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage -107374182.4, 0
 local Infinity, 3.33 -> stage -107374182.4, 3.3
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage -107374182.4, -107374182.4
 local 10000000000, 0 -> stage -107374182.4, 0
 local 10000000000, 3.33 -> stage -107374182.4, 3.3
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374182.4, -107374182.4
 // GestureEvent, target isn't a display object
 in the listener:
@@ -530,23 +530,23 @@ stageX -> 0
 stageY -> 0
 local 0, 0 -> stage 0, 0
 local 0, 3.33 -> stage 0, 0
-local 0, NaN -> stage 0, NaN
+local 0, NaN -> stage NaN, NaN
 local 0, -Infinity -> stage 0, NaN
 local -1.26, 0 -> stage 0, 0
 local -1.26, 3.33 -> stage 0, 0
-local -1.26, NaN -> stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN
 local -1.26, -Infinity -> stage 0, NaN
-local NaN, 0 -> stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN
 local Infinity, 0 -> stage NaN, 0
 local Infinity, 3.33 -> stage NaN, 0
-local Infinity, NaN -> stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN
 local Infinity, -Infinity -> stage NaN, NaN
 local 10000000000, 0 -> stage 0, 0
 local 10000000000, 3.33 -> stage 0, 0
-local 10000000000, NaN -> stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN
 local 10000000000, -Infinity -> stage 0, NaN
 // GestureEvent, updateAfterEvent
 not dispatched -> undefined
@@ -760,23 +760,23 @@ tapStageX -> 111
 tapStageY -> 211.75
 local 0, 0 -> stage 120, 210, tap stage 120, 210
 local 0, 3.33 -> stage 113.4, 210, tap stage 113.4, 210
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage -107374062.4, 210, tap stage -107374062.4, 210
 local -1.26, 0 -> stage 120, 209.4, tap stage 120, 209.4
 local -1.26, 3.33 -> stage 113.4, 209.4, tap stage 113.4, 209.4
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage -107374062.4, 209.4, tap stage -107374062.4, 209.4
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage 120, 53687301.2, tap stage 120, 53687301.2
 local Infinity, 3.33 -> stage 113.4, 53687301.2, tap stage 113.4, 53687301.2
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage -107374062.4, 53687301.2, tap stage -107374062.4, 53687301.2
 local 10000000000, 0 -> stage 120, 53687301.2, tap stage 120, 53687301.2
 local 10000000000, 3.33 -> stage 113.4, 53687301.2, tap stage 113.4, 53687301.2
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374062.4, 53687301.2, tap stage -107374062.4, 53687301.2
 // PressAndTapGestureEvent, target flat, on stage: false
 in the listener:
@@ -799,23 +799,23 @@ tapStageX -> 110
 tapStageY -> 205.25
 local 0, 0 -> stage 110, 203, tap stage 110, 203
 local 0, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 local -1.26, 0 -> stage 110, 203, tap stage 110, 203
 local -1.26, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage 110, 203, tap stage 110, 203
 local Infinity, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 local 10000000000, 0 -> stage 110, 203, tap stage 110, 203
 local 10000000000, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 // PressAndTapGestureEvent, target rotated, on stage: true
 in the listener:
@@ -838,23 +838,23 @@ tapStageX -> 111
 tapStageY -> 211.75
 local 0, 0 -> stage 120, 210, tap stage 120, 210
 local 0, 3.33 -> stage 113.4, 210, tap stage 113.4, 210
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage -107374062.4, 210, tap stage -107374062.4, 210
 local -1.26, 0 -> stage 120, 209.4, tap stage 120, 209.4
 local -1.26, 3.33 -> stage 113.4, 209.4, tap stage 113.4, 209.4
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage -107374062.4, 209.4, tap stage -107374062.4, 209.4
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage 120, 53687301.2, tap stage 120, 53687301.2
 local Infinity, 3.33 -> stage 113.4, 53687301.2, tap stage 113.4, 53687301.2
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage -107374062.4, 53687301.2, tap stage -107374062.4, 53687301.2
 local 10000000000, 0 -> stage 120, 53687301.2, tap stage 120, 53687301.2
 local 10000000000, 3.33 -> stage 113.4, 53687301.2, tap stage 113.4, 53687301.2
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374062.4, 53687301.2, tap stage -107374062.4, 53687301.2
 // PressAndTapGestureEvent, target flat, on stage: true
 in the listener:
@@ -877,23 +877,23 @@ tapStageX -> 110
 tapStageY -> 205.25
 local 0, 0 -> stage 110, 203, tap stage 110, 203
 local 0, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 local -1.26, 0 -> stage 110, 203, tap stage 110, 203
 local -1.26, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage 110, 203, tap stage 110, 203
 local Infinity, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 local 10000000000, 0 -> stage 110, 203, tap stage 110, 203
 local 10000000000, 3.33 -> stage 110, 204.65, tap stage 110, 204.65
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage 110, -53686888.2, tap stage 110, -53686888.2
 // PressAndTapGestureEvent, target removed from the stage after dispatching
 localX -> 1.5
@@ -943,23 +943,23 @@ tapStageX -> 3.5
 tapStageY -> 4.5
 local 0, 0 -> stage 0, 0, tap stage 0, 0
 local 0, 3.33 -> stage 0, 3.3, tap stage 0, 3.3
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage 0, -107374182.4, tap stage 0, -107374182.4
 local -1.26, 0 -> stage -1.25, 0, tap stage -1.25, 0
 local -1.26, 3.33 -> stage -1.25, 3.3, tap stage -1.25, 3.3
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage -1.25, -107374182.4, tap stage -1.25, -107374182.4
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage -107374182.4, 0, tap stage -107374182.4, 0
 local Infinity, 3.33 -> stage -107374182.4, 3.3, tap stage -107374182.4, 3.3
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage -107374182.4, -107374182.4, tap stage -107374182.4, -107374182.4
 local 10000000000, 0 -> stage -107374182.4, 0, tap stage -107374182.4, 0
 local 10000000000, 3.33 -> stage -107374182.4, 3.3, tap stage -107374182.4, 3.3
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage -107374182.4, -107374182.4, tap stage -107374182.4, -107374182.4
 // PressAndTapGestureEvent, target isn't a display object
 in the listener:
@@ -982,23 +982,23 @@ tapStageX -> 0
 tapStageY -> 0
 local 0, 0 -> stage 0, 0, tap stage 0, 0
 local 0, 3.33 -> stage 0, 0, tap stage 0, 0
-local 0, NaN -> stage 0, NaN, tap stage 0, NaN
+local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 0, -Infinity -> stage 0, NaN, tap stage 0, NaN
 local -1.26, 0 -> stage 0, 0, tap stage 0, 0
 local -1.26, 3.33 -> stage 0, 0, tap stage 0, 0
-local -1.26, NaN -> stage -1.26, NaN, tap stage -1.26, NaN
+local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local -1.26, -Infinity -> stage 0, NaN, tap stage 0, NaN
-local NaN, 0 -> stage NaN, 0, tap stage NaN, 0
-local NaN, 3.33 -> stage NaN, 3.33, tap stage NaN, 3.33
+local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
+local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local NaN, -Infinity -> stage NaN, -Infinity, tap stage NaN, -Infinity
+local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, 0 -> stage NaN, 0, tap stage NaN, 0
 local Infinity, 3.33 -> stage NaN, 0, tap stage NaN, 0
-local Infinity, NaN -> stage Infinity, NaN, tap stage Infinity, NaN
+local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local Infinity, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, 0 -> stage 0, 0, tap stage 0, 0
 local 10000000000, 3.33 -> stage 0, 0, tap stage 0, 0
-local 10000000000, NaN -> stage 10000000000, NaN, tap stage 10000000000, NaN
+local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local 10000000000, -Infinity -> stage 0, NaN, tap stage 0, NaN
 // PressAndTapGestureEvent, updateAfterEvent
 not dispatched -> undefined
