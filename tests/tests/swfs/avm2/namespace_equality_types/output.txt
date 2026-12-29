@@ -1,0 +1,430 @@
+// declared, URI: 'http://example.org/'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// constructed, URI: 'http://example.org/'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// with prefix, URI: 'http://example.org/'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// empty, URI: ''
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: true, true, false, false, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: true, true, false, false, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// one, URI: '1'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: true, true, false, false, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: true, true, false, false, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// zero, URI: '0'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: true, true, false, false, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: true, true, false, false, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// true, URI: 'true'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// null, URI: 'null'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// undefined, URI: 'undefined'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
+// NaN, URI: 'NaN'
+namespace, itself: true, true, false, false, true, true, 0, 0, true, true
+namespace, string: false, false, true, true, false, false, -1, -1, false, false
+namespace, other string: false, false, true, true, false, false, -1, -1, false, false
+namespace, object with toString: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 0: false, false, true, true, false, false, -1, -1, false, false
+namespace, int 1: false, false, true, true, false, false, -1, -1, false, false
+namespace, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+namespace, NaN: false, false, true, true, false, false, -1, -1, false, false
+namespace, true: false, false, true, true, false, false, -1, -1, false, false
+namespace, false: false, false, true, true, false, false, -1, -1, false, false
+namespace, null: false, false, true, true, false, false, -1, -1, false, false
+namespace, undefined: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName: false, false, true, true, false, false, -1, -1, false, false
+namespace, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+namespace, XML text: true, true, false, false, false, false, -1, -1, false, false
+namespace, XML attribute: true, true, false, false, false, false, -1, -1, false, false
+namespace, XMLList: true, true, false, false, false, false, -1, -1, false, false
+namespace, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+namespace, array: false, false, true, true, false, false, -1, -1, false, false
+namespace, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+namespace, noisy object: false, false, true, true, false, false, -1, -1, false, false
+reference, itself: true, true, false, false, true, true, 0, 0, true, true
+reference, string: true, true, false, false, false, false, -1, -1, false, false
+reference, other string: false, false, true, true, false, false, -1, -1, false, false
+reference, object with toString: false, false, true, true, false, false, -1, -1, false, false
+reference, int 0: false, false, true, true, false, false, -1, -1, false, false
+reference, int 1: false, false, true, true, false, false, -1, -1, false, false
+reference, Number 1.5: false, false, true, true, false, false, -1, -1, false, false
+reference, NaN: false, false, true, true, false, false, -1, -1, false, false
+reference, true: false, false, true, true, false, false, -1, -1, false, false
+reference, false: false, false, true, true, false, false, -1, -1, false, false
+reference, null: false, false, true, true, false, false, -1, -1, false, false
+reference, undefined: false, false, true, true, false, false, -1, -1, false, false
+reference, QName: false, false, true, true, false, false, -1, -1, false, false
+reference, QName with the URI as the name: false, false, true, true, false, false, -1, -1, false, false
+reference, XML text: false, false, true, true, false, false, -1, -1, false, false
+reference, XML attribute: false, false, true, true, false, false, -1, -1, false, false
+reference, XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, empty XMLList: false, false, true, true, false, false, -1, -1, false, false
+reference, array: false, false, true, true, false, false, -1, -1, false, false
+reference, Namespace class: false, false, true, true, false, false, -1, -1, false, false
+reference, noisy object: false, false, true, true, false, false, -1, -1, false, false
