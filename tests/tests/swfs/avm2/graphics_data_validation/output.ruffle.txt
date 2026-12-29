@@ -1,0 +1,247 @@
+GraphicsStroke, invalid: scaleMode false, caps false, joints false
+  vertical,square,bevel
+GraphicsGradientFill, invalid: type false, spreadMethod false, interpolationMethod false
+  radial,reflect,linearRGB
+GraphicsStroke, invalid: scaleMode true, caps false, joints false
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type true, spreadMethod false, interpolationMethod false
+  x,reflect,linearRGB
+GraphicsStroke, invalid: scaleMode false, caps true, joints false
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at flash.display::GraphicsStroke/set caps()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type false, spreadMethod true, interpolationMethod false
+  radial,y,linearRGB
+GraphicsStroke, invalid: scaleMode true, caps true, joints false
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type true, spreadMethod true, interpolationMethod false
+  x,y,linearRGB
+GraphicsStroke, invalid: scaleMode false, caps false, joints true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at flash.display::GraphicsStroke/set joints()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type false, spreadMethod false, interpolationMethod true
+  radial,reflect,z
+GraphicsStroke, invalid: scaleMode true, caps false, joints true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type true, spreadMethod false, interpolationMethod true
+  x,reflect,z
+GraphicsStroke, invalid: scaleMode false, caps true, joints true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at flash.display::GraphicsStroke/set caps()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type false, spreadMethod true, interpolationMethod true
+  radial,y,z
+GraphicsStroke, invalid: scaleMode true, caps true, joints true
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidArguments()
+	at Test()
+GraphicsGradientFill, invalid: type true, spreadMethod true, interpolationMethod true
+  x,y,z
+GraphicsGradientFill, noisy arguments, invalid: 
+  type.toString()
+  interpolationMethod.toString()
+  spreadMethod.toString()
+  radial,repeat,linearRGB
+  typeof spreadMethod: string
+GraphicsGradientFill, noisy arguments, invalid: type
+  type.toString()
+  interpolationMethod.toString()
+  spreadMethod.toString()
+  x,repeat,linearRGB
+  typeof spreadMethod: string
+GraphicsGradientFill, noisy arguments, invalid: spreadMethod
+  type.toString()
+  interpolationMethod.toString()
+  spreadMethod.toString()
+  radial,x,linearRGB
+  typeof spreadMethod: string
+GraphicsGradientFill, noisy arguments, invalid: interpolationMethod
+  type.toString()
+  interpolationMethod.toString()
+  spreadMethod.toString()
+  radial,repeat,x
+  typeof spreadMethod: string
+GraphicsStroke, noisy arguments, invalid: 
+  scaleMode.toString()
+  caps.toString()
+  joints.toString()
+  vertical,square,bevel
+GraphicsStroke, noisy arguments, invalid: scaleMode
+  scaleMode.toString()
+  caps.toString()
+  joints.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsStroke, noisy arguments, invalid: caps
+  scaleMode.toString()
+  caps.toString()
+  joints.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at flash.display::GraphicsStroke/set caps()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsStroke, noisy arguments, invalid: joints
+  scaleMode.toString()
+  caps.toString()
+  joints.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at flash.display::GraphicsStroke/set joints()
+	at flash.display::GraphicsStroke()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsGradientFill, noisy arguments, invalid: matrix 
+  type.toString()
+  [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 5 to flash.geom.Matrix.
+	at flash.display::GraphicsGradientFill()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsGradientFill, noisy arguments, invalid: matrix type
+  type.toString()
+  [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 5 to flash.geom.Matrix.
+	at flash.display::GraphicsGradientFill()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsGradientFill, noisy arguments, invalid: matrix spreadMethod
+  type.toString()
+  [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 5 to flash.geom.Matrix.
+	at flash.display::GraphicsGradientFill()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testConversions()
+	at Test()
+GraphicsGradientFill, spreadMethod 5
+  5
+GraphicsGradientFill, spreadMethod true
+  true
+GraphicsGradientFill, spreadMethod array pad
+  pad
+GraphicsGradientFill, spreadMethod array x
+  x
+GraphicsGradientFill, spreadMethod undefined
+  null
+GraphicsGradientFill, spreadMethod null
+  null
+setter of scaleMode
+  scaleMode.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at flash.display::GraphicsStroke/set scaleMode()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidSetters()
+	at Test()
+  value afterwards: vertical
+setter of caps
+  caps.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at flash.display::GraphicsStroke/set caps()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidSetters()
+	at Test()
+  value afterwards: square
+setter of joints
+  joints.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at flash.display::GraphicsStroke/set joints()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidSetters()
+	at Test()
+  value afterwards: bevel
+setter of type
+  type.toString()
+  value afterwards: x
+setter of spreadMethod
+  spreadMethod.toString()
+  value afterwards: x
+setter of interpolationMethod
+  interpolationMethod.toString()
+  value afterwards: x
+setter of winding
+  winding.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter winding must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsPath/set winding()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidSetters()
+	at Test()
+  value afterwards: nonZero
+setter of culling
+  culling.toString()
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter culling must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsTrianglePath/set culling()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/testInvalidSetters()
+	at Test()
+  value afterwards: positive
+// Done
