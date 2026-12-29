@@ -1,4 +1,4 @@
-//#![deny(clippy::unwrap_used)]
+#![deny(clippy::unwrap_used)]
 // Remove this when we start using `Rc` when compiling for wasm
 #![allow(clippy::arc_with_non_send_sync)]
 
@@ -1794,7 +1794,7 @@ impl ShaderProgram {
             gl.attach_shader(program, fragment_shader);
 
             gl.link_program(program);
-            if gl.get_program_parameter_i32(program, glow::LINK_STATUS) != 1 {
+            if !gl.get_program_link_status(program) {
                 let msg = format!(
                     "Error linking shader program: {:?}",
                     gl.get_program_info_log(program)

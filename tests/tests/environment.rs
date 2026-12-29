@@ -49,7 +49,7 @@ impl NativeEnvironment {
 }
 
 impl Environment for NativeEnvironment {
-    #[cfg(all(feature = "imgtests", not(feature = "imgtests_glow")))]
+    #[cfg(feature = "imgtests")]
     fn is_render_supported(
         &self,
         _requirements: &ruffle_test_framework::options::RenderOptions,
@@ -248,7 +248,7 @@ mod renderer {
             Some(egl_ctx),
         )
         .unwrap();
-        let name = format!("{}-{:?}", std::env::consts::OS, "glow");
+        let name = format!("{}-{}", std::env::consts::OS, "glow");
 
         unsafe {
             let gl = Arc::new(ruffle_render_glow::glow::Context::from_loader_function(

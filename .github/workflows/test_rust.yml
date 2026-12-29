@@ -126,7 +126,7 @@ jobs:
         shell: bash
         env:
           RUFFLE_TEST_OPTS: "--compile-mode=compile-and-verify"
-        run: cargo nextest run --profile ci --cargo-profile ci ${TEST_OPTS} --features ${FEATURES}
+        run: cargo nextest run --profile ci --cargo-profile ci ${TEST_OPTS} --features ${FEATURES_GLOW}
 
       - name: Upload images (glow)
         if: false #failure()
