@@ -373,14 +373,7 @@ pub fn display_function(output: &mut WString, method: Method) {
     let bound_class = method.bound_class();
 
     if let Some(bound_class) = bound_class {
-        // Only classes in public namespaces are printed with their namespace;
-        // internal and private classes are printed with just their local name.
-        let name = bound_class.name();
-        if name.namespace().is_public() {
-            output.push_str(&name.to_qualified_name_no_mc());
-        } else {
-            output.push_str(&name.local_name());
-        }
+        output.push_str(&bound_class.name().to_debug_name());
     }
 
     // NOTE: The name of a bytecode method refers to the name of the trait that contains the method,
@@ -410,11 +403,7 @@ pub fn display_function(output: &mut WString, method: Method) {
                     TraitKind::Getter { .. } => output.push_utf8("get "),
                     _ => (),
                 }
-                if method_trait.name().namespace().is_public() {
-                    output.push_str(&method_trait.name().to_qualified_name_no_mc());
-                } else {
-                    output.push_str(&method_trait.name().local_name());
-                }
+                output.push_str(&method_trait.name().to_debug_name());
             } else if let Some(method_name) = method.method_name()
                 && !method_name.is_empty()
             {

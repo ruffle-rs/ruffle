@@ -922,7 +922,7 @@ impl<'gc> Value<'gc> {
                 // application is trying to parse the error message.
                 format!(
                     "{}@00000000000",
-                    obj.instance_of_class_name(activation.gc())
+                    obj.instance_class().name().to_debug_name()
                 )
             }
             _ => self.coerce_to_string(activation)?.to_string(),
