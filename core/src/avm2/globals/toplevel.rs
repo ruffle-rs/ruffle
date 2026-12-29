@@ -275,6 +275,7 @@ fn decode<'gc>(
     func_name: &str,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let value = args.get_string(activation, 0);
+    let swf_version = activation.caller_movie_or_root().version();
 
     let mut output = WString::new();
     let mut chars = value.chars();
@@ -302,7 +303,8 @@ fn decode<'gc>(
         if (byte & 0x80) != 0 {
             let n = byte.leading_ones();
 
-            if n == 1 || n > 4 {
+            // Sequences of 4 bytes are supported since SWF 11.
+            if n == 1 || n > 4 || (n == 4 && swf_version < 11) {
                 return Err(make_error_1052(activation, func_name));
             }
 
