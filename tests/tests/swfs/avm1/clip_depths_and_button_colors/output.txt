@@ -1,0 +1,48 @@
+// No clip depths
+5: c08040
+25: c08040
+45: ffffff
+// Clip depth above the mask
+5: ffffff
+25: ffffff
+45: ffffff
+// Clip depth equal to the depth of the mask
+5: ffffff
+25: c08040
+45: ffffff
+// Clip depth below the mask
+5: ffffff
+25: c08040
+45: c08040
+// Clip depth 0
+5: c08040
+25: c08040
+45: c08040
+// Clip depth 65535
+5: ffffff
+25: ffffff
+45: c08040
+// Button without color transforms
+5: c08040
+25: c08040
+45: c08040
+// Color transforms after placing the button
+5: c08040
+25: c08040
+45: c08040
+// Button placed again
+5: 608040
+25: c04040
+45: c08020
+// Fewer color transforms than records
+5: 608040
+25: c08040
+45: c08040
+// Color transforms defined again
+5: 608040
+25: c08040
+45: c08040
+// More color transforms than records
+5: 308040
+25: c02040
+45: c08010
