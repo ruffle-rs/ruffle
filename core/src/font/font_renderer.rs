@@ -95,7 +95,7 @@ impl FontRendererGlyphSource {
         drop(cache);
 
         let glyph = Ref::filter_map(self.glyph_cache.borrow(), |v| {
-            v.get(&code_point).and_then(|entry| entry.value.as_ref())
+            v.get(&code_point)?.value.as_ref()
         })
         .ok();
 

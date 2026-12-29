@@ -427,7 +427,7 @@ mod tests {
             player: player_options,
         };
 
-        FilesystemHelper::new(exported_files).and_then(|h| h.export_bundle(info, output))
+        FilesystemHelper::new(exported_files)?.export_bundle(info, output)
     }
 
     #[tokio::test]

@@ -162,6 +162,7 @@ set_contains_or_insert = "warn"
 
 ## Restriction
 dbg_macro = "warn"
+return_and_then = "warn"
 
 # LONG-TERM: These lints are unhelpful.
 manual_map = "allow"             # Less readable: Suggests `opt.map(..)` instead of `if let Some(opt) { .. }`
