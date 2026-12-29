@@ -9,7 +9,7 @@ pub struct ExternalInterfaceTestProvider {}
 
 impl ExternalInterfaceTestProvider {
     pub fn new() -> Self {
-        Default::default()
+        ExternalInterfaceTestProvider::default()
     }
 }
 

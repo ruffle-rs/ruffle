@@ -159,7 +159,7 @@ impl<'gc> Bitmap<'gc> {
         let bitmap = Bitmap(Gc::new(
             mc,
             BitmapGraphicData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 id,
                 bitmap_data: Lock::new(bitmap_data),
                 width: Cell::new(width),

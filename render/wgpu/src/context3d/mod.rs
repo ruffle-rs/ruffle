@@ -6,7 +6,7 @@ use ruffle_render::backend::{
 use ruffle_render::bitmap::BitmapHandle;
 use ruffle_render::error::Error;
 use std::any::Any;
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use swf::{Rectangle, Twips};
 
 use wgpu::util::StagingBelt;
@@ -111,11 +111,11 @@ impl WgpuContext3D {
             });
 
             BitmapHandle(Arc::new(Texture {
-                repeating_linear: Default::default(),
-                repeating_nearest: Default::default(),
-                clamped_linear: Default::default(),
-                clamped_nearest: Default::default(),
-                view: dummy_texture.create_view(&Default::default()),
+                repeating_linear: OnceCell::default(),
+                repeating_nearest: OnceCell::default(),
+                clamped_linear: OnceCell::default(),
+                clamped_nearest: OnceCell::default(),
+                view: dummy_texture.create_view(&TextureViewDescriptor::default()),
                 texture: dummy_texture,
                 copy_count: Cell::new(0),
             }))
@@ -185,7 +185,7 @@ impl WgpuContext3D {
                 view_formats: &[wgpu::TextureFormat::Depth24PlusStencil8],
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             })
-            .create_view(&Default::default())
+            .create_view(&TextureViewDescriptor::default())
     }
 
     // This restores rendering to our normal buffer. It can be triggered explicitly
@@ -611,7 +611,7 @@ impl Context3D for WgpuContext3D {
                 let (front_buffer_texture, front_buffer_resolve_texture) = make_it();
 
                 self.current_texture_view =
-                    Some(back_buffer_texture.create_view(&Default::default()));
+                    Some(back_buffer_texture.create_view(&TextureViewDescriptor::default()));
 
                 if depth_and_stencil {
                     self.back_buffer_depth_texture_view =
@@ -637,20 +637,20 @@ impl Context3D for WgpuContext3D {
                 self.back_buffer_texture_view = self.current_texture_view.clone();
                 self.back_buffer_resolve_texture_view = back_buffer_resolve_texture
                     .as_ref()
-                    .map(|t| t.create_view(&Default::default()));
+                    .map(|t| t.create_view(&TextureViewDescriptor::default()));
 
                 self.front_buffer_texture_view =
-                    Some(front_buffer_texture.create_view(&Default::default()));
+                    Some(front_buffer_texture.create_view(&TextureViewDescriptor::default()));
                 self.front_buffer_resolve_texture_view = front_buffer_resolve_texture
                     .as_ref()
-                    .map(|t| t.create_view(&Default::default()));
+                    .map(|t| t.create_view(&TextureViewDescriptor::default()));
 
                 if sample_count > 1 {
                     self.current_texture_resolve_view = Some(
                         back_buffer_resolve_texture
                             .as_ref()
                             .unwrap()
-                            .create_view(&Default::default()),
+                            .create_view(&TextureViewDescriptor::default()),
                     );
 
                     // We always use a non-multisampled texture as our raw texture handle,
@@ -659,19 +659,19 @@ impl Context3D for WgpuContext3D {
                     self.back_buffer_raw_texture_handle = BitmapHandle(Arc::new(Texture {
                         view: self.back_buffer_resolve_texture_view.clone().unwrap(),
                         texture: back_buffer_resolve_texture.unwrap(),
-                        repeating_linear: Default::default(),
-                        repeating_nearest: Default::default(),
-                        clamped_linear: Default::default(),
-                        clamped_nearest: Default::default(),
+                        repeating_linear: OnceCell::default(),
+                        repeating_nearest: OnceCell::default(),
+                        clamped_linear: OnceCell::default(),
+                        clamped_nearest: OnceCell::default(),
                         copy_count: Cell::new(0),
                     }));
                     self.front_buffer_raw_texture_handle = BitmapHandle(Arc::new(Texture {
                         view: self.front_buffer_resolve_texture_view.clone().unwrap(),
                         texture: front_buffer_resolve_texture.unwrap(),
-                        repeating_linear: Default::default(),
-                        repeating_nearest: Default::default(),
-                        clamped_linear: Default::default(),
-                        clamped_nearest: Default::default(),
+                        repeating_linear: OnceCell::default(),
+                        repeating_nearest: OnceCell::default(),
+                        clamped_linear: OnceCell::default(),
+                        clamped_nearest: OnceCell::default(),
                         copy_count: Cell::new(0),
                     }));
                 } else {
@@ -681,19 +681,19 @@ impl Context3D for WgpuContext3D {
                     self.back_buffer_raw_texture_handle = BitmapHandle(Arc::new(Texture {
                         view: self.back_buffer_texture_view.clone().unwrap(),
                         texture: back_buffer_texture,
-                        repeating_linear: Default::default(),
-                        repeating_nearest: Default::default(),
-                        clamped_linear: Default::default(),
-                        clamped_nearest: Default::default(),
+                        repeating_linear: OnceCell::default(),
+                        repeating_nearest: OnceCell::default(),
+                        clamped_linear: OnceCell::default(),
+                        clamped_nearest: OnceCell::default(),
                         copy_count: Cell::new(0),
                     }));
                     self.front_buffer_raw_texture_handle = BitmapHandle(Arc::new(Texture {
                         view: self.front_buffer_texture_view.clone().unwrap(),
                         texture: front_buffer_texture,
-                        repeating_linear: Default::default(),
-                        repeating_nearest: Default::default(),
-                        clamped_linear: Default::default(),
-                        clamped_nearest: Default::default(),
+                        repeating_linear: OnceCell::default(),
+                        repeating_nearest: OnceCell::default(),
+                        clamped_linear: OnceCell::default(),
+                        clamped_nearest: OnceCell::default(),
                         copy_count: Cell::new(0),
                     }));
                     self.current_texture_resolve_view = None;
@@ -1104,7 +1104,7 @@ impl Context3D for WgpuContext3D {
                     let texture_wrapper =
                         <dyn Any>::downcast_ref::<TextureWrapper>(texture.as_ref()).unwrap();
 
-                    let mut view: wgpu::TextureViewDescriptor = Default::default();
+                    let mut view: wgpu::TextureViewDescriptor = TextureViewDescriptor::default();
                     if cube {
                         view.dimension = Some(wgpu::TextureViewDimension::Cube);
                         view.array_layer_count = Some(6);

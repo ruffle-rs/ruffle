@@ -3,6 +3,7 @@ use crate::bitmap::operations;
 use crate::context::UpdateContext;
 use crate::debug_ui::{ItemToSave, Message};
 use crate::display_object::{BoundsMode, DisplayObject, TDisplayObject};
+use egui::TextureOptions;
 use ruffle_render::matrix::Matrix;
 use ruffle_render::quality::StageQuality;
 use ruffle_render::transform::Transform;
@@ -119,7 +120,7 @@ impl RenderedPreview {
         let texture = egui_ctx.load_texture(
             format!("do-preview-{:p}", object.as_ptr()),
             image,
-            Default::default(),
+            TextureOptions::default(),
         );
 
         Some(Self {

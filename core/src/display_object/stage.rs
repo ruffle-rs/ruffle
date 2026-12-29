@@ -32,7 +32,7 @@ use ruffle_render::transform::Transform;
 use std::cell::{Cell, Ref, RefMut};
 use std::fmt::{self, Display, Formatter};
 use std::str::FromStr;
-use swf::{CharacterId, Color, Rectangle, Twips};
+use swf::{CharacterId, Color, ColorTransform, Rectangle, Twips};
 
 /// The Stage is the root of the display object hierarchy. It contains all AVM1
 /// levels as well as AVM2 movies.
@@ -158,16 +158,16 @@ impl<'gc> Stage<'gc> {
         let stage = Self(Gc::new(
             gc_context,
             StageData {
-                base: Default::default(),
+                base: InteractiveObjectBase::default(),
                 child: RefLock::new(ChildContainer::new(&movie)),
                 background_color: Cell::new(None),
                 letterbox: Cell::new(Letterbox::Fullscreen),
                 // This is updated when we set the root movie
                 movie_size: Cell::new((0, 0)),
-                quality: Default::default(),
+                quality: Cell::default(),
                 // This is updated in `build_matrices`
                 stage_size: Cell::new((0, 0)),
-                scale_mode: Default::default(),
+                scale_mode: Cell::default(),
                 forced_scale_mode: Cell::new(false),
                 display_state: Cell::new(if fullscreen {
                     StageDisplayState::FullScreen
@@ -175,12 +175,12 @@ impl<'gc> Stage<'gc> {
                     StageDisplayState::Normal
                 }),
                 invalidated: Cell::new(false),
-                align: Default::default(),
+                align: Cell::default(),
                 forced_align: Cell::new(false),
                 allow_fullscreen: Cell::new(true),
                 use_bitmap_downsampling: Cell::new(false),
-                view_bounds: Default::default(),
-                window_mode: Default::default(),
+                view_bounds: Cell::default(),
+                window_mode: Cell::default(),
                 show_menu: Cell::new(true),
                 stage_focus_rect: Cell::new(true),
                 avm2_object: Lock::new(None),
@@ -624,7 +624,7 @@ impl<'gc> Stage<'gc> {
     pub fn render_viewport(self, context: &mut RenderContext<'_, 'gc>) {
         context.transform_stack.push(&Transform {
             matrix: self.0.viewport_matrix.get(),
-            color_transform: Default::default(),
+            color_transform: ColorTransform::default(),
             // TODO: Verify perspective_projection when its rendering is implemented.
             perspective_projection: self.as_displayobject().base().perspective_projection(),
             tz: 0.0,
@@ -822,7 +822,7 @@ impl<'gc> TDisplayObject<'gc> for Stage<'gc> {
 
     fn local_to_global_matrix(self) -> Matrix {
         // The stage is in Stage coordinates by definition
-        Default::default()
+        Matrix::default()
     }
 
     fn post_instantiation(
@@ -853,7 +853,7 @@ impl<'gc> TDisplayObject<'gc> for Stage<'gc> {
     }
 
     fn self_bounds(self, _mode: BoundsMode) -> Rectangle<Twips> {
-        Default::default()
+        Rectangle::default()
     }
 
     fn render_self(self, context: &mut RenderContext<'_, 'gc>) {

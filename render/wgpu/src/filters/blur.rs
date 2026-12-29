@@ -8,7 +8,10 @@ use bytemuck::{Pod, Zeroable};
 use std::sync::OnceLock;
 use swf::BlurFilter as BlurFilterArgs;
 use wgpu::util::StagingBelt;
-use wgpu::{BufferSlice, CommandEncoder, RenderPipeline, TextureView};
+use wgpu::{
+    BufferSlice, CommandEncoder, PipelineCompilationOptions, RenderPipeline, TextureView,
+    TextureViewDescriptor,
+};
 
 /// This is a 1:1 match of `struct Filter` in `blur.wgsl`. See that, and the usage below, for more info.
 /// Since WebGL requires 16 byte struct size (alignment), some of these fields (namely m2 and last_weight)
@@ -95,7 +98,7 @@ impl BlurFilter {
         });
 
         Self {
-            pipelines: Default::default(),
+            pipelines: SampleCountMap::default(),
             pipeline_layout,
             vertex_buffer,
             uniform_buffer,
@@ -117,7 +120,7 @@ impl BlurFilter {
                         module: &descriptors.shaders.blur_filter,
                         entry_point: Some("main_vertex"),
                         buffers: &VERTEX_BUFFERS_DESCRIPTION_FILTERS,
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     },
                     primitive: wgpu::PrimitiveState {
                         topology: wgpu::PrimitiveTopology::TriangleList,
@@ -138,7 +141,7 @@ impl BlurFilter {
                         module: &descriptors.shaders.blur_filter,
                         entry_point: Some("main_fragment"),
                         targets: &[Some(wgpu::TextureFormat::Rgba8Unorm.into())],
-                        compilation_options: Default::default(),
+                        compilation_options: PipelineCompilationOptions::default(),
                     }),
                     multiview_mask: None,
                     cache: None,
@@ -190,7 +193,9 @@ impl BlurFilter {
             .write_buffer(draw_encoder, &self.vertex_buffer, 0, self.vertices_size)
             .copy_from_slice(bytemuck::cast_slice(&[source.vertices()]));
 
-        let source_view = source.texture.create_view(&Default::default());
+        let source_view = source
+            .texture
+            .create_view(&TextureViewDescriptor::default());
         let mut first = true;
         for _ in 0..(filter.num_passes() as usize) {
             for i in 0..2 {

@@ -99,7 +99,7 @@ pub struct DropShadowFilter<'gc>(Gc<'gc, DropShadowFilterData>);
 
 impl<'gc> DropShadowFilter<'gc> {
     fn new(activation: &mut Activation<'_, 'gc>, args: &[Value<'gc>]) -> Result<Self, Error<'gc>> {
-        let drop_shadow_filter = Self(Gc::new(activation.gc(), Default::default()));
+        let drop_shadow_filter = Self(Gc::new(activation.gc(), DropShadowFilterData::default()));
         drop_shadow_filter.set_distance(activation, args.get(0))?;
         drop_shadow_filter.set_angle(activation, args.get(1))?;
         drop_shadow_filter.set_color(activation, args.get(2))?;

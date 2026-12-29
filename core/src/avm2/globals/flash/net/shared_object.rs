@@ -11,6 +11,7 @@ use crate::string::AvmString;
 use crate::{avm2_stub_getter, avm2_stub_method, avm2_stub_setter};
 use flash_lso::types::{AMFVersion, Lso};
 use ruffle_macros::istr;
+use std::collections::HashMap;
 
 fn new_lso<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -24,7 +25,7 @@ fn new_lso<'gc>(
         &mut elements,
         None,
         AMFVersion::AMF3,
-        &mut Default::default(),
+        &mut HashMap::default(),
     )?;
     Ok(Lso::new(
         elements,

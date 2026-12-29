@@ -10,6 +10,7 @@ use gc_arena::{Collect, Mutation};
 use ruffle_macros::istr;
 use ruffle_wstr::{WStr, WString};
 use std::borrow::Cow;
+use std::collections::HashMap;
 
 #[derive(Clone, Collect)]
 #[collect(no_drop)]
@@ -124,8 +125,8 @@ pub struct LocalConnections<'gc> {
 impl<'gc> LocalConnections<'gc> {
     pub fn empty() -> Self {
         Self {
-            connections: Default::default(),
-            messages: Default::default(),
+            connections: HashMap::default(),
+            messages: Vec::default(),
         }
     }
 

@@ -76,7 +76,7 @@ impl BundleInformation {
         document["bundle"]["name"] = self.name.to_string().into();
         document["bundle"]["url"] = self.url.to_string().into();
 
-        let mut player_document: DocumentHolder<PlayerOptions> = Default::default();
+        let mut player_document: DocumentHolder<PlayerOptions> = DocumentHolder::default();
         let mut pw = PlayerOptionsWriter::new(&mut player_document);
         write_player_options(&mut pw, &self.player);
 
@@ -194,7 +194,7 @@ mod test {
                 BundleInformation {
                     name: "Cool Game!".to_string(),
                     url: Url::parse("file:///game.swf").unwrap(),
-                    player: Default::default(),
+                    player: PlayerOptions::default(),
                 },
                 vec![]
             ))

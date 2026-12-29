@@ -250,7 +250,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
                 let transform = Transform {
                     matrix: Matrix::scale(target.width() as f32, target.height() as f32),
                     tz: 0.0,
-                    color_transform: Default::default(),
+                    color_transform: ColorTransform::default(),
                     perspective_projection: None,
                 };
                 let texture = target.take_color_texture();
@@ -616,7 +616,7 @@ impl CommandHandler for WgpuCommandHandler<'_, '_> {
             &Transform {
                 matrix,
                 tz: 0.0,
-                color_transform: Default::default(),
+                color_transform: ColorTransform::default(),
                 perspective_projection: None,
             },
             &mut None,

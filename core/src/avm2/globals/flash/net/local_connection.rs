@@ -9,6 +9,7 @@ use crate::avm2::{Activation, Error, Value};
 use crate::config::NetworkingAccessMode;
 use crate::string::AvmString;
 use flash_lso::types::AMFVersion;
+use std::collections::HashMap;
 
 pub use crate::avm2::object::local_connection_allocator;
 use crate::local_connection::LocalConnections;
@@ -58,7 +59,7 @@ pub fn send<'gc>(
 
     let mut amf_arguments = Vec::with_capacity(args.len() - 2);
     for arg in args.get_slice_from(2..) {
-        let value = serialize_value(activation, arg, AMFVersion::AMF0, &mut Default::default());
+        let value = serialize_value(activation, arg, AMFVersion::AMF0, &mut HashMap::default());
         amf_arguments.push(value);
     }
 

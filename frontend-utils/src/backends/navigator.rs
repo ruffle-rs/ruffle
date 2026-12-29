@@ -567,7 +567,7 @@ mod tests {
             TestFutureSpawner,
             None,
             false,
-            Default::default(),
+            HashSet::default(),
             if socket_allow {
                 SocketMode::Allow
             } else {

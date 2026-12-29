@@ -5,6 +5,7 @@ use crate::globals::Globals;
 use crate::utils::run_copy_pipeline;
 use std::cell::OnceCell;
 use std::sync::Arc;
+use wgpu::{Origin3d, TextureAspect, TextureViewDescriptor};
 
 #[derive(Debug)]
 pub struct ResolveBuffer {
@@ -29,7 +30,7 @@ impl ResolveBuffer {
         Self {
             texture: PoolOrArcTexture::Manual((
                 texture.clone(),
-                texture.create_view(&Default::default()),
+                texture.create_view(&TextureViewDescriptor::default()),
             )),
         }
     }
@@ -105,7 +106,7 @@ impl FrameBuffer {
         Self {
             texture: PoolOrArcTexture::Manual((
                 texture.clone(),
-                texture.create_view(&Default::default()),
+                texture.create_view(&TextureViewDescriptor::default()),
             )),
             size,
         }
@@ -281,7 +282,7 @@ impl CommandTarget {
                     descriptors,
                     format,
                     frame_buffer.texture.view(),
-                    &texture.create_view(&Default::default()),
+                    &texture.create_view(&TextureViewDescriptor::default()),
                     sample_count,
                     encoder,
                 );
@@ -412,14 +413,14 @@ impl CommandTarget {
                     .map(|b| b.texture())
                     .unwrap_or_else(|| self.frame_buffer.texture()),
                 mip_level: 0,
-                origin: Default::default(),
-                aspect: Default::default(),
+                origin: Origin3d::default(),
+                aspect: TextureAspect::default(),
             },
             wgpu::TexelCopyTextureInfo {
                 texture: blend_buffer.texture(),
                 mip_level: 0,
-                origin: Default::default(),
-                aspect: Default::default(),
+                origin: Origin3d::default(),
+                aspect: TextureAspect::default(),
             },
             self.frame_buffer.size(),
         );

@@ -64,7 +64,7 @@ impl<'gc> Graphic<'gc> {
         Graphic(Gc::new(
             context.gc(),
             GraphicData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 shared: Lock::new(Gc::new(context.gc(), shared)),
                 class: Lock::new(None),
                 avm2_object: Lock::new(None),
@@ -77,13 +77,13 @@ impl<'gc> Graphic<'gc> {
     pub fn empty(context: &mut UpdateContext<'gc>) -> Self {
         let shared = GraphicShared {
             id: 0,
-            shape_bounds: Default::default(),
-            edge_bounds: Default::default(),
+            shape_bounds: Rectangle::default(),
+            edge_bounds: Rectangle::default(),
             shape: swf::Shape {
                 version: 32,
                 id: 0,
-                shape_bounds: Default::default(),
-                edge_bounds: Default::default(),
+                shape_bounds: Rectangle::default(),
+                edge_bounds: Rectangle::default(),
                 flags: swf::ShapeFlag::empty(),
                 styles: swf::ShapeStyles {
                     fill_styles: Vec::new(),
@@ -98,7 +98,7 @@ impl<'gc> Graphic<'gc> {
         Graphic(Gc::new(
             context.gc(),
             GraphicData {
-                base: Default::default(),
+                base: DisplayObjectBase::default(),
                 shared: Lock::new(Gc::new(context.gc(), shared)),
                 class: Lock::new(None),
                 avm2_object: Lock::new(None),

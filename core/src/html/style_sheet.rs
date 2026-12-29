@@ -3,6 +3,7 @@ use gc_arena::{Collect, Gc, Mutation};
 use ruffle_wstr::{WStr, WString};
 use std::borrow::Cow;
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::fmt;
 
 use super::TextFormat;
@@ -30,7 +31,7 @@ impl<'gc> StyleSheet<'gc> {
         Self(Gc::new(
             mc,
             StyleSheetData {
-                styles: RefCell::new(Default::default()),
+                styles: RefCell::new(HashMap::default()),
             },
         ))
     }

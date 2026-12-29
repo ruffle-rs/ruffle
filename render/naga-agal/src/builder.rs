@@ -719,7 +719,7 @@ impl<'a> NagaBuilder<'a> {
             dest,
             shader_config,
             vertex_input_expressions: vec![],
-            varying_registers: Default::default(),
+            varying_registers: VaryingRegisters::default(),
             return_type,
             matrix3x3f,
             matrix4x3f,

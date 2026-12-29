@@ -9,6 +9,7 @@ use crate::avm1::object::{ExecutionName, search_prototype};
 use crate::avm1::{NativeObject, Object, Value};
 use crate::string::AvmString;
 use gc_arena::Collect;
+use ruffle_common::utils::ZeroU8;
 use ruffle_macros::istr;
 
 /// Implementation of the `super` object in AS2.
@@ -44,7 +45,7 @@ impl<'gc> SuperObject<'gc> {
         Self {
             this,
             depth,
-            _niche: Default::default(),
+            _niche: ZeroU8::default(),
         }
     }
 

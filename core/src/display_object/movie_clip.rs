@@ -240,7 +240,7 @@ impl<'gc> MovieClipData<'gc> {
     fn new(shared: MovieClipShared<'gc>, mc: &Mutation<'gc>) -> Self {
         let movie = shared.movie();
         Self {
-            base: Default::default(),
+            base: InteractiveObjectBase::default(),
             cell: RefLock::new(MovieClipDataMut {
                 container: ChildContainer::new(&movie),
                 frame_scripts: Vec::new(),
@@ -264,7 +264,7 @@ impl<'gc> MovieClipData<'gc> {
             has_pending_script: Cell::new(false),
             queued_goto: Cell::new(None),
             drop_target: Lock::new(None),
-            queued_tags: Default::default(),
+            queued_tags: RefCell::default(),
             hit_area: Lock::new(None),
             attached_audio: Lock::new(None),
             next_avm1_clip: Lock::new(None),
@@ -4744,12 +4744,12 @@ impl<'gc> MovieClipShared<'gc> {
         importer_movie: Option<MovieClip<'gc>>,
     ) -> Self {
         Self {
-            cell: Default::default(),
+            cell: RefCell::default(),
             id,
             movie,
             swf_data,
             header_frames,
-            preload_progress: Default::default(),
+            preload_progress: PreloadProgress::default(),
             exported_name: Lock::new(None),
             avm2_class: Lock::new(None),
             loader_info,

@@ -379,7 +379,7 @@ impl<'gc> ExternalInterface<'gc> {
     ) -> Self {
         Self {
             provider: provider.map(Rc::from),
-            callbacks: Default::default(),
+            callbacks: BTreeMap::default(),
             fs_commands,
         }
     }

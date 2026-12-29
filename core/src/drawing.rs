@@ -36,8 +36,8 @@ impl Drawing {
     pub fn new() -> Self {
         Self {
             render_handle: OnceCell::new(),
-            shape_bounds: Default::default(),
-            edge_bounds: Default::default(),
+            shape_bounds: Rectangle::default(),
+            edge_bounds: Rectangle::default(),
             paths: Vec::new(),
             bitmaps: Vec::new(),
             current_fill: None,
@@ -101,8 +101,8 @@ impl Drawing {
         self.pending_lines.clear();
         self.paths.clear();
         self.bitmaps.clear();
-        self.edge_bounds = Default::default();
-        self.shape_bounds = Default::default();
+        self.edge_bounds = Rectangle::default();
+        self.shape_bounds = Rectangle::default();
         self.cursor = Point::ZERO;
         self.fill_start = Point::ZERO;
         self.is_empty = true;

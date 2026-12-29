@@ -13,6 +13,7 @@ use flash_lso::amf0::read::AMF0Decoder;
 use flash_lso::amf3::read::AMF3Decoder;
 use flash_lso::types::{AMFVersion, Element};
 use ruffle_wstr::WString;
+use std::collections::HashMap;
 
 pub use crate::avm2::object::byte_array_allocator;
 
@@ -832,7 +833,7 @@ pub fn write_object<'gc>(
             activation,
             obj,
             amf_version,
-            &mut Default::default(),
+            &mut HashMap::default(),
         );
 
         let element = Element::new("", amf);

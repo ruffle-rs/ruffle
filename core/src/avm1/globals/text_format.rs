@@ -598,7 +598,7 @@ fn constructor<'gc>(
         })
     }
 
-    let mut text_format: TextFormat = Default::default();
+    let mut text_format = TextFormat::default();
     set_font(
         activation,
         &mut text_format,
