@@ -18,6 +18,7 @@ GraphicsStroke.scaleMode = "normal" through the setter
 GraphicsStroke.scaleMode = "NONE" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -26,6 +27,7 @@ GraphicsStroke.scaleMode = "NONE" through the setter
 GraphicsStroke.scaleMode = "None" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -34,6 +36,7 @@ GraphicsStroke.scaleMode = "None" through the setter
 GraphicsStroke.scaleMode = " none" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -42,6 +45,7 @@ GraphicsStroke.scaleMode = " none" through the setter
 GraphicsStroke.scaleMode = "" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -50,6 +54,7 @@ GraphicsStroke.scaleMode = "" through the setter
 GraphicsStroke.scaleMode = "invalid" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -58,6 +63,7 @@ GraphicsStroke.scaleMode = "invalid" through the setter
 GraphicsStroke.scaleMode = null through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -66,6 +72,7 @@ GraphicsStroke.scaleMode = null through the setter
 GraphicsStroke.scaleMode = undefined through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -82,7 +89,7 @@ GraphicsStroke.scaleMode = "normal" through the constructor
 GraphicsStroke.scaleMode = "NONE" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -92,7 +99,7 @@ GraphicsStroke.scaleMode = "NONE" through the constructor
 GraphicsStroke.scaleMode = "None" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -102,7 +109,7 @@ GraphicsStroke.scaleMode = "None" through the constructor
 GraphicsStroke.scaleMode = " none" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -112,7 +119,7 @@ GraphicsStroke.scaleMode = " none" through the constructor
 GraphicsStroke.scaleMode = "" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -122,7 +129,7 @@ GraphicsStroke.scaleMode = "" through the constructor
 GraphicsStroke.scaleMode = "invalid" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -132,7 +139,7 @@ GraphicsStroke.scaleMode = "invalid" through the constructor
 GraphicsStroke.scaleMode = null through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -142,7 +149,7 @@ GraphicsStroke.scaleMode = null through the constructor
 GraphicsStroke.scaleMode = undefined through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -158,6 +165,7 @@ GraphicsStroke.caps = "round" through the setter
 GraphicsStroke.caps = "NONE" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -166,6 +174,7 @@ GraphicsStroke.caps = "NONE" through the setter
 GraphicsStroke.caps = "None" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -174,6 +183,7 @@ GraphicsStroke.caps = "None" through the setter
 GraphicsStroke.caps = " none" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -182,6 +192,7 @@ GraphicsStroke.caps = " none" through the setter
 GraphicsStroke.caps = "" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -190,6 +201,7 @@ GraphicsStroke.caps = "" through the setter
 GraphicsStroke.caps = "invalid" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -198,6 +210,7 @@ GraphicsStroke.caps = "invalid" through the setter
 GraphicsStroke.caps = null through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -206,6 +219,7 @@ GraphicsStroke.caps = null through the setter
 GraphicsStroke.caps = undefined through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -220,7 +234,7 @@ GraphicsStroke.caps = "round" through the constructor
 GraphicsStroke.caps = "NONE" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -230,7 +244,7 @@ GraphicsStroke.caps = "NONE" through the constructor
 GraphicsStroke.caps = "None" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -240,7 +254,7 @@ GraphicsStroke.caps = "None" through the constructor
 GraphicsStroke.caps = " none" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -250,7 +264,7 @@ GraphicsStroke.caps = " none" through the constructor
 GraphicsStroke.caps = "" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -260,7 +274,7 @@ GraphicsStroke.caps = "" through the constructor
 GraphicsStroke.caps = "invalid" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -270,7 +284,7 @@ GraphicsStroke.caps = "invalid" through the constructor
 GraphicsStroke.caps = null through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -280,7 +294,7 @@ GraphicsStroke.caps = null through the constructor
 GraphicsStroke.caps = undefined through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -296,6 +310,7 @@ GraphicsStroke.joints = "round" through the setter
 GraphicsStroke.joints = "MITER" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -304,6 +319,7 @@ GraphicsStroke.joints = "MITER" through the setter
 GraphicsStroke.joints = "Miter" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -312,6 +328,7 @@ GraphicsStroke.joints = "Miter" through the setter
 GraphicsStroke.joints = " miter" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -320,6 +337,7 @@ GraphicsStroke.joints = " miter" through the setter
 GraphicsStroke.joints = "" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -328,6 +346,7 @@ GraphicsStroke.joints = "" through the setter
 GraphicsStroke.joints = "invalid" through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -336,6 +355,7 @@ GraphicsStroke.joints = "invalid" through the setter
 GraphicsStroke.joints = null through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -344,6 +364,7 @@ GraphicsStroke.joints = null through the setter
 GraphicsStroke.joints = undefined through the setter
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -358,7 +379,7 @@ GraphicsStroke.joints = "round" through the constructor
 GraphicsStroke.joints = "MITER" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -368,7 +389,7 @@ GraphicsStroke.joints = "MITER" through the constructor
 GraphicsStroke.joints = "Miter" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -378,7 +399,7 @@ GraphicsStroke.joints = "Miter" through the constructor
 GraphicsStroke.joints = " miter" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -388,7 +409,7 @@ GraphicsStroke.joints = " miter" through the constructor
 GraphicsStroke.joints = "" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -398,7 +419,7 @@ GraphicsStroke.joints = "" through the constructor
 GraphicsStroke.joints = "invalid" through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -408,7 +429,7 @@ GraphicsStroke.joints = "invalid" through the constructor
 GraphicsStroke.joints = null through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
@@ -418,7 +439,7 @@ GraphicsStroke.joints = null through the constructor
 GraphicsStroke.joints = undefined through the constructor
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Test$/construct()
 	at Function/<anonymous>()
