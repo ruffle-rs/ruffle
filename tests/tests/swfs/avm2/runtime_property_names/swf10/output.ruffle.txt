@@ -1,0 +1,4153 @@
+// Object, get
+'a', Object, Array, QName a: 1
+'missing', 'method', 'constant', 'getter', 'setter', '*', '@a', 'ns::a', 1, 100, NaN, 4294967295, '00', '1.0', '4294967295': undefined
+'': 2
+null, Object with null toString: 3
+undefined: 4
+true: 8
+0, '0': 5
+-1, '-1': 6
+1.5: 7
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Object, set
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 65
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Object.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Object.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Object.
+	at Function/<anonymous>()
+	at Test()
+// Object, delete
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 'true/undefined'
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Object, in
+'a', '', null, undefined, true, 0, -1, 1.5, '0', '-1', Object, Object with null toString, Array, QName a: true
+'missing', 'method', 'constant', 'getter', 'setter', '*', '@a', 'ns::a', 1, 100, NaN, 4294967295, '00', '1.0', '4294967295', QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Object, call
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Object and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Object, has
+'a', '', null, undefined, true, 0, -1, 1.5, '0', '-1', Object, Object with null toString, Array, QName a: true
+'missing', 'method', 'constant', 'getter', 'setter', '*', '@a', 'ns::a', 1, 100, NaN, 4294967295, '00', '1.0', '4294967295', QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Sealed, get
+'a', Object, Array, QName a: 1
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': function
+'constant': 2
+'getter': 4
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Sealed, set
+'a', Object, Array, QName a: 65
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 100 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 4294967295 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 00 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.0 on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+// Sealed, delete
+'a', Object, Array, QName a: 'false/1'
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': 'false/function Function() {}'
+'constant': 'false/2'
+'getter': 'false/4'
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Sealed, in
+'a', 'method', 'constant', 'getter', 'setter', Object, Array, QName a: true
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Sealed, call
+'a', 'constant', 'getter', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': 3
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Sealed.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Sealed, has
+'a', 'method', 'constant', 'getter', 'setter', Object, Array, QName a: true
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, get
+'a', Object, Array, QName a: 1
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString: undefined
+'method': function
+'constant': 2
+'getter': 4
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, set
+'a', 'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 65
+'method': [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, delete
+'a', Object, Array, QName a: 'false/1'
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString: 'true/undefined'
+'method': 'false/function Function() {}'
+'constant': 'false/2'
+'getter': 'false/4'
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, in
+'a', 'method', 'constant', 'getter', 'setter', Object, Array, QName a: true
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, call
+'a', 'missing', 'constant', 'getter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+'method': 3
+'setter': [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Dynamic.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Dynamic and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dynamic, has
+'a', 'method', 'constant', 'getter', 'setter', Object, Array, QName a: true
+'missing', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object with null toString, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Array, get
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: undefined
+0, '0': 'x'
+1: 'y'
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Array, set
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 65
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Array.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Array.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Array.
+	at Function/<anonymous>()
+	at Test()
+// Array, delete
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 'true/undefined'
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Array, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Array, call
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Array and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Array, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0', '00': 10
+1, '1.0': 20
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+0, 1, '0', '00', '1.0': 65
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0', '00': 'true/10'
+1, '1.0': 'true/20'
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0', '00', '1.0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, 1, '0', '00', '1.0': [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<int> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Vector.<int>, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0', '00', '1.0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0', '00': 'x'
+1, '1.0': 'y'
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+0, 1, '0', '00', '1.0': '65'
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on __AS3__.vec.Vector.<String>.
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0', '00': 'true/x'
+1, '1.0': 'true/y'
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0', '00', '1.0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, 1, '0', '00', '1.0': [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+100: [class RangeError]
+  RangeError: Error #1125: The index 100 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class RangeError]
+  RangeError: Error #1125: The index 4294967295 is out of range 2.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on __AS3__.vec.Vector.<String> and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// fixed Vector.<String>, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0', '00', '1.0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': 97
+1: 98
+100: undefined
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+0, 1, 100, '0': 65
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 4294967295 on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 00 on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.0 on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': 'false/97'
+1: 'false/98'
+100: 'false/undefined'
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, 1, 100, '0': [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.ByteArray and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// ByteArray, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+0, 1, '0': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Dictionary, get
+'a', QName a: 1
+'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', true, 1, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array: undefined
+null: 3
+undefined: 4
+0, '0': 2
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dictionary, set
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a: 65
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test()
+// Dictionary, delete
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array: 'true/undefined'
+QName a: 'true/1'
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dictionary, in
+'a', null, undefined, 0, '0': true
+'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', true, 1, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+// Dictionary, call
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on flash.utils.Dictionary and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Dictionary, has
+'a', null, undefined, 0, '0', Object, Object with null toString, Array, QName a: true
+'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', true, 1, 100, -1, 1.5, NaN, 4294967295, '00', '1.0', '-1', '4294967295', QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// String, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// String, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on String.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on String.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on String.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on String.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on String.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on String.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on String.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on String.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on String.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on String.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on String.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on String.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on String.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on String.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1 on String.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 100 on String.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on String.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on String.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on String.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 4294967295 on String.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 00 on String.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.0 on String.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on String.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on String.
+	at Function/<anonymous>()
+	at Test()
+// String, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property a on String.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on String.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property method on String.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constant on String.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property getter on String.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property setter on String.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on String.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property * on String.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property @a on String.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property ns::a on String.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property null on String.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property undefined on String.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property true on String.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on String.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1 on String.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 100 on String.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property -1 on String.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.5 on String.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property NaN on String.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 4294967295 on String.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 00 on String.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.0 on String.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::a on String.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::* on String.
+	at Function/<anonymous>()
+	at Test()
+// String, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// String, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on String and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// String, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// int, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// int, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on Number.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Number.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on Number.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on Number.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on Number.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on Number.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Number.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on Number.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on Number.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Number.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Number.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on Number.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on Number.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Number.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1 on Number.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 100 on Number.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on Number.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on Number.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on Number.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 4294967295 on Number.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 00 on Number.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.0 on Number.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Number.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Number.
+	at Function/<anonymous>()
+	at Test()
+// int, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property a on Number.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Number.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property method on Number.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constant on Number.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property getter on Number.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property setter on Number.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on Number.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property * on Number.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property @a on Number.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property ns::a on Number.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property null on Number.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property undefined on Number.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property true on Number.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on Number.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1 on Number.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 100 on Number.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property -1 on Number.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.5 on Number.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property NaN on Number.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 4294967295 on Number.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 00 on Number.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.0 on Number.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::a on Number.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::* on Number.
+	at Function/<anonymous>()
+	at Test()
+// int, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// int, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Number and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// int, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Boolean, get
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Boolean, set
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property missing on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property method on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property constant on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property getter on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property setter on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property  on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property * on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property @a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property null on Boolean.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property undefined on Boolean.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property true on Boolean.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 0 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 100 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property -1 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.5 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property NaN on Boolean.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 4294967295 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 00 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property 1.0 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Boolean.
+	at Function/<anonymous>()
+	at Test()
+// Boolean, delete
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property missing on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property method on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property constant on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property getter on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property setter on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property  on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property * on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property @a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property ns::a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property null on Boolean.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property undefined on Boolean.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property true on Boolean.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 0 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 100 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property -1 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.5 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property NaN on Boolean.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 4294967295 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 00 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property 1.0 on Boolean.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::a on Boolean.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1120: Cannot delete property *::* on Boolean.
+	at Function/<anonymous>()
+	at Test()
+// Boolean, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Boolean, call
+'a', Object, Array, QName a: [class ReferenceError]
+  ReferenceError: Error #1069: Property a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'missing': [class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'method': [class ReferenceError]
+  ReferenceError: Error #1069: Property method not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1069: Property constant not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'getter': [class ReferenceError]
+  ReferenceError: Error #1069: Property getter not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'setter': [class ReferenceError]
+  ReferenceError: Error #1069: Property setter not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'': [class ReferenceError]
+  ReferenceError: Error #1069: Property  not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'*': [class ReferenceError]
+  ReferenceError: Error #1069: Property * not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'@a': [class ReferenceError]
+  ReferenceError: Error #1069: Property @a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+undefined: [class ReferenceError]
+  ReferenceError: Error #1069: Property undefined not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+true: [class ReferenceError]
+  ReferenceError: Error #1069: Property true not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+100: [class ReferenceError]
+  ReferenceError: Error #1069: Property 100 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class ReferenceError]
+  ReferenceError: Error #1069: Property -1 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+1.5: [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.5 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+NaN: [class ReferenceError]
+  ReferenceError: Error #1069: Property NaN not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class ReferenceError]
+  ReferenceError: Error #1069: Property 4294967295 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'00': [class ReferenceError]
+  ReferenceError: Error #1069: Property 00 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class ReferenceError]
+  ReferenceError: Error #1069: Property 1.0 not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Boolean and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Boolean, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Function, get
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: undefined
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Function, set
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 65
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Function.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Function.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Function.
+	at Function/<anonymous>()
+	at Test()
+// Function, delete
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 'true/undefined'
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Function, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Function, call
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Function and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Function, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// Class, get
+'a', 'missing', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: undefined
+'method': function
+'constant': 1
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Class, set
+'a', 'missing', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 65
+'method': [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Sealed$.
+	at Function/<anonymous>()
+	at Test()
+'constant': [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Sealed$.
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property ns::a on Test.as$1.Sealed$.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::a on Test.as$1.Sealed$.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1056: Cannot create property *::* on Test.as$1.Sealed$.
+	at Function/<anonymous>()
+	at Test()
+// Class, delete
+'a', 'missing', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: 'true/undefined'
+'method': 'false/function Function() {}'
+'constant': 'false/1'
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Class, in
+'a', 'missing', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+'method', 'constant': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+// Class, call
+'a', 'missing', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test()
+'method': 5
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName ns::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property ns::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::a not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+QName *: [class ReferenceError]
+  ReferenceError: Error #1069: Property *::* not found on Test.as$1.Sealed$ and there is no default value.
+	at Function/<anonymous>()
+	at Test()
+// Class, has
+'a', 'missing', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Array, QName a, QName ns::a, QName *::a, QName *: false
+'method', 'constant': true
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()
+	at Function/<anonymous>()
+	at Test()
+// null, get
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// null, set
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// null, delete
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// null, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a, QName ns::a, QName *::a, QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at Function/<anonymous>()
+	at Test()
+// null, call
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// null, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a, QName ns::a, QName *::a, QName *: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference. (accessing field: hasOwnProperty)
+	at Function/<anonymous>()
+	at Test()
+// undefined, get
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// undefined, set
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// undefined, delete
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// undefined, in
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a, QName ns::a, QName *::a, QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties.
+	at Function/<anonymous>()
+	at Test()
+// undefined, call
+'a', Object, Array, QName a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: a)
+	at Function/<anonymous>()
+	at Test()
+'missing': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: missing)
+	at Function/<anonymous>()
+	at Test()
+'method': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: method)
+	at Function/<anonymous>()
+	at Test()
+'constant': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: constant)
+	at Function/<anonymous>()
+	at Test()
+'getter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: getter)
+	at Function/<anonymous>()
+	at Test()
+'setter': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: setter)
+	at Function/<anonymous>()
+	at Test()
+'': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: )
+	at Function/<anonymous>()
+	at Test()
+'*': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *)
+	at Function/<anonymous>()
+	at Test()
+'@a': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: @a)
+	at Function/<anonymous>()
+	at Test()
+'ns::a', QName ns::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: ns::a)
+	at Function/<anonymous>()
+	at Test()
+null, Object with null toString: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: null)
+	at Function/<anonymous>()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: undefined)
+	at Function/<anonymous>()
+	at Test()
+true: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: true)
+	at Function/<anonymous>()
+	at Test()
+0, '0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 0)
+	at Function/<anonymous>()
+	at Test()
+1: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1)
+	at Function/<anonymous>()
+	at Test()
+100: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 100)
+	at Function/<anonymous>()
+	at Test()
+-1, '-1': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: -1)
+	at Function/<anonymous>()
+	at Test()
+1.5: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.5)
+	at Function/<anonymous>()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: NaN)
+	at Function/<anonymous>()
+	at Test()
+4294967295, '4294967295': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 4294967295)
+	at Function/<anonymous>()
+	at Test()
+'00': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 00)
+	at Function/<anonymous>()
+	at Test()
+'1.0': [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: 1.0)
+	at Function/<anonymous>()
+	at Test()
+Object with failing toString: [class TypeError]
+  TypeError: Error #1050: Cannot convert Object to primitive.
+	at Function/<anonymous>()
+	at Test()
+QName *::a: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::a)
+	at Function/<anonymous>()
+	at Test()
+QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: *::*)
+	at Function/<anonymous>()
+	at Test()
+// undefined, has
+'a', 'missing', 'method', 'constant', 'getter', 'setter', '', '*', '@a', 'ns::a', null, undefined, true, 0, 1, 100, -1, 1.5, NaN, 4294967295, '0', '00', '1.0', '-1', '4294967295', Object, Object with null toString, Object with failing toString, Array, QName a, QName ns::a, QName *::a, QName *: [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties. (accessing field: hasOwnProperty)
+	at Function/<anonymous>()
+	at Test()
