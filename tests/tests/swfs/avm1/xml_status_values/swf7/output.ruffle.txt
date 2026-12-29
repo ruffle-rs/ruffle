@@ -1,0 +1,137 @@
+[<![CDATA[]: -6, []
+[<a><![CDATA[text]: -6, [<a />](a)
+[<a><![CDATA[text]]: -6, [<a />](a)
+[<a><![CDATA[text]]]: -6, [<a />](a)
+[<a><![CDATA[text]]></a>]: 0, [<a>text</a>](a(3))
+[<a><![CDATA[a]]><![CDATA[b]: -6, [<a>a</a>](a(3))
+[<![CDATA[text]]>]: 0, [text](3)
+[<a><![cdata[text]]></a>]: -6, [<a />](a)
+[<a><![CDATA [text]]></a>]: -6, [<a />](a)
+[<?xml]: -6, []
+[<?xml ]: -6, []
+[<?xml?]: -6, []
+[<?xml?>]: 0, []
+[<?xml version='1.0']: -6, []
+[<?xml version='1.0'?]: -6, []
+[<?xml version='1.0'?>]: 0, []
+[<?xml version='1.0'><a/>]: -6, []
+[<?xml version='1.0'?><a/>]: 0, [<a />](a)
+[<a/><?xml version='1.0'?>]: 0, [<a />](a)
+[<?xml encoding='a'?>]: 0, []
+[<?xml version='1.0'?><?xml version='1.1'?>]: 0, []
+[<?XML version='1.0'?>]: 0, []
+[ <?xml version='1.0'?>]: 0, [ ](3)
+[<?]: -6, []
+[<??>]: 0, []
+[<?>]: -6, []
+[<?a]: -6, []
+[<?a?>]: 0, []
+[<?a b?>]: 0, []
+[<a><?b c?></a>]: 0, [<a />](a)
+[<a><?b c</a>]: -6, [<a />](a)
+[<!DOCTYPE]: -6, []
+[<!DOCTYPE a]: -6, []
+[<!DOCTYPE a>]: 0, []
+[<!DOCTYPE a []: -6, []
+[<!DOCTYPE a [<!ELEMENT a ANY>]: -6, []
+[<!DOCTYPE a [<!ELEMENT a ANY>]>]: 0, []
+[<!doctype a>]: 0, []
+[<!DOCTYPE>]: -7, []
+[<a><!DOCTYPE b></a>]: 0, [<a />](a)
+[<!DOCTYPE a><!DOCTYPE b>]: 0, []
+[<!--]: -6, []
+[<!-- a]: -6, []
+[<!-- a -]: -6, []
+[<!-- a --]: -6, []
+[<!-- a -->]: 0, []
+[<a><!-- b]: -6, [<a />](a)
+[<!-->]: -6, []
+[<!--->]: -6, []
+[<!---->]: 0, []
+[<!-- a -- b -->]: 0, []
+[<!]: -6, []
+[<!>]: -6, []
+[<!a]: -6, []
+[<!a>]: -6, []
+[<![]: -6, []
+[<![a]>]: -6, []
+[<!-a-->]: -6, []
+[<]: -6, []
+[< ]: -6, []
+[<>]: -9, [< />]()
+[</>]: -10, []
+[</]: -6, []
+[</a]: -6, []
+[<a]: -6, []
+[<a ]: -6, []
+[<a/]: -6, []
+[<a/>]: 0, [<a />](a)
+[<a />]: 0, [<a />](a)
+[<a / >]: 0, []
+[<a//>]: 0, [<a/ />](a/)
+[< a/>]: 0, []
+[<a></a]: -6, [<a />](a)
+[<a></a >]: 0, [<a />](a)
+[<a></ a>]: -10, [<a />](a)
+[<a<b/>]: 0, [<a<b />](a<b)
+[<a><]: -6, [<a />](a)
+[<a>b<]: -6, [<a>b</a>](a(3))
+[<a>></a>]: 0, [<a>&gt;</a>](a(3))
+[<1/>]: 0, [<1 />](1)
+[<a:b/>]: 0, [<a:b />](a:b)
+[<:/>]: 0, [<: />](:)
+[a>b]: 0, [a&gt;b](3)
+[<a></a b>]: -10, [<a />](a)
+[<a b]: -6, []
+[<a b/>]: 0, []
+[<a b=]: -6, []
+[<a b=/>]: 0, []
+[<a b=c/>]: 0, []
+[<a b=']: -6, []
+[<a b='c]: -6, []
+[<a b='c/>]: -6, []
+[<a b='c']: -6, []
+[<a b='c'/>]: 0, [<a b="c" />](a)
+[<a b="c'/>]: -6, []
+[<a b='c'd='e'/>]: 0, [<a b="c" d="e" />](a)
+[<a b='c' b='d'/>]: 0, []
+[<a b='c' B='d'/>]: 0, [<a b="c" B="d" />](a)
+[<a b='<'/>]: 0, [<a b="&lt;" />](a)
+[<a b='>'/>]: 0, [<a b="&gt;" />](a)
+[<a ='b'/>]: 0, []
+[<a 'b'/>]: 0, []
+[<a b = 'c'/>]: 0, [<a b="c" />](a)
+[<a b=''/>]: 0, [<a b="" />](a)
+[<a b='c'/ >]: 0, []
+[<a b c='d'/>]: 0, []
+[<a b='c"/>]: -6, []
+[<a b='c'></a b='c'>]: -10, [<a b="c" />](a)
+[<a>&</a>]: 0, [<a>&amp;</a>](a(3))
+[<a>&;</a>]: 0, [<a>&amp;;</a>](a(3))
+[<a>&amp</a>]: 0, [<a>&amp;amp</a>](a(3))
+[<a>&foo;</a>]: 0, [<a>&amp;foo;</a>](a(3))
+[<a b='&'/>]: 0, [<a b="&amp;" />](a)
+[<a b='&foo;'/>]: 0, [<a b="&amp;foo;" />](a)
+[<a b='&amp'/>]: 0, [<a b="&amp;amp" />](a)
+[<a>&#;</a>]: 0, [<a>&amp;#;</a>](a(3))
+[]: 0, []
+[ ]: 0, [ ](3)
+[text]: 0, [text](3)
+[text<a/>]: 0, [text<a />](3, a)
+[<a/>text]: 0, [<a />text](a, 3)
+[\n<a>\n</a>\n]: 0, [\n<a>\n</a>\n](3, a(3), 3)
+// status property
+number 0
+own: false, prototype: true
+after malformed: -9
+after well-formed: 0
+after no argument: -9
+after undefined: 0 undefined
+after null: 0 null
+after number: 0 5
+after setting to 5: 0
+after setting to "7.9": number 0
+after setting to undefined: number 0
+after malformed: number -9
+deleted: false, -9
+after malformed: -10
