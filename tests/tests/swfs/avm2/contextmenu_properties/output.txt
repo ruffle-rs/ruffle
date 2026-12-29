@@ -1,0 +1,144 @@
+isSupported: true
+// new menu
+customItems: 0
+builtInItems: forwardAndBack=true loop=true play=true print=true quality=true rewind=true save=true zoom=true
+clipboardItems: clear=false copy=false cut=false paste=false selectAll=true
+clipboardMenu: false
+same customItems: true
+same builtInItems: true
+same clipboardItems: true
+// hideBuiltInItems
+customItems: 0
+builtInItems: forwardAndBack=false loop=false play=false print=false quality=false rewind=false save=false zoom=false
+clipboardItems: clear=false copy=false cut=false paste=false selectAll=true
+clipboardMenu: false
+same builtInItems: true
+// setters
+customItems: 2
+item: first, false, true, true
+item: second, true, false, false
+builtInItems: forwardAndBack=true loop=true play=true print=true quality=true rewind=true save=true zoom=false
+clipboardItems: clear=false copy=true cut=false paste=false selectAll=true
+clipboardMenu: true
+// clone
+customItems: 2
+item: first, false, true, true
+item: second, true, false, false
+builtInItems: forwardAndBack=true loop=true play=true print=true quality=true rewind=true save=true zoom=false
+clipboardItems: clear=false copy=true cut=false paste=false selectAll=true
+clipboardMenu: true
+same customItems: false
+same first item: false
+same builtInItems: false
+same clipboardItems: false
+clone: no error
+// null values
+customItems: no error
+builtInItems: no error
+clipboardItems: no error
+customItems: null
+builtInItems: null
+clipboardItems: null
+clipboardMenu: true
+hideBuiltInItems: no error
+customItems: null
+builtInItems: null
+clipboardItems: null
+clipboardMenu: true
+clone: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at flash.ui::ContextMenu/clone()
+	at Function/<anonymous>()
+	at Test/set()
+	at Test()
+// unusual custom items
+customItems: no error
+same customItems: true
+length: 5
+clone: [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at flash.ui::ContextMenu/clone()
+	at Function/<anonymous>()
+	at Test/set()
+	at Test()
+// ContextMenuItem
+item: caption, false, true, true
+item: , false, true, true
+item: , false, true, true
+item: a%0Ab%09c, true, false, false
+item: 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789, false, true, true
+item: Copy, false, true, true
+item: Settings..., false, true, true
+item: Adobe, false, true, true
+item: Play, false, true, true
+item: %20space%20, false, true, true
+item: item, true, false, false
+same item: false
+item: , false, true, true
+item: item, true, false, false
+// ContextMenuBuiltInItems and ContextMenuClipboardItems
+forwardAndBack=true loop=true play=true print=true quality=true rewind=true save=true zoom=true
+forwardAndBack: forwardAndBack=false loop=true play=true print=true quality=true rewind=true save=true zoom=true
+loop: forwardAndBack=false loop=false play=true print=true quality=true rewind=true save=true zoom=true
+play: forwardAndBack=false loop=false play=false print=true quality=true rewind=true save=true zoom=true
+print: forwardAndBack=false loop=false play=false print=false quality=true rewind=true save=true zoom=true
+quality: forwardAndBack=false loop=false play=false print=false quality=false rewind=true save=true zoom=true
+rewind: forwardAndBack=false loop=false play=false print=false quality=false rewind=false save=true zoom=true
+save: forwardAndBack=false loop=false play=false print=false quality=false rewind=false save=false zoom=true
+zoom: forwardAndBack=false loop=false play=false print=false quality=false rewind=false save=false zoom=false
+forwardAndBack=false loop=false play=false print=false quality=false rewind=false save=false zoom=false
+clone: no error
+clear=false copy=false cut=false paste=false selectAll=true
+clear: clear=true copy=false cut=false paste=false selectAll=true
+copy: clear=true copy=true cut=false paste=false selectAll=true
+cut: clear=true copy=true cut=true paste=false selectAll=true
+paste: clear=true copy=true cut=true paste=true selectAll=true
+selectAll: clear=true copy=true cut=true paste=true selectAll=false
+clear=true copy=true cut=true paste=true selectAll=false
+clone: no error
+// ContextMenu.link
+null
+get: no error
+set: no error
+true
+compare: no error
+true
+clone: no error
+set null: no error
+null
+get again: no error
+// InteractiveObject.contextMenu
+[object Test]: null
+set: no error
+same menu: true
+set null: no error
+null
+[object Sprite]: null
+set: no error
+same menu: true
+set null: no error
+null
+[object TextField]: null
+set: no error
+same menu: true
+set null: no error
+null
+[object Stage]: null
+set: [class IllegalOperationError]
+  Error: Error #2071: The Stage class does not implement this property or method.
+	at Error$/throwError()
+	at flash.display::Stage/set contextMenu()
+	at Function/<anonymous>()
+	at Test/set()
+	at Test/testObject()
+	at Test()
+same menu: false
+set null: [class IllegalOperationError]
+  Error: Error #2071: The Stage class does not implement this property or method.
+	at Error$/throwError()
+	at flash.display::Stage/set contextMenu()
+	at Function/<anonymous>()
+	at Test/set()
+	at Test/testObject()
+	at Test()
+null
