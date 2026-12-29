@@ -73,8 +73,8 @@ pub fn bitmap_allocator<'gc>(
     unreachable!("A Bitmap subclass should have Bitmap in superclass chain");
 }
 
-/// Implements `flash.display.Bitmap`'s `init` method, which is called from the constructor
-pub fn init<'gc>(
+/// Implements `flash.display.Bitmap`'s `ctor` method, which is called from the constructor
+pub fn ctor<'gc>(
     activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
