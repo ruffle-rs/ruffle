@@ -26,8 +26,16 @@ align="T%20X" -> align="T"
 align="%u0154" -> align=""
 align="%u0142" -> align=""
 align="" -> align=""
-align=null -> align="L"
-align=undefined -> align="L"
+align=null -> [class TypeError]
+TypeError: Error #2007: Parameter align must be non-null.
+	at flash.display::Stage/set align()
+	at Test/assign()
+	at Test()
+align=undefined -> [class TypeError]
+TypeError: Error #2007: Parameter align must be non-null.
+	at flash.display::Stage/set align()
+	at Test/assign()
+	at Test()
 // scaleMode
 scaleMode="showAll"
 scaleMode="noScale" -> scaleMode="noScale"
@@ -67,13 +75,13 @@ ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted valu
 	at flash.display::Stage/set scaleMode()
 	at Test/assign()
 	at Test()
-scaleMode=null -> [class ArgumentError]
-ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+scaleMode=null -> [class TypeError]
+TypeError: Error #2007: Parameter scaleMode must be non-null.
 	at flash.display::Stage/set scaleMode()
 	at Test/assign()
 	at Test()
-scaleMode=undefined -> [class ArgumentError]
-ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+scaleMode=undefined -> [class TypeError]
+TypeError: Error #2007: Parameter scaleMode must be non-null.
 	at flash.display::Stage/set scaleMode()
 	at Test/assign()
 	at Test()
@@ -97,13 +105,13 @@ ArgumentError: Error #2008: Parameter displayState must be one of the accepted v
 	at flash.display::Stage/set displayState()
 	at Test/assign()
 	at Test()
-displayState=null -> [class ArgumentError]
-ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+displayState=null -> [class TypeError]
+TypeError: Error #2007: Parameter displayState must be non-null.
 	at flash.display::Stage/set displayState()
 	at Test/assign()
 	at Test()
-displayState=undefined -> [class ArgumentError]
-ArgumentError: Error #2008: Parameter displayState must be one of the accepted values.
+displayState=undefined -> [class TypeError]
+TypeError: Error #2007: Parameter displayState must be non-null.
 	at flash.display::Stage/set displayState()
 	at Test/assign()
 	at Test()
