@@ -14,7 +14,8 @@ use ruffle_core::events::{GamepadButton, KeyCode};
 use ruffle_core::font::{DefaultFont, FontFileData};
 use ruffle_core::ttf_parser;
 use ruffle_core::{
-    Color, Player, PlayerBuilder, PlayerRuntime, StageAlign, StageScaleMode, TickMode, swf,
+    Color, Player, PlayerBuilder, PlayerRuntime, PlayerVersion, StageAlign, StageScaleMode,
+    TickMode, swf,
 };
 use ruffle_render::backend::RenderBackend;
 use ruffle_render::quality::StageQuality;
@@ -706,7 +707,7 @@ impl RuffleInstanceBuilder {
             ))
             .with_letterbox(self.letterbox)
             .with_max_execution_duration(self.max_execution_duration)
-            .with_player_version(self.player_version)
+            .with_player_version(self.player_version.map(PlayerVersion::last_of_major))
             .with_player_runtime(self.player_runtime)
             .with_allow_networking(self.allow_networking)
             .with_compatibility_rules(self.compatibility_rules.clone())

@@ -19,6 +19,7 @@ use crate::vminterface::Instantiator;
 use crate::{avm_error, avm_warn};
 use gc_arena::{Gc, Mutation};
 use indexmap::IndexMap;
+use ruffle_common::fp;
 use ruffle_macros::istr;
 use std::cell::Cell;
 use std::cmp::min;
@@ -2500,7 +2501,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         let id = id as usize;
         if let Some(reg) = self.local_registers.get(id) {
             return reg.get();
-        } else if !self.local_registers.is_empty() && self.context.player_version <= 10 {
+        } else if !self.local_registers.is_empty() && self.context.player_version <= fp!("10") {
             // Old FP versions do not fall back to the global register set.
             return Value::Undefined;
         }
@@ -2532,7 +2533,7 @@ impl<'a, 'gc> Activation<'a, 'gc> {
             true
         } else {
             // Old FP versions do not fall back to the global register set.
-            !self.local_registers.is_empty() && self.context.player_version <= 10
+            !self.local_registers.is_empty() && self.context.player_version <= fp!("10")
         }
     }
 

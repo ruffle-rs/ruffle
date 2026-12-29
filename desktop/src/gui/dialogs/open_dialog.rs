@@ -232,7 +232,10 @@ impl OpenDialog {
         );
         let player_version = OptionalField::new(
             defaults.player.player_version,
-            NumberField::new(1..=NEWEST_PLAYER_VERSION, DEFAULT_PLAYER_VERSION),
+            NumberField::new(
+                1..=NEWEST_PLAYER_VERSION.major,
+                DEFAULT_PLAYER_VERSION.major,
+            ),
         );
         let player_runtime = OptionalField::new(
             defaults.player.player_runtime,

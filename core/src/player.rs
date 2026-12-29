@@ -65,6 +65,7 @@ use fnv::FnvHashSet;
 use gc_arena::lock::GcRefLock;
 use gc_arena::{Collect, DynamicRootSet, Mutation, Rootable};
 use ruffle_common::duration::FloatDuration;
+use ruffle_common::player_version::PlayerVersion;
 use ruffle_macros::istr;
 use ruffle_render::backend::{RenderBackend, ViewportDimensions, null::NullRenderer};
 use ruffle_render::commands::CommandList;
@@ -326,7 +327,7 @@ pub struct Player {
     ///   digits. This allows the user to play those old files.
     /// * Player-specific behavior that was not properly versioned in Flash
     ///   Player can be enabled by setting a particular player version.
-    player_version: u8,
+    player_version: PlayerVersion,
 
     /// The runtime we're emulating (Flash Player or Adobe AIR).
     /// In Adobe AIR mode, additional classes are available
@@ -2644,7 +2645,7 @@ pub struct PlayerBuilder {
     allow_networking: NetworkingAccessMode,
     compatibility_rules: CompatibilityRules,
     gamepad_button_mapping: HashMap<GamepadButton, KeyCode>,
-    player_version: Option<u8>,
+    player_version: Option<PlayerVersion>,
     player_runtime: PlayerRuntime,
     player_mode: PlayerMode,
     platform: EmulatedPlatform,
@@ -2897,7 +2898,7 @@ impl PlayerBuilder {
     }
 
     /// Configures the target player version.
-    pub fn with_player_version(mut self, version: Option<u8>) -> Self {
+    pub fn with_player_version(mut self, version: Option<PlayerVersion>) -> Self {
         self.player_version = version;
         self
     }
@@ -2988,7 +2989,7 @@ impl PlayerBuilder {
 
     fn create_gc_root<'gc>(
         gc_context: &'gc Mutation<'gc>,
-        player_version: u8,
+        player_version: PlayerVersion,
         player_runtime: PlayerRuntime,
         fullscreen: bool,
         external_interface_provider: Option<Box<dyn ExternalInterfaceProvider>>,
@@ -3007,7 +3008,7 @@ impl PlayerBuilder {
             )
         };
 
-        let fake_movie = SwfMovie::new(gc_context, SwfMovieData::empty(player_version, None));
+        let fake_movie = SwfMovie::new(gc_context, SwfMovieData::empty(player_version.major, None));
 
         let data = GcRootData {
             audio_manager: AudioManager::new(),
