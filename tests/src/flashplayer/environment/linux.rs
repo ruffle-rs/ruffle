@@ -10,6 +10,12 @@ use std::process::{Child, Command, Stdio};
 use std::time::SystemTime;
 use temp_dir::TempDir;
 
+/// The time zone Flash Player runs in, regardless of the host's time zone.
+///
+/// It has to match the fixed offset Ruffle uses in tests, which is the one of
+/// Nepal (+05:45, no DST), see `DeterministicLocaleBackend`.
+const TIME_ZONE: &str = "Asia/Kathmandu";
+
 #[derive(Debug)]
 pub struct PlayerEnvironment {
     player: PathBuf,
@@ -37,6 +43,7 @@ impl PlayerEnvironment {
         let mut env = HashMap::from([
             ("HOME", root.path().into()),
             ("LC_ALL", "C".into()),
+            ("TZ", TIME_ZONE.into()),
             // Some VDPAU drivers (e.g. NVIDIA's) kill Flash Player's X
             // connection on displays without DRI3, such as Xvfb. Flash Player
             // works fine without VDPAU, so don't load any driver.
