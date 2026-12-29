@@ -4809,6 +4809,7 @@ dependencies = [
  "quick-xml",
  "ruffle_macros",
  "ruffle_wstr",
+ "serde",
  "swf 0.5.0",
  "thiserror 2.0.21",
  "tracing",

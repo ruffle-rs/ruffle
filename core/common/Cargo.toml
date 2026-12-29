@@ -18,7 +18,11 @@ hashbrown = { workspace = true }
 quick-xml = { workspace = true }
 ruffle_macros = { path = "../macros" }
 ruffle_wstr = { path = "../../wstr" }
+serde = { workspace = true, optional = true }
 swf = { path = "../../swf" }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 url = { workspace = true }
+
+[features]
+serde = ["dep:serde", "serde/derive"]
