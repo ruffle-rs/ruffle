@@ -61,7 +61,7 @@ pub fn main_execute(options: ExecuteOptions) {
             .options
             .player_options
             .version()
-            .unwrap_or(DEFAULT_PLAYER_VERSION.major);
+            .unwrap_or(DEFAULT_PLAYER_VERSION);
 
         let platform = test.options.player_options.platform();
         let Some(definition) = config.get_player(version, platform) else {

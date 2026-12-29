@@ -17,7 +17,7 @@ pub struct PlayerOptions {
     with_audio: bool,
     with_video: bool,
     runtime: PlayerRuntime,
-    version: Option<u8>,
+    version: Option<PlayerVersion>,
     mode: Option<PlayerMode>,
     platform: Option<EmulatedPlatform>,
     allow_networking: Option<NetworkingAccessMode>,
@@ -41,7 +41,7 @@ impl PlayerOptions {
 
         player_builder = player_builder
             .with_player_runtime(self.runtime)
-            .with_player_version(self.version.map(PlayerVersion::last_of_major))
+            .with_player_version(self.version)
             .with_allow_networking(self.allow_networking.unwrap_or(NetworkingAccessMode::All))
             // Assume flashplayerdebugger is used in tests
             .with_player_mode(self.mode.unwrap_or(PlayerMode::Debug))
@@ -117,7 +117,7 @@ impl PlayerOptions {
         }
     }
 
-    pub fn version(&self) -> Option<u8> {
+    pub fn version(&self) -> Option<PlayerVersion> {
         self.version
     }
 
