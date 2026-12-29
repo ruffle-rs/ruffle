@@ -2105,9 +2105,19 @@ getChildByName("missing") -> null
   children: a b c a  5
 getChildByName(5) -> [5]
   children: a b c a  5
-getChildByName(null) -> null
+getChildByName(null) -> [class TypeError]
+TypeError: Error #2007: Parameter name must be non-null.
+	at flash.display::DisplayObjectContainer/getChildByName()
+	at Test$/call()
+	at Test/testNames()
+	at Test()
   children: a b c a  5
-getChildByName(undefined) -> null
+getChildByName(undefined) -> [class TypeError]
+TypeError: Error #2007: Parameter name must be non-null.
+	at flash.display::DisplayObjectContainer/getChildByName()
+	at Test$/call()
+	at Test/testNames()
+	at Test()
   children: a b c a  5
 index of a: 0
 // Done

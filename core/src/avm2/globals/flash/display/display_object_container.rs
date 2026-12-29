@@ -160,7 +160,7 @@ pub fn get_child_by_name<'gc>(
         .as_display_object()
         .and_then(|this| this.as_container())
     {
-        let name = args.get_string(activation, 0);
+        let name = args.get_string_non_null(activation, 0, "name")?;
         if let Some(child) = dobj.child_by_name(&name, true) {
             return Ok(child.object2_or_null());
         } else {
