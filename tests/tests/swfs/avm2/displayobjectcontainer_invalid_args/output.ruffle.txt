@@ -247,13 +247,28 @@ removeChildren(3) -> undefined
   children: 
 removeChildren(4) -> undefined
   children: 
-removeChildren(-1) -> undefined
+removeChildren(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: 
 removeChildren(2147483647) -> undefined
   children: 
-removeChildren(-2147483648) -> undefined
+removeChildren(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: 
-removeChildren(4294967295) -> undefined
+removeChildren(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: 
 removeChildren(4294967297) -> undefined
   children: 
@@ -497,13 +512,28 @@ removeChildren(3) -> undefined
   children: a b c
 removeChildren(4) -> undefined
   children: a b c
-removeChildren(-1) -> undefined
+removeChildren(-1) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: a b c
 removeChildren(2147483647) -> undefined
   children: a b c
-removeChildren(-2147483648) -> undefined
+removeChildren(-2147483648) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: a b c
-removeChildren(4294967295) -> undefined
+removeChildren(4294967295) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndices()
+	at Test()
   children: a b c
 removeChildren(4294967297) -> undefined
   children: a
@@ -990,7 +1020,12 @@ RangeError: Error #2006: The supplied index is out of bounds.
 	at Test/testIndexPairs()
 	at Test()
   children: a b c
-removeChildren(-1, 2147483647) -> undefined
+removeChildren(-1, 2147483647) -> [class RangeError]
+RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.display::DisplayObjectContainer/removeChildren()
+	at Test$/call()
+	at Test/testIndexPairs()
+	at Test()
   children: a b c
 removeChildren(0, -1) -> [class RangeError]
 RangeError: Error #2006: The supplied index is out of bounds.
