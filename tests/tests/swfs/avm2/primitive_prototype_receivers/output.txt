@@ -1,0 +1,1788 @@
+// int.prototype.toString()
+function
+int: string 5
+negative int: string -5
+uint: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: string 0
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// int.prototype.toString(16)
+function
+int: string 5
+negative int: string -5
+uint: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: string 0
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// int.prototype.valueOf()
+function
+int: number 5
+negative int: number -5
+uint: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: number 0
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method int.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// int.prototype.toFixed(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4294967295.00
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.50
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00
+Class: string NaN
+Number.prototype: string 0.00
+int.prototype: string 0.00
+String.prototype: string 0.00
+Boolean.prototype: string 0.00
+// int.prototype.toExponential(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 1.25e+1
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00e-16
+Class: string NaN
+Number.prototype: string 0.00e-16
+int.prototype: string 0.00e-16
+String.prototype: string 0.00e-16
+Boolean.prototype: string 0.00e-16
+// int.prototype.toPrecision(3)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.5
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.000
+Class: string NaN
+Number.prototype: string 0.000
+int.prototype: string 0.000
+String.prototype: string 0.000
+Boolean.prototype: string 0.000
+// uint.prototype.toString()
+function
+int: string 5
+negative int: string -5
+uint: string 4294967295
+Number: string 2.5
+NaN: string NaN
+Infinity: string Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// uint.prototype.toString(16)
+function
+int: string 5
+negative int: string -5
+uint: string ffffffff
+Number: string 2
+NaN: string NaN
+Infinity: string Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// uint.prototype.valueOf()
+function
+int: number 5
+negative int: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+uint: number 4294967295
+Number: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method uint.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// uint.prototype.toFixed(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4294967295.00
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.50
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00
+Class: string NaN
+Number.prototype: string 0.00
+int.prototype: string 0.00
+String.prototype: string 0.00
+Boolean.prototype: string 0.00
+// uint.prototype.toExponential(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 1.25e+1
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00e-16
+Class: string NaN
+Number.prototype: string 0.00e-16
+int.prototype: string 0.00e-16
+String.prototype: string 0.00e-16
+Boolean.prototype: string 0.00e-16
+// uint.prototype.toPrecision(3)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.5
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.000
+Class: string NaN
+Number.prototype: string 0.000
+int.prototype: string 0.000
+String.prototype: string 0.000
+Boolean.prototype: string 0.000
+// Number.prototype.toString()
+function
+int: string 5
+negative int: string -5
+uint: string 4294967295
+Number: string 2.5
+NaN: string NaN
+Infinity: string Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: string 0
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// Number.prototype.toString(16)
+function
+int: string 5
+negative int: string -5
+uint: string ffffffff
+Number: string 2
+NaN: string NaN
+Infinity: string Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: string 0
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// Number.prototype.toLocaleString()
+function
+int: string 5
+negative int: string -5
+uint: string 4294967295
+Number: string 2.5
+NaN: string NaN
+Infinity: string Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: string 0
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// Number.prototype.valueOf()
+function
+int: number 5
+negative int: number -5
+uint: number 4294967295
+Number: number 2.5
+NaN: number NaN
+Infinity: number Infinity
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: number 0
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method Number.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// Number.prototype.toFixed(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4294967295.00
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.50
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00
+Class: string NaN
+Number.prototype: string 0.00
+int.prototype: string 0.00
+String.prototype: string 0.00
+Boolean.prototype: string 0.00
+// Number.prototype.toExponential(2)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 1.25e+1
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.00e-16
+Class: string NaN
+Number.prototype: string 0.00e-16
+int.prototype: string 0.00e-16
+String.prototype: string 0.00e-16
+Boolean.prototype: string 0.00e-16
+// Number.prototype.toPrecision(3)
+function
+int: string 5.00
+negative int: string -5.00
+uint: string 4.29e+9
+Number: string 2.50
+NaN: string NaN
+Infinity: string Infinity
+Boolean: string 1.00
+String: string 12.5
+null: string NaN
+undefined: string NaN
+Object: string NaN
+Object with valueOf: string 7.00
+Array: string 3.00
+Date: string 0.000
+Class: string NaN
+Number.prototype: string 0.000
+int.prototype: string 0.000
+String.prototype: string 0.000
+Boolean.prototype: string 0.000
+// Boolean.prototype.toString()
+function
+int: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+negative int: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+uint: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: string true
+String: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: string false
+// Boolean.prototype.valueOf()
+function
+int: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+negative int: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+uint: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: boolean true
+String: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+null: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: [class TypeError]
+  TypeError: Error #1004: Method Boolean.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean.prototype: boolean false
+// String.prototype.toString()
+function
+int: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+negative int: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+uint: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: string 12.5
+null: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: string 
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.toString was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// String.prototype.valueOf()
+function
+int: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+negative int: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+uint: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+NaN: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Infinity: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Boolean: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String: string 12.5
+null: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+undefined: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Object with valueOf: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Array: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Date: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Class: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+Number.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+int.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+String.prototype: string 
+Boolean.prototype: [class TypeError]
+  TypeError: Error #1004: Method String.prototype.valueOf was invoked on an incompatible object.
+	at Error$/throwError()
+	at Function/<anonymous>()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/test()
+	at Test()
+// Object.prototype.toString()
+function
+int: string [object Number]
+negative int: string [object Number]
+uint: string [object Number]
+Number: string [object Number]
+NaN: string [object Number]
+Infinity: string [object Number]
+Boolean: string [object Boolean]
+String: string [object String]
+null: string [object global]
+undefined: string [object global]
+Object: string [object Object]
+Object with valueOf: string [object Object]
+Array: string [object Array]
+Date: string [object Date]
+Class: string [class int]
+Number.prototype: string [object Object]
+int.prototype: string [object Object]
+String.prototype: string [object Object]
+Boolean.prototype: string [object Object]
+// Object.prototype.toLocaleString()
+function
+int: string [object Number]
+negative int: string [object Number]
+uint: string [object Number]
+Number: string [object Number]
+NaN: string [object Number]
+Infinity: string [object Number]
+Boolean: string [object Boolean]
+String: string [object String]
+null: string [object global]
+undefined: string [object global]
+Object: string [object Object]
+Object with valueOf: string [object Object]
+Array: string [object Array]
+Date: string [object Date]
+Class: string [class int]
+Number.prototype: string [object Object]
+int.prototype: string [object Object]
+String.prototype: string [object Object]
+Boolean.prototype: string [object Object]
+// Object.prototype.valueOf()
+function
+int: number 5
+negative int: number -5
+uint: number 4294967295
+Number: number 2.5
+NaN: number NaN
+Infinity: number Infinity
+Boolean: boolean true
+String: string 12.5
+null: object [object global]
+undefined: object [object global]
+Object: object [object Object]
+Object with valueOf: object [object Object]
+Array: object 3
+Date: Date 0
+Class: object [class int]
+Number.prototype: object 0
+int.prototype: object 0
+String.prototype: object 
+Boolean.prototype: object false
