@@ -451,37 +451,142 @@ GraphicsGradientFill.type = "linear" through the setter
 GraphicsGradientFill.type = "radial" through the setter
   type="radial"
 GraphicsGradientFill.type = "LINEAR" through the setter
-  type="LINEAR"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "Linear" through the setter
-  type="Linear"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = " linear" through the setter
-  type=" linear"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "" through the setter
-  type=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "invalid" through the setter
-  type="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = null through the setter
-  type=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = undefined through the setter
-  type=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set type()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "linear" through the constructor
   type="linear"
 GraphicsGradientFill.type = "radial" through the constructor
   type="radial"
 GraphicsGradientFill.type = "LINEAR" through the constructor
-  type="LINEAR"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "Linear" through the constructor
-  type="Linear"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = " linear" through the constructor
-  type=" linear"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "" through the constructor
-  type=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = "invalid" through the constructor
-  type="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = null through the constructor
-  type=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.type = undefined through the constructor
-  type=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter type must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "pad" through the setter
   spreadMethod="pad"
 GraphicsGradientFill.spreadMethod = "reflect" through the setter
@@ -489,19 +594,68 @@ GraphicsGradientFill.spreadMethod = "reflect" through the setter
 GraphicsGradientFill.spreadMethod = "repeat" through the setter
   spreadMethod="repeat"
 GraphicsGradientFill.spreadMethod = "PAD" through the setter
-  spreadMethod="PAD"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "Pad" through the setter
-  spreadMethod="Pad"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = " pad" through the setter
-  spreadMethod=" pad"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "" through the setter
-  spreadMethod=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "invalid" through the setter
-  spreadMethod="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = null through the setter
-  spreadMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = undefined through the setter
-  spreadMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set spreadMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "pad" through the constructor
   spreadMethod="pad"
 GraphicsGradientFill.spreadMethod = "reflect" through the constructor
@@ -509,55 +663,216 @@ GraphicsGradientFill.spreadMethod = "reflect" through the constructor
 GraphicsGradientFill.spreadMethod = "repeat" through the constructor
   spreadMethod="repeat"
 GraphicsGradientFill.spreadMethod = "PAD" through the constructor
-  spreadMethod="PAD"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "Pad" through the constructor
-  spreadMethod="Pad"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = " pad" through the constructor
-  spreadMethod=" pad"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "" through the constructor
-  spreadMethod=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = "invalid" through the constructor
-  spreadMethod="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = null through the constructor
-  spreadMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.spreadMethod = undefined through the constructor
-  spreadMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter spreadMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "rgb" through the setter
   interpolationMethod="rgb"
 GraphicsGradientFill.interpolationMethod = "linearRGB" through the setter
   interpolationMethod="linearRGB"
 GraphicsGradientFill.interpolationMethod = "RGB" through the setter
-  interpolationMethod="RGB"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "Rgb" through the setter
-  interpolationMethod="Rgb"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = " rgb" through the setter
-  interpolationMethod=" rgb"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "" through the setter
-  interpolationMethod=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "invalid" through the setter
-  interpolationMethod="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = null through the setter
-  interpolationMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = undefined through the setter
-  interpolationMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill/set interpolationMethod()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "rgb" through the constructor
   interpolationMethod="rgb"
 GraphicsGradientFill.interpolationMethod = "linearRGB" through the constructor
   interpolationMethod="linearRGB"
 GraphicsGradientFill.interpolationMethod = "RGB" through the constructor
-  interpolationMethod="RGB"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "Rgb" through the constructor
-  interpolationMethod="Rgb"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = " rgb" through the constructor
-  interpolationMethod=" rgb"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "" through the constructor
-  interpolationMethod=""
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = "invalid" through the constructor
-  interpolationMethod="invalid"
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = null through the constructor
-  interpolationMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsGradientFill.interpolationMethod = undefined through the constructor
-  interpolationMethod=null
+  [class ArgumentError]
+  ArgumentError: Error #2008: Parameter interpolationMethod must be one of the accepted values.
+	at Error$/throwError()
+	at flash.display::GraphicsGradientFill()
+	at Test$/construct()
+	at Function/<anonymous>()
+	at Test$/run()
+	at Test$/setEnum()
+	at Test()
 GraphicsPath.winding = "evenOdd" through the setter
   winding="evenOdd"
 GraphicsPath.winding = "nonZero" through the setter
