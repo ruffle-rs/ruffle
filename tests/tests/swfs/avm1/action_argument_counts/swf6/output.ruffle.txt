@@ -1,0 +1,418 @@
+// InitArray, 0
+
+c
+// InitArray, 1
+c
+b
+// InitArray, 2
+c,b
+a
+// InitArray, 2.9
+c,b
+a
+// InitArray, -1
+undefined
+c
+// InitArray, -0.5
+undefined
+c
+// InitArray, '2'
+c,b
+a
+// InitArray, 'abc'
+
+c
+// InitArray, '0x2'
+c,b
+a
+// InitArray, ''
+
+c
+// InitArray, true
+c
+b
+// InitArray, false
+
+c
+// InitArray, null
+
+c
+// InitArray, undefined
+
+c
+// InitArray, NaN
+
+c
+// InitArray, Infinity
+undefined
+c
+// InitArray, 2147483648
+undefined
+c
+// InitArray, 4294967297
+undefined
+c
+// InitArray, -4294967295
+undefined
+c
+// InitObject, 0
+{}
+e
+// InitObject, 1
+{d: e}
+c
+// InitObject, 2
+{b: c, d: e}
+a
+// InitObject, 2.9
+{b: c, d: e}
+a
+// InitObject, -1
+undefined
+e
+// InitObject, -0.5
+undefined
+e
+// InitObject, '2'
+{b: c, d: e}
+a
+// InitObject, 'abc'
+{}
+e
+// InitObject, '0x2'
+{b: c, d: e}
+a
+// InitObject, ''
+{}
+e
+// InitObject, true
+{d: e}
+c
+// InitObject, false
+{}
+e
+// InitObject, null
+{}
+e
+// InitObject, undefined
+{}
+e
+// InitObject, NaN
+{}
+e
+// InitObject, Infinity
+undefined
+e
+// InitObject, 2147483648
+undefined
+e
+// InitObject, 4294967297
+undefined
+e
+// InitObject, -4294967295
+undefined
+e
+// CallFunction, 0
+f: 0, 
+result
+c
+// CallFunction, 1
+f: 1, c
+result
+b
+// CallFunction, 2
+f: 2, c,b
+result
+a
+// CallFunction, 2.9
+f: 2, c,b
+result
+a
+// CallFunction, -1
+f: 3, c,b,a
+result
+undefined
+// CallFunction, -0.5
+f: 0, 
+result
+c
+// CallFunction, '2'
+f: 2, c,b
+result
+a
+// CallFunction, 'abc'
+f: 0, 
+result
+c
+// CallFunction, '0x2'
+f: 2, c,b
+result
+a
+// CallFunction, ''
+f: 0, 
+result
+c
+// CallFunction, true
+f: 1, c
+result
+b
+// CallFunction, false
+f: 0, 
+result
+c
+// CallFunction, null
+f: 0, 
+result
+c
+// CallFunction, undefined
+f: 0, 
+result
+c
+// CallFunction, NaN
+f: 0, 
+result
+c
+// CallFunction, Infinity
+f: 0, 
+result
+c
+// CallFunction, 2147483648
+f: 3, c,b,a
+result
+undefined
+// CallFunction, 4294967297
+f: 1, c
+result
+b
+// CallFunction, -4294967295
+f: 1, c
+result
+b
+// NewObject, 0
+C: 0, 
+[C]
+c
+// NewObject, 1
+C: 1, c
+[C]
+b
+// NewObject, 2
+C: 2, c,b
+[C]
+a
+// NewObject, 2.9
+C: 2, c,b
+[C]
+a
+// NewObject, -1
+C: 3, c,b,a
+[C]
+undefined
+// NewObject, -0.5
+C: 0, 
+[C]
+c
+// NewObject, '2'
+C: 2, c,b
+[C]
+a
+// NewObject, 'abc'
+C: 0, 
+[C]
+c
+// NewObject, '0x2'
+C: 2, c,b
+[C]
+a
+// NewObject, ''
+C: 0, 
+[C]
+c
+// NewObject, true
+C: 1, c
+[C]
+b
+// NewObject, false
+C: 0, 
+[C]
+c
+// NewObject, null
+C: 0, 
+[C]
+c
+// NewObject, undefined
+C: 0, 
+[C]
+c
+// NewObject, NaN
+C: 0, 
+[C]
+c
+// NewObject, Infinity
+C: 0, 
+[C]
+c
+// NewObject, 2147483648
+C: 3, c,b,a
+[C]
+undefined
+// NewObject, 4294967297
+C: 1, c
+[C]
+b
+// NewObject, -4294967295
+C: 1, c
+[C]
+b
+// CallMethod, 0
+f: 0, 
+result
+c
+// CallMethod, 1
+f: 1, c
+result
+b
+// CallMethod, 2
+f: 2, c,b
+result
+a
+// CallMethod, 2.9
+f: 2, c,b
+result
+a
+// CallMethod, -1
+f: 3, c,b,a
+result
+undefined
+// CallMethod, -0.5
+f: 0, 
+result
+c
+// CallMethod, '2'
+f: 2, c,b
+result
+a
+// CallMethod, 'abc'
+f: 0, 
+result
+c
+// CallMethod, '0x2'
+f: 2, c,b
+result
+a
+// CallMethod, ''
+f: 0, 
+result
+c
+// CallMethod, true
+f: 1, c
+result
+b
+// CallMethod, false
+f: 0, 
+result
+c
+// CallMethod, null
+f: 0, 
+result
+c
+// CallMethod, undefined
+f: 0, 
+result
+c
+// CallMethod, NaN
+f: 0, 
+result
+c
+// CallMethod, Infinity
+f: 0, 
+result
+c
+// CallMethod, 2147483648
+f: 3, c,b,a
+result
+undefined
+// CallMethod, 4294967297
+f: 1, c
+result
+b
+// CallMethod, -4294967295
+f: 1, c
+result
+b
+// NewMethod, 0
+C: 0, 
+[C]
+c
+// NewMethod, 1
+C: 1, c
+[C]
+b
+// NewMethod, 2
+C: 2, c,b
+[C]
+a
+// NewMethod, 2.9
+C: 2, c,b
+[C]
+a
+// NewMethod, -1
+C: 3, c,b,a
+[C]
+undefined
+// NewMethod, -0.5
+C: 0, 
+[C]
+c
+// NewMethod, '2'
+C: 2, c,b
+[C]
+a
+// NewMethod, 'abc'
+C: 0, 
+[C]
+c
+// NewMethod, '0x2'
+C: 2, c,b
+[C]
+a
+// NewMethod, ''
+C: 0, 
+[C]
+c
+// NewMethod, true
+C: 1, c
+[C]
+b
+// NewMethod, false
+C: 0, 
+[C]
+c
+// NewMethod, null
+C: 0, 
+[C]
+c
+// NewMethod, undefined
+C: 0, 
+[C]
+c
+// NewMethod, NaN
+C: 0, 
+[C]
+c
+// NewMethod, Infinity
+C: 0, 
+[C]
+c
+// NewMethod, 2147483648
+C: 3, c,b,a
+[C]
+undefined
+// NewMethod, 4294967297
+C: 1, c
+[C]
+b
+// NewMethod, -4294967295
+C: 1, c
+[C]
+b
