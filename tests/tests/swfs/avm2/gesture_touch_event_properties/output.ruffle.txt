@@ -531,23 +531,23 @@ stageY -> 0
 local 0, 0 -> stage 0, 0
 local 0, 3.33 -> stage 0, 0
 local 0, NaN -> stage NaN, NaN
-local 0, -Infinity -> stage 0, NaN
+local 0, -Infinity -> stage 0, 0
 local -1.26, 0 -> stage 0, 0
 local -1.26, 3.33 -> stage 0, 0
 local -1.26, NaN -> stage NaN, NaN
-local -1.26, -Infinity -> stage 0, NaN
+local -1.26, -Infinity -> stage 0, 0
 local NaN, 0 -> stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN
-local Infinity, 0 -> stage NaN, 0
-local Infinity, 3.33 -> stage NaN, 0
+local Infinity, 0 -> stage 0, 0
+local Infinity, 3.33 -> stage 0, 0
 local Infinity, NaN -> stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0
 local 10000000000, 0 -> stage 0, 0
 local 10000000000, 3.33 -> stage 0, 0
 local 10000000000, NaN -> stage NaN, NaN
-local 10000000000, -Infinity -> stage 0, NaN
+local 10000000000, -Infinity -> stage 0, 0
 // GestureEvent, updateAfterEvent
 not dispatched -> undefined
 in the listener -> undefined
@@ -983,23 +983,23 @@ tapStageY -> 0
 local 0, 0 -> stage 0, 0, tap stage 0, 0
 local 0, 3.33 -> stage 0, 0, tap stage 0, 0
 local 0, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local 0, -Infinity -> stage 0, NaN, tap stage 0, NaN
+local 0, -Infinity -> stage 0, 0, tap stage 0, 0
 local -1.26, 0 -> stage 0, 0, tap stage 0, 0
 local -1.26, 3.33 -> stage 0, 0, tap stage 0, 0
 local -1.26, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local -1.26, -Infinity -> stage 0, NaN, tap stage 0, NaN
+local -1.26, -Infinity -> stage 0, 0, tap stage 0, 0
 local NaN, 0 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, 3.33 -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, NaN -> stage NaN, NaN, tap stage NaN, NaN
 local NaN, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
-local Infinity, 0 -> stage NaN, 0, tap stage NaN, 0
-local Infinity, 3.33 -> stage NaN, 0, tap stage NaN, 0
+local Infinity, 0 -> stage 0, 0, tap stage 0, 0
+local Infinity, 3.33 -> stage 0, 0, tap stage 0, 0
 local Infinity, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local Infinity, -Infinity -> stage NaN, NaN, tap stage NaN, NaN
+local Infinity, -Infinity -> stage 0, 0, tap stage 0, 0
 local 10000000000, 0 -> stage 0, 0, tap stage 0, 0
 local 10000000000, 3.33 -> stage 0, 0, tap stage 0, 0
 local 10000000000, NaN -> stage NaN, NaN, tap stage NaN, NaN
-local 10000000000, -Infinity -> stage 0, NaN, tap stage 0, NaN
+local 10000000000, -Infinity -> stage 0, 0, tap stage 0, 0
 // PressAndTapGestureEvent, updateAfterEvent
 not dispatched -> undefined
 in the listener -> undefined
