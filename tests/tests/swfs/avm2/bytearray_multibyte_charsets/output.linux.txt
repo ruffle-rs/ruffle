@@ -1,0 +1,386 @@
+// writing and reading back
+utf-8: [61 42 31 20 c3 a9 e2 82 ac c4 85 d0 96 e3 81 82 ea b0 80 f0 9f 98 80 ef bb bf 61], position 27
+  aB1%20%E9%u20AC%u0105%u0416%u3042%uAC00%uD83D%uDE00%uFEFFa
+UTF-8: [61 42 31 20 c3 a9], position 6
+  aB1%20%E9
+us-ascii: [61 42 31 20 7e 5c], position 6
+  aB1%20%7E%5C
+iso-8859-1: [61 42 31 20 e9 df], position 6
+  aB1%20%E9%DF
+ISO-8859-1: [61 42 31 20 e9 df], position 6
+  aB1%20%E9%DF
+latin1: [61 42 31 20 e9 df], position 6
+  aB1%20%E9%DF
+iso-8859-2: [61 42 31 20 e9 b1], position 6
+  aB1%20%E9%u0105
+iso-8859-5: [61 42 31 20 b6], position 5
+  aB1%20%u0416
+iso-8859-15: [61 42 31 20 e9 a4], position 6
+  aB1%20%E9%u20AC
+windows-1250: [61 42 31 20 e9 b9 80], position 7
+  aB1%20%E9%u0105%u20AC
+windows-1251: [61 42 31 20 c6 88], position 6
+  aB1%20%u0416%u20AC
+windows-1252: [61 42 31 20 e9 80], position 6
+  aB1%20%E9%u20AC
+shift-jis: [61 42 31 20 84 47 82 a0 88 9f b1], position 11
+  aB1%20%u0416%u3042%u4E9C%uFF71
+shift_jis: [61 42 31 20 84 47 82 a0 88 9f b1], position 11
+  aB1%20%u0416%u3042%u4E9C%uFF71
+euc-jp: [61 42 31 20 a7 a8 a4 a2 b0 a1], position 10
+  aB1%20%u0416%u3042%u4E9C
+gb2312: [61 42 31 20 a7 a8 a4 a2 b0 a1], position 10
+  aB1%20%u0416%u3042%u554A
+big5: [61 42 31 20 a4 40], position 6
+  aB1%20%u4E00
+koi8-r: [61 42 31 20 f6], position 5
+  aB1%20%u0416
+koi8-u: [61 42 31 20 f6], position 5
+  aB1%20%u0416
+ibm437: [61 42 31 20 82 e1], position 6
+  aB1%20%E9%DF
+macintosh: [61 42 31 20 8e db], position 6
+  aB1%20%E9%u20AC
+utf-16: [61 00 42 00 31 00 20 00 e9 00 42 30 3d d8 00 de ff fe 61 00], position 20
+  aB1%20%E9%u3042%uD83D%uDE00%uFEFFa
+utf-16le: [61 00 42 00 31 00 20 00 e9 00 42 30 3d d8 00 de ff fe 61 00], position 20
+  aB1%20%E9%u3042%uD83D%uDE00%uFEFFa
+utf-16be: [00 61 00 42 00 31 00 20 00 e9 30 42 d8 3d de 00 fe ff 00 61], position 20
+  aB1%20%E9%u3042%uD83D%uDE00%uFEFFa
+UTF-16: [61 00 42 00 31 00 20 00 e9 00], position 10
+  aB1%20%E9
+unicode: [61 00 42 00 31 00 20 00 e9 00 42 30], position 12
+  aB1%20%E9%u3042
+unicodeFFFE: [00 61 00 42 00 31 00 20 00 e9 30 42], position 12
+  aB1%20%E9%u3042
+// null characters
+utf-8, "": []
+utf-8, "61 0 62": [61]
+utf-8, "0": []
+us-ascii, "": []
+us-ascii, "61 0 62": [61]
+us-ascii, "0": []
+shift-jis, "": []
+shift-jis, "61 0 62": [61]
+shift-jis, "0": []
+utf-16le, "": []
+utf-16le, "61 0 62": [61 00]
+utf-16le, "0": []
+// characters missing from most charsets
+utf-8, "105": [c4 85]
+utf-8, "4e00": [e4 b8 80]
+utf-8, "2192": [e2 86 92]
+utf-8, "fffd": [ef bf bd]
+utf-8, "61 105 62": [61 c4 85 62]
+us-ascii, "105": [c4 85]
+us-ascii, "4e00": [e4 b8 80]
+us-ascii, "2192": [e2 86 92]
+us-ascii, "fffd": [ef bf bd]
+us-ascii, "61 105 62": [61 c4 85 62]
+shift-jis, "105": [c4 85]
+shift-jis, "4e00": [88 ea]
+shift-jis, "2192": [81 a8]
+shift-jis, "fffd": [ef bf bd]
+shift-jis, "61 105 62": [61 c4 85 62]
+euc-jp, "105": [8f ab a8]
+euc-jp, "4e00": [b0 ec]
+euc-jp, "2192": [a2 aa]
+euc-jp, "fffd": [ef bf bd]
+euc-jp, "61 105 62": [61 8f ab a8 62]
+gb2312, "105": [c4 85]
+gb2312, "4e00": [d2 bb]
+gb2312, "2192": [a1 fa]
+gb2312, "fffd": [ef bf bd]
+gb2312, "61 105 62": [61 c4 85 62]
+big5, "105": [c4 85]
+big5, "4e00": [a4 40]
+big5, "2192": [a1 f7]
+big5, "fffd": [ef bf bd]
+big5, "61 105 62": [61 c4 85 62]
+utf-16le, "105": [05 01]
+utf-16le, "4e00": [00 4e]
+utf-16le, "2192": [92 21]
+utf-16le, "fffd": [fd ff]
+utf-16le, "61 105 62": [61 00 05 01 62 00]
+utf-16be, "105": [01 05]
+utf-16be, "4e00": [4e 00]
+utf-16be, "2192": [21 92]
+utf-16be, "fffd": [ff fd]
+utf-16be, "61 105 62": [00 61 01 05 00 62]
+iso-8859-1, "105": [c4 85]
+iso-8859-1, "4e00": [e4 b8 80]
+iso-8859-1, "2192": [e2 86 92]
+iso-8859-1, "fffd": [ef bf bd]
+iso-8859-1, "61 105 62": [61 c4 85 62]
+iso-8859-2, "105": [b1]
+iso-8859-2, "4e00": [e4 b8 80]
+iso-8859-2, "2192": [e2 86 92]
+iso-8859-2, "fffd": [ef bf bd]
+iso-8859-2, "61 105 62": [61 b1 62]
+iso-8859-5, "105": [c4 85]
+iso-8859-5, "4e00": [e4 b8 80]
+iso-8859-5, "2192": [e2 86 92]
+iso-8859-5, "fffd": [ef bf bd]
+iso-8859-5, "61 105 62": [61 c4 85 62]
+iso-8859-15, "105": [c4 85]
+iso-8859-15, "4e00": [e4 b8 80]
+iso-8859-15, "2192": [e2 86 92]
+iso-8859-15, "fffd": [ef bf bd]
+iso-8859-15, "61 105 62": [61 c4 85 62]
+windows-1250, "105": [b9]
+windows-1250, "4e00": [e4 b8 80]
+windows-1250, "2192": [e2 86 92]
+windows-1250, "fffd": [ef bf bd]
+windows-1250, "61 105 62": [61 b9 62]
+windows-1251, "105": [c4 85]
+windows-1251, "4e00": [e4 b8 80]
+windows-1251, "2192": [e2 86 92]
+windows-1251, "fffd": [ef bf bd]
+windows-1251, "61 105 62": [61 c4 85 62]
+windows-1252, "105": [c4 85]
+windows-1252, "4e00": [e4 b8 80]
+windows-1252, "2192": [e2 86 92]
+windows-1252, "fffd": [ef bf bd]
+windows-1252, "61 105 62": [61 c4 85 62]
+koi8-r, "105": [c4 85]
+koi8-r, "4e00": [e4 b8 80]
+koi8-r, "2192": [e2 86 92]
+koi8-r, "fffd": [ef bf bd]
+koi8-r, "61 105 62": [61 c4 85 62]
+koi8-u, "105": [c4 85]
+koi8-u, "4e00": [e4 b8 80]
+koi8-u, "2192": [e2 86 92]
+koi8-u, "fffd": [ef bf bd]
+koi8-u, "61 105 62": [61 c4 85 62]
+ibm437, "105": [c4 85]
+ibm437, "4e00": [e4 b8 80]
+ibm437, "2192": [e2 86 92]
+ibm437, "fffd": [ef bf bd]
+ibm437, "61 105 62": [61 c4 85 62]
+macintosh, "105": [c4 85]
+macintosh, "4e00": [e4 b8 80]
+macintosh, "2192": [e2 86 92]
+macintosh, "fffd": [ef bf bd]
+macintosh, "61 105 62": [61 c4 85 62]
+// unpaired surrogates
+utf-8, "d83d": []
+utf-8, "de00 61": [00 de 61 00]
+utf-8, "61 d83d 62": [61 00 3d d8 62 00]
+utf-8, "de00 d83d": [00 de 3d d8]
+us-ascii, "d83d": []
+us-ascii, "de00 61": [00 de 61 00]
+us-ascii, "61 d83d 62": [61 00 3d d8 62 00]
+us-ascii, "de00 d83d": [00 de 3d d8]
+shift-jis, "d83d": []
+shift-jis, "de00 61": [00 de 61 00]
+shift-jis, "61 d83d 62": [61 00 3d d8 62 00]
+shift-jis, "de00 d83d": [00 de 3d d8]
+euc-jp, "d83d": []
+euc-jp, "de00 61": [00 de 61 00]
+euc-jp, "61 d83d 62": [61 00 3d d8 62 00]
+euc-jp, "de00 d83d": [00 de 3d d8]
+gb2312, "d83d": []
+gb2312, "de00 61": [00 de 61 00]
+gb2312, "61 d83d 62": [61 00 3d d8 62 00]
+gb2312, "de00 d83d": [00 de 3d d8]
+big5, "d83d": []
+big5, "de00 61": [00 de 61 00]
+big5, "61 d83d 62": [61 00 3d d8 62 00]
+big5, "de00 d83d": [00 de 3d d8]
+utf-16le, "d83d": [3d d8]
+utf-16le, "de00 61": [00 de 61 00]
+utf-16le, "61 d83d 62": [61 00 3d d8 62 00]
+utf-16le, "de00 d83d": [00 de 3d d8]
+utf-16be, "d83d": []
+utf-16be, "de00 61": [00 de 61 00]
+utf-16be, "61 d83d 62": [61 00 3d d8 62 00]
+utf-16be, "de00 d83d": [00 de 3d d8]
+windows-1252, "d83d": []
+windows-1252, "de00 61": [00 de 61 00]
+windows-1252, "61 d83d 62": [61 00 3d d8 62 00]
+windows-1252, "de00 d83d": [00 de 3d d8]
+// reading
+utf-8, [ef bb bf 61]: %uFEFFa, position 4
+shift-jis, [b1 5c 7e]: %uFF71%5C%7E, position 3
+utf-16le, [61 00 62]: a, position 2
+utf-16be, [00 61 62]: a, position 2
+utf-16, [61 00 62 00]: ab, position 4
+utf-16, [ff fe 61 00]: %uFEFFa, position 4
+utf-16, [fe ff 00 61]: %uFFFE%u6100, position 4
+utf-16le, [ff fe 61 00]: %uFEFFa, position 4
+utf-16be, [fe ff 00 61]: %uFEFFa, position 4
+utf-16le, [3d d8 61 00]: %uD83Da, position 4
+utf-16le, [61 00 00 00 62 00]: a, position 6
+iso-8859-1, [61 00 62]: a, position 3
+// reading invalid bytes
+utf-8, [80]: , position 1
+utf-8, [ff]: , position 1
+utf-8, [61 ff 62]: , position 3
+utf-8, [81 20 61]: , position 3
+utf-8, [c3 28]: , position 2
+utf-8, [e2 82]: , position 2
+utf-8, [ed a0 80]: , position 3
+utf-8, [c0 80]: , position 2
+utf-8, [f0 9f 98 80]: %uD83D%uDE00, position 4
+utf-8, [8f a1 a1]: , position 3
+us-ascii, [80]: , position 1
+us-ascii, [ff]: , position 1
+us-ascii, [61 ff 62]: , position 3
+us-ascii, [81 20 61]: , position 3
+us-ascii, [c3 28]: , position 2
+us-ascii, [e2 82]: , position 2
+us-ascii, [ed a0 80]: , position 3
+us-ascii, [c0 80]: , position 2
+us-ascii, [f0 9f 98 80]: %uD83D%uDE00, position 4
+us-ascii, [8f a1 a1]: , position 3
+shift-jis, [80]: , position 1
+shift-jis, [ff]: , position 1
+shift-jis, [61 ff 62]: , position 3
+shift-jis, [81 20 61]: , position 3
+shift-jis, [c3 28]: %uFF83%28, position 2
+shift-jis, [e2 82]: %u7AC4, position 2
+shift-jis, [ed a0 80]: , position 3
+shift-jis, [c0 80]: , position 2
+shift-jis, [f0 9f 98 80]: %uD83D%uDE00, position 4
+shift-jis, [8f a1 a1]: %u5347%uFF61, position 3
+euc-jp, [80]: %80, position 1
+euc-jp, [ff]: , position 1
+euc-jp, [61 ff 62]: , position 3
+euc-jp, [81 20 61]: %81%20a, position 3
+euc-jp, [c3 28]: , position 2
+euc-jp, [e2 82]: , position 2
+euc-jp, [ed a0 80]: , position 3
+euc-jp, [c0 80]: , position 2
+euc-jp, [f0 9f 98 80]: %uD83D%uDE00, position 4
+euc-jp, [8f a1 a1]: , position 3
+gb2312, [80]: , position 1
+gb2312, [ff]: , position 1
+gb2312, [61 ff 62]: , position 3
+gb2312, [81 20 61]: , position 3
+gb2312, [c3 28]: , position 2
+gb2312, [e2 82]: , position 2
+gb2312, [ed a0 80]: , position 3
+gb2312, [c0 80]: , position 2
+gb2312, [f0 9f 98 80]: %uD83D%uDE00, position 4
+gb2312, [8f a1 a1]: , position 3
+big5, [80]: %80, position 1
+big5, [ff]: , position 1
+big5, [61 ff 62]: , position 3
+big5, [81 20 61]: , position 3
+big5, [c3 28]: , position 2
+big5, [e2 82]: , position 2
+big5, [ed a0 80]: , position 3
+big5, [c0 80]: , position 2
+big5, [f0 9f 98 80]: %uD83D%uDE00, position 4
+big5, [8f a1 a1]: , position 3
+utf-16le, [80]: , position 0
+utf-16le, [ff]: , position 0
+utf-16le, [61 ff 62]: %uFF61, position 2
+utf-16le, [81 20 61]: %u2081, position 2
+utf-16le, [c3 28]: %u28C3, position 2
+utf-16le, [e2 82]: %u82E2, position 2
+utf-16le, [ed a0 80]: %uA0ED, position 2
+utf-16le, [c0 80]: %u80C0, position 2
+utf-16le, [f0 9f 98 80]: %u9FF0%u8098, position 4
+utf-16le, [8f a1 a1]: %uA18F, position 2
+utf-16be, [80]: , position 0
+utf-16be, [ff]: , position 0
+utf-16be, [61 ff 62]: %u61FF, position 2
+utf-16be, [81 20 61]: %u8120, position 2
+utf-16be, [c3 28]: %uC328, position 2
+utf-16be, [e2 82]: %uE282, position 2
+utf-16be, [ed a0 80]: %uEDA0, position 2
+utf-16be, [c0 80]: %uC080, position 2
+utf-16be, [f0 9f 98 80]: %uF09F%u9880, position 4
+utf-16be, [8f a1 a1]: %u8FA1, position 2
+// reading bytes from 80 to FF
+iso-8859-1: %80%81%82%83%84%85%86%87%88%89%8A%8B%8C%8D%8E%8F%90%91%92%93%94%95%96%97%98%99%9A%9B%9C%9D%9E%9F%A0%A1%A2%A3%A4%A5%A6%A7%A8%A9%AA%AB%AC%AD%AE%AF%B0%B1%B2%B3%B4%B5%B6%B7%B8%B9%BA%BB%BC%BD%BE%BF%C0%C1%C2%C3%C4%C5%C6%C7%C8%C9%CA%CB%CC%CD%CE%CF%D0%D1%D2%D3%D4%D5%D6%D7%D8%D9%DA%DB%DC%DD%DE%DF%E0%E1%E2%E3%E4%E5%E6%E7%E8%E9%EA%EB%EC%ED%EE%EF%F0%F1%F2%F3%F4%F5%F6%F7%F8%F9%FA%FB%FC%FD%FE%FF
+iso-8859-2: %80%81%82%83%84%85%86%87%88%89%8A%8B%8C%8D%8E%8F%90%91%92%93%94%95%96%97%98%99%9A%9B%9C%9D%9E%9F%A0%u0104%u02D8%u0141%A4%u013D%u015A%A7%A8%u0160%u015E%u0164%u0179%AD%u017D%u017B%B0%u0105%u02DB%u0142%B4%u013E%u015B%u02C7%B8%u0161%u015F%u0165%u017A%u02DD%u017E%u017C%u0154%C1%C2%u0102%C4%u0139%u0106%C7%u010C%C9%u0118%CB%u011A%CD%CE%u010E%u0110%u0143%u0147%D3%D4%u0150%D6%D7%u0158%u016E%DA%u0170%DC%DD%u0162%DF%u0155%E1%E2%u0103%E4%u013A%u0107%E7%u010D%E9%u0119%EB%u011B%ED%EE%u010F%u0111%u0144%u0148%F3%F4%u0151%F6%F7%u0159%u016F%FA%u0171%FC%FD%u0163%u02D9
+iso-8859-5: %80%81%82%83%84%85%86%87%88%89%8A%8B%8C%8D%8E%8F%90%91%92%93%94%95%96%97%98%99%9A%9B%9C%9D%9E%9F%A0%u0401%u0402%u0403%u0404%u0405%u0406%u0407%u0408%u0409%u040A%u040B%u040C%AD%u040E%u040F%u0410%u0411%u0412%u0413%u0414%u0415%u0416%u0417%u0418%u0419%u041A%u041B%u041C%u041D%u041E%u041F%u0420%u0421%u0422%u0423%u0424%u0425%u0426%u0427%u0428%u0429%u042A%u042B%u042C%u042D%u042E%u042F%u0430%u0431%u0432%u0433%u0434%u0435%u0436%u0437%u0438%u0439%u043A%u043B%u043C%u043D%u043E%u043F%u0440%u0441%u0442%u0443%u0444%u0445%u0446%u0447%u0448%u0449%u044A%u044B%u044C%u044D%u044E%u044F%u2116%u0451%u0452%u0453%u0454%u0455%u0456%u0457%u0458%u0459%u045A%u045B%u045C%A7%u045E%u045F
+iso-8859-15: %80%81%82%83%84%85%86%87%88%89%8A%8B%8C%8D%8E%8F%90%91%92%93%94%95%96%97%98%99%9A%9B%9C%9D%9E%9F%A0%A1%A2%A3%u20AC%A5%u0160%A7%u0161%A9%AA%AB%AC%AD%AE%AF%B0%B1%B2%B3%u017D%B5%B6%B7%u017E%B9%BA%BB%u0152%u0153%u0178%BF%C0%C1%C2%C3%C4%C5%C6%C7%C8%C9%CA%CB%CC%CD%CE%CF%D0%D1%D2%D3%D4%D5%D6%D7%D8%D9%DA%DB%DC%DD%DE%DF%E0%E1%E2%E3%E4%E5%E6%E7%E8%E9%EA%EB%EC%ED%EE%EF%F0%F1%F2%F3%F4%F5%F6%F7%F8%F9%FA%FB%FC%FD%FE%FF
+windows-1250: 
+windows-1251: 
+windows-1252: 
+koi8-r: %u2500%u2502%u250C%u2510%u2514%u2518%u251C%u2524%u252C%u2534%u253C%u2580%u2584%u2588%u258C%u2590%u2591%u2592%u2593%u2320%u25A0%u2219%u221A%u2248%u2264%u2265%A0%u2321%B0%B2%B7%F7%u2550%u2551%u2552%u0451%u2553%u2554%u2555%u2556%u2557%u2558%u2559%u255A%u255B%u255C%u255D%u255E%u255F%u2560%u2561%u0401%u2562%u2563%u2564%u2565%u2566%u2567%u2568%u2569%u256A%u256B%u256C%A9%u044E%u0430%u0431%u0446%u0434%u0435%u0444%u0433%u0445%u0438%u0439%u043A%u043B%u043C%u043D%u043E%u043F%u044F%u0440%u0441%u0442%u0443%u0436%u0432%u044C%u044B%u0437%u0448%u044D%u0449%u0447%u044A%u042E%u0410%u0411%u0426%u0414%u0415%u0424%u0413%u0425%u0418%u0419%u041A%u041B%u041C%u041D%u041E%u041F%u042F%u0420%u0421%u0422%u0423%u0416%u0412%u042C%u042B%u0417%u0428%u042D%u0429%u0427%u042A
+koi8-u: %u2500%u2502%u250C%u2510%u2514%u2518%u251C%u2524%u252C%u2534%u253C%u2580%u2584%u2588%u258C%u2590%u2591%u2592%u2593%u2320%u25A0%u2219%u221A%u2248%u2264%u2265%A0%u2321%B0%B2%B7%F7%u2550%u2551%u2552%u0451%u0454%u2554%u0456%u0457%u2557%u2558%u2559%u255A%u255B%u0491%u255D%u255E%u255F%u2560%u2561%u0401%u0404%u2563%u0406%u0407%u2566%u2567%u2568%u2569%u256A%u0490%u256C%A9%u044E%u0430%u0431%u0446%u0434%u0435%u0444%u0433%u0445%u0438%u0439%u043A%u043B%u043C%u043D%u043E%u043F%u044F%u0440%u0441%u0442%u0443%u0436%u0432%u044C%u044B%u0437%u0448%u044D%u0449%u0447%u044A%u042E%u0410%u0411%u0426%u0414%u0415%u0424%u0413%u0425%u0418%u0419%u041A%u041B%u041C%u041D%u041E%u041F%u042F%u0420%u0421%u0422%u0423%u0416%u0412%u042C%u042B%u0417%u0428%u042D%u0429%u0427%u042A
+ibm437: %C7%FC%E9%E2%E4%E0%E5%E7%EA%EB%E8%EF%EE%EC%C4%C5%C9%E6%C6%F4%F6%F2%FB%F9%FF%D6%DC%A2%A3%A5%u20A7%u0192%E1%ED%F3%FA%F1%D1%AA%BA%BF%u2310%AC%BD%BC%A1%AB%BB%u2591%u2592%u2593%u2502%u2524%u2561%u2562%u2556%u2555%u2563%u2551%u2557%u255D%u255C%u255B%u2510%u2514%u2534%u252C%u251C%u2500%u253C%u255E%u255F%u255A%u2554%u2569%u2566%u2560%u2550%u256C%u2567%u2568%u2564%u2565%u2559%u2558%u2552%u2553%u256B%u256A%u2518%u250C%u2588%u2584%u258C%u2590%u2580%u03B1%DF%u0393%u03C0%u03A3%u03C3%B5%u03C4%u03A6%u0398%u03A9%u03B4%u221E%u03C6%u03B5%u2229%u2261%B1%u2265%u2264%u2320%u2321%F7%u2248%B0%u2219%B7%u221A%u207F%B2%u25A0%A0
+macintosh: %C4%C5%C7%C9%D1%D6%DC%E1%E0%E2%E4%E3%E5%E7%E9%E8%EA%EB%ED%EC%EE%EF%F1%F3%F2%F4%F6%F5%FA%F9%FB%FC%u2020%B0%A2%A3%A7%u2022%B6%DF%AE%A9%u2122%B4%A8%u2260%C6%D8%u221E%B1%u2264%u2265%A5%B5%u2202%u2211%u220F%u03C0%u222B%AA%BA%u03A9%E6%F8%BF%A1%AC%u221A%u0192%u2248%u0394%AB%BB%u2026%A0%C0%C3%D5%u0152%u0153%u2013%u2014%u201C%u201D%u2018%u2019%F7%u25CA%FF%u0178%u2044%u20AC%u2039%u203A%uFB01%uFB02%u2021%B7%u201A%u201E%u2030%C2%CA%C1%CB%C8%CD%CE%CF%CC%D3%D4%uE01E%D2%DA%DB%D9%u0131%u02C6%u02DC%AF%u02D8%u02D9%u02DA%B8%u02DD%u02DB%u02C7
+// arguments
+write, null
+  [class TypeError]
+  TypeError: Error #2007: Parameter charSet must be non-null.
+	at flash.utils::ByteArray/writeMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+read, null
+  [class TypeError]
+  TypeError: Error #2007: Parameter charSet must be non-null.
+	at flash.utils::ByteArray/readMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+write, undefined
+  [class TypeError]
+  TypeError: Error #2007: Parameter charSet must be non-null.
+	at flash.utils::ByteArray/writeMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+read, undefined
+  [class TypeError]
+  TypeError: Error #2007: Parameter charSet must be non-null.
+	at flash.utils::ByteArray/readMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+write null
+  [class TypeError]
+  TypeError: Error #2007: Parameter value must be non-null.
+	at flash.utils::ByteArray/writeMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+write null, null
+  [class TypeError]
+  TypeError: Error #2007: Parameter value must be non-null.
+	at flash.utils::ByteArray/writeMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+read 0
+  
+  position 0
+read 1
+  a
+  position 1
+read 2
+  ab
+  position 2
+read 5
+  abcde
+  position 5
+read 6
+  position 0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+read -1
+  position 0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+read 4294967295
+  position 0
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.utils::ByteArray/readMultiByte()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
