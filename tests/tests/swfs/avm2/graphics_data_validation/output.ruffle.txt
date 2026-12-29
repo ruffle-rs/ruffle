@@ -5,7 +5,7 @@ GraphicsGradientFill, invalid: type false, spreadMethod false, interpolationMeth
 GraphicsStroke, invalid: scaleMode true, caps false, joints false
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -16,7 +16,7 @@ GraphicsGradientFill, invalid: type true, spreadMethod false, interpolationMetho
 GraphicsStroke, invalid: scaleMode false, caps true, joints false
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -27,7 +27,7 @@ GraphicsGradientFill, invalid: type false, spreadMethod true, interpolationMetho
 GraphicsStroke, invalid: scaleMode true, caps true, joints false
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -38,7 +38,7 @@ GraphicsGradientFill, invalid: type true, spreadMethod true, interpolationMethod
 GraphicsStroke, invalid: scaleMode false, caps false, joints true
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -49,7 +49,7 @@ GraphicsGradientFill, invalid: type false, spreadMethod false, interpolationMeth
 GraphicsStroke, invalid: scaleMode true, caps false, joints true
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -60,7 +60,7 @@ GraphicsGradientFill, invalid: type true, spreadMethod false, interpolationMetho
 GraphicsStroke, invalid: scaleMode false, caps true, joints true
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -71,7 +71,7 @@ GraphicsGradientFill, invalid: type false, spreadMethod true, interpolationMetho
 GraphicsStroke, invalid: scaleMode true, caps true, joints true
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -114,7 +114,7 @@ GraphicsStroke, noisy arguments, invalid: scaleMode
   joints.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
-	at flash.display::GraphicsStroke/set scaleMode()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -126,7 +126,7 @@ GraphicsStroke, noisy arguments, invalid: caps
   joints.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
-	at flash.display::GraphicsStroke/set caps()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -138,7 +138,7 @@ GraphicsStroke, noisy arguments, invalid: joints
   joints.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
-	at flash.display::GraphicsStroke/set joints()
+	at Error$/throwError()
 	at flash.display::GraphicsStroke()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -187,6 +187,7 @@ setter of scaleMode
   scaleMode.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter scaleMode must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set scaleMode()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -197,6 +198,7 @@ setter of caps
   caps.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter caps must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set caps()
 	at Function/<anonymous>()
 	at Test$/run()
@@ -207,6 +209,7 @@ setter of joints
   joints.toString()
   [class ArgumentError]
   ArgumentError: Error #2008: Parameter joints must be one of the accepted values.
+	at Error$/throwError()
 	at flash.display::GraphicsStroke/set joints()
 	at Function/<anonymous>()
 	at Test$/run()
