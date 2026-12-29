@@ -1,0 +1,559 @@
+// replaceText with "X"
+0, 0: Xab[cd]ef, selection 2-4, caret 4
+0, 1: Xb[cd]ef, selection 2-4, caret 4
+0, 6: X, selection 1-1, caret 1
+0, 7: X, selection 1-1, caret 1
+0, 100: X, selection 1-1, caret 1
+1, 5: aXf, selection 2-3, caret 3
+2, 4: abXef, selection 2-4, caret 4
+3, 3: ab[cXd]ef, selection 2-4, caret 4
+5, 6: ab[cd]eX, selection 2-4, caret 4
+6, 6: ab[cd]efX, selection 2-4, caret 4
+6, 7: ab[cd]efX, selection 2-4, caret 4
+7, 7: ab[cd]efX, selection 2-4, caret 4
+7, 8: ab[cd]efX, selection 2-4, caret 4
+100, 200: ab[cd]efX, selection 2-4, caret 4
+4, 2: ab[cd]ef, selection 2-4, caret 4
+6, 0: ab[cd]ef, selection 2-4, caret 4
+100, 0: ab[cd]ef, selection 2-4, caret 4
+-1, -1: ab[cd]ef, selection 2-4, caret 4
+-1, 0: ab[cd]ef, selection 2-4, caret 4
+-1, 1: ab[cd]ef, selection 2-4, caret 4
+-1, 6: ab[cd]ef, selection 2-4, caret 4
+-1, 100: ab[cd]ef, selection 2-4, caret 4
+0, -1: ab[cd]ef, selection 2-4, caret 4
+2, -1: ab[cd]ef, selection 2-4, caret 4
+6, -1: ab[cd]ef, selection 2-4, caret 4
+100, -1: ab[cd]ef, selection 2-4, caret 4
+-2, -1: ab[cd]ef, selection 2-4, caret 4
+-100, 3: ab[cd]ef, selection 2-4, caret 4
+3, -100: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 2147483647: ab[cd]ef, selection 2-4, caret 4
+2147483647, -2147483648: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 0: ab[cd]ef, selection 2-4, caret 4
+0, 2147483647: X, selection 1-1, caret 1
+2147483647, 2147483647: ab[cd]efX, selection 2-4, caret 4
+// replaceText with ""
+0, 0: ab[cd]ef, selection 2-4, caret 4
+0, 1: b[cd]ef, selection 2-4, caret 4
+0, 6: , selection 0-6, caret 6
+0, 7: , selection 0-6, caret 6
+0, 100: , selection 0-6, caret 6
+1, 5: af, selection 2-2, caret 2
+2, 4: abef, selection 2-4, caret 4
+3, 3: ab[cd]ef, selection 2-4, caret 4
+5, 6: ab[cd]e, selection 2-4, caret 4
+6, 6: ab[cd]ef, selection 2-4, caret 4
+6, 7: ab[cd]ef, selection 2-4, caret 4
+7, 7: ab[cd]ef, selection 2-4, caret 4
+7, 8: ab[cd]ef, selection 2-4, caret 4
+100, 200: ab[cd]ef, selection 2-4, caret 4
+4, 2: ab[cd]ef, selection 2-4, caret 4
+6, 0: ab[cd]ef, selection 2-4, caret 4
+100, 0: ab[cd]ef, selection 2-4, caret 4
+-1, -1: ab[cd]ef, selection 2-4, caret 4
+-1, 0: ab[cd]ef, selection 2-4, caret 4
+-1, 1: ab[cd]ef, selection 2-4, caret 4
+-1, 6: ab[cd]ef, selection 2-4, caret 4
+-1, 100: ab[cd]ef, selection 2-4, caret 4
+0, -1: ab[cd]ef, selection 2-4, caret 4
+2, -1: ab[cd]ef, selection 2-4, caret 4
+6, -1: ab[cd]ef, selection 2-4, caret 4
+100, -1: ab[cd]ef, selection 2-4, caret 4
+-2, -1: ab[cd]ef, selection 2-4, caret 4
+-100, 3: ab[cd]ef, selection 2-4, caret 4
+3, -100: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 2147483647: ab[cd]ef, selection 2-4, caret 4
+2147483647, -2147483648: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 0: ab[cd]ef, selection 2-4, caret 4
+0, 2147483647: , selection 0-6, caret 6
+2147483647, 2147483647: ab[cd]ef, selection 2-4, caret 4
+// replaceText with "XYZXYZXYZ"
+0, 0: XYZXYZXYZab[cd]ef, selection 2-4, caret 4
+0, 1: XYZXYZXYZb[cd]ef, selection 2-4, caret 4
+0, 6: XYZXYZXYZ, selection 2-4, caret 4
+0, 7: XYZXYZXYZ, selection 2-4, caret 4
+0, 100: XYZXYZXYZ, selection 2-4, caret 4
+1, 5: aXYZXYZXYZf, selection 2-4, caret 4
+2, 4: abXYZXYZXYZef, selection 2-4, caret 4
+3, 3: ab[cXYZXYZXYZd]ef, selection 2-4, caret 4
+5, 6: ab[cd]eXYZXYZXYZ, selection 2-4, caret 4
+6, 6: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+6, 7: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+7, 7: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+7, 8: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+100, 200: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+4, 2: ab[cd]ef, selection 2-4, caret 4
+6, 0: ab[cd]ef, selection 2-4, caret 4
+100, 0: ab[cd]ef, selection 2-4, caret 4
+-1, -1: ab[cd]ef, selection 2-4, caret 4
+-1, 0: ab[cd]ef, selection 2-4, caret 4
+-1, 1: ab[cd]ef, selection 2-4, caret 4
+-1, 6: ab[cd]ef, selection 2-4, caret 4
+-1, 100: ab[cd]ef, selection 2-4, caret 4
+0, -1: ab[cd]ef, selection 2-4, caret 4
+2, -1: ab[cd]ef, selection 2-4, caret 4
+6, -1: ab[cd]ef, selection 2-4, caret 4
+100, -1: ab[cd]ef, selection 2-4, caret 4
+-2, -1: ab[cd]ef, selection 2-4, caret 4
+-100, 3: ab[cd]ef, selection 2-4, caret 4
+3, -100: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 2147483647: ab[cd]ef, selection 2-4, caret 4
+2147483647, -2147483648: ab[cd]ef, selection 2-4, caret 4
+-2147483648, 0: ab[cd]ef, selection 2-4, caret 4
+0, 2147483647: XYZXYZXYZ, selection 2-4, caret 4
+2147483647, 2147483647: ab[cd]efXYZXYZXYZ, selection 2-4, caret 4
+// replaceText in an empty text field
+0, 0: X, selection 1-1, caret 1
+0, 1: X, selection 1-1, caret 1
+0, 6: X, selection 1-1, caret 1
+0, 7: X, selection 1-1, caret 1
+0, 100: X, selection 1-1, caret 1
+1, 5: X, selection 1-1, caret 1
+2, 4: X, selection 1-1, caret 1
+3, 3: X, selection 1-1, caret 1
+5, 6: X, selection 1-1, caret 1
+6, 6: X, selection 1-1, caret 1
+6, 7: X, selection 1-1, caret 1
+7, 7: X, selection 1-1, caret 1
+7, 8: X, selection 1-1, caret 1
+100, 200: X, selection 1-1, caret 1
+4, 2: , selection 0-0, caret 0
+6, 0: , selection 0-0, caret 0
+100, 0: , selection 0-0, caret 0
+-1, -1: , selection 0-0, caret 0
+-1, 0: , selection 0-0, caret 0
+-1, 1: , selection 0-0, caret 0
+-1, 6: , selection 0-0, caret 0
+-1, 100: , selection 0-0, caret 0
+0, -1: , selection 0-0, caret 0
+2, -1: , selection 0-0, caret 0
+6, -1: , selection 0-0, caret 0
+100, -1: , selection 0-0, caret 0
+-2, -1: , selection 0-0, caret 0
+-100, 3: , selection 0-0, caret 0
+3, -100: , selection 0-0, caret 0
+-2147483648, 2147483647: , selection 0-0, caret 0
+2147483647, -2147483648: , selection 0-0, caret 0
+-2147483648, 0: , selection 0-0, caret 0
+0, 2147483647: X, selection 1-1, caret 1
+2147483647, 2147483647: X, selection 1-1, caret 1
+// setSelection
+0, 0: ab[cd]ef, selection 0-0, caret 0
+0, 1: ab[cd]ef, selection 0-1, caret 1
+0, 6: ab[cd]ef, selection 0-6, caret 6
+0, 7: ab[cd]ef, selection 0-6, caret 6
+0, 100: ab[cd]ef, selection 0-6, caret 6
+1, 5: ab[cd]ef, selection 1-5, caret 5
+2, 4: ab[cd]ef, selection 2-4, caret 4
+3, 3: ab[cd]ef, selection 3-3, caret 3
+5, 6: ab[cd]ef, selection 5-6, caret 6
+6, 6: ab[cd]ef, selection 6-6, caret 6
+6, 7: ab[cd]ef, selection 6-6, caret 6
+7, 7: ab[cd]ef, selection 6-6, caret 6
+7, 8: ab[cd]ef, selection 6-6, caret 6
+100, 200: ab[cd]ef, selection 6-6, caret 6
+4, 2: ab[cd]ef, selection 2-4, caret 2
+6, 0: ab[cd]ef, selection 0-6, caret 0
+100, 0: ab[cd]ef, selection 0-6, caret 0
+-1, -1: ab[cd]ef, selection 0-0, caret 0
+-1, 0: ab[cd]ef, selection 0-0, caret 0
+-1, 1: ab[cd]ef, selection 0-1, caret 1
+-1, 6: ab[cd]ef, selection 0-6, caret 6
+-1, 100: ab[cd]ef, selection 0-6, caret 6
+0, -1: ab[cd]ef, selection 0-0, caret 0
+2, -1: ab[cd]ef, selection 0-2, caret 0
+6, -1: ab[cd]ef, selection 0-6, caret 0
+100, -1: ab[cd]ef, selection 0-6, caret 0
+-2, -1: ab[cd]ef, selection 0-0, caret 0
+-100, 3: ab[cd]ef, selection 0-3, caret 3
+3, -100: ab[cd]ef, selection 0-3, caret 0
+-2147483648, 2147483647: ab[cd]ef, selection 0-6, caret 6
+2147483647, -2147483648: ab[cd]ef, selection 0-6, caret 0
+-2147483648, 0: ab[cd]ef, selection 0-0, caret 0
+0, 2147483647: ab[cd]ef, selection 0-6, caret 6
+2147483647, 2147483647: ab[cd]ef, selection 6-6, caret 6
+// setTextFormat
+0, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, 1: [a]b[cd]ef, selection 2-4, caret 4
+0, 6: [abcdef], selection 2-4, caret 4
+0, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, 100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+1, 5: a[bcde]f, selection 2-4, caret 4
+2, 4: ab[cd]ef, selection 2-4, caret 4
+3, 3: ab[cd]ef, selection 2-4, caret 4
+5, 6: ab[cd]e[f], selection 2-4, caret 4
+6, 6: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+6, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+7, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+7, 8: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, 200: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+4, 2: ab[cd]ef, selection 2-4, caret 4
+6, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-1, -1: [abcdef], selection 2-4, caret 4
+-1, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-1, 1: [a]b[cd]ef, selection 2-4, caret 4
+-1, 6: [abcdef], selection 2-4, caret 4
+-1, 100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, -1: [a]b[cd]ef, selection 2-4, caret 4
+2, -1: ab[cd]ef, selection 2-4, caret 4
+6, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-100, 3: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+3, -100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2147483648, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+2147483647, -2147483648: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2147483648, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+2147483647, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/setTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// getTextFormat
+0, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: false
+0, 1: ab[cd]ef, selection 2-4, caret 4
+  bold: null
+0, 6: ab[cd]ef, selection 2-4, caret 4
+0, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, 100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: null
+1, 5: ab[cd]ef, selection 2-4, caret 4
+  bold: true
+2, 4: ab[cd]ef, selection 2-4, caret 4
+  bold: null
+3, 3: ab[cd]ef, selection 2-4, caret 4
+  bold: false
+5, 6: ab[cd]ef, selection 2-4, caret 4
+6, 6: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+6, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+7, 7: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+7, 8: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, 200: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: null
+4, 2: ab[cd]ef, selection 2-4, caret 4
+6, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: null
+-1, -1: ab[cd]ef, selection 2-4, caret 4
+-1, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: false
+-1, 1: ab[cd]ef, selection 2-4, caret 4
+  bold: null
+-1, 6: ab[cd]ef, selection 2-4, caret 4
+-1, 100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  bold: false
+0, -1: ab[cd]ef, selection 2-4, caret 4
+  bold: true
+2, -1: ab[cd]ef, selection 2-4, caret 4
+6, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+100, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2, -1: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-100, 3: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+3, -100: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2147483648, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+2147483647, -2147483648: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+-2147483648, 0: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+0, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+2147483647, 2147483647: ab[cd]ef, selection 2-4, caret 4
+  [class RangeError]
+  RangeError: Error #2006: The supplied index is out of bounds.
+	at flash.text::TextField/getTextFormat()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// replaceSelectedText and appendText
+replaceSelectedText, selected 0, 0: XYab[cd]ef, selection 0-0, caret 0
+appendText, selected 0, 0: ab[cd]efXY, selection 8-8, caret 8
+replaceSelectedText, selected 0, 6: XY, selection 0-2, caret 2
+appendText, selected 0, 6: ab[cd]efXY, selection 0-6, caret 6
+replaceSelectedText, selected 2, 4: abXYef, selection 2-4, caret 4
+appendText, selected 2, 4: ab[cd]efXY, selection 2-4, caret 4
+replaceSelectedText, selected 4, 2: ab[XY]ef, selection 2-4, caret 4
+appendText, selected 4, 2: ab[cd]efXY, selection 2-4, caret 4
+replaceSelectedText, selected 6, 6: ab[cd]efXY, selection 6-6, caret 6
+appendText, selected 6, 6: ab[cd]efXY, selection 6-6, caret 6
+// changes of the text
+shorter text: abc, selection 0-0, caret 0
+empty text: , selection 0-0, caret 0
+longer text: abcdefgh, selection 0-0, caret 0
+null: ab[cd]ef, selection 2-4, caret 4
+  [class TypeError]
+  TypeError: Error #2007: Parameter text must be non-null.
+	at flash.text::TextField/replaceText()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+replaceSelectedText with null: ab[cd]ef, selection 2-4, caret 4
+  [class TypeError]
+  TypeError: Error #2007: Parameter text must be non-null.
+	at flash.text::TextField/replaceSelectedText()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+appendText with null: ab[cd]ef, selection 2-4, caret 4
+  [class TypeError]
+  TypeError: Error #2007: Parameter text must be non-null.
+	at flash.text::TextField/replaceText()
+	at flash.text::TextField/appendText()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+newlines: a[\r\rcdef], selection 2-4, caret 4
