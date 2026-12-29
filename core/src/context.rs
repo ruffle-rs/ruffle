@@ -39,6 +39,7 @@ use crate::streams::StreamManager;
 use crate::string::HasStringContext;
 use crate::string::{AvmString, StringContext};
 use crate::stub::StubCollection;
+use crate::system_locale::SystemLocale;
 use crate::system_properties::SystemProperties;
 use crate::tag_utils::{SwfMovie, SwfMovieData, SwfSlice};
 use crate::timer::Timers;
@@ -94,6 +95,9 @@ pub struct UpdateContext<'gc> {
 
     /// The platform of the Flash Player whose behavior we're matching.
     pub platform: EmulatedPlatform,
+
+    /// The system locale to emulate.
+    pub system_locale: &'gc SystemLocale,
 
     /// The value of the `allowNetworking` parameter.
     pub allow_networking: NetworkingAccessMode,

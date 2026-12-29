@@ -119,6 +119,10 @@ version = 32
 # used, regardless of the host OS.
 platform = "linux"
 
+# The system locale to emulate. Defaults to "en-US", regardless of the host's
+# locale.
+system_locale = "ja-JP"
+
 # The value of the `allowNetworking` parameter: "all", "internal", or "none".
 # Defaults to "all".
 allow_networking = "all"
