@@ -24,19 +24,14 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
-use tracing::warn;
 use url::{ParseError, Url};
 
 pub trait NavigatorInterface: Clone + Send + 'static {
     fn navigate_to_website(&self, url: Url);
 
-    fn open_file(&self, path: &Path) -> impl std::future::Future<Output = io::Result<File>> + Send;
+    fn open_file(&self, path: &Path) -> impl Future<Output = io::Result<File>> + Send;
 
-    fn confirm_socket(
-        &self,
-        host: &str,
-        port: u16,
-    ) -> impl std::future::Future<Output = bool> + Send;
+    fn confirm_socket(&self, host: &str, port: u16) -> impl Future<Output = bool> + Send;
 }
 
 pub trait FutureSpawner<Err> {
@@ -98,7 +93,7 @@ impl<F: FutureSpawner<Error>, I: NavigatorInterface> ExternalNavigatorBackend<F,
         if let Some(cookie) = cookie {
             let cookie_jar = cookie::Jar::default();
             cookie_jar.add_cookie_str(&cookie, &base_url);
-            let cookie_store = std::sync::Arc::new(cookie_jar);
+            let cookie_store = Arc::new(cookie_jar);
             builder = builder.cookie_provider(cookie_store)
         }
 
@@ -361,7 +356,7 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
 
             let mut stream = match TcpStream::connect((host, port)).or(timeout).await {
                 Err(e) if e.kind() == ErrorKind::TimedOut => {
-                    warn!("Connection to {}:{} timed out", host2, port);
+                    tracing::warn!("Connection to {}:{} timed out", host2, port);
                     let action = SocketAction::Connect(handle, ConnectionState::TimedOut);
                     let _ = send_action(&sender, action).await;
                     return;
@@ -374,7 +369,7 @@ impl<F: FutureSpawner<Error> + 'static, I: NavigatorInterface> NavigatorBackend
                     stream
                 }
                 Err(err) => {
-                    warn!("Failed to connect to {}:{}, error: {}", host2, port, err);
+                    tracing::warn!("Failed to connect to {}:{}, error: {}", host2, port, err);
                     let action = SocketAction::Connect(handle, ConnectionState::Failed);
                     let _ = send_action(&sender, action).await;
                     return;

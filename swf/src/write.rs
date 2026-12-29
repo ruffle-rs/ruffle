@@ -2030,7 +2030,7 @@ mod tests {
             font_2,
         ] {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
         }
     }
@@ -2067,7 +2067,7 @@ mod tests {
                 shape: vec![record.clone()],
             }));
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf)?;
+            write_tag(&tag, 10, &mut buf)?;
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
             Ok(())
         };
@@ -2186,12 +2186,12 @@ mod tests {
 
         for tag in [shape(15), morph_shape(15)] {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
         }
 
         for tag in [shape(16), morph_shape(16)] {
-            let result = super::write_tag(&tag, 10, Vec::new());
+            let result = write_tag(&tag, 10, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
@@ -2270,14 +2270,14 @@ mod tests {
         for width in [0, 0xFFFF] {
             for tag in tags(width) {
                 let mut buf = Vec::new();
-                super::write_tag(&tag, 10, &mut buf).unwrap();
+                write_tag(&tag, 10, &mut buf).unwrap();
                 assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
             }
         }
 
         for width in [-1, 0x10000] {
             for tag in tags(width) {
-                let result = super::write_tag(&tag, 10, Vec::new());
+                let result = write_tag(&tag, 10, Vec::new());
                 assert!(matches!(result, Err(Error::InvalidData(_))), "{tag:?}");
             }
         }
@@ -2286,11 +2286,11 @@ mod tests {
     #[test]
     fn write_tag_without_end() {
         let mut buf = Vec::new();
-        super::write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
+        write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
         assert_eq!(buf, [0b01_000000, 0b00000000]);
 
         let mut buf = Vec::new();
-        super::write_tag(&Tag::End, 1, &mut buf).unwrap();
+        write_tag(&Tag::End, 1, &mut buf).unwrap();
         assert_eq!(buf, [0, 0]);
     }
 
@@ -2304,10 +2304,10 @@ mod tests {
         };
 
         let mut buf = Vec::new();
-        super::write_tag(&tag(1023), 1, &mut buf).unwrap();
+        write_tag(&tag(1023), 1, &mut buf).unwrap();
         assert_eq!(Reader::new(&buf, 1).read_tag().unwrap(), tag(1023));
 
-        let result = super::write_tag(&tag(1024), 1, Vec::new());
+        let result = write_tag(&tag(1024), 1, Vec::new());
         assert!(matches!(result, Err(Error::InvalidData(_))));
     }
 
@@ -2335,7 +2335,7 @@ mod tests {
             tag_code: 512,
             data: &[0; 100],
         };
-        super::write_tag(&tag, 1, &mut buf).unwrap();
+        write_tag(&tag, 1, &mut buf).unwrap();
         let mut expected = vec![0b00_111111, 0b10000000, 100, 0, 0, 0];
         expected.extend_from_slice(&[0; 100]);
         assert_eq!(buf, expected);
@@ -2344,8 +2344,8 @@ mod tests {
     #[test]
     fn write_tag_multiple() {
         let mut buf = Vec::new();
-        super::write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
-        super::write_tag(
+        write_tag(&Tag::ShowFrame, 1, &mut buf).unwrap();
+        write_tag(
             &Tag::Unknown {
                 tag_code: 512,
                 data: &[0; 100],
@@ -2354,7 +2354,7 @@ mod tests {
             &mut buf,
         )
         .unwrap();
-        super::write_tag(&Tag::End, 1, &mut buf).unwrap();
+        write_tag(&Tag::End, 1, &mut buf).unwrap();
 
         let mut expected = vec![0b01_000000, 0b00000000];
         expected.extend_from_slice(&[0b00_111111, 0b10000000, 100, 0, 0, 0]);
@@ -2399,13 +2399,13 @@ mod tests {
 
         for tag in tags(0xFFFF) {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             // Don't use `assert_eq`, as its message would be huge.
             assert!(Reader::new(&buf, 10).read_tag().unwrap() == tag);
         }
 
         for tag in tags(0x10000) {
-            let result = super::write_tag(&tag, 10, Vec::new());
+            let result = write_tag(&tag, 10, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
@@ -2527,11 +2527,11 @@ mod tests {
         };
         let assert_reads_back = |version, tag| {
             let mut buf = Vec::new();
-            super::write_tag(&tag, version, &mut buf).unwrap();
+            write_tag(&tag, version, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, version).read_tag().unwrap(), tag);
         };
         let assert_invalid = |version, tag| {
-            let result = super::write_tag(&tag, version, Vec::new());
+            let result = write_tag(&tag, version, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         };
 
@@ -2727,12 +2727,12 @@ mod tests {
 
         for tag in tags(255) {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
         }
 
         for tag in tags(256) {
-            let result = super::write_tag(&tag, 10, Vec::new());
+            let result = write_tag(&tag, 10, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
@@ -2819,12 +2819,12 @@ mod tests {
 
         for tag in [button(255), place_object(255)] {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
         }
 
         for tag in [button(256), place_object(256)] {
-            let result = super::write_tag(&tag, 10, Vec::new());
+            let result = write_tag(&tag, 10, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
@@ -3011,12 +3011,12 @@ mod tests {
 
         for tag in [Tag::DefineText(text(255)), Tag::DefineText2(text(255))] {
             let mut buf = Vec::new();
-            super::write_tag(&tag, 10, &mut buf).unwrap();
+            write_tag(&tag, 10, &mut buf).unwrap();
             assert_eq!(Reader::new(&buf, 10).read_tag().unwrap(), tag);
         }
 
         for tag in [Tag::DefineText(text(256)), Tag::DefineText2(text(256))] {
-            let result = super::write_tag(&tag, 10, Vec::new());
+            let result = write_tag(&tag, 10, Vec::new());
             assert!(matches!(result, Err(Error::InvalidData(_))));
         }
     }
@@ -3166,7 +3166,7 @@ mod tests {
         };
 
         let mut buf = Vec::new();
-        super::write_tag(&tag, 10, &mut buf).unwrap();
+        write_tag(&tag, 10, &mut buf).unwrap();
         // After the tag header, the ID and the thickness, each zone ends with its mask.
         let masks: Vec<u8> = buf[5..].chunks(10).map(|zone| zone[9]).collect();
         assert_eq!(masks, [0b00, 0b01, 0b10, 0b11]);
@@ -3200,7 +3200,7 @@ mod tests {
         });
 
         let mut buf = Vec::new();
-        super::write_tag(&tag, 10, &mut buf).unwrap();
+        write_tag(&tag, 10, &mut buf).unwrap();
         assert_eq!(
             buf,
             [
