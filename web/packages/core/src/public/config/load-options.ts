@@ -191,6 +191,25 @@ export enum PlayerRuntime {
 }
 
 /**
+ * Represents the version of Flash Player to emulate: release or debugger.
+ */
+export enum PlayerMode {
+    /**
+     * Emulate the release version of Flash Player.
+     */
+    Release = "release",
+
+    /**
+     * Emulate the debugger version of Flash Player (also known as the
+     * "content debugger").
+     *
+     * For example, error stack traces are always available, and they show
+     * the source file and line for SWFs compiled with debugging enabled.
+     */
+    Debug = "debug",
+}
+
+/**
  * Non-negative duration in seconds.
  */
 export type SecsDuration = number;
@@ -783,6 +802,13 @@ export interface BaseLoadOptions {
      * This allows you to emulate Adobe AIR or Adobe Flash Player.
      */
     playerRuntime?: PlayerRuntime;
+
+    /**
+     * The version of Flash Player to emulate: release or debugger.
+     *
+     * @default PlayerMode.Release
+     */
+    playerMode?: PlayerMode;
 
     /**
      * An object mapping gamepad button names to ActionScript key codes.

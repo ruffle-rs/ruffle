@@ -14,7 +14,8 @@ use ruffle_core::events::{GamepadButton, KeyCode};
 use ruffle_core::font::{DefaultFont, FontFileData};
 use ruffle_core::ttf_parser;
 use ruffle_core::{
-    Color, Player, PlayerBuilder, PlayerRuntime, StageAlign, StageScaleMode, TickMode, swf,
+    Color, Player, PlayerBuilder, PlayerMode, PlayerRuntime, StageAlign, StageScaleMode, TickMode,
+    swf,
 };
 use ruffle_render::backend::RenderBackend;
 use ruffle_render::quality::StageQuality;
@@ -61,6 +62,7 @@ pub struct RuffleInstanceBuilder {
     pub(crate) socket_proxy: Vec<SocketProxy>,
     pub(crate) credential_allow_list: Vec<String>,
     pub(crate) player_runtime: PlayerRuntime,
+    pub(crate) player_mode: PlayerMode,
     pub(crate) volume: f32,
     pub(crate) default_fonts: HashMap<DefaultFont, Vec<String>>,
     pub(crate) custom_fonts: Vec<(String, Vec<u8>)>,
@@ -101,6 +103,7 @@ impl Default for RuffleInstanceBuilder {
             socket_proxy: vec![],
             credential_allow_list: vec![],
             player_runtime: PlayerRuntime::FlashPlayer,
+            player_mode: PlayerMode::Release,
             volume: 1.0,
             default_fonts: HashMap::new(),
             custom_fonts: vec![],
@@ -294,6 +297,15 @@ impl RuffleInstanceBuilder {
         self.player_runtime = match value {
             "air" => PlayerRuntime::AIR,
             "flashPlayer" => PlayerRuntime::FlashPlayer,
+            _ => return,
+        };
+    }
+
+    #[wasm_bindgen(js_name = "setPlayerMode")]
+    pub fn set_player_mode(&mut self, value: &str) {
+        self.player_mode = match value {
+            "release" => PlayerMode::Release,
+            "debug" => PlayerMode::Debug,
             _ => return,
         };
     }
@@ -708,6 +720,7 @@ impl RuffleInstanceBuilder {
             .with_max_execution_duration(self.max_execution_duration)
             .with_player_version(self.player_version)
             .with_player_runtime(self.player_runtime)
+            .with_player_mode(self.player_mode)
             .with_allow_networking(self.allow_networking)
             .with_compatibility_rules(self.compatibility_rules.clone())
             .with_quality(self.quality)
