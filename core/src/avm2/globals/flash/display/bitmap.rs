@@ -143,6 +143,10 @@ pub fn set_bitmap_data<'gc>(
         };
 
         bitmap.set_bitmap_data(activation.context, bitmap_data);
+
+        // Flash Player resets these even when assigning the same BitmapData.
+        bitmap.set_smoothing(false);
+        bitmap.set_pixel_snapping(PixelSnapping::Auto);
     }
 
     Ok(Value::Undefined)
