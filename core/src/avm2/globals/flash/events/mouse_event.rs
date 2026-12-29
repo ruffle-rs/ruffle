@@ -57,7 +57,7 @@ pub(super) fn local_to_stage_x<'gc>(
             let global = target.local_to_global(local);
             return Ok(Value::Number(global.x.to_pixels()));
         } else {
-            return Ok(Value::Number(local_x * 0.0));
+            return Ok(Value::Number(0.0));
         }
     }
 
@@ -83,7 +83,7 @@ pub(super) fn local_to_stage_y<'gc>(
             let global = target.local_to_global(local);
             return Ok(Value::Number(global.y.to_pixels()));
         } else {
-            return Ok(Value::Number(local_y * 0.0));
+            return Ok(Value::Number(0.0));
         }
     }
 
