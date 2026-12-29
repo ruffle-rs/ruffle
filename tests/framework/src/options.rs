@@ -16,6 +16,7 @@ use crate::options::image_comparison::ImageComparison;
 use crate::options::known_failure::KnownFailure;
 use crate::options::player::PlayerOptions;
 use anyhow::{Result, bail};
+use regex::Regex;
 use ruffle_render::quality::StageQuality;
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
@@ -144,6 +145,7 @@ pub struct TestOptions {
 
     pub num_ticks: Option<u32>,
     pub tick_rate: Option<f64>,
+    pub swf_path: String,
     pub output_path: String,
     pub sleep_to_meet_frame_rate: bool,
     pub image_comparisons: HashMap<String, ImageComparison>,
@@ -169,6 +171,7 @@ impl Default for TestOptions {
             shared: TestSharedOptions::default_arc(),
             num_ticks: None,
             tick_rate: None,
+            swf_path: "test.swf".to_string(),
             output_path: "output.txt".to_string(),
             sleep_to_meet_frame_rate: false,
             image_comparisons: Default::default(),
@@ -260,6 +263,16 @@ impl TestOptions {
     }
 
     fn validate(&self) -> Result<()> {
+        static SWF_PATH: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"^test(\.[A-Za-z0-9_-]+)*\.swf$").unwrap());
+
+        if !SWF_PATH.is_match(&self.swf_path) {
+            bail!(
+                "'swf_path' must be 'test.swf' or 'test.<something>.swf', not '{}'.",
+                self.swf_path
+            );
+        }
+
         if !self.image_comparisons.is_empty() {
             let mut seen_triggers = HashSet::new();
             for comparison in self.image_comparisons.values() {
@@ -309,6 +322,10 @@ impl TestOptions {
                 .shared_objects
                 .values()
                 .any(|so| so.known_failure == Some(true))
+    }
+
+    pub fn swf_path(&self, test_directory: &VfsPath) -> Result<VfsPath> {
+        Ok(test_directory.join(&self.swf_path)?)
     }
 
     pub fn output_path(&self, test_directory: &VfsPath) -> Result<VfsPath> {
@@ -474,5 +491,40 @@ nondeterministic = true
             error.to_string(),
             "SharedObject 'localhost//NonDeterministic' cannot use 'nondeterministic = true' without an 'expected' output."
         );
+    }
+
+    #[test]
+    fn swf_path_is_validated() {
+        let is_valid = |swf_path: &str| {
+            let options = TestOptions {
+                num_ticks: Some(1),
+                swf_path: swf_path.to_string(),
+                ..Default::default()
+            };
+
+            options.validate().is_ok()
+        };
+
+        for swf_path in [
+            "test.swf",
+            "test.swf9.swf",
+            "test.windows.swf9.swf",
+            "test.fp10_debug-x.swf",
+        ] {
+            assert!(is_valid(swf_path), "{swf_path}");
+        }
+
+        for swf_path in [
+            "",
+            "child.swf",
+            "test..swf",
+            "test.a..b.swf",
+            "test.a/b.swf",
+            "test.a\\b.swf",
+            "test.swf\n",
+            "../test.swf",
+        ] {
+            assert!(!is_valid(swf_path), "{swf_path}");
+        }
     }
 }

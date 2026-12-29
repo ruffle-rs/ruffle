@@ -62,6 +62,10 @@ filter = 'os = "windows"'
 #    `known_failure.ruffle_check = false`.
 known_failure = false
 
+# Path (relative to the directory containing test.toml) to the SWF to run.
+# Has to be `test.swf` or `test.<something>.swf`, to tell it apart from other SWFs used by the test.
+swf_path = "test.swf"
+
 # Path (relative to the directory containing test.toml) to the expected output
 output_path = "output.txt"
 
@@ -379,6 +383,34 @@ player_options.version = 9
 [subtests.fp10]
 output_path = "output.fp10.txt"
 player_options.version = 10
+```
+
+Subtests can also run different SWFs, for example the same source compiled for several SWF versions:
+
+```toml
+num_ticks = 1
+
+[subtests.swf9]
+swf_path = "test.swf9.swf"
+output_path = "output.swf9.txt"
+
+[subtests.swf10]
+swf_path = "test.swf10.swf"
+output_path = "output.swf10.txt"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf9.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Asc"
+target = "test.swf10.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 10
 ```
 
 ## Quit on demand
