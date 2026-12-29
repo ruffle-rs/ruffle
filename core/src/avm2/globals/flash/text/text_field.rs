@@ -1026,7 +1026,7 @@ pub fn set_anti_alias_type<'gc>(
 
         if &new_type == b"advanced" {
             this.set_render_settings(old_settings.with_advanced_rendering());
-        } else if &new_type == b"normal" {
+        } else {
             this.set_render_settings(old_settings.with_normal_rendering());
         }
     }
