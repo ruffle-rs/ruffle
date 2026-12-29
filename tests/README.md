@@ -114,7 +114,9 @@ with_video = false
 # The runtime to emulate ("FlashPlayer" or "AIR"). Defaults to "FlashPlayer".
 runtime = "AIR"
 
-# The version of the player to emulate. If not set, it uses the newest one ruffle knows about.
+# The version of the player to emulate. If not set, it uses Ruffle's default one.
+# It's either a major version, or a string with one to four parts (e.g. "10.3" or "10.3.183.90"),
+# where an incomplete version stands for the last version starting with it.
 version = 32
 
 # The platform of the Flash Player the expected output comes from, where its

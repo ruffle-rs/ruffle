@@ -1,10 +1,10 @@
-use ruffle_core::EmulatedPlatform;
+use ruffle_core::{EmulatedPlatform, PlayerVersion};
 use serde::Deserialize;
 use std::path::PathBuf;
 
-#[derive(Deserialize, Debug, Default)]
+#[derive(Deserialize, Debug)]
 pub struct FlashPlayerDefinition {
-    pub version: u8,
+    pub version: PlayerVersion,
 
     /// The player's executable, relative to the config file. An executable
     /// given by its name alone is looked up in `PATH`.
@@ -117,7 +117,7 @@ impl FlashHarnessConfig {
     /// Returns the first player with the given version, and platform if given.
     pub fn get_player(
         &self,
-        version: u8,
+        version: PlayerVersion,
         platform: Option<EmulatedPlatform>,
     ) -> Option<&FlashPlayerDefinition> {
         self.players.iter().find(|player| {
