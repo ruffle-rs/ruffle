@@ -10,6 +10,7 @@ use crate::ecma_conversions::f64_to_wrapping_i32;
 use crate::string::AvmString;
 use bitflags::bitflags;
 use gc_arena::Mutation;
+use ruffle_common::fp;
 use ruffle_macros::istr;
 use std::cmp::Ordering;
 
@@ -152,7 +153,7 @@ impl<'gc> ArrayBuilder<'gc> {
 
         // Flash Player 9-17 doesn't set `constructor` when global `Array` has no `prototype`.
         // Flash Player 24+ does (versions in between are untested).
-        if proto.is_none() && activation.context.player_version <= 17 {
+        if proto.is_none() && activation.context.player_version <= fp!("17") {
             constructor = None;
         }
 

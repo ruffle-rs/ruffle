@@ -26,6 +26,7 @@ use crate::string::AvmString;
 use crate::types::{Degrees, Percent};
 use crate::vminterface::Instantiator;
 use crate::{avm2_stub_getter, avm2_stub_setter};
+use ruffle_common::fp;
 use ruffle_render::filters::Filter;
 use ruffle_render::scale9;
 use std::str::FromStr;
@@ -909,7 +910,7 @@ pub fn set_blend_mode<'gc>(
         let mode = args.get_string_non_null(activation, 0, "blendMode")?;
 
         let mut parsed = ExtendedBlendMode::from_str(&mode.to_string()).ok();
-        if activation.context.player_version < 10
+        if activation.context.player_version < fp!("10")
             && matches!(parsed, Some(ExtendedBlendMode::Shader))
         {
             // Flash Player 9 doesn't accept the shader blend mode. Later

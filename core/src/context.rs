@@ -48,6 +48,7 @@ use core::fmt;
 use enum_map::Enum;
 use enum_map::EnumMap;
 use gc_arena::{Collect, Mutation};
+use ruffle_common::player_version::PlayerVersion;
 use ruffle_render::backend::{BitmapCacheEntry, RenderBackend};
 use ruffle_render::commands::{CommandHandler, CommandList};
 use ruffle_render::matrix::Matrix;
@@ -84,11 +85,7 @@ pub struct UpdateContext<'gc> {
     pub library: &'gc mut Library<'gc>,
 
     /// The version of the Flash Player we are emulating.
-    /// TODO: This is a little confusing because this represents the player's max SWF version,
-    /// which is an integer (e.g. 13), but "Flash Player version" is a triplet (11.6.0), and these
-    /// aren't in sync. It may be better to have separate `player_swf_version` and `player_version`
-    /// variables.
-    pub player_version: u8,
+    pub player_version: PlayerVersion,
 
     pub player_mode: PlayerMode,
 

@@ -67,6 +67,7 @@ pub use player::{
     EmulatedPlatform, Player, PlayerBuilder, PlayerMode, PlayerRuntime, StaticCallstack, TickMode,
 };
 pub use ruffle_common::duration::FloatDuration;
+pub use ruffle_common::player_version::PlayerVersion;
 pub use ruffle_render::backend::ViewportDimensions;
 pub use swf;
 pub use swf::Color;
@@ -74,10 +75,10 @@ pub use timer::TimerClock;
 pub use ttf_parser;
 
 /// The newest Flash Player version known to Ruffle.
-pub const NEWEST_PLAYER_VERSION: u8 = 51;
+pub const NEWEST_PLAYER_VERSION: PlayerVersion = PlayerVersion::last_of_major(51);
 
 /// The default Flash Player version that Ruffle will emulate.
-pub const DEFAULT_PLAYER_VERSION: u8 = 32;
+pub const DEFAULT_PLAYER_VERSION: PlayerVersion = PlayerVersion::last_of_major(32);
 
 /// Path to the raw playerglobal ABC, for use as an `asc.jar` import library.
 pub const PLAYERGLOBAL_ABC_PATH: &str = env!("RUFFLE_PLAYERGLOBAL_ABC_PATH");

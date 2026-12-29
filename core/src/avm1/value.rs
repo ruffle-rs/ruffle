@@ -1,3 +1,4 @@
+use crate::PlayerVersion;
 use crate::avm1::Object;
 use crate::avm1::activation::Activation;
 use crate::avm1::error::Error;
@@ -10,6 +11,7 @@ use crate::ecma_conversions::{
 };
 use crate::string::{AvmAtom, AvmString, Integer, WStr};
 use gc_arena::Collect;
+use ruffle_common::fp;
 use ruffle_macros::istr;
 use std::{io::Write, mem::size_of, num::Wrapping};
 
@@ -450,7 +452,7 @@ impl<'gc> Value<'gc> {
         }
     }
 
-    pub fn as_blend_mode(&self, player_version: u8) -> Option<ExtendedBlendMode> {
+    pub fn as_blend_mode(&self, player_version: PlayerVersion) -> Option<ExtendedBlendMode> {
         match *self {
             Value::Undefined | Value::Null => Some(ExtendedBlendMode::Normal),
             // The low byte of the number is used (e.g. 257 is 1). This is
@@ -465,10 +467,10 @@ impl<'gc> Value<'gc> {
                     // "shader", and "shader" set from AVM2 reads back as "" in
                     // AVM1, so it's most likely the shader blend mode (see
                     // mixed_avm/avm2_loads_avm1_blend_mode).
-                    15 if player_version >= 10 => Some(ExtendedBlendMode::Shader),
+                    15 if player_version >= fp!("10") => Some(ExtendedBlendMode::Shader),
                     n => swf::BlendMode::from_u8(n).map(Into::into),
                 };
-                if player_version <= 9 {
+                if player_version <= fp!("9") {
                     // Flash Player 9 keeps any other number too, and reads it
                     // back as undefined.
                     Some(mode.unwrap_or(ExtendedBlendMode::Unknown(n)))

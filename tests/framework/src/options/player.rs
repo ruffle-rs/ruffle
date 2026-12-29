@@ -3,7 +3,7 @@ use crate::environment::{Environment, RenderInterface};
 use crate::options::RenderOptions;
 use ruffle_core::config::NetworkingAccessMode;
 use ruffle_core::tag_utils::SwfMovieData;
-use ruffle_core::{EmulatedPlatform, PlayerBuilder, PlayerMode, PlayerRuntime};
+use ruffle_core::{EmulatedPlatform, PlayerBuilder, PlayerMode, PlayerRuntime, PlayerVersion};
 use ruffle_render::backend::{RenderBackend, ViewportDimensions};
 use serde::Deserialize;
 use std::time::Duration;
@@ -41,7 +41,7 @@ impl PlayerOptions {
 
         player_builder = player_builder
             .with_player_runtime(self.runtime)
-            .with_player_version(self.version)
+            .with_player_version(self.version.map(PlayerVersion::last_of_major))
             .with_allow_networking(self.allow_networking.unwrap_or(NetworkingAccessMode::All))
             // Assume flashplayerdebugger is used in tests
             .with_player_mode(self.mode.unwrap_or(PlayerMode::Debug))

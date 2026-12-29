@@ -1,9 +1,11 @@
+use crate::PlayerVersion;
 use crate::avm1::Avm1StrRepresentable;
 use crate::context::UpdateContext;
 use crate::player::PlayerRuntime;
 use bitflags::bitflags;
 use core::fmt;
 use fluent_templates::{LanguageIdentifier, langid};
+use ruffle_common::fp;
 use ruffle_macros::{Avm1Enum, Avm2Enum};
 
 /// Available cpu architectures
@@ -63,7 +65,7 @@ pub enum Manufacturer {
 }
 
 impl Manufacturer {
-    pub fn get_manufacturer_string(&self, version: u8) -> String {
+    pub fn get_manufacturer_string(&self, version: PlayerVersion) -> String {
         let os_part = match self {
             Manufacturer::Windows => "Windows",
             Manufacturer::Macintosh => "Macintosh",
@@ -71,7 +73,7 @@ impl Manufacturer {
             Manufacturer::Other(name) => name.as_str(),
         };
 
-        if version <= 8 {
+        if version <= fp!("8") {
             format!("Macromedia {os_part}")
         } else {
             format!("Adobe {os_part}")
@@ -114,13 +116,13 @@ pub enum Language {
 }
 
 impl Language {
-    pub fn get_language_code(&self, player_version: u8) -> &str {
+    pub fn get_language_code(&self, player_version: PlayerVersion) -> &str {
         match self {
             Language::Czech => "cs",
             Language::Danish => "da",
             Language::Dutch => "nl",
             Language::English => {
-                if player_version < 7 {
+                if player_version < fp!("7") {
                     "en-US"
                 } else {
                     "en"
@@ -310,11 +312,11 @@ impl SystemProperties {
         }
     }
 
-    pub fn get_version_string(&self, player_version: u8) -> String {
+    pub fn get_version_string(&self, player_version: PlayerVersion) -> String {
         format!(
-            "{} {},0,0,0",
+            "{} {}",
             self.manufacturer.get_platform_name(),
-            player_version
+            player_version.to_reported_string()
         )
     }
 

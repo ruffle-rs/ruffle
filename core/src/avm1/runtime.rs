@@ -1,3 +1,4 @@
+use crate::PlayerVersion;
 use crate::avm1;
 use crate::avm1::function::ExecutionReason;
 use crate::avm1::globals::create_globals;
@@ -52,7 +53,7 @@ impl<'gc> GlobalEnv<'gc> {
 #[collect(no_drop)]
 pub struct Avm1<'gc> {
     /// The Flash Player version we're emulating.
-    player_version: u8,
+    player_version: PlayerVersion,
 
     /// The constant pool to use for new activations from code sources that
     /// don't close over the constant pool they were defined with.
@@ -111,7 +112,7 @@ pub struct Avm1<'gc> {
 }
 
 impl<'gc> Avm1<'gc> {
-    pub fn new(context: &mut StringContext<'gc>, player_version: u8) -> Self {
+    pub fn new(context: &mut StringContext<'gc>, player_version: PlayerVersion) -> Self {
         let gc_context = context.gc();
 
         Self {
@@ -429,7 +430,7 @@ impl<'gc> Avm1<'gc> {
     }
 
     /// The Flash Player version we're emulating.
-    pub fn player_version(&self) -> u8 {
+    pub fn player_version(&self) -> PlayerVersion {
         self.player_version
     }
 

@@ -47,7 +47,10 @@ pub fn get_version<'gc>(
     };
     Ok(AvmString::new_utf8(
         activation.gc(),
-        format!("{os} {},0,0,0", activation.avm2().player_version),
+        format!(
+            "{os} {}",
+            activation.avm2().player_version.to_reported_string()
+        ),
     )
     .into())
 }
