@@ -915,6 +915,10 @@ impl<'gc> Value<'gc> {
     ) -> Result<String, Error<'gc>> {
         Ok(match self {
             Value::String(s) => format!("\"{s}\""),
+            Value::Object(Object::ClassObject(class)) => {
+                format!("{}$", class.inner_class_definition().name().to_debug_name())
+            }
+            Value::Object(Object::FunctionObject(_)) => "Function".to_string(),
             Value::Object(obj) => {
                 // Flash prints the class name (ignoring the toString() impl on the object),
                 // followed by something that looks like an address (it varies between executions).
