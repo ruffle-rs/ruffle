@@ -322,8 +322,13 @@ fn decode<'gc>(
                 bytes.push(byte);
             }
 
-            // Code points above U+10FFFF are invalid.
-            if n == 4 && (bytes[0], bytes[1]) >= (0xF4, 0x90) {
+            // Overlong sequences and code points above U+10FFFF are invalid.
+            let is_valid = match n {
+                2 => bytes[0] >= 0xC2,
+                3 => (bytes[0], bytes[1]) >= (0xE0, 0xA0),
+                _ => ((0xF0, 0x90)..(0xF4, 0x90)).contains(&(bytes[0], bytes[1])),
+            };
+            if !is_valid {
                 return Err(make_error_1052(activation, func_name));
             }
         }
