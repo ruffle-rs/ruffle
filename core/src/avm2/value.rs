@@ -919,6 +919,14 @@ impl<'gc> Value<'gc> {
                 format!("{}$", class.inner_class_definition().name().to_debug_name())
             }
             Value::Object(Object::FunctionObject(_)) => "Function".to_string(),
+            Value::Object(Object::NamespaceObject(ns)) => {
+                ns.namespace().as_uri(activation.strings()).to_string()
+            }
+            // The elements aren't printed, even when there are any
+            Value::Object(Object::ArrayObject(_)) => "[]@00000000000".to_string(),
+            Value::Object(Object::DateObject(date)) => {
+                format!("<{}>@00000000000", date.to_date_string(activation.context))
+            }
             Value::Object(obj) => {
                 // Flash prints the class name (ignoring the toString() impl on the object),
                 // followed by something that looks like an address (it varies between executions).

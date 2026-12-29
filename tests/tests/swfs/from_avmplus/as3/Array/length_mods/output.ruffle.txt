@@ -7,7 +7,7 @@ length indirect 1K PASSED!
 length direct wrap PASSED!
 length indirect wrap PASSED!
 pub pop arrays PASSED!
-TypeError: Error #1034: Type Coercion failed: cannot convert Object@00000000000 to Namespace.
+TypeError: Error #1034: Type Coercion failed: cannot convert http://adobe.com/AS3/2006/builtin to Namespace.
 	at MethodInfo-10()
 	at Array/http://adobe.com/AS3/2006/builtin::map()
 	at MethodInfo-32()

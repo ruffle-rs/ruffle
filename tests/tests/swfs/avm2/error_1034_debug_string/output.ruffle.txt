@@ -1,14 +1,14 @@
-Date || TypeError: Error #1034: Type Coercion failed: cannot convert Date@ADDRESS to flash.geom.Point.
-invalid Date || TypeError: Error #1034: Type Coercion failed: cannot convert Date@ADDRESS to flash.geom.Point.
+Date || TypeError: Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 03:04:05 GMT+0545 2009>@ADDRESS to flash.geom.Point.
+invalid Date || TypeError: Error #1034: Type Coercion failed: cannot convert <Invalid Date>@ADDRESS to flash.geom.Point.
 Date class || TypeError: Error #1034: Type Coercion failed: cannot convert Date$ to flash.geom.Point.
 Point class || TypeError: Error #1034: Type Coercion failed: cannot convert flash.geom::Point$ to flash.geom.Point.
 int class || TypeError: Error #1034: Type Coercion failed: cannot convert int$ to flash.geom.Point.
 Object class || TypeError: Error #1034: Type Coercion failed: cannot convert Object$ to flash.geom.Point.
 interface || TypeError: Error #1034: Type Coercion failed: cannot convert flash.events::IEventDispatcher$ to flash.geom.Point.
 plain Object || TypeError: Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
-empty Array || TypeError: Error #1034: Type Coercion failed: cannot convert Array@ADDRESS to flash.geom.Point.
-Array w/ elems || TypeError: Error #1034: Type Coercion failed: cannot convert Array@ADDRESS to flash.geom.Point.
-Array subclass || TypeError: Error #1034: Type Coercion failed: cannot convert MyArray@ADDRESS to flash.geom.Point.
+empty Array || TypeError: Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+Array w/ elems || TypeError: Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+Array subclass || TypeError: Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
 Array class || TypeError: Error #1034: Type Coercion failed: cannot convert Array$ to flash.geom.Point.
 custom toString || TypeError: Error #1034: Type Coercion failed: cannot convert HasToString@ADDRESS to flash.geom.Point.
 function literal || TypeError: Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
@@ -16,8 +16,8 @@ new Function() || TypeError: Error #1034: Type Coercion failed: cannot convert F
 Function class || TypeError: Error #1034: Type Coercion failed: cannot convert Function$ to flash.geom.Point.
 instance method || TypeError: Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
 static method || TypeError: Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
-Namespace || TypeError: Error #1034: Type Coercion failed: cannot convert Namespace@ADDRESS to flash.geom.Point.
-empty Namespace || TypeError: Error #1034: Type Coercion failed: cannot convert Namespace@ADDRESS to flash.geom.Point.
+Namespace || TypeError: Error #1034: Type Coercion failed: cannot convert http://x to flash.geom.Point.
+empty Namespace || TypeError: Error #1034: Type Coercion failed: cannot convert  to flash.geom.Point.
 QName || TypeError: Error #1034: Type Coercion failed: cannot convert QName@ADDRESS to flash.geom.Point.
 XML || TypeError: Error #1034: Type Coercion failed: cannot convert XML@ADDRESS to flash.geom.Point.
 XMLList || TypeError: Error #1034: Type Coercion failed: cannot convert XMLList@ADDRESS to flash.geom.Point.

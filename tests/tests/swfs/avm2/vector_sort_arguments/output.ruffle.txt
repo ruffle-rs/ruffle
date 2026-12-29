@@ -88,7 +88,7 @@ TypeError: Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to F
 vector: [3, 20, 1, 10]
 /// sort([16])
 caught: [class TypeError]
-TypeError: Error #1034: Type Coercion failed: cannot convert Array@ADDRESS to Function.
+TypeError: Error #1034: Type Coercion failed: cannot convert []@ADDRESS to Function.
 	at Vector.<int>/http://adobe.com/AS3/2006/builtin::sort()
 	at Function/http://adobe.com/AS3/2006/builtin::apply()
 	at Test$/run()
