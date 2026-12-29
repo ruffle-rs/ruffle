@@ -918,7 +918,19 @@ impl<'gc> Value<'gc> {
             Value::Object(Object::ClassObject(class)) => {
                 format!("{}$", class.inner_class_definition().name().to_debug_name())
             }
-            Value::Object(Object::FunctionObject(_)) => "Function".to_string(),
+            Value::Object(Object::FunctionObject(function)) => {
+                let method = function.executable();
+                if let Some(receiver) = method.bound_receiver() {
+                    // The receiver may be a method too (e.g. `object.method.call`)
+                    //
+                    // Note: Flash Player can overflow its stack here and Ruffle
+                    //       follows because it's easier to implement.
+                    let receiver = receiver.as_debug_string(activation)?;
+                    format!("MC{{{receiver} {}}}@00000000000", method.debug_full_name())
+                } else {
+                    "Function".to_string()
+                }
+            }
             Value::Object(Object::NamespaceObject(ns)) => {
                 ns.namespace().as_uri(activation.strings()).to_string()
             }

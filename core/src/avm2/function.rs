@@ -87,6 +87,10 @@ impl<'gc> BoundMethod<'gc> {
         self.method
     }
 
+    pub fn bound_receiver(&self) -> Option<Value<'gc>> {
+        self.bound_receiver
+    }
+
     pub fn debug_full_name(&self) -> WString {
         let mut output = WString::new();
         display_function(&mut output, self.as_method());

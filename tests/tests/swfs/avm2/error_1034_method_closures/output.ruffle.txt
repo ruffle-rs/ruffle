@@ -1,127 +1,127 @@
 === access ===
 -- public
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/publicMethod()}@ADDRESS to flash.geom.Point.
 -- private
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/privateMethod()}@ADDRESS to flash.geom.Point.
 -- protected
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/protectedMethod()}@ADDRESS to flash.geom.Point.
 -- internal
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/internalMethod()}@ADDRESS to flash.geom.Point.
 -- namespace
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/http://example.org/custom::namespaceMethod()}@ADDRESS to flash.geom.Point.
 -- public static
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test$ Test$/publicStatic()}@ADDRESS to flash.geom.Point.
 -- private static
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test$ Test$/privateStatic()}@ADDRESS to flash.geom.Point.
 -- with arguments
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/withArguments()}@ADDRESS to flash.geom.Point.
 -- getter that returns a function
 Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
 -- getter that returns a method
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS Test/privateMethod()}@ADDRESS to flash.geom.Point.
 -- script function
 Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
 -- package function
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{global@ADDRESS global/pkg::packageFunction()}@ADDRESS to flash.geom.Point.
 === classes ===
 -- public class in a package
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{pkg::Methods@ADDRESS pkg::Methods/method()}@ADDRESS to flash.geom.Point.
 -- internal class in a package
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{InternalMethods@ADDRESS InternalMethods/method()}@ADDRESS to flash.geom.Point.
 -- static, public class in a package
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{pkg::Methods$ pkg::Methods$/create()}@ADDRESS to flash.geom.Point.
 -- static, internal class in a package
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{InternalMethods$ InternalMethods$/staticMethod()}@ADDRESS to flash.geom.Point.
 -- base
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Base@ADDRESS Base/inherited()}@ADDRESS to flash.geom.Point.
 -- inherited
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Derived@ADDRESS Base/inherited()}@ADDRESS to flash.geom.Point.
 -- overridden
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Derived@ADDRESS Derived/overridden()}@ADDRESS to flash.geom.Point.
 -- super
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Derived@ADDRESS Base/overridden()}@ADDRESS to flash.geom.Point.
 -- interface
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Derived@ADDRESS Derived/fromInterface()}@ADDRESS to flash.geom.Point.
 -- static of a base class
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Base$ Base$/staticMethod()}@ADDRESS to flash.geom.Point.
 === receivers ===
 -- array
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{[]@ADDRESS Array/http://adobe.com/AS3/2006/builtin::push()}@ADDRESS to flash.geom.Point.
 -- array subclass
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{[]@ADDRESS ArrayWithMethod/method()}@ADDRESS to flash.geom.Point.
 -- date
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{<Fri Feb 27 03:04:05 GMT+0545 2009>@ADDRESS Date/http://adobe.com/AS3/2006/builtin::getTime()}@ADDRESS to flash.geom.Point.
 -- invalid date
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{<Invalid Date>@ADDRESS Date/http://adobe.com/AS3/2006/builtin::getTime()}@ADDRESS to flash.geom.Point.
 -- class
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Date$ Date$/parse()}@ADDRESS to flash.geom.Point.
 -- function
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Function Function/http://adobe.com/AS3/2006/builtin::call()}@ADDRESS to flash.geom.Point.
 -- noisy object
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Noisy@ADDRESS Noisy/toString()}@ADDRESS to flash.geom.Point.
 -- string
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{"text" String/http://adobe.com/AS3/2006/builtin::charAt()}@ADDRESS to flash.geom.Point.
 -- string with quotes
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{"a"b" String/http://adobe.com/AS3/2006/builtin::charAt()}@ADDRESS to flash.geom.Point.
 -- empty string
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{"" String/http://adobe.com/AS3/2006/builtin::charAt()}@ADDRESS to flash.geom.Point.
 -- int
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{5 Number/http://adobe.com/AS3/2006/builtin::toFixed()}@ADDRESS to flash.geom.Point.
 -- negative int
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{-5 Number/http://adobe.com/AS3/2006/builtin::toFixed()}@ADDRESS to flash.geom.Point.
 -- large int
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{1073741824 Number/http://adobe.com/AS3/2006/builtin::toFixed()}@ADDRESS to flash.geom.Point.
 -- Number
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{1.5 Number/http://adobe.com/AS3/2006/builtin::toFixed()}@ADDRESS to flash.geom.Point.
 -- NaN
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{NaN Number/http://adobe.com/AS3/2006/builtin::toFixed()}@ADDRESS to flash.geom.Point.
 -- Boolean
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{true Boolean/http://adobe.com/AS3/2006/builtin::valueOf()}@ADDRESS to flash.geom.Point.
 -- XML
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{XML@ADDRESS XML/http://adobe.com/AS3/2006/builtin::toXMLString()}@ADDRESS to flash.geom.Point.
 -- XMLList
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{XMLList@ADDRESS XMLList/http://adobe.com/AS3/2006/builtin::toXMLString()}@ADDRESS to flash.geom.Point.
 -- QName
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{QName@ADDRESS QName/http://adobe.com/AS3/2006/builtin::toString()}@ADDRESS to flash.geom.Point.
 -- Namespace
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{uri Namespace/http://adobe.com/AS3/2006/builtin::toString()}@ADDRESS to flash.geom.Point.
 -- RegExp
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{RegExp@ADDRESS RegExp/http://adobe.com/AS3/2006/builtin::exec()}@ADDRESS to flash.geom.Point.
 -- vector
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Vector.<int>@ADDRESS Vector.<int>/http://adobe.com/AS3/2006/builtin::push()}@ADDRESS to flash.geom.Point.
 -- Error
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Error@ADDRESS Error/getStackTrace()}@ADDRESS to flash.geom.Point.
 === builtins ===
 -- trace
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{global@ADDRESS global/trace()}@ADDRESS to flash.geom.Point.
 -- getTimer
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{global@ADDRESS global/flash.utils::getTimer()}@ADDRESS to flash.geom.Point.
 -- parseInt
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{global@ADDRESS global/parseInt()}@ADDRESS to flash.geom.Point.
 -- Math.sin
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Math$ Math$/sin()}@ADDRESS to flash.geom.Point.
 -- String.fromCharCode
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{String$ String$/http://adobe.com/AS3/2006/builtin::fromCharCode()}@ADDRESS to flash.geom.Point.
 -- Point.distance
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{flash.geom::Point$ flash.geom::Point$/distance()}@ADDRESS to flash.geom.Point.
 -- Point.add
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{flash.geom::Point@ADDRESS flash.geom::Point/add()}@ADDRESS to flash.geom.Point.
 -- ByteArray.readInt
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{flash.utils::ByteArray@ADDRESS flash.utils::ByteArray/readInt()}@ADDRESS to flash.geom.Point.
 -- Sprite.addChild
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Test@ADDRESS flash.display::DisplayObjectContainer/addChild()}@ADDRESS to flash.geom.Point.
 -- Object.hasOwnProperty
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Object@ADDRESS Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()}@ADDRESS to flash.geom.Point.
 -- prototype function
 Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
 -- hasOwnProperty from the prototype
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{Object@ADDRESS Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty()}@ADDRESS to flash.geom.Point.
 === nested ===
 -- call
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{MC{Test@ADDRESS Test/publicMethod()}@ADDRESS Function/http://adobe.com/AS3/2006/builtin::call()}@ADDRESS to flash.geom.Point.
 -- call of call
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{MC{MC{Test@ADDRESS Test/publicMethod()}@ADDRESS Function/http://adobe.com/AS3/2006/builtin::call()}@ADDRESS Function/http://adobe.com/AS3/2006/builtin::call()}@ADDRESS to flash.geom.Point.
 -- call of a static method
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{MC{Test$ Test$/publicStatic()}@ADDRESS Function/http://adobe.com/AS3/2006/builtin::call()}@ADDRESS to flash.geom.Point.
 -- call of a method of an array
-Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+Error #1034: Type Coercion failed: cannot convert MC{MC{[]@ADDRESS Array/http://adobe.com/AS3/2006/builtin::push()}@ADDRESS Function/http://adobe.com/AS3/2006/builtin::apply()}@ADDRESS to flash.geom.Point.
