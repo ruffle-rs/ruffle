@@ -1,0 +1,1233 @@
+// [class int]
+no arguments: number 0
+undefined undefined: number 0
+object null: number 0
+boolean true: number 1
+number 0: number 0
+number -1.5: number -1
+number 4294967296.5: number 0
+number NaN: number 0
+string : number 0
+string  12 : number 12
+string 0x1f: number 31
+string <a/>: number 0
+string text: number 0
+object [object Object]: number 0
+array 2 number 1|number 2: number 0
+convertible: number 7
+two arguments: number 1
+three arguments: number 0
+// [class uint]
+no arguments: number 0
+undefined undefined: number 0
+object null: number 0
+boolean true: number 1
+number 0: number 0
+number -1.5: number 4294967295
+number 4294967296.5: number 0
+number NaN: number 0
+string : number 0
+string  12 : number 12
+string 0x1f: number 31
+string <a/>: number 0
+string text: number 0
+object [object Object]: number 0
+array 2 number 1|number 2: number 0
+convertible: number 7
+two arguments: number 1
+three arguments: number 0
+// [class Number]
+no arguments: number 0
+undefined undefined: number NaN
+object null: number 0
+boolean true: number 1
+number 0: number 0
+number -1.5: number -1.5
+number 4294967296.5: number 4294967296.5
+number NaN: number NaN
+string : number 0
+string  12 : number 12
+string 0x1f: number 31
+string <a/>: number NaN
+string text: number NaN
+object [object Object]: number NaN
+array 2 number 1|number 2: number NaN
+convertible: number 7
+two arguments: number 1
+three arguments: number NaN
+// [class Boolean]
+no arguments: boolean false
+undefined undefined: boolean false
+object null: boolean false
+boolean true: boolean true
+number 0: boolean false
+number -1.5: boolean true
+number 4294967296.5: boolean true
+number NaN: boolean false
+string : boolean false
+string  12 : boolean true
+string 0x1f: boolean true
+string <a/>: boolean true
+string text: boolean true
+object [object Object]: boolean true
+array 2 number 1|number 2: boolean true
+convertible: boolean true
+two arguments: boolean true
+three arguments: boolean true
+// [class String]
+no arguments: string 
+undefined undefined: string undefined
+object null: string null
+boolean true: string true
+number 0: string 0
+number -1.5: string -1.5
+number 4294967296.5: string 4294967296.5
+number NaN: string NaN
+string : string 
+string  12 : string  12 
+string 0x1f: string 0x1f
+string <a/>: string <a/>
+string text: string text
+object [object Object]: string [object Object]
+array 2 number 1|number 2: string 1,2
+convertible: string 8
+two arguments: string 1
+three arguments: string a
+// [class Object]
+no arguments: object [object Object]
+undefined undefined: object [object Object]
+object null: object [object Object]
+boolean true: boolean true
+number 0: number 0
+number -1.5: number -1.5
+number 4294967296.5: number 4294967296.5
+number NaN: number NaN
+string : string 
+string  12 : string  12 
+string 0x1f: string 0x1f
+string <a/>: string <a/>
+string text: string text
+object [object Object]: object [object Object]
+array 2 number 1|number 2: array 2 number 1|number 2
+convertible: convertible
+two arguments: number 1
+three arguments: string a
+// [class Array]
+no arguments: array 0 
+undefined undefined: array 1 undefined undefined
+object null: array 1 object null
+boolean true: array 1 boolean true
+number 0: array 0 
+number -1.5: [class RangeError]
+  RangeError: Error #1005: Array index is not a positive integer (-1.5).
+	at Error$/throwError()
+	at Array()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class RangeError]
+  RangeError: Error #1005: Array index is not a positive integer (4294967296.5).
+	at Error$/throwError()
+	at Array()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class RangeError]
+  RangeError: Error #1005: Array index is not a positive integer (NaN).
+	at Error$/throwError()
+	at Array()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : array 1 string 
+string  12 : array 1 string  12 
+string 0x1f: array 1 string 0x1f
+string <a/>: array 1 string <a/>
+string text: array 1 string text
+object [object Object]: array 1 object [object Object]
+array 2 number 1|number 2: array 1 array 2 number 1|number 2
+convertible: array 1 convertible
+two arguments: array 2 number 1|number 2
+three arguments: array 3 string a|string b|string c
+// [class Function]
+no arguments: function function Function() {}
+undefined undefined: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object null: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+boolean true: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class EvalError]
+  EvalError: Error #1066: The form function('function body') is not supported.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Date]
+no arguments: date
+undefined undefined: date
+object null: date
+boolean true: date
+number 0: date
+number -1.5: date
+number 4294967296.5: date
+number NaN: date
+string : date
+string  12 : date
+string 0x1f: date
+string <a/>: date
+string text: date
+object [object Object]: date
+array 2 number 1|number 2: date
+convertible: date
+two arguments: date
+three arguments: date
+// [class RegExp]
+no arguments: object //
+undefined undefined: object //
+object null: object /null/
+boolean true: object /true/
+number 0: object /0/
+number -1.5: object /-1.5/
+number 4294967296.5: object /4294967296.5/
+number NaN: object /NaN/
+string : object //
+string  12 : object / 12 /
+string 0x1f: object /0x1f/
+string <a/>: object /<a/>/
+string text: object /text/
+object [object Object]: object /[object Object]/
+array 2 number 1|number 2: object /1,2/
+convertible: object /8/
+two arguments: object /1/
+three arguments: object /a/
+// [class Error]
+no arguments: object Error
+undefined undefined: object Error: undefined
+object null: object Error: null
+boolean true: object Error: true
+number 0: object Error: 0
+number -1.5: object Error: -1.5
+number 4294967296.5: object Error: 4294967296.5
+number NaN: object Error: NaN
+string : object Error
+string  12 : object Error:  12 
+string 0x1f: object Error: 0x1f
+string <a/>: object Error: <a/>
+string text: object Error: text
+object [object Object]: object Error: [object Object]
+array 2 number 1|number 2: object Error: 1,2
+convertible: object Error: 8
+two arguments: object Error: 1
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on Error(). Expected 0, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class TypeError]
+no arguments: object TypeError
+undefined undefined: object TypeError: null
+object null: object TypeError: null
+boolean true: object TypeError: true
+number 0: object TypeError: 0
+number -1.5: object TypeError: -1.5
+number 4294967296.5: object TypeError: 4294967296.5
+number NaN: object TypeError: NaN
+string : object TypeError
+string  12 : object TypeError:  12 
+string 0x1f: object TypeError: 0x1f
+string <a/>: object TypeError: <a/>
+string text: object TypeError: text
+object [object Object]: object TypeError: [object Object]
+array 2 number 1|number 2: object TypeError: 1,2
+convertible: object TypeError: 8
+two arguments: object TypeError: 1
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on TypeError(). Expected 0, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Class]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to Class.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Namespace]
+no arguments: object 
+undefined undefined: object undefined
+object null: object null
+boolean true: object true
+number 0: object 0
+number -1.5: object -1.5
+number 4294967296.5: object 4294967296.5
+number NaN: object NaN
+string : object 
+string  12 : object  12 
+string 0x1f: object 0x1f
+string <a/>: object <a/>
+string text: object text
+object [object Object]: object [object Object]
+array 2 number 1|number 2: object 1,2
+convertible: object 8
+two arguments: object 2
+three arguments: object b
+// [class QName]
+no arguments: object 
+undefined undefined: object 
+object null: object null
+boolean true: object true
+number 0: object 0
+number -1.5: object -1.5
+number 4294967296.5: object 4294967296.5
+number NaN: object NaN
+string : object 
+string  12 : object  12 
+string 0x1f: object 0x1f
+string <a/>: object <a/>
+string text: object text
+object [object Object]: object [object Object]
+array 2 number 1|number 2: object 1,2
+convertible: object 8
+two arguments: object 1::2
+three arguments: object a::b
+// [class XML]
+no arguments: xml 
+undefined undefined: xml 
+object null: xml 
+boolean true: xml true
+number 0: xml 0
+number -1.5: xml -1.5
+number 4294967296.5: xml 4294967296.5
+number NaN: xml NaN
+string : xml 
+string  12 : xml 12
+string 0x1f: xml 0x1f
+string <a/>: xml <a/>
+string text: xml text
+object [object Object]: xml [object Object]
+array 2 number 1|number 2: xml 1,2
+convertible: xml 8
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on XML(). Expected 0, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on XML(). Expected 0, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class XMLList]
+no arguments: xml 
+undefined undefined: xml 
+object null: xml 
+boolean true: xml true
+number 0: xml 0
+number -1.5: xml -1.5
+number 4294967296.5: xml 4294967296.5
+number NaN: xml NaN
+string : xml 
+string  12 : xml 12
+string 0x1f: xml 0x1f
+string <a/>: xml <a/>
+string text: xml text
+object [object Object]: xml [object Object]
+array 2 number 1|number 2: xml 1,2
+convertible: xml 8
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on XMLList(). Expected 0, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1063: Argument count mismatch on XMLList(). Expected 0, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Math]
+no arguments: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object null: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+boolean true: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class TypeError]
+  TypeError: Error #1075: Math is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class JSON]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to JSON.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Vector]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to __AS3__.vec.Vector.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Vector.<int>]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert undefined to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object null: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert null to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to __AS3__.vec.Vector.<int>.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: object 
+array 2 number 1|number 2: object 1,2
+convertible: [class ReferenceError]
+  ReferenceError: Error #1069: Property length not found on Test.as$1.Convertible and there is no default value.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Point]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to flash.geom.Point.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class ByteArray]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to flash.utils.ByteArray.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class Dictionary]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to flash.utils.Dictionary.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// [class TestClass]
+no arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 0.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+undefined undefined: object null
+object null: object null
+boolean true: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert true to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 0: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 0 to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number -1.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert -1.5 to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number 4294967296.5: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert 4294967296.5 to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+number NaN: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert NaN to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "" to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string  12 : [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert " 12 " to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string 0x1f: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "0x1f" to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string <a/>: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "<a/>" to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+string text: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert "text" to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+object [object Object]: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Object@address to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+array 2 number 1|number 2: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Array@address to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+convertible: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::Convertible@address to Test.as$1.TestClass.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+two arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 2.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+three arguments: [class ArgumentError]
+  ArgumentError: Error #1112: Argument count mismatch on class coercion.  Expected 1, got 3.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// methods of [class int]
+map: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert int$@address to Function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+apply: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// methods of [class String]
+map: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert String$@address to Function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+apply: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// methods of [class Function]
+map: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Function$@address to Function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+apply: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// methods of [class TestClass]
+map: [class TypeError]
+  TypeError: Error #1034: Type Coercion failed: cannot convert Test.as$1::TestClass$@address to Function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+apply: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
