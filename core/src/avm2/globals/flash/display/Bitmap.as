@@ -9,9 +9,9 @@ package flash.display {
         public native function set smoothing(value:Boolean):void;
 
         public function Bitmap(bitmapData:BitmapData = null, pixelSnapping:String = "auto", smoothing:Boolean = false) {
-            this.init(bitmapData, pixelSnapping, smoothing);
+            this.ctor(bitmapData, pixelSnapping, smoothing);
         }
 
-        private native function init(bitmapData:BitmapData, pixelSnapping:String, smoothing:Boolean):void;
+        private native function ctor(bitmapData:BitmapData, pixelSnapping:String, smoothing:Boolean):void;
     }
 }
