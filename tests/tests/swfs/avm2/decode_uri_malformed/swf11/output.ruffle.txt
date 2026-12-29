@@ -296,11 +296,11 @@
 "{e9}" -> "{e9}"
 "{20ac}%41" -> "{20ac}A"
 "{d83d}{de2d}" -> "{d83d}{de2d}"
-"{d83d}" -> [class URIError] #1052
-"{de2d}" -> [class URIError] #1052
-"{d83d}%41" -> [class URIError] #1052
-"a{de2d}" -> [class URIError] #1052
-"{de2d}{d83d}" -> [class URIError] #1052
+"{d83d}" -> "{d83d}"
+"{de2d}" -> "{de2d}"
+"{d83d}%41" -> "{d83d}A"
+"a{de2d}" -> "a{de2d}"
+"{de2d}{d83d}" -> "{de2d}{d83d}"
 // decodeURI, errors
 % -> [class URIError]
 URIError: Error #1052: Invalid URI passed to decodeURI function.
@@ -626,11 +626,11 @@ URIError: Error #1052: Invalid URI passed to decodeURI function.
 "{e9}" -> "{e9}"
 "{20ac}%41" -> "{20ac}A"
 "{d83d}{de2d}" -> "{d83d}{de2d}"
-"{d83d}" -> [class URIError] #1052
-"{de2d}" -> [class URIError] #1052
-"{d83d}%41" -> [class URIError] #1052
-"a{de2d}" -> [class URIError] #1052
-"{de2d}{d83d}" -> [class URIError] #1052
+"{d83d}" -> "{d83d}"
+"{de2d}" -> "{de2d}"
+"{d83d}%41" -> "{d83d}A"
+"a{de2d}" -> "a{de2d}"
+"{de2d}{d83d}" -> "{de2d}{d83d}"
 // decodeURIComponent, errors
 % -> [class URIError]
 URIError: Error #1052: Invalid URI passed to decodeURIComponent function.

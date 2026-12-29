@@ -281,8 +281,12 @@ fn decode<'gc>(
     let mut bytes = Vec::with_capacity(4);
 
     while let Some(c) = chars.next() {
-        let Ok(c) = c else {
-            return Err(make_error_1052(activation, func_name));
+        let c = match c {
+            Ok(c) => c,
+            Err(e) => {
+                output.push(e.unpaired_surrogate());
+                continue;
+            }
         };
 
         if c != '%' {
