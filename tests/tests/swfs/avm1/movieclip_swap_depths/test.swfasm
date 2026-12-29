@@ -1,0 +1,28 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        DefineSprite(id: 1, tags: [
+            DoAction(Rascal(file: "caller.as")),
+            ShowFrame,
+        ]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+
+        PlaceObject2(depth: 1, character: 1, name: "caller"),
+        ShowFrame,
+
+        // _root is moved at the end, as all other cases use paths that contain it
+        DoAction(Rascal(r#"
+            stop();
+            trace("// _root");
+            trace("before: " + _root.getDepth());
+            _root.swapDepths(5);
+            trace("after: " + _root.getDepth());
+        "#)),
+        ShowFrame,
+        End,
+    ],
+)
