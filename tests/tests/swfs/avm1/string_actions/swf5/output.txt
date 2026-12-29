@@ -1,0 +1,182 @@
+// length, ord
+undefined
+length: number 0
+mblength: number 0
+ord: number 0
+mbord: number 0
+null
+length: number 4
+mblength: number 4
+ord: number 110
+mbord: number 110
+true
+length: number 4
+mblength: number 4
+ord: number 116
+mbord: number 116
+5
+length: number 1
+mblength: number 1
+ord: number 53
+mbord: number 53
+1.5
+length: number 3
+mblength: number 3
+ord: number 49
+mbord: number 49
+NaN
+length: number 3
+mblength: number 3
+ord: number 78
+mbord: number 78
+empty string
+length: number 0
+mblength: number 0
+ord: number 0
+mbord: number 0
+{}
+length: number 15
+mblength: number 15
+ord: number 91
+mbord: number 91
+[1, 2]
+length: number 3
+mblength: number 3
+ord: number 49
+mbord: number 49
+noisy
+toString called
+length: number 3
+toString called
+mblength: number 3
+toString called
+ord: number 97
+toString called
+mbord: number 97
+a: length number 1, mblength number 1, ord number 97, mbord number 97
+abc: length number 3, mblength number 3, ord number 97, mbord number 97
+%E9b: length number 2, mblength number 2, ord number 233, mbord number 233
+%01%05b: length number 3, mblength number 3, ord number 1, mbord number 1
+0B0D0F: length number 6, mblength number 6, ord number 48, mbord number 48
+%D8%3D%DEb: length number 4, mblength number 4, ord number 216, mbord number 216
+%D8%3Db: length number 3, mblength number 3, ord number 216, mbord number 216
+%DEb: length number 2, mblength number 2, ord number 222, mbord number 222
+%FF%FEb: length number 3, mblength number 3, ord number 255, mbord number 255
+e%03%01: length number 3, mblength number 3, ord number 101, mbord number 101
+%82%A0b: length number 3, mblength number 3, ord number 130, mbord number 130
+%C4%85b: length number 3, mblength number 3, ord number 196, mbord number 196
+// chr
+1: chr string %01 (length 1), mbchr string %01 (length 1)
+9: chr string %09 (length 1), mbchr string %09 (length 1)
+65: chr string A (length 1), mbchr string A (length 1)
+127: chr string %7F (length 1), mbchr string %7F (length 1)
+128: chr string %80 (length 1), mbchr string %80 (length 1)
+150: chr string %96 (length 1), mbchr string %96 (length 1)
+233: chr string %E9 (length 1), mbchr string %E9 (length 1)
+255: chr string %FF (length 1), mbchr string %FF (length 1)
+256: chr string  (length 0), mbchr string %01 (length 1)
+261: chr string %05 (length 1), mbchr string %01%05 (length 2)
+321: chr string A (length 1), mbchr string %01A (length 2)
+12354: chr string B (length 1), mbchr string 0B (length 2)
+33440: chr string %A0 (length 1), mbchr string %82%A0 (length 2)
+55295: chr string %FF (length 1), mbchr string %D7%FF (length 2)
+55296: chr string  (length 0), mbchr string %D8 (length 1)
+56832: chr string  (length 0), mbchr string %DE (length 1)
+57344: chr string  (length 0), mbchr string %E0 (length 1)
+65279: chr string %FF (length 1), mbchr string %FE%FF (length 2)
+65533: chr string %FD (length 1), mbchr string %FF%FD (length 2)
+65534: chr string %FE (length 1), mbchr string %FF%FE (length 2)
+65535: chr string %FF (length 1), mbchr string %FF%FF (length 2)
+65536: chr string  (length 0), mbchr string  (length 0)
+65601: chr string A (length 1), mbchr string A (length 1)
+128512: chr string  (length 0), mbchr string %F6 (length 1)
+4294967361: chr string A (length 1), mbchr string A (length 1)
+65.9: chr string A (length 1), mbchr string A (length 1)
+0: chr string  (length 0), mbchr string  (length 0)
+-1: chr string %FF (length 1), mbchr string %FF%FF (length 2)
+-65: chr string %BF (length 1), mbchr string %FF%BF (length 2)
+-65471: chr string A (length 1), mbchr string A (length 1)
+NaN: chr string  (length 0), mbchr string  (length 0)
+Infinity: chr string  (length 0), mbchr string  (length 0)
+"65": chr string A (length 1), mbchr string A (length 1)
+"0x41": chr string  (length 0), mbchr string  (length 0)
+"a": chr string  (length 0), mbchr string  (length 0)
+"": chr string  (length 0), mbchr string  (length 0)
+undefined: chr string  (length 0), mbchr string  (length 0)
+null: chr string  (length 0), mbchr string  (length 0)
+true: chr string %01 (length 1), mbchr string %01 (length 1)
+5: chr string %05 (length 1), mbchr string %05 (length 1)
+1.5: chr string %01 (length 1), mbchr string %01 (length 1)
+NaN: chr string  (length 0), mbchr string  (length 0)
+empty string: chr string  (length 0), mbchr string  (length 0)
+{}: chr string  (length 0), mbchr string  (length 0)
+[1, 2]: chr string  (length 0), mbchr string  (length 0)
+valueOf called
+valueOf called
+noisy: chr string %02 (length 1), mbchr string %02 (length 1)
+// substring
+1, 2: ab, ab
+2, 2: ab, ab
+0, 2: ab, ab
+-1, 2: ab, ab
+-5, 2: ab, ab
+1, 0: , 
+2, -1: abcde, abcde
+2, -2: abcde, abcde
+1, 5: abcde, abcde
+1, 6: abcde, abcde
+1, 100: abcde, abcde
+5, 1: a, a
+5, 2: ab, ab
+6, 1: a, a
+100, 1: a, a
+1.9, 2.9: ab, ab
+NaN, NaN: , 
+Infinity, 1: a, a
+1, Infinity: , 
+2147483647, 2147483647: abcde, abcde
+2, 2147483647: abcde, abcde
+4294967298, 4294967298: ab, ab
+-2147483648, 1: a, a
+2, -2147483648: abcde, abcde
+"2", "2": ab, ab
+undefined, 2: ab, ab
+2, undefined: , 
+null, null: , 
+null, 2: ab, ab
+true, 2: ab, ab
+a: string a, string a
+abc: string a, string a
+%E9b: string %E9, string %E9
+%01%05b: string %01, string %01
+0B0D0F: string 0, string 0
+%D8%3D%DEb: string %D8, string %D8
+%D8%3Db: string %D8, string %D8
+%DEb: string %DE, string %DE
+%FF%FEb: string %FF, string %FF
+e%03%01: string e, string e
+%82%A0b: string %82, string %82
+%C4%85b: string %C4, string %C4
+undefined: string , string 
+null: string nu, string nu
+true: string tr, string tr
+5: string , string 
+1.5: string 1%2E, string 1%2E
+NaN: string Na, string Na
+empty string: string , string 
+{}: string %5Bo, string %5Bo
+[1, 2]: string 1%2C, string 1%2C
+valueOf called
+toString called
+valueOf called
+toString called
+noisy: string bc, string bc
+// order of coercions
+count valueOf
+string valueOf
+string toString
+substring: abc
+count valueOf
+string valueOf
+string toString
+mbsubstring: abc
