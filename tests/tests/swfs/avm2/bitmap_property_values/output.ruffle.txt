@@ -62,15 +62,15 @@ true
 	at Test()
   never
 null
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/set pixelSnapping()
 	at Test$/testPixelSnapping()
 	at Test()
   never
 undefined
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/set pixelSnapping()
 	at Test$/testPixelSnapping()
 	at Test()
@@ -142,15 +142,15 @@ true
 	at Test()
   auto
 null
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/set pixelSnapping()
 	at Test$/testPixelSnapping()
 	at Test()
   auto
 undefined
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/set pixelSnapping()
 	at Test$/testPixelSnapping()
 	at Test()
@@ -222,15 +222,15 @@ true
 	at Test$/testPixelSnapping()
 	at Test()
 null
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/init()
 	at flash.display::Bitmap()
 	at Test$/testPixelSnapping()
 	at Test()
 undefined
-  [class ArgumentError]
-  ArgumentError: Error #2008: Parameter pixelSnapping must be one of the accepted values.
+  [class TypeError]
+  TypeError: Error #2007: Parameter pixelSnapping must be non-null.
 	at flash.display::Bitmap/init()
 	at flash.display::Bitmap()
 	at Test$/testPixelSnapping()
