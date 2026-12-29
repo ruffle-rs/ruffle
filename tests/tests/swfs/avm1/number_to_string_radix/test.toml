@@ -1,0 +1,17 @@
+num_ticks = 1
+known_failure = true
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+# Digits of values out of range of a 32-bit integer depend on the platform
+[subtests.windows]
+output_path = "output.windows.txt"
+player_options.platform = "windows"
+
+[subtests.linux]
+output_path = "output.linux.txt"
+player_options.platform = "linux"
