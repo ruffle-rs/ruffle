@@ -353,11 +353,15 @@ pub fn remove_children<'gc>(
         let from = args.get_i32(0);
         let to = args.get_i32(1);
 
+        if from < 0 {
+            return Err(make_error_2006(activation, Error2006Type::RangeError));
+        }
+
         // Flash special-cases `to==i32::MAX` to not throw an error,
-        // even if `from` is not in range
+        // even if `from` is past the last child
         // https://github.com/ruffle-rs/ruffle/issues/11382
 
-        if (from >= ctr.num_children() as i32 || from < 0) && to != i32::MAX {
+        if from >= ctr.num_children() as i32 && to != i32::MAX {
             return Err(make_error_2006(activation, Error2006Type::RangeError));
         }
 
