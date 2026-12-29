@@ -31,7 +31,7 @@ pub struct Test {
 
 impl Test {
     pub fn from_options(options: TestOptions, test_dir: VfsPath, name: String) -> Result<Self> {
-        let swf_path = test_dir.join("test.swf")?;
+        let swf_path = options.swf_path(&test_dir)?;
         let input_path = test_dir.join("input.json")?;
         let socket_path = test_dir.join("socket.json")?;
         let output_path = options.output_path(&test_dir)?;
