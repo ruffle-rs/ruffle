@@ -1,0 +1,454 @@
+// static names
+get
+  getProperty: QName(, name), isAttribute: false
+  returned "value"
+get attribute
+  getProperty: QName(, name), isAttribute: true
+  returned "value"
+get all attributes
+  getProperty: QName(, *), isAttribute: true
+  returned "value"
+get wildcard
+  getProperty: QName(, *), isAttribute: false
+  returned "value"
+get with namespace
+  getProperty: QName(http://example.org/ns, name), isAttribute: false
+  returned "value"
+get attribute with namespace
+  getProperty: QName(http://example.org/ns, name), isAttribute: true
+  returned "value"
+get all attributes with namespace
+  getProperty: QName(http://example.org/ns, *), isAttribute: true
+  returned "value"
+get with any namespace
+  getProperty: QName(null, name), isAttribute: false
+  returned "value"
+set
+  setProperty: QName(, name), isAttribute: false
+  value: 1
+  returned 1
+set attribute
+  setProperty: QName(, name), isAttribute: true
+  value: 1
+  returned 1
+set attribute with namespace
+  setProperty: QName(http://example.org/ns, name), isAttribute: true
+  value: 1
+  returned 1
+delete
+  deleteProperty: QName(, name), isAttribute: false
+  returned true
+delete attribute
+  deleteProperty: QName(, name), isAttribute: true
+  returned true
+delete with namespace
+  deleteProperty: QName(http://example.org/ns, name), isAttribute: false
+  returned true
+call
+  callProperty: QName(, name), isAttribute: false
+  arguments: 1,2
+  returned "called"
+call with namespace
+  callProperty: QName(http://example.org/ns, name), isAttribute: false
+  arguments: 1,2
+  returned "called"
+descendants
+  [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.TestProxy.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+attribute descendants
+  [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.TestProxy.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+descendants with namespace
+  [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.TestProxy.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+all descendants
+  [class TypeError]
+  TypeError: Error #1016: Descendants operator (..) not supported on type Test.as$1.TestProxy.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+increment
+  getProperty: QName(, name), isAttribute: false
+  setProperty: QName(, name), isAttribute: false
+  value: NaN
+  returned NaN
+increment attribute
+  getProperty: QName(, name), isAttribute: true
+  setProperty: QName(, name), isAttribute: true
+  value: NaN
+  returned NaN
+// runtime names
+get "name"
+  getProperty: QName(, name), isAttribute: false
+  returned "value"
+get attribute "name"
+  getProperty: QName(, name), isAttribute: true
+  returned "value"
+in "name"
+  hasProperty: "name", isAttribute: false
+  returned true
+get ""
+  getProperty: QName(, ), isAttribute: false
+  returned "value"
+get attribute ""
+  getProperty: QName(, ), isAttribute: true
+  returned "value"
+in ""
+  hasProperty: "", isAttribute: false
+  returned true
+get "*"
+  getProperty: QName(, *), isAttribute: false
+  returned "value"
+get attribute "*"
+  getProperty: QName(, *), isAttribute: true
+  returned "value"
+in "*"
+  hasProperty: "*", isAttribute: false
+  returned true
+get "@name"
+  getProperty: QName(, @name), isAttribute: false
+  returned "value"
+get attribute "@name"
+  getProperty: QName(, @name), isAttribute: true
+  returned "value"
+in "@name"
+  hasProperty: "@name", isAttribute: false
+  returned true
+get "a b"
+  getProperty: QName(, a b), isAttribute: false
+  returned "value"
+get attribute "a b"
+  getProperty: QName(, a b), isAttribute: true
+  returned "value"
+in "a b"
+  hasProperty: "a b", isAttribute: false
+  returned true
+get 0
+  getProperty: QName(, 0), isAttribute: false
+  returned "value"
+get attribute 0
+  getProperty: QName(, 0), isAttribute: true
+  returned "value"
+in 0
+  hasProperty: "0", isAttribute: false
+  returned true
+get -1
+  getProperty: QName(, -1), isAttribute: false
+  returned "value"
+get attribute -1
+  getProperty: QName(, -1), isAttribute: true
+  returned "value"
+in -1
+  hasProperty: "-1", isAttribute: false
+  returned true
+get 1.5
+  getProperty: QName(, 1.5), isAttribute: false
+  returned "value"
+get attribute 1.5
+  getProperty: QName(, 1.5), isAttribute: true
+  returned "value"
+in 1.5
+  hasProperty: "1.5", isAttribute: false
+  returned true
+get NaN
+  getProperty: QName(, NaN), isAttribute: false
+  returned "value"
+get attribute NaN
+  getProperty: QName(, NaN), isAttribute: true
+  returned "value"
+in NaN
+  hasProperty: "NaN", isAttribute: false
+  returned true
+get true
+  getProperty: QName(, true), isAttribute: false
+  returned "value"
+get attribute true
+  getProperty: QName(, true), isAttribute: true
+  returned "value"
+in true
+  hasProperty: "true", isAttribute: false
+  returned true
+get null
+  getProperty: QName(, null), isAttribute: false
+  returned "value"
+get attribute null
+  getProperty: QName(, null), isAttribute: true
+  returned "value"
+in null
+  hasProperty: "null", isAttribute: false
+  returned true
+get undefined
+  getProperty: QName(, undefined), isAttribute: false
+  returned "value"
+get attribute undefined
+  getProperty: QName(, undefined), isAttribute: true
+  returned "value"
+in undefined
+  hasProperty: "undefined", isAttribute: false
+  returned true
+get [object Object]
+  getProperty: QName(, [object Object]), isAttribute: false
+  returned "value"
+get attribute [object Object]
+  getProperty: QName(, [object Object]), isAttribute: true
+  returned "value"
+in [object Object]
+  hasProperty: "[object Object]", isAttribute: false
+  returned true
+get [a,b]
+  getProperty: QName(, a,b), isAttribute: false
+  returned "value"
+get attribute [a,b]
+  getProperty: QName(, a,b), isAttribute: true
+  returned "value"
+in [a,b]
+  hasProperty: "a,b", isAttribute: false
+  returned true
+get QName(, qname)
+  getProperty: QName(, qname), isAttribute: false
+  returned "value"
+get attribute QName(, qname)
+  getProperty: QName(, qname), isAttribute: true
+  returned "value"
+in QName(, qname)
+  hasProperty: "qname", isAttribute: false
+  returned true
+get QName(, qname)
+  getProperty: QName(, qname), isAttribute: false
+  returned "value"
+get attribute QName(, qname)
+  getProperty: QName(, qname), isAttribute: true
+  returned "value"
+in QName(, qname)
+  hasProperty: "qname", isAttribute: false
+  returned true
+get QName(uri, qname)
+  getProperty: QName(uri, qname), isAttribute: false
+  returned "value"
+get attribute QName(uri, qname)
+  getProperty: QName(uri, qname), isAttribute: true
+  returned "value"
+in QName(uri, qname)
+  hasProperty: "uri::qname", isAttribute: false
+  returned true
+get QName(uri, *)
+  getProperty: QName(uri, *), isAttribute: false
+  returned "value"
+get attribute QName(uri, *)
+  getProperty: QName(uri, *), isAttribute: true
+  returned "value"
+in QName(uri, *)
+  hasProperty: "uri::*", isAttribute: false
+  returned true
+get QName(null, qname)
+  getProperty: QName(null, qname), isAttribute: false
+  returned "value"
+get attribute QName(null, qname)
+  getProperty: QName(null, qname), isAttribute: true
+  returned "value"
+in QName(null, qname)
+  hasProperty: "*::qname", isAttribute: false
+  returned true
+get QName(, @qname)
+  getProperty: QName(, @qname), isAttribute: false
+  returned "value"
+get attribute QName(, @qname)
+  getProperty: QName(, @qname), isAttribute: true
+  returned "value"
+in QName(, @qname)
+  hasProperty: "@qname", isAttribute: false
+  returned true
+get QName(http://example.org/ns, qname)
+  getProperty: QName(http://example.org/ns, qname), isAttribute: false
+  returned "value"
+get attribute QName(http://example.org/ns, qname)
+  getProperty: QName(http://example.org/ns, qname), isAttribute: true
+  returned "value"
+in QName(http://example.org/ns, qname)
+  hasProperty: "http://example.org/ns::qname", isAttribute: false
+  returned true
+get XML(<name/>)
+  getProperty: QName(, ), isAttribute: false
+  returned "value"
+get attribute XML(<name/>)
+  getProperty: QName(, ), isAttribute: true
+  returned "value"
+in XML(<name/>)
+  hasProperty: "", isAttribute: false
+  returned true
+get XML(<a>text</a>)
+  getProperty: QName(, text), isAttribute: false
+  returned "value"
+get attribute XML(<a>text</a>)
+  getProperty: QName(, text), isAttribute: true
+  returned "value"
+in XML(<a>text</a>)
+  hasProperty: "text", isAttribute: false
+  returned true
+get XMLList(c)
+  getProperty: QName(, c), isAttribute: false
+  returned "value"
+get attribute XMLList(c)
+  getProperty: QName(, c), isAttribute: true
+  returned "value"
+in XMLList(c)
+  hasProperty: "c", isAttribute: false
+  returned true
+get Namespace(uri)
+  getProperty: QName(, uri), isAttribute: false
+  returned "value"
+get attribute Namespace(uri)
+  getProperty: QName(, uri), isAttribute: true
+  returned "value"
+in Namespace(uri)
+  hasProperty: "uri", isAttribute: false
+  returned true
+// runtime names, other operators
+set "name"
+  setProperty: QName(, name), isAttribute: false
+  value: 1
+  returned 1
+set attribute "name"
+  setProperty: QName(, name), isAttribute: true
+  value: 1
+  returned 1
+delete "name"
+  deleteProperty: QName(, name), isAttribute: false
+  returned true
+delete attribute "name"
+  deleteProperty: QName(, name), isAttribute: true
+  returned true
+call "name"
+  getProperty: QName(, name), isAttribute: false
+  [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+set 5
+  setProperty: QName(, 5), isAttribute: false
+  value: 1
+  returned 1
+set attribute 5
+  setProperty: QName(, 5), isAttribute: true
+  value: 1
+  returned 1
+delete 5
+  deleteProperty: QName(, 5), isAttribute: false
+  returned true
+delete attribute 5
+  deleteProperty: QName(, 5), isAttribute: true
+  returned true
+call 5
+  getProperty: QName(, 5), isAttribute: false
+  [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+set QName(uri, qname)
+  setProperty: QName(uri, qname), isAttribute: false
+  value: 1
+  returned 1
+set attribute QName(uri, qname)
+  setProperty: QName(uri, qname), isAttribute: true
+  value: 1
+  returned 1
+delete QName(uri, qname)
+  deleteProperty: QName(uri, qname), isAttribute: false
+  returned true
+delete attribute QName(uri, qname)
+  deleteProperty: QName(uri, qname), isAttribute: true
+  returned true
+call QName(uri, qname)
+  getProperty: QName(uri, qname), isAttribute: false
+  [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+set [object Object]
+  setProperty: QName(, [object Object]), isAttribute: false
+  value: 1
+  returned 1
+set attribute [object Object]
+  setProperty: QName(, [object Object]), isAttribute: true
+  value: 1
+  returned 1
+delete [object Object]
+  deleteProperty: QName(, [object Object]), isAttribute: false
+  returned true
+delete attribute [object Object]
+  deleteProperty: QName(, [object Object]), isAttribute: true
+  returned true
+call [object Object]
+  getProperty: QName(, [object Object]), isAttribute: false
+  [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// isAttribute
+"name"
+  returned false
+""
+  returned false
+"*"
+  returned false
+"@name"
+  returned false
+"a b"
+  returned false
+0
+  returned false
+-1
+  returned false
+1.5
+  returned false
+NaN
+  returned false
+true
+  returned false
+null
+  returned false
+undefined
+  returned false
+[object Object]
+  returned false
+[a,b]
+  returned false
+QName(, qname)
+  returned false
+QName(, qname)
+  returned false
+QName(uri, qname)
+  returned false
+QName(uri, *)
+  returned false
+QName(null, qname)
+  returned false
+QName(, @qname)
+  returned false
+QName(http://example.org/ns, qname)
+  returned false
+XML(<name/>)
+  returned false
+XML(<a>text</a>)
+  returned false
+XMLList(c)
+  returned false
+Namespace(uri)
+  returned false
+[object Object]
+  returned false
+Proxy
+  returned false
