@@ -22,7 +22,7 @@ use bitflags::bitflags;
 use gc_arena::barrier::unlock;
 use gc_arena::{Collect, Gc, Lock, Mutation, RefLock};
 use ruffle_common::utils::HasPrefixField;
-use ruffle_macros::istr;
+use ruffle_macros::{Avm2Enum, istr};
 use ruffle_render::backend::ViewportDimensions;
 use ruffle_render::commands::CommandHandler;
 use ruffle_render::matrix::Matrix;
@@ -955,22 +955,26 @@ pub struct ParseEnumError;
 /// The scale mode of a stage.
 /// This controls the behavior when the player viewport size differs from the SWF size.
 #[cfg_attr(feature = "clap", derive(clap::ValueEnum))]
-#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Default, Debug, Clone, Copy, PartialEq, Eq, Avm2Enum)]
 pub enum StageScaleMode {
     /// The movie will be stretched to fit the container.
+    #[avm2_variant("exactFit")]
     ExactFit,
 
     /// The movie will maintain its aspect ratio, but will be cropped.
+    #[avm2_variant("noBorder")]
     NoBorder,
 
     /// The movie is not scaled to fit the container.
     /// With this scale mode, `Stage.stageWidth` and `stageHeight` will return the dimensions of the container.
     /// SWF content uses this scale mode to resize dynamically and create responsive layouts.
+    #[avm2_variant("noScale")]
     NoScale,
 
     /// The movie will scale to fill the container and maintain its aspect ratio, but will be letterboxed.
     /// This is the default scale mode.
     #[default]
+    #[avm2_variant("showAll")]
     ShowAll,
 }
 
@@ -1032,18 +1036,21 @@ impl StageScaleMode {
 
 /// The scale mode of a stage.
 /// This controls the behavior when the player viewport size differs from the SWF size.
-#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Default, Debug, Clone, Copy, PartialEq, Eq, Avm2Enum)]
 pub enum StageDisplayState {
     /// Sets AIR application or content in Flash Player to expand the stage over the user's entire screen.
     /// Keyboard input is disabled, with the exception of a limited set of non-printing keys.
+    #[avm2_variant("fullScreen")]
     FullScreen,
 
     /// Sets the application to expand the stage over the user's entire screen, with keyboard input allowed.
     /// (Available in AIR and Flash Player, beginning with Flash Player 11.3.)
+    #[avm2_variant("fullScreenInteractive")]
     FullScreenInteractive,
 
     /// Sets the stage back to the standard stage display mode.
     #[default]
+    #[avm2_variant("normal")]
     Normal,
 }
 
