@@ -1,0 +1,502 @@
+// flash.accessibility
+Accessibility: extends Object, ()
+AccessibilityImplementation: extends Object, ()
+AccessibilityProperties: extends Object, ()
+ISearchableText: no base class, ()
+ISimpleTextSelection: no base class, ()
+// flash.concurrent
+Condition: extends Object, (flash.concurrent::Mutex), isSupported=false
+Mutex: extends Object, ()
+// flash.desktop
+Clipboard: extends Object, ()
+ClipboardFormats: extends Object, (), BITMAP_FORMAT=air:bitmap FILE_LIST_FORMAT=air:file list FILE_PROMISE_LIST_FORMAT=air:file promise list HTML_FORMAT=air:html RICH_TEXT_FORMAT=air:rtf TEXT_FORMAT=air:text URL_FORMAT=air:url
+ClipboardTransferMode: extends Object, (), CLONE_ONLY=cloneOnly CLONE_PREFERRED=clonePreferred ORIGINAL_ONLY=originalOnly ORIGINAL_PREFERRED=originalPreferred
+IFilePromise: [class ReferenceError]
+  ReferenceError: Error #1065: Variable IFilePromise is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+Icon: [class ReferenceError]
+  ReferenceError: Error #1065: Variable Icon is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+InteractiveIcon: [class ReferenceError]
+  ReferenceError: Error #1065: Variable InteractiveIcon is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeApplication: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeApplication is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeDragManager: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeDragManager is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeDragOptions: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeDragOptions is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeProcess: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeProcess is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeProcessStartupInfo: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeProcessStartupInfo is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+SystemIdleMode: [class ReferenceError]
+  ReferenceError: Error #1065: Variable SystemIdleMode is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+// flash.display
+AVM1Movie: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+ActionScriptVersion: extends Object, (), ACTIONSCRIPT2=2 ACTIONSCRIPT3=3
+Bitmap: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, (flash.display::BitmapData?, String?, Boolean?)
+BitmapData: extends Object, implements flash.display::IBitmapDrawable, (int, int, Boolean?, uint?)
+BitmapDataChannel: extends Object, (), ALPHA=8 BLUE=4 GREEN=2 RED=1
+BitmapEncodingColorSpace: extends Object, (), COLORSPACE_4_2_0=4:2:0 COLORSPACE_4_2_2=4:2:2 COLORSPACE_4_4_4=4:4:4 COLORSPACE_AUTO=auto
+BlendMode: extends Object, (), ADD=add ALPHA=alpha DARKEN=darken DIFFERENCE=difference ERASE=erase HARDLIGHT=hardlight INVERT=invert LAYER=layer LIGHTEN=lighten MULTIPLY=multiply NORMAL=normal OVERLAY=overlay SCREEN=screen SHADER=shader SUBTRACT=subtract
+CapsStyle: extends Object, (), NONE=none ROUND=round SQUARE=square
+ColorCorrection: extends Object, (), DEFAULT=default OFF=off ON=on
+ColorCorrectionSupport: extends Object, (), DEFAULT_OFF=defaultOff DEFAULT_ON=defaultOn UNSUPPORTED=unsupported
+DisplayObject: extends flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+DisplayObjectContainer: extends flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+FrameLabel: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (String, int)
+GradientType: extends Object, (), LINEAR=linear RADIAL=radial
+Graphics: extends Object, ()
+GraphicsBitmapFill: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsFill, (flash.display::BitmapData?, flash.geom::Matrix?, Boolean?, Boolean?)
+GraphicsEndFill: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsFill, ()
+GraphicsGradientFill: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsFill, (String?, Array?, Array?, Array?, *?, *?, String?, Number?)
+GraphicsPath: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsPath, (__AS3__.vec::Vector.<int>?, __AS3__.vec::Vector.<Number>?, String?)
+GraphicsPathCommand: extends Object, (), CUBIC_CURVE_TO=6 CURVE_TO=3 LINE_TO=2 MOVE_TO=1 NO_OP=0 WIDE_LINE_TO=5 WIDE_MOVE_TO=4
+GraphicsPathWinding: extends Object, (), EVEN_ODD=evenOdd NON_ZERO=nonZero
+GraphicsShaderFill: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsFill, (flash.display::Shader?, flash.geom::Matrix?)
+GraphicsSolidFill: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsFill, (uint?, Number?)
+GraphicsStroke: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsStroke, (Number?, Boolean?, String?, String?, String?, Number?, flash.display::IGraphicsFill?)
+GraphicsTrianglePath: extends Object, implements flash.display::IGraphicsData flash.display::IGraphicsPath, (__AS3__.vec::Vector.<Number>?, __AS3__.vec::Vector.<int>?, __AS3__.vec::Vector.<Number>?, String?)
+IBitmapDrawable: no base class, ()
+IDrawCommand: no base class, ()
+IGraphicsData: no base class, ()
+IGraphicsFill: no base class, ()
+IGraphicsPath: no base class, ()
+IGraphicsStroke: no base class, ()
+InteractiveObject: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+InterpolationMethod: extends Object, (), LINEAR_RGB=linearRGB RGB=rgb
+JPEGEncoderOptions: extends Object, (uint?)
+JPEGXREncoderOptions: extends Object, (uint?, String?, uint?)
+JointStyle: extends Object, (), BEVEL=bevel MITER=miter ROUND=round
+LineScaleMode: extends Object, (), HORIZONTAL=horizontal NONE=none NORMAL=normal VERTICAL=vertical
+Loader: extends flash.display::DisplayObjectContainer flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+LoaderInfo: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+MorphShape: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+MovieClip: extends flash.display::Sprite flash.display::DisplayObjectContainer flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+NativeMenu: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+NativeMenuItem: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (String?, Boolean?)
+NativeWindow: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindow is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowDisplayState: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowDisplayState is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowInitOptions: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowInitOptions is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowSystemChrome: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowSystemChrome is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowType: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowType is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+PNGEncoderOptions: extends Object, (Boolean?)
+PixelSnapping: extends Object, (), ALWAYS=always AUTO=auto NEVER=never
+SWFVersion: extends Object, (), FLASH10=10 FLASH11=11 FLASH12=12 FLASH1=1 FLASH2=2 FLASH3=3 FLASH4=4 FLASH5=5 FLASH6=6 FLASH7=7 FLASH8=8 FLASH9=9
+Scene: extends Object, (String, Array, int)
+Screen: [class ReferenceError]
+  ReferenceError: Error #1065: Variable Screen is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+Shader: extends Object, (flash.utils::ByteArray?)
+ShaderData: extends Object, (flash.utils::ByteArray)
+ShaderInput: extends Object, ()
+ShaderJob: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (flash.display::Shader?, Object?, int?, int?)
+ShaderParameter: extends Object, ()
+ShaderParameterType: extends Object, (), BOOL2=bool2 BOOL3=bool3 BOOL4=bool4 BOOL=bool FLOAT2=float2 FLOAT3=float3 FLOAT4=float4 FLOAT=float INT2=int2 INT3=int3 INT4=int4 INT=int MATRIX2X2=matrix2x2 MATRIX3X3=matrix3x3 MATRIX4X4=matrix4x4
+ShaderPrecision: extends Object, (), FAST=fast FULL=full
+Shape: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+SimpleButton: extends flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, (flash.display::DisplayObject?, flash.display::DisplayObject?, flash.display::DisplayObject?, flash.display::DisplayObject?)
+SpreadMethod: extends Object, (), PAD=pad REFLECT=reflect REPEAT=repeat
+Sprite: extends flash.display::DisplayObjectContainer flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+Stage: extends flash.display::DisplayObjectContainer flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+Stage3D: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+StageAlign: extends Object, (), BOTTOM=B BOTTOM_LEFT=BL BOTTOM_RIGHT=BR LEFT=L RIGHT=R TOP=T TOP_LEFT=TL TOP_RIGHT=TR
+StageAspectRatio: [class ReferenceError]
+  ReferenceError: Error #1065: Variable StageAspectRatio is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+StageDisplayState: extends Object, (), FULL_SCREEN=fullScreen FULL_SCREEN_INTERACTIVE=fullScreenInteractive NORMAL=normal
+StageOrientation: [class ReferenceError]
+  ReferenceError: Error #1065: Variable StageOrientation is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+StageQuality: extends Object, (), BEST=best HIGH=high HIGH_16X16=16x16 HIGH_16X16_LINEAR=16x16linear HIGH_8X8=8x8 HIGH_8X8_LINEAR=8x8linear LOW=low MEDIUM=medium
+StageScaleMode: extends Object, (), EXACT_FIT=exactFit NO_BORDER=noBorder NO_SCALE=noScale SHOW_ALL=showAll
+TriangleCulling: extends Object, (), NEGATIVE=negative NONE=none POSITIVE=positive
+// flash.display3D
+Context3D: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+Context3DBlendFactor: extends Object, (), DESTINATION_ALPHA=destinationAlpha DESTINATION_COLOR=destinationColor ONE=one ONE_MINUS_DESTINATION_ALPHA=oneMinusDestinationAlpha ONE_MINUS_DESTINATION_COLOR=oneMinusDestinationColor ONE_MINUS_SOURCE_ALPHA=oneMinusSourceAlpha ONE_MINUS_SOURCE_COLOR=oneMinusSourceColor SOURCE_ALPHA=sourceAlpha SOURCE_COLOR=sourceColor ZERO=zero
+Context3DBufferUsage: extends Object, (), DYNAMIC_DRAW=dynamicDraw STATIC_DRAW=staticDraw
+Context3DClearMask: extends Object, (), ALL=7 COLOR=1 DEPTH=2 STENCIL=4
+Context3DCompareMode: extends Object, (), ALWAYS=always EQUAL=equal GREATER=greater GREATER_EQUAL=greaterEqual LESS=less LESS_EQUAL=lessEqual NEVER=never NOT_EQUAL=notEqual
+Context3DMipFilter: extends Object, (), MIPLINEAR=miplinear MIPNEAREST=mipnearest MIPNONE=mipnone
+Context3DProfile: extends Object, (), BASELINE=baseline BASELINE_CONSTRAINED=baselineConstrained BASELINE_EXTENDED=baselineExtended STANDARD=standard STANDARD_CONSTRAINED=standardConstrained STANDARD_EXTENDED=standardExtended
+Context3DProgramType: extends Object, (), FRAGMENT=fragment VERTEX=vertex
+Context3DRenderMode: extends Object, (), AUTO=auto SOFTWARE=software
+Context3DStencilAction: extends Object, (), DECREMENT_SATURATE=decrementSaturate DECREMENT_WRAP=decrementWrap INCREMENT_SATURATE=incrementSaturate INCREMENT_WRAP=incrementWrap INVERT=invert KEEP=keep SET=set ZERO=zero
+Context3DTextureFilter: extends Object, (), ANISOTROPIC16X=anisotropic16x ANISOTROPIC2X=anisotropic2x ANISOTROPIC4X=anisotropic4x ANISOTROPIC8X=anisotropic8x LINEAR=linear NEAREST=nearest
+Context3DTextureFormat: extends Object, (), BGRA=bgra BGRA_PACKED=bgraPacked4444 BGR_PACKED=bgrPacked565 COMPRESSED=compressed COMPRESSED_ALPHA=compressedAlpha RGBA_HALF_FLOAT=rgbaHalfFloat
+Context3DTriangleFace: extends Object, (), BACK=back FRONT=front FRONT_AND_BACK=frontAndBack NONE=none
+Context3DVertexBufferFormat: extends Object, (), BYTES_4=bytes4 FLOAT_1=float1 FLOAT_2=float2 FLOAT_3=float3 FLOAT_4=float4
+Context3DWrapMode: extends Object, (), CLAMP=clamp CLAMP_U_REPEAT_V=clamp_u_repeat_v REPEAT=repeat REPEAT_U_CLAMP_V=repeat_u_clamp_v
+IndexBuffer3D: extends Object, ()
+Program3D: extends Object, ()
+VertexBuffer3D: extends Object, ()
+// flash.display3D.textures
+CubeTexture: extends flash.display3D.textures::TextureBase flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+RectangleTexture: extends flash.display3D.textures::TextureBase flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+Texture: extends flash.display3D.textures::TextureBase flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+TextureBase: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+VideoTexture: extends flash.display3D.textures::TextureBase flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+// flash.errors
+EOFError: extends flash.errors::IOError Error Object, (String?, int?)
+IOError: extends Error Object, (String?, int?)
+IllegalOperationError: extends Error Object, (String?, int?)
+InvalidSWFError: extends Error Object, (String?, int?)
+MemoryError: extends Error Object, (String?, int?)
+ScriptTimeoutError: extends Error Object, (String?, int?)
+StackOverflowError: extends Error Object, (String?, int?)
+// flash.events
+AccelerometerEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, Number?, Number?, Number?), UPDATE=update
+ActivityEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Boolean?), ACTIVITY=activity
+AsyncErrorEvent: extends flash.events::ErrorEvent flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, Error?), ASYNC_ERROR=asyncError
+AudioOutputChangeEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?), AUDIO_OUTPUT_CHANGE=audioOutputChange
+ContextMenuEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.display::InteractiveObject?, flash.display::InteractiveObject?), MENU_ITEM_SELECT=menuItemSelect MENU_SELECT=menuSelect
+DataEvent: extends flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?), DATA=data UPLOAD_COMPLETE_DATA=uploadCompleteData
+ErrorEvent: extends flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, int?), ERROR=error
+Event: extends Object, (String, Boolean?, Boolean?), ACTIVATE=activate ADDED=added ADDED_TO_STAGE=addedToStage BROWSER_ZOOM_CHANGE=browserZoomChange CANCEL=cancel CHANGE=change CHANNEL_MESSAGE=channelMessage CHANNEL_STATE=channelState CLEAR=clear CLOSE=close COMPLETE=complete CONNECT=connect CONTEXT3D_CREATE=context3DCreate COPY=copy CUT=cut DEACTIVATE=deactivate ENTER_FRAME=enterFrame EXIT_FRAME=exitFrame FRAME_CONSTRUCTED=frameConstructed FRAME_LABEL=frameLabel FULLSCREEN=fullScreen ID3=id3 INIT=init MOUSE_LEAVE=mouseLeave OPEN=open PASTE=paste REMOVED=removed REMOVED_FROM_STAGE=removedFromStage RENDER=render RESIZE=resize SCROLL=scroll SELECT=select SELECT_ALL=selectAll SOUND_COMPLETE=soundComplete TAB_CHILDREN_CHANGE=tabChildrenChange TAB_ENABLED_CHANGE=tabEnabledChange TAB_INDEX_CHANGE=tabIndexChange TEXTURE_READY=textureReady TEXT_INTERACTION_MODE_CHANGE=textInteractionModeChange UNLOAD=unload VIDEO_FRAME=videoFrame WORKER_STATE=workerState
+EventDispatcher: extends Object, implements flash.events::IEventDispatcher, (flash.events::IEventDispatcher?)
+EventPhase: extends Object, (), AT_TARGET=2 BUBBLING_PHASE=3 CAPTURING_PHASE=1
+FocusEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.display::InteractiveObject?, Boolean?, uint?, String?), FOCUS_IN=focusIn FOCUS_OUT=focusOut KEY_FOCUS_CHANGE=keyFocusChange MOUSE_FOCUS_CHANGE=mouseFocusChange
+FullScreenEvent: extends flash.events::ActivityEvent flash.events::Event Object, (String, Boolean?, Boolean?, Boolean?, Boolean?), FULL_SCREEN=fullScreen FULL_SCREEN_INTERACTIVE_ACCEPTED=fullScreenInteractiveAccepted
+GameInputEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.ui::GameInputDevice?), DEVICE_ADDED=deviceAdded DEVICE_REMOVED=deviceRemoved DEVICE_UNUSABLE=deviceUnusable
+GestureEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?, Number?, Number?, Boolean?, Boolean?, Boolean?, Boolean?, Boolean?), GESTURE_TWO_FINGER_TAP=gestureTwoFingerTap
+GesturePhase: extends Object, (), ALL=all BEGIN=begin END=end UPDATE=update
+HTTPStatusEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, int?, Boolean?), HTTP_STATUS=httpStatus
+IEventDispatcher: no base class, ()
+IMEEvent: extends flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, flash.text.ime::IIMEClient?), IME_COMPOSITION=imeComposition IME_START_COMPOSITION=imeStartComposition
+IOErrorEvent: extends flash.events::ErrorEvent flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, int?), DISK_ERROR=diskError IO_ERROR=ioError NETWORK_ERROR=networkError VERIFY_ERROR=verifyError
+InvokeEvent: [class ReferenceError]
+  ReferenceError: Error #1065: Variable InvokeEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+KeyboardEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, uint?, uint?, uint?, Boolean?, Boolean?, Boolean?, Boolean?, Boolean?), KEY_DOWN=keyDown KEY_UP=keyUp
+MouseEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, Number?, flash.display::InteractiveObject?, Boolean?, Boolean?, Boolean?, Boolean?, int?), CLICK=click CONTEXT_MENU=contextMenu DOUBLE_CLICK=doubleClick MIDDLE_CLICK=middleClick MIDDLE_MOUSE_DOWN=middleMouseDown MIDDLE_MOUSE_UP=middleMouseUp MOUSE_DOWN=mouseDown MOUSE_MOVE=mouseMove MOUSE_OUT=mouseOut MOUSE_OVER=mouseOver MOUSE_UP=mouseUp MOUSE_WHEEL=mouseWheel RELEASE_OUTSIDE=releaseOutside RIGHT_CLICK=rightClick RIGHT_MOUSE_DOWN=rightMouseDown RIGHT_MOUSE_UP=rightMouseUp ROLL_OUT=rollOut ROLL_OVER=rollOver
+NativeDragEvent: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeDragEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowBoundsEvent: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowBoundsEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NativeWindowDisplayStateEvent: [class ReferenceError]
+  ReferenceError: Error #1065: Variable NativeWindowDisplayStateEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+NetDataEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, Object?), MEDIA_TYPE_DATA=mediaTypeData
+NetFilterEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.utils::ByteArray?, flash.utils::ByteArray?)
+NetMonitorEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.net::NetStream?), NET_STREAM_CREATE=netStreamCreate
+NetStatusEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Object?), NET_STATUS=netStatus
+OutputProgressEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, Number?), OUTPUT_PROGRESS=outputProgress
+PressAndTapGestureEvent: extends flash.events::GestureEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, Number?, Number?, Number?, Number?, Boolean?, Boolean?, Boolean?, Boolean?), GESTURE_PRESS_AND_TAP=gesturePressAndTap
+ProgressEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, Number?), PROGRESS=progress SOCKET_DATA=socketData
+SampleDataEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Number?, flash.utils::ByteArray?), SAMPLE_DATA=sampleData
+SecurityErrorEvent: extends flash.events::ErrorEvent flash.events::TextEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, int?), SECURITY_ERROR=securityError
+ShaderEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, flash.display::BitmapData?, flash.utils::ByteArray?, __AS3__.vec::Vector.<Number>?), COMPLETE=complete
+SoftKeyboardEvent: extends flash.events::Event Object, (String, Boolean, Boolean, flash.display::InteractiveObject, String), SOFT_KEYBOARD_ACTIVATE=softKeyboardActivate SOFT_KEYBOARD_ACTIVATING=softKeyboardActivating SOFT_KEYBOARD_DEACTIVATE=softKeyboardDeactivate
+SoftKeyboardTrigger: extends Object, (), CONTENT_TRIGGERED=contentTriggered USER_TRIGGERED=userTriggered
+StageVideoAvailabilityEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?), STAGE_VIDEO_AVAILABILITY=stageVideoAvailability
+StageVideoEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?, String?), RENDER_STATE=renderState RENDER_STATUS_ACCELERATED=accelerated RENDER_STATUS_SOFTWARE=software RENDER_STATUS_UNAVAILABLE=unavailable
+StatusEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?, String?), STATUS=status
+SyncEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, Array?), SYNC=sync
+TextEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?), LINK=link TEXT_INPUT=textInput
+ThrottleEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?, Number?), THROTTLE=throttle
+ThrottleType: extends Object, (), PAUSE=pause RESUME=resume THROTTLE=throttle
+TimerEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?), TIMER=timer TIMER_COMPLETE=timerComplete
+TouchEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, int?, Boolean?, Number?, Number?, Number?, Number?, Number?, flash.display::InteractiveObject?, Boolean?, Boolean?, Boolean?), PROXIMITY_BEGIN=proximityBegin PROXIMITY_END=proximityEnd PROXIMITY_MOVE=proximityMove PROXIMITY_OUT=proximityOut PROXIMITY_OVER=proximityOver PROXIMITY_ROLL_OUT=proximityRollOut PROXIMITY_ROLL_OVER=proximityRollOver TOUCH_BEGIN=touchBegin TOUCH_END=touchEnd TOUCH_MOVE=touchMove TOUCH_OUT=touchOut TOUCH_OVER=touchOver TOUCH_ROLL_OUT=touchRollOut TOUCH_ROLL_OVER=touchRollOver TOUCH_TAP=touchTap
+TransformGestureEvent: extends flash.events::GestureEvent flash.events::Event Object, (String, Boolean?, Boolean?, String?, Number?, Number?, Number?, Number?, Number?, Number?, Number?, Boolean?, Boolean?, Boolean?, Boolean?, Number?), GESTURE_PAN=gesturePan GESTURE_ROTATE=gestureRotate GESTURE_SWIPE=gestureSwipe GESTURE_ZOOM=gestureZoom
+UncaughtErrorEvent: extends flash.events::ErrorEvent flash.events::TextEvent flash.events::Event Object, (String?, Boolean?, Boolean?, *?), UNCAUGHT_ERROR=uncaughtError
+UncaughtErrorEvents: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+VideoEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?), RENDER_STATE=renderState RENDER_STATUS_ACCELERATED=accelerated RENDER_STATUS_SOFTWARE=software RENDER_STATUS_UNAVAILABLE=unavailable
+VideoTextureEvent: extends flash.events::Event Object, (String, Boolean?, Boolean?, String?, String?), RENDER_STATE=renderState
+// flash.external
+ExtensionContext: [class ReferenceError]
+  ReferenceError: Error #1065: Variable ExtensionContext is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+ExternalInterface: extends Object, ()
+// flash.filesystem
+File: [class ReferenceError]
+  ReferenceError: Error #1065: Variable File is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+FileStream: [class ReferenceError]
+  ReferenceError: Error #1065: Variable FileStream is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+// flash.filters
+BevelFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, uint?, Number?, uint?, Number?, Number?, Number?, Number?, int?, String?, Boolean?)
+BitmapFilter: extends Object, ()
+BitmapFilterQuality: extends Object, (), HIGH=3 LOW=1 MEDIUM=2
+BitmapFilterType: extends Object, (), FULL=full INNER=inner OUTER=outer
+BlurFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, int?)
+ColorMatrixFilter: extends flash.filters::BitmapFilter Object, (Array?)
+ConvolutionFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, Array?, Number?, Number?, Boolean?, Boolean?, uint?, Number?)
+DisplacementMapFilter: extends flash.filters::BitmapFilter Object, (flash.display::BitmapData?, flash.geom::Point?, uint?, uint?, Number?, Number?, String?, uint?, Number?)
+DisplacementMapFilterMode: extends Object, (), CLAMP=clamp COLOR=color IGNORE=ignore WRAP=wrap
+DropShadowFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, uint?, Number?, Number?, Number?, Number?, int?, Boolean?, Boolean?, Boolean?)
+GlowFilter: extends flash.filters::BitmapFilter Object, (uint?, Number?, Number?, Number?, Number?, int?, Boolean?, Boolean?)
+GradientBevelFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, Array?, Array?, Array?, Number?, Number?, Number?, int?, String?, Boolean?)
+GradientGlowFilter: extends flash.filters::BitmapFilter Object, (Number?, Number?, Array?, Array?, Array?, Number?, Number?, Number?, int?, String?, Boolean?)
+ShaderFilter: extends flash.filters::BitmapFilter Object, (flash.display::Shader?)
+// flash.geom
+ColorTransform: extends Object, (Number?, Number?, Number?, Number?, Number?, Number?, Number?, Number?)
+Matrix: extends Object, (Number?, Number?, Number?, Number?, Number?, Number?)
+Matrix3D: extends Object, (__AS3__.vec::Vector.<Number>?)
+Orientation3D: extends Object, (), AXIS_ANGLE=axisAngle EULER_ANGLES=eulerAngles QUATERNION=quaternion
+PerspectiveProjection: extends Object, ()
+Point: extends Object, (Number?, Number?)
+Rectangle: extends Object, (Number?, Number?, Number?, Number?)
+Transform: extends Object, (flash.display::DisplayObject)
+Utils3D: extends Object, ()
+Vector3D: extends Object, (Number?, Number?, Number?, Number?), X_AXIS=Vector3D(1, 0, 0) Y_AXIS=Vector3D(0, 1, 0) Z_AXIS=Vector3D(0, 0, 1)
+// flash.globalization
+Collator: extends Object, (String, String?)
+CollatorMode: extends Object, (), MATCHING=matching SORTING=sorting
+CurrencyFormatter: extends Object, (String)
+CurrencyParseResult: extends Object, (Number?, String?)
+DateTimeFormatter: extends Object, (String, String?, String?)
+DateTimeNameContext: extends Object, (), FORMAT=format STANDALONE=standalone
+DateTimeNameStyle: extends Object, (), FULL=full LONG_ABBREVIATION=longAbbreviation SHORT_ABBREVIATION=shortAbbreviation
+DateTimeStyle: extends Object, (), CUSTOM=custom LONG=long MEDIUM=medium NONE=none SHORT=short
+LastOperationStatus: extends Object, (), BUFFER_OVERFLOW_ERROR=bufferOverflowError ERROR_CODE_UNKNOWN=errorCodeUnknown ILLEGAL_ARGUMENT_ERROR=illegalArgumentError INDEX_OUT_OF_BOUNDS_ERROR=indexOutOfBoundsError INVALID_ATTR_VALUE=invalidAttrValue INVALID_CHAR_FOUND=invalidCharFound MEMORY_ALLOCATION_ERROR=memoryAllocationError NO_ERROR=noError NUMBER_OVERFLOW_ERROR=numberOverflowError PARSE_ERROR=parseError PATTERN_SYNTAX_ERROR=patternSyntaxError PLATFORM_API_FAILED=platformAPIFailed TRUNCATED_CHAR_FOUND=truncatedCharFound UNEXPECTED_TOKEN=unexpectedToken UNSUPPORTED_ERROR=unsupportedError USING_DEFAULT_WARNING=usingDefaultWarning USING_FALLBACK_WARNING=usingFallbackWarning
+LocaleID: extends Object, (String), DEFAULT=i-default
+NationalDigitsType: extends Object, (), ARABIC_INDIC=1632 BALINESE=6992 BENGALI=2534 CHAM=43600 DEVANAGARI=2406 EUROPEAN=48 EXTENDED_ARABIC_INDIC=1776 FULL_WIDTH=65296 GUJARATI=2790 GURMUKHI=2662 KANNADA=3302 KAYAH_LI=43264 KHMER=6112 LAO=3792 LEPCHA=7232 LIMBU=6470 MALAYALAM=3430 MONGOLIAN=6160 MYANMAR=4160 MYANMAR_SHAN=4240 NEW_TAI_LUE=6608 NKO=1984 OL_CHIKI=7248 ORIYA=2918 OSMANYA=66720 SAURASHTRA=43216 SUNDANESE=7088 TAMIL=3046 TELUGU=3174 THAI=3664 TIBETAN=3872 VAI=42528
+NumberFormatter: extends Object, (String)
+NumberParseResult: extends Object, (Number?, int?, int?)
+StringTools: extends Object, (String)
+// flash.media
+AudioDecoder: extends Object, (), DOLBY_DIGITAL=DolbyDigital DOLBY_DIGITAL_PLUS=DolbyDigitalPlus DTS=DTS DTS_EXPRESS=DTSExpress DTS_HD_HIGH_RESOLUTION_AUDIO=DTSHDHighResolutionAudio DTS_HD_MASTER_AUDIO=DTSHDMasterAudio
+AudioOutputChangeReason: extends Object, (), DEVICE_CHANGE=deviceChange USER_SELECTION=userSelection
+AudioPlaybackMode: [class ReferenceError]
+  ReferenceError: Error #1065: Variable AudioPlaybackMode is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+Camera: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+CameraRoll: [class ReferenceError]
+  ReferenceError: Error #1065: Variable CameraRoll is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+H264Level: extends Object, (), LEVEL_1=1 LEVEL_1B=1b LEVEL_1_1=1.1 LEVEL_1_2=1.2 LEVEL_1_3=1.3 LEVEL_2=2 LEVEL_2_1=2.1 LEVEL_2_2=2.2 LEVEL_3=3 LEVEL_3_1=3.1 LEVEL_3_2=3.2 LEVEL_4=4 LEVEL_4_1=4.1 LEVEL_4_2=4.2 LEVEL_5=5 LEVEL_5_1=5.1
+H264Profile: extends Object, (), BASELINE=baseline MAIN=main
+ID3Info: extends Object, ()
+Microphone: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+MicrophoneEnhancedMode: extends Object, (), FULL_DUPLEX=fullDuplex HALF_DUPLEX=halfDuplex HEADSET=headset OFF=off SPEAKER_MUTE=speakerMute
+MicrophoneEnhancedOptions: extends Object, ()
+Sound: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (flash.net::URLRequest?, flash.media::SoundLoaderContext?)
+SoundChannel: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+SoundCodec: extends Object, (), NELLYMOSER=NellyMoser PCMA=pcma PCMU=pcmu SPEEX=Speex
+SoundLoaderContext: extends Object, (Number?, Boolean?)
+SoundMixer: extends Object, ()
+SoundTransform: extends Object, (Number?, Number?)
+StageVideo: extends Object, ()
+StageVideoAvailability: extends Object, (), AVAILABLE=available UNAVAILABLE=unavailable
+StageVideoAvailabilityReason: extends Object, (), DRIVER_TOO_OLD=driverTooOld NO_ERROR=noError UNAVAILABLE=unavailable USER_DISABLED=userDisabled WMODE_INCOMPATIBLE=wModeIncompatible
+StageWebView: [class ReferenceError]
+  ReferenceError: Error #1065: Variable StageWebView is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+Video: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, (int?, int?)
+VideoCodec: extends Object, (), H264AVC=H264Avc SORENSON=Sorenson VP6=VP6
+VideoStatus: extends Object, (), ACCELERATED=accelerated SOFTWARE=software UNAVAILABLE=unavailable
+VideoStreamSettings: extends Object, ()
+// flash.net
+DatagramSocket: [class ReferenceError]
+  ReferenceError: Error #1065: Variable DatagramSocket is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+FileFilter: extends Object, (String, String, String?)
+FileReference: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+FileReferenceList: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+IDynamicPropertyOutput: no base class, ()
+IDynamicPropertyWriter: no base class, ()
+LocalConnection: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+NetConnection: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+NetGroup: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (flash.net::NetConnection, String)
+NetGroupReceiveMode: extends Object, (), EXACT=exact NEAREST=nearest
+NetGroupReplicationStrategy: extends Object, (), LOWEST_FIRST=lowestFirst RAREST_FIRST=rarestFirst
+NetGroupSendMode: extends Object, (), NEXT_DECREASING=nextDecreasing NEXT_INCREASING=nextIncreasing
+NetGroupSendResult: extends Object, (), ERROR=error NO_ROUTE=no route SENT=sent
+NetStream: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (flash.net::NetConnection, String?), CONNECT_TO_FMS=connectToFMS DIRECT_CONNECTIONS=directConnections
+NetStreamAppendBytesAction: extends Object, (), END_SEQUENCE=endSequence RESET_BEGIN=resetBegin RESET_SEEK=resetSeek
+NetStreamInfo: extends Object, ()
+NetStreamMulticastInfo: extends Object, ()
+NetStreamPlayOptions: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+NetStreamPlayTransitions: extends Object, (), APPEND=append APPEND_AND_WAIT=appendAndWait RESET=reset RESUME=resume STOP=stop SWAP=swap SWITCH=switch
+ObjectEncoding: extends Object, (), AMF0=0 AMF3=3 DEFAULT=3
+Responder: extends Object, (Function, Function?)
+SharedObject: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+SharedObjectFlushStatus: extends Object, (), FLUSHED=flushed PENDING=pending
+Socket: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher flash.utils::IDataInput flash.utils::IDataOutput, (String?, int?)
+URLLoader: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (flash.net::URLRequest?)
+URLLoaderDataFormat: extends Object, (), BINARY=binary TEXT=text VARIABLES=variables
+URLRequest: extends Object, (String?)
+URLRequestDefaults: [class ReferenceError]
+  ReferenceError: Error #1065: Variable URLRequestDefaults is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+URLRequestHeader: extends Object, (String?, String?)
+URLRequestMethod: extends Object, (), DELETE=DELETE GET=GET HEAD=HEAD OPTIONS=OPTIONS POST=POST PUT=PUT
+URLStream: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher flash.utils::IDataInput, ()
+URLVariables: extends Object, (String?)
+XMLSocket: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (String?, int?)
+// flash.printing
+PrintJob: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+PrintJobOptions: extends Object, (Boolean?)
+PrintJobOrientation: extends Object, (), LANDSCAPE=landscape PORTRAIT=portrait
+// flash.profiler
+Telemetry: extends Object, ()
+// flash.sampler
+DeleteObjectSample: extends flash.sampler::Sample Object, ()
+NewObjectSample: extends flash.sampler::Sample Object, ()
+Sample: extends Object, ()
+StackFrame: extends Object, ()
+// flash.sensors
+Accelerometer: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+Geolocation: [class ReferenceError]
+  ReferenceError: Error #1065: Variable Geolocation is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test()
+// flash.system
+ApplicationDomain: extends Object, (flash.system::ApplicationDomain?)
+Capabilities: extends Object, ()
+IME: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+IMEConversionMode: extends Object, (), ALPHANUMERIC_FULL=ALPHANUMERIC_FULL ALPHANUMERIC_HALF=ALPHANUMERIC_HALF CHINESE=CHINESE JAPANESE_HIRAGANA=JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL=JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF=JAPANESE_KATAKANA_HALF KOREAN=KOREAN UNKNOWN=UNKNOWN
+ImageDecodingPolicy: extends Object, (), ON_DEMAND=onDemand ON_LOAD=onLoad
+JPEGLoaderContext: extends flash.system::LoaderContext Object, (Number?, Boolean?, flash.system::ApplicationDomain?, flash.system::SecurityDomain?)
+LoaderContext: extends Object, (Boolean?, flash.system::ApplicationDomain?, flash.system::SecurityDomain?)
+MessageChannel: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+MessageChannelState: extends Object, (), CLOSED=closed CLOSING=closing OPEN=open
+Security: extends Object, (), LOCAL_TRUSTED=localTrusted LOCAL_WITH_FILE=localWithFile LOCAL_WITH_NETWORK=localWithNetwork REMOTE=remote
+SecurityDomain: extends Object, ()
+SecurityPanel: extends Object, (), CAMERA=camera DEFAULT=default DISPLAY=display LOCAL_STORAGE=localStorage MICROPHONE=microphone PRIVACY=privacy SETTINGS_MANAGER=settingsManager
+System: extends Object, ()
+SystemUpdaterType: extends Object, (), DRM=drm SYSTEM=system
+TouchscreenType: extends Object, (), FINGER=finger NONE=none STYLUS=stylus
+Worker: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+WorkerDomain: extends Object, ()
+WorkerState: extends Object, (), NEW=new RUNNING=running TERMINATED=terminated
+// flash.text
+AntiAliasType: extends Object, (), ADVANCED=advanced NORMAL=normal
+CSMSettings: extends Object, (Number, Number, Number)
+Font: extends Object, ()
+FontStyle: extends Object, (), BOLD=bold BOLD_ITALIC=boldItalic ITALIC=italic REGULAR=regular
+FontType: extends Object, (), DEVICE=device EMBEDDED=embedded EMBEDDED_CFF=embeddedCFF
+GridFitType: extends Object, (), NONE=none PIXEL=pixel SUBPIXEL=subpixel
+StaticText: extends flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+StyleSheet: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+TextColorType: extends Object, (), DARK_COLOR=dark LIGHT_COLOR=light
+TextDisplayMode: extends Object, (), CRT=crt DEFAULT=default LCD=lcd
+TextExtent: extends Object, (Number, Number, Number, Number, Number, Number)
+TextField: extends flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, ()
+TextFieldAutoSize: extends Object, (), CENTER=center LEFT=left NONE=none RIGHT=right
+TextFieldType: extends Object, (), DYNAMIC=dynamic INPUT=input
+TextFormat: extends Object, (String?, Object?, Object?, Object?, Object?, Object?, String?, String?, String?, Object?, Object?, Object?, Object?)
+TextFormatAlign: extends Object, (), CENTER=center END=end JUSTIFY=justify LEFT=left RIGHT=right START=start
+TextFormatDisplay: extends Object, (), BLOCK=block INLINE=inline
+TextInteractionMode: extends Object, (), NORMAL=normal SELECTION=selection
+TextLineMetrics: extends Object, (Number, Number, Number, Number, Number, Number)
+TextRenderer: extends Object, ()
+TextRun: extends Object, (int, int, flash.text::TextFormat)
+TextSnapshot: extends Object, ()
+// flash.text.engine
+BreakOpportunity: extends Object, (), ALL=all ANY=any AUTO=auto NONE=none
+CFFHinting: extends Object, (), HORIZONTAL_STEM=horizontalStem NONE=none
+ContentElement: extends Object, (flash.text.engine::ElementFormat?, flash.events::EventDispatcher?, String?), GRAPHIC_ELEMENT=65007
+DigitCase: extends Object, (), DEFAULT=default LINING=lining OLD_STYLE=oldStyle
+DigitWidth: extends Object, (), DEFAULT=default PROPORTIONAL=proportional TABULAR=tabular
+EastAsianJustifier: extends flash.text.engine::TextJustifier Object, (String?, String?, String?)
+ElementFormat: extends Object, (flash.text.engine::FontDescription?, Number?, uint?, Number?, String?, String?, String?, Number?, String?, Number?, Number?, String?, String?, String?, String?, String?, String?)
+FontDescription: extends Object, (String?, String?, String?, String?, String?, String?)
+FontLookup: extends Object, (), DEVICE=device EMBEDDED_CFF=embeddedCFF
+FontMetrics: extends Object, (flash.geom::Rectangle, Number, Number, Number, Number, Number, Number, Number, Number, Number?)
+FontPosture: extends Object, (), ITALIC=italic NORMAL=normal
+FontWeight: extends Object, (), BOLD=bold NORMAL=normal
+GraphicElement: extends flash.text.engine::ContentElement Object, (flash.display::DisplayObject?, Number?, Number?, flash.text.engine::ElementFormat?, flash.events::EventDispatcher?, String?)
+GroupElement: extends flash.text.engine::ContentElement Object, (__AS3__.vec::Vector.<flash.text.engine::ContentElement>?, flash.text.engine::ElementFormat?, flash.events::EventDispatcher?, String?)
+JustificationStyle: extends Object, (), PRIORITIZE_LEAST_ADJUSTMENT=prioritizeLeastAdjustment PUSH_IN_KINSOKU=pushInKinsoku PUSH_OUT_ONLY=pushOutOnly
+Kerning: extends Object, (), AUTO=auto OFF=off ON=on
+LigatureLevel: extends Object, (), COMMON=common EXOTIC=exotic MINIMUM=minimum NONE=none UNCOMMON=uncommon
+LineJustification: extends Object, (), ALL_BUT_LAST=allButLast ALL_BUT_MANDATORY_BREAK=allButMandatoryBreak ALL_INCLUDING_LAST=allIncludingLast UNJUSTIFIED=unjustified
+RenderingMode: extends Object, (), CFF=cff NORMAL=normal
+SpaceJustifier: extends flash.text.engine::TextJustifier Object, (String?, String?, Boolean?)
+TabAlignment: extends Object, (), CENTER=center DECIMAL=decimal END=end START=start
+TabStop: extends Object, (String?, Number?, String?)
+TextBaseline: extends Object, (), ASCENT=ascent DESCENT=descent IDEOGRAPHIC_BOTTOM=ideographicBottom IDEOGRAPHIC_CENTER=ideographicCenter IDEOGRAPHIC_TOP=ideographicTop ROMAN=roman USE_DOMINANT_BASELINE=useDominantBaseline
+TextBlock: extends Object, (flash.text.engine::ContentElement?, __AS3__.vec::Vector.<flash.text.engine::TabStop>?, flash.text.engine::TextJustifier?, String?, String?, int?, Boolean?, flash.text.engine::FontDescription?, Number?)
+TextElement: extends flash.text.engine::ContentElement Object, (String?, flash.text.engine::ElementFormat?, flash.events::EventDispatcher?, String?)
+TextJustifier: extends Object, (String, String)
+TextLine: extends flash.display::DisplayObjectContainer flash.display::InteractiveObject flash.display::DisplayObject flash.events::EventDispatcher Object, implements flash.display::IBitmapDrawable flash.events::IEventDispatcher, (), MAX_LINE_WIDTH=1000000
+TextLineCreationResult: extends Object, (), COMPLETE=complete EMERGENCY=emergency INSUFFICIENT_WIDTH=insufficientWidth SUCCESS=success
+TextLineMirrorRegion: extends Object, ()
+TextLineValidity: extends Object, (), INVALID=invalid POSSIBLY_INVALID=possiblyInvalid STATIC=static VALID=valid
+TextRotation: extends Object, (), AUTO=auto ROTATE_0=rotate0 ROTATE_180=rotate180 ROTATE_270=rotate270 ROTATE_90=rotate90
+TypographicCase: extends Object, (), CAPS=caps CAPS_AND_SMALL_CAPS=capsAndSmallCaps DEFAULT=default LOWERCASE=lowercase SMALL_CAPS=smallCaps TITLE=title UPPERCASE=uppercase
+// flash.text.ime
+CompositionAttributeRange: extends Object, (int, int, Boolean, Boolean)
+IIMEClient: no base class, ()
+// flash.trace
+Trace: extends Object, (), FILE=1 LISTENER=2 METHODS=1 METHODS_AND_LINES=3 METHODS_AND_LINES_WITH_ARGS=4 METHODS_WITH_ARGS=2 OFF=0
+// flash.ui
+ContextMenu: extends flash.display::NativeMenu flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+ContextMenuBuiltInItems: extends Object, ()
+ContextMenuClipboardItems: extends Object, ()
+ContextMenuItem: extends flash.display::NativeMenuItem flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (String, Boolean?, Boolean?, Boolean?)
+GameInput: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+GameInputControl: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, ()
+GameInputDevice: extends Object, (), MAX_BUFFER_SIZE=32000
+KeyLocation: extends Object, (), LEFT=1 NUM_PAD=3 RIGHT=2 STANDARD=0
+Keyboard: extends Object, (), A=65 ALTERNATE=18 B=66 BACKQUOTE=192 BACKSLASH=220 BACKSPACE=8 C=67 CAPS_LOCK=20 COMMA=188 COMMAND=15 CONTROL=17 CharCodeStrings=Up,Down,Left,Right,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28,F29,F30,F31,F32,F33,F34,F35,Insert,Delete,Home,Begin,End,PgUp,PgDn,PrntScrn,ScrlLck,Pause,SysReq,Break,Reset,Stop,Menu,User,Sys,Print,ClrLn,ClrDsp,InsLn,DelLn,InsChr,DelChr,Prev,Next,Select,Exec,Undo,Redo,Find,Help,ModeSw,PlayPause D=68 DELETE=46 DOWN=40 E=69 END=35 ENTER=13 EQUAL=187 ESCAPE=27 F10=121 F11=122 F12=123 F13=124 F14=125 F15=126 F1=112 F2=113 F3=114 F4=115 F5=116 F6=117 F7=118 F8=119 F9=120 F=70 G=71 H=72 HOME=36 I=73 INSERT=45 J=74 K=75 KEYNAME_BEGIN=Begin KEYNAME_BREAK=Break KEYNAME_CLEARDISPLAY=ClrDsp KEYNAME_CLEARLINE=ClrLn KEYNAME_DELETE=Delete KEYNAME_DELETECHAR=DelChr KEYNAME_DELETELINE=DelLn KEYNAME_DOWNARROW=Down KEYNAME_END=End KEYNAME_EXECUTE=Exec KEYNAME_F10=F10 KEYNAME_F11=F11 KEYNAME_F12=F12 KEYNAME_F13=F13 KEYNAME_F14=F14 KEYNAME_F15=F15 KEYNAME_F16=F16 KEYNAME_F17=F17 KEYNAME_F18=F18 KEYNAME_F19=F19 KEYNAME_F1=F1 KEYNAME_F20=F20 KEYNAME_F21=F21 KEYNAME_F22=F22 KEYNAME_F23=F23 KEYNAME_F24=F24 KEYNAME_F25=F25 KEYNAME_F26=F26 KEYNAME_F27=F27 KEYNAME_F28=F28 KEYNAME_F29=F29 KEYNAME_F2=F2 KEYNAME_F30=F30 KEYNAME_F31=F31 KEYNAME_F32=F32 KEYNAME_F33=F33 KEYNAME_F34=F34 KEYNAME_F35=F35 KEYNAME_F3=F3 KEYNAME_F4=F4 KEYNAME_F5=F5 KEYNAME_F6=F6 KEYNAME_F7=F7 KEYNAME_F8=F8 KEYNAME_F9=F9 KEYNAME_FIND=Find KEYNAME_HELP=Help KEYNAME_HOME=Home KEYNAME_INSERT=Insert KEYNAME_INSERTCHAR=InsChr KEYNAME_INSERTLINE=InsLn KEYNAME_LEFTARROW=Left KEYNAME_MENU=Menu KEYNAME_MODESWITCH=ModeSw KEYNAME_NEXT=Next KEYNAME_PAGEDOWN=PgDn KEYNAME_PAGEUP=PgUp KEYNAME_PAUSE=Pause KEYNAME_PLAYPAUSE=PlayPause KEYNAME_PREV=Prev KEYNAME_PRINT=Print KEYNAME_PRINTSCREEN=PrntScrn KEYNAME_REDO=Redo KEYNAME_RESET=Reset KEYNAME_RIGHTARROW=Right KEYNAME_SCROLLLOCK=ScrlLck KEYNAME_SELECT=Select KEYNAME_STOP=Stop KEYNAME_SYSREQ=SysReq KEYNAME_SYSTEM=Sys KEYNAME_UNDO=Undo KEYNAME_UPARROW=Up KEYNAME_USER=User L=76 LEFT=37 LEFTBRACKET=219 M=77 MINUS=189 N=78 NUMBER_0=48 NUMBER_1=49 NUMBER_2=50 NUMBER_3=51 NUMBER_4=52 NUMBER_5=53 NUMBER_6=54 NUMBER_7=55 NUMBER_8=56 NUMBER_9=57 NUMPAD=21 NUMPAD_0=96 NUMPAD_1=97 NUMPAD_2=98 NUMPAD_3=99 NUMPAD_4=100 NUMPAD_5=101 NUMPAD_6=102 NUMPAD_7=103 NUMPAD_8=104 NUMPAD_9=105 NUMPAD_ADD=107 NUMPAD_DECIMAL=110 NUMPAD_DIVIDE=111 NUMPAD_ENTER=108 NUMPAD_MULTIPLY=106 NUMPAD_SUBTRACT=109 O=79 P=80 PAGE_DOWN=34 PAGE_UP=33 PERIOD=190 Q=81 QUOTE=222 R=82 RIGHT=39 RIGHTBRACKET=221 S=83 SEMICOLON=186 SHIFT=16 SLASH=191 SPACE=32 STRING_BEGIN= STRING_BREAK= STRING_CLEARDISPLAY= STRING_CLEARLINE= STRING_DELETE= STRING_DELETECHAR= STRING_DELETELINE= STRING_DOWNARROW= STRING_END= STRING_EXECUTE= STRING_F10= STRING_F11= STRING_F12= STRING_F13= STRING_F14= STRING_F15= STRING_F16= STRING_F17= STRING_F18= STRING_F19= STRING_F1= STRING_F20= STRING_F21= STRING_F22= STRING_F23= STRING_F24= STRING_F25= STRING_F26= STRING_F27= STRING_F28= STRING_F29= STRING_F2= STRING_F30= STRING_F31= STRING_F32= STRING_F33= STRING_F34= STRING_F35= STRING_F3= STRING_F4= STRING_F5= STRING_F6= STRING_F7= STRING_F8= STRING_F9= STRING_FIND= STRING_HELP= STRING_HOME= STRING_INSERT= STRING_INSERTCHAR= STRING_INSERTLINE= STRING_LEFTARROW= STRING_MENU= STRING_MODESWITCH= STRING_NEXT= STRING_PAGEDOWN= STRING_PAGEUP= STRING_PAUSE= STRING_PREV= STRING_PRINT= STRING_PRINTSCREEN= STRING_REDO= STRING_RESET= STRING_RIGHTARROW= STRING_SCROLLLOCK= STRING_SELECT= STRING_STOP= STRING_SYSREQ= STRING_SYSTEM= STRING_UNDO= STRING_UPARROW= STRING_USER= T=84 TAB=9 U=85 UP=38 V=86 W=87 X=88 Y=89 Z=90
+KeyboardType: extends Object, (), ALPHANUMERIC=alphanumeric KEYPAD=keypad NONE=none
+Mouse: extends Object, ()
+MouseCursor: extends Object, (), ARROW=arrow AUTO=auto BUTTON=button HAND=hand IBEAM=ibeam
+MouseCursorData: extends Object, ()
+Multitouch: extends Object, ()
+MultitouchInputMode: extends Object, (), GESTURE=gesture NONE=none TOUCH_POINT=touchPoint
+// flash.utils
+ByteArray: extends Object, implements flash.utils::IDataInput flash.utils::IDataInput2 flash.utils::IDataOutput flash.utils::IDataOutput2, ()
+CompressionAlgorithm: extends Object, (), DEFLATE=deflate LZMA=lzma ZLIB=zlib
+Dictionary: extends Object, (Boolean?)
+Endian: extends Object, (), BIG_ENDIAN=bigEndian LITTLE_ENDIAN=littleEndian
+IDataInput: no base class, ()
+IDataOutput: no base class, ()
+IExternalizable: no base class, ()
+Proxy: extends Object, ()
+Timer: extends flash.events::EventDispatcher Object, implements flash.events::IEventDispatcher, (Number, int?)
+// flash.xml
+XMLDocument: extends flash.xml::XMLNode Object, (String?)
+XMLNode: extends Object, (uint, String)
+XMLNodeType: extends Object, (), CDATA_NODE=4 COMMENT_NODE=8 DOCUMENT_TYPE_NODE=10 ELEMENT_NODE=1 PROCESSING_INSTRUCTION_NODE=7 TEXT_NODE=3 XML_DECLARATION=13
