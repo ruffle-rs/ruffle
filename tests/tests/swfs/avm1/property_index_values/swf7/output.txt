@@ -1,0 +1,96 @@
+// GetProperty, 0
+number 12
+// GetProperty, 1
+number 34
+// GetProperty, 2.9
+number 100
+// GetProperty, -1
+undefined undefined
+// GetProperty, -0.5
+number 12
+// GetProperty, '6'
+number 100
+// GetProperty, '_x'
+undefined undefined
+// GetProperty, 'abc'
+undefined undefined
+// GetProperty, '0x6'
+number 100
+// GetProperty, ' 6'
+number 100
+// GetProperty, ''
+undefined undefined
+// GetProperty, true
+number 34
+// GetProperty, false
+number 12
+// GetProperty, null
+undefined undefined
+// GetProperty, undefined
+undefined undefined
+// GetProperty, NaN
+undefined undefined
+// GetProperty, Infinity
+undefined undefined
+// GetProperty, 20
+number
+// GetProperty, 21
+number
+// GetProperty, 22
+undefined undefined
+// GetProperty, 23
+undefined undefined
+// GetProperty, 100
+undefined undefined
+// GetProperty, 65536
+undefined undefined
+// GetProperty, 4294967296
+undefined undefined
+// SetProperty, 0
+50, 34, 100, 100, true
+// SetProperty, 1
+12, 50, 100, 100, true
+// SetProperty, 2.9
+12, 34, 50, 100, true
+// SetProperty, -1
+12, 34, 100, 100, true
+// SetProperty, -0.5
+50, 34, 100, 100, true
+// SetProperty, '6'
+12, 34, 100, 50, true
+// SetProperty, '_x'
+12, 34, 100, 100, true
+// SetProperty, 'abc'
+12, 34, 100, 100, true
+// SetProperty, '0x6'
+12, 34, 100, 50, true
+// SetProperty, ' 6'
+12, 34, 100, 50, true
+// SetProperty, ''
+12, 34, 100, 100, true
+// SetProperty, true
+12, 50, 100, 100, true
+// SetProperty, false
+50, 34, 100, 100, true
+// SetProperty, null
+12, 34, 100, 100, true
+// SetProperty, undefined
+12, 34, 100, 100, true
+// SetProperty, NaN
+12, 34, 100, 100, true
+// SetProperty, Infinity
+12, 34, 100, 100, true
+// SetProperty, 20
+12, 34, 100, 100, true
+// SetProperty, 21
+12, 34, 100, 100, true
+// SetProperty, 22
+12, 34, 100, 100, true
+// SetProperty, 23
+12, 34, 100, 100, true
+// SetProperty, 100
+12, 34, 100, 100, true
+// SetProperty, 65536
+12, 34, 100, 100, true
+// SetProperty, 4294967296
+12, 34, 100, 100, true
