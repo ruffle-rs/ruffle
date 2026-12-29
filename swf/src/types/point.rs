@@ -77,6 +77,18 @@ impl Point<Twips> {
             y: Twips::from_pixels(y),
         }
     }
+
+    /// Converts the given coordinates in pixels into twips. Coordinates that
+    /// are out of range and NaN become the lowest value.
+    ///
+    /// See [`Twips::from_pixels_or_min`].
+    #[inline]
+    pub fn from_pixels_or_min(x: f64, y: f64) -> Self {
+        Self {
+            x: Twips::from_pixels_or_min(x),
+            y: Twips::from_pixels_or_min(y),
+        }
+    }
 }
 
 // point + delta
