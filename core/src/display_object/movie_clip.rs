@@ -2321,6 +2321,8 @@ impl<'gc> MovieClip<'gc> {
     pub fn drawing_mut(&self) -> RefMut<'_, Drawing> {
         // We're about to change graphics, so invalidate on the next frame
         self.invalidate_cached_bitmap();
+        // Like Flash, hit test the new drawing where the object is now.
+        self.base().drawn.set(None);
         self.0.drawing.get_or_init(Default::default).borrow_mut()
     }
 
@@ -2679,6 +2681,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
 
     fn render_self(self, context: &mut RenderContext<'_, 'gc>) {
         if let Some(drawing) = self.drawing() {
+            self.record_drawn(context);
             drawing.render(context);
         }
         self.render_children(context);
@@ -2710,7 +2713,7 @@ impl<'gc> TDisplayObject<'gc> for MovieClip<'gc> {
         }
 
         if self.world_bounds(BoundsMode::Engine).contains(point) {
-            let Some(local_matrix) = self.global_to_local_matrix() else {
+            let Some(local_matrix) = self.drawn_global_to_local_matrix(context) else {
                 return false;
             };
             if let Some(masker) = self.masker()
