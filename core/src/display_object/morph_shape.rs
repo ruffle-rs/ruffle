@@ -149,6 +149,11 @@ impl<'gc> TDisplayObject<'gc> for MorphShape<'gc> {
 
         match mode {
             // For engine bounds, use the actual interpolated ratio
+            //
+            // NOTE: This calculates the bounds of the chosen frame of the morph shape to
+            // determine the bounds to use, unlike `edge_bounds_at_ratio`, which interpolates
+            // the start and end bounds.
+            // TODO: Is this the correct behavior?
             BoundsMode::Engine => {
                 let ratio = self.ratio();
                 let frame = shared.get_frame(ratio);
