@@ -1,0 +1,2 @@
+assigned: 0xff00ffff
+reassigned: 0xffffff00

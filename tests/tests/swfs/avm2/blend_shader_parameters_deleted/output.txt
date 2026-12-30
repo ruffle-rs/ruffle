@@ -1,0 +1,4 @@
+delete tint: true
+has tint: false
+assignment completed
+pixel: 0xff00ff00
