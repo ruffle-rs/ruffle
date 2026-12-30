@@ -47,8 +47,8 @@ pub fn asnative<'gc>(
         250 => None, // TODO
         251 => None, // TODO
         252 => Some(globals::array::method),
-        253 => None,  // TODO
-        300 => None,  // TODO
+        253 => None, // TODO
+        300 => Some(globals::xml::native_method),
         301 => None,  // TODO
         400 => None,  // TODO
         500 => None,  // TODO

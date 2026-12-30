@@ -6,7 +6,7 @@ use crate::avm1::function::ExecutionReason;
 use crate::avm1::property_decl::{
     self, DeclContext, PropertyOrder, StaticDeclarations, SystemClass,
 };
-use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode};
+use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode, decode_xml_attribute};
 use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
 use crate::backend::navigator::Request;
 use crate::string::{AvmString, StringContext, WStr, WString};
@@ -15,7 +15,7 @@ use gc_arena::barrier::unlock;
 use gc_arena::lock::Lock;
 use gc_arena::{Collect, Gc};
 use quick_xml::encoding::EncodingError;
-use quick_xml::errors::IllFormedError;
+use quick_xml::errors::{IllFormedError, SyntaxError};
 use quick_xml::events::attributes::AttrError;
 use quick_xml::{Reader, events::Event};
 use ruffle_common::xml::{CoalescedEvent, TextCoalescer, avm1_unescape};
@@ -28,18 +28,15 @@ pub enum XmlStatus {
     NoError = 0,
 
     /// A CDATA section was not properly terminated.
-    #[expect(dead_code)]
     CdataNotTerminated = -2,
 
     /// The XML declaration was not properly terminated.
     DeclNotTerminated = -3,
 
     /// The DOCTYPE declaration was not properly terminated.
-    #[expect(dead_code)]
     DoctypeNotTerminated = -4,
 
     /// A comment was not properly terminated.
-    #[expect(dead_code)]
     CommentNotTerminated = -5,
 
     /// An XML element was malformed.
@@ -145,8 +142,7 @@ impl<'gc> Xml<'gc> {
         ignore_white: bool,
     ) -> Result<(), quick_xml::Error> {
         let data_utf8 = data.to_utf8_lossy();
-        let mut parser = Reader::from_str(&data_utf8);
-        parser.config_mut().allow_dangling_amp = true;
+        let mut parser = xml_reader(&data_utf8, XmlParserMode::Document);
         let mut text_coalescer = TextCoalescer::default();
         let mut open_tags = vec![self.root()];
 
@@ -154,18 +150,12 @@ impl<'gc> Xml<'gc> {
 
         loop {
             let event = text_coalescer.read_event(|| parser.read_event());
-            let event = event.map_err(|error| {
+            let event = event.inspect_err(|error| {
                 self.0.status.set(match error {
-                    quick_xml::Error::Syntax(_)
-                    | quick_xml::Error::InvalidAttr(AttrError::ExpectedEq(_))
-                    | quick_xml::Error::InvalidAttr(AttrError::Duplicated(_, _)) => {
-                        XmlStatus::ElementMalformed
-                    }
-                    // Flash only treats the start-tag as unmatched when the end-tag
-                    // closes the element directly above it, as in `<a><b>foo</a>`.
+                    // Flash treats the start-tag as unmatched when the
+                    // end-tag closes its parent, as in <a><b>foo</a>.
                     quick_xml::Error::IllFormed(IllFormedError::MismatchedEndTag {
-                        ref found,
-                        ..
+                        found, ..
                     }) if open_tags
                         .iter()
                         .rev()
@@ -175,24 +165,8 @@ impl<'gc> Xml<'gc> {
                     {
                         XmlStatus::MismatchedStart
                     }
-                    quick_xml::Error::IllFormed(
-                        IllFormedError::MismatchedEndTag { .. }
-                        | IllFormedError::UnmatchedEndTag { .. },
-                    ) => XmlStatus::MismatchedEnd,
-                    quick_xml::Error::IllFormed(IllFormedError::MissingDeclVersion(_)) => {
-                        XmlStatus::DeclNotTerminated
-                    }
-                    quick_xml::Error::InvalidAttr(AttrError::UnquotedValue(_)) => {
-                        XmlStatus::AttributeNotTerminated
-                    }
-                    _ => XmlStatus::OutOfMemory,
-                    // Not accounted for:
-                    // quick_xml::Error::UnexpectedToken(_)
-                    // quick_xml::Error::UnexpectedBang
-                    // quick_xml::Error::TextNotFound
-                    // quick_xml::Error::EscapeError(_)
+                    _ => xml_error_status(error, XmlParserMode::Document),
                 });
-                error
             })?;
 
             let event = match event {
@@ -272,9 +246,7 @@ impl<'gc> Xml<'gc> {
         open_tags: &[XmlNode<'gc>],
         activation: &mut Activation<'_, 'gc>,
     ) {
-        let is_whitespace_char = |c: &u8| matches!(*c, b'\t' | b'\n' | b'\r' | b' ');
-        let is_whitespace_text = text.iter().all(is_whitespace_char);
-        if !(text.is_empty() || ignore_white && is_whitespace_text) {
+        if !should_skip_xml_text(text, ignore_white) {
             let text = AvmString::new_utf8_bytes(activation.gc(), text);
             let child = XmlNode::new(activation.gc(), TEXT_NODE, Some(text));
             open_tags
@@ -282,6 +254,419 @@ impl<'gc> Xml<'gc> {
                 .unwrap()
                 .append_child(activation.gc(), child);
         }
+    }
+}
+
+// Token types used by the undocumented ASnative XML tokenizer.
+const NATIVE_XML_DECLARATION_NODE: u8 = 4;
+const NATIVE_XML_DOCTYPE_NODE: u8 = 5;
+const NATIVE_XML_CDATA_NODE: u8 = 6;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum XmlParserMode {
+    Document,
+    Native,
+}
+
+fn xml_error_status(error: &quick_xml::Error, mode: XmlParserMode) -> XmlStatus {
+    match error {
+        quick_xml::Error::IllFormed(
+            IllFormedError::MismatchedEndTag { .. } | IllFormedError::UnmatchedEndTag { .. },
+        ) => XmlStatus::MismatchedEnd,
+        quick_xml::Error::IllFormed(IllFormedError::MissingDeclVersion(_)) => {
+            XmlStatus::DeclNotTerminated
+        }
+
+        // Preserve the existing document parser's error mapping.
+        // Its remaining Flash compatibility differences are separate.
+        _ if mode == XmlParserMode::Document => match error {
+            quick_xml::Error::Syntax(_)
+            | quick_xml::Error::InvalidAttr(AttrError::ExpectedEq(_))
+            | quick_xml::Error::InvalidAttr(AttrError::Duplicated(_, _)) => {
+                XmlStatus::ElementMalformed
+            }
+            quick_xml::Error::InvalidAttr(AttrError::UnquotedValue(_)) => {
+                XmlStatus::AttributeNotTerminated
+            }
+            _ => XmlStatus::OutOfMemory,
+        },
+
+        quick_xml::Error::Syntax(SyntaxError::UnclosedCData) => XmlStatus::CdataNotTerminated,
+        quick_xml::Error::Syntax(SyntaxError::UnclosedComment) => XmlStatus::CommentNotTerminated,
+        quick_xml::Error::Syntax(SyntaxError::UnclosedDoctype) => XmlStatus::DoctypeNotTerminated,
+        quick_xml::Error::Syntax(SyntaxError::UnclosedXmlDecl) => XmlStatus::DeclNotTerminated,
+        quick_xml::Error::Syntax(
+            SyntaxError::UnclosedSingleQuotedAttributeValue
+            | SyntaxError::UnclosedDoubleQuotedAttributeValue,
+        )
+        | quick_xml::Error::InvalidAttr(AttrError::ExpectedQuote(_, _)) => {
+            XmlStatus::AttributeNotTerminated
+        }
+        _ => XmlStatus::ElementMalformed,
+    }
+}
+
+fn xml_reader(source: &str, mode: XmlParserMode) -> Reader<&[u8]> {
+    let mut parser = Reader::from_str(source);
+    parser.config_mut().allow_dangling_amp = true;
+
+    if mode == XmlParserMode::Native {
+        parser.config_mut().check_end_names = false;
+        parser.config_mut().allow_unmatched_ends = true;
+    }
+
+    parser
+}
+
+fn should_skip_xml_text(text: &[u8], ignore_white: bool) -> bool {
+    text.is_empty()
+        || ignore_white
+            && text
+                .iter()
+                .all(|c| matches!(*c, b'\t' | b'\n' | b'\r' | b' '))
+}
+
+fn native_xml_read_doctype(source: &str) -> Option<Result<Event<'_>, quick_xml::Error>> {
+    const PREFIX: &str = "<!DOCTYPE";
+
+    if !source
+        .get(..PREFIX.len())
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case(PREFIX))
+    {
+        return None;
+    }
+
+    // Flash balances angle brackets without interpreting quotes or
+    // square brackets when reading a DOCTYPE declaration.
+    let mut depth = 1;
+
+    for (index, byte) in source.bytes().enumerate().skip(PREFIX.len()) {
+        match byte {
+            b'<' => depth += 1,
+            b'>' => {
+                depth -= 1;
+                if depth == 0 {
+                    let body = &source[PREFIX.len()..index];
+                    return Some(Ok(Event::DocType(
+                        quick_xml::events::BytesText::from_escaped(body),
+                    )));
+                }
+            }
+            _ => {}
+        }
+    }
+
+    Some(Err(quick_xml::Error::Syntax(SyntaxError::UnclosedDoctype)))
+}
+
+fn native_xml_is_declaration(source: &str) -> bool {
+    source
+        .as_bytes()
+        .get(..5)
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"<?xml"))
+}
+
+fn native_xml_unclosed_tag_status(data: &str) -> XmlStatus {
+    // The reader has already isolated one unterminated tag, so only the
+    // remaining quote state distinguishes a malformed tag from an attribute.
+    let mut quote = None;
+    for byte in data.bytes() {
+        quote = match quote {
+            Some(current_quote) if byte == current_quote => None,
+            None if matches!(byte, b'\'' | b'"') => Some(byte),
+            _ => quote,
+        };
+    }
+
+    if quote.is_some() {
+        XmlStatus::AttributeNotTerminated
+    } else {
+        XmlStatus::ElementMalformed
+    }
+}
+
+fn push_native_xml_node<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    output: Object<'gc>,
+    output_index: &mut i32,
+    node_type: u8,
+    value: AvmString<'gc>,
+    attrs: Object<'gc>,
+    empty: bool,
+) -> Result<(), Error<'gc>> {
+    let node = Object::new_without_proto(activation.gc());
+
+    node.set(istr!("type"), node_type as f64, activation)?;
+    node.set(istr!("value"), value, activation)?;
+    node.set(istr!("attrs"), attrs, activation)?;
+    node.set(istr!("empty"), empty, activation)?;
+
+    output.set_element(activation, *output_index, node.into())?;
+    *output_index = output_index.wrapping_add(1);
+
+    Ok(())
+}
+
+fn push_native_xml_text<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    output: Object<'gc>,
+    output_index: &mut i32,
+    node_type: u8,
+    bytes: &[u8],
+    ignore_white: bool,
+) -> Result<(), Error<'gc>> {
+    if should_skip_xml_text(bytes, ignore_white) {
+        return Ok(());
+    }
+
+    push_native_xml_node(
+        activation,
+        output,
+        output_index,
+        node_type,
+        AvmString::new_utf8_bytes(activation.gc(), bytes),
+        Object::new_without_proto(activation.gc()),
+        false,
+    )
+}
+
+fn native_xml_parse<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    args: &[Value<'gc>],
+) -> Result<Value<'gc>, Error<'gc>> {
+    let [xml, Value::Object(output), ignore_white, ..] = args else {
+        return Ok(Value::Undefined);
+    };
+
+    let xml = xml.coerce_to_string(activation)?;
+    let ignore_white = ignore_white.as_bool(activation.swf_version());
+
+    // Reset native array storage without introducing a length property on
+    // other output objects.
+    if matches!(output.native(), NativeObject::Array(_)) {
+        output.set_length(activation, 0)?;
+    }
+    let mut output_index = 0;
+
+    // Flash replaces unpaired UTF-16 surrogates with U+FFFD in the native tokenizer.
+    let xml_utf8 = xml.to_utf8_lossy();
+    let mut source: &str = &xml_utf8;
+    let mut parser = xml_reader(source, XmlParserMode::Native);
+    let mut text_coalescer = TextCoalescer::default();
+    let mut event_start = 0;
+
+    loop {
+        // quick-xml discards an initial UTF-8 BOM and excludes it from its
+        // offsets. Flash treats it as text, including with ignoreWhite enabled.
+        // Consume the entire initial text run to preserve node boundaries.
+        if parser.buffer_position() == 0 && source.starts_with('\u{feff}') {
+            let text_end = source.find('<').unwrap_or(source.len());
+            let text = match avm1_unescape(&source.as_bytes()[..text_end]) {
+                Ok(text) => text,
+                Err(error) => {
+                    let error = quick_xml::Error::Encoding(EncodingError::Utf8(error));
+                    return Ok(
+                        (xml_error_status(&error, XmlParserMode::Native) as i8 as f64).into(),
+                    );
+                }
+            };
+            push_native_xml_text(
+                activation,
+                *output,
+                &mut output_index,
+                TEXT_NODE,
+                text.as_bytes(),
+                ignore_white,
+            )?;
+            source = &source[text_end..];
+            parser = xml_reader(source, XmlParserMode::Native);
+            continue;
+        }
+
+        // Keep the position of the raw event, including when it is
+        // saved as lookahead by the text coalescer.
+        let event = match text_coalescer.read_event(|| {
+            event_start = parser.buffer_position() as usize;
+            native_xml_read_doctype(&source[event_start..]).unwrap_or_else(|| parser.read_event())
+        }) {
+            Ok(CoalescedEvent::Event(event)) => event,
+            Ok(CoalescedEvent::Text(bt)) => {
+                let text = match avm1_unescape(&bt) {
+                    Ok(text) => text,
+                    Err(error) => {
+                        let error = quick_xml::Error::Encoding(EncodingError::Utf8(error));
+                        return Ok(
+                            (xml_error_status(&error, XmlParserMode::Native) as i8 as f64).into(),
+                        );
+                    }
+                };
+
+                push_native_xml_text(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    TEXT_NODE,
+                    text.as_bytes(),
+                    ignore_white,
+                )?;
+                continue;
+            }
+            Err(error) => {
+                let invalid_markup = &source[parser.error_position() as usize..];
+                let status = match error {
+                    quick_xml::Error::Syntax(SyntaxError::UnclosedTag) => {
+                        native_xml_unclosed_tag_status(invalid_markup)
+                    }
+                    quick_xml::Error::Syntax(SyntaxError::UnclosedPI)
+                        if native_xml_is_declaration(invalid_markup) =>
+                    {
+                        XmlStatus::DeclNotTerminated
+                    }
+                    _ => xml_error_status(&error, XmlParserMode::Native),
+                };
+                return Ok((status as i8 as f64).into());
+            }
+        };
+
+        let empty = matches!(&event, Event::Empty(_));
+        match event {
+            Event::Start(bs) | Event::Empty(bs) => {
+                let value = AvmString::new_utf8_bytes(activation.gc(), bs.name().into_inner());
+                let attrs = Object::new_without_proto(activation.gc());
+
+                let mut attributes = bs.attributes();
+                attributes.with_checks(false);
+                // Validate in source order so an earlier raw `<` takes
+                // precedence over a malformed attribute later in the tag.
+                let attributes = attributes
+                    .map(|attribute| {
+                        let attribute = attribute.map_err(|error| {
+                            xml_error_status(
+                                &quick_xml::Error::InvalidAttr(error),
+                                XmlParserMode::Native,
+                            )
+                        })?;
+                        // Check before decoding so an encoded &lt; remains valid.
+                        if attribute.value.contains(&b'<') {
+                            return Err(XmlStatus::AttributeNotTerminated);
+                        }
+                        Ok(attribute)
+                    })
+                    .collect::<Result<Vec<_>, _>>();
+
+                let attributes = match attributes {
+                    Ok(attributes) => attributes,
+                    Err(status) => return Ok((status as i8 as f64).into()),
+                };
+
+                // Flash keeps the first occurrence of a duplicate attribute.
+                for attribute in attributes.iter().rev() {
+                    let (key, value) = match decode_xml_attribute(activation, attribute) {
+                        Ok(attribute) => attribute,
+                        Err(error) => {
+                            return Ok((xml_error_status(&error, XmlParserMode::Native) as i8
+                                as f64)
+                                .into());
+                        }
+                    };
+
+                    attrs.set(key, value, activation)?;
+                }
+
+                push_native_xml_node(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    ELEMENT_NODE,
+                    value,
+                    attrs,
+                    empty,
+                )?;
+            }
+
+            Event::End(be) => {
+                let name = be.name();
+                let mut value = Vec::with_capacity(name.as_ref().len() + 1);
+                value.push(b'/');
+                value.extend_from_slice(name.as_ref());
+
+                push_native_xml_node(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    ELEMENT_NODE,
+                    AvmString::new_utf8_bytes(activation.gc(), &value),
+                    Object::new_without_proto(activation.gc()),
+                    false,
+                )?;
+            }
+
+            Event::CData(bt) => {
+                let text = bt.into_inner();
+                push_native_xml_text(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    NATIVE_XML_CDATA_NODE,
+                    text.as_ref(),
+                    ignore_white,
+                )?;
+            }
+            Event::Decl(_) | Event::PI(_) => {
+                let event_end = parser.buffer_position() as usize;
+                let markup = &source[event_start..event_end];
+                // Flash recognizes the case-insensitive prefix `<?xml`, even
+                // when it is followed by more name characters.
+                if !native_xml_is_declaration(markup) {
+                    return Ok((XmlStatus::ElementMalformed as i8 as f64).into());
+                }
+
+                push_native_xml_node(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    NATIVE_XML_DECLARATION_NODE,
+                    AvmString::new_utf8(activation.gc(), markup),
+                    Object::new_without_proto(activation.gc()),
+                    false,
+                )?;
+            }
+            Event::DocType(doctype) => {
+                let event_end = event_start + "<!DOCTYPE".len() + doctype.len() + 1;
+
+                push_native_xml_node(
+                    activation,
+                    *output,
+                    &mut output_index,
+                    NATIVE_XML_DOCTYPE_NODE,
+                    AvmString::new_utf8(activation.gc(), &source[event_start..event_end]),
+                    Object::new_without_proto(activation.gc()),
+                    false,
+                )?;
+
+                // Resume immediately after the DOCTYPE consumed by our reader.
+                source = &source[event_end..];
+                parser = xml_reader(source, XmlParserMode::Native);
+                text_coalescer = TextCoalescer::default();
+            }
+            Event::Eof => break,
+
+            _ => {}
+        }
+    }
+
+    Ok((XmlStatus::NoError as i8 as f64).into())
+}
+
+pub fn native_method<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    _this: Object<'gc>,
+    args: &[Value<'gc>],
+    id: u16,
+) -> Result<Value<'gc>, Error<'gc>> {
+    match id {
+        0 => native_xml_parse(activation, args),
+        _ => Ok(Value::Undefined),
     }
 }
 
