@@ -143,7 +143,7 @@ pub fn do_compressed_upload<'gc>(
                     "with empty DXT5 data in CompressedRawAlpha"
                 );
             }
-            dxt5.clone()
+            dxt5.to_vec()
         }
         ATFTextureData::Unknown(_) => {
             return Err(format!("Unsupported ATF format: {:?}", atf_texture.format).into());
