@@ -1,0 +1,16 @@
+Called nextNameIndex: 0
+Called nextName: -5
+Called nextValue: -5
+Called nextNameIndex: -5
+Called nextName: -4
+Called nextValue: -4
+Called nextNameIndex: -4
+Called nextName: -3
+Called nextValue: -3
+Called nextNameIndex: -3
+Called nextName: -2
+Called nextValue: -2
+Called nextNameIndex: -2
+Called nextName: -1
+Called nextValue: -1
+Called nextNameIndex: -1

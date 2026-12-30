@@ -1,0 +1,3 @@
+enumeration index: -1294967295
+nextname result: null
+nextvalue result: undefined

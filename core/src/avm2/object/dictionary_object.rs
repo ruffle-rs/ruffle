@@ -94,9 +94,12 @@ impl<'gc> TObject<'gc> for DictionaryObject<'gc> {
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: i32,
         _activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        // The index should always be positive
+        debug_assert!(index > 0);
+
         Ok(*self
             .base()
             .values()

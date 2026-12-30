@@ -1440,9 +1440,7 @@ fn abstract_interpret_ops<'gc>(
                 stack.pop(activation)?;
                 stack.pop(activation)?;
 
-                // FIXME this should push `int` instead of `number`, but we have
-                // to fix TObject::get_next_enumerant to return i32 for that
-                stack.push_class(activation, types.number)?;
+                stack.push_class(activation, types.int)?;
             }
             Op::HasNext2 {
                 index_register,
@@ -1450,9 +1448,7 @@ fn abstract_interpret_ops<'gc>(
             } => {
                 stack.push_class(activation, types.boolean)?;
 
-                // FIXME this should set the local to `int` instead of `number`, but
-                // we have to fix TObject::get_next_enumerant to return i32 for that
-                locals.set(index_register as usize, OptValue::of_type(types.number));
+                locals.set(index_register as usize, OptValue::of_type(types.int));
                 locals.set_any(object_register as usize);
             }
             Op::GetSlot { index: slot_id } => {

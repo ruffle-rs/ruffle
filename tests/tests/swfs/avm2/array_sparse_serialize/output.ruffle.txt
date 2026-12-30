@@ -1,0 +1,22 @@
+Attempting to serialize the sparse array...
+Raw contents of byte array:
+  0: 9
+  1: 1
+  2: 23
+  3: 45
+  4: 49
+  5: 50
+  6: 57
+  7: 52
+  8: 57
+  9: 54
+  10: 55
+  11: 50
+  12: 57
+  13: 54
+  14: 0
+  15: 1
+Attempting to deserialize the sparse array...
+result: [object Array]
+result.length: 0
+result[3000000000]: undefined
