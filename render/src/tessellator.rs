@@ -1,5 +1,7 @@
 use crate::bitmap::BitmapSource;
-use crate::shape_utils::{DistilledShape, DrawCommand, DrawPath, GradientType};
+use crate::shape_utils::{
+    DistilledShape, DrawCommand, DrawPath, GradientType, LineScaleMode, TessellationScale,
+};
 use indexmap::IndexSet;
 use lyon::path::Path;
 use lyon::tessellation::{
@@ -41,29 +43,42 @@ impl ShapeTessellator {
         shape: DistilledShape,
         bitmap_source: &dyn BitmapSource,
     ) -> Mesh {
-        self.tessellate_shape_with_scale(shape, bitmap_source, 1.0)
+        self.tessellate_shape_with_scale(shape, bitmap_source, TessellationScale::IDENTITY)
     }
 
+    /// Tessellates a shape that will be rendered with a transform of the given scale.
+    ///
+    /// Tessellates strokes in screen space when the stretch is invertible, then maps
+    /// the vertices back into the shape's coordinates.
     #[instrument(level = "debug", skip_all)]
     pub fn tessellate_shape_with_scale(
         &mut self,
         shape: DistilledShape,
         bitmap_source: &dyn BitmapSource,
-        scale: f32,
+        scale: TessellationScale,
     ) -> Mesh {
         self.mesh = Vec::new();
         self.gradients = IndexSet::new();
         self.lyon_mesh = VertexBuffers::new();
 
+        // If the stretch collapses a direction, tessellate strokes in shape coordinates.
+        let inverse_scale = scale.inverse();
+        let stroke_path_scale = if inverse_scale.is_some() {
+            scale
+        } else {
+            TessellationScale::IDENTITY
+        };
+        let line_scale = scale.line_scale(LineScaleMode::Both);
+        let overall_scale =
+            (line_scale.is_finite() && line_scale > TESSELLATION_EPSILON).then_some(line_scale);
+
         for path in shape.paths {
             let (fill_style, lyon_path, next_is_stroke) = match &path {
                 DrawPath::Fill {
-                    style,
-                    commands,
-                    winding_rule: _,
+                    style, commands, ..
                 } => (
                     style.as_ref(),
-                    ruffle_path_to_lyon_path(commands, true),
+                    ruffle_path_to_lyon_path(commands, true, TessellationScale::IDENTITY),
                     false,
                 ),
                 DrawPath::Stroke {
@@ -72,7 +87,7 @@ impl ShapeTessellator {
                     is_closed,
                 } => (
                     style.fill_style(),
-                    ruffle_path_to_lyon_path(commands, *is_closed),
+                    ruffle_path_to_lyon_path(commands, *is_closed, stroke_path_scale),
                     true,
                 ),
             };
@@ -164,33 +179,40 @@ impl ShapeTessellator {
             }
             self.is_stroke = next_is_stroke;
 
-            let mut buffers_builder =
-                BuffersBuilder::new(&mut self.lyon_mesh, RuffleVertexCtor { color });
+            let mut buffers_builder = BuffersBuilder::new(
+                &mut self.lyon_mesh,
+                RuffleVertexCtor {
+                    color,
+                    inverse_scale,
+                },
+            );
             let result = match path {
-                DrawPath::Fill { winding_rule, .. } => {
-                    // Larger scales require more precise tessellation to avoid artifacts
-                    let tolerance = FillOptions::DEFAULT_TOLERANCE / scale;
-                    self.fill_tess.tessellate_path(
-                        &lyon_path,
-                        &FillOptions::default()
-                            .with_fill_rule(winding_rule.into())
-                            .with_tolerance(tolerance),
-                        &mut buffers_builder,
-                    )
-                }
+                DrawPath::Fill { winding_rule, .. } => self.fill_tess.tessellate_path(
+                    &lyon_path,
+                    &FillOptions::default()
+                        .with_fill_rule(winding_rule.into())
+                        .with_tolerance(
+                            FillOptions::DEFAULT_TOLERANCE / overall_scale.unwrap_or(1.0),
+                        ),
+                    &mut buffers_builder,
+                ),
                 DrawPath::Stroke { style, .. } => {
-                    // This calculation ensures that hairline strokes are rendered with
-                    // a minimum width of 1 pixel, while still allowing for proper scaling
                     let width = style.width().to_pixels() as f32;
-                    let min_screen_width = if f32::abs(scale) > TESSELLATION_EPSILON {
-                        1.0 / scale
-                    } else {
-                        1.0
+                    let scale_mode = match (style.allow_scale_x(), style.allow_scale_y()) {
+                        (false, false) => LineScaleMode::None,
+                        (true, false) => LineScaleMode::Horizontal,
+                        (false, true) => LineScaleMode::Vertical,
+                        (true, true) => LineScaleMode::Both,
                     };
-                    let width = width.max(min_screen_width);
-
-                    // Larger scales require more precise tessellation to avoid artifacts
-                    let tolerance = StrokeOptions::DEFAULT_TOLERANCE / scale;
+                    // Flash draws all strokes with a minimum screen width of 1 pixel.
+                    let screen_width = (width * scale.line_scale(scale_mode)).max(1.0);
+                    let tolerance = StrokeOptions::DEFAULT_TOLERANCE;
+                    let (width, tolerance) = match (inverse_scale, overall_scale) {
+                        (Some(_), _) => (screen_width, tolerance),
+                        // Approximate the screen width using the overall scale.
+                        (None, Some(scale)) => (screen_width / scale, tolerance / scale),
+                        (None, None) => (width.max(1.0), tolerance),
+                    };
                     let mut stroke_options = StrokeOptions::default()
                         .with_line_width(width)
                         .with_tolerance(tolerance)
@@ -386,10 +408,15 @@ fn swf_bitmap_to_gl_matrix(
     [[a, d, 0.0], [b, e, 0.0], [c, f, 1.0]]
 }
 
-fn ruffle_path_to_lyon_path(commands: &[DrawCommand], is_closed: bool) -> Path {
-    fn point(point: swf::Point<swf::Twips>) -> lyon::math::Point {
-        lyon::math::Point::new(point.x.to_pixels() as f32, point.y.to_pixels() as f32)
-    }
+fn ruffle_path_to_lyon_path(
+    commands: &[DrawCommand],
+    is_closed: bool,
+    scale: TessellationScale,
+) -> Path {
+    let point = |point: swf::Point<swf::Twips>| {
+        let (x, y) = scale.transform_point(point.x.to_pixels() as f32, point.y.to_pixels() as f32);
+        lyon::math::Point::new(x, y)
+    };
 
     let mut builder = Path::builder();
     let mut cursor = Some(swf::Point::ZERO);
@@ -454,6 +481,8 @@ fn swf_gradient_to_uniforms(
 
 struct RuffleVertexCtor {
     color: swf::Color,
+    /// Transforms a stroke tessellated on screen back into the shape's coordinates.
+    inverse_scale: Option<TessellationScale>,
 }
 
 impl FillVertexConstructor<Vertex> for RuffleVertexCtor {
@@ -468,9 +497,14 @@ impl FillVertexConstructor<Vertex> for RuffleVertexCtor {
 
 impl StrokeVertexConstructor<Vertex> for RuffleVertexCtor {
     fn new_vertex(&mut self, vertex: StrokeVertex) -> Vertex {
+        let position = vertex.position();
+        let (x, y) = match self.inverse_scale {
+            Some(inverse_scale) => inverse_scale.transform_point(position.x, position.y),
+            None => (position.x, position.y),
+        };
         Vertex {
-            x: vertex.position().x,
-            y: vertex.position().y,
+            x,
+            y,
             color: self.color,
         }
     }

@@ -8,7 +8,7 @@ use crate::display_object::{BoundsMode, DisplayObjectBase, HitTestOptions, TDisp
 use crate::drawing::Drawing;
 use crate::library::MovieLibrarySource;
 use crate::tag_utils::SwfMovie;
-use crate::tessellation_cache::TessellationCache;
+use crate::tessellation_cache::{Tessellation, TessellationCache, TessellationKey};
 use crate::vminterface::Instantiator;
 use core::fmt;
 use gc_arena::barrier::unlock;
@@ -130,7 +130,7 @@ impl<'gc> Graphic<'gc> {
     fn get_or_retessellate_handle(
         self,
         context: &mut RenderContext<'_, 'gc>,
-        current_scale: f32,
+        key: TessellationKey,
     ) -> ShapeHandle {
         // Since graphics are created from a shared shape, we may be able to reuse a
         // cached tessellation from another instance at a similar scale.
@@ -138,9 +138,9 @@ impl<'gc> Graphic<'gc> {
 
         {
             let mut cache = shared.scaled_handle.borrow_mut();
-            if let Some(handle) = cache.find_near_and_touch(current_scale) {
+            if let Some(tessellation) = cache.find_near_and_touch(key) {
                 // Found a cached handle at a similar scale; reuse it.
-                return handle;
+                return tessellation.handle;
             }
         }
 
@@ -152,18 +152,21 @@ impl<'gc> Graphic<'gc> {
         let new_handle = context.renderer.register_shape_with_scale(
             (&shared.shape).into(),
             &MovieLibrarySource { library },
-            current_scale,
+            key.scale(),
         );
 
         {
             let mut cache = shared.scaled_handle.borrow_mut();
             tracing::debug!(
-                "Graphic id={} retessellated: new_scale={:.2}, cache_size={}",
+                "Graphic id={} retessellated: new_scale={:?}, cache_size={}",
                 shared.id,
-                current_scale,
+                key,
                 cache.len()
             );
-            cache.insert(current_scale, new_handle.clone());
+            cache.insert(Tessellation {
+                key,
+                handle: new_handle.clone(),
+            });
         }
 
         new_handle
@@ -251,14 +254,12 @@ impl<'gc> TDisplayObject<'gc> for Graphic<'gc> {
         } else if !self.0.shared.get().shape.shape.is_empty() {
             let transform = context.transform_stack.transform();
 
-            // Calculate the current scale from the transform, to determine if
-            // we can reuse a cached tessellation or need to retessellate.
-            let matrix = &transform.matrix;
-            let scale_x = f32::abs(matrix.a + matrix.c);
-            let scale_y = f32::abs(matrix.b + matrix.d);
-            let current_scale = ((scale_x * scale_x + scale_y * scale_y) / 2.0).sqrt();
-
-            let handle = self.get_or_retessellate_handle(context, current_scale);
+            let key = if context.renderer.supports_scaled_shapes() {
+                TessellationKey::from_matrix(&transform.matrix, false)
+            } else {
+                TessellationKey::Scale(1.0)
+            };
+            let handle = self.get_or_retessellate_handle(context, key);
 
             context.commands.render_shape(handle, transform)
         }
