@@ -6,10 +6,13 @@
     </head>
     <body>
         <script>
+            window.ruffleExternalInterfaceData = null;
             window.RuffleTest = {};
             window.RuffleTest.com = {};
             window.RuffleTest.com.example = {
-                test: function(data) {}
+                test: function(data) {
+                    window.ruffleExternalInterfaceData = data;
+                }
             };
         </script>
         <object data="test.swf" type="application/x-shockwave-flash" width="550" height="400"></object>

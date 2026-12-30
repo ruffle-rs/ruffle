@@ -3,6 +3,7 @@ import {
     injectRuffleAndWait,
     openTest,
     setupAndPlay,
+    waitForPlayerToLoad,
 } from "../../utils.js";
 
 interface TestData {
@@ -16,11 +17,6 @@ interface TestData {
 
 interface TestWindow extends Omit<Window, "RuffleTest"> {
     ruffleExternalInterfaceData: TestData | null;
-    RuffleTest: {
-        com: {
-            example: { test: (data: TestData) => void };
-        };
-    };
 }
 
 describe("AS3 ExternalInterface object argument", () => {
@@ -28,17 +24,8 @@ describe("AS3 ExternalInterface object argument", () => {
         await openTest(browser, "integration_tests/external_interface_as3");
         await injectRuffleAndWait(browser);
 
-        await browser.execute(() => {
-            const testWindow = window as unknown as TestWindow;
-            testWindow.ruffleExternalInterfaceData = null;
-            const originalTest = testWindow.RuffleTest.com.example.test;
-            testWindow.RuffleTest.com.example.test = (data) => {
-                testWindow.ruffleExternalInterfaceData = data;
-                originalTest(data);
-            };
-        });
-
         const player = await browser.$("<ruffle-object>").getElement();
+        await waitForPlayerToLoad(browser, player);
         await setupAndPlay(browser, player);
         await browser.waitUntil(
             async () =>
@@ -50,8 +37,7 @@ describe("AS3 ExternalInterface object argument", () => {
         );
 
         const actualArgs = await browser.execute(
-            () =>
-                (window as unknown as TestWindow).ruffleExternalInterfaceData,
+            () => (window as unknown as TestWindow).ruffleExternalInterfaceData,
         );
         expect(actualArgs).to.eql({
             testString: "hello world",
@@ -63,4 +49,3 @@ describe("AS3 ExternalInterface object argument", () => {
         });
     });
 });
-
