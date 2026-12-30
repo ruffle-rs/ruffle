@@ -1,3 +1,4 @@
+use super::fontconfig;
 use super::wine::WinePrefix;
 use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, anyhow};
@@ -52,6 +53,21 @@ impl PlayerEnvironment {
         ]);
         if let Some(display) = &display {
             env.insert("DISPLAY", display.name.clone().into());
+        }
+
+        if player.wine {
+            // TODO: Support device fonts in Wine. It keeps a list of fonts in
+            //       the prefix, which is shared between runs.
+            if !test.options.fonts.is_empty() {
+                eprintln!(
+                    "Device fonts of '{}' won't be available, as they aren't supported in Wine",
+                    test.name
+                );
+            }
+        } else if let Some(config) =
+            fontconfig::create_config(test, &root.child("fontconfig")).unwrap()
+        {
+            env.insert("FONTCONFIG_FILE", config.into());
         }
 
         let wine = player
