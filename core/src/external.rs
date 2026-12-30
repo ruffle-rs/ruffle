@@ -215,6 +215,17 @@ impl Value {
                 } else if obj.as_script_object().is_some() {
                     let mut values = BTreeMap::new();
 
+                    // AS3 instances commonly expose their data through public
+                    // slots and getters, which are not dynamic enumerants.
+                    // Include those properties just as the AVM2 JSON serializer
+                    // does, or sealed objects cross ExternalInterface as `{}`.
+                    for (name, value) in obj.public_vtable_properties(activation)? {
+                        values.insert(
+                            name.to_utf8_lossy().into_owned(),
+                            Value::from_avm2(activation, value)?,
+                        );
+                    }
+
                     let mut last_index = obj.get_next_enumerant(0, activation)?;
                     while last_index != 0 {
                         let name = obj
