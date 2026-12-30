@@ -1,6 +1,7 @@
 use super::wine::WinePrefix;
 use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, anyhow};
+use ruffle_test_framework::test::Test;
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs;
@@ -28,9 +29,9 @@ pub struct PlayerEnvironment {
 }
 
 impl PlayerEnvironment {
-    pub fn new(log_warnings: bool, player: &FlashPlayerDefinition) -> Self {
+    pub fn new(test: &Test, player: &FlashPlayerDefinition) -> Self {
         let mut config = "TraceOutputFileEnable=1\n".to_string();
-        if log_warnings {
+        if test.options.log_warnings {
             config.push_str("ErrorReportingEnable=1\n");
         }
 
