@@ -1,23 +1,69 @@
-A & ' B
+Input: A &amp; &#39; B
+Text: A & ' B
+Attribute: A & ' B
 
-A & ' B
+Input: &amp;&lt;&gt;&quot;&apos;
+Text: &<>"'
+Attribute: &<>"'
 
-A & &thing; B
+Input: é&amp;ř&
+Text: é&ř&
+Attribute: é&ř&
 
-A & &thing; B
+Input: A & &thing; B
+Text: A & &thing; B
+Attribute: A & &thing; B
 
-A &&thing; B
+Input: A &&thing; B
+Text: A &&thing; B
+Attribute: A &&thing; B
 
-A &&thing; B
+Input: A &&&thing; B
+Text: A &&&thing; B
+Attribute: A &&&thing; B
 
-A &&&thing; B
+Input: A &&amp; B
+Text: A &&amp; B
+Attribute: A &&amp; B
 
-A &&&thing; B
+Input: A &amp;&amp; B
+Text: A && B
+Attribute: A && B
 
-A &&amp; B
+Input: & &amp;
+Text: & &amp;
+Attribute: & &amp;
 
-A &&amp; B
+Input: &&&amp;&
+Text: &&&amp;&
+Attribute: &&&amp;&
 
-A && B
+Input: a & b
+Text: a & b
+Attribute: a & b
 
-A && B
+Input: &unknown;
+Text: &unknown;
+Attribute: &unknown;
+
+Input: &;
+Text: &;
+Attribute: &;
+
+Input: &amp
+Text: &amp
+Attribute: &amp
+
+Input: &amp;;
+Text: &;
+Attribute: &;
+
+Input: a;&lt;b&
+Text: a;<b&
+Attribute: a;<b&
+
+Input: x&&y=z,&a;b&
+Text: x&&y=z,&a;b&
+Attribute: x&&y=z,&a;b&
+
+Done
