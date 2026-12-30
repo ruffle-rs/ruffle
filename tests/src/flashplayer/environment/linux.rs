@@ -65,7 +65,7 @@ impl PlayerEnvironment {
                 );
             }
         } else if let Some(config) =
-            fontconfig::create_config(test, &root.child("fontconfig")).unwrap()
+            fontconfig::create_config(test, player, &root.child("fontconfig")).unwrap()
         {
             env.insert("FONTCONFIG_FILE", config.into());
         }

@@ -1,3 +1,4 @@
+use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, bail};
 use ruffle_test_framework::test::{Font, Test};
 use std::fmt::Write;
@@ -15,7 +16,11 @@ use std::path::{Path, PathBuf};
 ///       missing from the fonts of the test, or are used for unknown names:
 ///       `fonts/device_font_list` and `fonts/device_font_name_case`. They
 ///       shouldn't depend on that.
-pub fn create_config(test: &Test, dir: &Path) -> anyhow::Result<Option<PathBuf>> {
+pub fn create_config(
+    test: &Test,
+    player: &FlashPlayerDefinition,
+    dir: &Path,
+) -> anyhow::Result<Option<PathBuf>> {
     let fonts = test.fonts()?;
     if fonts.is_empty() {
         return Ok(None);
@@ -38,6 +43,7 @@ pub fn create_config(test: &Test, dir: &Path) -> anyhow::Result<Option<PathBuf>>
     }
 
     add_default_fonts(&mut rules, test)?;
+    add_font_sorts(&mut rules, test, player)?;
 
     let config = format!(
         r#"<?xml version="1.0"?>
@@ -89,6 +95,54 @@ fn add_default_fonts(rules: &mut String, test: &Test) -> anyhow::Result<()> {
     add_replacement(rules, "Times New Roman", &fonts.serif)?;
     add_replacement(rules, "Times", &fonts.serif)?;
     add_replacement(rules, "monospace", &fonts.typewriter)?;
+    Ok(())
+}
+
+/// Adds rules that make Flash Player use fallback fonts for missing glyphs.
+///
+/// Flash Player doesn't ask for fallback fonts of a specific font. It asks for
+/// fonts supporting Chinese and Japanese, and uses them for every font. That's
+/// why there may be only one fallback font.
+fn add_font_sorts(
+    rules: &mut String,
+    test: &Test,
+    player: &FlashPlayerDefinition,
+) -> anyhow::Result<()> {
+    let mut fallback = None;
+    for (query, sort) in test.font_sorts() {
+        let mut names = sort.into_iter().map(|font| font.name);
+        if names.next().as_ref() != Some(&query.name) {
+            bail!(
+                "Font sort of '{}' has to start with that font to be supported in Flash Player",
+                query.name
+            );
+        }
+        for name in names {
+            if fallback.get_or_insert_with(|| name.clone()) != &name {
+                bail!("Multiple fallback fonts aren't supported in Flash Player");
+            }
+        }
+    }
+
+    let Some(fallback) = fallback else {
+        return Ok(());
+    };
+    if player.version <= 10 {
+        bail!(
+            "Font sorts aren't supported in Flash Player {}",
+            player.version
+        );
+    }
+
+    // The languages have to be assigned, appending them has no effect.
+    writeln!(
+        rules,
+        r#"<match target="scan">
+<test name="family"><string>{}</string></test>
+<edit name="lang" mode="assign" binding="strong"><langset><string>ja</string></langset></edit>
+</match>"#,
+        escape(&fallback)
+    )?;
     Ok(())
 }
 
