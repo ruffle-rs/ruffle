@@ -5,12 +5,18 @@ use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+/// A font without any visible glyphs and with all metrics set to zero.
+///
+/// It's used when the test doesn't define any fonts, because Flash Player
+/// doesn't run the SWF when there are no fonts at all.
+const BLANK_FONT: &[u8] = include_bytes!("blank.ttf");
+
 /// Creates a Fontconfig configuration with the device fonts defined by the test,
 /// and returns its path.
 ///
 /// Flash Player won't see any other fonts, so that its output doesn't depend on
 /// fonts installed in the system. Returns [`None`] if the test doesn't define any
-/// fonts, in which case system fonts are used.
+/// fonts, but needs a default one, in which case system fonts have to be used.
 ///
 /// TODO: Some tests expect that there are other fonts, which provide glyphs
 ///       missing from the fonts of the test, or are used for unknown names:
@@ -22,7 +28,7 @@ pub fn create_config(
     dir: &Path,
 ) -> anyhow::Result<Option<PathBuf>> {
     let fonts = test.fonts()?;
-    if fonts.is_empty() {
+    if fonts.is_empty() && test.options.player_options.with_default_font() {
         return Ok(None);
     }
 
@@ -30,6 +36,9 @@ pub fn create_config(
     fs::create_dir_all(&fonts_dir)?;
     let mut rules = String::new();
 
+    if fonts.is_empty() {
+        fs::write(fonts_dir.join("blank.ttf"), BLANK_FONT)?;
+    }
     for (index, font) in fonts.values().enumerate() {
         let path = fonts_dir.join(format!("{index}.ttf"));
         fs::write(&path, &font.bytes)
