@@ -1,0 +1,17 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
+
+# Ruffle places gradients under a grid up to 3 colour levels off; see the TODO in
+# render/src/scale9.rs.
+[image_comparisons.output]
+tolerance = 3
+max_outliers = 0
+
+[player_options]
+with_renderer = { optional = false }
