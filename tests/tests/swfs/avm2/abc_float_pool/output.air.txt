@@ -1,0 +1,5 @@
+// constants from the pools before and after the float pool
+123456789
+4000000000
+0.1
+a string

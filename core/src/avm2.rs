@@ -4,8 +4,8 @@ use crate::avm2::bytearray::ObjectEncoding;
 use crate::avm2::class::{AllocatorFn, CustomConstructorFn};
 use crate::avm2::e4x::XmlSettings;
 use crate::avm2::error::{
-    Error1014Type, make_error_1014, make_error_1027, make_error_1047, make_error_1107,
-    make_error_2022, make_error_2023,
+    Error1014Type, make_error_1014, make_error_1027, make_error_1042, make_error_1047,
+    make_error_1107, make_error_2022, make_error_2023,
 };
 use crate::avm2::function::exec;
 use crate::avm2::globals::{
@@ -543,6 +543,17 @@ impl<'gc> Avm2<'gc> {
                 return Err(make_error_1107(&mut activation));
             }
         };
+
+        // Flash Player rejects the ABC version that has a `float` constant
+        // pool, which the AIR SDK's compiler writes. Only AIR reads it.
+        if abc.has_floats() && context.avm2.player_runtime != PlayerRuntime::AIR {
+            let mut activation = Activation::from_nothing(context);
+            return Err(make_error_1042(
+                &mut activation,
+                abc.major_version,
+                abc.minor_version,
+            ));
+        }
 
         let mut activation = Activation::from_domain(context, domain);
         // Make sure we have the correct domain for code that tries to access it

@@ -538,6 +538,20 @@ make_error_fn!(make_error_1041, 1041, type_error);
 
 #[inline(never)]
 #[cold]
+pub fn make_error_1042<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    major_version: u16,
+    minor_version: u16,
+) -> Error<'gc> {
+    make_error!(verify_error(
+        activation,
+        error_message!(1042, major_version, minor_version),
+        1042
+    ))
+}
+
+#[inline(never)]
+#[cold]
 pub fn make_error_1043<'gc>(activation: &mut Activation<'_, 'gc>) -> Error<'gc> {
     make_error!(verify_error(activation, error_message!(1043, "0"), 1043))
 }
