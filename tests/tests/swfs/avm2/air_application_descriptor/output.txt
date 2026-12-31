@@ -1,0 +1,11 @@
+applicationID: com.example.descriptortest
+namespace: http://ns.adobe.com/air/application/29.0
+root: application
+id: com.example.descriptortest
+versionNumber: 1.2.3
+versionLabel: v1.2.3 beta
+name: Descriptor Test
+content: Test.swf
+same object: true
+versionNumber after a change: 9.9.9
+applicationID after a change: com.example.descriptortest

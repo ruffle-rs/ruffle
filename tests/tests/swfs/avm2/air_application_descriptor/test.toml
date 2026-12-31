@@ -1,0 +1,19 @@
+num_ticks = 1
+
+[player_options]
+runtime = "AIR"
+air_application_descriptor = '''
+<?xml version="1.0" encoding="utf-8"?>
+<application xmlns="http://ns.adobe.com/air/application/29.0">
+  <id>com.example.descriptortest</id>
+  <versionNumber>1.2.3</versionNumber>
+  <versionLabel>v1.2.3 beta</versionLabel>
+  <filename>DescriptorTest</filename>
+  <name>Descriptor Test</name>
+  <initialWindow>
+    <content>Test.swf</content>
+    <visible>false</visible>
+  </initialWindow>
+  <supportedProfiles>extendedDesktop</supportedProfiles>
+</application>
+'''
