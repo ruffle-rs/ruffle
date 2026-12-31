@@ -1,0 +1,21 @@
+num_ticks = 15
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
+
+[[compilers]]
+type = "Asc"
+target = "avm2.swf"
+class = "Child"
+scripts = ["Child.as"]
+swf_version = 43
+
+[[compilers]]
+type = "Rascal"
+target = "avm1.swf"
+scripts = ["avm1.as"]
+swf_version = 8

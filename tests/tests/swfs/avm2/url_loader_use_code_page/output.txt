@@ -1,0 +1,12 @@
+default false
+text false msg=ÄãºÃÊÀ½çÕâÊÇһ¶ÎÓÃÓڲâÊԱàÂë̽²âµÄÖÐÎÄÎı¾
+variables false false
+text true msg=你好世界这是一段用于测试编码探测的中文文本
+variables true true
+open false
+text true msg=你好世界这是一段用于测试编码探测的中文文本
+text true 你好世界这是一段用于测试编码探测的中文文本
+AVM2 child true
+parent after avm2.swf false
+AVM1 child true
+parent after avm1.swf false
