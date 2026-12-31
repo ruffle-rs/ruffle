@@ -6,6 +6,7 @@ use crate::avm2::object::{Object, TObject};
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_render::backend::{Context3DTextureFormat, Texture};
+use std::cell::RefCell;
 use std::rc::Rc;
 
 use super::{ClassObject, Context3DObject};
@@ -32,7 +33,7 @@ impl<'gc> TextureObject<'gc> {
                 base: ScriptObjectData::new(class),
                 context3d,
                 original_format,
-                handle,
+                handle: RefCell::new(Some(handle)),
             },
         ))
         .into()
@@ -42,8 +43,12 @@ impl<'gc> TextureObject<'gc> {
         self.0.original_format
     }
 
-    pub fn handle(self) -> Rc<dyn Texture> {
-        self.0.handle.clone()
+    pub fn handle(self) -> Option<Rc<dyn Texture>> {
+        self.0.handle.borrow().clone()
+    }
+
+    pub fn dispose(self) {
+        self.0.handle.borrow_mut().take();
     }
 
     pub fn context3d(self) -> Context3DObject<'gc> {
@@ -64,7 +69,7 @@ pub struct TextureObjectData<'gc> {
     original_format: Context3DTextureFormat,
 
     #[collect(require_static)]
-    handle: Rc<dyn Texture>,
+    handle: RefCell<Option<Rc<dyn Texture>>>,
 }
 
 impl<'gc> TObject<'gc> for TextureObject<'gc> {
