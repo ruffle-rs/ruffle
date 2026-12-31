@@ -1,0 +1,13 @@
+num_ticks = 1
+
+[image_comparisons.output]
+# Allow for rounding differences in the YCbCr to RGB conversion.
+tolerance = 2
+
+[player_options]
+with_renderer = { quality = "low" }
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"
