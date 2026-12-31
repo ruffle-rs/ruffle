@@ -192,6 +192,12 @@ pub struct Avm2<'gc> {
 
     #[collect(require_static)]
     pub optimizer_settings: OptimizerSettings,
+
+    /// Set to `true` by `flash.system.System.gc()`. Read and cleared by
+    /// `Player::update` after each frame's incremental GC pass; when set,
+    /// a full collection cycle is performed.
+    #[collect(require_static)]
+    pub force_full_gc: std::cell::Cell<bool>,
 }
 
 impl<'gc> Avm2<'gc> {
@@ -241,6 +247,8 @@ impl<'gc> Avm2<'gc> {
             root_api_version: ApiVersion::AllVersions,
 
             optimizer_settings: OptimizerSettings::enable_all(),
+
+            force_full_gc: std::cell::Cell::new(false),
         }
     }
 
