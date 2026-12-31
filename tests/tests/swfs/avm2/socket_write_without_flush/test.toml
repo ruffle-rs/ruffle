@@ -1,0 +1,19 @@
+num_ticks = 60
+tick_rate = 50.0
+
+[subtests.windows]
+output_path = "output.windows.txt"
+socket_path = "socket.windows.json"
+player_options.platform = "windows"
+
+[subtests.macos]
+output_path = "output.macos.txt"
+socket_path = "socket.macos.json"
+player_options.platform = "macos"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 32
