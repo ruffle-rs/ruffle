@@ -958,6 +958,11 @@ pub fn clone_sprite<'gc>(
         return None;
     };
 
+    if sprite.is_root() {
+        // Can't duplicate the root of loaded content either.
+        return None;
+    }
+
     // TODO: What is the derivation of this max value? It shows up a few times in the AVM...
     // 2^31 - 16777220
     if depth < 0 || depth > AVM_MAX_DEPTH {
