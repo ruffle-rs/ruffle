@@ -9,7 +9,9 @@ use ruffle_common::duration::FloatDuration;
 use slotmap::SlotMap;
 use std::io::Cursor;
 use std::sync::{Arc, Mutex, RwLock};
+use std::time::Duration;
 use swf::AudioCompression;
+use web_time::Instant;
 
 /// Holds the last 2048 output audio frames. Frames can be written to it one by
 /// one, and the last completely filled 1024-wide window can be read from it.
@@ -178,6 +180,9 @@ struct SoundInstance {
     /// The audio stream. Call `next()` to yield sample frames.
     stream: Box<dyn Stream>,
 
+    /// The time that this SoundInstance was created.
+    creation_time: Instant,
+
     /// Flag indicating whether this sound is still playing.
     /// If this flag is false, the sound will be cleaned up during the
     /// next loop of the sound thread.
@@ -202,10 +207,11 @@ struct SoundInstance {
 
 impl SoundInstance {
     /// Creates a new `SoundInstance` from a `Stream`, with a SoundHandle.
-    fn new_sound(handle: SoundHandle, stream: Box<dyn Stream>) -> Self {
+    fn new_sound(handle: SoundHandle, stream: Box<dyn Stream>, cur_time: Instant) -> Self {
         SoundInstance {
             handle: Some(handle),
             stream,
+            creation_time: cur_time,
             active: true,
             left_transform: [1.0, 0.0],
             right_transform: [0.0, 1.0],
@@ -217,10 +223,11 @@ impl SoundInstance {
     /// Creates a new `SoundInstance` from a `Stream`, for stream sounds.
     ///
     /// Substream-backed sounds also use this.
-    fn new_stream(stream: Box<dyn Stream>) -> Self {
+    fn new_stream(stream: Box<dyn Stream>, cur_time: Instant) -> Self {
         SoundInstance {
             handle: None,
             stream,
+            creation_time: cur_time,
             active: true,
             left_transform: [1.0, 0.0],
             right_transform: [0.0, 1.0],
@@ -265,7 +272,7 @@ impl AudioMixer {
     ///
     /// All playing sound instances will be sampled and mixed to fill `output_buffer`.
     /// `output_buffer` is expected to be in 2-channel interleaved format.
-    pub fn mix<'a, T>(&mut self, output_buffer: &mut [T])
+    pub fn mix<'a, T>(&mut self, output_buffer: &mut [T], in_test: bool)
     where
         T: 'a
             + Default
@@ -288,6 +295,7 @@ impl AudioMixer {
             self.num_output_channels,
             output_buffer,
             &mut output_memory,
+            in_test,
         );
     }
 
@@ -438,6 +446,7 @@ impl AudioMixer {
         num_channels: u8,
         mut output_buffer: &mut [T],
         output_memory: &mut CircBuf,
+        in_test: bool,
     ) where
         T: 'a
             + Default
@@ -451,8 +460,30 @@ impl AudioMixer {
         };
         use std::ops::DerefMut;
 
+        // Although a SoundTransform can be passed directly to Sound.play(), it's
+        // common to omit the argument and immediately set it on the returned
+        // SoundChannel instead. Because of this, a race condition exists where
+        // the first buffer's worth of the sound could be mixed before the main thread
+        // gets around to executing the AVM instructions to update the sound transform.
+        //
+        // One would think that Flash Player would deal with this by delaying the
+        // start of new sounds until the end of the AVM invocation, but instead
+        // it seems to just introduce an unknown slight delay before the audio thread will
+        // mix freshly started sounds. Busy-waiting for a millisecond before setting
+        // the SoundTransform has been tested to intermittently trigger this issue
+        // in FP, and increasing the duration increases its frequency.
+        //
+        // Emulate this behavior here. Since our AVM can be slower, increase the
+        // minimum delay to 2ms.
+        //
+        // This is turned off in audio tests so that they can run without sleeping between
+        // frames.
+        const MIN_SOUND_START_DELAY: Duration = Duration::from_millis(2);
+
         // Adapt the volume for logarithmic hearing.
         let volume = ((10_f32.powf(81_f32.log10() * volume) - 1.0) / 80.0).to_sample();
+
+        let now = Instant::now();
 
         // For each sample, mix the samples from all active sound instances.
         for buf_frame in output_buffer
@@ -461,6 +492,10 @@ impl AudioMixer {
         {
             let mut output_frame = Stereo::<T::Signed>::EQUILIBRIUM;
             for (_, sound) in sound_instances.iter_mut() {
+                if !in_test && now < (sound.creation_time + MIN_SOUND_START_DELAY) {
+                    continue;
+                }
+
                 if sound.active && !sound.stream.is_exhausted() {
                     let sound_frame = sound.stream.next();
                     let [left_0, left_1] = sound_frame.mul_amp(sound.left_transform);
@@ -571,7 +606,7 @@ impl AudioMixer {
             .sound_instances
             .lock()
             .expect("Cannot be called reentrant");
-        let handle = sound_instances.insert(SoundInstance::new_stream(stream));
+        let handle = sound_instances.insert(SoundInstance::new_stream(stream, Instant::now()));
         Ok(handle)
     }
 
@@ -604,7 +639,11 @@ impl AudioMixer {
             .sound_instances
             .lock()
             .expect("Cannot be called reentrant");
-        let handle = sound_instances.insert(SoundInstance::new_sound(sound_handle, stream));
+        let handle = sound_instances.insert(SoundInstance::new_sound(
+            sound_handle,
+            stream,
+            Instant::now(),
+        ));
         Ok(handle)
     }
 
@@ -623,7 +662,7 @@ impl AudioMixer {
             .sound_instances
             .lock()
             .expect("Cannot be called reentrant");
-        let handle = sound_instances.insert(SoundInstance::new_stream(stream));
+        let handle = sound_instances.insert(SoundInstance::new_stream(stream, Instant::now()));
         Ok(handle)
     }
 
@@ -761,6 +800,7 @@ impl AudioMixerProxy {
             self.num_output_channels,
             output_buffer,
             &mut output_memory,
+            false,
         )
     }
 }

@@ -41,6 +41,6 @@ impl AudioBackend for TestAudioBackend {
     }
     fn tick(&mut self) {
         debug_assert!(!self.buffer.is_empty());
-        self.mixer.mix::<f32>(self.buffer.as_mut());
+        self.mixer.mix::<f32>(self.buffer.as_mut(), true);
     }
 }
