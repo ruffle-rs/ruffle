@@ -2,11 +2,17 @@ use crate::avm2::bytearray::ByteArrayStorage;
 use crate::avm2::error::{make_error_2037, make_error_2097, make_error_2174};
 use crate::avm2::function::FunctionArgs;
 use crate::avm2::globals::slots::flash_net_file_filter as file_filter_slots;
-use crate::avm2::object::{ByteArrayObject, DateObject, FileReference};
+use crate::avm2::object::{
+    ByteArrayObject, DateObject, FileReference, FileReferenceLoadPhase as Phase,
+    FileReferenceObject, FileReferenceObjectWeak,
+};
 use crate::avm2::parameters::ParametersExt;
 use crate::avm2::{Activation, Avm2, Error, EventObject, TObject as _, Value};
 use crate::backend::ui::FileFilter;
+use crate::context::UpdateContext;
+use crate::player::PostFrameCallback;
 use crate::string::AvmString;
+use gc_arena::Gc;
 
 pub use crate::avm2::object::file_reference_allocator;
 
@@ -208,36 +214,93 @@ pub fn load<'gc>(
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let this = this.as_object().unwrap();
+    let this = this.as_object().unwrap().as_file_reference().unwrap();
 
-    let this = this.as_file_reference().unwrap();
-
-    // Somewhat unexpectedly, we don't need to load anything here, because
-    // that already happened during browse() or save().
-
-    let size = match *this.file_reference() {
-        FileReference::None => return Err(make_error_2037(activation)),
-        FileReference::FileDialogSelection(ref selection) => selection.size().unwrap_or(0),
+    let generation = match this.load_phase() {
+        Phase::Unavailable => return Err(make_error_2037(activation)),
+        Phase::Ready | Phase::CompletingCanceled => this.begin_load(),
+        Phase::Pending | Phase::Dispatching | Phase::DispatchCanceled => {
+            return Err(make_error_2174(activation));
+        }
     };
 
-    let size = size as usize;
+    // The picker already read the bytes. Defer the events to let ActionScript
+    // cancel the pending load and to give loads started from COMPLETE a new frame.
+    activation
+        .context
+        .post_frame_callbacks
+        .push(PostFrameCallback::FileReferenceLoad {
+            target: FileReferenceObjectWeak(Gc::downgrade(this.0)),
+            generation,
+        });
 
-    let open_evt = EventObject::bare_default_event(activation.context, "open");
-    Avm2::dispatch_event(activation.context, open_evt, this.into());
+    Ok(Value::Undefined)
+}
 
-    let progress_evt = EventObject::progress_event(activation, "progress", 0, size);
-    Avm2::dispatch_event(activation.context, progress_evt, this.into());
+pub(crate) fn dispatch_load<'gc>(
+    context: &mut UpdateContext<'gc>,
+    target: FileReferenceObjectWeak<'gc>,
+    generation: u64,
+) {
+    let Some(target) = target.0.upgrade(context.gc()).map(FileReferenceObject) else {
+        return;
+    };
+    let size = match &*target.file_reference() {
+        FileReference::FileDialogSelection(selection) if target.is_pending_load(generation) => {
+            selection.size().unwrap_or(0) as usize
+        }
+        _ => return,
+    };
+    let mut activation = Activation::from_nothing(context);
 
-    let open_evt2 = EventObject::bare_default_event(activation.context, "open");
-    Avm2::dispatch_event(activation.context, open_evt2, this.into());
+    // The first OPEN and zero-byte PROGRESS are delivered as a pair.
+    target.set_load_phase(Phase::Dispatching);
+    let open = EventObject::bare_default_event(activation.context, "open");
+    Avm2::dispatch_event(activation.context, open, target.into());
+    let progress = EventObject::progress_event(&mut activation, "progress", 0, size);
+    Avm2::dispatch_event(activation.context, progress, target.into());
 
-    let progress_evt2 = EventObject::progress_event(activation, "progress", size, size);
-    Avm2::dispatch_event(activation.context, progress_evt2, this.into());
+    if target.load_phase() == Phase::DispatchCanceled {
+        target.abort_load();
+        return;
+    }
 
-    this.set_loaded(true);
+    // Once the second OPEN is dispatched, Flash still delivers full
+    // PROGRESS and COMPLETE even if a listener cancels.
+    let open = EventObject::bare_default_event(activation.context, "open");
+    Avm2::dispatch_event(activation.context, open, target.into());
+    let progress = EventObject::progress_event(&mut activation, "progress", size, size);
+    Avm2::dispatch_event(activation.context, progress, target.into());
 
-    let complete_evt = EventObject::bare_default_event(activation.context, "complete");
-    Avm2::dispatch_event(activation.context, complete_evt, this.into());
+    target.set_load_phase(if target.load_phase() == Phase::DispatchCanceled {
+        Phase::CompletingCanceled
+    } else {
+        Phase::Ready
+    });
+    target.set_loaded(true);
+    let complete = EventObject::bare_default_event(activation.context, "complete");
+    Avm2::dispatch_event(activation.context, complete, target.into());
+
+    if target.load_phase() == Phase::CompletingCanceled {
+        target.set_load_phase(Phase::Ready);
+    }
+}
+
+pub fn cancel<'gc>(
+    _activation: &mut Activation<'_, 'gc>,
+    this: Value<'gc>,
+    _args: FunctionArgs<'_, 'gc>,
+) -> Result<Value<'gc>, Error<'gc>> {
+    let this = this.as_object().unwrap().as_file_reference().unwrap();
+    match this.load_phase() {
+        Phase::Unavailable | Phase::Ready | Phase::DispatchCanceled => {}
+        Phase::Pending => this.abort_load(),
+        Phase::Dispatching => this.set_load_phase(Phase::DispatchCanceled),
+        Phase::CompletingCanceled => {
+            this.set_load_phase(Phase::Ready);
+            this.set_loaded(false);
+        }
+    }
 
     Ok(Value::Undefined)
 }
