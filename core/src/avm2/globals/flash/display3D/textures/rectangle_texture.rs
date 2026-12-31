@@ -32,6 +32,7 @@ pub fn upload_from_bitmap_data<'gc>(
         let source_obj = args.get_object(activation, 0, "source")?;
 
         if let Some(source) = source_obj.as_bitmap_data() {
+            source.check_valid(activation)?;
             texture.context3d().copy_bitmapdata_to_texture(
                 &source.sync(activation.context.renderer).borrow(),
                 texture.handle(),
