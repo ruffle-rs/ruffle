@@ -1,9 +1,7 @@
 use quick_xml::Error as XmlError;
 use quick_xml::escape::{EscapeError as XmlEscapeError, ParseCharRefError};
 use quick_xml::events::Event;
-use regress::Regex;
 use std::str::Utf8Error;
-use std::sync::LazyLock;
 
 /// An event read through a [`TextCoalescer`].
 pub enum CoalescedEvent<'a> {
@@ -47,17 +45,6 @@ impl<'a> TextCoalescer<'a> {
     }
 }
 
-// Matches XML entities like &amp; or &#39; or &#x1F600;
-// We exclude both ';' and '&' from the middle to avoid matching across multiple
-// ampersands - e.g. in "& &thing;" we want to match only "&thing;", not "& &thing;"
-static AVM1_ENTITY_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"&[^;&]*;").unwrap());
-
-// AVM2's E4X parser does not decode entities preceded by a bare '&',
-// e.g. "&&amp;" is preserved as-is rather than decoded to "&&".
-// We achieve this by only excluding ';' from the middle, so "&&amp;" is
-// matched as a single entity, which fails to decode and is preserved.
-static AVM2_ENTITY_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"&[^;]*;").unwrap());
-
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Avm {
     Avm1,
@@ -80,25 +67,23 @@ pub fn avm2_unescape(input: &[u8]) -> Result<String, Utf8Error> {
 /// We accept all XML entities, and also accept standalone '&' without
 /// a corresponding ';'
 fn custom_unescape(input: &[u8], avm: Avm) -> Result<String, Utf8Error> {
-    let entity_regex = match avm {
-        Avm::Avm1 => &AVM1_ENTITY_REGEX,
-        Avm::Avm2 => &AVM2_ENTITY_REGEX,
-    };
     let input = std::str::from_utf8(input)?;
 
-    let mut result = String::new();
-    let mut last_end = 0;
+    // The result can never be longer than the original.
+    let mut result = String::with_capacity(input.len());
 
-    // Find all entities, and try to unescape them.
-    // Our regular expression will skip over '&' without a matching ';',
-    // which will preserve them as-is in the output
-    for cap in entity_regex.find_iter(input) {
-        let start = cap.start();
-        let end = cap.end();
+    // Each of these parts has at most one entity, at its end.
+    for part in input.split_inclusive(';') {
+        let entity_start = match avm {
+            Avm::Avm1 => part.rfind('&'),
+            // AVM2's E4X parser doesn't decode entities preceded by a bare '&'.
+            // "&&amp;" is a single entity, which fails to decode and is preserved.
+            Avm::Avm2 => part.find('&'),
+        };
+        let (text, entity) = part.split_at(entity_start.unwrap_or(part.len()));
 
-        result.push_str(&input[last_end..start]);
+        result.push_str(text);
 
-        let entity = &input[start..end];
         // Unfortunately, we need to call this on each entity individually,
         // since it bails out if *any* entities in the string lack a terminating ';'
         match quick_xml::escape::unescape(entity) {
@@ -108,10 +93,7 @@ fn custom_unescape(input: &[u8], avm: Avm) -> Result<String, Utf8Error> {
             {
                 result.push('\0')
             }
-            // Unknown or malformed entities are preserved as-is.
-            // The AVM2 regex can match strings like "&&amp;" which contain
-            // multiple '&' characters, causing unescape to report UnterminatedEntity
-            // for the first '&' before it reaches the ';'.
+            // Unknown, malformed or unterminated entities are preserved as-is.
             Err(
                 XmlEscapeError::InvalidCharRef(_)
                 | XmlEscapeError::UnrecognizedEntity(_, _)
@@ -119,11 +101,7 @@ fn custom_unescape(input: &[u8], avm: Avm) -> Result<String, Utf8Error> {
                 | XmlEscapeError::TooManyNestedEntities,
             ) => result.push_str(entity),
         }
-
-        last_end = end;
     }
-
-    result.push_str(&input[last_end..]);
 
     Ok(result)
 }
