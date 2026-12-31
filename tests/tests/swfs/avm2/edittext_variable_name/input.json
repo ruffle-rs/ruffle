@@ -1,0 +1,12 @@
+[
+  { "type": "FocusGained" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+
+  { "type": "KeyDown", "key": "Backspace" },
+  { "type": "TextControl", "code": "Backspace" },
+  { "type": "KeyUp", "key": "Backspace" }
+]

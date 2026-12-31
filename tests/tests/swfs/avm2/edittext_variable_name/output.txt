@@ -1,0 +1,16 @@
+Initial state
+  text: initial text
+  variable: initial variable
+Changed the variable
+  text: initial text
+  variable: changed variable
+Changed the text
+  text: 
+  variable: changed variable
+Change event
+  text: a
+  variable: changed variable
+Change event
+  text: 
+  variable: changed variable
+Done
