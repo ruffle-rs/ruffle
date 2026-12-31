@@ -283,7 +283,7 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn new(movie: SwfMovie<'gc>, mc: &Mutation<'gc>) -> Self {
-        let shared = MovieClipShared::empty(movie);
+        let shared = MovieClipShared::empty(movie, 1);
         MovieClip(Gc::new(mc, MovieClipData::new(shared, mc)))
     }
 
@@ -293,7 +293,7 @@ impl<'gc> MovieClip<'gc> {
         class: Avm2ClassObject<'gc>,
         mc: &Mutation<'gc>,
     ) -> Self {
-        let mut shared = MovieClipShared::empty(movie);
+        let mut shared = MovieClipShared::empty(movie, 1);
         *shared.avm2_class.get_mut() = Some(class);
         let mut data = MovieClipData::new(shared, mc);
         data.object2 = Lock::new(Some(this));
@@ -378,12 +378,22 @@ impl<'gc> MovieClip<'gc> {
         is_root: bool,
         loader_info: Option<LoaderInfoObject<'gc>>,
     ) {
-        let write = Gc::write(context.gc(), self.0);
-
         let movie = movie.unwrap_or_else(|| {
-            let movie_data = SwfMovieData::empty(write.movie().version(), None);
+            let movie_data = SwfMovieData::empty(self.movie().version(), None);
             SwfMovie::new(context.gc(), movie_data)
         });
+        let shared = MovieClipShared::for_full_movie(movie, loader_info, None);
+
+        self.replace_shared(context, shared, is_root);
+    }
+
+    fn replace_shared(
+        self,
+        context: &mut UpdateContext<'gc>,
+        shared: MovieClipShared<'gc>,
+        is_root: bool,
+    ) {
+        let write = Gc::write(context.gc(), self.0);
 
         assert!(
             write.shared.get().loader_info.is_none(),
@@ -393,12 +403,10 @@ impl<'gc> MovieClip<'gc> {
         write.base.base.reset_for_movie_load();
         write.base.base.set_is_root(is_root);
 
-        unlock!(write, MovieClipData, cell).borrow_mut().container = ChildContainer::new(&movie);
+        unlock!(write, MovieClipData, cell).borrow_mut().container =
+            ChildContainer::new(&shared.movie());
 
-        unlock!(write, MovieClipData, shared).set(Gc::new(
-            context.gc(),
-            MovieClipShared::for_full_movie(movie, loader_info, None),
-        ));
+        unlock!(write, MovieClipData, shared).set(Gc::new(context.gc(), shared));
         write.tag_stream_pos.set(0);
         write.flags.set(MovieClipFlags::PLAYING);
         write.current_frame.set(0);
@@ -2428,25 +2436,17 @@ impl<'gc> MovieClip<'gc> {
 
     /// This makes the MovieClip enter the unloaded state in which some attributes have
     /// certain values.
-    /// An unloaded state movie stub which provides the correct values is created and
-    /// loaded.
     ///
     /// This happens if a MovieClip has been unloaded. The state is then changed one
     /// frame after the command to unload the MovieClip has been read.
     fn transform_to_unloaded_state(self, context: &mut UpdateContext<'gc>) {
-        let movie = if let Some(DisplayObject::MovieClip(parent_mc)) = self.parent() {
-            let parent_movie = parent_mc.movie();
-            let parent_version = parent_movie.version();
-            let parent_url = parent_movie.url();
-            let mut unloaded_movie = SwfMovieData::empty(parent_version, None);
-            unloaded_movie.set_url(parent_url.to_string());
+        if let Some(DisplayObject::MovieClip(parent)) = self.parent() {
+            let shared = MovieClipShared::empty(parent.movie(), 0);
 
-            Some(SwfMovie::new(context.gc(), unloaded_movie))
+            self.replace_shared(context, shared, false);
         } else {
-            None
-        };
-
-        self.replace_with_movie(context, movie, self.is_root(), None);
+            self.replace_with_movie(context, None, self.is_root(), None);
+        }
     }
 
     pub fn attach_audio(self, context: &mut UpdateContext<'gc>, netstream: Option<NetStream<'gc>>) {
@@ -4710,8 +4710,8 @@ struct EagerTags {
 }
 
 impl<'gc> MovieClipShared<'gc> {
-    fn empty(movie: SwfMovie<'gc>) -> Self {
-        let mut s = Self::with_data(0, movie, SwfSlice::empty(movie), 1, None, None);
+    fn empty(movie: SwfMovie<'gc>, num_frames: FrameNumber) -> Self {
+        let mut s = Self::with_data(0, movie, SwfSlice::empty(movie), num_frames, None, None);
 
         *s.preload_progress.cur_preload_frame.get_mut() = s.header_frames + 1;
 

@@ -16,7 +16,7 @@ _level0.placedFailed, frames: 0, child: undefined
 _level0.placedUnloaded, frames: 0, child: undefined
   method: _level0.placedUnloadedCopy
   function: _level0.placedUnloadedCopy2
-  attached to the original: undefined
+  attached to the original: _level0.placedUnloaded.attached
   attached to the copy: _level0.placedUnloadedCopy.attached
 _level0.createdUntouched, frames: 1, child: undefined
   method: _level0.createdUntouchedCopy
@@ -36,7 +36,7 @@ _level0.createdFailed, frames: 0, child: undefined
 _level0.createdUnloaded, frames: 0, child: undefined
   method: _level0.createdUnloadedCopy
   function: _level0.createdUnloadedCopy2
-  attached to the original: undefined
+  attached to the original: _level0.createdUnloaded.attached
   attached to the copy: _level0.createdUnloadedCopy.attached
 _level1, frames: 1, child: _level1.child
   method: undefined
