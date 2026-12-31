@@ -1,0 +1,51 @@
+_level0.placedUntouched, frames: 1, child: undefined
+  method: _level0.placedUntouchedCopy
+  function: _level0.placedUntouchedCopy2
+  attached to the original: _level0.placedUntouched.attached
+  attached to the copy: _level0.placedUntouchedCopy.attached
+_level0.placedLoaded, frames: 1, child: _level0.placedLoaded.child
+  method: _level0.placedLoadedCopy
+  function: _level0.placedLoadedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.placedLoadedCopy.attached
+_level0.placedFailed, frames: 0, child: undefined
+  method: _level0.placedFailedCopy
+  function: _level0.placedFailedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.placedFailedCopy.attached
+_level0.placedUnloaded, frames: 0, child: undefined
+  method: _level0.placedUnloadedCopy
+  function: _level0.placedUnloadedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.placedUnloadedCopy.attached
+_level0.createdUntouched, frames: 1, child: undefined
+  method: _level0.createdUntouchedCopy
+  function: _level0.createdUntouchedCopy2
+  attached to the original: _level0.createdUntouched.attached
+  attached to the copy: _level0.createdUntouchedCopy.attached
+_level0.createdLoaded, frames: 1, child: _level0.createdLoaded.child
+  method: _level0.createdLoadedCopy
+  function: _level0.createdLoadedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.createdLoadedCopy.attached
+_level0.createdFailed, frames: 0, child: undefined
+  method: _level0.createdFailedCopy
+  function: _level0.createdFailedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.createdFailedCopy.attached
+_level0.createdUnloaded, frames: 0, child: undefined
+  method: _level0.createdUnloadedCopy
+  function: _level0.createdUnloadedCopy2
+  attached to the original: undefined
+  attached to the copy: _level0.createdUnloadedCopy.attached
+_level1, frames: 1, child: _level1.child
+  method: undefined
+  function: undefined
+  attached to the original: undefined
+  attached to the copy: undefined
+_level0.placedLoaded.child, frames: 1, child: undefined
+  method: _level0.placedLoaded.childCopy
+  function: _level0.placedLoaded.childCopy2
+  attached to the original: undefined
+  attached to the copy: undefined
+// Done
