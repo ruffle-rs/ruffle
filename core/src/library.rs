@@ -481,7 +481,7 @@ impl<'gc> Library<'gc> {
             if let Some(font) = self.get_or_load_exact_device_font(&query, ui, renderer, gc_context)
             {
                 result.push(font);
-                break; // TODO: Return multiple fonts when it's needed.
+                break;
             }
         }
 
@@ -491,9 +491,27 @@ impl<'gc> Library<'gc> {
                 let query = FontQuery::new(FontType::Device, name, is_bold, is_italic);
                 if let Some(font) = self.device_fonts.find(&query) {
                     result.push(font);
-                    break; // TODO: Return multiple fonts when it's needed.
+                    break;
                 }
             }
+        }
+
+        // Keep the configured face first for metrics and glyphs it covers.
+        // Missing glyphs use the same fallbacks as a request for that face by name.
+        if let Some(&primary) = result.first() {
+            let fallbacks = self.get_or_sort_device_fonts(
+                primary.descriptor().name(),
+                is_bold,
+                is_italic,
+                ui,
+                renderer,
+                gc_context,
+            );
+            result.extend(
+                fallbacks
+                    .into_iter()
+                    .filter(|font| font.descriptor() != primary.descriptor()),
+            );
         }
 
         self.default_font_cache
