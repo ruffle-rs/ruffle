@@ -1,5 +1,4 @@
 num_ticks = 3
-known_failure.panic = "called `Option::unwrap()` on a `None` value"
 
 [[compilers]]
 type = "Swfasm"

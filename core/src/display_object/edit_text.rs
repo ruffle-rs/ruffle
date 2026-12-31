@@ -1856,13 +1856,7 @@ impl<'gc> EditText<'gc> {
             }
         }
         if changed {
-            let mut activation = Avm1Activation::from_nothing(
-                context,
-                ActivationIdentifier::root("[Propagate Text Binding]"),
-                self.into(),
-            );
-            self.propagate_text_binding(&mut activation);
-            self.on_changed(&mut activation);
+            self.on_changed(context);
         }
     }
 
@@ -2119,31 +2113,30 @@ impl<'gc> EditText<'gc> {
         let new_pos = selection.start() + text.len();
         self.set_selection(Some(TextSelection::for_position(new_pos)));
 
-        let mut activation = Avm1Activation::from_nothing(
-            context,
-            ActivationIdentifier::root("[Propagate Text Binding]"),
-            self.into(),
-        );
-        self.propagate_text_binding(&mut activation);
-        self.on_changed(&mut activation);
+        self.on_changed(context);
     }
 
-    fn on_changed(self, activation: &mut Avm1Activation<'_, 'gc>) {
+    fn on_changed(self, context: &mut UpdateContext<'gc>) {
         if let Some(object) = self.object1() {
+            let mut activation = Avm1Activation::from_nothing(
+                context,
+                ActivationIdentifier::root("[Propagate Text Binding]"),
+                self.into(),
+            );
+
+            self.propagate_text_binding(&mut activation);
+
             let _ = object.call_method(
                 istr!("broadcastMessage"),
                 &[istr!("onChanged").into(), object.into()],
-                activation,
+                &mut activation,
                 ExecutionReason::Special,
             );
         } else if let Some(object) = self.object2() {
             let change_evt = Avm2EventObject::bare_event(
-                activation.context,
-                "change",
-                true,  /* bubbles */
-                false, /* cancelable */
+                context, "change", /*bubbles=*/ true, /*cancelable=*/ false,
             );
-            Avm2::dispatch_event(activation.context, change_evt, object.into());
+            Avm2::dispatch_event(context, change_evt, object.into());
         }
     }
 
