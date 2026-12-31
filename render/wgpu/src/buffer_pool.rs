@@ -8,15 +8,34 @@ use std::sync::{Arc, Mutex, Weak};
 type PoolInner<T> = Mutex<Vec<T>>;
 type Constructor<Type, Description> = Box<dyn Fn(&Descriptors, &Description) -> Type>;
 
+/// Number of frames an unused texture or globals entry stays in the pool before eviction.
+const MAX_IDLE_FRAMES: u64 = 60;
+
+#[derive(Debug)]
+struct PooledTexture {
+    pool: BufferPool<(wgpu::Texture, wgpu::TextureView), AlwaysCompatible>,
+    last_used_frame: u64,
+}
+
 #[derive(Debug, Default)]
 pub struct TexturePool {
-    pools: FnvHashMap<TextureKey, BufferPool<(wgpu::Texture, wgpu::TextureView), AlwaysCompatible>>,
-    globals_cache: FnvHashMap<GlobalsKey, Arc<Globals>>,
+    pools: FnvHashMap<TextureKey, PooledTexture>,
+    globals_cache: FnvHashMap<GlobalsKey, (Arc<Globals>, u64)>,
+    frame_count: u64,
 }
 
 impl TexturePool {
     pub fn new() -> Self {
         Default::default()
+    }
+
+    pub fn end_frame(&mut self) {
+        self.frame_count = self.frame_count.wrapping_add(1);
+        let frame_count = self.frame_count;
+        self.pools
+            .retain(|_, entry| frame_count.wrapping_sub(entry.last_used_frame) < MAX_IDLE_FRAMES);
+        self.globals_cache
+            .retain(|_, (_, last_used)| frame_count.wrapping_sub(*last_used) < MAX_IDLE_FRAMES);
     }
 
     pub fn get_texture(
@@ -33,7 +52,8 @@ impl TexturePool {
             format,
             sample_count,
         };
-        let pool = self.pools.entry(key).or_insert_with(|| {
+        let frame_count = self.frame_count;
+        let entry = self.pools.entry(key).or_insert_with(|| {
             let label = if cfg!(feature = "render_debug_labels") {
                 use std::sync::atomic::{AtomicU32, Ordering};
                 static ID_COUNT: AtomicU32 = AtomicU32::new(0);
@@ -42,22 +62,26 @@ impl TexturePool {
             } else {
                 None
             };
-            BufferPool::new(Box::new(move |descriptors, _description| {
-                let texture = descriptors.device.create_texture(&wgpu::TextureDescriptor {
-                    label: label.as_deref(),
-                    size,
-                    mip_level_count: 1,
-                    sample_count,
-                    dimension: wgpu::TextureDimension::D2,
-                    format,
-                    view_formats: &[format],
-                    usage,
-                });
-                let view = texture.create_view(&Default::default());
-                (texture, view)
-            }))
+            PooledTexture {
+                pool: BufferPool::new(Box::new(move |descriptors, _description| {
+                    let texture = descriptors.device.create_texture(&wgpu::TextureDescriptor {
+                        label: label.as_deref(),
+                        size,
+                        mip_level_count: 1,
+                        sample_count,
+                        dimension: wgpu::TextureDimension::D2,
+                        format,
+                        view_formats: &[format],
+                        usage,
+                    });
+                    let view = texture.create_view(&Default::default());
+                    (texture, view)
+                })),
+                last_used_frame: frame_count,
+            }
         });
-        pool.take(descriptors, AlwaysCompatible)
+        entry.last_used_frame = frame_count;
+        entry.pool.take(descriptors, AlwaysCompatible)
     }
 
     pub fn get_globals(
@@ -66,20 +90,26 @@ impl TexturePool {
         viewport_width: u32,
         viewport_height: u32,
     ) -> Arc<Globals> {
-        self.globals_cache
+        let frame_count = self.frame_count;
+        let entry = self
+            .globals_cache
             .entry(GlobalsKey {
                 viewport_width,
                 viewport_height,
             })
             .or_insert_with(|| {
-                Arc::new(Globals::new(
-                    &descriptors.device,
-                    &descriptors.bind_layouts.globals,
-                    viewport_width,
-                    viewport_height,
-                ))
-            })
-            .clone()
+                (
+                    Arc::new(Globals::new(
+                        &descriptors.device,
+                        &descriptors.bind_layouts.globals,
+                        viewport_width,
+                        viewport_height,
+                    )),
+                    frame_count,
+                )
+            });
+        entry.1 = frame_count;
+        entry.0.clone()
     }
 }
 

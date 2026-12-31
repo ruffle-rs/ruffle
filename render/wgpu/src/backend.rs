@@ -669,6 +669,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
 
         self.active_frame
             .submit_for_target(&self.descriptors, &self.target, frame_output);
+        self.texture_pool.end_frame();
         self.offscreen_texture_pool = TexturePool::new();
         self.profiler
             .end_frame()
