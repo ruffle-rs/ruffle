@@ -7,9 +7,19 @@ const shortcutModifier = navigator.userAgent.includes("Mac OS X")
  */
 export function ClipboardPermission() {
     return (
-        <div id="clipboard-modal" class="modal hidden">
+        <div
+            id="clipboard-modal"
+            class="modal hidden"
+            role="dialog"
+            data-i18n-aria-label-key="clipboard-permission-dialog"
+        >
             <div class="modal-area">
-                <span class="close-modal"></span>
+                <button
+                    type="button"
+                    class="close-modal"
+                    aria-label="Close"
+                    data-i18n-aria-label-key="close-modal"
+                ></button>
                 <h2 data-i18n-key="clipboard-message-title"></h2>
                 <p id="clipboard-modal-description"></p>
                 <p>

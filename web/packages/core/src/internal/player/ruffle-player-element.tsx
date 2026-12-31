@@ -79,6 +79,12 @@ export class RufflePlayerElement extends HTMLElement implements PlayerElement {
     }
 
     connectedCallback(): void {
+        this.#inner.connect();
+        // A player needs a sequential tab stop so the browser can enter and
+        // leave its shadow tree. Preserve any author-specified tabindex.
+        if (!this.hasAttribute("tabindex")) {
+            this.tabIndex = 0;
+        }
         this.#inner.updateStyles();
     }
 
@@ -97,6 +103,7 @@ export class RufflePlayerElement extends HTMLElement implements PlayerElement {
     }
 
     disconnectedCallback(): void {
+        this.#inner.disconnect();
         this.#inner.destroy();
     }
 

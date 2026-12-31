@@ -44,6 +44,22 @@ describe("localizeElements", function () {
         assert.equal(element.textContent, "Content");
     });
 
+    it("should set and update aria-labels", function () {
+        const root = createRoot(
+            `<button
+                id="a"
+                aria-label="Old label"
+                data-i18n-aria-label-key="key-a"
+            ></button>`,
+        );
+        localizeElements(root, getText);
+        const element = root.getElementById("a")!;
+        assert.equal(element.getAttribute("aria-label"), "<key-a>");
+
+        localizeElements(root, (id) => `[${id}]`);
+        assert.equal(element.getAttribute("aria-label"), "[key-a]");
+    });
+
     it("should set both content and title", function () {
         const root = createRoot(
             `<span id="a" data-i18n-key="key-a" data-i18n-title-key="key-b"></span>`,

@@ -1,0 +1,4 @@
+num_ticks = 1
+
+[player_options]
+tab_focus_exits_player = true

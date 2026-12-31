@@ -311,34 +311,53 @@ impl<'gc> FocusTracker<'gc> {
         tab_order
     }
 
-    pub fn cycle(&self, context: &mut UpdateContext<'gc>, reverse: bool) {
+    pub fn cycle(&self, context: &mut UpdateContext<'gc>, reverse: bool, wrap: bool) -> bool {
         // Ordering the whole array and finding the next object in it
         // is suboptimal, but it's a simple and infrequently performed operation.
         // Additionally, we want to display the whole list in the debug UI anyway,
         // so we do not want to complicate/duplicate logic here if it's unnecessary.
         let tab_order = self.tab_order(context);
-        let mut tab_order = if reverse {
-            Either::Left(tab_order.iter().rev())
+        let first = if reverse {
+            tab_order.iter().last()
         } else {
-            Either::Right(tab_order.iter())
-        }
-        .peekable();
-        let first = tab_order.peek().copied();
+            tab_order.iter().next()
+        };
 
         let next = if let Some(current_focus) = self.get() {
+            let current_is_in_order = tab_order
+                .iter()
+                .any(|object| InteractiveObject::ptr_eq(*object, current_focus));
+            let ordered = if reverse {
+                Either::Left(tab_order.iter().rev())
+            } else {
+                Either::Right(tab_order.iter())
+            };
+
             // Find the next object which should take the focus.
-            tab_order
+            // If the current focus was removed from the tab order, restart at
+            // the beginning as before. Otherwise, `wrap` controls whether Tab
+            // returns to the other end or lets the host handle the key.
+            ordered
                 .skip_while(|o| !InteractiveObject::ptr_eq(**o, current_focus))
                 .nth(1)
-                .or(first)
+                .or({
+                    if wrap || !current_is_in_order {
+                        first
+                    } else {
+                        None
+                    }
+                })
         } else {
             // If no focus is present, we start from the beginning.
             first
         };
 
-        if next.is_some() {
-            self.set_by_key(next.copied(), KeyCode::TAB, context);
+        if let Some(next) = next {
+            self.set_by_key(Some(*next), KeyCode::TAB, context);
             self.update_highlight(context);
+            true
+        } else {
+            false
         }
     }
 

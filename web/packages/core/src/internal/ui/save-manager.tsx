@@ -3,14 +3,25 @@
  */
 export function SaveManager() {
     return (
-        <div id="save-manager" class="modal hidden">
+        <div
+            id="save-manager"
+            class="modal hidden"
+            role="dialog"
+            data-i18n-aria-label-key="save-manager-dialog"
+        >
             <div id="modal-area" class="modal-area">
-                <span class="close-modal"></span>
+                <button
+                    type="button"
+                    class="close-modal"
+                    aria-label="Close"
+                    data-i18n-aria-label-key="close-modal"
+                ></button>
                 <div class="general-save-options">
-                    <span
+                    <button
+                        type="button"
                         class="modal-button"
                         data-i18n-key="save-backup-all"
-                    ></span>
+                    ></button>
                 </div>
                 <table id="local-saves"></table>
             </div>
