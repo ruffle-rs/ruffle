@@ -88,6 +88,17 @@ impl<'gc> DateObject<'gc> {
     pub fn set_date_time(self, date_time: Option<DateTime<Utc>>) {
         self.0.date_time.set(date_time);
     }
+
+    /// Format this date in the local time zone, the same way as `Date.toString`.
+    pub fn to_date_string(self, context: &UpdateContext<'gc>) -> String {
+        match self.date_time() {
+            Some(date) => date
+                .with_timezone(&context.locale.get_timezone())
+                .format("%a %b %-d %T GMT%z %-Y")
+                .to_string(),
+            None => "Invalid Date".to_string(),
+        }
+    }
 }
 
 #[derive(Clone, Collect, HasPrefixField)]

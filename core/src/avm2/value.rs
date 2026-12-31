@@ -915,6 +915,30 @@ impl<'gc> Value<'gc> {
     ) -> Result<String, Error<'gc>> {
         Ok(match self {
             Value::String(s) => format!("\"{s}\""),
+            Value::Object(Object::ClassObject(class)) => {
+                format!("{}$", class.inner_class_definition().name().to_debug_name())
+            }
+            Value::Object(Object::FunctionObject(function)) => {
+                let method = function.executable();
+                if let Some(receiver) = method.bound_receiver() {
+                    // The receiver may be a method too (e.g. `object.method.call`)
+                    //
+                    // Note: Flash Player can overflow its stack here and Ruffle
+                    //       follows because it's easier to implement.
+                    let receiver = receiver.as_debug_string(activation)?;
+                    format!("MC{{{receiver} {}}}@00000000000", method.debug_full_name())
+                } else {
+                    "Function".to_string()
+                }
+            }
+            Value::Object(Object::NamespaceObject(ns)) => {
+                ns.namespace().as_uri(activation.strings()).to_string()
+            }
+            // The elements aren't printed, even when there are any
+            Value::Object(Object::ArrayObject(_)) => "[]@00000000000".to_string(),
+            Value::Object(Object::DateObject(date)) => {
+                format!("<{}>@00000000000", date.to_date_string(activation.context))
+            }
             Value::Object(obj) => {
                 // Flash prints the class name (ignoring the toString() impl on the object),
                 // followed by something that looks like an address (it varies between executions).
@@ -922,7 +946,7 @@ impl<'gc> Value<'gc> {
                 // application is trying to parse the error message.
                 format!(
                     "{}@00000000000",
-                    obj.instance_of_class_name(activation.gc())
+                    obj.instance_class().name().to_debug_name()
                 )
             }
             _ => self.coerce_to_string(activation)?.to_string(),

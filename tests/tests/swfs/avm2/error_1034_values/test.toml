@@ -1,0 +1,9 @@
+num_ticks = 1
+known_failure = true
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["pkg/InternalClass.as", "pkg/PublicClass.as", "Test.as"]
+swf_version = 43

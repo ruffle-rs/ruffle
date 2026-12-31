@@ -1,0 +1,389 @@
+=== primitives ===
+-- true
+Error #1034: Type Coercion failed: cannot convert true to flash.geom.Point.
+-- false
+Error #1034: Type Coercion failed: cannot convert false to flash.geom.Point.
+-- 0
+Error #1034: Type Coercion failed: cannot convert 0 to flash.geom.Point.
+-- 1
+Error #1034: Type Coercion failed: cannot convert 1 to flash.geom.Point.
+-- -1
+Error #1034: Type Coercion failed: cannot convert -1 to flash.geom.Point.
+-- 1.5
+Error #1034: Type Coercion failed: cannot convert 1.5 to flash.geom.Point.
+-- -0.1
+Error #1034: Type Coercion failed: cannot convert -0.1 to flash.geom.Point.
+-- NaN
+Error #1034: Type Coercion failed: cannot convert NaN to flash.geom.Point.
+-- Infinity
+Error #1034: Type Coercion failed: cannot convert Infinity to flash.geom.Point.
+-- -Infinity
+Error #1034: Type Coercion failed: cannot convert -Infinity to flash.geom.Point.
+-- -2147483648
+Error #1034: Type Coercion failed: cannot convert -2147483648 to flash.geom.Point.
+-- 4294967295
+Error #1034: Type Coercion failed: cannot convert 4294967295 to flash.geom.Point.
+-- 100000000000000000000
+Error #1034: Type Coercion failed: cannot convert 100000000000000000000 to flash.geom.Point.
+-- 1e+21
+Error #1034: Type Coercion failed: cannot convert 1e+21 to flash.geom.Point.
+-- 0.000001
+Error #1034: Type Coercion failed: cannot convert 0.000001 to flash.geom.Point.
+-- 1e-7
+Error #1034: Type Coercion failed: cannot convert 1e-7 to flash.geom.Point.
+-- 0.30000000000000004
+Error #1034: Type Coercion failed: cannot convert 0.30000000000000004 to flash.geom.Point.
+-- 1.79769313486231e+308
+Error #1034: Type Coercion failed: cannot convert 1.79769313486231e+308 to flash.geom.Point.
+-- 5e-324
+Error #1034: Type Coercion failed: cannot convert 5e-324 to flash.geom.Point.
+-- null
+no error
+-- undefined
+no error
+-- new Boolean
+Error #1034: Type Coercion failed: cannot convert false to flash.geom.Point.
+-- new Number
+Error #1034: Type Coercion failed: cannot convert 2.5 to flash.geom.Point.
+-- new String
+Error #1034: Type Coercion failed: cannot convert "text" to flash.geom.Point.
+=== strings ===
+-- empty
+Error #1034: Type Coercion failed: cannot convert "" to flash.geom.Point.
+-- number
+Error #1034: Type Coercion failed: cannot convert "12" to flash.geom.Point.
+-- space
+Error #1034: Type Coercion failed: cannot convert " " to flash.geom.Point.
+-- double quote
+Error #1034: Type Coercion failed: cannot convert "a"b" to flash.geom.Point.
+-- single quote
+Error #1034: Type Coercion failed: cannot convert "a'b" to flash.geom.Point.
+-- backslash
+Error #1034: Type Coercion failed: cannot convert "a\b" to flash.geom.Point.
+-- new line
+Error #1034: Type Coercion failed: cannot convert "a
+b" to flash.geom.Point.
+-- tab
+Error #1034: Type Coercion failed: cannot convert "a	b" to flash.geom.Point.
+-- placeholders
+Error #1034: Type Coercion failed: cannot convert "%1 %2" to flash.geom.Point.
+-- markup
+Error #1034: Type Coercion failed: cannot convert "<a>&amp;</a>" to flash.geom.Point.
+-- not ASCII
+Error #1034: Type Coercion failed: cannot convert "ą€" to flash.geom.Point.
+-- long
+Error #1034: Type Coercion failed: cannot convert "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789" to flash.geom.Point.
+=== objects ===
+-- plain
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- with properties
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- public class in the top-level package
+Error #1034: Type Coercion failed: cannot convert Test@ADDRESS to flash.geom.Point.
+-- public class in a package
+Error #1034: Type Coercion failed: cannot convert pkg::PublicClass@ADDRESS to flash.geom.Point.
+-- internal class in a package
+Error #1034: Type Coercion failed: cannot convert InternalClass@ADDRESS to flash.geom.Point.
+-- class outside of a package
+Error #1034: Type Coercion failed: cannot convert Outside@ADDRESS to flash.geom.Point.
+-- RegExp
+Error #1034: Type Coercion failed: cannot convert RegExp@ADDRESS to flash.geom.Point.
+-- Dictionary
+Error #1034: Type Coercion failed: cannot convert flash.utils::Dictionary@ADDRESS to flash.geom.Point.
+-- ByteArray
+Error #1034: Type Coercion failed: cannot convert flash.utils::ByteArray@ADDRESS to flash.geom.Point.
+-- MovieClip
+Error #1034: Type Coercion failed: cannot convert flash.display::MovieClip@ADDRESS to flash.geom.Point.
+-- Event
+Error #1034: Type Coercion failed: cannot convert flash.events::Event@ADDRESS to flash.geom.Point.
+-- Error
+Error #1034: Type Coercion failed: cannot convert Error@ADDRESS to flash.geom.Point.
+-- ReferenceError
+Error #1034: Type Coercion failed: cannot convert ReferenceError@ADDRESS to flash.geom.Point.
+-- Error subclass
+Error #1034: Type Coercion failed: cannot convert NoisyError@ADDRESS to flash.geom.Point.
+-- Math
+Error #1034: Type Coercion failed: cannot convert Math$ to flash.geom.Point.
+-- global object
+Error #1034: Type Coercion failed: cannot convert global@ADDRESS to flash.geom.Point.
+-- arguments
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+=== noisy objects ===
+-- class
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+-- subclass
+Error #1034: Type Coercion failed: cannot convert NoisySubclass@ADDRESS to flash.geom.Point.
+-- throwing
+Error #1034: Type Coercion failed: cannot convert Throwing@ADDRESS to flash.geom.Point.
+-- proxy
+Error #1034: Type Coercion failed: cannot convert NoisyProxy@ADDRESS to flash.geom.Point.
+-- own functions
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- null instead of functions
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- own constructor property
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+=== arrays ===
+-- empty
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- one element
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- more elements
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- nested
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- noisy elements
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- only a length
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- own functions
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- containing itself
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- subclass
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- noisy subclass
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+=== dates ===
+-- winter
+Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 03:04:05 GMT+0545 2009>@ADDRESS to flash.geom.Point.
+-- summer
+Error #1034: Type Coercion failed: cannot convert <Wed Jul 1 23:59:59 GMT+0545 2020>@ADDRESS to flash.geom.Point.
+-- before 1970
+Error #1034: Type Coercion failed: cannot convert <Sun Dec 31 12:00:00 GMT+0545 1950>@ADDRESS to flash.geom.Point.
+-- one digit year
+Error #1034: Type Coercion failed: cannot convert <Sun Jan 9 15:31:40 GMT+0545 5>@ADDRESS to flash.geom.Point.
+-- negative year
+Error #1034: Type Coercion failed: cannot convert <Mon Jan 24 01:18:20 GMT+0545 -248>@ADDRESS to flash.geom.Point.
+-- five digit year
+Error #1034: Type Coercion failed: cannot convert <Fri Jan 28 11:05:00 GMT+0545 +11476>@ADDRESS to flash.geom.Point.
+-- NaN
+Error #1034: Type Coercion failed: cannot convert <Invalid Date>@ADDRESS to flash.geom.Point.
+-- out of range
+Error #1034: Type Coercion failed: cannot convert <Invalid Date>@ADDRESS to flash.geom.Point.
+-- own functions
+Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 03:04:05 GMT+0545 2009>@ADDRESS to flash.geom.Point.
+=== namespaces ===
+-- URI
+Error #1034: Type Coercion failed: cannot convert http://example.org/ to flash.geom.Point.
+-- prefix and URI
+Error #1034: Type Coercion failed: cannot convert http://example.org/ to flash.geom.Point.
+-- empty prefix
+Error #1034: Type Coercion failed: cannot convert  to flash.geom.Point.
+-- empty URI
+Error #1034: Type Coercion failed: cannot convert  to flash.geom.Point.
+-- no arguments
+Error #1034: Type Coercion failed: cannot convert  to flash.geom.Point.
+-- null
+Error #1034: Type Coercion failed: cannot convert null to flash.geom.Point.
+-- undefined
+Error #1034: Type Coercion failed: cannot convert undefined to flash.geom.Point.
+-- quotes
+Error #1034: Type Coercion failed: cannot convert a"b to flash.geom.Point.
+-- declared with a URI
+Error #1034: Type Coercion failed: cannot convert http://example.org/declared to flash.geom.Point.
+-- declared without a URI
+Error #1034: Type Coercion failed: cannot convert Test.as$1:Outside/Test.as$1:undeclared to flash.geom.Point.
+Noisy.toString
+(created from a noisy object)
+-- noisy
+Error #1034: Type Coercion failed: cannot convert noisy string to flash.geom.Point.
+-- QName
+Error #1034: Type Coercion failed: cannot convert QName@ADDRESS to flash.geom.Point.
+-- QName without a namespace
+Error #1034: Type Coercion failed: cannot convert QName@ADDRESS to flash.geom.Point.
+-- QName with any namespace
+Error #1034: Type Coercion failed: cannot convert QName@ADDRESS to flash.geom.Point.
+=== XML ===
+-- element
+Error #1034: Type Coercion failed: cannot convert XML@ADDRESS to flash.geom.Point.
+-- text
+Error #1034: Type Coercion failed: cannot convert XML@ADDRESS to flash.geom.Point.
+-- attribute
+Error #1034: Type Coercion failed: cannot convert XMLList@ADDRESS to flash.geom.Point.
+-- comment
+Error #1034: Type Coercion failed: cannot convert XML@ADDRESS to flash.geom.Point.
+-- no nodes
+Error #1034: Type Coercion failed: cannot convert XML@ADDRESS to flash.geom.Point.
+-- list
+Error #1034: Type Coercion failed: cannot convert XMLList@ADDRESS to flash.geom.Point.
+-- empty list
+Error #1034: Type Coercion failed: cannot convert XMLList@ADDRESS to flash.geom.Point.
+-- list with one element
+Error #1034: Type Coercion failed: cannot convert XMLList@ADDRESS to flash.geom.Point.
+=== functions ===
+-- literal
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- named literal
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- with arguments
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- nested
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- new Function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- inner
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- own functions
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- object created by a function
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+=== classes ===
+-- Object
+Error #1034: Type Coercion failed: cannot convert Object$ to flash.geom.Point.
+-- Class
+Error #1034: Type Coercion failed: cannot convert Class$ to flash.geom.Point.
+-- Function
+Error #1034: Type Coercion failed: cannot convert Function$ to flash.geom.Point.
+-- Array
+Error #1034: Type Coercion failed: cannot convert Array$ to flash.geom.Point.
+-- Date
+Error #1034: Type Coercion failed: cannot convert Date$ to flash.geom.Point.
+-- Namespace
+Error #1034: Type Coercion failed: cannot convert Namespace$ to flash.geom.Point.
+-- int
+Error #1034: Type Coercion failed: cannot convert int$ to flash.geom.Point.
+-- Point
+Error #1034: Type Coercion failed: cannot convert flash.geom::Point$ to flash.geom.Point.
+-- interface
+Error #1034: Type Coercion failed: cannot convert flash.events::IEventDispatcher$ to flash.geom.Point.
+-- public class in the top-level package
+Error #1034: Type Coercion failed: cannot convert Test$ to flash.geom.Point.
+-- public class in a package
+Error #1034: Type Coercion failed: cannot convert pkg::PublicClass$ to flash.geom.Point.
+-- internal class in a package
+Error #1034: Type Coercion failed: cannot convert InternalClass$ to flash.geom.Point.
+-- class outside of a package
+Error #1034: Type Coercion failed: cannot convert Outside$ to flash.geom.Point.
+-- noisy class
+Error #1034: Type Coercion failed: cannot convert NoisyClass$ to flash.geom.Point.
+=== vectors ===
+-- int
+Error #1034: Type Coercion failed: cannot convert Vector.<int>@ADDRESS to flash.geom.Point.
+-- uint
+Error #1034: Type Coercion failed: cannot convert Vector.<uint>@ADDRESS to flash.geom.Point.
+-- Number
+Error #1034: Type Coercion failed: cannot convert Vector.<Number>@ADDRESS to flash.geom.Point.
+-- any
+Error #1034: Type Coercion failed: cannot convert Vector.<*>@ADDRESS to flash.geom.Point.
+-- String
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<String>@ADDRESS to flash.geom.Point.
+-- Object
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<Object>@ADDRESS to flash.geom.Point.
+-- Point
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<flash.geom::Point>@ADDRESS to flash.geom.Point.
+-- class outside of a package
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<Test.as$1::Outside>@ADDRESS to flash.geom.Point.
+-- nested
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<__AS3__.vec::Vector.<int>>@ADDRESS to flash.geom.Point.
+-- nested Point
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<__AS3__.vec::Vector.<flash.geom::Point>>@ADDRESS to flash.geom.Point.
+-- fixed
+Error #1034: Type Coercion failed: cannot convert Vector.<int>@ADDRESS to flash.geom.Point.
+-- Vector.<int> class
+Error #1034: Type Coercion failed: cannot convert Vector.<int>$ to flash.geom.Point.
+-- Vector.<*> class
+Error #1034: Type Coercion failed: cannot convert Vector.<*>$ to flash.geom.Point.
+-- Vector.<Point> class
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<flash.geom::Point>$ to flash.geom.Point.
+-- Vector.<Outside> class
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<Test.as$1::Outside>$ to flash.geom.Point.
+-- Vector.<Vector.<int>> class
+Error #1034: Type Coercion failed: cannot convert __AS3__.vec::Vector.<__AS3__.vec::Vector.<int>>$ to flash.geom.Point.
+=== prototypes ===
+-- [class Object]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Class]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Function]
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- [class Array]
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- [class Date]
+Error #1034: Type Coercion failed: cannot convert <Invalid Date>@ADDRESS to flash.geom.Point.
+-- [class Boolean]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Number]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class int]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class String]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Namespace]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class QName]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class XML]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class XMLList]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class RegExp]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Error]
+Error #1034: Type Coercion failed: cannot convert Error@ADDRESS to flash.geom.Point.
+-- [class Point]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class Outside]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- [class PlainArray]
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+=== targets ===
+-- Class
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Class.
+-- Function
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Function.
+-- Array
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Array.
+-- Date
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Date.
+-- Namespace
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Namespace.
+-- XML
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to XML.
+-- Sprite
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.display.Sprite.
+-- interface
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.events.IEventDispatcher.
+-- public class in the top-level package
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Test.
+-- public class in a package
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to pkg.PublicClass.
+-- internal class in a package
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to pkg.InternalClass.
+-- class outside of a package
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to Test.as$1.Outside.
+-- Vector.<int>
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to __AS3__.vec.Vector.<int>.
+-- Vector.<*>
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to __AS3__.vec.Vector.<*>.
+-- Vector.<Point>
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to __AS3__.vec.Vector.<flash.geom::Point>.
+-- Vector.<Outside>
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to __AS3__.vec.Vector.<Test.as$1::Outside>.
+-- Vector.<Vector.<int>>
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to __AS3__.vec.Vector.<__AS3__.vec::Vector.<int>>.
+-- call of a class
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+-- argument
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+-- return value
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+-- argument of a builtin
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+-- property of a builtin
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.display.Sprite.
+-- element of a vector
+Error #1034: Type Coercion failed: cannot convert Noisy@ADDRESS to flash.geom.Point.
+=== patched prototypes ===
+-- Object
+Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to flash.geom.Point.
+-- Array
+Error #1034: Type Coercion failed: cannot convert []@ADDRESS to flash.geom.Point.
+-- Date
+Error #1034: Type Coercion failed: cannot convert <Fri Feb 27 00:00:00 GMT+0545 2009>@ADDRESS to flash.geom.Point.
+-- Function
+Error #1034: Type Coercion failed: cannot convert Function to flash.geom.Point.
+-- Namespace
+Error #1034: Type Coercion failed: cannot convert uri to flash.geom.Point.
+-- Class
+Error #1034: Type Coercion failed: cannot convert flash.geom::Point$ to flash.geom.Point.

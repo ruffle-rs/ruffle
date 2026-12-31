@@ -711,12 +711,6 @@ pub trait TObject<'gc>: 'gc + Collect<'gc> + Debug + Into<Object<'gc>> + Clone +
         base.instance_class()
     }
 
-    /// Get this object's class's name, formatted for debug output.
-    #[no_dynamic]
-    fn instance_of_class_name(&self, mc: &Mutation<'gc>) -> AvmString<'gc> {
-        self.instance_class().name().to_qualified_name(mc)
-    }
-
     // Sets a different vtable for object, without changing instance_of.
     #[no_dynamic]
     fn set_vtable(&self, mc: &Mutation<'gc>, vtable: VTable<'gc>) {

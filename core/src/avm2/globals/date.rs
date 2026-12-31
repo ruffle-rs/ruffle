@@ -927,18 +927,9 @@ pub fn to_string<'gc>(
 
     let this = this.as_date_object().unwrap();
 
-    if let Some(date) = this
-        .date_time()
-        .map(|date| date.with_timezone(&activation.context.locale.get_timezone()))
-    {
-        Ok(AvmString::new_utf8(
-            activation.gc(),
-            date.format("%a %b %-d %T GMT%z %-Y").to_string(),
-        )
-        .into())
-    } else {
-        Ok(istr!("Invalid Date").into())
-    }
+    let string = this.to_date_string(activation.context);
+
+    Ok(AvmString::new_utf8(activation.gc(), string).into())
 }
 
 /// Implements the `toUTCString` method.

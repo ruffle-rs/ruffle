@@ -136,6 +136,16 @@ impl<'gc> QName<'gc> {
         }
     }
 
+    /// Like `to_qualified_name_no_mc`, but omits namespaces that aren't public.
+    /// This matches names in stack traces and values in error messages.
+    pub fn to_debug_name(self) -> Either<AvmString<'gc>, WString> {
+        if self.namespace().is_public() {
+            self.to_qualified_name_no_mc()
+        } else {
+            Either::Left(self.local_name())
+        }
+    }
+
     // Like `to_qualified_name`, but uses a `.` instead of `::` separate
     // the namespace and local name. This matches the output produced by
     // Flash Player in error messages

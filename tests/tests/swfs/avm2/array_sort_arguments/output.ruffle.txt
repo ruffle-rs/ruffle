@@ -78,7 +78,7 @@ TypeError: Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to F
 array: [3, 20, 1, 10]
 /// sort([16])
 caught: [class TypeError]
-TypeError: Error #1034: Type Coercion failed: cannot convert Array@ADDRESS to Function.
+TypeError: Error #1034: Type Coercion failed: cannot convert []@ADDRESS to Function.
 	at Array/http://adobe.com/AS3/2006/builtin::sort()
 	at Test$/run()
 	at Test()
@@ -92,7 +92,7 @@ TypeError: Error #1034: Type Coercion failed: cannot convert Object@ADDRESS to F
 array: [3, 20, 1, 10]
 /// sort(Number)
 caught: [class TypeError]
-TypeError: Error #1034: Type Coercion failed: cannot convert Number$@ADDRESS to Function.
+TypeError: Error #1034: Type Coercion failed: cannot convert Number$ to Function.
 	at Array/http://adobe.com/AS3/2006/builtin::sort()
 	at Test$/run()
 	at Test()
