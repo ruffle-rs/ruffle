@@ -1,0 +1,21 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 18
+debug = true
+
+[subtests.debug]
+output_path = "output.debug.txt"
+
+[subtests.debug.player_options]
+mode = "Debug"
+
+[subtests.release]
+output_path = "output.release.txt"
+
+[subtests.release.player_options]
+mode = "Release"

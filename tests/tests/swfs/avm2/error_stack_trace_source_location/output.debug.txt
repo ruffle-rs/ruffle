@@ -1,0 +1,7 @@
+Error: boom
+	at Test/inner()[Test.as:27]
+	at Test/outer()[Test.as:23]
+	at Test()[Test.as:7]
+Error: from closure
+	at Function/<anonymous>()[Test.as:14]
+	at Test()[Test.as:16]
