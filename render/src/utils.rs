@@ -105,6 +105,18 @@ fn glue_tables_to_jpeg<'a>(jpeg_data: &'a [u8], jpeg_tables: Option<&'a [u8]>) -
     jpeg_data.into()
 }
 
+/// Strips redundant SOI markers from the start of a JPEG, leaving only one.
+/// Some SWFs contain JPEGs starting with 0xFFD8FFD8. JPEG decoders may reject these, as they
+/// interpret the second SOI as a marker segment with a length.
+fn strip_duplicate_soi(mut data: &[u8]) -> &[u8] {
+    while let [0xFF, SOI, rest @ ..] = data
+        && rest.starts_with(&[0xFF, SOI])
+    {
+        data = rest;
+    }
+    data
+}
+
 /// Removes potential invalid JPEG data from SWF DefineBitsJPEG tags.
 /// These bytes need to be removed for the JPEG to decode properly.
 fn remove_invalid_jpeg_data(data: &[u8]) -> Cow<'_, [u8]> {
@@ -123,8 +135,10 @@ fn remove_invalid_jpeg_data(data: &[u8]) -> Cow<'_, [u8]> {
 
     if let Some(stripped) = data.strip_prefix(&[0xFF, EOI, 0xFF, SOI]) {
         // Common case: usually the sequence is at the beginning as the spec says, so adjust the slice to avoid a copy.
-        stripped.into()
+        strip_duplicate_soi(stripped).into()
     } else {
+        let data = strip_duplicate_soi(data);
+
         // Parse the JPEG markers searching for the 0xFFD9FFD8 marker sequence to splice out.
         // We only have to search up to the SOF0 marker.
         // This might be another case where eventually we want to write our own full JPEG decoder to match Flash's decoder.
@@ -588,5 +602,21 @@ mod tests {
         assert_eq!((bitmap.width(), bitmap.height()), (1, 1));
         assert_eq!(bitmap.format(), BitmapFormat::Rgb);
         assert_eq!(bitmap.data(), &[255, 127, 0]);
+    }
+
+    #[test]
+    fn decode_jpeg_with_duplicate_soi() {
+        let jpeg = glue_tables_to_jpeg(JPEG_BYTES, Some(JPEG_TABLES_BYTES));
+
+        for prefix in [&[0xFF, SOI][..], &[0xFF, EOI, 0xFF, SOI, 0xFF, SOI]] {
+            let data = [prefix, &jpeg, &[0xFF, EOI]].concat();
+
+            let (width, height) = decode_define_bits_jpeg_dimensions(&data).unwrap();
+            assert_eq!((width, height), (1, 1));
+            let bitmap = decode_define_bits_jpeg(&data, None, None).unwrap();
+            assert_eq!((bitmap.width(), bitmap.height()), (1, 1));
+            assert_eq!(bitmap.format(), BitmapFormat::Rgb);
+            assert_eq!(bitmap.data(), &[255, 127, 0]);
+        }
     }
 }
