@@ -966,7 +966,11 @@ pub fn render_base<'gc>(
         None
     };
 
-    let cache_info = if context.use_bitmap_cache && this.is_bitmap_cached() {
+    // A mask is made of the shapes in it, not of cached bitmaps or filters.
+    let cache_info = if context.use_bitmap_cache
+        && this.is_bitmap_cached()
+        && !context.commands.drawing_mask()
+    {
         let mut cache_info: Option<DrawCacheInfo> = None;
         let base_transform = context.transform_stack.transform();
         let bounds: Rectangle<Twips> = this.render_bounds_with_transform(
