@@ -4807,7 +4807,6 @@ dependencies = [
  "gc-arena",
  "hashbrown 0.17.2",
  "quick-xml",
- "regress",
  "ruffle_macros",
  "ruffle_wstr",
  "swf 0.5.0",
