@@ -961,7 +961,8 @@ pub fn render_base<'gc>(
         blend_mode,
         ExtendedBlendMode::Normal | ExtendedBlendMode::Unknown(_)
     ) {
-        Some(std::mem::take(&mut context.commands))
+        let nested = context.commands.nested();
+        Some(std::mem::replace(&mut context.commands, nested))
     } else {
         None
     };
