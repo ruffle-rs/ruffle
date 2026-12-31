@@ -695,11 +695,9 @@ pub fn read_multi_byte<'gc>(
 
         // Flash cuts off the string at the first null character (after checking that
         // the original length fits in the ByteArray)
-        let decoded_str = if let Some(null_pos) = decoded_str.find('\0') {
-            &decoded_str[..null_pos]
-        } else {
-            &decoded_str
-        };
+        let decoded_str = decoded_str
+            .split_once('\0')
+            .map_or(decoded_str.as_ref(), |(before_null, _)| before_null);
 
         return Ok(AvmString::new_utf8(activation.gc(), decoded_str).into());
     }
