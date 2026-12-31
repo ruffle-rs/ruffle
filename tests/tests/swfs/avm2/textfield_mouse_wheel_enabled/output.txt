@@ -1,0 +1,12 @@
+default enabled=true scrollV=1
+coerce 0=false
+coerce 1=true
+coerce null=false
+coerce "false"=true
+coerce ""=false
+disabled enabled=false other=true
+programmatic scrollV=3
+room for three lines=true
+disabled scrollV=3 MOUSE_WHEEL count=1 delta=-3 SCROLL count=0
+reenabled enabled=true other=false
+reenabled scrollV=6 MOUSE_WHEEL count=1 delta=-3 SCROLL count=1
