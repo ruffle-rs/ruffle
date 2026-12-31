@@ -273,7 +273,7 @@ fn parse_align(value: &str) -> Result<StageAlign, Error> {
 }
 
 fn parse_gamepad_button(mapping: &str) -> Result<(GamepadButton, KeyCode), Error> {
-    let pos = mapping.find('=').ok_or_else(|| {
+    let (button, key_code) = mapping.split_once('=').ok_or_else(|| {
         anyhow!("invalid <gamepad button>=<key name>: no `=` found in `{mapping}`")
     })?;
 
@@ -293,13 +293,13 @@ fn parse_gamepad_button(mapping: &str) -> Result<(GamepadButton, KeyCode), Error
         aliases.join(", ")
     }
 
-    let button = <GamepadButton as ValueEnum>::from_str(&mapping[..pos], true).map_err(|err| {
+    let button = <GamepadButton as ValueEnum>::from_str(button, true).map_err(|err| {
         anyhow!(
             "Could not parse <gamepad button>: {err}\n  The possible values are: {}",
             to_aliases(GamepadButton::value_variants())
         )
     })?;
-    let key_code = NamedKeyCode::from_str(&mapping[pos + 1..], true).map_err(|err| {
+    let key_code = NamedKeyCode::from_str(key_code, true).map_err(|err| {
         anyhow!(
             "Could not parse <key name>: {err}\n  The possible values are: {}",
             to_aliases(NamedKeyCode::value_variants())
@@ -311,12 +311,9 @@ fn parse_gamepad_button(mapping: &str) -> Result<(GamepadButton, KeyCode), Error
 impl Opt {
     pub fn parameters(&self) -> impl '_ + Iterator<Item = (String, String)> {
         self.parameters.iter().map(|parameter| {
-            let mut split = parameter.splitn(2, '=');
-            if let (Some(key), Some(value)) = (split.next(), split.next()) {
-                (key.to_owned(), value.to_owned())
-            } else {
-                (parameter.clone(), String::new())
-            }
+            let (key, value) = parameter.split_once('=').unwrap_or((parameter, ""));
+
+            (key.to_owned(), value.to_owned())
         })
     }
 }

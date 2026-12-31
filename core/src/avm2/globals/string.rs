@@ -326,13 +326,14 @@ pub fn replace<'gc>(
 
     // Handles patterns which are treatable as string.
     let pattern = pattern.coerce_to_string(activation)?;
-    if let Some(position) = this.find(&pattern) {
-        let mut ret = WString::from(&this[..position]);
+
+    if let Some((before, after)) = this.split_once(&pattern) {
+        let mut ret = WString::from(before);
         // Replacement is either a function or treatable as string.
         if let Some(f) = replacement.as_object().and_then(|o| o.as_function_object()) {
             let args = &[
                 pattern.into(),
-                Value::from_usize_lossy(position),
+                Value::from_usize_lossy(before.len()),
                 this.into(),
             ];
             let v = f.call(activation, Value::Null, FunctionArgs::from_slice(args))?;
@@ -341,7 +342,7 @@ pub fn replace<'gc>(
             let replacement = replacement.coerce_to_string(activation)?;
             ret.push_str(&replacement);
         }
-        ret.push_str(&this[position + pattern.len()..]);
+        ret.push_str(after);
 
         Ok(AvmString::new(activation.gc(), ret).into())
     } else {

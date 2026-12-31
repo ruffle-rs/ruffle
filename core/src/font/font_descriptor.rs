@@ -51,15 +51,13 @@ impl FontDescriptor {
 
     /// Obtain a font descriptor from a name/bold/italic triplet.
     pub fn from_parts(name: &str, is_bold: bool, is_italic: bool) -> Self {
-        let mut name = name.to_string();
-
-        if let Some(first_null) = name.find('\0') {
-            name.truncate(first_null);
-        };
+        let name = name
+            .split_once('\0')
+            .map_or(name, |(before_null, _)| before_null);
         let lowercase_name = name.to_lowercase();
 
         Self {
-            name,
+            name: name.to_string(),
             lowercase_name,
             is_bold,
             is_italic,

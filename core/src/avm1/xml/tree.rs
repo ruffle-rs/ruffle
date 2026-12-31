@@ -380,15 +380,19 @@ impl<'gc> XmlNode<'gc> {
     }
 
     pub fn local_name(self, gc_context: &Mutation<'gc>) -> Option<AvmString<'gc>> {
-        self.node_name().map(|name| match name.find(b':') {
-            Some(i) if i + 1 < name.len() => AvmString::new(gc_context, &name[i + 1..]),
+        self.node_name().map(|name| match name.split_once(b':') {
+            Some((_, local_name)) if !local_name.is_empty() => {
+                AvmString::new(gc_context, local_name)
+            }
             _ => name,
         })
     }
 
     pub fn prefix(self, context: &mut StringContext<'gc>) -> Option<AvmString<'gc>> {
-        self.node_name().map(|name| match name.find(b':') {
-            Some(i) if i + 1 < name.len() => AvmString::new(context.gc(), &name[..i]),
+        self.node_name().map(|name| match name.split_once(b':') {
+            Some((prefix, local_name)) if !local_name.is_empty() => {
+                AvmString::new(context.gc(), prefix)
+            }
             _ => context.empty(),
         })
     }
