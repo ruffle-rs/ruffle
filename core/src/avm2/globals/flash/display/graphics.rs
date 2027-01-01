@@ -370,6 +370,15 @@ fn scale_mode_to_allow_scale_bits<'gc>(scale_mode: &WStr) -> Result<(bool, bool)
     }
 }
 
+fn thickness_to_twips(thickness: f64) -> Twips {
+    let thickness = thickness.round_ties_even();
+    if thickness > f64::from(i32::MAX) {
+        // Values that don't fit in an integer become 0, not 255.
+        return Twips::ZERO;
+    }
+    Twips::from_pixels_i32(thickness.clamp(0.0, 255.0) as i32)
+}
+
 /// Implements `Graphics.lineStyle`.
 pub fn line_style<'gc>(
     activation: &mut Activation<'_, 'gc>,
@@ -394,7 +403,7 @@ pub fn line_style<'gc>(
             let joints = args.try_get_string(6);
             let miter_limit = args.get_f64(7);
 
-            let width = Twips::from_pixels(thickness.clamp(0.0, 255.0));
+            let width = thickness_to_twips(thickness);
             let color = color_from_args(color, alpha);
             let join_style = joints_to_join_style(joints, miter_limit);
             let (allow_scale_x, allow_scale_y) = scale_mode_to_allow_scale_bits(&scale_mode)?;
@@ -1574,7 +1583,7 @@ fn handle_igraphics_data<'gc>(
                 .get_slot(graphics_stroke_slots::_SCALE_MODE)
                 .coerce_to_string(activation)?;
 
-            let width = Twips::from_pixels(thickness.clamp(0.0, 255.0));
+            let width = thickness_to_twips(thickness);
             let join_style = joints_to_join_style(joints, miter_limit);
             let (allow_scale_x, allow_scale_y) = scale_mode_to_allow_scale_bits(&scale_mode)?;
 
