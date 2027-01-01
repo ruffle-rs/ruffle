@@ -23,3 +23,16 @@ RECOVER_*.fla
 # Optional contributor-local agent instructions and configuration
 /.agents/
 /AGENTS.md
+
+desktop/packages/linux/aur/ruffle-git/src
+desktop/packages/linux/aur/ruffle-git/pkg
+desktop/packages/linux/aur/ruffle-git/ruffle*
+
+# AppImage
+AppDir/
+dist/
+
+*.tar.zst
+
+quick-sharun*
+get-debloated-pkgs*

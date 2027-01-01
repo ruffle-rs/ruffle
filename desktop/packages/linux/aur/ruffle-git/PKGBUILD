@@ -1,0 +1,48 @@
+# Maintainer: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
+# Contributor: quininer
+
+pkgname=ruffle-git
+pkgver=r18400.2fb92854ae
+pkgrel=1
+epoch=1
+pkgdesc="A Flash Player emulator written in Rust"
+arch=(x86_64 aarch64)
+url="https://ruffle.rs/"
+license=(Apache MIT)
+depends=(alsa-lib gtk3
+
+         # namcap implicit depends
+         glibc gcc-libs glib2 zlib openssl hicolor-icon-theme)
+makedepends=(git cargo clang python jdk-openjdk at-spi2-core)
+provides=(ruffle)
+conflicts=(ruffle)
+options=(!lto)
+source=("git+https://github.com/ruffle-rs/ruffle.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "ruffle/desktop"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd "ruffle/desktop"
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build(){
+  cd "ruffle/desktop"
+  cargo build --frozen --release
+}
+
+package() {
+  cd ruffle
+  install -D -m755 "target/release/ruffle_desktop" "$pkgdir/usr/bin/ruffle"
+  install -Dm 644 LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname/"
+
+  install -Dm644 "desktop/packages/linux/rs.ruffle.Ruffle.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/ruffle.svg"
+
+  install -Dm644 "desktop/packages/linux/rs.ruffle.Ruffle.desktop" \
+    "$pkgdir/usr/share/applications/ruffle.desktop"
+}
