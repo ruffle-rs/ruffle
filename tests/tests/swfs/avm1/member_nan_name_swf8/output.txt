@@ -1,0 +1,118 @@
+// typeof nan, isNaN(nan), String(nan), nan.toString(), '' + nan
+number
+true
+NaN
+NaN
+NaN
+// CallFunction
+fn-NaN
+// GetVariable
+var-NaN
+// SetVariable: this['0'], this['NaN']
+undefined
+setvar
+// DefineLocal: this['0'], this['NaN']
+undefined
+deflocal
+// InitObject: o['0'], o['NaN']
+undefined
+initobj
+// Delete2: this['0'], this['NaN']
+var-0
+undefined
+// NewMethod: new k[nan]().v
+k-NaN
+// GetMember: a[u - 1], a[nan]
+undefined
+undefined
+// GetMember: a[1.5], a[-1], a[Infinity], a[-Infinity], a['NaN']
+undefined
+undefined
+undefined
+undefined
+undefined
+// GetMember: a[new Number(nan)]
+undefined
+// GetMember with a 'NaN' property: b[nan]
+nan-prop
+// GetMember on an object: o[nan], o[1.5]
+undefined
+one-point-five
+// SetMember: c[nan] = 'x'; c[0], c['NaN'], c.length
+10
+x
+2
+// SetMember on an empty array: d[nan] = 'x'; d.length, d[0]
+0
+undefined
+// Delete: delete e[nan]; e['0'], e['NaN']
+e-0
+undefined
+// CallMethod: m[nan]()
+m-NaN
+// hasOwnProperty(nan) with '0', with 'NaN'
+false
+true
+// isPropertyEnumerable(nan) with '0', with 'NaN'
+false
+true
+// addProperty(nan, ...): ap['0'], ap['NaN']
+undefined
+getter
+// watch(nan, ...): set w['0'], then w['NaN']
+watch called for 'NaN'
+// unwatch(nan) after watching both: set uw['0'], then uw['NaN']
+watch called for '0'
+// clip child named '0': typeof holder[nan], holder[nan] == holder['0']
+undefined
+false
+// other numbers as names: o[x] = 1, then the keys of o
+0 -> 0
+0.5 -> 0.5
+1e+21 -> 1e+21
+1e-7 -> 1e-7
+4294967296 -> 4294967296
+-2147483649 -> -2147483649
+0.3 -> 0.3
+Infinity -> Infinity
+-Infinity -> -Infinity
+-1 -> -1
+// NaN from different sources: o[x] = 1, then the keys of o
+0: NaN
+1: NaN
+2: NaN
+3: NaN
+4: NaN
+5: NaN
+6: NaN
+// createEmptyMovieClip(nan): _name, typeof this['0'], this['NaN']
+NaN
+undefined
+movieclip
+// createTextField(nan): typeof this['0'], this['NaN']
+undefined
+object
+// clip._name = nan
+NaN
+// clip.duplicateMovieClip(nan, depth): typeof this['0'], this['NaN']
+undefined
+movieclip
+// duplicateMovieClip(clip, nan, depth) (CloneSprite): typeof this['0'], this['NaN']
+undefined
+movieclip
+// GetProperty, SetProperty and tellTarget with a NaN target
+getProperty(nan, _x): 2
+setProperty(nan, _y, 7): 0 7
+tellTarget(nan): 2
+// ASSetPropFlags(o, nan, 1): keys
+0,x
+// Enumerate: for-in over the variable named nan
+b
+// DefineLocal2 <nan> on the timeline: this.hasOwnProperty('0')
+false
+// broadcastMessage(nan)
+listener 'NaN' called
+// sortOn(nan), sortOn([nan]): id of the first element
+a
+a
+// done
