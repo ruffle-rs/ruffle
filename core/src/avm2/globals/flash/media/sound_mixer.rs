@@ -101,7 +101,11 @@ pub fn compute_spectrum<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     let arg0 = args.get_object(activation, 0, "sound")?;
     let mut bytearray = arg0.as_bytearray_mut().unwrap();
-    let mut hist = activation.context.audio.get_sample_history();
+    let mut hist = activation
+        .context
+        .audio
+        .get_sample_history()
+        .map(|frame| frame.map(|sample| sample.clamp(-1.0, 1.0)));
 
     let fft = args.get_bool(1);
     let stretch = args.get_i32(2);

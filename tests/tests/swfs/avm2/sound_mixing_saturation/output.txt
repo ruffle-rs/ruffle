@@ -1,0 +1,40 @@
+// 0.75
+Left: 0.75
+Right: 0.75
+// 0.75 + 0.75
+Left: 1.00
+Right: 1.00
+// -0.75 - 0.75
+Left: -1.00
+Right: -1.00
+// 0.75 + 0.75 - 0.75
+Left: 0.75
+Right: 0.75
+// -0.75 + 0.75 + 0.75
+Left: 0.75
+Right: 0.75
+// 0.75, volume 2
+Left: 1.00
+Right: 1.00
+// 0.75, volume 2; -0.75
+Left: 0.25
+Right: 0.25
+// 0.75, both channels to left
+Left: 1.00
+Right: 0.75
+// 0.75, both channels to left; -0.75
+Left: 0.25
+Right: 0.00
+// 0.75 and -0.75, both channels to left
+Left: 0.00
+Right: -0.75
+// 0.75 * 2 and -0.75, both channels to left
+Left: 0.75
+Right: -0.75
+// 0.75 + 0.75, mixer volume 0.5
+Left: 0.75
+Right: 0.75
+// 0.75, volume 2, mixer volume 0.5
+Left: 0.75
+Right: 0.75
+// Done

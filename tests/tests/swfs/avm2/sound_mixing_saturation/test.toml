@@ -1,0 +1,9 @@
+num_ticks = 200
+
+[player_options]
+with_audio = true
+
+[[compilers]]
+type = "Swfasm"
+target = "test.swf"
+source = "test.swfasm"
