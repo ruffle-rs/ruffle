@@ -300,6 +300,11 @@ impl InputManager {
         index
     }
 
+    pub fn release_all_keys(&mut self) {
+        self.keys_down_phys_loc.clear();
+        self.keys_down.clear();
+    }
+
     pub fn is_key_down(&self, key: KeyCode) -> bool {
         self.keys_down.contains(&key)
     }
