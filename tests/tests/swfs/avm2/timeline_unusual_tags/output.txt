@@ -1,0 +1,184 @@
+// PlaceObject
+frame: 1, size: 10, 10
+  0: flash.display::MovieClip, name: '(default)', property: false, position: 5, 7, size: 10, 10, frames: 1/1, color: 0.5, 20, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: 
+objects at 12: 
+Warning: Failed to place object at depth 1.
+// PlaceObject on an occupied depth
+frame: 2, size: 10, 10
+  0: flash.display::MovieClip, name: '(default)', property: false, position: 5, 7, size: 10, 10, frames: 1/1, color: 0.5, 20, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// RemoveObject
+frame: 3, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// RemoveObject of another character
+frame: 4, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// RemoveObject of an empty depth
+frame: 5, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// PlaceObject2 of an unknown character
+frame: 6, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// PlaceObject2 that moves to an unknown character
+frame: 7, size: 10, 10
+  0: flash.display::MovieClip, name: 'b', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: b/(default)
+objects at 7: b/(default)
+objects at 12: 
+// PlaceObject2 that moves an empty depth
+frame: 8, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// PlaceObject2 that moves an empty depth to a character
+frame: 9, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// PlaceObject2 that moves to another character
+frame: 10, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// PlaceObject2 that moves to a shape
+frame: 11, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// Depths 0 and 65535
+frame: 12, size: 10, 10
+  0: flash.display::MovieClip, name: 'zero', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  1: flash.display::MovieClip, name: 'max', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: zero/(default), max/(default)
+objects at 7: zero/(default), max/(default)
+objects at 12: 
+// Removed depths 0 and 65535
+frame: 13, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// Names
+frame: 14, size: 10, 10
+  0: flash.display::MovieClip, name: '', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  1: flash.display::MovieClip, name: 'a.b', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  2: flash.display::MovieClip, name: 'same', property: false, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  3: flash.display::MovieClip, name: 'same', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  4: flash.display::MovieClip, name: '1', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: /(default), a.b/(default), same/(default), same/(default), 1/(default)
+objects at 7: /(default), a.b/(default), same/(default), same/(default), 1/(default)
+objects at 12: 
+// Clip depths that do not cover other depths
+frame: 15, size: 15, 10
+  0: flash.display::MovieClip, name: 'below', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  1: flash.display::MovieClip, name: 'equal', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  2: flash.display::MovieClip, name: 'zero', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  3: flash.display::MovieClip, name: 'masked', property: true, position: 5, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: zero/(default)
+objects at 7: zero/(default), masked/(default)
+objects at 12: masked/(default)
+// Clip depth that covers another depth
+frame: 16, size: 15, 10
+  0: flash.display::MovieClip, name: 'above', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+  1: flash.display::MovieClip, name: 'masked', property: true, position: 5, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: masked/(default)
+objects at 12: 
+// Tags that refer to unknown characters
+frame: 17, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// Tags that refer to characters of another type
+frame: 18, size: 0, 0
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// DefineButton2 with color transforms
+frame: 19, size: 10, 10
+  0: flash.display::SimpleButton, name: 'button2', property: true, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+    upState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    overState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    downState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    hitTestState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+  1: flash.display::SimpleButton, name: 'later', property: true, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+    upState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    overState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    downState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    hitTestState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+objects at 2: null/(default), null/(default)
+objects at 7: null/(default), null/(default)
+objects at 12: 
+// DefineButton with color transforms
+frame: 20, size: 10, 10
+  0: flash.display::SimpleButton, name: 'button', property: true, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+    upState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.5, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    overState: flash.display::Sprite, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+      0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.25, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+      1: flash.display::MovieClip, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 5, mask: false, grid: null
+    downState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.25, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    hitTestState: flash.display::MovieClip, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 5, mask: false, grid: null
+      0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+  1: flash.display::SimpleButton, name: 'later', property: true, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+    upState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.5, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    overState: flash.display::Sprite, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: null
+      0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.25, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+      1: flash.display::MovieClip, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 5, mask: false, grid: null
+    downState: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 0.25, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+    hitTestState: flash.display::MovieClip, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 5, mask: false, grid: null
+      0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+objects at 2: null/(default), null/(default)
+objects at 7: null/(default), null/(default)
+objects at 12: 
+// Redefined characters
+frame: 21, size: 10, 10
+  0: flash.display::MovieClip, name: 'redefined', property: true, position: 0, 0, size: 10, 10, frames: 1/1, color: 1, 0, mask: false, grid: null
+    0: flash.display::Shape, name: '(default)', property: false, position: 0, 0, size: 10, 10, frames: -, color: 1, 0, mask: false, grid: (x=1, y=1, w=1, h=1)
+objects at 2: redefined/(default)
+objects at 7: redefined/(default)
+objects at 12: 
+// Sprite without frames
+frame: 22, size: 0, 0
+  0: flash.display::MovieClip, name: 'empty', property: true, position: 0, 0, size: 0, 0, frames: 0/0, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// Sprite with fewer frames than declared
+frame: 23, size: 0, 0
+  0: flash.display::MovieClip, name: 'fewer', property: true, position: 0, 0, size: 0, 0, frames: 1/5, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: 
+objects at 12: 
+// Sprite with more frames than declared
+frame: 24, size: 0, 0
+  0: flash.display::MovieClip, name: 'more', property: true, position: 0, 0, size: 0, 0, frames: 1/1, color: 1, 0, mask: false, grid: null
+objects at 2: 
+objects at 7: 
+objects at 12: 

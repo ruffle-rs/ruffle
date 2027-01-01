@@ -1,0 +1,11 @@
+num_ticks = 1
+known_failure = true
+# TextField.mouseWheelEnabled is false by default on Linux
+player_options.platform = "windows"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43

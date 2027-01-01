@@ -1,0 +1,230 @@
+// loadCompressedDataFromByteArray
+10 zeros, length 0
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10 zeros, length 1
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=1 bytesTotal=1]
+  no error
+  position 1, loaded 1/1, url null, length 0
+10 zeros, length 10
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=10 bytesTotal=10]
+  no error
+  position 10, loaded 10/10, url null, length 0
+10 zeros, length 11
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10 zeros, length -1
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10 zeros, length 4294967295
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+null
+  [class TypeError]
+  TypeError: Error #2007: Parameter byteArray must be non-null.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+null, length 1
+  [class TypeError]
+  TypeError: Error #2007: Parameter byteArray must be non-null.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+empty
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+position at the end
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadCompressedDataFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 834, loaded 0/0, url null, length 0
+text
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=61 bytesTotal=61]
+  no error
+  position 61, loaded 61/61, url null, length 0
+header only
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=4 bytesTotal=4]
+  no error
+  position 4, loaded 4/4, url null, length 26.122448979591837
+ID3 header only
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=10 bytesTotal=10]
+  no error
+  position 10, loaded 10/10, url null, length 0
+2 frames, twice
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=834 bytesTotal=834]
+  after the first call: 834
+  [ProgressEvent type="progress" bubbles=false cancelable=false eventPhase=2 bytesLoaded=834 bytesTotal=834]
+  no error
+  position 834, loaded 834/834, url null, length 104.48979591836735
+// loadPCMFromByteArray
+0, float, true, 44100
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, float, true, 44100
+  no error
+  position 80, loaded 40/40, url null, length 0.22675736961451246
+11, float, true, 44100
+  [class EOFError]
+  Error: Error #2030: End of file was encountered.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 80, loaded 44/44, url null, length 0.2494331065759637
+-1, float, true, 44100
+  no error
+  position 0, loaded 0/0, url null, length 0
+4294967295, float, true, 44100
+  no error
+  position 0, loaded 0/0, url null, length 0
+10, float, true, 44100
+  no error
+  position 80, loaded 40/40, url null, length 0.22675736961451246
+10, short, true, 44100
+  no error
+  position 40, loaded 40/40, url null, length 0.22675736961451246
+10, Float, true, 44100
+  [class ArgumentError]
+  ArgumentError: Error #2005: Parameter  is of the incorrect type. Should be type .
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, int, true, 44100
+  [class ArgumentError]
+  ArgumentError: Error #2005: Parameter  is of the incorrect type. Should be type .
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, , true, 44100
+  [class ArgumentError]
+  ArgumentError: Error #2005: Parameter  is of the incorrect type. Should be type .
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, null, true, 44100
+  [class TypeError]
+  TypeError: Error #2007: Parameter format must be non-null.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, float, true, 44100
+  no error
+  position 80, loaded 40/40, url null, length 0.22675736961451246
+10, float, false, 44100
+  no error
+  position 40, loaded 20/20, url null, length 0.22675736961451246
+10, float, true, 44100
+  no error
+  position 80, loaded 40/40, url null, length 0.22675736961451246
+10, float, true, 22050
+  no error
+  position 80, loaded 40/40, url null, length 0.4535147392290249
+10, float, true, 11025
+  no error
+  position 80, loaded 40/40, url null, length 0.9070294784580498
+10, float, true, 5512.5
+  no error
+  position 80, loaded 40/40, url null, length 1.8140589569160996
+10, float, true, 5512
+  no error
+  position 80, loaded 40/40, url null, length 1.8140589569160996
+10, float, true, 8000
+  no error
+  position 80, loaded 40/40, url null, length 1.2471655328798186
+10, float, true, 48000
+  no error
+  position 72, loaded 40/40, url null, length 0.20408163265306123
+10, float, true, 0
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, float, true, -1
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+10, float, true, Infinity
+  [class ArgumentError]
+  ArgumentError: Error #2084: The AMF encoding of the arguments cannot exceed 40K.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+null
+  [class TypeError]
+  TypeError: Error #2007: Parameter byteArray must be non-null.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+null, invalid format
+  [class TypeError]
+  TypeError: Error #2007: Parameter byteArray must be non-null.
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0
+invalid format and rate, too many samples
+  [class ArgumentError]
+  ArgumentError: Error #2005: Parameter  is of the incorrect type. Should be type .
+	at flash.media::Sound/loadPCMFromByteArray()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+  position 0, loaded 0/0, url null, length 0

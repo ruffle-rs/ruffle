@@ -1,0 +1,1060 @@
+// negatei
+0: 0
+1: -1
+-1: 1
+2.5: -2
+-2.5: 2
+NaN: 0
+Infinity: 0
+2147483647: -2147483647
+-2147483648: -2147483648
+4294967295: 1
+4294967296.5: 0
+true: -1
+false: 0
+'': 0
+'3': -3
+'0x10': -16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: -4
+[object Object]: -7
+// incrementi
+0: 1
+1: 2
+-1: 0
+2.5: 3
+-2.5: -1
+NaN: 1
+Infinity: 1
+2147483647: -2147483648
+-2147483648: -2147483647
+4294967295: 0
+4294967296.5: 1
+true: 2
+false: 1
+'': 1
+'3': 4
+'0x10': 17
+'abc': 1
+null: 1
+undefined: 1
+[object Object]: 1
+[4]: 5
+[object Object]: 8
+// decrementi
+0: -1
+1: 0
+-1: -2
+2.5: 1
+-2.5: -3
+NaN: -1
+Infinity: -1
+2147483647: 2147483646
+-2147483648: 2147483647
+4294967295: -2
+4294967296.5: -1
+true: 0
+false: -1
+'': -1
+'3': 2
+'0x10': 15
+'abc': -1
+null: -1
+undefined: -1
+[object Object]: -1
+[4]: 3
+[object Object]: 6
+// increment
+0: 1
+1: 2
+-1: 0
+2.5: 3.5
+-2.5: -1.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483648
+-2147483648: -2147483647
+4294967295: 4294967296
+4294967296.5: 4294967297.5
+true: 2
+false: 1
+'': 1
+'3': 4
+'0x10': 17
+'abc': NaN
+null: 1
+undefined: NaN
+[object Object]: NaN
+[4]: 5
+[object Object]: 8
+// decrement
+0: -1
+1: 0
+-1: -2
+2.5: 1.5
+-2.5: -3.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483646
+-2147483648: -2147483649
+4294967295: 4294967294
+4294967296.5: 4294967295.5
+true: 0
+false: -1
+'': -1
+'3': 2
+'0x10': 15
+'abc': NaN
+null: -1
+undefined: NaN
+[object Object]: NaN
+[4]: 3
+[object Object]: 6
+// bitnot
+0: -1
+1: -2
+-1: 0
+2.5: -3
+-2.5: 1
+NaN: -1
+Infinity: -1
+2147483647: -2147483648
+-2147483648: 2147483647
+4294967295: 0
+4294967296.5: -1
+true: -2
+false: -1
+'': -1
+'3': -4
+'0x10': -17
+'abc': -1
+null: -1
+undefined: -1
+[object Object]: -1
+[4]: -5
+[object Object]: -8
+// negate
+0: 0
+1: -1
+-1: 1
+2.5: -2.5
+-2.5: 2.5
+NaN: NaN
+Infinity: -Infinity
+2147483647: -2147483647
+-2147483648: 2147483648
+4294967295: -4294967295
+4294967296.5: -4294967296.5
+true: -1
+false: 0
+'': 0
+'3': -3
+'0x10': -16
+'abc': NaN
+null: 0
+undefined: NaN
+[object Object]: NaN
+[4]: -4
+[object Object]: -7
+// not
+0: true
+1: false
+-1: false
+2.5: false
+-2.5: false
+NaN: true
+Infinity: false
+2147483647: false
+-2147483648: false
+4294967295: false
+4294967296.5: false
+true: false
+false: true
+'': true
+'3': false
+'0x10': false
+'abc': false
+null: true
+undefined: true
+[object Object]: false
+[4]: false
+[object Object]: false
+// typeof
+0: 'number'
+1: 'number'
+-1: 'number'
+2.5: 'number'
+-2.5: 'number'
+NaN: 'number'
+Infinity: 'number'
+2147483647: 'number'
+-2147483648: 'number'
+4294967295: 'number'
+4294967296.5: 'number'
+true: 'boolean'
+false: 'boolean'
+'': 'string'
+'3': 'string'
+'0x10': 'string'
+'abc': 'string'
+null: 'object'
+undefined: 'undefined'
+[object Object]: 'object'
+[4]: 'object'
+[object Object]: 'object'
+// checkfilter
+0: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+1: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+-1: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+2.5: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+-2.5: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+NaN: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+Infinity: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+2147483647: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+-2147483648: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+4294967295: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+4294967296.5: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Number.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+true: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Boolean.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+false: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Boolean.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+'': thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type String.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+'3': thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type String.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+'0x10': thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type String.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+'abc': thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type String.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+undefined: thrown [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+[object Object]: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Object.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+[4]: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Array.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+[object Object]: thrown [class TypeError]
+  TypeError: Error #1123: Filter operator not supported on type Object.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// escxattr
+0: '0'
+1: '1'
+-1: '-1'
+2.5: '2.5'
+-2.5: '-2.5'
+NaN: 'NaN'
+Infinity: 'Infinity'
+2147483647: '2147483647'
+-2147483648: '-2147483648'
+4294967295: '4294967295'
+4294967296.5: '4294967296.5'
+true: 'true'
+false: 'false'
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: 'null'
+undefined: 'undefined'
+[object Object]: '[object Object]'
+[4]: '4'
+[object Object]: '[object Object]'
+// escxelem
+0: '0'
+1: '1'
+-1: '-1'
+2.5: '2.5'
+-2.5: '-2.5'
+NaN: 'NaN'
+Infinity: 'Infinity'
+2147483647: '2147483647'
+-2147483648: '-2147483648'
+4294967295: '4294967295'
+4294967296.5: '4294967296.5'
+true: 'true'
+false: 'false'
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: 'null'
+undefined: 'undefined'
+[object Object]: '[object Object]'
+[4]: '4'
+[object Object]: '[object Object]'
+// sxi1
+0: 0
+1: -1
+-1: -1
+2.5: 0
+-2.5: 0
+NaN: 0
+Infinity: 0
+2147483647: -1
+-2147483648: 0
+4294967295: -1
+4294967296.5: 0
+true: -1
+false: 0
+'': 0
+'3': -1
+'0x10': 0
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 0
+[object Object]: -1
+// sxi8
+0: 0
+1: 1
+-1: -1
+2.5: 2
+-2.5: -2
+NaN: 0
+Infinity: 0
+2147483647: -1
+-2147483648: 0
+4294967295: -1
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// sxi16
+0: 0
+1: 1
+-1: -1
+2.5: 2
+-2.5: -2
+NaN: 0
+Infinity: 0
+2147483647: -1
+-2147483648: 0
+4294967295: -1
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// converto
+0: 0
+1: 1
+-1: -1
+2.5: 2.5
+-2.5: -2.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: 4294967295
+4294967296.5: 4294967296.5
+true: true
+false: false
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: thrown [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+undefined: thrown [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+[object Object]: [object Object]
+[4]: [4]
+[object Object]: [object Object]
+// coerceo
+0: 0
+1: 1
+-1: -1
+2.5: 2.5
+-2.5: -2.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: 4294967295
+4294967296.5: 4294967296.5
+true: true
+false: false
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: null
+undefined: null
+[object Object]: [object Object]
+[4]: [4]
+[object Object]: [object Object]
+// coerceb
+0: false
+1: true
+-1: true
+2.5: true
+-2.5: true
+NaN: false
+Infinity: true
+2147483647: true
+-2147483648: true
+4294967295: true
+4294967296.5: true
+true: true
+false: false
+'': false
+'3': true
+'0x10': true
+'abc': true
+null: false
+undefined: false
+[object Object]: true
+[4]: true
+[object Object]: true
+// coercei
+0: 0
+1: 1
+-1: -1
+2.5: 2
+-2.5: -2
+NaN: 0
+Infinity: 0
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: -1
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// coerceu
+0: 0
+1: 1
+-1: 4294967295
+2.5: 2
+-2.5: 4294967294
+NaN: 0
+Infinity: 0
+2147483647: 2147483647
+-2147483648: 2147483648
+4294967295: 4294967295
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// coerced
+0: 0
+1: 1
+-1: -1
+2.5: 2.5
+-2.5: -2.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: 4294967295
+4294967296.5: 4294967296.5
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': NaN
+null: 0
+undefined: NaN
+[object Object]: NaN
+[4]: 4
+[object Object]: 7
+// coerces
+0: '0'
+1: '1'
+-1: '-1'
+2.5: '2.5'
+-2.5: '-2.5'
+NaN: 'NaN'
+Infinity: 'Infinity'
+2147483647: '2147483647'
+-2147483648: '-2147483648'
+4294967295: '4294967295'
+4294967296.5: '4294967296.5'
+true: 'true'
+false: 'false'
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: null
+undefined: null
+[object Object]: '[object Object]'
+[4]: '4'
+[object Object]: '[object Object]'
+// convertb
+0: false
+1: true
+-1: true
+2.5: true
+-2.5: true
+NaN: false
+Infinity: true
+2147483647: true
+-2147483648: true
+4294967295: true
+4294967296.5: true
+true: true
+false: false
+'': false
+'3': true
+'0x10': true
+'abc': true
+null: false
+undefined: false
+[object Object]: true
+[4]: true
+[object Object]: true
+// converti
+0: 0
+1: 1
+-1: -1
+2.5: 2
+-2.5: -2
+NaN: 0
+Infinity: 0
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: -1
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// convertu
+0: 0
+1: 1
+-1: 4294967295
+2.5: 2
+-2.5: 4294967294
+NaN: 0
+Infinity: 0
+2147483647: 2147483647
+-2147483648: 2147483648
+4294967295: 4294967295
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// convertd
+0: 0
+1: 1
+-1: -1
+2.5: 2.5
+-2.5: -2.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: 4294967295
+4294967296.5: 4294967296.5
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': NaN
+null: 0
+undefined: NaN
+[object Object]: NaN
+[4]: 4
+[object Object]: 7
+// converts
+0: '0'
+1: '1'
+-1: '-1'
+2.5: '2.5'
+-2.5: '-2.5'
+NaN: 'NaN'
+Infinity: 'Infinity'
+2147483647: '2147483647'
+-2147483648: '-2147483648'
+4294967295: '4294967295'
+4294967296.5: '4294967296.5'
+true: 'true'
+false: 'false'
+'': ''
+'3': '3'
+'0x10': '0x10'
+'abc': 'abc'
+null: 'null'
+undefined: 'undefined'
+[object Object]: '[object Object]'
+[4]: '4'
+[object Object]: '[object Object]'
+// declocal
+0: -1
+1: 0
+-1: -2
+2.5: 1.5
+-2.5: -3.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483646
+-2147483648: -2147483649
+4294967295: 4294967294
+4294967296.5: 4294967295.5
+true: 0
+false: -1
+'': -1
+'3': 2
+'0x10': 15
+'abc': NaN
+null: -1
+undefined: NaN
+[object Object]: NaN
+[4]: 3
+[object Object]: 6
+// inclocal
+0: 1
+1: 2
+-1: 0
+2.5: 3.5
+-2.5: -1.5
+NaN: NaN
+Infinity: Infinity
+2147483647: 2147483648
+-2147483648: -2147483647
+4294967295: 4294967296
+4294967296.5: 4294967297.5
+true: 2
+false: 1
+'': 1
+'3': 4
+'0x10': 17
+'abc': NaN
+null: 1
+undefined: NaN
+[object Object]: NaN
+[4]: 5
+[object Object]: 8
+// declocali
+0: -1
+1: 0
+-1: -2
+2.5: 1
+-2.5: -3
+NaN: -1
+Infinity: -1
+2147483647: 2147483646
+-2147483648: 2147483647
+4294967295: -2
+4294967296.5: -1
+true: 0
+false: -1
+'': -1
+'3': 2
+'0x10': 15
+'abc': -1
+null: -1
+undefined: -1
+[object Object]: -1
+[4]: 3
+[object Object]: 6
+// inclocali
+0: 1
+1: 2
+-1: 0
+2.5: 3
+-2.5: -1
+NaN: 1
+Infinity: 1
+2147483647: -2147483648
+-2147483648: -2147483647
+4294967295: 0
+4294967296.5: 1
+true: 2
+false: 1
+'': 1
+'3': 4
+'0x10': 17
+'abc': 1
+null: 1
+undefined: 1
+[object Object]: 1
+[4]: 5
+[object Object]: 8
+// addi
+1, 2: 3
+2147483647, 1: -2147483648
+-2147483648, 1: -2147483647
+-2147483648, -1: 2147483647
+2147483647, 2147483647: -2
+2.5, 2.5: 4
+'2', '3': 5
+'a', 1: 1
+NaN, 1: 1
+null, 1: 1
+undefined, 1: 1
+true, true: 2
+4294967295, 1: 0
+[object Object], 1: 1
+[2], [3]: 5
+// subtracti
+1, 2: -1
+2147483647, 1: 2147483646
+-2147483648, 1: 2147483647
+-2147483648, -1: -2147483647
+2147483647, 2147483647: 0
+2.5, 2.5: 0
+'2', '3': -1
+'a', 1: -1
+NaN, 1: -1
+null, 1: -1
+undefined, 1: -1
+true, true: 0
+4294967295, 1: -2
+[object Object], 1: -1
+[2], [3]: -1
+// multiplyi
+1, 2: 2
+2147483647, 1: 2147483647
+-2147483648, 1: -2147483648
+-2147483648, -1: -2147483648
+2147483647, 2147483647: 1
+2.5, 2.5: 4
+'2', '3': 6
+'a', 1: 0
+NaN, 1: 0
+null, 1: 0
+undefined, 1: 0
+true, true: 1
+4294967295, 1: -1
+[object Object], 1: 0
+[2], [3]: 6
+// hasnext
+[1,2,3], 0: 1
+[1,2,3], 1: 2
+[1,2,3], 3: 0
+[1,2,3], -1: 0
+[1,2,3], 1.5: 2
+[1,2,3], '1': 2
+[], 0: 0
+'abc', 0: 0
+5, 0: 0
+null, 0: 0
+undefined, 0: 0
+// nextname
+[1,2,3], 0: null
+[1,2,3], 1: 0
+[1,2,3], 3: 2
+[1,2,3], -1: null
+[1,2,3], 1.5: 0
+[1,2,3], '1': 0
+[], 0: null
+'abc', 0: null
+5, 0: null
+null, 0: null
+undefined, 0: null
+// nextvalue
+[1,2,3], 0: undefined
+[1,2,3], 1: 1
+[1,2,3], 3: 3
+[1,2,3], -1: undefined
+[1,2,3], 1.5: 1
+[1,2,3], '1': 1
+[], 0: undefined
+'abc', 0: undefined
+5, 0: undefined
+null, 0: undefined
+undefined, 0: undefined
+// bkpt
+: 1
+// bkptline
+: 1
+// timestamp
+: 1
+// debug
+: 1
+// pushbyte 200
+: -56
+// pushshort 65535
+: -1
+// pushshort 32768
+: -32768
+// pushshort 65536
+: 0
+// pushint -5
+: -5
+// getglobalslot
+: 0
+// setglobalslot
+0: 0
+1: 1
+-1: -1
+2.5: 2
+-2.5: -2
+NaN: 0
+Infinity: 0
+2147483647: 2147483647
+-2147483648: -2147483648
+4294967295: -1
+4294967296.5: 0
+true: 1
+false: 0
+'': 0
+'3': 3
+'0x10': 16
+'abc': 0
+null: 0
+undefined: 0
+[object Object]: 0
+[4]: 4
+[object Object]: 7
+// getglobalscope
+: true
+// getslot on a property
+: 0
+// applytype without arguments
+[class Object]: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+5: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// applytype with one argument
+[class Object]: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+5: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// applytype with two arguments
+[class Object]: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+5: thrown [class TypeError]
+  TypeError: Error #1127: Type application attempted on a non-parameterized type.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// newobject with a duplicate
+: 1
+// newarray
+1: [1,2]
+null: [,2]
+undefined: [,2]
+// lookupswitch
+0: 2
+1: 3
+2: 1
+-1: 1
+// swap
+5, 2: -3
+// kill
+5: undefined
+// throw
+5: thrown 5
+null: thrown null
+undefined: thrown undefined
+'thrown': thrown 'thrown'
+// pushwith
+[object Object]: 1
+[object Object]: thrown [class ReferenceError]
+  ReferenceError: Error #1065: Variable a is not defined.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+undefined: thrown [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+5: thrown [class ReferenceError]
+  ReferenceError: Error #1065: Variable a is not defined.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// pushscope
+[object Object]: 1
+[object Object]: thrown [class ReferenceError]
+  ReferenceError: Error #1065: Variable a is not defined.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+null: thrown [class TypeError]
+  TypeError: Error #1009: Cannot access a property or method of a null object reference.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+undefined: thrown [class TypeError]
+  TypeError: Error #1010: A term is undefined and has no properties.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+5: thrown [class ReferenceError]
+  ReferenceError: Error #1065: Variable a is not defined.
+	at global/run()
+	at Function/http://adobe.com/AS3/2006/builtin::apply()
+	at Test/onEnterFrame()
+// dxns
+: 
+// dxnslate
+'a': undefined
+null: undefined
+undefined: undefined
+5: undefined
+done

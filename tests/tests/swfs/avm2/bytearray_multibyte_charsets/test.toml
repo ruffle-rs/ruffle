@@ -1,0 +1,18 @@
+num_ticks = 1
+known_failure = true
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
+
+[subtests.windows]
+output_path = "output.windows.txt"
+player_options.platform = "windows"
+
+# Output from Linux Flash Player running with a UTF-8 locale.
+[subtests.linux]
+output_path = "output.linux.txt"
+player_options.platform = "linux"

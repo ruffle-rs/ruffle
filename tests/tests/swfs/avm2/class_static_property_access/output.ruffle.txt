@@ -1,0 +1,883 @@
+// [class Statics]
+variable in: true, own: true, enumerable: false
+get variable: number 1
+set variable: string 1
+get again variable: number 1
+call variable: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct variable: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete variable: boolean false
+increment variable: number 1
+constant in: true, own: true, enumerable: false
+get constant: number 2
+set constant: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again constant: number 2
+call constant: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constant: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constant: boolean false
+increment constant: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property constant on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+method in: true, own: true, enumerable: false
+get method: function function Function() {}
+set method: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again method: function function Function() {}
+call method: string method 1
+construct method: [class TypeError]
+  TypeError: Error #1064: Cannot call method Statics$/method() as constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete method: boolean false
+increment method: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method method on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+getter in: true, own: true, enumerable: false
+get getter: number 5
+set getter: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again getter: number 5
+call getter: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct getter: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete getter: boolean false
+increment getter: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property getter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+setter in: true, own: true, enumerable: false
+get setter: [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+setter 1
+set setter: string 1
+get again setter: [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+call setter: [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct setter: [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete setter: boolean false
+increment setter: [class ReferenceError]
+  ReferenceError: Error #1077: Illegal read of write-only property setter on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+accessor in: true, own: true, enumerable: false
+get accessor: number 4
+accessor 1
+set accessor: string 1
+get again accessor: string 1
+call accessor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct accessor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete accessor: boolean false
+accessor 2
+increment accessor: number 1
+hidden in: false, own: false, enumerable: false
+get hidden: undefined undefined
+set hidden: string 1
+get again hidden: string 1
+call hidden: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct hidden: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hidden: boolean true
+increment hidden: number NaN
+missing in: false, own: false, enumerable: false
+get missing: undefined undefined
+set missing: string 1
+get again missing: string 1
+call missing: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct missing: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete missing: boolean true
+increment missing: number NaN
+prototype in: true, own: true, enumerable: false
+get prototype: object [object Object]
+set prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again prototype: object [object Object]
+call prototype: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct prototype: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete prototype: boolean false
+increment prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+length in: false, own: false, enumerable: false
+get length: undefined undefined
+set length: string 1
+get again length: string 1
+call length: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct length: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete length: boolean true
+increment length: number NaN
+toString in: true, own: false, enumerable: false
+get toString: function function Function() {}
+set toString: string 1
+get again toString: string 1
+call toString: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct toString: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete toString: boolean true
+increment toString: number NaN
+hasOwnProperty in: true, own: false, enumerable: false
+get hasOwnProperty: function function Function() {}
+set hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again hasOwnProperty: function function Function() {}
+call hasOwnProperty: boolean false
+construct hasOwnProperty: [class TypeError]
+  TypeError: Error #1064: Cannot call method Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty() as constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hasOwnProperty: boolean false
+increment hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+constructor in: true, own: false, enumerable: false
+get constructor: object [class Class]
+set constructor: string 1
+get again constructor: string 1
+call constructor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constructor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constructor: boolean true
+increment constructor: number NaN
+call in: false, own: false, enumerable: false
+get call: undefined undefined
+set call: string 1
+get again call: string 1
+call call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct call: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete call: boolean true
+increment call: number NaN
+instanceMethod in: false, own: false, enumerable: false
+get instanceMethod: undefined undefined
+set instanceMethod: string 1
+get again instanceMethod: string 1
+call instanceMethod: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct instanceMethod: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete instanceMethod: boolean true
+increment instanceMethod: number NaN
+NESTED in: true, own: true, enumerable: false
+get NESTED: object null
+set NESTED: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property NESTED on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again NESTED: object null
+call NESTED: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct NESTED: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete NESTED: boolean false
+increment NESTED: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property NESTED on Test.as$1.Statics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+keys: call,constructor,hidden,instanceMethod,length,missing,toString
+// [class SubStatics]
+variable in: false, own: false, enumerable: false
+get variable: undefined undefined
+set variable: string 1
+get again variable: string 1
+call variable: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct variable: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete variable: boolean true
+increment variable: number NaN
+constant in: false, own: false, enumerable: false
+get constant: undefined undefined
+set constant: string 1
+get again constant: string 1
+call constant: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constant: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constant: boolean true
+increment constant: number NaN
+method in: false, own: false, enumerable: false
+get method: undefined undefined
+set method: string 1
+get again method: string 1
+call method: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct method: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete method: boolean true
+increment method: number NaN
+getter in: false, own: false, enumerable: false
+get getter: undefined undefined
+set getter: string 1
+get again getter: string 1
+call getter: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct getter: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete getter: boolean true
+increment getter: number NaN
+setter in: false, own: false, enumerable: false
+get setter: undefined undefined
+set setter: string 1
+get again setter: string 1
+call setter: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct setter: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete setter: boolean true
+increment setter: number NaN
+accessor in: false, own: false, enumerable: false
+get accessor: undefined undefined
+set accessor: string 1
+get again accessor: string 1
+call accessor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct accessor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete accessor: boolean true
+increment accessor: number NaN
+hidden in: false, own: false, enumerable: false
+get hidden: undefined undefined
+set hidden: string 1
+get again hidden: string 1
+call hidden: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct hidden: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hidden: boolean true
+increment hidden: number NaN
+missing in: false, own: false, enumerable: false
+get missing: undefined undefined
+set missing: string 1
+get again missing: string 1
+call missing: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct missing: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete missing: boolean true
+increment missing: number NaN
+prototype in: true, own: true, enumerable: false
+get prototype: object [object Object]
+set prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.SubStatics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again prototype: object [object Object]
+call prototype: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct prototype: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete prototype: boolean false
+increment prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.SubStatics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+length in: true, own: true, enumerable: false
+get length: number 10
+set length: string 1
+get again length: number 1
+call length: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct length: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete length: boolean false
+increment length: number 1
+toString in: true, own: false, enumerable: false
+get toString: function function Function() {}
+set toString: string 1
+get again toString: string 1
+call toString: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct toString: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete toString: boolean true
+increment toString: number NaN
+hasOwnProperty in: true, own: false, enumerable: false
+get hasOwnProperty: function function Function() {}
+set hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.SubStatics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again hasOwnProperty: function function Function() {}
+call hasOwnProperty: boolean false
+construct hasOwnProperty: [class TypeError]
+  TypeError: Error #1064: Cannot call method Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty() as constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hasOwnProperty: boolean false
+increment hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.SubStatics$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+constructor in: true, own: false, enumerable: false
+get constructor: object [class Class]
+set constructor: string 1
+get again constructor: string 1
+call constructor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constructor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constructor: boolean true
+increment constructor: number NaN
+call in: false, own: false, enumerable: false
+get call: undefined undefined
+set call: string 1
+get again call: string 1
+call call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct call: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete call: boolean true
+increment call: number NaN
+instanceMethod in: false, own: false, enumerable: false
+get instanceMethod: undefined undefined
+set instanceMethod: string 1
+get again instanceMethod: string 1
+call instanceMethod: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct instanceMethod: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete instanceMethod: boolean true
+increment instanceMethod: number NaN
+NESTED in: false, own: false, enumerable: false
+get NESTED: undefined undefined
+set NESTED: string 1
+get again NESTED: string 1
+call NESTED: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct NESTED: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete NESTED: boolean true
+increment NESTED: number NaN
+keys: NESTED,accessor,call,constant,constructor,getter,hidden,instanceMethod,method,missing,setter,toString,variable
+// [class Instance]
+variable in: false, own: false, enumerable: false
+get variable: undefined undefined
+set variable: string 1
+get again variable: string 1
+call variable: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct variable: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete variable: boolean true
+increment variable: number NaN
+constant in: false, own: false, enumerable: false
+get constant: undefined undefined
+set constant: string 1
+get again constant: string 1
+call constant: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constant: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constant: boolean true
+increment constant: number NaN
+method in: false, own: false, enumerable: false
+get method: undefined undefined
+set method: string 1
+get again method: string 1
+call method: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct method: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete method: boolean true
+increment method: number NaN
+getter in: false, own: false, enumerable: false
+get getter: undefined undefined
+set getter: string 1
+get again getter: string 1
+call getter: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct getter: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete getter: boolean true
+increment getter: number NaN
+setter in: false, own: false, enumerable: false
+get setter: undefined undefined
+set setter: string 1
+get again setter: string 1
+call setter: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct setter: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete setter: boolean true
+increment setter: number NaN
+accessor in: false, own: false, enumerable: false
+get accessor: undefined undefined
+set accessor: string 1
+get again accessor: string 1
+call accessor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct accessor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete accessor: boolean true
+increment accessor: number NaN
+hidden in: false, own: false, enumerable: false
+get hidden: undefined undefined
+set hidden: string 1
+get again hidden: string 1
+call hidden: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct hidden: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hidden: boolean true
+increment hidden: number NaN
+missing in: false, own: false, enumerable: false
+get missing: undefined undefined
+set missing: string 1
+get again missing: string 1
+call missing: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct missing: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete missing: boolean true
+increment missing: number NaN
+prototype in: true, own: true, enumerable: false
+get prototype: object [object Object]
+set prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.Instance$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again prototype: object [object Object]
+call prototype: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct prototype: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete prototype: boolean false
+increment prototype: [class ReferenceError]
+  ReferenceError: Error #1074: Illegal write to read-only property prototype on Test.as$1.Instance$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+length in: false, own: false, enumerable: false
+get length: undefined undefined
+set length: string 1
+get again length: string 1
+call length: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct length: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete length: boolean true
+increment length: number NaN
+toString in: true, own: false, enumerable: false
+get toString: function function Function() {}
+set toString: string 1
+get again toString: string 1
+call toString: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct toString: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete toString: boolean true
+increment toString: number NaN
+hasOwnProperty in: true, own: false, enumerable: false
+get hasOwnProperty: function function Function() {}
+set hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.Instance$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+get again hasOwnProperty: function function Function() {}
+call hasOwnProperty: boolean false
+construct hasOwnProperty: [class TypeError]
+  TypeError: Error #1064: Cannot call method Object/http://adobe.com/AS3/2006/builtin::hasOwnProperty() as constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete hasOwnProperty: boolean false
+increment hasOwnProperty: [class ReferenceError]
+  ReferenceError: Error #1037: Cannot assign to a method hasOwnProperty on Test.as$1.Instance$.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+constructor in: true, own: false, enumerable: false
+get constructor: object [class Class]
+set constructor: string 1
+get again constructor: string 1
+call constructor: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct constructor: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete constructor: boolean true
+increment constructor: number NaN
+call in: false, own: false, enumerable: false
+get call: undefined undefined
+set call: string 1
+get again call: string 1
+call call: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct call: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete call: boolean true
+increment call: number NaN
+instanceMethod in: false, own: false, enumerable: false
+get instanceMethod: undefined undefined
+set instanceMethod: string 1
+get again instanceMethod: string 1
+call instanceMethod: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct instanceMethod: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete instanceMethod: boolean true
+increment instanceMethod: number NaN
+NESTED in: false, own: false, enumerable: false
+get NESTED: undefined undefined
+set NESTED: string 1
+get again NESTED: string 1
+call NESTED: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+construct NESTED: [class TypeError]
+  TypeError: Error #1007: Instantiation attempted on a non-constructor.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+delete NESTED: boolean true
+increment NESTED: number NaN
+keys: NESTED,accessor,call,constant,constructor,getter,hidden,instanceMethod,length,method,missing,setter,toString,variable
+// expando properties
+prototype property: number 5
+get from class: undefined undefined
+get from instance: number 5
+prototype of Class: number 6
+get from class: number 6
+get from other class: number 6
+get from instance: undefined undefined
+get from Object: number 6
+prototype of Object: number 7
+get from class: number 7
+set on class: number 8
+call on class: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+// constructor
+constructor: number NaN
+constructor of Class: object [class Class]
+constructor of instance: [class TypeError]
+  TypeError: Error #1006: value is not a function.
+	at Test/run()
+	at Test()
+Class is Class: boolean true
+Statics is Class: boolean true
+Statics is Function: boolean false
+Statics instanceof Class: boolean true
+Statics instanceof Object: boolean true
+isPrototypeOf: boolean true

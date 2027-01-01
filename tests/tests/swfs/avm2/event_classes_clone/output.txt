@@ -1,0 +1,184 @@
+// flash.events::AccelerometerEvent
+event: flash.events::AccelerometerEvent [AccelerometerEvent type="type" bubbles=true cancelable=true timestamp=1.5 accelerationX=2.5 accelerationY=3.5 accelerationZ=4.5]
+clone: flash.events::AccelerometerEvent [AccelerometerEvent type="type" bubbles=true cancelable=true timestamp=1.5 accelerationX=2.5 accelerationY=3.5 accelerationZ=4.5]
+// flash.events::ActivityEvent
+event: flash.events::ActivityEvent [ActivityEvent type="type" bubbles=true cancelable=true eventPhase=2 activating=true]
+clone: flash.events::ActivityEvent [ActivityEvent type="type" bubbles=true cancelable=true eventPhase=2 activating=true]
+// flash.events::AsyncErrorEvent
+event: flash.events::AsyncErrorEvent [AsyncErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text" error=Error: message]
+clone: flash.events::AsyncErrorEvent [AsyncErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text" error=Error: message]
+  error: same object: true
+// flash.events::AudioOutputChangeEvent
+event: flash.events::AudioOutputChangeEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  reason: missing in the clone
+// flash.events::ContextMenuEvent
+event: flash.events::ContextMenuEvent [ContextMenuEvent type="type" bubbles=true cancelable=true eventPhase=2 mouseTarget=[object Sprite] contextMenuOwner=[object Sprite]]
+clone: flash.events::ContextMenuEvent [ContextMenuEvent type="type" bubbles=true cancelable=true eventPhase=2 mouseTarget=[object Sprite] contextMenuOwner=[object Sprite]]
+  contextMenuOwner: same object: true
+  mouseTarget: same object: true
+// flash.events::DataEvent
+event: flash.events::DataEvent [DataEvent type="type" bubbles=true cancelable=true eventPhase=2 data="data"]
+clone: flash.events::DataEvent [DataEvent type="type" bubbles=true cancelable=true eventPhase=2 data="data"]
+// flash.events::ErrorEvent
+event: flash.events::ErrorEvent [ErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+clone: flash.events::ErrorEvent [ErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+// flash.events::Event
+event: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+// flash.events::FocusEvent
+event: flash.events::FocusEvent [FocusEvent type="type" bubbles=true cancelable=true eventPhase=2 relatedObject=[object Sprite] shiftKey=true keyCode=56]
+clone: flash.events::FocusEvent [FocusEvent type="type" bubbles=true cancelable=true eventPhase=2 relatedObject=[object Sprite] shiftKey=true keyCode=56]
+  relatedObject: same object: true
+// flash.events::FullScreenEvent
+event: flash.events::FullScreenEvent [FullScreenEvent type="type" bubbles=true cancelable=true eventPhase=2 fullScreen=true interactive=true]
+clone: flash.events::FullScreenEvent [FullScreenEvent type="type" bubbles=true cancelable=true eventPhase=2 fullScreen=true interactive=true]
+// flash.events::GameInputEvent
+event: flash.events::GameInputEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  device: missing in the clone
+// flash.events::GestureEvent
+event: flash.events::GestureEvent [GestureEvent type="type" bubbles=true cancelable=true phase="phase" localX=1.5 localY=2.5 stageX=0 stageY=0 ctrlKey=true altKey=true shiftKey=true]
+clone: flash.events::GestureEvent [GestureEvent type="type" bubbles=true cancelable=true phase="phase" localX=1.5 localY=2.5 stageX=0 stageY=0 ctrlKey=true altKey=true shiftKey=true]
+// flash.events::HTTPStatusEvent
+event: flash.events::HTTPStatusEvent [HTTPStatusEvent type="type" bubbles=true cancelable=true eventPhase=2 status=404 redirected=true responseURL=null]
+clone: flash.events::HTTPStatusEvent [HTTPStatusEvent type="type" bubbles=true cancelable=true eventPhase=2 status=404 redirected=true responseURL=null]
+// flash.events::IMEEvent
+event: flash.events::IMEEvent [IMEEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text" imeClient=null]
+clone: flash.events::IMEEvent [IMEEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text" imeClient=null]
+// flash.events::IOErrorEvent
+event: flash.events::IOErrorEvent [IOErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+clone: flash.events::IOErrorEvent [IOErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+// flash.events::KeyboardEvent
+event: flash.events::KeyboardEvent [KeyboardEvent type="type" bubbles=true cancelable=true eventPhase=2 charCode=65 keyCode=66 keyLocation=2 ctrlKey=true altKey=true shiftKey=true]
+clone: flash.events::KeyboardEvent [KeyboardEvent type="type" bubbles=true cancelable=true eventPhase=2 charCode=65 keyCode=66 keyLocation=2 ctrlKey=true altKey=true shiftKey=true]
+// flash.events::MouseEvent
+event: flash.events::MouseEvent [MouseEvent type="type" bubbles=true cancelable=true eventPhase=2 localX=1.5 localY=2.5 stageX=0 stageY=0 relatedObject=[object Sprite] ctrlKey=true altKey=true shiftKey=true buttonDown=true delta=-3]
+clone: flash.events::MouseEvent [MouseEvent type="type" bubbles=true cancelable=true eventPhase=2 localX=1.5 localY=2.5 stageX=0 stageY=0 relatedObject=[object Sprite] ctrlKey=true altKey=true shiftKey=true buttonDown=true delta=-3]
+  relatedObject: same object: true
+// flash.events::NetDataEvent
+event: flash.events::NetDataEvent [NetDataEvent type="type" bubbles=true cancelable=true eventPhase=2 timestamp=1.5]
+clone: flash.events::NetDataEvent [NetDataEvent type="type" bubbles=true cancelable=true eventPhase=2 timestamp=1.5]
+  info: same object: true
+// flash.events::NetMonitorEvent
+event: flash.events::NetMonitorEvent [NetMonitorEvent type="type" bubbles=true cancelable=true eventPhase=2 netStream=null]
+clone: flash.events::NetMonitorEvent [NetMonitorEvent type="type" bubbles=true cancelable=true eventPhase=2 netStream=null]
+// flash.events::NetStatusEvent
+event: flash.events::NetStatusEvent [NetStatusEvent type="type" bubbles=true cancelable=true eventPhase=2 info=[object Object]]
+clone: flash.events::NetStatusEvent [NetStatusEvent type="type" bubbles=true cancelable=true eventPhase=2 info=[object Object]]
+  info: same object: true
+// flash.events::OutputProgressEvent
+event: flash.events::OutputProgressEvent [OutputProgressEvent type="type" bubbles=true cancelable=true eventPhase=2 bytesPending=1.5 bytesTotal=2.5]
+clone: flash.events::OutputProgressEvent [OutputProgressEvent type="type" bubbles=true cancelable=true eventPhase=2 bytesPending=1.5 bytesTotal=2.5]
+// flash.events::PressAndTapGestureEvent
+[class ReferenceError]
+  ReferenceError: Error #1069: Property args not found on flash.events.PressAndTapGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::PressAndTapGestureEvent/toString()
+	at Test/traceEvent()
+	at Test/test()
+	at Test()
+// flash.events::ProgressEvent
+event: flash.events::ProgressEvent [ProgressEvent type="type" bubbles=true cancelable=true eventPhase=2 bytesLoaded=1.5 bytesTotal=2.5]
+clone: flash.events::ProgressEvent [ProgressEvent type="type" bubbles=true cancelable=true eventPhase=2 bytesLoaded=1.5 bytesTotal=2.5]
+// flash.events::SampleDataEvent
+event: flash.events::SampleDataEvent [SampleDataEvent type="type" bubbles=true cancelable=true eventPhase=2 position=1.5 data=]
+clone: flash.events::SampleDataEvent [SampleDataEvent type="type" bubbles=true cancelable=true eventPhase=2 position=1.5 data=]
+  data: same object: true
+// flash.events::SecurityErrorEvent
+event: flash.events::SecurityErrorEvent [SecurityErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+clone: flash.events::SecurityErrorEvent [SecurityErrorEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+// flash.events::ShaderEvent
+event: flash.events::ShaderEvent [ShaderEvent type="type" bubbles=true cancelable=true eventPhase=2 bitmapData=[object BitmapData] byteArray= vector=1]
+clone: flash.events::ShaderEvent [ShaderEvent type="type" bubbles=true cancelable=true eventPhase=2 bitmapData=[object BitmapData] byteArray= vector=1]
+  bitmapData: same object: true
+  byteArray: same object: true
+  vector: same object: true
+// flash.events::SoftKeyboardEvent
+event: flash.events::SoftKeyboardEvent [SoftKeyboardEvent type="type" bubbles=true cancelable=true relatedObject=[object Sprite] triggerType="triggerType"]
+clone: flash.events::SoftKeyboardEvent [SoftKeyboardEvent type="type" bubbles=true cancelable=true relatedObject=[object Sprite] triggerType="triggerType"]
+  relatedObject: same object: true
+// flash.events::StageVideoAvailabilityEvent
+event: flash.events::StageVideoAvailabilityEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  availability: missing in the clone
+// flash.events::StageVideoEvent
+event: flash.events::StageVideoEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  colorSpace: missing in the clone
+  status: missing in the clone
+// flash.events::StatusEvent
+event: flash.events::StatusEvent [StatusEvent type="type" bubbles=true cancelable=true eventPhase=2 code="code" level="level"]
+clone: flash.events::StatusEvent [StatusEvent type="type" bubbles=true cancelable=true eventPhase=2 code="code" level="level"]
+// flash.events::SyncEvent
+event: flash.events::SyncEvent [SyncEvent type="type" bubbles=true cancelable=true eventPhase=2 changeList=1,2]
+clone: flash.events::SyncEvent [SyncEvent type="type" bubbles=true cancelable=true eventPhase=2 changeList=1,2]
+  changeList: same object: true
+// flash.events::TextEvent
+event: flash.events::TextEvent [TextEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+clone: flash.events::TextEvent [TextEvent type="type" bubbles=true cancelable=true eventPhase=2 text="text"]
+// flash.events::ThrottleEvent
+event: flash.events::ThrottleEvent [ThrottleEvent type="type" bubbles=true cancelable=true eventPhase=2 state="state" targetFrameRate=1.5]
+clone: flash.events::ThrottleEvent [ThrottleEvent type="type" bubbles=true cancelable=true eventPhase=2 state="state" targetFrameRate=1.5]
+// flash.events::TimerEvent
+event: flash.events::TimerEvent [TimerEvent type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::TimerEvent [TimerEvent type="type" bubbles=true cancelable=true eventPhase=2]
+// flash.events::TouchEvent
+event: flash.events::TouchEvent [TouchEvent type="type" bubbles=true cancelable=true eventPhase=2 touchPointID=12 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Sprite] ctrlKey=true altKey=true shiftKey=true]
+clone: flash.events::TouchEvent [TouchEvent type="type" bubbles=true cancelable=true eventPhase=2 touchPointID=12 isPrimaryTouchPoint=true localX=1.5 localY=2.5 stageX=0 stageY=0 sizeX=3.5 sizeY=4.5 pressure=5.5 relatedObject=[object Sprite] ctrlKey=true altKey=true shiftKey=true]
+  relatedObject: same object: true
+// flash.events::TransformGestureEvent
+[class ReferenceError]
+  ReferenceError: Error #1069: Property args not found on flash.events.TransformGestureEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at flash.events::TransformGestureEvent/toString()
+	at Test/traceEvent()
+	at Test/test()
+	at Test()
+// flash.events::UncaughtErrorEvent
+event: flash.events::UncaughtErrorEvent [UncaughtErrorEvent type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::UncaughtErrorEvent [UncaughtErrorEvent type="type" bubbles=true cancelable=true eventPhase=2]
+  error: same object: true
+// flash.events::VideoEvent
+event: flash.events::VideoEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  status: missing in the clone
+// flash.events::VideoTextureEvent
+event: flash.events::VideoTextureEvent [Event type="type" bubbles=true cancelable=true eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=true cancelable=true eventPhase=2]
+  colorSpace: missing in the clone
+  status: missing in the clone
+// subclasses
+event: Test.as$1::SubEvent [Event type="type" bubbles=false cancelable=false eventPhase=2]
+clone: flash.events::Event [Event type="type" bubbles=false cancelable=false eventPhase=2]
+event: Test.as$1::SubMouseEvent [MouseEvent type="type" bubbles=true cancelable=false eventPhase=2 localX=NaN localY=NaN stageX=NaN stageY=NaN relatedObject=null ctrlKey=false altKey=false shiftKey=false buttonDown=false delta=0]
+clone: flash.events::MouseEvent [MouseEvent type="type" bubbles=true cancelable=false eventPhase=2 localX=NaN localY=NaN stageX=NaN stageY=NaN relatedObject=null ctrlKey=false altKey=false shiftKey=false buttonDown=false delta=0]
+event: Test.as$1::SubTextEvent [overridden [TextEvent type="type" bubbles=false cancelable=false eventPhase=2 text=""]]
+clone: flash.events::TextEvent [TextEvent type="type" bubbles=false cancelable=false eventPhase=2 text=""]
+event: Test.as$1::SubProgressEvent [SubProgressEvent type="type" extra=5 bytesTotal=0]
+clone: Test.as$1::SubProgressEvent [SubProgressEvent type="type" extra=5 bytesTotal=0]
+// formatToString
+[Name]
+[Name type="type" localX=NaN altKey=false target=null]
+[class ReferenceError]
+  ReferenceError: Error #1069: Property missing not found on flash.events.MouseEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+[Name clone=function Function() {}]
+[class ReferenceError]
+  ReferenceError: Error #1069: Property null not found on flash.events.MouseEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+[class ReferenceError]
+  ReferenceError: Error #1069: Property 1 not found on flash.events.MouseEvent and there is no default value.
+	at flash.events::Event/formatToString()
+	at Function/<anonymous>()
+	at Test/run()
+	at Test()
+[null]
+[null type="type"]
+[]
