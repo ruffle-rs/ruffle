@@ -8,15 +8,17 @@ use num_traits::FromPrimitive;
 pub struct ATFTexture<'a> {
     pub width: u32,
     pub height: u32,
-    pub cubemap: bool,
     pub format: ATFFormat,
     pub mip_count: u8,
-    // A nested array of `[0..num_faces][0..mip_count]`, where each
-    // entry is the texture data for that mip level and face.
-    pub face_mip_data: Vec<Vec<ATFTextureData<'a>>>,
+    pub faces: ATFFaces<'a>,
 }
 
-#[derive(Clone)]
+/// The texture data of every face, with one entry per mip level.
+pub enum ATFFaces<'a> {
+    Texture(Vec<ATFTextureData<'a>>),
+    Cube([Vec<ATFTextureData<'a>>; 6]),
+}
+
 pub enum ATFTextureData<'a> {
     Unknown(Vec<u8>),
     JpegXR(&'a [u8]),
@@ -90,81 +92,108 @@ impl<'a> ATFTexture<'a> {
 
         let mip_count = bytes.read_u8()?;
         let mip_count = actual_mip_count.unwrap_or(mip_count);
-        let num_faces = if cubemap { 6 } else { 1 };
 
-        let mut face_mip_data = vec![vec![]; num_faces];
+        let faces = if cubemap {
+            ATFFaces::Cube([
+                read_face(bytes, version, &format, mip_count)?,
+                read_face(bytes, version, &format, mip_count)?,
+                read_face(bytes, version, &format, mip_count)?,
+                read_face(bytes, version, &format, mip_count)?,
+                read_face(bytes, version, &format, mip_count)?,
+                read_face(bytes, version, &format, mip_count)?,
+            ])
+        } else {
+            ATFFaces::Texture(read_face(bytes, version, &format, mip_count)?)
+        };
 
-        #[expect(clippy::needless_range_loop)]
-        for face in 0..num_faces {
-            for _ in 0..mip_count {
-                match format {
-                    ATFFormat::RGB888 | ATFFormat::RGBA8888 => {
-                        let data = read_record(bytes, version)?;
-                        face_mip_data[face].push(ATFTextureData::JpegXR(data));
-                    }
-                    ATFFormat::CompressedAlpha => {
-                        let dxt1_alpha_compressed = read_record(bytes, version)?;
-                        let jpegxr_alpha = read_record(bytes, version)?;
-                        let dxt5_rgb_compressed = read_record(bytes, version)?;
-                        let jpegxr_bgr = read_record(bytes, version)?;
-
-                        for _ in 0..12 {
-                            read_record(bytes, version)?;
-                        }
-
-                        face_mip_data[face].push(ATFTextureData::CompressedAlpha {
-                            jpegxr_alpha,
-                            dxt1_alpha_compressed,
-                            jpegxr_bgr,
-                            dxt5_rgb_compressed,
-                        });
-                    }
-                    ATFFormat::RawCompressedAlpha => {
-                        let dxt5 = read_record(bytes, version)?;
-                        let pvrtc = read_record(bytes, version)?;
-                        let etc1 = read_record(bytes, version)?;
-                        let etc2 = read_record(bytes, version)?;
-
-                        face_mip_data[face].push(ATFTextureData::CompressedRawAlpha {
-                            dxt5,
-                            pvrtc,
-                            etc1,
-                            etc2,
-                        });
-                    }
-                    _ => {
-                        // All of the formats consist of a number of (u32_length, data[u32_length]) records.
-                        // For now, we just combine them into a single buffer to allow parsing to succeed.
-                        let num_records = match format {
-                            ATFFormat::RawCompressed | ATFFormat::RawCompressedAlpha => 4,
-                            ATFFormat::Compressed => 11,
-                            ATFFormat::CompressedLossy => 12,
-                            ATFFormat::CompressedLossyAlpha => 17,
-                            ATFFormat::RGB888
-                            | ATFFormat::RGBA8888
-                            | ATFFormat::CompressedAlpha => unreachable!(),
-                        };
-
-                        let mut all_data = vec![];
-                        for _ in 0..num_records {
-                            let record = read_record(bytes, version)?;
-
-                            all_data.extend(record);
-                        }
-                        face_mip_data[face].push(ATFTextureData::Unknown(all_data));
-                    }
-                }
-            }
-        }
         Ok(ATFTexture {
             width,
             height,
-            cubemap,
             format,
             mip_count,
-            face_mip_data,
+            faces,
         })
     }
+}
+
+/// Reads the texture data of all mip levels of the next face.
+fn read_face<'a>(
+    bytes: &mut &'a [u8],
+    version: u8,
+    format: &ATFFormat,
+    mip_count: u8,
+) -> Result<Vec<ATFTextureData<'a>>, Box<dyn Error>> {
+    (0..mip_count)
+        .map(|_| read_mip(bytes, version, format))
+        .collect()
+}
+
+/// Reads the texture data of the next mip level.
+fn read_mip<'a>(
+    bytes: &mut &'a [u8],
+    version: u8,
+    format: &ATFFormat,
+) -> Result<ATFTextureData<'a>, Box<dyn Error>> {
+    let data = match format {
+        ATFFormat::RGB888 | ATFFormat::RGBA8888 => {
+            ATFTextureData::JpegXR(read_record(bytes, version)?)
+        }
+        ATFFormat::CompressedAlpha => {
+            let dxt1_alpha_compressed = read_record(bytes, version)?;
+            let jpegxr_alpha = read_record(bytes, version)?;
+            let dxt5_rgb_compressed = read_record(bytes, version)?;
+            let jpegxr_bgr = read_record(bytes, version)?;
+
+            for _ in 0..12 {
+                read_record(bytes, version)?;
+            }
+
+            ATFTextureData::CompressedAlpha {
+                jpegxr_alpha,
+                dxt1_alpha_compressed,
+                jpegxr_bgr,
+                dxt5_rgb_compressed,
+            }
+        }
+        ATFFormat::RawCompressedAlpha => {
+            let dxt5 = read_record(bytes, version)?;
+            let pvrtc = read_record(bytes, version)?;
+            let etc1 = read_record(bytes, version)?;
+            let etc2 = read_record(bytes, version)?;
+
+            ATFTextureData::CompressedRawAlpha {
+                dxt5,
+                pvrtc,
+                etc1,
+                etc2,
+            }
+        }
+        _ => {
+            // All of the formats consist of a number of (u32_length, data[u32_length]) records.
+            // For now, we just combine them into a single buffer to allow parsing to succeed.
+            let num_records = match format {
+                ATFFormat::RawCompressed | ATFFormat::RawCompressedAlpha => 4,
+                ATFFormat::Compressed => 11,
+                ATFFormat::CompressedLossy => 12,
+                ATFFormat::CompressedLossyAlpha => 17,
+                ATFFormat::RGB888 | ATFFormat::RGBA8888 | ATFFormat::CompressedAlpha => {
+                    unreachable!()
+                }
+            };
+
+            let mut all_data = vec![];
+
+            for _ in 0..num_records {
+                let record = read_record(bytes, version)?;
+
+                all_data.extend(record);
+            }
+
+            ATFTextureData::Unknown(all_data)
+        }
+    };
+
+    Ok(data)
 }
 
 /// Reads the next length-prefixed record.

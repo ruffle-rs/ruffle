@@ -5,8 +5,7 @@ use crate::avm2::object::{Object, TextureObject};
 use crate::avm2_stub_method;
 use lzma_rs::decompress::{Options, UnpackedSize};
 use lzma_rs::error::Error as LzmaError;
-use ruffle_render::atf::ATFTexture;
-use ruffle_render::atf::ATFTextureData;
+use ruffle_render::atf::{ATFFaces, ATFTexture, ATFTextureData};
 use ruffle_render::jpegxr;
 use std::borrow::Cow;
 
@@ -28,13 +27,17 @@ pub fn do_compressed_upload<'gc>(
         return Err(make_error_3679(activation));
     }
 
-    if is_cube != atf_texture.cubemap {
-        return Err(make_error_3675(activation));
-    }
+    // TODO: Only the first face of cube textures is uploaded. Find out how
+    // Flash Player handles the others.
+    let mips = match (&atf_texture.faces, is_cube) {
+        (ATFFaces::Texture(mips), false) => mips,
+        (ATFFaces::Cube([mips, ..]), true) => mips,
+        _ => return Err(make_error_3675(activation)),
+    };
 
     // Just use the first mip level for now. We ignore the builtin format - the JPEG-XR format
     // appears to override it
-    let bitmap: Cow<'_, [u8]> = match &atf_texture.face_mip_data[0][0] {
+    let bitmap: Cow<'_, [u8]> = match &mips[0] {
         ATFTextureData::JpegXR(bytes) => {
             check_size(bytes, atf_texture.width, atf_texture.height);
             let image = jpegxr::decode_rgba8(bytes).expect("Failed to decode JPEG-XR image");
