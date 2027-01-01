@@ -1,0 +1,375 @@
+Swf(
+    version: 11,
+    stage: (x: 0, y: 0, width: 370, height: 480),
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#202020"),
+        // A 30x30 square with a 6x6 notch cut from its top left corner, with a grid.
+        DefineShape(
+            id: 1,
+            bounds: (x: 0, y: 0, width: 30, height: 30),
+            shape: (
+                fill_styles: [Solid("#D0D8E0")],
+                records: [
+                    StyleChange(move_to: (x: 6, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 24),
+                    StraightEdge(dy: 30),
+                    StraightEdge(dx: -30),
+                    StraightEdge(dy: -24),
+                    StraightEdge(dx: 6),
+                    StraightEdge(dy: -6),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 1, splitter: (x: 10, y: 10, width: 10, height: 10)),
+        // The same square without a grid.
+        DefineShape(
+            id: 2,
+            bounds: (x: 0, y: 0, width: 30, height: 30),
+            shape: (
+                fill_styles: [Solid("#D0D8E0")],
+                records: [
+                    StyleChange(move_to: (x: 6, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 24),
+                    StraightEdge(dy: 30),
+                    StraightEdge(dx: -30),
+                    StraightEdge(dy: -24),
+                    StraightEdge(dx: 6),
+                    StraightEdge(dy: -6),
+                ],
+            ),
+        ),
+        // A sprite with a grid, holding the square moved 20 px right.
+        DefineSprite(id: 3, tags: [
+            PlaceObject2(depth: 1, character: 2, matrix: (translate_x: 20)),
+            ShowFrame,
+            End,
+        ]),
+        DefineScalingGrid(character: 3, splitter: (x: 10, y: 10, width: 10, height: 10)),
+        // A sprite with a grid, holding the square that has its own grid.
+        DefineSprite(id: 4, tags: [
+            PlaceObject2(depth: 1, character: 1),
+            ShowFrame,
+            End,
+        ]),
+        DefineScalingGrid(character: 4, splitter: (x: 10, y: 10, width: 10, height: 10)),
+        // Two blocks a 0.2 px gap apart, the grid on the gap.
+        DefineShape(
+            id: 11,
+            bounds: (x: 0, y: 0, width: 1.05, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 0.4),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.4),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 0.6, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 0.45),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.45),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 11, splitter: (x: 0.4, y: 0.25, width: 0.2, height: 0.5)),
+        // Two blocks at other widths, with the same gap.
+        DefineShape(
+            id: 12,
+            bounds: (x: 0, y: 0, width: 2.25, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 1.3),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.3),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 1.5, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 0.75),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.75),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 12, splitter: (x: 1.3, y: 0.25, width: 0.2, height: 0.5)),
+        DefineShape(
+            id: 13,
+            bounds: (x: 0, y: 0, width: 1.85, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 0.85),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.85),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 1.05, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 0.8),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.8),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 13, splitter: (x: 0.85, y: 0.25, width: 0.2, height: 0.5)),
+        DefineShape(
+            id: 14,
+            bounds: (x: 0, y: 0, width: 3.05, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 1.4),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.4),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 1.6, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 1.45),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.45),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 14, splitter: (x: 1.4, y: 0.25, width: 0.2, height: 0.5)),
+        DefineShape(
+            id: 15,
+            bounds: (x: 0, y: 0, width: 3.85, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 1.85),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.85),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 2.05, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 1.8),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.8),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 15, splitter: (x: 1.85, y: 0.25, width: 0.2, height: 0.5)),
+        DefineShape(
+            id: 16,
+            bounds: (x: 0, y: 0, width: 1.25, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 0.55),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.55),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 0.75, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 0.5),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.5),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 16, splitter: (x: 0.55, y: 0.25, width: 0.2, height: 0.5)),
+        // The same kind of shape, placed twice, one twip apart.
+        DefineShape(
+            id: 17,
+            bounds: (x: 0, y: 0, width: 1.85, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 0.65),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.65),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 0.75, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 1.1),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -1.1),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 17, splitter: (x: 0.65, y: 0.25, width: 0.1, height: 0.5)),
+        // Two blocks a 0.8 px gap apart, the grid on the gap.
+        DefineShape(
+            id: 18,
+            bounds: (x: 0, y: 0, width: 1.75, height: 1),
+            shape: (
+                fill_styles: [Solid("#D0D8E0"), Solid("#80A0E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 0.45),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.45),
+                    StraightEdge(dy: -1),
+                    StyleChange(move_to: (x: 1.25, y: 0), fill_style_1: 2),
+                    StraightEdge(dx: 0.5),
+                    StraightEdge(dy: 1),
+                    StraightEdge(dx: -0.5),
+                    StraightEdge(dy: -1),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 18, splitter: (x: 0.45, y: 0.25, width: 0.8, height: 0.5)),
+        // The shapes above, in a sprite placed at 20x, so a twip covers a pixel.
+        DefineSprite(id: 19, tags: [
+            // Placed 5 twips wide.
+            PlaceObject2(depth: 1, character: 11, matrix: (scale_x: 0.23809814453125)),
+            // Placed 35 twips wide.
+            PlaceObject2(depth: 2, character: 12, matrix: (scale_x: 0.77777099609375, translate_y: 1.5)),
+            // Placed 27 twips wide.
+            PlaceObject2(depth: 3, character: 13, matrix: (scale_x: 0.729736328125, translate_y: 3)),
+            // Placed 13 twips wide.
+            PlaceObject2(depth: 4, character: 14, matrix: (scale_x: 0.2131195068359375, translate_y: 4.5)),
+            // Placed 47 twips wide.
+            PlaceObject2(depth: 5, character: 15, matrix: (scale_x: 0.610382080078125, translate_y: 6)),
+            // Placed 9 twips wide.
+            PlaceObject2(depth: 6, character: 16, matrix: (scale_x: 0.3600006103515625, translate_y: 7.5)),
+            // Placed 18 twips wide.
+            PlaceObject2(depth: 7, character: 17, matrix: (scale_x: 0.4864349365234375, translate_y: 9)),
+            // Placed 18 twips wide.
+            PlaceObject2(depth: 8, character: 17, matrix: (scale_x: 0.4864349365234375, translate_x: 0.05, translate_y: 10.5)),
+            // Placed 17 twips wide.
+            PlaceObject2(depth: 9, character: 11, matrix: (scale_x: 0.8095245361328125, translate_y: 12)),
+            // Placed 3 twips wide.
+            PlaceObject2(depth: 10, character: 11, matrix: (scale_x: 0.142852783203125, translate_y: 13.5)),
+            // Placed 11 twips wide.
+            PlaceObject2(depth: 11, character: 11, matrix: (scale_x: 0.523803710937500, translate_y: 15)),
+            // Placed 27 twips wide.
+            PlaceObject2(depth: 12, character: 18, matrix: (scale_x: 0.77142333984375, translate_y: 16.5)),
+            // Placed 10.5 twips wide.
+            PlaceObject2(depth: 13, character: 11, matrix: (scale_x: 0.5, translate_y: 18)),
+            ShowFrame,
+            End,
+        ]),
+        // Two shapes with the same bounds and different grids.
+        DefineShape(
+            id: 21,
+            bounds: (x: 0, y: 0, width: 30, height: 30),
+            shape: (
+                fill_styles: [Solid("#D0D8E0")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 30),
+                    StraightEdge(dy: 30),
+                    StraightEdge(dx: -30),
+                    StraightEdge(dy: -30),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 21, splitter: (x: 10, y: 10, width: 10, height: 10)),
+        DefineShape(
+            id: 22,
+            bounds: (x: 0, y: 0, width: 30, height: 30),
+            shape: (
+                fill_styles: [Solid("#80A0E0"), Solid("#E04020")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 30),
+                    StraightEdge(dy: 30),
+                    StraightEdge(dx: -30),
+                    StraightEdge(dy: -30),
+                    StyleChange(move_to: (x: 2, y: 2), fill_style_1: 2),
+                    StraightEdge(dx: 6),
+                    StraightEdge(dy: 6),
+                    StraightEdge(dx: -6),
+                    StraightEdge(dy: -6),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 22, splitter: (x: 5, y: 5, width: 20, height: 20)),
+        // A square with a half pixel line across it, with a grid.
+        DefineShape(
+            id: 23,
+            bounds: (x: 0, y: 0, width: 20, height: 20),
+            shape: (
+                fill_styles: [Solid("#D0D8E0")],
+                line_styles: [(width: 0.5, color: "#E04020")],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 0), fill_style_1: 1),
+                    StraightEdge(dx: 20),
+                    StraightEdge(dy: 20),
+                    StraightEdge(dx: -20),
+                    StraightEdge(dy: -20),
+                    StyleChange(move_to: (x: 1, y: 4), fill_style_1: 0, line_style: 1),
+                    StraightEdge(dx: 18),
+                ],
+            ),
+        ),
+        DefineScalingGrid(character: 23, splitter: (x: 2, y: 2, width: 16, height: 16)),
+        // Covers the two pixels at the ends of that line, where its caps fall.
+        DefineShape(
+            id: 24,
+            bounds: (x: 220, y: 100, width: 80, height: 3),
+            shape: (
+                fill_styles: [Solid("#202020")],
+                records: [
+                    StyleChange(move_to: (x: 220, y: 100), fill_style_1: 1),
+                    StraightEdge(dx: 1),
+                    StraightEdge(dy: 3),
+                    StraightEdge(dx: -1),
+                    StraightEdge(dy: -3),
+                    StyleChange(move_to: (x: 299, y: 100)),
+                    StraightEdge(dx: 1),
+                    StraightEdge(dy: 3),
+                    StraightEdge(dx: -1),
+                    StraightEdge(dy: -3),
+                ],
+            ),
+        ),
+        // A sprite holding the square with a line.
+        DefineSprite(id: 25, tags: [
+            PlaceObject2(depth: 1, character: 23),
+            ShowFrame,
+            End,
+        ]),
+        // Covers the ends of the line in that sprite once it's zoomed in.
+        DefineShape(
+            id: 26,
+            bounds: (x: 223, y: 215, width: 74, height: 3),
+            shape: (
+                fill_styles: [Solid("#202020")],
+                records: [
+                    StyleChange(move_to: (x: 223, y: 215), fill_style_1: 1),
+                    StraightEdge(dx: 1),
+                    StraightEdge(dy: 3),
+                    StraightEdge(dx: -1),
+                    StraightEdge(dy: -3),
+                    StyleChange(move_to: (x: 296, y: 215)),
+                    StraightEdge(dx: 1),
+                    StraightEdge(dy: 3),
+                    StraightEdge(dx: -1),
+                    StraightEdge(dy: -3),
+                ],
+            ),
+        ),
+        PlaceObject2(depth: 1, character: 1, matrix: (scale_x: 2, scale_y: 2, translate_x: 10, translate_y: 10)),
+        PlaceObject2(depth: 2, character: 2, matrix: (scale_x: 2, scale_y: 2, translate_x: 80, translate_y: 10)),
+        PlaceObject2(depth: 3, character: 3, matrix: (scale_x: 2, scale_y: 2, translate_x: 150, translate_y: 10)),
+        PlaceObject2(depth: 4, character: 4, matrix: (scale_x: 2, scale_y: 2, translate_x: 300, translate_y: 10)),
+        PlaceObject2(depth: 5, character: 19, matrix: (scale_x: 20, scale_y: 20, translate_x: 10, translate_y: 90)),
+        PlaceObject2(depth: 6, character: 21, matrix: (scale_x: 3, scale_y: 3, translate_x: 110, translate_y: 90)),
+        PlaceObject2(depth: 7, character: 23, matrix: (scale_x: 4, scale_y: 4, translate_x: 220, translate_y: 90)),
+        PlaceObject2(depth: 8, character: 24),
+        PlaceObject2(depth: 9, character: 25, matrix: (translate_x: 220, translate_y: 200)),
+        PlaceObject2(depth: 10, character: 26),
+        // The square with a grid, as a clip layer.
+        PlaceObject2(depth: 11, character: 1, clip_depth: 12, matrix: (scale_x: 2, scale_y: 2, translate_x: 120, translate_y: 210)),
+        PlaceObject2(depth: 12, character: 21, matrix: (scale_x: 3, scale_y: 3, translate_x: 110, translate_y: 200)),
+        ShowFrame,
+        // Replaces shape 21 with 22 in place.
+        PlaceObject2(depth: 6, move: true, character: 22),
+        // Zooms in on the square.
+        PlaceObject2(depth: 9, move: true, matrix: (scale_x: 4, scale_y: 4, translate_x: 220, translate_y: 200)),
+        DoAction(Rascal(r#"stop();"#)),
+        ShowFrame,
+        End,
+    ],
+)

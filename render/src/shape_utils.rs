@@ -1273,9 +1273,7 @@ impl<'a> LineScales<'a> {
         let scales = self.scales.get_or_insert_with(|| {
             let line_scale_x = f32::abs(self.matrix.a + self.matrix.c);
             let line_scale_y = f32::abs(self.matrix.b + self.matrix.d);
-            let line_scale =
-                ((line_scale_x * line_scale_x + line_scale_y * line_scale_y) / 2.0).sqrt();
-            [1.0, line_scale_x, line_scale_y, line_scale]
+            [1.0, line_scale_x, line_scale_y, self.matrix.line_scale()]
         });
         let scaled_width = width * scales[scale_mode as usize];
         // Flash draws all strokes with a minimum width of 1 pixel.

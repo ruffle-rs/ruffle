@@ -1,0 +1,85 @@
+// nested grids
+no grids
+  shape before: 60/60/60
+  inner drawing: 120/120/120
+  inner shape: 120/120/120
+  shape after: 60/60/60
+outer grid
+  shape before: 20/260/20
+  inner drawing: 120/120/120
+  inner shape: 120/120/120
+  shape after: 20/260/20
+inner grid
+  shape before: 60/60/60
+  inner drawing: 60/240/60
+  inner shape: 60/240/60
+  shape after: 60/60/60
+both grids
+  shape before: 20/260/20
+  inner drawing: 60/240/60
+  inner shape: 60/240/60
+  shape after: 20/260/20
+// scaled children
+scale 0.5, parent scale 3: (x=5, y=13, w=230, h=278)
+scale 3, parent scale 1: (x=5, y=13, w=240, h=240)
+scale 3, parent scale 3: (x=5, y=13, w=510, h=558)
+scale 10, parent scale 1: (x=5, y=13, w=200, h=200)
+scale 10, parent scale 3: (x=5, y=13, w=230, h=278)
+scale 40, parent scale 1: (x=5, y=13, w=400, h=400)
+scale 40, parent scale 3: (x=5, y=13, w=1600, h=1600)
+negative position, parent scale 3: (x=-15, y=-39, w=200, h=200)
+uneven scale, parent scale 3: (x=5, y=13, w=230, h=60)
+flipped, parent scale 3: (x=105, y=13, w=830, h=278)
+rotated, parent scale 3: (x=105, y=13, w=830, h=278)
+rotated, parent's height unscaled, parent scale 3: (x=105, y=13, w=830, h=200)
+// BitmapData.draw sources
+normal line, vertical: (x=511, y=0, w=178, h=1200)
+normal line, horizontal: (x=0, y=511, w=1200, h=178)
+unscaled line, vertical: (x=511, y=0, w=178, h=1200)
+unscaled line, horizontal: (x=0, y=511, w=1200, h=178)
+scaled source, vertical: (x=511, y=0, w=178, h=1200)
+scaled source, horizontal: (x=0, y=511, w=1200, h=178)
+rotated source, vertical: (x=511, y=0, w=178, h=1200)
+rotated source, horizontal: (x=0, y=511, w=1200, h=178)
+flipped source, vertical: (x=511, y=0, w=178, h=1200)
+flipped source, horizontal: (x=0, y=511, w=1200, h=178)
+// masks
+mask off the display list: (x=10, y=10, w=40, h=40)
+mask in the gridded parent: (x=30, y=30, w=120, h=120)
+alpha mask off the display list: (x=10, y=10, w=40, h=40)
+alpha mask in the gridded parent: (x=30, y=30, w=120, h=120)
+// alpha masks
+gridded shape: 60,60,60, alpha
+gridded sprite: 60,60,60, alpha
+shape in a gridded sprite: 60,60,60, alpha
+gridded sprite with a shape: 60,60,60, alpha
+sprite with a gridded sprite: 20,140,20, alpha
+// buttons
+gridded sprite: 20/140/20
+button inside it: 60/60/60
+// lines
+3 px line in a child: (x=41, y=608, w=339, h=32)
+line in a flat child: parent (x=0, y=0, w=60, h=60)
+horizontal, parent scale 0.7: drawn
+horizontal, parent scale 0.6: not drawn
+vertical, parent scale 0.7: drawn
+vertical, parent scale 0.6: drawn
+dot, parent scale 0.7: not drawn
+dot, parent scale 0.6: not drawn
+quadratic loop, parent scale 0.7: drawn
+quadratic loop, parent scale 0.6: drawn
+cubic loop, parent scale 0.7: drawn
+cubic loop, parent scale 0.6: drawn
+// curves
+straight cubic curves: (x=0, y=0, w=60, h=60)
+// bitmap fills
+middle stripe: (x=30, y=0, w=90, h=10)
+// gaps
+y = 0: 1
+y = 0.05: 0
+// changes between draws
+scale 2: 20/80/20
+scale 2.5: 20/110/20
+scale 1.5: 20/50/20
+scale 2: 20/80/20
+drawn on: 30/80/10

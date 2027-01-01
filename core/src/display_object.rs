@@ -21,6 +21,7 @@ use ruffle_macros::{enum_trait_object, istr};
 use ruffle_render::matrix::Matrix;
 use ruffle_render::perspective_projection::PerspectiveProjection;
 use ruffle_render::pixel_bender::PixelBenderShaderHandle;
+use ruffle_render::scale9::Scale9;
 use ruffle_render::transform::{Transform, TransformStack};
 use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::fmt::Debug;
@@ -955,6 +956,13 @@ pub fn render_base<'gc>(
         context.transform_stack.push(&transform);
     }
 
+    // Flash Player doesn't slice stencil masks.
+    let scale9 = if context.commands.drawing_mask() {
+        None
+    } else {
+        this.scale9(context.scale9(), &options)
+    };
+
     let blend_mode = this.blend_mode();
     // Unknown blend modes are drawn as normal.
     let original_commands = if !matches!(
@@ -969,6 +977,8 @@ pub fn render_base<'gc>(
     let cache_info = if context.use_bitmap_cache && this.is_bitmap_cached() {
         let mut cache_info: Option<DrawCacheInfo> = None;
         let base_transform = context.transform_stack.transform();
+        // TODO: A 9-sliced object scaled below 1 draws its strokes unscaled, past these
+        // bounds, so the cache clips them.
         let bounds: Rectangle<Twips> = this.render_bounds_with_transform(
             &base_transform.matrix,
             false, // we want to do the filter growth for this object ourselves, to know the offsets
@@ -1084,6 +1094,7 @@ pub fn render_base<'gc>(
                 use_bitmap_cache: true,
                 stage: context.stage,
                 player_runtime: context.player_runtime,
+                scale9_stack: vec![scale9],
             };
             this.render_self(&mut offscreen_context);
             offscreen_context.cache_draws.push(BitmapCacheEntry {
@@ -1135,7 +1146,11 @@ pub fn render_base<'gc>(
         apply_standard_mask_and_scroll(
             this,
             context,
-            |context| this.render_self(context),
+            |context| {
+                context.scale9_stack.push(scale9);
+                this.render_self(context);
+                context.scale9_stack.pop();
+            },
             &options,
         );
     }
@@ -1201,6 +1216,9 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
             tz: 0.0,
         });
     }
+
+    // The mask isn't sliced by the grid of this object's parent.
+    context.scale9_stack.push(None);
 
     let mask = this.get_render_mask();
     let mut mask_transform = ruffle_render::transform::Transform::default();
@@ -1276,6 +1294,8 @@ pub fn apply_standard_mask_and_scroll<'gc, F>(
         context.transform_stack.pop();
         context.commands.pop_mask();
     }
+
+    context.scale9_stack.pop();
 
     if scroll_rect_matrix.is_some() {
         // Remove the translation that we pushed
@@ -2072,6 +2092,11 @@ pub trait TDisplayObject<'gc>:
     #[no_dynamic]
     fn set_scaling_grid(self, rect: Rectangle<Twips>) {
         self.base().scaling_grid.set(rect);
+
+        // Flash Player keeps this object's own cached bitmap.
+        if let Some(parent) = self.parent() {
+            parent.invalidate_cached_bitmap();
+        }
     }
 
     /// The bounds a scaling grid has to lie inside: the object's own and its direct children's,
@@ -2151,6 +2176,39 @@ pub trait TDisplayObject<'gc>:
         }
 
         bounds
+    }
+
+    /// How to slice this object, if at all: by its own grid, or for a shape, by its parent's.
+    // TODO: Slice morph shapes and buttons.
+    #[no_dynamic]
+    fn scale9(self, parent_scale9: Option<Scale9>, options: &RenderOptions) -> Option<Scale9> {
+        let is_shape = matches!(self, DisplayObject::Graphic(_));
+        if !is_shape && self.as_movie_clip().is_none() {
+            return None;
+        }
+
+        let grid = self.scaling_grid();
+        if grid.is_valid() {
+            // BitmapData.draw and alpha masks draw the object without its matrix.
+            let matrix = if options.apply_transform && options.apply_matrix {
+                self.base().matrix()
+            } else {
+                Matrix::IDENTITY
+            };
+
+            // TODO: If a shape's own grid is refused because the shape is flipped, rotated or
+            // skewed, and its parent has a grid, Flash Player draws it without its matrix.
+            if let Some(scale9) = Scale9::new(self.scale9_bounds(), grid, matrix) {
+                return Some(scale9);
+            }
+        }
+
+        // A cached shape is a bitmap to its parent, so the parent's grid skips it.
+        if !is_shape || self.is_bitmap_cached() {
+            return None;
+        }
+
+        parent_scale9?.for_child(self.base().matrix())
     }
 
     #[no_dynamic]
