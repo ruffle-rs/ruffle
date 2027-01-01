@@ -9,7 +9,7 @@ pub enum ComplexBlend {
     Lighten,    // Might be trivial but I can't reproduce the right colors
     Darken,     // Might be trivial but I can't reproduce the right colors
     Difference, // Can't be trivial, relies on abs operation
-    Invert,     // May be trivial using a constant? Hard because it's without premultiplied alpha
+    Invert,     // May be trivial using a constant? Hard because it needs src.a in place of src.rgb
     Alpha,      // Can't be trivial, requires layer tracking
     Erase,      // Can't be trivial, requires layer tracking
     Overlay,    // Can't be trivial, big math expression
