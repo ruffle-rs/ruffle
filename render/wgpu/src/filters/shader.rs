@@ -2,6 +2,7 @@ use ruffle_render::{
     filters::ShaderFilter as ShaderFilterArgs,
     pixel_bender_support::{ImageInputTexture, PixelBenderShaderArgument},
 };
+use wgpu::util::StagingBelt;
 
 use crate::{
     backend::RenderTargetMode,
@@ -27,6 +28,7 @@ impl ShaderFilter {
         descriptors: &Descriptors,
         texture_pool: &mut TexturePool,
         draw_encoder: &mut wgpu::CommandEncoder,
+        staging_belt: &mut StagingBelt,
         source: &FilterSource<'a>,
         mut filter: ShaderFilterArgs<'a>,
     ) -> CommandTarget {
@@ -62,6 +64,7 @@ impl ShaderFilter {
             &filter.shader_args,
             target.color_texture(),
             draw_encoder,
+            staging_belt,
             target.color_attachments(),
             target.sample_count(),
             source,

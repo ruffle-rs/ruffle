@@ -220,6 +220,7 @@ impl Surface {
                         ],
                         parent_blend_buffer.texture(),
                         draw_encoder,
+                        staging_belt,
                         target.color_attachments(),
                         target.sample_count(),
                         &FilterSource::for_entire_texture(texture.texture()),
