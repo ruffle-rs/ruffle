@@ -1,0 +1,22 @@
+Swf(
+    version: 7,
+    tags: [
+        DefineSprite(
+            id: 5,
+            tags: [
+                DoAction(Rascal(r#"trace("Imported clip ran in " + this); stop();"#)),
+                ShowFrame,
+            ],
+        ),
+        DefineSprite(
+            id: 6,
+            tags: [
+                DoAction(Rascal(r#"trace("Imported clip with a shared ID ran in " + this); stop();"#)),
+                ShowFrame,
+            ],
+        ),
+        ExportAssets([(character: 5, name: "clip"), (character: 6, name: "sharedId")]),
+        ShowFrame,
+        End,
+    ],
+)

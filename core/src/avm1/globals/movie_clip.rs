@@ -958,20 +958,28 @@ pub fn clone_sprite<'gc>(
         return None;
     };
 
+    if sprite.is_root() {
+        // Can't duplicate the root of loaded content either.
+        return None;
+    }
+
     // TODO: What is the derivation of this max value? It shows up a few times in the AVM...
     // 2^31 - 16777220
     if depth < 0 || depth > AVM_MAX_DEPTH {
         return None;
     }
 
-    let movie = parent.movie();
+    let movie = sprite.movie();
     #[allow(clippy::question_mark)]
     let cloned_sprite = if sprite.id() != 0 {
         // Clip from SWF; instantiate a new copy.
-        let library = context.library.library_for_movie(movie).unwrap();
+        let library = context
+            .library
+            .library_for_movie(movie)
+            .expect("The movie of a clip from a SWF should have a library");
         library
             .instantiate_by_id(sprite.id(), context.gc())
-            .unwrap()
+            .expect("A clip from a SWF should be in the library of its movie")
     } else if sprite.as_movie_clip().is_some() {
         // Dynamically created MovieClip; create a new empty movie clip.
         MovieClip::new(movie, context.gc()).as_displayobject()

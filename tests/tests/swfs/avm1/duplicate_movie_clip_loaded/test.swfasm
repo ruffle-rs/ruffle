@@ -1,0 +1,14 @@
+Swf(
+    version: 8,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        ExportAssets([(character: 1, name: "exported")]),
+        PlaceObject2(depth: 1, character: 1, name: "placedUntouched"),
+        PlaceObject2(depth: 2, character: 1, name: "placedLoaded"),
+        PlaceObject2(depth: 3, character: 1, name: "placedFailed"),
+        PlaceObject2(depth: 4, character: 1, name: "placedUnloaded"),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

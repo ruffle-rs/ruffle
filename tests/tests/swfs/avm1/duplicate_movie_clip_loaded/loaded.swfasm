@@ -1,0 +1,9 @@
+Swf(
+    version: 7,
+    tags: [
+        DefineSprite(id: 1, tags: [ShowFrame]),
+        PlaceObject2(depth: 1, character: 1, name: "child"),
+        ShowFrame,
+        End,
+    ],
+)

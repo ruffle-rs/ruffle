@@ -1,0 +1,32 @@
+Swf(
+    version: 7,
+    tags: [
+        // ImportAssets
+        Raw(
+            code: 57,
+            data: InlineBytes([
+                "61 73 73 65 74 73 2e 73 77 66 00", // "assets.swf"
+                "02 00",                            // Asset count
+                "01 00",                            // Local character ID
+                "63 6c 69 70 00",                   // Export name "clip"
+                "02 00",                            // Local character ID
+                "73 68 61 72 65 64 49 64 00",       // Export name "sharedId"
+            ]),
+        ),
+        // Has the same ID as the second clip has in assets.swf.
+        DefineSprite(
+            id: 6,
+            tags: [
+                DoAction(Rascal(r#"trace("Local clip ran in " + this); stop();"#)),
+                ShowFrame,
+            ],
+        ),
+        PlaceObject2(depth: 1, character: 1, name: "original"),
+        PlaceObject2(depth: 2, character: 2, name: "sharedId"),
+        DoAction(Rascal(file: "frame1.as")),
+        ShowFrame,
+        DoAction(Rascal(r#"trace("// Done"); stop();"#)),
+        ShowFrame,
+        End,
+    ],
+)
