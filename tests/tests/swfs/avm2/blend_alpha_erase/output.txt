@@ -1,0 +1,90 @@
+alpha in normal: 102 62 127 190, beside: 255 64 128 192
+alpha in normal, nested: 102 62 127 190, beside: 255 64 128 192
+alpha in normal, without a layer: 102 62 127 190, beside: 255 64 128 192
+erase in normal: 153 63 126 191, beside: 255 64 128 192
+erase in normal, nested: 153 63 126 191, beside: 255 64 128 192
+erase in normal, without a layer: 153 63 126 191, beside: 255 64 128 192
+alpha in layer: 255 140 128 114, beside: 255 64 128 192
+alpha in layer, nested: 255 140 128 114, beside: 255 64 128 192
+alpha in layer, without a layer: 255 140 128 114, beside: 255 64 128 192
+erase in layer: 255 115 127 140, beside: 255 64 128 192
+erase in layer, nested: 255 115 127 140, beside: 255 64 128 192
+erase in layer, without a layer: 255 115 127 140, beside: 255 64 128 192
+alpha in multiply: 255 134 102 57, beside: 255 48 64 48
+alpha in multiply, nested: 255 134 102 57, beside: 255 48 64 48
+alpha in multiply, without a layer: 255 134 102 57, beside: 255 48 64 48
+erase in multiply: 255 105 89 54, beside: 255 48 64 48
+erase in multiply, nested: 255 105 89 54, beside: 255 48 64 48
+erase in multiply, without a layer: 255 105 89 54, beside: 255 48 64 48
+alpha in screen: 255 198 153 120, beside: 255 207 191 207
+alpha in screen, nested: 255 198 153 120, beside: 255 207 191 207
+alpha in screen, without a layer: 255 198 153 120, beside: 255 207 191 207
+erase in screen: 255 201 165 150, beside: 255 207 191 207
+erase in screen, nested: 255 201 165 150, beside: 255 207 191 207
+erase in screen, without a layer: 255 201 165 150, beside: 255 207 191 207
+alpha in lighten: 255 192 128 114, beside: 255 192 128 192
+alpha in lighten, nested: 255 192 128 114, beside: 255 192 128 192
+alpha in lighten, without a layer: 255 192 128 114, beside: 255 192 128 192
+erase in lighten: 255 192 128 140, beside: 255 192 128 192
+erase in lighten, nested: 255 192 128 140, beside: 255 192 128 192
+erase in lighten, without a layer: 255 192 128 140, beside: 255 192 128 192
+alpha in darken: 255 140 127 64, beside: 255 64 128 64
+alpha in darken, nested: 255 140 127 64, beside: 255 64 128 64
+alpha in darken, without a layer: 255 140 127 64, beside: 255 64 128 64
+erase in darken: 255 114 127 64, beside: 255 64 128 64
+erase in darken, nested: 255 114 127 64, beside: 255 64 128 64
+erase in darken, without a layer: 255 114 127 64, beside: 255 64 128 64
+alpha in difference: 255 167 77 88, beside: 255 128 0 128
+alpha in difference, nested: 255 167 77 88, beside: 255 128 0 128
+alpha in difference, without a layer: 255 167 77 88, beside: 255 128 0 128
+erase in difference: 255 154 52 102, beside: 255 128 0 128
+erase in difference, nested: 255 154 52 102, beside: 255 128 0 128
+erase in difference, without a layer: 255 154 52 102, beside: 255 128 0 128
+alpha in add: 255 217 179 140, beside: 255 255 255 255
+alpha in add, nested: 255 217 179 140, beside: 255 255 255 255
+alpha in add, without a layer: 255 217 179 140, beside: 255 255 255 255
+erase in add: 255 230 204 179, beside: 255 255 255 255
+erase in add, nested: 255 230 204 179, beside: 255 255 255 255
+erase in add, without a layer: 255 230 204 179, beside: 255 255 255 255
+alpha in subtract: 255 167 77 0, beside: 255 128 0 0
+alpha in subtract, nested: 255 167 77 0, beside: 255 128 0 0
+alpha in subtract, without a layer: 255 167 77 0, beside: 255 128 0 0
+erase in subtract: 255 154 52 0, beside: 255 128 0 0
+erase in subtract, nested: 255 154 52 0, beside: 255 128 0 0
+erase in subtract, without a layer: 255 154 52 0, beside: 255 128 0 0
+alpha in invert: 255 140 127 114, beside: 255 63 127 191
+alpha in invert, nested: 255 140 127 114, beside: 255 63 127 191
+alpha in invert, without a layer: 255 140 127 114, beside: 255 63 127 191
+erase in invert: 255 114 127 140, beside: 255 63 127 191
+erase in invert, nested: 255 114 127 140, beside: 255 63 127 191
+erase in invert, without a layer: 255 114 127 140, beside: 255 63 127 191
+alpha in alpha: 102 190 127 62, beside: 255 192 128 64
+alpha in alpha, nested: 102 190 127 62, beside: 255 192 128 64
+alpha in alpha, without a layer: 102 190 127 62, beside: 255 192 128 64
+erase in alpha: 153 191 126 63, beside: 255 192 128 64
+erase in alpha, nested: 153 191 126 63, beside: 255 192 128 64
+erase in alpha, without a layer: 153 191 126 63, beside: 255 192 128 64
+alpha in erase: 153 191 126 63, beside: 0 0 0 0
+alpha in erase, nested: 153 191 126 63, beside: 0 0 0 0
+alpha in erase, without a layer: 153 191 126 63, beside: 0 0 0 0
+erase in erase: 102 190 127 62, beside: 0 0 0 0
+erase in erase, nested: 102 190 127 62, beside: 0 0 0 0
+erase in erase, without a layer: 102 190 127 62, beside: 0 0 0 0
+alpha in overlay: 255 179 127 76, beside: 255 160 128 96
+alpha in overlay, nested: 255 179 127 76, beside: 255 160 128 96
+alpha in overlay, without a layer: 255 179 127 76, beside: 255 160 128 96
+erase in overlay: 255 172 127 83, beside: 255 160 128 96
+erase in overlay, nested: 255 172 127 83, beside: 255 160 128 96
+erase in overlay, without a layer: 255 172 127 83, beside: 255 160 128 96
+alpha in hardlight: 255 152 128 101, beside: 255 96 128 160
+alpha in hardlight, nested: 255 152 128 101, beside: 255 96 128 160
+alpha in hardlight, without a layer: 255 152 128 101, beside: 255 96 128 160
+erase in hardlight: 255 134 127 121, beside: 255 96 128 160
+erase in hardlight, nested: 255 134 127 121, beside: 255 96 128 160
+erase in hardlight, without a layer: 255 134 127 121, beside: 255 96 128 160
+alpha in shader: 255 140 128 114, beside: 255 64 128 192
+alpha in shader, nested: 255 140 128 114, beside: 255 64 128 192
+alpha in shader, without a layer: 255 140 128 114, beside: 255 64 128 192
+erase in shader: 255 115 127 140, beside: 255 64 128 192
+erase in shader, nested: 255 115 127 140, beside: 255 64 128 192
+erase in shader, without a layer: 255 115 127 140, beside: 255 64 128 192

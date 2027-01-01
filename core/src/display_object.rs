@@ -222,6 +222,13 @@ pub struct RenderOptions {
     ///
     /// Matrix is applied by default.
     pub apply_matrix: bool,
+
+    /// Whether to apply object's blend mode.
+    ///
+    /// BitmapData.draw ignores it, and takes the blend mode as an argument.
+    ///
+    /// Blend mode is applied by default.
+    pub apply_blend_mode: bool,
 }
 
 impl Default for RenderOptions {
@@ -230,6 +237,7 @@ impl Default for RenderOptions {
             apply_transform: true,
             skip_masks: true,
             apply_matrix: true,
+            apply_blend_mode: true,
         }
     }
 }
@@ -955,7 +963,11 @@ pub fn render_base<'gc>(
         context.transform_stack.push(&transform);
     }
 
-    let blend_mode = this.blend_mode();
+    let blend_mode = if options.apply_blend_mode {
+        this.blend_mode()
+    } else {
+        ExtendedBlendMode::Normal
+    };
     // Unknown blend modes are drawn as normal.
     let original_commands = if !matches!(
         blend_mode,
