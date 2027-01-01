@@ -1,0 +1,15 @@
+num_ticks = 1
+
+[subtests.fp23]
+output_path = "output.fp23.txt"
+player_options.version = 23
+
+[subtests.fp24]
+output_path = "output.fp24.txt"
+player_options.version = 24
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8

@@ -151,9 +151,9 @@ impl<'gc> ArrayBuilder<'gc> {
         let mut constructor = activation.resolve_class([istr!(activation, "Array")]);
         let proto = constructor.and_then(|c| c.prototype(activation));
 
-        // Flash Player 9-17 doesn't set `constructor` when global `Array` has no `prototype`.
-        // Flash Player 24+ does (versions in between are untested).
-        if proto.is_none() && activation.context.player_version <= fp!("17") {
+        // Flash Player 9-23 doesn't set `constructor` when global `Array` has no `prototype`.
+        // Flash Player 24+ does.
+        if proto.is_none() && activation.context.player_version <= fp!("23") {
             constructor = None;
         }
 
