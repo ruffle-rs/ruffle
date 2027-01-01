@@ -1,0 +1,225 @@
+// AsciiToChar with 0 of 1 values
+string 
+// CharToAscii with 0 of 1 values
+number 0
+// MBAsciiToChar with 0 of 1 values
+string 
+// MBCharToAscii with 0 of 1 values
+number 0
+// StringLength with 0 of 1 values
+number 0
+// MBStringLength with 0 of 1 values
+number 0
+// Increment with 0 of 1 values
+number 1
+// Decrement with 0 of 1 values
+number -1
+// Not with 0 of 1 values
+boolean true
+// ToInteger with 0 of 1 values
+number 0
+// ToNumber with 0 of 1 values
+number 0
+// ToString with 0 of 1 values
+string 
+// TypeOf with 0 of 1 values
+string undefined
+// TargetPath with 0 of 1 values
+undefined 
+// Delete2 with 0 of 1 values
+boolean false
+// InitArray with 0 of 1 values
+object 
+// InitObject with 0 of 1 values
+object [object Object]
+// PushDuplicate with 0 of 1 values
+undefined 
+// RandomNumber with 0 of 1 values
+number 0
+// GetVariable with 0 of 1 values
+undefined 
+// Add with 0 of 2 values
+number 0
+// Add with 1 of 2 values
+number 1
+// Add2 with 0 of 2 values
+number 0
+// Add2 with 1 of 2 values
+string 1
+// Subtract with 0 of 2 values
+number 0
+// Subtract with 1 of 2 values
+number -1
+// Multiply with 0 of 2 values
+number 0
+// Multiply with 1 of 2 values
+number 0
+// Divide with 0 of 2 values
+number NaN
+// Divide with 1 of 2 values
+number 0
+// Modulo with 0 of 2 values
+number NaN
+// Modulo with 1 of 2 values
+number 0
+// And with 0 of 2 values
+boolean false
+// And with 1 of 2 values
+boolean false
+// Or with 0 of 2 values
+boolean false
+// Or with 1 of 2 values
+boolean true
+// BitAnd with 0 of 2 values
+number 0
+// BitAnd with 1 of 2 values
+number 0
+// BitOr with 0 of 2 values
+number 0
+// BitOr with 1 of 2 values
+number 1
+// BitXor with 0 of 2 values
+number 0
+// BitXor with 1 of 2 values
+number 1
+// BitLShift with 0 of 2 values
+number 0
+// BitLShift with 1 of 2 values
+number 0
+// BitRShift with 0 of 2 values
+number 0
+// BitRShift with 1 of 2 values
+number 0
+// BitURShift with 0 of 2 values
+number 0
+// BitURShift with 1 of 2 values
+number 0
+// Equals with 0 of 2 values
+boolean true
+// Equals with 1 of 2 values
+boolean false
+// Equals2 with 0 of 2 values
+boolean true
+// Equals2 with 1 of 2 values
+boolean false
+// StrictEquals with 0 of 2 values
+boolean true
+// StrictEquals with 1 of 2 values
+boolean false
+// Less with 0 of 2 values
+boolean false
+// Less with 1 of 2 values
+boolean true
+// Less2 with 0 of 2 values
+boolean false
+// Less2 with 1 of 2 values
+boolean true
+// Greater with 0 of 2 values
+boolean false
+// Greater with 1 of 2 values
+boolean false
+// StringAdd with 0 of 2 values
+string 
+// StringAdd with 1 of 2 values
+string 1
+// StringEquals with 0 of 2 values
+boolean true
+// StringEquals with 1 of 2 values
+boolean false
+// StringLess with 0 of 2 values
+boolean false
+// StringLess with 1 of 2 values
+boolean true
+// StringGreater with 0 of 2 values
+boolean false
+// StringGreater with 1 of 2 values
+boolean false
+// InstanceOf with 0 of 2 values
+boolean false
+// InstanceOf with 1 of 2 values
+boolean false
+// CastOp with 0 of 2 values
+null null
+// CastOp with 1 of 2 values
+null null
+// GetMember with 0 of 2 values
+undefined 
+// GetMember with 1 of 2 values
+undefined 
+// GetProperty with 0 of 2 values
+number 0
+// GetProperty with 1 of 2 values
+number 0
+// Delete with 0 of 2 values
+boolean false
+// Delete with 1 of 2 values
+boolean false
+// CallMethod with 0 of 2 values
+undefined 
+// CallMethod with 1 of 2 values
+undefined 
+// NewMethod with 0 of 2 values
+undefined 
+// NewMethod with 1 of 2 values
+undefined 
+// StackSwap with 0 of 2 values
+undefined 
+// StackSwap with 1 of 2 values
+undefined 
+// StringExtract with 0 of 3 values
+string 
+// StringExtract with 1 of 3 values
+string 
+// StringExtract with 2 of 3 values
+string 
+// MBStringExtract with 0 of 3 values
+string 
+// MBStringExtract with 1 of 3 values
+string 
+// MBStringExtract with 2 of 3 values
+string 
+// SetVariable with 0 of 2 values
+next
+// SetVariable with 1 of 2 values
+next
+// SetMember with 0 of 3 values
+next
+// SetMember with 1 of 3 values
+next
+// SetMember with 2 of 3 values
+next
+// DefineLocal with 0 of 2 values
+next
+// DefineLocal with 1 of 2 values
+next
+// DefineLocal2 with 0 of 1 values
+next
+// SetProperty with 0 of 3 values
+next
+// SetProperty with 1 of 3 values
+next
+// SetProperty with 2 of 3 values
+next
+// Pop with 0 of 1 values
+next
+// Trace with 0 of 1 values
+undefined
+next
+// StackSwap with 1 of 2 values, both results
+undefined
+1
+// PushDuplicate with 0 of 1 values, both results
+undefined
+undefined
+// InitArray with 2 of 3 elements
+b,a,
+// CallFunction with 1 of 3 arguments
+f: 1, x, , 
+result
+// CallMethod with 1 of 3 arguments
+f: 1, x, , 
+result
+// Values after all sections
+undefined
+undefined
+undefined

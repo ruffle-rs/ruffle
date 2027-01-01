@@ -1,0 +1,183 @@
+// Tests how unusual tags on the timeline are handled: referring to unknown or
+// wrong characters, placing on occupied depths, moving and removing empty
+// depths, extreme depths, repeated names, redefined characters and sprites with
+// a wrong number of frames.
+//
+// Every frame contains one group of tags, and then traces what is on the
+// timeline using functions from test.as.
+Swf(
+    version: 5,
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DefineShape(
+            id: 1,
+            bounds: (width: 10, height: 10),
+            shape: (
+                fill_styles: [Solid("#FF0000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 10),
+                    StraightEdge(dy: 10),
+                    StraightEdge(dx: -10),
+                    StraightEdge(dy: -10),
+                ],
+            ),
+        ),
+        DefineSprite(id: 2, tags: [PlaceObject2(depth: 1, character: 1), ShowFrame]),
+        DefineSprite(id: 3, tags: [ShowFrame]),
+        DefineButton(
+            id: 4,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+                (states: [Over], character: 99, depth: 2),
+            ],
+            actions: InlineBytes("00"),
+        ),
+        DoAction(Rascal(file: "test.as")),
+
+        // PlaceObject
+        PlaceObject(character: 2, depth: 1, matrix: (translate_x: 5, translate_y: 7), color_transform: (red_mult: 0.5, green_add: 20)),
+        DoAction(Rascal(r#"dump("PlaceObject");"#)),
+        ShowFrame,
+
+        // PlaceObject on an occupied depth
+        PlaceObject(character: 3, depth: 1),
+        DoAction(Rascal(r#"dump("PlaceObject on an occupied depth");"#)),
+        ShowFrame,
+
+        // RemoveObject
+        RemoveObject(character: 2, depth: 1),
+        DoAction(Rascal(r#"dump("RemoveObject");"#)),
+        ShowFrame,
+
+        // RemoveObject of another character
+        PlaceObject2(depth: 1, character: 2, name: "a"),
+        RemoveObject(character: 3, depth: 1),
+        DoAction(Rascal(r#"dump("RemoveObject of another character");"#)),
+        ShowFrame,
+
+        // RemoveObject of an empty depth
+        RemoveObject(character: 2, depth: 5),
+        RemoveObject2(depth: 6),
+        DoAction(Rascal(r#"dump("RemoveObject of an empty depth");"#)),
+        ShowFrame,
+
+        // PlaceObject2 of an unknown character
+        PlaceObject2(depth: 1, character: 99, name: "unknown"),
+        DoAction(Rascal(r#"dump("PlaceObject2 of an unknown character");"#)),
+        ShowFrame,
+
+        // PlaceObject2 that moves to an unknown character
+        PlaceObject2(depth: 1, character: 2, name: "b"),
+        PlaceObject2(depth: 1, move: true, character: 99, matrix: (translate_x: 3)),
+        DoAction(Rascal(r#"dump("PlaceObject2 that moves to an unknown character");"#)),
+        ShowFrame,
+
+        // PlaceObject2 that moves an empty depth
+        RemoveObject2(depth: 1),
+        PlaceObject2(depth: 1, move: true, matrix: (translate_x: 3)),
+        DoAction(Rascal(r#"dump("PlaceObject2 that moves an empty depth");"#)),
+        ShowFrame,
+
+        // PlaceObject2 that moves an empty depth to a character
+        PlaceObject2(depth: 1, move: true, character: 2, name: "c"),
+        DoAction(Rascal(r#"dump("PlaceObject2 that moves an empty depth to a character");"#)),
+        ShowFrame,
+
+        // PlaceObject2 that moves to another character
+        PlaceObject2(depth: 1, move: true, character: 3, name: "f", matrix: (translate_x: 4)),
+        DoAction(Rascal(r#"dump("PlaceObject2 that moves to another character");"#)),
+        ShowFrame,
+
+        // PlaceObject2 that moves to a shape
+        PlaceObject2(depth: 1, move: true, character: 1),
+        DoAction(Rascal(r#"dump("PlaceObject2 that moves to a shape");"#)),
+        ShowFrame,
+
+        // Depths 0 and 65535
+        RemoveObject2(depth: 1),
+        PlaceObject2(depth: 0, character: 2, name: "zero"),
+        PlaceObject2(depth: 65535, character: 2, name: "max"),
+        DoAction(Rascal(r#"dump("Depths 0 and 65535");"#)),
+        ShowFrame,
+
+        // Removed depths 0 and 65535
+        RemoveObject2(depth: 0),
+        RemoveObject2(depth: 65535),
+        DoAction(Rascal(r#"dump("Removed depths 0 and 65535");"#)),
+        ShowFrame,
+
+        // Names
+        PlaceObject2(depth: 1, character: 2, name: ""),
+        PlaceObject2(depth: 2, character: 2, name: "a.b"),
+        PlaceObject2(depth: 3, character: 2, name: "same"),
+        PlaceObject2(depth: 4, character: 2, name: "same"),
+        PlaceObject2(depth: 5, character: 2, name: "1"),
+        DoAction(Rascal(r#"dump("Names");"#)),
+        ShowFrame,
+
+        // Tags that refer to unknown characters
+        RemoveObject2(depth: 1),
+        RemoveObject2(depth: 2),
+        RemoveObject2(depth: 3),
+        RemoveObject2(depth: 4),
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 1, character: 2, name: "sprite"),
+        DefineScalingGrid(character: 99, splitter: (x: 1, y: 1, width: 1, height: 1)),
+        CsmTextSettings(text: 99),
+        DefineButtonSound(button: 99),
+        DefineButtonCxform(button: 99, color_transforms: [(red_mult: 0.5)]),
+        StartSound(sound: 99),
+        RemoveObject(character: 99, depth: 1),
+        DoAction(Rascal(r#"dump("Tags that refer to unknown characters");"#)),
+        ShowFrame,
+
+        // Tags that refer to characters of another type
+        DefineScalingGrid(character: 1, splitter: (x: 1, y: 1, width: 1, height: 1)),
+        CsmTextSettings(text: 2),
+        DefineButtonSound(button: 2),
+        DefineButtonCxform(button: 2, color_transforms: [(red_mult: 0.5)]),
+        StartSound(sound: 2),
+        DoAction(Rascal(r#"dump("Tags that refer to characters of another type");"#)),
+        ShowFrame,
+
+        // Button
+        RemoveObject2(depth: 1),
+        PlaceObject2(depth: 1, character: 4, name: "button"),
+        DefineButtonSound(button: 4),
+        DoAction(Rascal(r#"dump("Button");"#)),
+        ShowFrame,
+
+        // Redefined characters
+        RemoveObject2(depth: 1),
+        DefineSprite(id: 2, tags: [PlaceObject2(depth: 1, character: 1), PlaceObject2(depth: 2, character: 1, matrix: (translate_x: 30)), ShowFrame]),
+        PlaceObject2(depth: 1, character: 2, name: "redefined"),
+        DoAction(Rascal(r#"dump("Redefined characters");"#)),
+        ShowFrame,
+
+        // Sprite without frames
+        RemoveObject2(depth: 1),
+        DefineSprite(id: 6, num_frames: 0, tags: []),
+        PlaceObject2(depth: 1, character: 6, name: "empty"),
+        DoAction(Rascal(r#"dump("Sprite without frames");"#)),
+        ShowFrame,
+
+        // Sprite with fewer frames than declared
+        RemoveObject2(depth: 1),
+        DefineSprite(id: 7, num_frames: 5, tags: [ShowFrame, ShowFrame, End]),
+        PlaceObject2(depth: 1, character: 7, name: "fewer"),
+        DoAction(Rascal(r#"dump("Sprite with fewer frames than declared");"#)),
+        ShowFrame,
+
+        // Sprite with more frames than declared
+        RemoveObject2(depth: 1),
+        DefineSprite(id: 8, num_frames: 1, tags: [ShowFrame, ShowFrame, ShowFrame, End]),
+        PlaceObject2(depth: 1, character: 8, name: "more"),
+        DoAction(Rascal(r#"dump("Sprite with more frames than declared");"#)),
+        ShowFrame,
+        End,
+    ],
+)

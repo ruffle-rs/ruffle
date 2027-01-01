@@ -1,0 +1,89 @@
+// PlaceObject
+frame: 1, size: 10, 10
+properties: instance1
+  -16383: movieclip _level0.instance1, name: instance1, position: 5, 7, size: 10, 10, frames: 1/1, color: 50, 20
+    -16383: not a clip
+// PlaceObject on an occupied depth
+frame: 2, size: 10, 10
+properties: instance1
+  -16383: movieclip _level0.instance1, name: instance1, position: 5, 7, size: 10, 10, frames: 1/1, color: 50, 20
+    -16383: not a clip
+// RemoveObject
+frame: 3, size: 0, 0
+properties: 
+// RemoveObject of another character
+frame: 4, size: 0, 0
+properties: 
+// RemoveObject of an empty depth
+frame: 5, size: 0, 0
+properties: 
+// PlaceObject2 of an unknown character
+frame: 6, size: 0, 0
+properties: 
+// PlaceObject2 that moves to an unknown character
+frame: 7, size: 10, 10
+properties: b
+  -16383: movieclip _level0.b, name: b, position: 3, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+// PlaceObject2 that moves an empty depth
+frame: 8, size: 0, 0
+properties: 
+// PlaceObject2 that moves an empty depth to a character
+frame: 9, size: 0, 0
+properties: 
+// PlaceObject2 that moves to another character
+frame: 10, size: 0, 0
+properties: 
+// PlaceObject2 that moves to a shape
+frame: 11, size: 0, 0
+properties: 
+// Depths 0 and 65535
+frame: 12, size: 10, 10
+properties: max,zero
+  -16384: movieclip _level0.zero, name: zero, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+  49151: movieclip _level0.max, name: max, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+// Removed depths 0 and 65535
+frame: 13, size: 0, 0
+properties: 
+// Names
+frame: 14, size: 10, 10
+properties: 1,same,same,a.b,
+  -16383: movieclip _level0., name: , position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+  -16382: movieclip _level0.a.b, name: a.b, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+  -16381: movieclip _level0.same, name: same, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+  -16380: movieclip _level0.same, name: same, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+  -16379: movieclip _level0.1, name: 1, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+// Tags that refer to unknown characters
+frame: 15, size: 0, 0
+properties: 
+// Tags that refer to characters of another type
+frame: 16, size: 0, 0
+properties: 
+// Button
+frame: 17, size: 10, 10
+properties: button
+  -16383: not a clip
+// Redefined characters
+frame: 18, size: 10, 10
+properties: redefined
+  -16383: movieclip _level0.redefined, name: redefined, position: 0, 0, size: 10, 10, frames: 1/1, color: 100, 0
+    -16383: not a clip
+// Sprite without frames
+frame: 19, size: 0, 0
+properties: empty
+  -16383: movieclip _level0.empty, name: empty, position: 0, 0, size: 0, 0, frames: 0/0, color: 100, 0
+// Sprite with fewer frames than declared
+frame: 20, size: 0, 0
+properties: fewer
+  -16383: movieclip _level0.fewer, name: fewer, position: 0, 0, size: 0, 0, frames: 1/5, color: 100, 0
+// Sprite with more frames than declared
+frame: 21, size: 0, 0
+properties: more
+  -16383: movieclip _level0.more, name: more, position: 0, 0, size: 0, 0, frames: 1/1, color: 100, 0

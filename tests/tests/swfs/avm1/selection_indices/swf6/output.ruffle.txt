@@ -1,0 +1,80 @@
+// setSelection
+(): undefined, abcdef, 2-4, caret 4
+(0): undefined, abcdef, 0-6, caret 6
+(3): undefined, abcdef, 3-6, caret 6
+(6): undefined, abcdef, 6-6, caret 6
+(7): undefined, abcdef, 6-6, caret 6
+(-1): undefined, abcdef, 0-6, caret 6
+(0, 0): undefined, abcdef, 0-0, caret 0
+(0, 6): undefined, abcdef, 0-6, caret 6
+(0, 100): undefined, abcdef, 0-6, caret 6
+(6, 6): undefined, abcdef, 6-6, caret 6
+(7, 8): undefined, abcdef, 6-6, caret 6
+(100, 200): undefined, abcdef, 6-6, caret 6
+(4, 2): undefined, abcdef, 2-4, caret 2
+(6, 0): undefined, abcdef, 0-6, caret 0
+(-1, 3): undefined, abcdef, 0-3, caret 3
+(3, -1): undefined, abcdef, 0-3, caret 0
+(-2, -1): undefined, abcdef, 0-0, caret 0
+(1.9, 3.9): undefined, abcdef, 1-3, caret 3
+("1", "3"): undefined, abcdef, 1-3, caret 3
+("", "x"): undefined, abcdef, 0-0, caret 0
+(undefined, 3): undefined, abcdef, 0-3, caret 3
+(3, undefined): undefined, abcdef, 0-3, caret 0
+(undefined): undefined, abcdef, 0-6, caret 6
+(null, 3): undefined, abcdef, 0-3, caret 3
+(3, null): undefined, abcdef, 0-3, caret 0
+(NaN, NaN): undefined, abcdef, 0-0, caret 0
+(Infinity, 1): undefined, abcdef, 0-1, caret 1
+(1, Infinity): undefined, abcdef, 0-1, caret 0
+(true, false): undefined, abcdef, 0-1, caret 0
+([object Object], [object Object]): undefined, abcdef, 0-0, caret 0
+(2147483647, 2147483648): undefined, abcdef, 0-6, caret 0
+(-2147483648, 4294967297): undefined, abcdef, 0-1, caret 1
+(1, 3, 5): undefined, abcdef, 1-3, caret 3
+first argument
+second argument
+noisy: undefined, abcdef, 1-3, caret 3
+// replaceSel
+("X"): undefined, abXef, 3-3, caret 3
+(""): undefined, abef, 2-2, caret 2
+("XYZ"): undefined, abXYZef, 5-5, caret 5
+(undefined): undefined, abef, 2-2, caret 2
+(null): undefined, abnullef, 6-6, caret 6
+(5): undefined, ab5ef, 3-3, caret 3
+(): undefined, abef, 2-2, caret 2
+empty selection: undefined, abcXYZdef, 6-6, caret 6
+empty selection and text: undefined, abcdef, 3-3, caret 3
+everything selected, empty text: undefined, , 0-0, caret 0
+reversed selection: undefined, abXYZef, 5-5, caret 5
+unfocused: XYZabcdef, -1--1, caret -1
+without focus: undefined, XYZabcdef, 0-9, caret 9
+// changes of the text
+shorter text: undefined, abc, 2-4, caret 4
+empty text: undefined, , 2-4, caret 4
+longer text: undefined, abcdefgh, 2-4, caret 4
+// without a focused text field
+nothing: null, -1--1, caret -1
+clip: _level0.clip, -1--1, caret -1
+// setFocus
+("field") string: true, _level0.field
+("_root.field") string: true, _level0.field
+("/field") string: true, _level0.field
+("_level0.field") string: true, _level0.field
+("clip.inner") string: true, _level0.clip.inner
+("clip/inner") string: true, _level0.clip.inner
+("clip") string: true, _level0.clip
+("disabled") string: false, _level0.other
+("missing") string: false, _level0.other
+("") string: false, _level0.other
+(undefined) undefined: true, null
+(null) null: true, null
+(_level0) movieclip: false, _level0.other
+(_level0.field) object: true, _level0.field
+(_level0.clip.inner) object: true, _level0.clip.inner
+(_level0.clip) movieclip: true, _level0.clip
+(_level0.disabled) movieclip: false, _level0.other
+([object Object]) object: false, _level0.other
+(5) number: false, _level0.other
+(true) boolean: false, _level0.other
+(): false, _level0.other

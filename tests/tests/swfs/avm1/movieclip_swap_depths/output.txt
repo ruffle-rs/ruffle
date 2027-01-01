@@ -1,0 +1,250 @@
+// siblings
+clip: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+lower clip: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+text field: undefined, a=30 b=10 c=20 field=3 next=31 children=5,6
+itself: undefined, no change
+// other clips
+child: undefined, no change
+child of a sibling: undefined, no change
+parent: undefined, no change
+root: undefined, no change
+removed: undefined, no change
+parent called on a child: undefined, no change
+// paths
+"b" method: undefined, no change
+"b" call: undefined, no change
+"b" apply: undefined, no change
+"b" method, tellTarget: undefined, no change
+"b" call, tellTarget: undefined, no change
+"missing" method: undefined, no change
+"missing" call: undefined, no change
+"missing" apply: undefined, no change
+"missing" method, tellTarget: undefined, no change
+"missing" call, tellTarget: undefined, no change
+"field" method: undefined, no change
+"field" call: undefined, no change
+"field" apply: undefined, no change
+"field" method, tellTarget: undefined, no change
+"field" call, tellTarget: undefined, no change
+"child" method: undefined, no change
+"child" call: undefined, no change
+"child" apply: undefined, no change
+"child" method, tellTarget: undefined, no change
+"child" call, tellTarget: undefined, no change
+"../b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"../b" call: undefined, no change
+"../b" apply: undefined, no change
+"../b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"../b" call, tellTarget: undefined, no change
+"_parent.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent.b" call: undefined, no change
+"_parent.b" apply: undefined, no change
+"_parent.b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent.b" call, tellTarget: undefined, no change
+"_parent/b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent/b" call: undefined, no change
+"_parent/b" apply: undefined, no change
+"_parent/b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent/b" call, tellTarget: undefined, no change
+"../field" method: undefined, a=30 b=10 c=20 field=3 next=31 children=5,6
+"../field" call: undefined, no change
+"../field" apply: undefined, no change
+"../field" method, tellTarget: undefined, a=30 b=10 c=20 field=3 next=31 children=5,6
+"../field" call, tellTarget: undefined, no change
+"container.b" method: undefined, no change
+"container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container.b" method, tellTarget: undefined, no change
+"container.b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container/b" method: undefined, no change
+"container/b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container/b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container/b" method, tellTarget: undefined, no change
+"container/b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container:b" method: undefined, no change
+"container:b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container:b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container:b" method, tellTarget: undefined, no change
+"container:b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"../container/b" method: undefined, no change
+"../container/b" call: undefined, no change
+"../container/b" apply: undefined, no change
+"../container/b" method, tellTarget: undefined, no change
+"../container/b" call, tellTarget: undefined, no change
+"caller.container.b" method: undefined, no change
+"caller.container.b" call: undefined, no change
+"caller.container.b" apply: undefined, no change
+"caller.container.b" method, tellTarget: undefined, no change
+"caller.container.b" call, tellTarget: undefined, no change
+"_root.container.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" method, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" call, tellTarget: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b/child" method: undefined, no change
+"/container/b/child" call: undefined, no change
+"/container/b/child" apply: undefined, no change
+"/container/b/child" method, tellTarget: undefined, no change
+"/container/b/child" call, tellTarget: undefined, no change
+".." method: undefined, no change
+".." call: undefined, no change
+".." apply: undefined, no change
+".." method, tellTarget: undefined, no change
+".." call, tellTarget: undefined, no change
+"_root" method: undefined, no change
+"_root" call: undefined, no change
+"_root" apply: undefined, no change
+"_root" method, tellTarget: undefined, no change
+"_root" call, tellTarget: undefined, no change
+"/" method: undefined, no change
+"/" call: undefined, no change
+"/" apply: undefined, no change
+"/" method, tellTarget: undefined, no change
+"/" call, tellTarget: undefined, no change
+"this" method: undefined, no change
+"this" call: undefined, no change
+"this" apply: undefined, no change
+"this" method, tellTarget: undefined, no change
+"this" call, tellTarget: undefined, no change
+"" method: undefined, no change
+"" call: undefined, no change
+"" apply: undefined, no change
+"" method, tellTarget: undefined, no change
+"" call, tellTarget: undefined, no change
+"undefined" method: undefined, no change
+"undefined" call: undefined, no change
+"undefined" apply: undefined, no change
+"undefined" method, tellTarget: undefined, no change
+"undefined" call, tellTarget: undefined, no change
+// depths
+0: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+3: undefined, no change
+10: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+20: undefined, a=20 b=10 c=3 field=30 next=31 children=5,6
+30: undefined, a=30 b=10 c=20 field=3 next=31 children=5,6
+15: undefined, a=15 b=10 c=20 field=30 next=31 children=5,6
+5: undefined, a=5 b=10 c=20 field=30 next=31 children=5,6
+-1: undefined, a=-1 b=10 c=20 field=30 next=31 children=5,6
+-16384: undefined, a=-16384 b=10 c=20 field=30 next=31 children=5,6
+-16385: undefined, no change
+-16383: undefined, a=-16383 b=10 c=20 field=30 next=31 children=5,6
+1048575: undefined, a=1048575 b=10 c=20 field=30 next=1048576 children=5,6
+1048576: undefined, a=1048576 b=10 c=20 field=30 next=1048577 children=5,6
+2130690044: undefined, a=2130690044 b=10 c=20 field=30 next=2130690045 children=5,6
+2130690045: undefined, no change
+2130690046: undefined, no change
+2147483647: undefined, no change
+2147483648: undefined, no change
+4294967296: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+4294967306: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+-4294967296: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+10.5: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+10.99: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+-0.5: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+-1.5: undefined, a=-1 b=10 c=20 field=30 next=31 children=5,6
+NaN: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+Infinity: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+-Infinity: undefined, a=0 b=10 c=20 field=30 next=31 children=5,6
+// other types
+no arguments: undefined, no change
+undefined: undefined, no change
+null: undefined, no change
+true: undefined, no change
+"10": undefined, no change
+{}: undefined, no change
+[10]: undefined, no change
+new Number(10): undefined, no change
+two arguments: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+toString called
+noisy object: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+// swap back and forth
+with the clip: 2 1
+with its depth: 1 2
+to a free depth: 3 2 undefined
+to a vacated depth: 3 1 undefined
+enumeration: first,second
+removed at a negative depth: _level0.clips.second
+removed at a positive depth: undefined
+// paths used by code in another clip
+"b" method: undefined, no change
+"b" call: undefined, no change
+"b" apply: undefined, no change
+"missing" method: undefined, no change
+"missing" call: undefined, no change
+"missing" apply: undefined, no change
+"field" method: undefined, no change
+"field" call: undefined, no change
+"field" apply: undefined, no change
+"child" method: undefined, no change
+"child" call: undefined, no change
+"child" apply: undefined, no change
+"../b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"../b" call: undefined, no change
+"../b" apply: undefined, no change
+"_parent.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent.b" call: undefined, no change
+"_parent.b" apply: undefined, no change
+"_parent/b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_parent/b" call: undefined, no change
+"_parent/b" apply: undefined, no change
+"../field" method: undefined, a=30 b=10 c=20 field=3 next=31 children=5,6
+"../field" call: undefined, no change
+"../field" apply: undefined, no change
+"container.b" method: undefined, no change
+"container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container/b" method: undefined, no change
+"container/b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container/b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container:b" method: undefined, no change
+"container:b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"container:b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"../container/b" method: undefined, no change
+"../container/b" call: undefined, no change
+"../container/b" apply: undefined, no change
+"caller.container.b" method: undefined, no change
+"caller.container.b" call: undefined, no change
+"caller.container.b" apply: undefined, no change
+"_root.container.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_root.container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"_level0.container.b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" method: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" call: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b" apply: undefined, a=10 b=3 c=20 field=30 next=31 children=5,6
+"/container/b/child" method: undefined, no change
+"/container/b/child" call: undefined, no change
+"/container/b/child" apply: undefined, no change
+".." method: undefined, no change
+".." call: undefined, no change
+".." apply: undefined, no change
+"_root" method: undefined, no change
+"_root" call: undefined, no change
+"_root" apply: undefined, no change
+"/" method: undefined, no change
+"/" call: undefined, no change
+"/" apply: undefined, no change
+"this" method: undefined, no change
+"this" call: undefined, no change
+"this" apply: undefined, no change
+"" method: undefined, no change
+"" call: undefined, no change
+"" apply: undefined, no change
+"undefined" method: undefined, no change
+"undefined" call: undefined, no change
+"undefined" apply: undefined, no change
+// _root
+before: -16384
+after: 5

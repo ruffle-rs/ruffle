@@ -1,0 +1,217 @@
+// single field
+"name": same, b d c a f e
+"size": same, d a e c b f
+"mixed": same, a b f e c d
+"word": same, b d c e a f
+"rank": same, d c f a b e
+"missing": same, a b c d e f
+"id": same, a b c d e f
+"": same, a b c d e f
+undefined: same, a b c d e f
+null: same, a b c d e f
+5: same, a b c d e f
+true: same, a b c d e f
+[object Object]: same, a b c d e f
+array-like: same, a b c d e f
+no arguments: undefined, a b c d e f
+// options
+"name", 0: same, b d c a f e
+"size", 0: same, d a e c b f
+"mixed", 0: same, a b f e c d
+"word", 0: same, b d c e a f
+"rank", 0: same, d c f a b e
+"name", 1: same, c b a f d e
+"size", 1: same, d a e c b f
+"mixed", 1: same, a b f e c d
+"word", 1: same, c b e a d f
+"rank", 1: same, d c f a b e
+"name", 2: same, e f a c d b
+"size", 2: same, f b c e a d
+"mixed", 2: same, d c e f b a
+"word", 2: same, f a e c d b
+"rank", 2: same, e b a f c d
+"name", 4: number 0, a b c d e f
+"size", 4: number 0, a b c d e f
+"mixed", 4: number 0, a b c d e f
+"word", 4: same, b d c e a f
+"rank", 4: same, d c f a b e
+"name", 8: 1 3 2 0 5 4, a b c d e f
+"size", 8: 3 0 4 2 1 5, a b c d e f
+"mixed", 8: 0 1 5 4 2 3, a b c d e f
+"word", 8: 1 3 2 4 0 5, a b c d e f
+"rank", 8: 3 2 5 0 1 4, a b c d e f
+"name", 16: same, b d c a f e
+"size", 16: same, d b f a e c
+"mixed", 16: same, a b f e c d
+"word", 16: same, b d c e a f
+"rank", 16: same, d b e f a c
+"name", 3: same, e d f a b c
+"size", 3: same, f b c e a d
+"mixed", 3: same, d c e f b a
+"word", 3: same, f d a e b c
+"rank", 3: same, e b a f c d
+"name", 5: number 0, a b c d e f
+"size", 5: number 0, a b c d e f
+"mixed", 5: number 0, a b c d e f
+"word", 5: number 0, a b c d e f
+"rank", 5: same, d c f a b e
+"name", 9: 2 1 0 5 3 4, a b c d e f
+"size", 9: 3 0 4 2 1 5, a b c d e f
+"mixed", 9: 0 1 5 4 2 3, a b c d e f
+"word", 9: 2 1 4 0 3 5, a b c d e f
+"rank", 9: 3 2 5 0 1 4, a b c d e f
+"name", 17: same, c b a f d e
+"size", 17: same, d b f a e c
+"mixed", 17: same, a b f e c d
+"word", 17: same, c b e a d f
+"rank", 17: same, d b e f a c
+"name", 18: same, e f a c d b
+"size", 18: same, c e a f b d
+"mixed", 18: same, d c e f b a
+"word", 18: same, f a e c d b
+"rank", 18: same, c a f e b d
+"name", 10: 4 5 0 2 3 1, a b c d e f
+"size", 10: 5 1 2 4 0 3, a b c d e f
+"mixed", 10: 3 2 4 5 1 0, a b c d e f
+"word", 10: 5 0 4 2 3 1, a b c d e f
+"rank", 10: 4 1 0 5 2 3, a b c d e f
+"name", 12: number 0, a b c d e f
+"size", 12: number 0, a b c d e f
+"mixed", 12: number 0, a b c d e f
+"word", 12: 1 3 2 4 0 5, a b c d e f
+"rank", 12: 3 2 5 0 1 4, a b c d e f
+"name", 20: number 0, a b c d e f
+"size", 20: number 0, a b c d e f
+"mixed", 20: number 0, a b c d e f
+"word", 20: same, b d c e a f
+"rank", 20: same, d b e f a c
+"name", 24: 1 3 2 0 5 4, a b c d e f
+"size", 24: 3 1 5 0 4 2, a b c d e f
+"mixed", 24: 0 1 5 4 2 3, a b c d e f
+"word", 24: 1 3 2 4 0 5, a b c d e f
+"rank", 24: 3 1 4 5 0 2, a b c d e f
+"name", 28: number 0, a b c d e f
+"size", 28: number 0, a b c d e f
+"mixed", 28: number 0, a b c d e f
+"word", 28: 1 3 2 4 0 5, a b c d e f
+"rank", 28: 3 1 4 5 0 2, a b c d e f
+"name", 31: number 0, a b c d e f
+"size", 31: number 0, a b c d e f
+"mixed", 31: number 0, a b c d e f
+"word", 31: number 0, a b c d e f
+"rank", 31: 2 0 5 4 1 3, a b c d e f
+"name", 32: same, b d c a f e
+"size", 32: same, d a e c b f
+"mixed", 32: same, a b f e c d
+"word", 32: same, b d c e a f
+"rank", 32: same, d c f a b e
+"name", 64: same, b d c a f e
+"size", 64: same, d a e c b f
+"mixed", 64: same, a b f e c d
+"word", 64: same, b d c e a f
+"rank", 64: same, d c f a b e
+"name", -1: number 0, a b c d e f
+"size", -1: number 0, a b c d e f
+"mixed", -1: number 0, a b c d e f
+"word", -1: number 0, a b c d e f
+"rank", -1: 2 0 5 4 1 3, a b c d e f
+"name", 1.9: same, c b a f d e
+"size", 1.9: same, d a e c b f
+"mixed", 1.9: same, a b f e c d
+"word", 1.9: same, c b e a d f
+"rank", 1.9: same, d c f a b e
+"name", 4294967298: same, e f a c d b
+"size", 4294967298: same, f b c e a d
+"mixed", 4294967298: same, d c e f b a
+"word", 4294967298: same, f a e c d b
+"rank", 4294967298: same, e b a f c d
+"name", NaN: same, b d c a f e
+"size", NaN: same, d a e c b f
+"mixed", NaN: same, a b f e c d
+"word", NaN: same, b d c e a f
+"rank", NaN: same, d c f a b e
+"name", "1": same, b d c a f e
+"size", "1": same, d a e c b f
+"mixed", "1": same, a b f e c d
+"word", "1": same, b d c e a f
+"rank", "1": same, d c f a b e
+"name", "2": same, b d c a f e
+"size", "2": same, d a e c b f
+"mixed", "2": same, a b f e c d
+"word", "2": same, b d c e a f
+"rank", "2": same, d c f a b e
+"name", "x": same, b d c a f e
+"size", "x": same, d a e c b f
+"mixed", "x": same, a b f e c d
+"word", "x": same, b d c e a f
+"rank", "x": same, d c f a b e
+"name", undefined: same, b d c a f e
+"size", undefined: same, d a e c b f
+"mixed", undefined: same, a b f e c d
+"word", undefined: same, b d c e a f
+"rank", undefined: same, d c f a b e
+"name", null: same, b d c a f e
+"size", null: same, d a e c b f
+"mixed", null: same, a b f e c d
+"word", null: same, b d c e a f
+"rank", null: same, d c f a b e
+"name", true: same, b d c a f e
+"size", true: same, d a e c b f
+"mixed", true: same, a b f e c d
+"word", true: same, b d c e a f
+"rank", true: same, d c f a b e
+"name", [2]: same, b d c a f e
+"size", [2]: same, d a e c b f
+"mixed", [2]: same, a b f e c d
+"word", [2]: same, b d c e a f
+"rank", [2]: same, d c f a b e
+"name", [object Object]: same, b d c a f e
+"size", [object Object]: same, d a e c b f
+"mixed", [object Object]: same, a b f e c d
+"word", [object Object]: same, b d c e a f
+"rank", [object Object]: same, d c f a b e
+// multiple fields
+["name", "size"]: same, b d c a f e
+["size", "name"]: same, d a e c b f
+["size", "name"], 16: same, d b f a e c
+["size", "name"], 2: same, f b c e a d
+["size", "name"], [16, 0]: same, d b f a e c
+["size", "name"], [0, 2]: same, d a e c f b
+["size", "name"], [18, 2]: same, c e a f b d
+["size", "name"], [16]: same, d a e c b f
+["size", "name"], [16, 0, 0]: same, d a e c b f
+["size", "name"], [8, 0]: 3 0 4 2 1 5, a b c d e f
+["size", "name"], [0, 8]: same, d a e c b f
+["size", "name"], [4, 4]: same, d a e c b f
+["size", "name"], [4, 0]: same, d a e c b f
+["size", "name"], [0, 4]: same, d a e c b f
+["size", "word"], [0, 4]: same, d a e c b f
+["size", "name"], ["16", "2"]: same, d f b a e c
+["name"]: same, b d c a f e
+["name"], [2]: same, e a f c d b
+[]: same, a b c d e f
+[], 2: same, f e d c b a
+["missing", "name"]: same, b d c a f e
+[undefined, "name"]: same, b d c a f e
+// other elements
+primitives: 1 2 20 3, 1 2 20 3
+primitives, numeric: 1 2 3 20, 1 2 3 20
+primitives, descending: 3 20 2 1, 3 20 2 1
+strings by length: "a" "bb" "ccc", "a" "bb" "ccc"
+mixed: 5 a z "k" undefined, 5 a z "k" undefined
+empty: , 
+empty, unique: , 
+empty, indices: , 
+one element, unique: a, a
+sparse: a c undefined undefined, a c undefined undefined
+// getters and inherited properties
+getter called
+virtual property: 3
+virtual: a b c, a b c
+inherited: c b a, c b a
+toString called
+toString called
+noisy: b a, b a
+noisy, numeric: a b, a b
+// constants
+1 2 4 8 16

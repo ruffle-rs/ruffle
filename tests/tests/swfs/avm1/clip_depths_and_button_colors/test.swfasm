@@ -1,0 +1,135 @@
+// Tests masks with clip depths above, equal to and below their own depth, and
+// color transforms of buttons defined with DefineButtonCxform.
+//
+// Every frame places squares next to each other, and traces the color of each
+// square using functions from test.as.
+Swf(
+    version: 8,
+    frame_rate: 24,
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DefineShape(
+            id: 1,
+            bounds: (width: 10, height: 10),
+            shape: (
+                fill_styles: [Solid("#C08040")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 10),
+                    StraightEdge(dy: 10),
+                    StraightEdge(dx: -10),
+                    StraightEdge(dy: -10),
+                ],
+            ),
+        ),
+        DefineSprite(id: 2, tags: [PlaceObject2(depth: 1, character: 1), ShowFrame]),
+        DefineButton(
+            id: 3,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 2, matrix: (translate_x: 20)),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 3, matrix: (translate_x: 40)),
+            ],
+            actions: InlineBytes("00"),
+        ),
+        DefineButton(
+            id: 4,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 2, matrix: (translate_x: 20)),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 3, matrix: (translate_x: 40)),
+            ],
+            actions: InlineBytes("00"),
+        ),
+        DefineButton(
+            id: 5,
+            records: [
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 1),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 2, matrix: (translate_x: 20)),
+                (states: [Up, Over, Down, HitTest], character: 1, depth: 3, matrix: (translate_x: 40)),
+            ],
+            actions: InlineBytes("00"),
+        ),
+        DoAction(Rascal(file: "test.as")),
+
+        // No clip depths
+        PlaceObject2(depth: 5, character: 2, name: "a"),
+        PlaceObject2(depth: 6, character: 2, matrix: (translate_x: 20), name: "b"),
+        DoAction(Rascal(r#"dump("No clip depths");"#)),
+        ShowFrame,
+
+        // Clip depth above the mask
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 5, character: 2, name: "a", clip_depth: 6),
+        DoAction(Rascal(r#"dump("Clip depth above the mask");"#)),
+        ShowFrame,
+
+        // Clip depth equal to the depth of the mask
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 5, character: 2, name: "a", clip_depth: 5),
+        DoAction(Rascal(r#"dump("Clip depth equal to the depth of the mask");"#)),
+        ShowFrame,
+
+        // Clip depth below the mask
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 4, character: 2, matrix: (translate_x: 40), name: "c"),
+        PlaceObject2(depth: 5, character: 2, name: "a", clip_depth: 4),
+        DoAction(Rascal(r#"dump("Clip depth below the mask");"#)),
+        ShowFrame,
+
+        // Clip depth 0
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 5, character: 2, name: "a", clip_depth: 0),
+        DoAction(Rascal(r#"dump("Clip depth 0");"#)),
+        ShowFrame,
+
+        // Clip depth 65535
+        RemoveObject2(depth: 5),
+        PlaceObject2(depth: 5, character: 2, name: "a", clip_depth: 65535),
+        DoAction(Rascal(r#"dump("Clip depth 65535");"#)),
+        ShowFrame,
+
+        // Button without color transforms
+        RemoveObject2(depth: 4),
+        RemoveObject2(depth: 5),
+        RemoveObject2(depth: 6),
+        PlaceObject2(depth: 1, character: 3, name: "button"),
+        DoAction(Rascal(r#"dump("Button without color transforms");"#)),
+        ShowFrame,
+
+        // Color transforms after placing the button
+        DefineButtonCxform(button: 3, color_transforms: [(red_mult: 0.5), (green_mult: 0.5), (blue_mult: 0.5)]),
+        DoAction(Rascal(r#"dump("Color transforms after placing the button");"#)),
+        ShowFrame,
+
+        // Button placed again
+        RemoveObject2(depth: 1),
+        PlaceObject2(depth: 1, character: 3, name: "button"),
+        DoAction(Rascal(r#"dump("Button placed again");"#)),
+        ShowFrame,
+
+        // Fewer color transforms than records
+        RemoveObject2(depth: 1),
+        DefineButtonCxform(button: 4, color_transforms: [(red_mult: 0.5)]),
+        PlaceObject2(depth: 1, character: 4, name: "button"),
+        DoAction(Rascal(r#"dump("Fewer color transforms than records");"#)),
+        ShowFrame,
+
+        // Color transforms defined again
+        RemoveObject2(depth: 1),
+        DefineButtonCxform(button: 4, color_transforms: [(red_mult: 0.25), (green_mult: 0.25), (blue_mult: 0.25)]),
+        PlaceObject2(depth: 1, character: 4, name: "button"),
+        DoAction(Rascal(r#"dump("Color transforms defined again");"#)),
+        ShowFrame,
+
+        // More color transforms than records
+        RemoveObject2(depth: 1),
+        DefineButtonCxform(button: 5, color_transforms: [(red_mult: 0.25), (green_mult: 0.25), (blue_mult: 0.25), (red_mult: 0)]),
+        PlaceObject2(depth: 1, character: 5, name: "button"),
+        DoAction(Rascal(r#"dump("More color transforms than records");"#)),
+        ShowFrame,
+        End,
+    ],
+)
