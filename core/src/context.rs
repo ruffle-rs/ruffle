@@ -374,6 +374,10 @@ impl<'gc> UpdateContext<'gc> {
             self.frame_rate,
         );
 
+        self.system
+            .initial_swf_version
+            .get_or_insert(movie.version());
+
         *self.root_swf = SwfMovie::new(self.gc(), movie);
         *self.instance_counter = 0;
 

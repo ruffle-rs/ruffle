@@ -192,7 +192,10 @@ pub fn get_manufacturer<'gc>(
             .context
             .system
             .manufacturer
-            .get_manufacturer_string(activation.context.player_version),
+            .get_manufacturer_string(
+                activation.context.player_version,
+                activation.context.system.initial_swf_version,
+            ),
     )
     .into())
 }
