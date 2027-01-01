@@ -1,0 +1,10 @@
+BitmapData (x=0, y=0) (x=20, y=0): true
+BitmapData (x=20, y=0) (x=0, y=0): true
+BitmapData (x=0, y=0) (x=0, y=0): true
+BitmapData (x=0, y=0) (x=25, y=0): true
+BitmapData (x=0, y=0) (x=10, y=0): false
+BitmapData (x=0, y=0) (x=30, y=0): false
+Bitmap (x=0, y=0) (x=20, y=0): true
+Bitmap (x=20, y=0) (x=0, y=0): true
+Bitmap (x=0, y=0) (x=30, y=0): false
+// Done
