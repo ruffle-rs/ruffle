@@ -1,0 +1,24 @@
+num_ticks = 1
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 15
+
+[subtests.flash_unix]
+filter = 'any(os = "linux", os = "macos")'
+output_path = "output.unix.txt"
+
+[subtests.flash_windows_x86_64]
+filter = 'all(os = "windows", arch = "x86_64")'
+output_path = "output.windows_x86_64.txt"
+# Ruffle doesn't match Flash Player for Windows here.
+known_failure = true
+
+[subtests.flash_windows_aarch64]
+filter = 'all(os = "windows", arch = "aarch64")'
+output_path = "output.windows_aarch64.txt"
+# Ruffle doesn't match Flash Player for Windows here.
+known_failure = true
