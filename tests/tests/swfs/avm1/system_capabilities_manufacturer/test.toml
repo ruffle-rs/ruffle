@@ -4,7 +4,6 @@ log_warnings = false
 [subtests.swf8]
 swf_path = "test.swf8.swf"
 output_path = "output.swf8.txt"
-known_failure = true
 
 [subtests.swf9]
 swf_path = "test.swf9.swf"
@@ -14,7 +13,6 @@ output_path = "output.swf9.txt"
 [subtests.replaced_swf8]
 swf_path = "test.replaced_swf8.swf"
 output_path = "output.replaced_swf8.txt"
-known_failure = true
 
 [subtests.replaced_swf9]
 swf_path = "test.replaced_swf9.swf"

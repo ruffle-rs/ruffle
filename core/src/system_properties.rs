@@ -65,19 +65,41 @@ pub enum Manufacturer {
 }
 
 impl Manufacturer {
-    pub fn get_manufacturer_string(&self, version: PlayerVersion) -> String {
+    /// The manufacturer reported by AVM1's `System.capabilities.manufacturer`.
+    ///
+    /// Newer versions of Flash Player still report Macromedia when they were
+    /// opened with a SWF of version 8 or lower, regardless of the version of
+    /// the SWF which reads the property.
+    pub fn get_manufacturer_string(
+        &self,
+        player_version: PlayerVersion,
+        initial_swf_version: Option<u8>,
+    ) -> String {
+        if initial_swf_version.is_some_and(|version| version <= 8) {
+            self.with_vendor("Macromedia")
+        } else {
+            self.get_server_manufacturer_string(player_version)
+        }
+    }
+
+    /// The manufacturer reported by AVM1's `System.capabilities.serverString`,
+    /// which doesn't depend on the SWF version.
+    pub fn get_server_manufacturer_string(&self, player_version: PlayerVersion) -> String {
+        if player_version <= fp!("8") {
+            self.with_vendor("Macromedia")
+        } else {
+            self.with_vendor("Adobe")
+        }
+    }
+
+    fn with_vendor(&self, vendor: &str) -> String {
         let os_part = match self {
             Manufacturer::Windows => "Windows",
             Manufacturer::Macintosh => "Macintosh",
             Manufacturer::Linux => "Linux",
             Manufacturer::Other(name) => name.as_str(),
         };
-
-        if version <= fp!("8") {
-            format!("Macromedia {os_part}")
-        } else {
-            format!("Adobe {os_part}")
-        }
+        format!("{vendor} {os_part}")
     }
 
     pub fn get_platform_name(&self) -> &str {
@@ -287,6 +309,9 @@ pub struct SystemProperties {
     pub cpu_architecture: CpuArchitecture,
     /// The highest supported h264 decoder level
     pub idc_level: String,
+    /// The version of the SWF the player was opened with, which stays the same
+    /// when another SWF replaces the root movie.
+    pub initial_swf_version: Option<u8>,
 }
 
 impl SystemProperties {
@@ -309,6 +334,7 @@ impl SystemProperties {
             os: OperatingSystem::Linux,
             cpu_architecture: CpuArchitecture::X86,
             idc_level: "5.1".into(),
+            initial_swf_version: None,
         }
     }
 
@@ -379,7 +405,7 @@ impl SystemProperties {
                 "M",
                 &self.encode_string(
                     self.manufacturer
-                        .get_manufacturer_string(context.player_version)
+                        .get_server_manufacturer_string(context.player_version)
                         .as_str(),
                 ),
             )
