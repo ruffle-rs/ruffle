@@ -304,6 +304,7 @@ impl<'gc> LoaderInfoObject<'gc> {
         let empty_swf = SwfMovie::new(
             context.gc(),
             SwfMovieData::empty(movie.declared_version(), Some(movie.url().into())),
+            context.player_version,
         );
         let loader_stream = LoaderStream::NotYetLoaded(empty_swf, None, false);
         self.set_loader_stream(loader_stream, context.gc());

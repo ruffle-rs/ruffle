@@ -48,6 +48,7 @@ pub fn loader_allocator<'gc>(
         SwfMovie::new(
             activation.gc(),
             SwfMovieData::empty(movie.declared_version(), Some(movie.url().into())),
+            activation.context.player_version,
         ),
         Some(loader),
         None,
@@ -104,6 +105,7 @@ pub fn load<'gc>(
         SwfMovie::new(
             activation.gc(),
             SwfMovieData::empty(movie.declared_version(), Some(movie.url().into())),
+            activation.context.player_version,
         ),
         activation.gc(),
     );
@@ -116,6 +118,7 @@ pub fn load<'gc>(
             SwfMovie::new(
                 activation.gc(),
                 SwfMovieData::empty(movie.declared_version(), Some(movie.url().into())),
+                activation.context.player_version,
             ),
             Some(content.into()),
             false,
@@ -285,6 +288,7 @@ pub fn load_bytes<'gc>(
         SwfMovie::new(
             activation.gc(),
             SwfMovieData::empty(movie.declared_version(), Some(movie.url().into())),
+            activation.context.player_version,
         ),
         activation.gc(),
     );

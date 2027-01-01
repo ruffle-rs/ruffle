@@ -1,8 +1,61 @@
 //! Versions of Flash Player.
 
+use crate::fp;
 use gc_arena::Collect;
 use std::cmp::Ordering;
 use std::fmt;
+
+/// Versions of Flash Player that added support for a new SWF version, with that
+/// SWF version, from the oldest to the newest.
+///
+/// See <https://github.com/ruffle-rs/ruffle/wiki/SWF-version-chart>.
+const MAX_SWF_VERSIONS: &[(PlayerVersionPrefix, u8)] = &[
+    (fp!("1"), 1),
+    (fp!("2"), 2),
+    (fp!("3"), 3),
+    (fp!("4"), 4),
+    (fp!("5"), 5),
+    (fp!("6"), 6),
+    (fp!("7"), 7),
+    (fp!("8"), 8),
+    (fp!("9"), 9),
+    (fp!("10.0"), 10),
+    (fp!("10.2"), 11),
+    (fp!("10.3"), 12),
+    (fp!("11.0"), 13),
+    (fp!("11.1"), 14),
+    (fp!("11.2"), 15),
+    (fp!("11.3"), 16),
+    (fp!("11.4"), 17),
+    (fp!("11.5"), 18),
+    (fp!("11.6"), 19),
+    (fp!("11.7"), 20),
+    (fp!("11.8"), 21),
+    (fp!("11.9"), 22),
+    (fp!("12"), 23),
+    (fp!("13"), 24),
+    (fp!("14"), 25),
+    (fp!("15"), 26),
+    (fp!("16"), 27),
+    (fp!("17"), 28),
+    (fp!("18"), 29),
+    (fp!("19"), 30),
+    (fp!("20"), 31),
+    (fp!("21"), 32),
+    (fp!("22"), 33),
+    (fp!("23"), 34),
+    (fp!("24"), 35),
+    (fp!("25"), 36),
+    (fp!("26"), 37),
+    (fp!("27"), 38),
+    (fp!("28"), 39),
+    (fp!("29"), 40),
+    (fp!("30"), 41),
+    (fp!("31"), 42),
+    (fp!("32"), 43),
+    // The chart ends here, so don't limit newer versions.
+    (fp!("33"), u8::MAX),
+];
 
 /// A version of Flash Player, in the format
 /// `major.minor.build.internal_build`, e.g. 10.3.183.90, which
@@ -101,6 +154,15 @@ impl PlayerVersion {
     /// major version is known.
     pub fn is_last_of_major(self) -> bool {
         self == Self::last_of_major(self.major)
+    }
+
+    /// The newest SWF version supported by this version of Flash Player.
+    pub fn max_swf_version(self) -> u8 {
+        MAX_SWF_VERSIONS
+            .iter()
+            .rev()
+            .find(|(player_version, _)| self >= *player_version)
+            .map_or(0, |(_, swf_version)| *swf_version)
     }
 
     /// Formats the version the way Flash Player reports it, e.g.
@@ -246,6 +308,33 @@ mod tests {
             last("10.3.183.90"),
             Some(PlayerVersion::new(10, 3, 183, 90))
         );
+    }
+
+    #[test]
+    fn max_swf_version() {
+        for (version, swf_version) in [
+            ("8", 8),
+            ("9", 9),
+            ("10.0", 10),
+            ("10.1", 10),
+            ("10.2", 11),
+            ("10.3", 12),
+            ("10", 12),
+            ("11.0", 13),
+            ("11.4", 17),
+            ("11.9", 22),
+            ("11", 22),
+            ("12", 23),
+            ("32", 43),
+        ] {
+            assert_eq!(
+                PlayerVersion::last_matching(version)
+                    .unwrap()
+                    .max_swf_version(),
+                swf_version,
+                "{version}"
+            );
+        }
     }
 
     #[test]

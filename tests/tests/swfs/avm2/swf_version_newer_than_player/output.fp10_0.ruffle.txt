@@ -1,27 +1,56 @@
 // SWF 11, decoding a sequence of 4 bytes
-2
+[class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/decodeSequence()
+	at Test/test()
+	at Test()
 // SWF 13, sorting with fractional results
-1,2,3
+3,1,2
 // SWF 13, large font size
-200
+127
 // SWF 21, children left after moving one to another XML
-0
+1
 // SWF 13, sorting with fractional results, through the prototype
-1,2,3
+3,1,2
 // SWF 10, flash.display.GraphicsEndFill
 [class GraphicsEndFill]
 // SWF 10, flash.events.UncaughtErrorEvent
 [class UncaughtErrorEvent]
 // SWF 11, flash.media.StageVideoAvailability
-[class StageVideoAvailability]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable StageVideoAvailability is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 // SWF 12, flash.events.NetDataEvent
-[class NetDataEvent]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable NetDataEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 // SWF 13, flash.display.Stage3D
-[class Stage3D]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Stage3D is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 // SWF 16, flash.display.PNGEncoderOptions
-[class PNGEncoderOptions]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable PNGEncoderOptions is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 // SWF 17, flash.system.Worker
-[class Worker]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Worker is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 // SWF 18, flash.concurrent.Mutex
-[class Mutex]
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Mutex is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
 loaderInfo.swfVersion: 43

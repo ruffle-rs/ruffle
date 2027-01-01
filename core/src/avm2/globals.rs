@@ -849,7 +849,7 @@ pub fn load_playerglobal<'gc>(context: &mut UpdateContext<'gc>, domain: Domain<'
 
     let movie_data = SwfMovieData::from_data(PLAYERGLOBAL, "file:///".into(), None, None)
         .expect("playerglobal_avm2.swf should be valid");
-    let movie = SwfMovie::new(context.gc(), movie_data);
+    let movie = SwfMovie::new(context.gc(), movie_data, context.player_version);
 
     let slice = SwfSlice::from(movie);
 

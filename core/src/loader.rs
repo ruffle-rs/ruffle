@@ -368,7 +368,7 @@ impl<'gc> LoadManager<'gc> {
                             )
                             .expect("Could not load movie");
 
-                            let movie = SwfMovie::new(uc.gc(), movie);
+                            let movie = SwfMovie::new(uc.gc(), movie, uc.player_version);
 
                             let clip = MovieClip::new_import_assets(uc, movie, importer_movie);
 
@@ -1723,7 +1723,7 @@ impl<'gc> MovieLoader<'gc> {
             }
             ContentType::Unknown => SwfMovieData::error_movie(url.clone()),
         };
-        let movie = SwfMovie::new(uc.gc(), movie);
+        let movie = SwfMovie::new(uc.gc(), movie, uc.player_version);
 
         match uc.load_manager.get_loader_mut(handle) {
             Some(Self {
@@ -1747,6 +1747,7 @@ impl<'gc> MovieLoader<'gc> {
                     loader_url.clone(),
                     data.len(),
                 ),
+                uc.player_version,
             );
 
             // Expose 'bytesTotal' (via the fake movie) during the first 'progress' event,
@@ -1907,6 +1908,7 @@ impl<'gc> MovieLoader<'gc> {
                             loader_url.clone(),
                             data.len(),
                         ),
+                        activation.context.player_version,
                     );
 
                     loader_info.set_loader_stream(
@@ -1925,6 +1927,7 @@ impl<'gc> MovieLoader<'gc> {
                             loader_url,
                             data.to_vec(),
                         ),
+                        activation.context.player_version,
                     );
 
                     loader_info.set_loader_stream(
@@ -1984,6 +1987,7 @@ impl<'gc> MovieLoader<'gc> {
                                 loader_url,
                                 data.len(),
                             ),
+                            uc.player_version,
                         );
 
                         loader_info.set_errored(true);
@@ -2327,7 +2331,8 @@ impl<'gc> MovieLoader<'gc> {
                 let mut initial_loading_movie =
                     SwfMovieData::empty(mc.movie().declared_version(), None);
                 initial_loading_movie.set_url(url.to_string());
-                let initial_loading_movie = SwfMovie::new(uc.gc(), initial_loading_movie);
+                let initial_loading_movie =
+                    SwfMovie::new(uc.gc(), initial_loading_movie, uc.player_version);
 
                 mc.replace_with_movie(uc, Some(initial_loading_movie), true, None);
 
@@ -2360,7 +2365,11 @@ impl<'gc> MovieLoader<'gc> {
             swf_url = mc.movie().url().to_string();
         };
 
-        let error_movie = SwfMovie::new(uc.gc(), SwfMovieData::error_movie(swf_url));
+        let error_movie = SwfMovie::new(
+            uc.gc(),
+            SwfMovieData::error_movie(swf_url),
+            uc.player_version,
+        );
         // This also sets total_frames correctly
         mc.replace_with_movie(uc, Some(error_movie), true, None);
         mc.set_cur_preload_frame(0);

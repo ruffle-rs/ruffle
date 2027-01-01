@@ -4,12 +4,10 @@ log_warnings = false
 [subtests.fp9]
 output_path = "output.fp9.txt"
 player_options.version = "9"
-known_failure = true
 
 [subtests.fp10_3]
 output_path = "output.fp10_3.txt"
 player_options.version = "10.3"
-known_failure = true
 
 [subtests.fp11_1]
 output_path = "output.fp11_1.txt"

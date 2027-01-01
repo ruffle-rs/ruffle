@@ -382,7 +382,7 @@ impl<'gc> MovieClip<'gc> {
 
         let movie = movie.unwrap_or_else(|| {
             let movie_data = SwfMovieData::empty(write.movie().declared_version(), None);
-            SwfMovie::new(context.gc(), movie_data)
+            SwfMovie::new(context.gc(), movie_data, context.player_version)
         });
 
         assert!(
@@ -2441,7 +2441,11 @@ impl<'gc> MovieClip<'gc> {
             let mut unloaded_movie = SwfMovieData::empty(parent_version, None);
             unloaded_movie.set_url(parent_url.to_string());
 
-            Some(SwfMovie::new(context.gc(), unloaded_movie))
+            Some(SwfMovie::new(
+                context.gc(),
+                unloaded_movie,
+                context.player_version,
+            ))
         } else {
             None
         };
