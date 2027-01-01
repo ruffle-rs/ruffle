@@ -88,12 +88,72 @@ pub fn local_shared_object_key(
     let full_name = format!("{movie_host}/{local_path}/{prefix}{name}");
 
     // Avoid any paths with `..` to prevent SWFs from crawling the file system on desktop.
-    // Flash will generally fail to save shared objects with a path component starting with `.`,
-    // so let's disallow them altogether.
-    if full_name.split('/').any(|s| s.starts_with('.')) {
-        tracing::error!("SharedObject.get_local: Invalid path with .. segments");
+    // TODO: Flash Player accepts `.` segments in the name, and `..` as its last segment.
+    if full_name.split('/').any(|s| matches!(s, "." | "..")) {
+        tracing::error!("SharedObject.get_local: Invalid path with . or .. segments");
         return None;
     }
 
     Some(full_name)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::local_shared_object_key;
+
+    fn key(movie_url: &str, name: &str, local_path: Option<&str>) -> Option<String> {
+        local_shared_object_key(movie_url, name, local_path, false)
+    }
+
+    #[test]
+    fn movie_in_hidden_directory() {
+        let movie_url = "file:///home/user/.cache/game.swf";
+        assert_eq!(
+            key(movie_url, "save", None).as_deref(),
+            Some("localhost/home/user/.cache/game.swf/save")
+        );
+        assert_eq!(
+            key(movie_url, "save", Some("/home/user/.cache")).as_deref(),
+            Some("localhost/home/user/.cache/save")
+        );
+        assert_eq!(
+            key("https://example.com/.games/game.swf", "save", None).as_deref(),
+            Some("example.com/.games/game.swf/save")
+        );
+    }
+
+    #[test]
+    fn name_with_leading_dot() {
+        let movie_url = "file:///game.swf";
+        assert_eq!(
+            key(movie_url, ".save", None).as_deref(),
+            Some("localhost/game.swf/.save")
+        );
+        assert_eq!(
+            key(movie_url, "dir/.save", None).as_deref(),
+            Some("localhost/game.swf/#dir/.save")
+        );
+    }
+
+    #[test]
+    fn leading_dot_folder_in_name() {
+        assert_eq!(
+            key("file:///game.swf", "./save", None).as_deref(),
+            Some("localhost/game.swf/#./save")
+        );
+        assert_eq!(
+            key("file:///game.swf", "../save", None).as_deref(),
+            Some("localhost/game.swf/#../save")
+        );
+    }
+
+    #[test]
+    fn dot_segments() {
+        assert_eq!(key("file:///game.swf", ".", None), None);
+        assert_eq!(key("file:///game.swf", "..", None), None);
+        assert_eq!(key("file:///game.swf", "dir/../save", None), None);
+        assert_eq!(key("app:./game.swf", "save", None), None);
+        assert_eq!(key("app:../game.swf", "save", None), None);
+        assert_eq!(key("app:dir/../game.swf", "save", None), None);
+    }
 }

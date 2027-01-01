@@ -1,0 +1,19 @@
+"save": ok
+".save": ok
+"..save": ok
+"...": ok
+"/.save": ok
+"dir/.save": ok
+"dir/..save": ok
+"x/y/.save": ok
+".dir/save": ok
+"dir/.dir/save": ok
+"dir/..dir/save": ok
+"dir/.../save": ok
+"dir/../save": null
+"dir/x/../save": null
+"save" from a hidden directory: ok
+".save" from a hidden directory: ok
+"dir/save" from a hidden directory: ok
+"dir/../save" from a hidden directory: null
+Done

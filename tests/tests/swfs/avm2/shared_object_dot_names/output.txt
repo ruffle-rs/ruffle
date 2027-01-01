@@ -1,0 +1,23 @@
+"save": ok
+".save": ok
+"..save": ok
+"...": ok
+"/.save": ok
+"dir/.save": ok
+"dir/..save": ok
+"x/y/.save": ok
+".dir/save": ok
+"dir/.dir/save": ok
+"dir/..dir/save": ok
+"dir/.../save": ok
+"dir/../save": [class Error]
+Error: Error #2134: Cannot create SharedObject.
+	at flash.net::SharedObject$/getLocal()
+	at Test/describe()
+	at Test()
+"dir/x/../save": [class Error]
+Error: Error #2134: Cannot create SharedObject.
+	at flash.net::SharedObject$/getLocal()
+	at Test/describe()
+	at Test()
+Done
