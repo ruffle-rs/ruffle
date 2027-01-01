@@ -9,7 +9,6 @@ use crate::avm2::object::script_object::ScriptObjectData;
 use crate::avm2::object::{ClassObject, Object, TObject};
 use crate::backend::audio::{AudioManager, SoundHandle};
 use crate::context::UpdateContext;
-use crate::display_object::SoundTransform;
 use crate::string::AvmString;
 use core::fmt;
 use gc_arena::barrier::unlock;
@@ -109,8 +108,6 @@ pub enum SoundData<'gc> {
 pub struct QueuedPlay<'gc> {
     #[collect(require_static)]
     pub sound_info: SoundInfo,
-    #[collect(require_static)]
-    pub sound_transform: Option<SoundTransform>,
     pub sound_channel: SoundChannelObject<'gc>,
     pub position: f64,
 }
@@ -287,7 +284,7 @@ fn play_queued<'gc>(
     if let Some(instance) = context.start_sound(
         sound,
         &queued.sound_info,
-        queued.sound_transform,
+        Some(queued.sound_channel.sound_transform()),
         None,
         None,
     ) {
