@@ -890,7 +890,14 @@ impl CommandHandler for WebCanvasRenderBackend {
         }
     }
 
-    fn blend(&mut self, commands: CommandList, blend: RenderBlendMode) {
+    fn blend(
+        &mut self,
+        mut commands: CommandList,
+        blend: RenderBlendMode,
+        color_transform: ColorTransform,
+    ) {
+        // The commands are drawn one by one, not as a group.
+        commands.apply_color_transform(&color_transform);
         self.push_blend_mode(blend);
         commands.execute(self);
         self.pop_blend_mode();

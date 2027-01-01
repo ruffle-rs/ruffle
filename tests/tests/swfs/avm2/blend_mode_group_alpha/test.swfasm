@@ -1,0 +1,35 @@
+Swf(
+    version: 32,
+    stage: (width: 150.0, height: 20.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        // The glyph is a square as big as the text is high.
+        DefineFont(
+            id: 1,
+            glyphs: [
+                (records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 51.2),
+                    StraightEdge(dy: 51.2),
+                    StraightEdge(dx: -51.2),
+                    StraightEdge(dy: -51.2),
+                ]),
+            ],
+        ),
+        // Two 4x4 glyphs, the second one 2 pixels to the right of the first.
+        DefineText(
+            id: 2,
+            bounds: (width: 6, height: 4),
+            records: [
+                (font: 1, height: 4, color: "#800000", x_offset: 0, glyphs: [(index: 0, advance: 0)]),
+                (font: 1, height: 4, color: "#000080", x_offset: 2, glyphs: [(index: 0, advance: 0)]),
+            ],
+        ),
+        PlaceObject2(depth: 1, character: 2),
+        DoAbc(Asc(file: "Test.as")),
+        SymbolClass([(character: 0, name: "Test")]),
+        ShowFrame,
+        End,
+    ],
+)

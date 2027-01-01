@@ -1,0 +1,15 @@
+num_ticks = 1
+known_failure = true
+
+[approximations]
+epsilon = 3
+number_patterns = ['(\d+) (\d+) (\d+) (\d+), overlap: (\d+) (\d+) (\d+) (\d+)$']
+
+[player_options]
+with_renderer = { optional = false }
+
+[[compilers]]
+type = "Asc"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 32
