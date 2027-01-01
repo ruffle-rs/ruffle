@@ -138,7 +138,9 @@ pub fn method<'gc>(
             if let [value] = args {
                 // Set only occurs for an object with actual ColorTransform data.
                 if let Some(color_transform) = ColorTransformObject::cast(*value) {
-                    clip.set_color_transform((*color_transform).clone().into());
+                    clip.set_color_transform(
+                        color_transform.to_color_transform(activation.context.player_version),
+                    );
                     clip.invalidate_cached_bitmap();
                     clip.set_transformed_by_script(true);
                 }
