@@ -1,6 +1,8 @@
+use super::fontconfig;
 use super::wine::WinePrefix;
 use crate::flashplayer::config::FlashPlayerDefinition;
 use anyhow::{Context, anyhow};
+use ruffle_test_framework::test::Test;
 use std::collections::HashMap;
 use std::ffi::OsString;
 use std::fs;
@@ -28,9 +30,9 @@ pub struct PlayerEnvironment {
 }
 
 impl PlayerEnvironment {
-    pub fn new(log_warnings: bool, player: &FlashPlayerDefinition) -> Self {
+    pub fn new(test: &Test, player: &FlashPlayerDefinition) -> Self {
         let mut config = "TraceOutputFileEnable=1\n".to_string();
-        if log_warnings {
+        if test.options.log_warnings {
             config.push_str("ErrorReportingEnable=1\n");
         }
 
@@ -51,6 +53,21 @@ impl PlayerEnvironment {
         ]);
         if let Some(display) = &display {
             env.insert("DISPLAY", display.name.clone().into());
+        }
+
+        if player.wine {
+            // TODO: Support device fonts in Wine. It keeps a list of fonts in
+            //       the prefix, which is shared between runs.
+            if !test.options.fonts.is_empty() {
+                eprintln!(
+                    "Device fonts of '{}' won't be available, as they aren't supported in Wine",
+                    test.name
+                );
+            }
+        } else if let Some(config) =
+            fontconfig::create_config(test, player, &root.child("fontconfig")).unwrap()
+        {
+            env.insert("FONTCONFIG_FILE", config.into());
         }
 
         let wine = player

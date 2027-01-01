@@ -1,4 +1,5 @@
 use crate::flashplayer::config::FlashPlayerDefinition;
+use ruffle_test_framework::test::Test;
 use std::path::Path;
 use std::process::Command;
 use std::time::SystemTime;
@@ -7,7 +8,7 @@ use std::time::SystemTime;
 pub struct PlayerEnvironment;
 
 impl PlayerEnvironment {
-    pub fn new(_log_warnings: bool, _player: &FlashPlayerDefinition) -> Self {
+    pub fn new(_test: &Test, _player: &FlashPlayerDefinition) -> Self {
         panic!("Unsupported platform :( Feel free to add support and open a PR!");
     }
 

@@ -87,7 +87,7 @@ pub fn main_execute(options: ExecuteOptions) {
             false => CompileMode::UsePrecompiled,
         })
         .unwrap();
-        let environment = PlayerEnvironment::new(test.options.log_warnings, definition);
+        let environment = PlayerEnvironment::new(&test, definition);
         let output = FlashPlayer::run(
             &environment,
             &swf_path_real,

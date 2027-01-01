@@ -121,6 +121,10 @@ impl PlayerOptions {
         self.version
     }
 
+    pub fn with_default_font(&self) -> bool {
+        self.with_default_font
+    }
+
     pub fn platform(&self) -> Option<EmulatedPlatform> {
         self.platform
     }

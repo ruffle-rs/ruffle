@@ -9,6 +9,7 @@
 
 cfg_select! {
     target_os = "linux" => {
+        mod fontconfig;
         mod linux;
         mod wine;
         pub use linux::*;
