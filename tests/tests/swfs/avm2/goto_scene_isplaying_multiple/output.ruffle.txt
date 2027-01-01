@@ -1,0 +1,265 @@
+Case 0: nextScene() from enterFrame on frame 1
+  enterFrame: after stop(): A 1 (frame 1), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame: after nextScene(): B 1 (frame 3), isPlaying: false
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+Case 1: nextScene() from enterFrame on frame 2
+  enterFrame: after stop(): A 2 (frame 2), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame: after nextScene(): B 1 (frame 3), isPlaying: false
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+Case 2: nextScene() from enterFrame on frame 3
+  enterFrame: after stop(): B 1 (frame 3), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame: after nextScene(): C 1 (frame 4), isPlaying: false
+  enterFrame 1: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+  enterFrame 2: A 1 (frame 1), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: false
+Case 3: nextScene() from enterFrame on frame 4
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  enterFrame: after nextScene(): C 1 (frame 4), isPlaying: false
+  enterFrame 1: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+  enterFrame 2: A 1 (frame 1), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: false
+Case 4: nextScene() from enterFrame on frame 5
+  enterFrame: after stop(): C 2 (frame 5), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame: after nextScene(): C 1 (frame 4), isPlaying: false
+  enterFrame 1: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+  enterFrame 2: A 1 (frame 1), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: false
+Case 5: prevScene() from enterFrame on frame 1
+  enterFrame: after stop(): A 1 (frame 1), isPlaying: false
+  enterFrame: after prevScene(): A 1 (frame 1), isPlaying: false
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: false
+  enterFrame 2: B 1 (frame 3), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+Case 6: prevScene() from enterFrame on frame 2
+  enterFrame: after stop(): A 2 (frame 2), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: false
+  enterFrame: after prevScene(): A 1 (frame 1), isPlaying: false
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: false
+  enterFrame 2: B 1 (frame 3), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+Case 7: prevScene() from enterFrame on frame 3
+  enterFrame: after stop(): B 1 (frame 3), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: false
+  enterFrame: after prevScene(): A 1 (frame 1), isPlaying: false
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  frame script 2: A 2 (frame 2), isPlaying: false
+  enterFrame 2: B 1 (frame 3), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+Case 8: prevScene() from enterFrame on frame 4
+  enterFrame: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame: after prevScene(): B 1 (frame 3), isPlaying: false
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+Case 9: prevScene() from enterFrame on frame 5
+  enterFrame: after stop(): C 2 (frame 5), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: false
+  enterFrame: after prevScene(): B 1 (frame 3), isPlaying: false
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: false
+  frame script 5: C 2 (frame 5), isPlaying: false
+Case 10: nextScene() from frame script on frame 1
+  enterFrame 1: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+  frame script: after stop(): A 1 (frame 1), isPlaying: false
+  frame script: after nextScene(): A 1 (frame 1), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 11: nextScene() from frame script on frame 2
+  enterFrame 1: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  frame script: after stop(): A 2 (frame 2), isPlaying: false
+  frame script: after nextScene(): A 2 (frame 2), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 12: nextScene() from frame script on frame 3
+  enterFrame 1: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  frame script: after stop(): B 1 (frame 3), isPlaying: false
+  frame script: after nextScene(): B 1 (frame 3), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 13: nextScene() from frame script on frame 4
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after nextScene(): C 1 (frame 4), isPlaying: false
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 14: nextScene() from frame script on frame 5
+  enterFrame 1: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  frame script: after stop(): C 2 (frame 5), isPlaying: false
+  frame script: after nextScene(): C 2 (frame 5), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 15: prevScene() from frame script on frame 1
+  enterFrame 1: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+  frame script: after stop(): A 1 (frame 1), isPlaying: false
+  frame script: after prevScene(): A 1 (frame 1), isPlaying: false
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 16: prevScene() from frame script on frame 2
+  enterFrame 1: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  frame script: after stop(): A 2 (frame 2), isPlaying: false
+  frame script: after prevScene(): A 2 (frame 2), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 17: prevScene() from frame script on frame 3
+  enterFrame 1: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+  frame script: after stop(): B 1 (frame 3), isPlaying: false
+  frame script: after prevScene(): B 1 (frame 3), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 18: prevScene() from frame script on frame 4
+  enterFrame 1: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script: after prevScene(): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 19: prevScene() from frame script on frame 5
+  enterFrame 1: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  frame script: after stop(): C 2 (frame 5), isPlaying: false
+  frame script: after prevScene(): C 2 (frame 5), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 20: nextScene() from child frame script on frame 1
+  enterFrame 1: A 1 (frame 1), isPlaying: false
+  child frame script: after stop(): A 1 (frame 1), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  child frame script: after nextScene(): B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 21: nextScene() from child frame script on frame 2
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  child frame script: after stop(): A 2 (frame 2), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  child frame script: after nextScene(): B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 22: nextScene() from child frame script on frame 3
+  enterFrame 1: B 1 (frame 3), isPlaying: false
+  child frame script: after stop(): B 1 (frame 3), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: true
+  child frame script: after nextScene(): C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 23: nextScene() from child frame script on frame 4
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  child frame script: after stop(): C 1 (frame 4), isPlaying: false
+  child frame script: after nextScene(): C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 24: nextScene() from child frame script on frame 5
+  enterFrame 1: C 2 (frame 5), isPlaying: false
+  child frame script: after stop(): C 2 (frame 5), isPlaying: false
+  frame script 4: C 1 (frame 4), isPlaying: true
+  child frame script: after nextScene(): C 1 (frame 4), isPlaying: true
+  enterFrame 2: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+  enterFrame 3: A 1 (frame 1), isPlaying: true
+  frame script 1: A 1 (frame 1), isPlaying: true
+Case 25: prevScene() from child frame script on frame 1
+  enterFrame 1: A 1 (frame 1), isPlaying: false
+  child frame script: after stop(): A 1 (frame 1), isPlaying: false
+  child frame script: after prevScene(): A 1 (frame 1), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 26: prevScene() from child frame script on frame 2
+  enterFrame 1: A 2 (frame 2), isPlaying: false
+  child frame script: after stop(): A 2 (frame 2), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: true
+  child frame script: after prevScene(): A 1 (frame 1), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 27: prevScene() from child frame script on frame 3
+  enterFrame 1: B 1 (frame 3), isPlaying: false
+  child frame script: after stop(): B 1 (frame 3), isPlaying: false
+  frame script 1: A 1 (frame 1), isPlaying: true
+  child frame script: after prevScene(): A 1 (frame 1), isPlaying: true
+  enterFrame 2: A 2 (frame 2), isPlaying: true
+  frame script 2: A 2 (frame 2), isPlaying: true
+  enterFrame 3: B 1 (frame 3), isPlaying: true
+  frame script 3: B 1 (frame 3), isPlaying: true
+Case 28: prevScene() from child frame script on frame 4
+  enterFrame 1: C 1 (frame 4), isPlaying: false
+  child frame script: after stop(): C 1 (frame 4), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  child frame script: after prevScene(): B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Case 29: prevScene() from child frame script on frame 5
+  enterFrame 1: C 2 (frame 5), isPlaying: false
+  child frame script: after stop(): C 2 (frame 5), isPlaying: false
+  frame script 3: B 1 (frame 3), isPlaying: true
+  child frame script: after prevScene(): B 1 (frame 3), isPlaying: true
+  enterFrame 2: C 1 (frame 4), isPlaying: true
+  frame script 4: C 1 (frame 4), isPlaying: true
+  enterFrame 3: C 2 (frame 5), isPlaying: true
+  frame script 5: C 2 (frame 5), isPlaying: true
+Done

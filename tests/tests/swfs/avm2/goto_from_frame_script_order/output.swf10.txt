@@ -1,0 +1,33 @@
+-- frameConstructed 0 A=null B=null C=null D=null held=null
+Test frame1
+Inner constructor (parent dkD)
+  dkC.gotoAndStop(3) from Inner of dkD
+Inner constructor (parent dkC)
+-- frameConstructed 0 A=null B=null C=[Inner of dkC] D=null held=null (frame 1)
+dkC frame3, inner = [Inner of dkC]
+dkD frame3, inner = null
+-- exitFrame 0 A=null B=null C=[Inner of dkC] D=null held=null (frame 1)
+  after: dkC.inner = [Inner of dkC]
+-- frameConstructed 0 A=null B=null C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+-- exitFrame 0 A=null B=null C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+Inner constructor (parent dkB)
+-- frameConstructed 0 A=null B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+dkB frame3, inner = [Inner of dkB]
+-- exitFrame 0 A=null B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+Inner constructor (parent dkA)
+-- frameConstructed 0 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+dkA frame3, inner = [Inner of dkA]
+-- exitFrame 0 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=null (frame 1)
+Inner constructor (parent off)
+-- frameConstructed 0 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+off frame3, inner = [Inner of off]
+-- exitFrame 0 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+Test frame1 end A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- exitFrame 0 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- enterFrame 1 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- frameConstructed 1 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- exitFrame 1 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- enterFrame 2 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- frameConstructed 2 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+-- exitFrame 2 A=[Inner of dkA] B=[Inner of dkB] C=[Inner of dkC] D=[Inner of dkD] held=[Inner of off] (frame 3)
+Done
