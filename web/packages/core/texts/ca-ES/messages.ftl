@@ -1,6 +1,7 @@
 message-cant-embed =
     Ruffle no ha pogut executar el contingut Flash incrustat en aquesta pàgina.
     Podeu provar d'obrir el fitxer en una pestanya a part per evitar aquest problema.
+message-restored-from-bfcache = El navegador ha restaurat aquest contingut Flash d'una sessió anterior. Per començar de zero, recarrega la pàgina.
 panic-title = Alguna cosa ha fallat :(
 more-info = Més informació
 run-anyway = Reprodueix igualment
@@ -10,11 +11,21 @@ update-ruffle = Actualitza Ruffle
 ruffle-demo = Demostració web
 ruffle-desktop = Aplicació d'escriptori
 ruffle-wiki = Obre la wiki de Ruffle
+enable-hardware-acceleration = Sembla que l'acceleració per maquinari no està activada. Tot i que Ruffle podria funcionar, és probable que ho faci molt lentament. Pots trobar informació sobre com activar l'acceleració per maquinari al següent enllaç.
 enable-hardware-acceleration-link = FAQ - Acceleració per Hardware a Chrome
 view-error-details = Mostra detalls de l'error
 open-in-new-tab = Obre en una pestanya nova
 click-to-unmute = Feu clic per activar el so
 clipboard-message-title = Copiar i enganxar en Ruffle
+clipboard-message-description =
+    { $variant ->
+       *[unsupported] Aquest navegador no permet l'accés complet al porta-retalls,
+        [access-denied] S'ha denegat l'accés al porta-retalls,
+    } però sempre es poden utilitzar aquestes dreceres.
+clipboard-message-copy = { " " } per a copiar
+clipboard-message-cut = { " " } per a retallar
+clipboard-message-paste = { " " } per a enganxar
+error-canvas-reload = No es pot recarregar amb el renderitzat de llenç si ja s'està usant.
 error-file-protocol =
     Sembla que esteu executant Ruffle al protocol "file:".
     Això no funcionarà perquè els navegadors bloquegen moltes característiques per raons de seguretat. En comptes d'això, us suggerim que configureu un servidor local o bé utilitzeu la demostració web o l'aplicació d'escriptori.
@@ -58,6 +69,10 @@ error-wasm-disabled-on-edge =
     Per a arreglar-ho, proveu d'obrir els paràmetres del navegador, feu clic sobre "Privadesa, cerca i serveis", i desactiveu "Prevenció de seguiment".
     Això permetrà que el vostre navegador carregui els fitxers ".wasm" necessaris.
     Si el problema continua, possiblement haureu d'utilitzar un altre navegador.
+error-wasm-unsupported-browser =
+    El navegador utilitzat no admet les extensions de WebAssembly que necessita Ruffle per poder-se executar.
+    Si us plau, fes servir un navegador compatible.
+    Es pot trobar una llista dels navegadors compatibles a la Wiki.
 error-javascript-conflict =
     Ruffle ha topat amb un problema greu mentre provava d'inicialitzar-se.
     Sembla que aquest lloc fa servir codi JavaScript que entra en conflicte amb Ruffle.
@@ -67,6 +82,9 @@ error-csp-conflict =
     Ruffle ha topat amb un problema greu mentre provava d'inicialitzar-se.
     La política de seguretat del contingut (CSP) no permet l'execució del component ".wasm" necessari.
     Si sou l'administrador del servidor, us preguem que consulteu la wiki de Ruffle per obtenir ajuda.
+error-url-invalid =
+    Ruffle no ha pogut carregar el fitxer SWF de Flash.
+    La raó més probable és que l'URL de l'arxiu SWF proporcionat a Ruffle no sigui vàlid.
 error-unknown =
     Ruffle ha topat amb un problema greu mentre provava de mostrar aquest contingut Flash.
     { $outdated ->

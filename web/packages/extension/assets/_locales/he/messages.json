@@ -9,7 +9,7 @@
         "message": "הצג אפשרות להורדת הSWF בתפריט התכנים"
     },
     "settings_autostart": {
-        "message": "נגן אוטומטית ללא מסך פתיחה (עליך להקיש על מנת לבטל השתקה)"
+        "message": "נגן תוכן פלאש אוטומטית (עליך להקיש על מנת לבטל השתקה)"
     },
     "settings_swf_takeover": {
         "message": "נגן קבצי פלאש ישירות בדפדפן שלך מבלי להוריד אותם למחשב"
@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "הרצה בתהליכון הראשי"
     },
+    "settings_bfcache_behavior": {
+        "message": "התנהגות cache אחורה/קדימה"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "הצג הודעה לאחר שחזור"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "המשך היכן שהפסקת"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "טעינת תוכן מחדש"
+    },
     "settings_preferred_renderer": {
         "message": "עיבוד מועדף"
     },
@@ -55,6 +67,9 @@
     },
     "settings_device_font_renderer": {
         "message": "מנוע רינדור גופני המכשיר"
+    },
+    "device_font_renderer_embedded": {
+        "message": "מוטמע"
     },
     "settings_advanced_options": {
         "message": "אפשרויות מתקדמות"

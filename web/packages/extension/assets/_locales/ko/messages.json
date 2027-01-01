@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "메인 스레드에서 실행"
     },
+    "settings_bfcache_behavior": {
+        "message": "뒤로/앞으로 캐시 동작"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "복원될 때 메시지 표시"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "중단했던 부분부터 계속하기"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "콘텐츠 새로 고침"
+    },
     "settings_preferred_renderer": {
         "message": "우선되는 렌더러"
     },

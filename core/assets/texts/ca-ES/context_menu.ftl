@@ -9,4 +9,4 @@ context-menu-cut = Retalla
 context-menu-copy = Copia
 context-menu-paste = Enganxa
 context-menu-delete = Elimina
-context-menu-select-all = Selecciona tot
+context-menu-select-all = Selecciona-ho tot

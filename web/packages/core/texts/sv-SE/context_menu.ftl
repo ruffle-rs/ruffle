@@ -1,6 +1,6 @@
 context-menu-download-swf = Ladda ned SWF-fil
 context-menu-copy-debug-info = Kopiera felsökningsinformation
-context-menu-open-save-manager = Öppna sparfilshanteraren
+context-menu-open-save-manager = Öppna sparhanteraren
 context-menu-about-ruffle =
     { $flavor ->
         [extension] Om Ruffle-tillägget ({ $version })

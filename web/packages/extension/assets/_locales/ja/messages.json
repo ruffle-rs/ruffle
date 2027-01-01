@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "メインスレッドで実行"
     },
+    "settings_bfcache_behavior": {
+        "message": "バック/フォワードキャッシュの挙動"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "復元時にメッセージを表示"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "中断した箇所から再開する"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "コンテンツを再読み込み"
+    },
     "settings_preferred_renderer": {
         "message": "優先するレンダラー"
     },
