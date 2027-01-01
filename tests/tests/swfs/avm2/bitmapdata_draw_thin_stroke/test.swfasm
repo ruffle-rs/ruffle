@@ -1,0 +1,38 @@
+// See Test.as.
+Swf(
+    version: 32,
+    stage: (width: 100.0, height: 100.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DefineShape(
+            id: 1,
+            bounds: (x: -0.5, y: -0.5, width: 101, height: 101),
+            shape: (
+                line_styles: [(width: 1, color: "#000000")],
+                records: [
+                    StyleChange(line_style: 1),
+                    StraightEdge(dx: 100),
+                    StraightEdge(dy: 100),
+                    StraightEdge(dx: -100),
+                    StraightEdge(dy: -100),
+                ],
+            ),
+        ),
+        DefineSprite(
+            id: 2,
+            tags: [
+                PlaceObject2(depth: 1, character: 1),
+                ShowFrame,
+                End,
+            ],
+        ),
+        DoAbc(Asc(file: "Test.as", scripts: ["Box.as"])),
+        SymbolClass([
+            (character: 0, name: "Test"),
+            (character: 2, name: "Box"),
+        ]),
+        ShowFrame,
+        End,
+    ],
+)
