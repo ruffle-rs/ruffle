@@ -1,0 +1,14 @@
+// Compiled with swfasm (https://github.com/kjarosh/swfasm): `swfasm test.swfasm`
+Swf(
+    version: 8,
+    stage: (width: 100.0, height: 100.0),
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        // Frame 1
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)
