@@ -1,0 +1,19 @@
+num_ticks = 5
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "v8.swf"
+scripts = ["v8.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "v6.swf"
+scripts = ["v6.as"]
+swf_version = 6

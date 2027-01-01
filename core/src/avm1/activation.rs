@@ -1038,22 +1038,34 @@ impl<'a, 'gc> Activation<'a, 'gc> {
     }
 
     fn action_define_local_2(&mut self) -> Result<FrameControl<'gc>, Error<'gc>> {
-        // If the property does not exist on the local object's prototype chain, it is created on the local object.
-        // Otherwise, the property is unchanged.
+        // In a function, if the property does not exist on the local object's prototype chain, it is created on the
+        // local object. Outside of functions, it is only created if no object in the scope chain (including `_global`)
+        // has it. Otherwise, the property is unchanged.
         // Though this isn't in the SWF19 spec, dot paths and slash paths are also supported and affect the related
         // object in the same way as Action::SetVariable, if the variable doesn't already exist on the mentioned object.
         let name_val = self.context.avm1.pop();
         let name = name_val.coerce_to_string(self)?;
-        if !self.in_local_scope() && name.find(b":.".as_ref()).is_some() {
+        let in_local_scope = self.in_local_scope();
+
+        if !in_local_scope && name.find(b":.".as_ref()).is_some() {
             if matches!(
                 self.get_variable(name)?,
                 CallableValue::UnCallable(Value::Undefined)
             ) {
                 self.set_variable(name, Value::Undefined)?;
             }
-        } else if !self.scope().locals().has_property(self, name) {
-            self.scope().define_local(name, Value::Undefined, self)?;
-        };
+        } else {
+            let exists = if in_local_scope {
+                self.scope().locals().has_property(self, name)
+            } else {
+                Scope::ancestors(self.scope).any(|scope| scope.locals().has_property(self, name))
+            };
+
+            if !exists {
+                self.scope().define_local(name, Value::Undefined, self)?;
+            }
+        }
+
         Ok(FrameControl::Continue)
     }
 
