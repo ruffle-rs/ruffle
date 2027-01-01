@@ -3,12 +3,12 @@ SWF8
 [setProperty.as debug-22403-05c7ba106]
 PASSED: _root._x == 100 [./setProperty.as:89]
 PASSED: _root._x == 0 [./setProperty.as:93]
-PASSED: _root._x == -107374182.4 [./setProperty.as:96]
-PASSED: _root._x == -107374182.4 [./setProperty.as:98]
+FAILED: expected: -107374182.4 obtained: 0 [./setProperty.as:96]
+FAILED: expected: -107374182.4 obtained: 0 [./setProperty.as:98]
 PASSED: _root._y == 100 [./setProperty.as:104]
 PASSED: _root._y == 0 [./setProperty.as:108]
-PASSED: _root._y == -107374182.4 [./setProperty.as:111]
-PASSED: _root._y == -107374182.4 [./setProperty.as:113]
+FAILED: expected: -107374182.4 obtained: 0 [./setProperty.as:111]
+FAILED: expected: -107374182.4 obtained: 0 [./setProperty.as:113]
 PASSED: _root._xscale == 100 [./setProperty.as:118]
 PASSED: _root._xscale == 0 [./setProperty.as:122]
 PASSED: _root._xscale == Infinity [./setProperty.as:125]
@@ -38,6 +38,6 @@ FAILED: expected: "/" obtained: 0 [./setProperty.as:235]
 PASSED: this == obj [./setProperty.as:277]
 PASSED: checkpoint == "var_in_root" [./setProperty.as:280]
 FAILED: Tests run 36 (expected 46) [ [./setProperty.as:284]]
-#passed: 32
-#failed: 5
+#passed: 28
+#failed: 9
 #total tests run: 37
