@@ -299,11 +299,9 @@ pub fn decode_define_bits_lossless(
             out_data
         }
         swf::BitmapFormat::Rgb32 => {
-            for rgba in decoded_data.as_chunks_mut::<4>().0 {
-                rgba.rotate_left(1);
-                if !has_alpha {
-                    rgba[3] = u8::MAX;
-                }
+            for pixel in decoded_data.as_chunks_mut::<4>().0 {
+                let [a, r, g, b] = *pixel;
+                *pixel = [r, g, b, if has_alpha { a } else { u8::MAX }];
             }
             decoded_data
         }
