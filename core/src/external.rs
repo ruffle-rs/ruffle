@@ -215,17 +215,13 @@ impl Value {
                 } else if obj.as_script_object().is_some() {
                     let mut values = BTreeMap::new();
 
-                    let mut last_index = obj.get_next_enumerant(0, activation)?;
-                    while last_index != 0 {
-                        let name = obj
-                            .get_enumerant_name(last_index, activation)?
-                            .coerce_to_string(activation)?;
-                        let value = obj.get_enumerant_value(last_index, activation)?;
+                    obj.for_each_enumerant(activation, |activation, name, value| {
+                        let name = name.coerce_to_string(activation)?;
 
                         values.insert(name.to_string(), Value::from_avm2(activation, value)?);
 
-                        last_index = obj.get_next_enumerant(last_index, activation)?;
-                    }
+                        Ok(())
+                    })?;
 
                     Value::Object(values)
                 } else {

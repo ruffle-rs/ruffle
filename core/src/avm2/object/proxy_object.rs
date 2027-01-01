@@ -13,6 +13,7 @@ use core::fmt;
 use gc_arena::{Collect, Gc, GcWeak};
 use ruffle_common::utils::HasPrefixField;
 use ruffle_macros::istr;
+use std::num::NonZeroU32;
 
 /// A class instance allocator that allocates Proxy objects.
 pub fn proxy_allocator<'gc>(
@@ -142,37 +143,41 @@ impl<'gc> TObject<'gc> for ProxyObject<'gc> {
     // FIXME: The AS-side Proxy.nextNameIndex returns an int, so this should return an i32
     fn get_next_enumerant(
         self,
-        last_index: u32,
+        last_index: Option<NonZeroU32>,
         activation: &mut Activation<'_, 'gc>,
-    ) -> Result<u32, Error<'gc>> {
+    ) -> Result<Option<NonZeroU32>, Error<'gc>> {
         let self_val = Value::from(self);
 
-        self_val
+        let last_index = last_index.map_or(0, NonZeroU32::get);
+
+        let next = self_val
             .call_method(
                 proxy_methods::NEXT_NAME_INDEX,
                 &[last_index.into()],
                 activation,
             )?
-            .coerce_to_u32(activation)
+            .coerce_to_u32(activation)?;
+
+        Ok(NonZeroU32::new(next))
     }
 
     fn get_enumerant_name(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let self_val = Value::from(self);
 
-        self_val.call_method(proxy_methods::NEXT_NAME, &[index.into()], activation)
+        self_val.call_method(proxy_methods::NEXT_NAME, &[index.get().into()], activation)
     }
 
     fn get_enumerant_value(
         self,
-        index: u32,
+        index: NonZeroU32,
         activation: &mut Activation<'_, 'gc>,
     ) -> Result<Value<'gc>, Error<'gc>> {
         let self_val = Value::from(self);
 
-        self_val.call_method(proxy_methods::NEXT_VALUE, &[index.into()], activation)
+        self_val.call_method(proxy_methods::NEXT_VALUE, &[index.get().into()], activation)
     }
 }
