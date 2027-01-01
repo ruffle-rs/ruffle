@@ -1,0 +1,56 @@
+// image.jpeg starts with two SOI markers (FF D8 FF D8) and ends with two EOI
+// markers (FF D9 FF D9). It's a 64x64 image split into four flat quadrants:
+// red, green, blue and yellow.
+Swf(
+    version: 9,
+    stage: (width: 128, height: 64),
+    tags: [
+        FileAttributes(),
+        SetBackgroundColor("#FFFFFF"),
+
+        DefineBitsJpeg2(id: 1, data: File("image.jpeg")),
+        DefineBitsJpeg3(
+            id: 2,
+            data: File("image.jpeg"),
+            // Fully opaque.
+            alpha_data: InlineBytes("78daedc1010d000000c2a0fea96f0f0714000000f06e8161f0e2"),
+        ),
+
+        // DefineBitsJPEG2 on the left, DefineBitsJPEG3 on the right.
+        DefineShape(
+            id: 3,
+            bounds: (width: 128, height: 64),
+            shape: (
+                fill_styles: [
+                    Bitmap(
+                        character: 1,
+                        matrix: (scale_x: 20, scale_y: 20),
+                        repeating: false,
+                        smoothed: false,
+                    ),
+                    Bitmap(
+                        character: 2,
+                        matrix: (scale_x: 20, scale_y: 20, translate_x: 64),
+                        repeating: false,
+                        smoothed: false,
+                    ),
+                ],
+                records: [
+                    StyleChange(move_to: (x: 0, y: 64), fill_style_1: 1),
+                    StraightEdge(dy: -64),
+                    StraightEdge(dx: 64),
+                    StraightEdge(dy: 64),
+                    StraightEdge(dx: -64),
+                    StyleChange(move_to: (x: 64, y: 64), fill_style_1: 2),
+                    StraightEdge(dy: -64),
+                    StraightEdge(dx: 64),
+                    StraightEdge(dy: 64),
+                    StraightEdge(dx: -64),
+                ],
+            ),
+        ),
+        PlaceObject2(depth: 1, character: 3, matrix: ()),
+        ShowFrame,
+        End,
+    ],
+)
