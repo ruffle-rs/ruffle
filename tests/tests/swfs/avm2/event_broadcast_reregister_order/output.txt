@@ -1,0 +1,25 @@
+constructor: root adds and removes enterFrame and exitFrame listeners
+stage adds listeners, then root adds listeners
+exitFrame [], enterFrame []
+exitFrame [stage root], enterFrame [stage1 stage2 root]
+exitFrame [stage root], enterFrame [stage1 stage2 root]
+  stage removes both of its enterFrame listeners and re-adds them
+exitFrame [stage root], enterFrame [root stage1 stage2]
+exitFrame [stage root], enterFrame [root stage2 stage1]
+  stage removes one of its two enterFrame listeners and re-adds it
+exitFrame [stage root], enterFrame [root stage2 stage1]
+exitFrame [stage root], enterFrame [root stage2 stage1]
+  root removes its enterFrame listener and re-adds it
+exitFrame [stage root], enterFrame [stage2 stage1 root]
+exitFrame [stage root], enterFrame [stage2 stage1 root]
+  root removes its exitFrame listener; other adds an enterFrame listener
+exitFrame [stage], enterFrame [stage2 stage1 root other]
+  root re-adds its exitFrame listener
+exitFrame [stage root], enterFrame [stage2 stage1 root other]
+  during the stage's enterFrame, root removes its enterFrame listener and re-adds it
+exitFrame [stage root], enterFrame [stage2 stage1 other root]
+exitFrame [stage root], enterFrame [stage2 stage1 other root]
+  during the stage's enterFrame, idle, which had no listeners, adds an enterFrame listener
+exitFrame [stage root], enterFrame [stage2 stage1 other root idle]
+exitFrame [stage root], enterFrame [stage2 stage1 other root]
+done
