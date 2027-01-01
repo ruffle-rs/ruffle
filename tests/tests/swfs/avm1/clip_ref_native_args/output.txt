@@ -1,0 +1,43 @@
+// Objects
+localToGlobal: 110, 70
+globalToLocal: 10, 20
+localToGlobal.call: 110, 70
+globalToLocal.call: 10, 20
+localToGlobal.apply: 110, 70
+globalToLocal.apply: 10, 20
+DisplacementMapFilter constructor: (x=10, y=20)
+DisplacementMapFilter property: (x=10, y=20)
+attachMovie with a clip: clip
+duplicateMovieClip with a clip: clip
+attachMovie with an object: object
+
+// Arrays
+ColorMatrixFilter constructor: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+ColorMatrixFilter property: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+GradientGlowFilter constructor: colors: 16711680,65280, alphas: 0.250980392156863,0.501960784313725, ratios: 10,200
+GradientGlowFilter alphas and ratios properties: alphas: 0.250980392156863,0.501960784313725, ratios: 10,200
+GradientGlowFilter colors property: colors: 16711680,65280, alphas: 0.250980392156863,0.501960784313725, ratios: 10,200
+Function.apply with a clip: 2: clip0, clip1
+Function.apply with an object: 2: object0, object1
+Function.apply with an array: 2: array0, array1
+
+// A reference to a removed clip, with a new clip at its path
+attachMovie: new
+duplicateMovieClip: new
+
+// A reference to a clip whose name now also belongs to a newer clip
+_root.stalePoint: newer
+localToGlobal: older.x: 101, newer.x: 2
+Function.apply: older
+Function.apply through apply: older
+ColorMatrixFilter: 1
+StyleSheet.transform: 1
+StyleSheet.transform through apply: 1
+attachMovie: older
+attachMovie through apply: older
+Function.call: older
+setInterval: older
+setInterval through apply: older
+setTimeout: older
+setTimeout through apply: older
+// Done
