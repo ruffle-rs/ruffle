@@ -1,0 +1,3 @@
+after shrink: text=ab cd begin=3 end=5 selectedText=cd
+pasted: cd
+Done

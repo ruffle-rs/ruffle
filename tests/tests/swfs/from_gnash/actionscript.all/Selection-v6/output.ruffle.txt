@@ -118,8 +118,8 @@ FAILED: expected: 1 obtained: 2 [./Selection.as:294]
 FAILED: expected: 1 obtained: 2 [./Selection.as:296]
 PASSED: Selection.getBeginIndex() == 10 [./Selection.as:301]
 PASSED: Selection.getBeginIndex() == 10 [./Selection.as:303]
-FAILED: expected: 9 obtained: 10 [./Selection.as:305]
-FAILED: expected: 0 obtained: 10 [./Selection.as:307]
-#passed: 102
-#failed: 16
+PASSED: Selection.getBeginIndex() == 9 [./Selection.as:305]
+PASSED: Selection.getBeginIndex() == 0 [./Selection.as:307]
+#passed: 104
+#failed: 14
 #total tests run: 118
