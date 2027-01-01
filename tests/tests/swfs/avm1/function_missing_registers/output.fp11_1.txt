@@ -1,0 +1,33 @@
+// a function without local registers
+  before writing: global0, global1, global2, global3, undefined
+  after writing: local0, local1, local2, local3, undefined
+  global after the call: local0, local1, local2, local3, undefined
+// a function with one local register
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, undefined, undefined, undefined, undefined
+  global after the call: global0, global1, global2, global3, undefined
+// a function with two local registers
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, local1, undefined, undefined, undefined
+  global after the call: global0, global1, global2, global3, undefined
+// a function with five local registers
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, local1, local2, local3, local4
+  global after the call: global0, global1, global2, global3, undefined
+// a parameter in a register past the local ones
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, undefined, undefined, undefined, undefined
+  global after the call: global0, global1, global2, global3, undefined
+// `this` in a register past the local ones
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, undefined, undefined, undefined, undefined
+  global after the call: global0, global1, global2, global3, undefined
+// a function defined by DefineFunction
+  before writing: global0, global1, global2, global3, undefined
+  after writing: local0, local1, local2, local3, undefined
+  global after the call: local0, local1, local2, local3, undefined
+// a function calling a function with one local register
+  before writing: undefined, undefined, undefined, undefined, undefined
+  after writing: local0, undefined, undefined, undefined, undefined
+  after calling oneRegister: outer0, outer1, outer2, undefined, undefined
+  global after the call: global0, global1, global2, global3, undefined
