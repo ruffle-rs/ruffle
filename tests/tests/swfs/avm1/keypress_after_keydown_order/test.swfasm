@@ -1,0 +1,64 @@
+// See test.as.
+Swf(
+    version: 8,
+    frame_rate: 24,
+    stage: (width: 100, height: 100),
+    tags: [
+        FileAttributes(),
+
+        DefineSprite(id: 1, tags: [ShowFrame, End]),
+
+        DefineSprite(id: 2, tags: [
+            DoAction(Rascal(r#"trace("frame 1 of " + this);"#)),
+            // Key codes: 5 = <Insert>, 97 = "a".
+            PlaceObject2(depth: 1, character: 1, name: "keyPressClip", clip_actions: [
+                (events: [KeyPress], key_code: 5, actions: Rascal(r#"trace("onClipEvent(keyPress <Insert>) in " + this);"#)),
+                (events: [KeyPress], key_code: 97, actions: Rascal(r#"trace("onClipEvent(keyPress \"a\") in " + this);"#)),
+            ]),
+            ShowFrame,
+            End,
+        ]),
+        ExportAssets([(character: 2, name: "Receiver")]),
+
+        DefineSprite(id: 3, tags: [
+            DoAction(Rascal("stop();")),
+            ShowFrame,
+            DoAction(Rascal(r#"trace("frame 2 of " + this); this.onFrame2();"#)),
+            ShowFrame,
+            End,
+        ]),
+        ExportAssets([(character: 3, name: "Holder")]),
+
+        DefineSprite(id: 4, tags: [
+            DoAction(Rascal("stop();")),
+            ShowFrame,
+            PlaceObject2(depth: 1, character: 2, name: "receiver"),
+            ShowFrame,
+            End,
+        ]),
+        ExportAssets([(character: 4, name: "ReceiverHolder")]),
+
+        DefineSprite(id: 5, tags: [
+            DoAction(Rascal("stop();")),
+            ShowFrame,
+            PlaceObject2(depth: 1, character: 1, name: "child", clip_actions: [
+                (events: [Initialize], actions: Rascal(r#"_parent.onChildEvent("initialize");"#)),
+                (events: [Construct], actions: Rascal(r#"_parent.onChildEvent("construct");"#)),
+                (events: [Load], actions: Rascal(r#"_parent.onChildEvent("load");"#)),
+            ]),
+            ShowFrame,
+            End,
+        ]),
+        ExportAssets([(character: 5, name: "EventHolder")]),
+
+        DefineSprite(id: 6, tags: [ShowFrame, End]),
+        ExportAssets([(character: 6, name: "ClassClip")]),
+
+        PlaceObject2(depth: 1, character: 1, name: "keyDownClip", clip_actions: [
+            (events: [KeyDown], actions: Rascal("_root.onClipKeyDown();")),
+        ]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

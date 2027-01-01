@@ -1,0 +1,155 @@
+[
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": "Insert" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Insert" },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" },
+
+  { "type": "KeyDown", "key": { "Char": "a" } },
+  { "type": "TextInput", "codepoint": "a" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": { "Char": "a" } },
+  { "type": "Wait" }
+]

@@ -1,0 +1,277 @@
+case attachInListener, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 1 of _level0.attachInListener.receiver
+onClipEvent(keyPress <Insert>) in _level0.attachInListener.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case gotoPlacesInListener, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 1 of _level0.gotoPlacesInListener.holder.receiver
+onClipEvent(keyPress <Insert>) in _level0.gotoPlacesInListener.holder.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case removeInListener, key <Insert>
+frame 1 of _level0.removeInListener.receiver
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+Key listener onKeyUp 45
+
+case hideInListener, key <Insert>
+frame 1 of _level0.hideInListener.receiver
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+Key listener onKeyUp 45
+
+case constructorInListener, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+ClassClip constructor begin _level0.constructorInListener.instance
+ClassClip constructor end _level0.constructorInListener.instance
+Key listener onKeyDown end
+frame 1 of _level0.constructorInListener.instance.receiver
+onClipEvent(keyPress <Insert>) in _level0.constructorInListener.instance.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case frameScriptAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptAttaches.holder
+frame 1 of _level0.frameScriptAttaches.receiver
+Key listener onKeyUp 45
+
+case initializeAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.initializeAttaches.holder.child
+onClipEvent(construct) of _level0.initializeAttaches.holder.child
+onClipEvent(load) of _level0.initializeAttaches.holder.child
+frame 1 of _level0.initializeAttaches.receiver
+Key listener onKeyUp 45
+
+case constructAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.constructAttaches.holder.child
+onClipEvent(construct) of _level0.constructAttaches.holder.child
+onClipEvent(load) of _level0.constructAttaches.holder.child
+frame 1 of _level0.constructAttaches.receiver
+Key listener onKeyUp 45
+
+case loadAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.loadAttaches.holder.child
+onClipEvent(construct) of _level0.loadAttaches.holder.child
+onClipEvent(load) of _level0.loadAttaches.holder.child
+frame 1 of _level0.loadAttaches.receiver
+Key listener onKeyUp 45
+
+case frameScriptRemoves, key <Insert>
+frame 1 of _level0.frameScriptRemoves.receiver
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptRemoves.holder
+Key listener onKeyUp 45
+
+case frameScriptHides, key <Insert>
+frame 1 of _level0.frameScriptHides.receiver
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptHides.holder
+onClipEvent(keyPress <Insert>) in _level0.frameScriptHides.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case clipKeyDownFrameScriptAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+frame 2 of _level0.clipKeyDownFrameScriptAttaches.holder
+frame 1 of _level0.clipKeyDownFrameScriptAttaches.receiver
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+onClipEvent(keyPress <Insert>) in _level0.clipKeyDownFrameScriptAttaches.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case clipKeyDownChainAttaches, key <Insert>
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+frame 2 of _level0.clipKeyDownChainAttaches.first
+frame 2 of _level0.clipKeyDownChainAttaches.second
+frame 1 of _level0.clipKeyDownChainAttaches.receiver
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+onClipEvent(keyPress <Insert>) in _level0.clipKeyDownChainAttaches.receiver.keyPressClip
+Key listener onKeyUp 45
+
+case chainOrder, key <Insert>
+frame 1 of _level0.chainOrder.receiver
+onClipEvent(keyDown) begin 45
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 45
+Key listener onKeyDown end
+frame 2 of _level0.chainOrder.first
+onClipEvent(keyPress <Insert>) in _level0.chainOrder.receiver.keyPressClip
+frame 2 of _level0.chainOrder.second
+Key listener onKeyUp 45
+
+case attachInListener, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 1 of _level0.attachInListener.receiver
+onClipEvent(keyPress "a") in _level0.attachInListener.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case gotoPlacesInListener, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 1 of _level0.gotoPlacesInListener.holder.receiver
+onClipEvent(keyPress "a") in _level0.gotoPlacesInListener.holder.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case removeInListener, key "a"
+frame 1 of _level0.removeInListener.receiver
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+Key listener onKeyUp 65
+
+case hideInListener, key "a"
+frame 1 of _level0.hideInListener.receiver
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+Key listener onKeyUp 65
+
+case constructorInListener, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+ClassClip constructor begin _level0.constructorInListener.instance
+ClassClip constructor end _level0.constructorInListener.instance
+Key listener onKeyDown end
+frame 1 of _level0.constructorInListener.instance.receiver
+onClipEvent(keyPress "a") in _level0.constructorInListener.instance.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case frameScriptAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptAttaches.holder
+frame 1 of _level0.frameScriptAttaches.receiver
+Key listener onKeyUp 65
+
+case initializeAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.initializeAttaches.holder.child
+onClipEvent(construct) of _level0.initializeAttaches.holder.child
+onClipEvent(load) of _level0.initializeAttaches.holder.child
+frame 1 of _level0.initializeAttaches.receiver
+Key listener onKeyUp 65
+
+case constructAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.constructAttaches.holder.child
+onClipEvent(construct) of _level0.constructAttaches.holder.child
+onClipEvent(load) of _level0.constructAttaches.holder.child
+frame 1 of _level0.constructAttaches.receiver
+Key listener onKeyUp 65
+
+case loadAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+onClipEvent(initialize) of _level0.loadAttaches.holder.child
+onClipEvent(construct) of _level0.loadAttaches.holder.child
+onClipEvent(load) of _level0.loadAttaches.holder.child
+frame 1 of _level0.loadAttaches.receiver
+Key listener onKeyUp 65
+
+case frameScriptRemoves, key "a"
+frame 1 of _level0.frameScriptRemoves.receiver
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptRemoves.holder
+Key listener onKeyUp 65
+
+case frameScriptHides, key "a"
+frame 1 of _level0.frameScriptHides.receiver
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 2 of _level0.frameScriptHides.holder
+onClipEvent(keyPress "a") in _level0.frameScriptHides.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case clipKeyDownFrameScriptAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+frame 2 of _level0.clipKeyDownFrameScriptAttaches.holder
+frame 1 of _level0.clipKeyDownFrameScriptAttaches.receiver
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+onClipEvent(keyPress "a") in _level0.clipKeyDownFrameScriptAttaches.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case clipKeyDownChainAttaches, key "a"
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+frame 2 of _level0.clipKeyDownChainAttaches.first
+frame 2 of _level0.clipKeyDownChainAttaches.second
+frame 1 of _level0.clipKeyDownChainAttaches.receiver
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+onClipEvent(keyPress "a") in _level0.clipKeyDownChainAttaches.receiver.keyPressClip
+Key listener onKeyUp 65
+
+case chainOrder, key "a"
+frame 1 of _level0.chainOrder.receiver
+onClipEvent(keyDown) begin 65
+onClipEvent(keyDown) end
+Key listener onKeyDown begin 65
+Key listener onKeyDown end
+frame 2 of _level0.chainOrder.first
+onClipEvent(keyPress "a") in _level0.chainOrder.receiver.keyPressClip
+frame 2 of _level0.chainOrder.second
+Key listener onKeyUp 65
+
+Done
