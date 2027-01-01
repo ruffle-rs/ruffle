@@ -219,24 +219,14 @@ impl fmt::Display for PlayerVersion {
     }
 }
 
-/// Deserializes the version from either an integer (major version) or a string,
-/// using [`PlayerVersion::last_matching`].
+/// Deserializes the version from a string, using
+/// [`PlayerVersion::last_matching`].
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for PlayerVersion {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        #[derive(serde::Deserialize)]
-        #[serde(untagged)]
-        enum Version {
-            Major(u8),
-            String(String),
-        }
-
-        match Version::deserialize(deserializer)? {
-            Version::Major(major) => Ok(Self::last_of_major(major)),
-            Version::String(version) => Self::last_matching(&version).ok_or_else(|| {
-                serde::de::Error::custom(format!("invalid player version {version:?}"))
-            }),
-        }
+        let version = String::deserialize(deserializer)?;
+        Self::last_matching(&version)
+            .ok_or_else(|| serde::de::Error::custom(format!("invalid player version {version:?}")))
     }
 }
 

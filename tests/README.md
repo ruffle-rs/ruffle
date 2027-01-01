@@ -115,9 +115,9 @@ with_video = false
 runtime = "AIR"
 
 # The version of the player to emulate. If not set, it uses Ruffle's default one.
-# It's either a major version, or a string with one to four parts (e.g. "10.3" or "10.3.183.90"),
-# where an incomplete version stands for the last version starting with it.
-version = 32
+# It has one to four parts (e.g. "32", "10.3" or "10.3.183.90"), where an incomplete version
+# stands for the last version starting with it.
+version = "32"
 
 # The platform of the Flash Player the expected output comes from, where its
 # behavior differs between platforms: "windows", "linux" or "macos".
@@ -380,11 +380,11 @@ num_ticks = 1
 
 [subtests.fp9]
 output_path = "output.fp9.txt"
-player_options.version = 9
+player_options.version = "9"
 
 [subtests.fp10]
 output_path = "output.fp10.txt"
-player_options.version = 10
+player_options.version = "10"
 ```
 
 Subtests can also run different SWFs, for example the same source compiled for several SWF versions:
