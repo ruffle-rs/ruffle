@@ -1524,33 +1524,30 @@ pub fn get_url<'gc>(
 ) -> Result<Value<'gc>, Error<'gc>> {
     use crate::avm1::fscommand;
 
-    //TODO: Error behavior if no arguments are present
-    if let Some(url_val) = args.get(0) {
-        let url = url_val.coerce_to_string(activation)?;
-        if let Some(fscommand) = fscommand::parse(&url) {
-            let fsargs_val = args.get(1).cloned().unwrap_or(Value::Undefined);
-            let fsargs = fsargs_val.coerce_to_string(activation)?;
-            let _ = fscommand::handle(fscommand, &fsargs, activation);
-            return Ok(Value::Undefined);
-        }
+    let method = match args.get(2) {
+        Some(Value::String(s)) => NavigationMethod::from_method_str(s),
+        _ => None,
+    };
 
-        let window = match args.get(1) {
-            Some(window) => window.coerce_to_string(activation)?,
-            None => istr!(""),
-        };
+    let target = match args.get(1) {
+        Some(target) => target.coerce_to_string(activation)?,
+        None => istr!(""),
+    };
 
-        let method = match args.get(2) {
-            Some(Value::String(s)) => NavigationMethod::from_method_str(s),
-            _ => None,
-        };
-        let vars_method = method.map(|m| (m, activation.locals_into_form_values()));
+    let url = args.get(0).cloned().unwrap_or(Value::Undefined);
+    let url = url.coerce_to_string(activation)?;
 
-        activation.context.navigator.navigate_to_url_normalized(
-            &url.to_utf8_lossy(),
-            &window.to_utf8_lossy(),
-            vars_method,
-        );
+    if let Some(fscommand) = fscommand::parse(&url) {
+        let _ = fscommand::handle(fscommand, &target, activation);
+        return Ok(Value::Undefined);
     }
+
+    let vars_method = method.map(|m| (m, activation.locals_into_form_values()));
+    activation.context.navigator.navigate_to_url_normalized(
+        &url.to_utf8_lossy(),
+        &target.to_utf8_lossy(),
+        vars_method,
+    );
 
     Ok(Value::Undefined)
 }
