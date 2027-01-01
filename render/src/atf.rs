@@ -128,9 +128,9 @@ impl ATFTexture {
                         let mut bgr_jpegxr = vec![0; bgr_jpegxr_len];
                         bytes.read_exact(&mut bgr_jpegxr)?;
 
-                        for _ in 0..12 {
+                        for _ in 0..if version < 3 { 6 } else { 12 } {
                             let len = read_len(bytes)? as usize;
-                            *bytes = &bytes[len..];
+                            *bytes = bytes.get(len..).ok_or("Truncated ATF record")?;
                         }
 
                         face_mip_data[face].push(ATFTextureData::CompressedAlpha {
@@ -153,9 +153,14 @@ impl ATFTexture {
                         let mut etc1 = vec![0; etc1_len];
                         bytes.read_exact(&mut etc1)?;
 
-                        let etc2_len = read_len(bytes)? as usize;
-                        let mut etc2 = vec![0; etc2_len];
-                        bytes.read_exact(&mut etc2)?;
+                        let etc2 = if version >= 3 {
+                            let etc2_len = read_len(bytes)? as usize;
+                            let mut etc2 = vec![0; etc2_len];
+                            bytes.read_exact(&mut etc2)?;
+                            etc2
+                        } else {
+                            Vec::new()
+                        };
 
                         face_mip_data[face].push(ATFTextureData::CompressedRawAlpha {
                             dxt5,
@@ -168,7 +173,9 @@ impl ATFTexture {
                         // All of the formats consist of a number of (u32_length, data[u32_length]) records.
                         // For now, we just combine them into a single buffer to allow parsing to succeed.
                         let num_records = match format {
-                            ATFFormat::RawCompressed | ATFFormat::RawCompressedAlpha => 4,
+                            ATFFormat::RawCompressed | ATFFormat::RawCompressedAlpha => {
+                                if version >= 3 { 4 } else { 3 }
+                            }
                             ATFFormat::Compressed => 11,
                             ATFFormat::CompressedLossy => 12,
                             ATFFormat::CompressedLossyAlpha => 17,
@@ -205,4 +212,118 @@ fn read_uint24<R: Read>(data: &mut R) -> Result<u32, Box<dyn std::error::Error>>
     let ch2 = data.read_u8()? as u32;
     let ch3 = data.read_u8()? as u32;
     Ok(ch3 | (ch2 << 8) | (ch1 << 16))
+}
+
+#[cfg(test)]
+mod legacy_raw_atf_tests {
+    use super::*;
+
+    fn fixture(version: u8, format: u8, mips: u8) -> Vec<u8> {
+        let mut body = vec![format, 3, 3, mips];
+        for mip in 0..mips {
+            for block in 0..if format == 4 {
+                if version >= 3 { 16 } else { 10 }
+            } else if version >= 3 {
+                4
+            } else {
+                3
+            } {
+                let size = if format == 4 {
+                    if block < 4 { 8 } else { 0 }
+                } else if block == 0 {
+                    if format == 5 { 16 } else { 8 }
+                } else if version >= 3 && block == 3 {
+                    12
+                } else {
+                    0
+                };
+                if version == 0 {
+                    body.extend_from_slice(&[0, 0, size]);
+                } else {
+                    body.extend_from_slice(&(size as u32).to_be_bytes());
+                }
+                let marker = if format != 4 && block == 3 {
+                    mip + 101
+                } else {
+                    mip + 1
+                };
+                body.extend(std::iter::repeat_n(marker, size as usize));
+            }
+        }
+        let mut data = b"ATF".to_vec();
+        if version == 0 {
+            let len = (body.len() as u32).to_be_bytes();
+            data.extend_from_slice(&len[1..]);
+        } else {
+            data.extend_from_slice(&[0, 0, 0, 255, version]);
+            data.extend_from_slice(&(body.len() as u32).to_be_bytes());
+        }
+        data.extend(body);
+        data
+    }
+
+    #[test]
+    fn legacy_and_modern_compressed_alpha_records() {
+        for version in [0, 1, 2, 3] {
+            let data = fixture(version, 4, 2);
+            let parsed = ATFTexture::from_bytes(&data).expect("valid legacy ATF texture");
+            assert_eq!(parsed.face_mip_data[0].len(), 2);
+            for (i, mip) in parsed.face_mip_data[0].iter().enumerate() {
+                match mip {
+                    ATFTextureData::CompressedAlpha {
+                        jpegxr_alpha,
+                        dxt1_alpha_compressed,
+                        jpegxr_bgr,
+                        dxt5_rgb_compressed,
+                    } => {
+                        for block in [
+                            jpegxr_alpha,
+                            dxt1_alpha_compressed,
+                            jpegxr_bgr,
+                            dxt5_rgb_compressed,
+                        ] {
+                            assert_eq!(block, &vec![i as u8 + 1; 8]);
+                        }
+                    }
+                    _ => panic!("unexpected format"),
+                }
+            }
+            assert!(ATFTexture::from_bytes(&data[..data.len() - 1]).is_err());
+        }
+    }
+
+    #[test]
+    fn legacy_and_modern_raw_records() {
+        for version in [0, 1, 2, 3] {
+            for format in [3, 5] {
+                let data = fixture(version, format, 2);
+                let parsed = ATFTexture::from_bytes(&data).expect("valid legacy ATF texture");
+                assert_eq!(parsed.face_mip_data[0].len(), 2);
+                for (i, mip) in parsed.face_mip_data[0].iter().enumerate() {
+                    match mip {
+                        ATFTextureData::CompressedRawAlpha { dxt5, etc2, .. } => {
+                            assert_eq!(format, 5);
+                            assert_eq!(dxt5, &vec![i as u8 + 1; 16]);
+                            if version >= 3 {
+                                assert_eq!(etc2, &vec![i as u8 + 101; 12]);
+                            } else {
+                                assert!(etc2.is_empty());
+                            }
+                        }
+                        ATFTextureData::Unknown(data) => {
+                            // The existing RAW fallback concatenates all record payloads.
+                            assert_eq!(format, 3);
+                            let mut expected = vec![i as u8 + 1; 8];
+                            if version >= 3 {
+                                expected.extend_from_slice(&[i as u8 + 101; 12]);
+                            }
+                            assert_eq!(data, &expected);
+                        }
+                        _ => panic!("unexpected format"),
+                    }
+                }
+                assert!(ATFTexture::from_bytes(&data[..data.len() - 1]).is_err());
+            }
+        }
+    }
 }
