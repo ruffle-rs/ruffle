@@ -1,5 +1,0 @@
-// rotation NaN after assigning a mirrored matrix
--1,0,0,1 -> 65536 0 0 -65536
-1,0,0,-1 -> 65536 0 0 -65536
--2,0,0,3 -> 131072 0 0 -196608
-// Done
