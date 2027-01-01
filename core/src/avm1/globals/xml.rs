@@ -7,8 +7,9 @@ use crate::avm1::property_decl::{
     self, DeclContext, PropertyOrder, StaticDeclarations, SystemClass,
 };
 use crate::avm1::xml::{ELEMENT_NODE, TEXT_NODE, XmlNode};
-use crate::avm1::{Activation, Attribute, Error, NativeObject, Object, Value};
+use crate::avm1::{Activation, Error, NativeObject, Object, Value};
 use crate::backend::navigator::Request;
+use crate::config::NetworkingAccessMode;
 use crate::string::{AvmString, StringContext, WStr, WString};
 use crate::{avm_warn, avm1_stub};
 use gc_arena::barrier::unlock;
@@ -446,9 +447,26 @@ fn parse_xml<'gc>(
 
 fn send<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    _this: Object<'gc>,
-    _args: &[Value<'gc>],
+    this: Object<'gc>,
+    args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
+    let url = args
+        .get(0)
+        .map(|v| v.coerce_to_string(activation))
+        .transpose()?;
+    if let Some(window) = args.get(1) {
+        window.coerce_to_string(activation)?;
+    }
+    Value::Object(this).coerce_to_string(activation)?;
+    if url.is_none() {
+        return Ok(false.into());
+    }
+    this.get(istr!("contentType"), activation)?;
+    if activation.context.allow_networking != NetworkingAccessMode::All {
+        tracing::warn!("Blocked XML.send because allowNetworking disallows browser navigation");
+        return Ok(true.into());
+    }
+    // Browser navigation currently accepts form fields, not a raw XML POST body.
     avm1_stub!(activation, "XML", "send");
     Ok(true.into())
 }
@@ -458,22 +476,31 @@ fn send_and_load<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let url_val = args.get(0).cloned().unwrap_or(Value::Undefined);
-    let url = url_val.coerce_to_string(activation)?;
+    let url = args
+        .get(0)
+        .unwrap_or(&Value::Undefined)
+        .coerce_to_string(activation)?;
 
     if this.as_display_object().is_some() {
         return Ok(false.into());
     }
 
-    let data = Value::from(this).coerce_to_string(activation)?;
+    let body = Value::Object(this).coerce_to_string(activation)?;
 
     let target = args.get(1).and_then(|v| v.as_object_ignoring_clip());
     let Some(target) = target.filter(|o| o.as_display_object().is_none()) else {
         return Ok(false.into());
     };
 
-    spawn_xml_fetch(activation, target, url, Some(&data))?;
-
+    let content_type = match this.get(istr!("contentType"), activation)? {
+        Value::String(value) => value.to_utf8_lossy().into_owned(),
+        _ => "application/x-www-form-urlencoded".to_string(),
+    };
+    let request = Request::post(
+        url.to_utf8_lossy().into_owned(),
+        Some((body.to_utf8_lossy().into_owned().into_bytes(), content_type)),
+    );
+    spawn_xml_fetch(activation, target, request)?;
     Ok(true.into())
 }
 
@@ -482,20 +509,16 @@ fn load<'gc>(
     this: Object<'gc>,
     args: &[Value<'gc>],
 ) -> Result<Value<'gc>, Error<'gc>> {
-    let url_val = args.get(0).cloned().unwrap_or(Value::Undefined);
-
-    if let Value::Null = url_val {
+    let Some(url) = args.get(0) else {
         return Ok(false.into());
-    }
-
-    if let NativeObject::Xml(_) = this.native() {
-        let url = url_val.coerce_to_string(activation)?;
-        spawn_xml_fetch(activation, this, url, None)?;
-
-        Ok(true.into())
-    } else {
-        Ok(false.into())
-    }
+    };
+    let url = url.coerce_to_string(activation)?;
+    spawn_xml_fetch(
+        activation,
+        this,
+        Request::get(url.to_utf8_lossy().into_owned()),
+    )?;
+    Ok(true.into())
 }
 
 fn on_data<'gc>(
@@ -619,68 +642,15 @@ fn set_loaded<'gc>(
 
 fn spawn_xml_fetch<'gc>(
     activation: &mut Activation<'_, 'gc>,
-    loader_object: Object<'gc>,
-    url: AvmString<'gc>,
-    send_data: Option<&WStr>,
-) -> Result<Value<'gc>, Error<'gc>> {
-    let url = url.to_utf8_lossy().into_owned();
-
-    let request = if let Some(data) = send_data {
-        Request::post(
-            url,
-            Some((
-                data.to_utf8_lossy().into_owned().into_bytes(),
-                "application/x-www-form-urlencoded".to_string(),
-            )),
-        )
-    } else {
-        // Not sending any parameters.
-        Request::get(url)
-    };
-
-    // Create hidden properties on object.
-    let loaded_string = istr!("loaded");
-
-    if !loader_object.has_property(activation, loaded_string) {
-        loader_object.define_value(
-            activation.gc(),
-            loaded_string,
-            false.into(),
-            Attribute::DONT_DELETE | Attribute::DONT_ENUM,
-        );
-    } else {
-        loader_object.set(loaded_string, false, activation)?;
+    target: Object<'gc>,
+    request: Request,
+) -> Result<(), Error<'gc>> {
+    super::load_vars::initialize_load_target(activation, target)?;
+    if activation.context.allow_networking == NetworkingAccessMode::None {
+        tracing::warn!("Blocked XML fetch because allowNetworking is set to none");
+        return Ok(());
     }
-
-    let bytes_loaded_string = istr!("_bytesLoaded");
-
-    if !loader_object.has_property(activation, bytes_loaded_string) {
-        loader_object.define_value(
-            activation.gc(),
-            bytes_loaded_string,
-            0.into(),
-            Attribute::DONT_DELETE | Attribute::DONT_ENUM,
-        );
-    } else {
-        loader_object.set(bytes_loaded_string, 0, activation)?;
-    }
-
-    let bytes_total_string = istr!("_bytesTotal");
-
-    if !loader_object.has_property(activation, bytes_total_string) {
-        loader_object.define_value(
-            activation.gc(),
-            bytes_total_string,
-            Value::Undefined,
-            Attribute::DONT_DELETE | Attribute::DONT_ENUM,
-        );
-    } else {
-        loader_object.set(bytes_total_string, Value::Undefined, activation)?;
-    }
-
-    let future =
-        crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
+    let future = crate::loader::load_form_into_load_vars(activation.context, target, request);
     activation.context.navigator.spawn_future(future);
-
-    Ok(true.into())
+    Ok(())
 }

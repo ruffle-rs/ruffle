@@ -258,6 +258,22 @@ fn spawn_load_var_fetch<'gc>(
     loader_object: Object<'gc>,
     request: Request,
 ) -> Result<(), Error<'gc>> {
+    initialize_load_target(activation, loader_object)?;
+    if activation.context.allow_networking != NetworkingAccessMode::None {
+        let future =
+            crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
+        activation.context.navigator.spawn_future(future);
+    } else {
+        tracing::warn!("Blocked LoadVars fetch because allowNetworking is set to none");
+    }
+
+    Ok(())
+}
+
+pub(super) fn initialize_load_target<'gc>(
+    activation: &mut Activation<'_, 'gc>,
+    loader_object: Object<'gc>,
+) -> Result<(), Error<'gc>> {
     // Create hidden properties on object.
     let loaded_string = istr!("loaded");
 
@@ -296,14 +312,6 @@ fn spawn_load_var_fetch<'gc>(
         );
     } else {
         loader_object.set(bytes_total_string, Value::Undefined, activation)?;
-    }
-
-    if activation.context.allow_networking != NetworkingAccessMode::None {
-        let future =
-            crate::loader::load_form_into_load_vars(activation.context, loader_object, request);
-        activation.context.navigator.spawn_future(future);
-    } else {
-        tracing::warn!("Blocked LoadVars fetch because allowNetworking is set to none");
     }
 
     Ok(())

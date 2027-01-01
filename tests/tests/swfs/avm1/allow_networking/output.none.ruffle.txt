@@ -86,9 +86,6 @@ TEST: TextField.htmlText img
 return: undefined
 END
 Navigator::fetch:
-  URL: http://example3.com
-  Method: GET
-Navigator::fetch:
   URL: http://example4.com
   Method: GET
 Navigator::fetch:
@@ -109,8 +106,3 @@ Navigator::fetch:
 Navigator::fetch:
   URL: http://example.com/method-vars.txt
   Method: GET
-Navigator::fetch:
-  URL: http://example.com/xml-load
-  Method: POST
-  Mime-Type: application/x-www-form-urlencoded
-  Body: <probe />
