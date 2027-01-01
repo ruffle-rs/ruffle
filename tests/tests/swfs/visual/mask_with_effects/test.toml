@@ -1,0 +1,21 @@
+num_ticks = 2
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
+
+[image_comparisons.masked]
+trigger = 1
+tolerance = 0
+max_outliers = 0
+
+[image_comparisons.unmasked]
+trigger = 2
+tolerance = 0
+max_outliers = 0
+
+[player_options]
+with_renderer = { optional = false }

@@ -46,12 +46,23 @@ pub struct CommandList {
     /// The number of mask regions in the process of being drawn.
     /// This is used to discard drawing commands of nested maskers, which Flash does not support.
     maskers_in_progress: u32,
+
+    /// Whether this list is drawn as part of a mask in the list it's nested in.
+    inside_mask: bool,
 }
 
 impl CommandList {
     #[inline]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Creates an empty list to be drawn into this one.
+    pub fn nested(&self) -> Self {
+        Self {
+            inside_mask: self.drawing_mask(),
+            ..Self::default()
+        }
     }
 
     #[inline]
@@ -90,7 +101,7 @@ impl CommandList {
     }
 
     pub fn drawing_mask(&self) -> bool {
-        self.maskers_in_progress > 0
+        self.inside_mask || self.maskers_in_progress > 0
     }
 }
 
