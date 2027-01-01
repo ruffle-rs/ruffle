@@ -1,0 +1,209 @@
+Swf(
+    version: 8,
+    tags: [
+        FileAttributes(),
+        DefineShape(
+            id: 1,
+            bounds: (width: 160, height: 160),
+            shape: (
+                fill_styles: [Solid("#CCCCCC")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 160),
+                    StraightEdge(dy: 160),
+                    StraightEdge(dx: -160),
+                    StraightEdge(dy: -160),
+                ],
+            ),
+        ),
+        DefineSprite(id: 2, tags: [
+                PlaceObject2(depth: 1, character: 1),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 3,
+            bounds: (width: 70, height: 120),
+            shape: (
+                fill_styles: [Solid("#000000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 70),
+                    StraightEdge(dy: 120),
+                    StraightEdge(dx: -70),
+                    StraightEdge(dy: -120),
+                ],
+            ),
+        ),
+        DefineSprite(id: 4, tags: [
+                PlaceObject2(depth: 1, character: 3),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 5,
+            bounds: (width: 90, height: 70),
+            shape: (
+                fill_styles: [Solid("#33CC33")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 90),
+                    StraightEdge(dy: 70),
+                    StraightEdge(dx: -90),
+                    StraightEdge(dy: -70),
+                ],
+            ),
+        ),
+        DefineSprite(id: 6, tags: [
+                PlaceObject2(depth: 1, character: 5),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 7,
+            bounds: (width: 140, height: 40),
+            shape: (
+                fill_styles: [Solid("#3366FF")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 140),
+                    StraightEdge(dy: 40),
+                    StraightEdge(dx: -140),
+                    StraightEdge(dy: -40),
+                ],
+            ),
+        ),
+        DefineSprite(id: 8, tags: [
+                PlaceObject2(depth: 1, character: 7),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 9,
+            bounds: (width: 140, height: 60),
+            shape: (
+                fill_styles: [Solid("#FF3333")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 140),
+                    StraightEdge(dy: 60),
+                    StraightEdge(dx: -140),
+                    StraightEdge(dy: -60),
+                ],
+            ),
+        ),
+        DefineSprite(id: 10, tags: [
+                PlaceObject2(depth: 1, character: 9),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 11,
+            bounds: (width: 80, height: 120),
+            shape: (
+                fill_styles: [Solid("#33CC33")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 80),
+                    StraightEdge(dy: 120),
+                    StraightEdge(dx: -80),
+                    StraightEdge(dy: -120),
+                ],
+            ),
+        ),
+        DefineSprite(id: 12, tags: [
+                PlaceObject2(depth: 1, character: 11),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 13,
+            bounds: (width: 40, height: 120),
+            shape: (
+                fill_styles: [Solid("#000000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 40),
+                    StraightEdge(dy: 120),
+                    StraightEdge(dx: -40),
+                    StraightEdge(dy: -120),
+                ],
+            ),
+        ),
+        DefineSprite(id: 14, tags: [
+                PlaceObject2(depth: 1, character: 13),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 15,
+            bounds: (width: 50, height: 120),
+            shape: (
+                fill_styles: [Solid("#000000")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 50),
+                    StraightEdge(dy: 120),
+                    StraightEdge(dx: -50),
+                    StraightEdge(dy: -120),
+                ],
+            ),
+        ),
+        DefineSprite(id: 16, tags: [
+                PlaceObject2(depth: 1, character: 15),
+                ShowFrame,
+                End,
+            ]),
+        DefineShape(
+            id: 17,
+            bounds: (width: 130, height: 60),
+            shape: (
+                fill_styles: [Solid("#3366FF")],
+                records: [
+                    StyleChange(fill_style_1: 1),
+                    StraightEdge(dx: 130),
+                    StraightEdge(dy: 60),
+                    StraightEdge(dx: -130),
+                    StraightEdge(dy: -60),
+                ],
+            ),
+        ),
+        DefineSprite(id: 18, tags: [
+                PlaceObject2(depth: 1, character: 17),
+                ShowFrame,
+                End,
+            ]),
+        DefineSprite(id: 100, tags: [
+                PlaceObject2(depth: 1, character: 2, name: "grey", matrix: (translate_x: 0, translate_y: 0)),
+                PlaceObject2(depth: 2, character: 4, name: "outer", matrix: (translate_x: 20, translate_y: 20), clip_depth: 5),
+                PlaceObject2(depth: 4, character: 6, name: "inner", matrix: (translate_x: 50, translate_y: 30), clip_depth: 8),
+                PlaceObject2(depth: 5, character: 8, name: "five", matrix: (translate_x: 10, translate_y: 40)),
+                PlaceObject2(depth: 7, character: 10, name: "seven", matrix: (translate_x: 10, translate_y: 60)),
+                ShowFrame,
+                End,
+            ]),
+        DefineSprite(id: 101, tags: [
+                PlaceObject2(depth: 1, character: 2, name: "grey", matrix: (translate_x: 0, translate_y: 0)),
+                PlaceObject2(depth: 2, character: 4, name: "first", matrix: (translate_x: 20, translate_y: 20), clip_depth: 5),
+                PlaceObject2(depth: 4, character: 4, name: "second", matrix: (translate_x: 40, translate_y: 20), clip_depth: 8),
+                PlaceObject2(depth: 7, character: 12, name: "third", matrix: (translate_x: 60, translate_y: 20), clip_depth: 9),
+                PlaceObject2(depth: 9, character: 8, name: "content", matrix: (translate_x: 10, translate_y: 60)),
+                ShowFrame,
+                End,
+            ]),
+        DefineSprite(id: 102, tags: [
+                PlaceObject2(depth: 1, character: 2, name: "grey", matrix: (translate_x: 0, translate_y: 0)),
+                PlaceObject2(depth: 2, character: 14, name: "first", matrix: (translate_x: 20, translate_y: 20), clip_depth: 7),
+                PlaceObject2(depth: 5, character: 16, name: "second", matrix: (translate_x: 20, translate_y: 20), clip_depth: 12),
+                PlaceObject2(depth: 10, character: 18, name: "clip", matrix: (translate_x: 20, translate_y: 40)),
+                ShowFrame,
+                End,
+            ]),
+        PlaceObject2(depth: 1, character: 100, name: "ov", matrix: (translate_x: 10, translate_y: 10)),
+        PlaceObject2(depth: 2, character: 101, name: "chain", matrix: (translate_x: 190, translate_y: 10)),
+        PlaceObject2(depth: 3, character: 102, name: "missed", matrix: (translate_x: 10, translate_y: 210)),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

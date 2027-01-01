@@ -1,0 +1,13 @@
+Plain mask, inside the mask over the masked clip: _droptarget is /plain/blue
+Plain mask, on the masked clip outside the mask: _droptarget is /plain/grey
+Plain mask, inside the mask with nothing masked under it: _droptarget is /plain/grey
+Mask with an onPress handler, inside the mask on the masked clip and a clip above: _droptarget is /handler/mask
+Mask with an onPress handler, inside the mask with nothing masked under it: _droptarget is /handler/mask
+Mask holding a button, on the button over the masked clip: _droptarget is /button/blue
+Mask holding a button, on the button with nothing masked under it: _droptarget is /button/grey
+Mask holding a clip with an onPress handler, on that clip over the masked clip: _droptarget is /child/mask/child
+Mask holding a clip with an onPress handler, beside that clip over the masked clip: _droptarget is /child/blue
+Mask holding a text field, on the field over the masked clip: _droptarget is /field/mask/text
+Two masks with overlapping ranges, inside both on a clip in both ranges: _droptarget is /ranges/both
+Two masks with overlapping ranges, inside the second mask only on a clip in both ranges: _droptarget is /ranges/grey
+Two masks with overlapping ranges, outside both on a clip in the second range only: _droptarget is /ranges/second
