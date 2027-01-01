@@ -67,6 +67,7 @@ thiserror = { workspace = true }
 tracing = { workspace = true }
 tracy-client = { version = "0.18.4", optional = true, default-features = false }
 ttf-parser = "0.25"
+unicode-bidi = "0.3.18"
 unicode-segmentation = "1.13.3"
 url = { workspace = true }
 web-time = "1.1.0"
