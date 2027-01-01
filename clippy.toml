@@ -1,4 +1,7 @@
 disallowed-methods = [
     # `allow-invalid`: the method does not exist on wasm.
     { path = "url::Url::to_file_path", allow-invalid = true, reason = "it does not check the scheme, use `ruffle_common::url_ext::UrlExt::to_local_file_path` instead" },
+    # `allow-invalid`: the methods need `web-sys` features that not every crate enables.
+    { path = "web_sys::CanvasRenderingContext2d::put_image_data", allow-invalid = true, reason = "it fails if the `ImageData` is a view of the WebAssembly memory and the memory grows, use `CanvasRenderingContext2dExt::put_pixels` in `ruffle_render_canvas` instead" },
+    { path = "web_sys::CanvasRenderingContext2d::put_image_data_with_dirty_x_and_dirty_y_and_dirty_width_and_dirty_height", allow-invalid = true, reason = "it fails if the `ImageData` is a view of the WebAssembly memory and the memory grows, use `CanvasRenderingContext2dExt::put_pixels` in `ruffle_render_canvas` instead" },
 ]

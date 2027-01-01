@@ -2,6 +2,7 @@
 // Remove this when we start using `Rc` when compiling for wasm
 #![allow(clippy::arc_with_non_send_sync)]
 
+use js_sys::Uint8ClampedArray;
 use ruffle_render::backend::{
     BitmapCacheEntry, Context3D, Context3DProfile, PixelBenderOutput, PixelBenderTarget,
     RenderBackend, ShapeHandle, ShapeHandleImpl, ViewportDimensions,
@@ -147,8 +148,6 @@ struct CanvasBitmap {
 
 #[derive(Debug)]
 struct BitmapData {
-    #[expect(dead_code)]
-    image_data: ImageData,
     canvas: HtmlCanvasElement,
     context: CanvasRenderingContext2d,
 }
@@ -160,54 +159,42 @@ fn as_bitmap_data(handle: &BitmapHandle) -> &BitmapData {
 }
 
 impl BitmapData {
-    /// Puts the image data into a newly created <canvas>, and caches it.
+    /// Puts the bitmap into a newly created `<canvas>`, and caches it.
     fn with_bitmap(bitmap: Bitmap) -> Result<Self, JsValue> {
         let bitmap = bitmap.to_rgba();
-        let image_data =
-            ImageData::new_with_u8_clamped_array(Clamped(bitmap.data()), bitmap.width())
-                .into_js_result()?;
-        Self::with_image_data(image_data)
+        let data = Self::empty(bitmap.width(), bitmap.height())?;
+
+        data.context.put_pixels(bitmap.data(), bitmap.width())?;
+
+        Ok(data)
     }
 
+    /// Creates a transparent `<canvas>`.
     fn empty(width: u32, height: u32) -> Result<Self, JsValue> {
-        let image_data = ImageData::new_with_sw(width, height).into_js_result()?;
-        Self::with_image_data(image_data)
-    }
-
-    fn with_image_data(image_data: ImageData) -> Result<Self, JsValue> {
         let window = web_sys::window().expect("window()");
         let document = window.document().expect("document()");
         let canvas: HtmlCanvasElement = document
             .create_element("canvas")
             .into_js_result()?
             .unchecked_into();
-        canvas.set_width(image_data.width());
-        canvas.set_height(image_data.height());
+        canvas.set_width(width);
+        canvas.set_height(height);
 
         let context: CanvasRenderingContext2d = canvas
             .get_context("2d")?
             .expect("get_context method must return a value")
             .dyn_into()
             .expect("get_context method returned something other than a CanvasRenderingContext2d");
-        context.put_image_data(&image_data, 0, 0).into_js_result()?;
-        Ok(BitmapData {
-            image_data,
-            canvas,
-            context,
-        })
+
+        Ok(BitmapData { canvas, context })
     }
 
     fn update_pixels(&self, bitmap: Bitmap<'_>) -> Result<(), JsValue> {
         let bitmap = bitmap.to_rgba();
-        let image_data =
-            ImageData::new_with_u8_clamped_array(Clamped(bitmap.data()), bitmap.width())
-                .into_js_result()?;
         self.canvas.set_width(bitmap.width());
         self.canvas.set_height(bitmap.height());
-        self.context
-            .put_image_data(&image_data, 0, 0)
-            .into_js_result()?;
-        Ok(())
+
+        self.context.put_pixels(bitmap.data(), bitmap.width())
     }
 }
 
@@ -1345,6 +1332,37 @@ enum MaskState {
     // A clipping layer is being cleared.
     // On a canvas, all draws are a no-op until the clear is complete.
     ClearMask,
+}
+
+trait CanvasRenderingContext2dExt {
+    /// Same as [`CanvasRenderingContext2d::put_image_data`], but takes RGBA pixels and has a
+    /// fallback path for when the `ImageData` is detached because the WebAssembly memory grew.
+    fn put_pixels(&self, pixels: &[u8], width: u32) -> Result<(), JsValue>;
+}
+
+impl CanvasRenderingContext2dExt for CanvasRenderingContext2d {
+    fn put_pixels(&self, pixels: &[u8], width: u32) -> Result<(), JsValue> {
+        let view = ImageData::new_with_u8_clamped_array(Clamped(pixels), width).into_js_result()?;
+
+        #[expect(clippy::disallowed_methods, reason = "falls back to a copy")]
+        let result = self.put_image_data(&view, 0, 0).into_js_result();
+
+        match result {
+            Ok(_) => Ok(()),
+            // The `ImageData` is a view of the WebAssembly memory, so it's detached if the
+            // memory grows. `wasm-bindgen` may do that when it stores the returned `ImageData`.
+            // See https://github.com/wasm-bindgen/wasm-bindgen/issues/4815
+            Err(_) => {
+                let copy = Uint8ClampedArray::new_from_slice(pixels);
+                let image_data = ImageData::new_with_js_u8_clamped_array(&copy, width)?;
+
+                #[expect(clippy::disallowed_methods, reason = "the pixels are a copy")]
+                self.put_image_data(&image_data, 0, 0).into_js_result()?;
+
+                Ok(())
+            }
+        }
+    }
 }
 
 /// Extension trait for easily converting from Ruffle matrices to `DomMatrix`.
