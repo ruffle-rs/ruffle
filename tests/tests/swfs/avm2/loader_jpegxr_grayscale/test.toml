@@ -1,5 +1,10 @@
 # image.jxr generated with JxrEncApp from jxrlib:
 # JxrEncApp -i image.bmp -o image.jxr -c 0 -d 0 -q 1
+#
+# image_alpha.jxr generated the same way, with a separate alpha plane. JxrEncApp
+# stores the size of the file as the size of the alpha plane, dd corrects it:
+# JxrEncApp -i image_alpha.bmp -o image_alpha.jxr -c 22 -d 0 -q 1 -a 2
+# printf '\xce\x00\x00\x00' | dd of=image_alpha.jxr bs=1 seek=150 conv=notrunc
 
 num_ticks = 10
 

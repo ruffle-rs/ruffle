@@ -8,23 +8,37 @@ package {
     import flash.net.URLRequest;
 
     public class Test extends Sprite {
+        // The containers declare 24-bit BGR and 32-bit BGRA, but the codestreams
+        // only contain a luma plane.
+        private var images:Array = ["image.jxr", "image_alpha.jxr"];
+
         public function Test() {
-            // The container declares 24-bit BGR, but the codestream only
-            // contains a luma plane.
+            loadNextImage();
+        }
+
+        private function loadNextImage():void {
+            if (images.length == 0) {
+                trace("// Done");
+                return;
+            }
+
+            var image:String = images.shift();
+            trace("// " + image);
+
             var loader:Loader = new Loader();
             loader.contentLoaderInfo.addEventListener(Event.COMPLETE, function(event:Event):void {
                 tracePixels(Bitmap(loader.content).bitmapData);
-                trace("// Done");
+                loadNextImage();
             });
             loader.contentLoaderInfo.addEventListener(IOErrorEvent.IO_ERROR, function(event:IOErrorEvent):void {
                 trace(event.text);
-                trace("// Done");
+                loadNextImage();
             });
-            loader.load(new URLRequest("image.jxr"));
+            loader.load(new URLRequest(image));
         }
 
         private function tracePixels(bitmap:BitmapData):void {
-            trace(bitmap.width + "x" + bitmap.height);
+            trace(bitmap.width + "x" + bitmap.height + ", transparent: " + bitmap.transparent);
 
             for (var y:int = 0; y < bitmap.height; y += 5) {
                 var row:Array = [];

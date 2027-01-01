@@ -1,5 +1,9 @@
 use crate::bitmap::{Bitmap, BitmapFormat};
 use crate::error::Error;
+#[cfg(feature = "jpegxr")]
+use crate::jpegxr::decode_rgb8_or_rgba8;
+#[cfg(feature = "jpegxr")]
+use jxr::AlphaMode;
 use png::DecodingError;
 use std::borrow::Cow;
 use std::io::{Cursor, Read};
@@ -465,18 +469,42 @@ fn decode_gif(data: &[u8]) -> Result<Bitmap<'static>, Error> {
 fn decode_jpegxr(data: &[u8]) -> Result<Bitmap<'static>, Error> {
     // Reject oversized header-declared dimensions before allocating the decode buffers.
     decode_jpegxr_dimensions(data)?;
-    let image = crate::jpegxr::decode_rgba8(data)?;
-    Ok(Bitmap::new(
-        image.width,
-        image.height,
-        BitmapFormat::Rgba,
-        image.data,
-    ))
+
+    let mut image = decode_rgb8_or_rgba8(data)?;
+
+    let format = match image.alpha_mode {
+        AlphaMode::None => BitmapFormat::Rgb,
+        _ if image.premultiplied_alpha => BitmapFormat::Rgba,
+        AlphaMode::Integrated => {
+            premultiply_integrated_jpegxr_alpha(&mut image.data);
+
+            BitmapFormat::Rgba
+        }
+        AlphaMode::Separate => {
+            premultiply_alpha_rgba(&mut image.data);
+
+            BitmapFormat::Rgba
+        }
+    };
+
+    Ok(Bitmap::new(image.width, image.height, format, image.data))
 }
 
 #[cfg(not(feature = "jpegxr"))]
 fn decode_jpegxr(_: &[u8]) -> Result<Bitmap<'static>, Error> {
     Err(Error::Unimplemented("JPEG-XR decoding not compiled".into()))
+}
+
+/// Flash Player's results match this rounding for integrated alpha, for all
+/// combinations of color and alpha. For separate alpha they match
+/// `premultiply_alpha_rgba`, which keeps opaque pixels unchanged.
+#[cfg(feature = "jpegxr")]
+fn premultiply_integrated_jpegxr_alpha(rgba: &mut [u8]) {
+    for [r, g, b, a] in rgba.as_chunks_mut::<4>().0 {
+        for color in [r, g, b] {
+            *color = ((u16::from(*color) * u16::from(*a)) >> 8) as u8;
+        }
+    }
 }
 
 #[cfg(feature = "jpegxr")]

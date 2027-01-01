@@ -13,6 +13,7 @@ package {
     public class Test extends Sprite {
         // The last byte of the pixel format GUID in the container.
         private static const PIXEL_FORMAT_OFFSET:uint = 23;
+        private static const PIXEL_FORMAT_32BPP_BGRA:uint = 0x0f;
         private static const PIXEL_FORMAT_32BPP_PBGRA:uint = 0x10;
 
         // The byte of the codestream header with PREMULTIPLIED_ALPHA_FLAG.
@@ -21,9 +22,14 @@ package {
 
         private var image:ByteArray;
 
-        // The container always declares premultiplied colors. The codestream has
-        // its own declaration, which may disagree.
-        private var codestreamDeclarations:Array = [false, true];
+        // The container and the codestream both declare whether the colors are
+        // premultiplied by alpha. Load the same image with all combinations.
+        private var cases:Array = [
+            {container: false, codestream: false},
+            {container: false, codestream: true},
+            {container: true, codestream: false},
+            {container: true, codestream: true}
+        ];
 
         public function Test() {
             var loader:URLLoader = new URLLoader();
@@ -36,13 +42,13 @@ package {
         }
 
         private function loadNextCase():void {
-            if (codestreamDeclarations.length == 0) {
+            if (cases.length == 0) {
                 trace("// Done");
                 return;
             }
 
-            var codestreamPremultiplied:Boolean = codestreamDeclarations.shift();
-            trace("// premultiplied in the codestream: " + codestreamPremultiplied);
+            var premultiplied:Object = cases.shift();
+            trace("// container: " + premultiplied.container + ", codestream: " + premultiplied.codestream);
 
             var loader:Loader = new Loader();
             loader.contentLoaderInfo.addEventListener(Event.COMPLETE, function(event:Event):void {
@@ -53,13 +59,13 @@ package {
                 trace(event.text);
                 loadNextCase();
             });
-            loader.loadBytes(createPremultipliedImage(codestreamPremultiplied));
+            loader.loadBytes(createImage(premultiplied.container, premultiplied.codestream));
         }
 
-        private function createPremultipliedImage(codestreamPremultiplied:Boolean):ByteArray {
+        private function createImage(containerPremultiplied:Boolean, codestreamPremultiplied:Boolean):ByteArray {
             var bytes:ByteArray = new ByteArray();
             bytes.writeBytes(image);
-            bytes[PIXEL_FORMAT_OFFSET] = PIXEL_FORMAT_32BPP_PBGRA;
+            bytes[PIXEL_FORMAT_OFFSET] = containerPremultiplied ? PIXEL_FORMAT_32BPP_PBGRA : PIXEL_FORMAT_32BPP_BGRA;
 
             if (codestreamPremultiplied) {
                 bytes[HEADER_FLAGS_OFFSET] |= PREMULTIPLIED_ALPHA_FLAG;
