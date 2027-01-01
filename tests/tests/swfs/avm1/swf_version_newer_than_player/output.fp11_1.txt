@@ -1,0 +1,5 @@
+getSWFVersion: 43
+SWF 10, unsigned shift: 4294967295
+SWF 10, width of a wide bitmap: 3000
+SWF 13, width of a very wide bitmap: 9000
+SWF 13, large font size: 200

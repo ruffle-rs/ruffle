@@ -1,0 +1,64 @@
+// SWF 11, decoding a sequence of 4 bytes
+[class URIError]
+URIError: Error #1052: Invalid URI passed to decodeURI function.
+	at global/decodeURI()
+	at Test/decodeSequence()
+	at Test/test()
+	at Test()
+// SWF 13, sorting with fractional results
+3,1,2
+// SWF 13, large font size
+127
+// SWF 21, children left after moving one to another XML
+1
+// SWF 13, sorting with fractional results, through the prototype
+3,1,2
+// SWF 10, flash.display.GraphicsEndFill
+[class ReferenceError]
+ReferenceError: Error #1065: Variable GraphicsEndFill is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 10, flash.events.UncaughtErrorEvent
+[class ReferenceError]
+ReferenceError: Error #1065: Variable UncaughtErrorEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 11, flash.media.StageVideoAvailability
+[class ReferenceError]
+ReferenceError: Error #1065: Variable StageVideoAvailability is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 12, flash.events.NetDataEvent
+[class ReferenceError]
+ReferenceError: Error #1065: Variable NetDataEvent is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 13, flash.display.Stage3D
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Stage3D is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 16, flash.display.PNGEncoderOptions
+[class ReferenceError]
+ReferenceError: Error #1065: Variable PNGEncoderOptions is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 17, flash.system.Worker
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Worker is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+// SWF 18, flash.concurrent.Mutex
+[class ReferenceError]
+ReferenceError: Error #1065: Variable Mutex is not defined.
+	at global/flash.utils::getDefinitionByName()
+	at Test/testClass()
+	at Test()
+loaderInfo.swfVersion: 43

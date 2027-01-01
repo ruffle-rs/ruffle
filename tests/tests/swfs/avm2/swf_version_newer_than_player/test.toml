@@ -1,0 +1,47 @@
+num_ticks = 1
+
+[subtests.fp9]
+output_path = "output.fp9.txt"
+player_options.version = "9"
+known_failure = true
+
+[subtests.fp10_0]
+output_path = "output.fp10_0.txt"
+player_options.version = "10.0"
+known_failure = true
+
+[subtests.fp10_1]
+output_path = "output.fp10_1.txt"
+player_options.version = "10.1"
+known_failure = true
+
+[subtests.fp10_2]
+output_path = "output.fp10_2.txt"
+player_options.version = "10.2"
+known_failure = true
+
+[subtests.fp10_3]
+output_path = "output.fp10_3.txt"
+player_options.version = "10.3"
+known_failure = true
+
+[subtests.fp11_4]
+output_path = "output.fp11_4.txt"
+player_options.version = "11.4"
+known_failure = true
+
+[subtests.fp11_7]
+output_path = "output.fp11_7.txt"
+player_options.version = "11.7"
+known_failure = true
+
+[subtests.fp11_9]
+output_path = "output.fp11_9.txt"
+player_options.version = "11.9"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 43
