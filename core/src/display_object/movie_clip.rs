@@ -381,8 +381,8 @@ impl<'gc> MovieClip<'gc> {
         let write = Gc::write(context.gc(), self.0);
 
         let movie = movie.unwrap_or_else(|| {
-            let movie_data = SwfMovieData::empty(write.movie().version(), None);
-            SwfMovie::new(context.gc(), movie_data)
+            let movie_data = SwfMovieData::empty(write.movie().declared_version(), None);
+            SwfMovie::new(context.gc(), movie_data, context.player_version)
         });
 
         assert!(
@@ -2436,12 +2436,16 @@ impl<'gc> MovieClip<'gc> {
     fn transform_to_unloaded_state(self, context: &mut UpdateContext<'gc>) {
         let movie = if let Some(DisplayObject::MovieClip(parent_mc)) = self.parent() {
             let parent_movie = parent_mc.movie();
-            let parent_version = parent_movie.version();
+            let parent_version = parent_movie.declared_version();
             let parent_url = parent_movie.url();
             let mut unloaded_movie = SwfMovieData::empty(parent_version, None);
             unloaded_movie.set_url(parent_url.to_string());
 
-            Some(SwfMovie::new(context.gc(), unloaded_movie))
+            Some(SwfMovie::new(
+                context.gc(),
+                unloaded_movie,
+                context.player_version,
+            ))
         } else {
             None
         };
@@ -2954,7 +2958,7 @@ impl<'gc> TInteractiveObject<'gc> for MovieClip<'gc> {
         }
 
         let mut handled = ClipEventResult::NotHandled;
-        if self.0.movie().version() >= 5
+        if self.0.movie().effective_version() >= 5
             && let Some(object) = self.0.object1.get()
         {
             if let Some(flag) = event.flag() {
@@ -3491,7 +3495,7 @@ impl<'gc> MovieClipData<'gc> {
         let symbol_name = symbol_name.as_ref()?;
         context
             .avm1
-            .get_registered_constructor(self.movie().version(), *symbol_name)
+            .get_registered_constructor(self.movie().effective_version(), *symbol_name)
     }
 
     pub fn movie(&self) -> SwfMovie<'gc> {

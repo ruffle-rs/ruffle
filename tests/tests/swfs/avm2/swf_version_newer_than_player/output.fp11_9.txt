@@ -1,0 +1,27 @@
+// SWF 11, decoding a sequence of 4 bytes
+2
+// SWF 13, sorting with fractional results
+1,2,3
+// SWF 13, large font size
+200
+// SWF 21, children left after moving one to another XML
+0
+// SWF 13, sorting with fractional results, through the prototype
+1,2,3
+// SWF 10, flash.display.GraphicsEndFill
+[class GraphicsEndFill]
+// SWF 10, flash.events.UncaughtErrorEvent
+[class UncaughtErrorEvent]
+// SWF 11, flash.media.StageVideoAvailability
+[class StageVideoAvailability]
+// SWF 12, flash.events.NetDataEvent
+[class NetDataEvent]
+// SWF 13, flash.display.Stage3D
+[class Stage3D]
+// SWF 16, flash.display.PNGEncoderOptions
+[class PNGEncoderOptions]
+// SWF 17, flash.system.Worker
+[class Worker]
+// SWF 18, flash.concurrent.Mutex
+[class Mutex]
+loaderInfo.swfVersion: 43

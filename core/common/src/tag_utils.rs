@@ -1,3 +1,4 @@
+use crate::player_version::PlayerVersion;
 use crate::sandbox::SandboxType;
 
 use gc_arena::{Collect, Gc, GcWeak, Mutation};
@@ -16,8 +17,24 @@ pub type SwfStream<'a> = swf::read::Reader<'a>;
 pub struct SwfMovie<'gc>(Gc<'gc, SwfMovieData>);
 
 impl<'gc> SwfMovie<'gc> {
-    pub fn new(mc: &Mutation<'gc>, data: SwfMovieData) -> Self {
+    /// Creates a movie that will be played by the given version of the player,
+    /// see [`SwfMovie::effective_version`].
+    pub fn new(mc: &Mutation<'gc>, mut data: SwfMovieData, player_version: PlayerVersion) -> Self {
+        data.effective_version = data
+            .declared_version()
+            .min(player_version.max_swf_version());
         SwfMovie(Gc::new(mc, data))
+    }
+
+    /// The version to use when checking how the SWF should behave.
+    ///
+    /// It's never newer than the newest version supported by the emulated
+    /// player, because a player can't know about changes made in newer versions.
+    ///
+    /// Use [`SwfMovieData::declared_version`] for the version declared by the
+    /// SWF, e.g. to report it to scripts.
+    pub fn effective_version(self) -> u8 {
+        self.0.effective_version
     }
 
     pub fn downgrade(self) -> SwfMovieWeak<'gc> {
@@ -79,6 +96,10 @@ pub struct SwfMovieData {
     /// The SWF header parsed from the data stream.
     header: HeaderExt,
 
+    /// See [`SwfMovie::effective_version`], which is the only way to read it, as
+    /// it's not known before creating a [`SwfMovie`].
+    effective_version: u8,
+
     /// Uncompressed SWF data (and version).
     data: Arc<SwfBufAndVersion>,
 
@@ -129,6 +150,7 @@ impl SwfMovieData {
         // TODO What sandbox type should we use here?
         let sandbox_type = SandboxType::infer(url.as_str(), &header);
         Self {
+            effective_version: header.version(),
             data: Arc::new((Vec::new(), header.version())),
             header,
             url,
@@ -158,6 +180,7 @@ impl SwfMovieData {
         // TODO What sandbox type should we use here?
         let sandbox_type = SandboxType::infer(url.as_str(), &header);
         Self {
+            effective_version: header.version(),
             data: Arc::new((Vec::new(), header.version())),
             header,
             compressed_len,
@@ -186,6 +209,7 @@ impl SwfMovieData {
         // TODO What sandbox type should we use here?
         let sandbox_type = SandboxType::infer(url.as_str(), &header);
         Self {
+            effective_version: header.version(),
             data: Arc::new((compressed_data, header.version())),
             header,
             url,
@@ -211,6 +235,7 @@ impl SwfMovieData {
         // TODO What sandbox type should we use here?
         let sandbox_type = SandboxType::infer(movie_url.as_str(), &header);
         Self {
+            effective_version: header.version(),
             data: Arc::new((Vec::new(), header.version())),
             header,
             url: movie_url,
@@ -248,6 +273,7 @@ impl SwfMovieData {
             .unwrap_or_else(|| SandboxType::infer(url.as_str(), &swf_buf.header));
 
         let mut movie = Self {
+            effective_version: swf_buf.header.version(),
             data: Arc::new((swf_buf.data, swf_buf.header.version())),
             header: swf_buf.header,
             url,
@@ -278,6 +304,7 @@ impl SwfMovieData {
         let header = HeaderExt::default_with_uncompressed_len(length as i32, stage_size);
         let sandbox_type = SandboxType::infer(url.as_str(), &header);
         let mut movie = Self {
+            effective_version: header.version(),
             data: Arc::new((Vec::new(), header.version())),
             header,
             url,
@@ -314,8 +341,10 @@ impl SwfMovieData {
         &self.header
     }
 
-    /// Get the version of the SWF.
-    pub fn version(&self) -> u8 {
+    /// Get the version declared by the SWF.
+    ///
+    /// Use [`SwfMovie::effective_version`] to check how the SWF should behave.
+    pub fn declared_version(&self) -> u8 {
         self.header.version()
     }
 

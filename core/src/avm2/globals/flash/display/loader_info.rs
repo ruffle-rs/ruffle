@@ -345,7 +345,7 @@ pub fn get_swf_version<'gc>(
                 return Err(make_error_2099(activation));
             }
             LoaderStream::Swf(root, _) => {
-                return Ok(root.version().into());
+                return Ok(root.declared_version().into());
             }
         }
     }

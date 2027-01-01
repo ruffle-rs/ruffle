@@ -1428,7 +1428,7 @@ impl Player {
             return true;
         }
 
-        if context.root_swf.version() < 9
+        if context.root_swf.effective_version() < 9
             && matches!(
                 event,
                 InputEvent::MouseDown {
@@ -3008,7 +3008,11 @@ impl PlayerBuilder {
             )
         };
 
-        let fake_movie = SwfMovie::new(gc_context, SwfMovieData::empty(player_version.major, None));
+        let fake_movie = SwfMovie::new(
+            gc_context,
+            SwfMovieData::empty(player_version.major, None),
+            player_version,
+        );
 
         let data = GcRootData {
             audio_manager: AudioManager::new(),

@@ -526,7 +526,7 @@ impl<'gc> TDisplayObject<'gc> for Avm2Button<'gc> {
             if needs_avm2_construction {
                 self.set_state(context, ButtonState::Up);
 
-                if has_movie_clip_state && self.movie().version() > 9 {
+                if has_movie_clip_state && self.movie().effective_version() > 9 {
                     self.0.weird_framescript_order.set(true);
 
                     let stage = context.stage;

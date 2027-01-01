@@ -666,7 +666,7 @@ pub trait TInteractiveObject<'gc>:
     /// for that see [`Self::is_highlightable()`].
     #[no_dynamic]
     fn is_highlight_enabled(self, context: &mut UpdateContext<'gc>) -> bool {
-        if self.as_displayobject().movie().version() >= 6 {
+        if self.as_displayobject().movie().effective_version() >= 6 {
             self.focus_rect()
                 .unwrap_or_else(|| context.stage.stage_focus_rect())
         } else {
@@ -748,7 +748,7 @@ pub trait TInteractiveObject<'gc>:
         event: ClipEvent,
     ) -> bool {
         // Event handlers are supported only by SWF6+.
-        if self.as_displayobject().movie().version() < 6 {
+        if self.as_displayobject().movie().effective_version() < 6 {
             return false;
         }
 
