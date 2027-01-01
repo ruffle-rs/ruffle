@@ -76,55 +76,34 @@ pub fn do_compressed_upload<'gc>(
                 .expect("Failed to decode JPEG-XR image")
                 .data;
 
-            let mut reconstructed_dxt = vec![];
+            let alpha_tables = dxt1_alpha.as_chunks::<6>().0;
+            let color_tables = dxt5_rgb.as_chunks::<4>().0;
+            // Decoded as RGBA, but the image is grayscale, so all color channels are the same.
+            let alphas = jpegxr_alpha.as_chunks::<4>().0;
+            let colors = jpegxr_bgr.as_chunks::<2>().0;
 
-            assert_eq!(dxt1_alpha.len() / 6, dxt5_rgb.len() / 4, "Bad DXT data");
-            assert_eq!(
-                jpegxr_alpha.len() / 8,
-                jpegxr_bgr.len() / 4,
-                "Bad JPEG-XR data"
-            );
+            let num_blocks = alpha_tables.len();
 
-            assert_eq!(
-                dxt1_alpha.len() / 6,
-                jpegxr_alpha.len() / 8,
-                "Dxt data doesn't match jpegxr data"
-            );
+            assert_eq!(num_blocks, color_tables.len(), "Bad DXT data");
+            assert_eq!(num_blocks, alphas.len() / 2, "Bad JPEG-XR alpha data");
+            assert_eq!(num_blocks, colors.len() / 2, "Bad JPEG-XR color data");
 
-            let second_half = ((atf_texture.width / 4) * (atf_texture.height / 4)) as usize;
-
-            // The two values for each pixels are split across the upper and lower halves of the image.
+            // The two values of each block are split across the upper and lower halves of the images.
             // See https://github.com/adobe/dds2atf/blob/cbc479be2e77daa273306161af571f8255aec78d/pvr2atfcore.cpp#L884
-            for i in 0..(dxt1_alpha.len() / 6) {
-                let alpha_lookup_table = &dxt1_alpha[i * 6..(i + 1) * 6];
-                let jpegxr_alpha_first = &jpegxr_alpha[i * 4..(i + 1) * 4];
-                // Each pixel is 4 bytes (RGBA), so multiply the pixel index by 4
-                let jpegxr_alpha_second =
-                    &jpegxr_alpha[((second_half + i) * 4)..((second_half + i + 1) * 4)];
+            let (alphas_0, alphas_1) = alphas.split_at(num_blocks);
+            let (colors_0, colors_1) = colors.split_at(num_blocks);
 
-                let rgb_lookup_table = &dxt5_rgb[i * 4..(i + 1) * 4];
-                let jpegxr_bgr_first = &jpegxr_bgr[(i * 2)..((i + 1) * 2)];
-                // Each pixel is 2 bytes, so multiply second_half by 2 to get the correct
-                // start of the second half of the image
-                let jpegxr_bgr_second =
-                    &jpegxr_bgr[(second_half * 2 + (i * 2))..(second_half * 2 + ((i + 1) * 2))];
+            let mut dxt5 = Vec::with_capacity(num_blocks * 16);
 
-                // We decoded as grayscale, so just use the red values (all of the rgb values
-                // should be the same)
-                reconstructed_dxt.push(jpegxr_alpha_first[0]);
-                reconstructed_dxt.push(jpegxr_alpha_second[0]);
-                // Copy the corresponding lookup table
-                reconstructed_dxt.extend(alpha_lookup_table);
-
-                // Copy the two 16-bit values
-                reconstructed_dxt.extend(jpegxr_bgr_first);
-                reconstructed_dxt.extend(jpegxr_bgr_second);
-
-                // Copy the lookup table
-                reconstructed_dxt.extend(rgb_lookup_table);
+            for (i, alpha_table) in alpha_tables.iter().enumerate() {
+                dxt5.extend([alphas_0[i][0], alphas_1[i][0]]);
+                dxt5.extend(alpha_table);
+                dxt5.extend(colors_0[i]);
+                dxt5.extend(colors_1[i]);
+                dxt5.extend(color_tables[i]);
             }
 
-            reconstructed_dxt
+            dxt5
         }
         ATFTextureData::CompressedRawAlpha {
             dxt5,
