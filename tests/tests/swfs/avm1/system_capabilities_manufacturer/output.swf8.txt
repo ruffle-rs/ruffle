@@ -1,0 +1,21 @@
+// root, SWF 8
+manufacturer: Macromedia
+inherited: Macromedia
+serverString: M=Macromedia false, M=Adobe true
+// clip, SWF 9
+manufacturer: Macromedia
+serverString: M=Macromedia false, M=Adobe true
+inherited from the parent's object: Macromedia
+parent's function: Macromedia
+parent's function on this clip: Macromedia
+serverString using the parent's function: M=Macromedia false, M=Adobe true
+// next frame of the parent
+loaded SWF's function: Macromedia
+own function: Macromedia
+// _level1, SWF 9
+manufacturer: Macromedia
+serverString: M=Macromedia false, M=Adobe true
+function of _level0: Macromedia
+// root, SWF 9
+manufacturer: Macromedia
+serverString: M=Macromedia false, M=Adobe true

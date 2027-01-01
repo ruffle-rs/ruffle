@@ -1,0 +1,3 @@
+// root, SWF 8
+manufacturer: Adobe
+serverString: M=Macromedia false, M=Adobe true

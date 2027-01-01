@@ -1,0 +1,69 @@
+num_ticks = 10
+log_warnings = false
+
+[subtests.swf8]
+swf_path = "test.swf8.swf"
+output_path = "output.swf8.txt"
+known_failure = true
+
+[subtests.swf9]
+swf_path = "test.swf9.swf"
+output_path = "output.swf9.txt"
+
+# A root replaced before anything reads the property.
+[subtests.replaced_swf8]
+swf_path = "test.replaced_swf8.swf"
+output_path = "output.replaced_swf8.txt"
+known_failure = true
+
+[subtests.replaced_swf9]
+swf_path = "test.replaced_swf9.swf"
+output_path = "output.replaced_swf9.txt"
+
+# An AVM2 root, which loads an AVM1 SWF.
+[subtests.avm2_root]
+swf_path = "test.avm2.swf"
+output_path = "output.avm2.txt"
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf8.swf"
+scripts = ["root.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf9.swf"
+scripts = ["root.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Rascal"
+target = "test.replaced_swf8.swf"
+scripts = ["replaced.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "test.replaced_swf9.swf"
+scripts = ["replaced.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Rascal"
+target = "loaded.swf8.swf"
+scripts = ["loaded.as"]
+swf_version = 8
+
+[[compilers]]
+type = "Rascal"
+target = "loaded.swf9.swf"
+scripts = ["loaded.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Asc"
+target = "test.avm2.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 9
