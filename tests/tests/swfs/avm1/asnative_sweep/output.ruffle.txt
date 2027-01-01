@@ -5,6 +5,7 @@ ASnative(101, _): function
 ASnative(103, _): function
 ASnative(200, _): function
 ASnative(252, _): function
+ASnative(300, _): function
 ASnative(1101, _): function
 ASnative(1102, _): function
 ASnative(1103, _): function
