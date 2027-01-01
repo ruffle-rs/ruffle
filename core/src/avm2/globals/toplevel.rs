@@ -76,7 +76,7 @@ pub fn parse_float<'gc>(
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let string = args.get_string(activation, 0);
-    let swf_version = activation.context.root_swf.version();
+    let swf_version = activation.context.root_swf.effective_version();
 
     if let Some(result) = crate::avm2::value::string_to_f64(&string, swf_version, false) {
         Ok(result.into())
@@ -275,7 +275,7 @@ fn decode<'gc>(
     func_name: &str,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let value = args.get_string(activation, 0);
-    let swf_version = activation.caller_movie_or_root().version();
+    let swf_version = activation.caller_movie_or_root().effective_version();
 
     let mut output = WString::new();
     let mut chars = value.chars();

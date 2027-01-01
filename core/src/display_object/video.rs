@@ -543,14 +543,14 @@ impl<'gc> TDisplayObject<'gc> for Video<'gc> {
             VideoSource::Swf(swf_source) => (
                 swf_source.streamdef.is_smoothed,
                 Some(swf_source.frames.borrow().len()),
-                self.0.movie.version(),
+                self.0.movie.effective_version(),
                 self.0.decoded_frame.borrow().clone().map(|df| df.1),
                 Some(swf_source.streamdef.codec),
             ),
             VideoSource::NetStream { stream, .. } => (
                 false,
                 None,
-                self.0.movie.version(),
+                self.0.movie.effective_version(),
                 stream.last_decoded_bitmap(),
                 None,
             ),

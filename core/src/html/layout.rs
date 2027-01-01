@@ -189,7 +189,7 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                         width,
                         offset,
                         self.is_start_of_line(),
-                        self.movie.version(),
+                        self.movie.effective_version(),
                     );
                     let Some(breakpoint) = breakpoint else {
                         break;
@@ -305,7 +305,9 @@ impl<'a, 'gc> LayoutBuilder<'a, 'gc> {
                 linebox.as_renderable_text(self.text).expect("text");
 
             // Flash ignores trailing spaces when aligning lines, so should we
-            if self.movie.version() >= 8 && self.current_line_span.align != swf::TextAlign::Left {
+            if self.movie.effective_version() >= 8
+                && self.current_line_span.align != swf::TextAlign::Left
+            {
                 linebox.bounds = linebox
                     .bounds
                     .with_width(font_set.measure(text.trim_end(), params));

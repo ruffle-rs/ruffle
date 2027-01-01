@@ -368,7 +368,7 @@ impl<'gc> UpdateContext<'gc> {
 
         tracing::info!(
             "Loaded SWF version {}, resolution {}x{} @ {} FPS",
-            movie.version(),
+            movie.declared_version(),
             movie.width(),
             movie.height(),
             self.frame_rate,
@@ -378,8 +378,10 @@ impl<'gc> UpdateContext<'gc> {
         *self.instance_counter = 0;
 
         if self.root_swf.is_action_script_3() {
-            self.avm2.root_api_version =
-                ApiVersion::from_swf_version(self.root_swf.version(), self.avm2.player_runtime);
+            self.avm2.root_api_version = ApiVersion::from_swf_version(
+                self.root_swf.effective_version(),
+                self.avm2.player_runtime,
+            );
         }
 
         self.stage.set_movie_size(

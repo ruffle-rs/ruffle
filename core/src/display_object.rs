@@ -2110,7 +2110,7 @@ pub trait TDisplayObject<'gc>:
                 _ => child.movie(),
             };
 
-            movie.version() < 12
+            movie.effective_version() < 12
         };
 
         let mut bounds = own_bounds(self);
@@ -2736,9 +2736,10 @@ pub trait TDisplayObject<'gc>:
         // Noop.
     }
 
-    /// Return the version of the SWF that created this movie clip.
+    /// Return the effective version of the SWF that created this movie clip,
+    /// see [`SwfMovie::effective_version`].
     fn swf_version(self) -> u8 {
-        self.movie().version()
+        self.movie().effective_version()
     }
 
     /// Return the SWF that defines this display object.

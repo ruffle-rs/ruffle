@@ -147,7 +147,11 @@ pub fn init<'gc>(
         let transparency = args.get_bool(2);
         let fill_color = args.get_u32(3);
 
-        if !is_size_valid(activation.context.root_swf.version(), width, height) {
+        if !is_size_valid(
+            activation.context.root_swf.effective_version(),
+            width,
+            height,
+        ) {
             return Err(make_error_2015(activation));
         }
 

@@ -203,7 +203,7 @@ impl TextFormat {
         context: &mut UpdateContext<'gc>,
     ) -> Self {
         let encoding = swf_movie.encoding();
-        let swf_version = swf_movie.version();
+        let swf_version = swf_movie.effective_version();
         let movie_library = context.library.library_for_movie_mut(swf_movie);
         let font = et.font_id().and_then(|fid| movie_library.get_font(fid));
         let font_class = et

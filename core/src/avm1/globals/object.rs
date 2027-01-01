@@ -236,7 +236,7 @@ pub fn register_class<'gc>(
     let class_name = class_name.coerce_to_string(activation)?;
 
     activation.context.avm1.register_constructor(
-        activation.base_clip().movie().version(),
+        activation.base_clip().movie().effective_version(),
         class_name,
         constructor,
     );

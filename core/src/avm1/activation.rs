@@ -3036,7 +3036,8 @@ impl<'a, 'gc> Activation<'a, 'gc> {
         swf::SwfStr::encoding_for_version(self.swf_version())
     }
 
-    /// Returns the SWF version of the action or function being executed.
+    /// Returns the effective SWF version of the action or function being
+    /// executed, see [`SwfMovie::effective_version`](crate::tag_utils::SwfMovie::effective_version).
     pub fn swf_version(&self) -> u8 {
         self.swf_version
     }

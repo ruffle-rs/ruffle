@@ -20,6 +20,14 @@ impl<'gc> SwfMovie<'gc> {
         SwfMovie(Gc::new(mc, data))
     }
 
+    /// The version to use when checking how the SWF should behave.
+    ///
+    /// Use [`SwfMovieData::declared_version`] for the version declared by the
+    /// SWF, e.g. to report it to scripts.
+    pub fn effective_version(self) -> u8 {
+        self.0.declared_version()
+    }
+
     pub fn downgrade(self) -> SwfMovieWeak<'gc> {
         SwfMovieWeak(Gc::downgrade(self.0))
     }
@@ -314,8 +322,10 @@ impl SwfMovieData {
         &self.header
     }
 
-    /// Get the version of the SWF.
-    pub fn version(&self) -> u8 {
+    /// Get the version declared by the SWF.
+    ///
+    /// Use [`SwfMovie::effective_version`] to check how the SWF should behave.
+    pub fn declared_version(&self) -> u8 {
         self.header.version()
     }
 

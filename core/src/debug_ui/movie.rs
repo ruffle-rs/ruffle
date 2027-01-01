@@ -231,7 +231,7 @@ impl MovieWindow {
                 ui.end_row();
 
                 ui.label("Version");
-                ui.label(movie.version().to_string());
+                ui.label(movie.declared_version().to_string());
                 ui.end_row();
 
                 ui.label("Encoding");

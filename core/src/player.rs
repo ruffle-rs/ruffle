@@ -1428,7 +1428,7 @@ impl Player {
             return true;
         }
 
-        if context.root_swf.version() < 9
+        if context.root_swf.effective_version() < 9
             && matches!(
                 event,
                 InputEvent::MouseDown {

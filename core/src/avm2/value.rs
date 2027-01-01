@@ -767,7 +767,7 @@ impl<'gc> Value<'gc> {
                 Value::Bool(false) => 0.0,
                 Value::Integer(_) | Value::Number(_) => unreachable!("Handled by fast path"),
                 Value::String(s) => {
-                    let swf_version = activation.context.root_swf.version();
+                    let swf_version = activation.context.root_swf.effective_version();
                     string_to_f64(s, swf_version, true).unwrap_or_else(|| string_to_int(s, 0, true))
                 }
                 Value::Object(_) => value
@@ -1389,7 +1389,9 @@ impl<'gc> Value<'gc> {
                     value.construct(activation, arguments)
                 } else {
                     // Error 1115 is only thrown in SWFv9/v10 in interpreter-mode code
-                    if activation.context.root_swf.version() < 11 && activation.is_interpreter() {
+                    if activation.context.root_swf.effective_version() < 11
+                        && activation.is_interpreter()
+                    {
                         Err(make_error_1115(activation, "value"))
                     } else {
                         Err(make_error_1007(activation))

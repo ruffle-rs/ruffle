@@ -240,7 +240,7 @@ impl EditTextData<'_> {
             self.style_sheet.get().style_sheet(),
             self.flags.get().contains(EditTextFlag::MULTILINE),
             self.flags.get().contains(EditTextFlag::CONDENSE_WHITE),
-            self.shared.swf.version(),
+            self.shared.swf.effective_version(),
         ));
         self.original_html_text
             .replace(if self.style_sheet.get().is_some() {
@@ -281,7 +281,7 @@ impl<'gc> EditText<'gc> {
                 None,
                 swf_tag.is_multiline(),
                 false,
-                swf_movie.version(),
+                swf_movie.effective_version(),
             )
         } else {
             FormatSpans::from_text(text.into_owned(), default_format)
@@ -1437,7 +1437,7 @@ impl<'gc> EditText<'gc> {
         activation.run_with_child_frame_for_display_object(
             "[Text Field Binding]",
             parent,
-            self.movie().version(),
+            self.movie().effective_version(),
             |activation| {
                 if let Ok(Some((object, property))) =
                     activation.resolve_variable_path(parent, &variable_path)
@@ -1505,7 +1505,7 @@ impl<'gc> EditText<'gc> {
                 activation.run_with_child_frame_for_display_object(
                     "[Propagate Text Binding]",
                     self.avm1_parent().unwrap(),
-                    self.movie().version(),
+                    self.movie().effective_version(),
                     |activation| {
                         let property = AvmString::new(activation.gc(), property);
                         let _ = object.set(

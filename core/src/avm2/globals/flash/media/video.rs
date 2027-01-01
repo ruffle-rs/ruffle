@@ -66,7 +66,7 @@ pub fn init<'gc>(
         let (final_w, final_h) = if width == 0 || height == 0 {
             (320, 240)
         } else {
-            let swf_version = activation.caller_movie_or_root().version();
+            let swf_version = activation.caller_movie_or_root().effective_version();
             if !is_size_valid(swf_version, width as u32, height as u32) {
                 return Err(make_error_2006(activation, Error2006Type::RangeError));
             }
