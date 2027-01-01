@@ -1056,6 +1056,7 @@ impl<T: RenderTarget + 'static> RenderBackend for WgpuRenderBackend<T> {
             arguments,
             &target_texture.texture,
             &mut self.active_frame.command_encoder,
+            &mut self.active_frame.staging_belt,
             Some(wgpu::RenderPassColorAttachment {
                 view: frame_output.view(),
                 resolve_target: None,

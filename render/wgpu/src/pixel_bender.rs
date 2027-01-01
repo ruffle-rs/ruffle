@@ -40,7 +40,6 @@ pub struct PixelBenderWgpuShader {
     int_parameters_buffer: wgpu::Buffer,
     int_parameters_buffer_size: u64,
     zeroed_out_of_range_mode: wgpu::Buffer,
-    staging_belt: RefCell<StagingBelt>,
 }
 
 impl PixelBenderWgpuShader {
@@ -255,8 +254,6 @@ impl PixelBenderWgpuShader {
             int_parameters_buffer,
             int_parameters_buffer_size: shaders.int_parameters_buffer_size,
             zeroed_out_of_range_mode,
-            // FIXME - come up with a good chunk size
-            staging_belt: RefCell::new(StagingBelt::new(descriptors.device.clone(), 8)),
         }
     }
 }
@@ -357,13 +354,13 @@ pub(super) fn run_pixelbender_shader_impl(
     arguments: &[PixelBenderShaderArgument],
     target: &wgpu::Texture,
     render_command_encoder: &mut CommandEncoder,
+    staging_belt: &mut StagingBelt,
     color_attachment: Option<wgpu::RenderPassColorAttachment>,
     sample_count: u32,
     // FIXME - do we cover the whole source or the whole dest?
     source: &FilterSource,
 ) -> Result<(), BitmapError> {
     let compiled_shader = &as_cache_holder(&shader);
-    let mut staging_belt = compiled_shader.staging_belt.borrow_mut();
 
     let mut arguments = arguments.to_vec();
 
@@ -633,8 +630,6 @@ pub(super) fn run_pixelbender_shader_impl(
             entries: &bind_group_entries,
         });
 
-    staging_belt.finish();
-
     let vertices = descriptors
         .device
         .create_buffer_init(&wgpu::util::BufferInitDescriptor {
@@ -661,9 +656,6 @@ pub(super) fn run_pixelbender_shader_impl(
     );
 
     render_pass.draw_indexed(descriptors.quad.indices_quad.clone(), 0, 0..1);
-
-    // Note - we just drop the staging belt, instead of recalling it,
-    // since we're not going to use it again.
 
     Ok(())
 }

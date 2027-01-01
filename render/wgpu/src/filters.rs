@@ -236,6 +236,7 @@ impl Filters {
                 descriptors,
                 texture_pool,
                 draw_encoder,
+                staging_belt,
                 &source,
                 shader,
             )),
