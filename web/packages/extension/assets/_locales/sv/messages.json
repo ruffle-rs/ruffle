@@ -6,7 +6,7 @@
         "message": "Kör Flashinnehåll även på sidor som inte tillåter Ruffle"
     },
     "settings_show_swf_download": {
-        "message": "Visa SWF-nedladdning i snabbmenyn"
+        "message": "Visa alternativet för att ladda ned SWF-filen i snabbmenyn"
     },
     "settings_autostart": {
         "message": "Spela upp Flash-innehåll automatiskt (klicka för att slå på ljudet)"
@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Kör i huvudtråden"
     },
+    "settings_bfcache_behavior": {
+        "message": "Beteende för cachelagring vid bakåt- och framåtnavigering"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Visa ett meddelande när sidan återställs"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Fortsätt där du slutade"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Ladda om innehållet"
+    },
     "settings_preferred_renderer": {
         "message": "Föredragen renderare"
     },
@@ -66,10 +78,10 @@
         "message": "Återställ inställningar"
     },
     "settings_reset_confirm": {
-        "message": "Vill du återställa Ruffle-inställningarna till deras ursprungliga standardvärden?"
+        "message": "Vill du återställa Ruffles standardinställningar?"
     },
     "status_init": {
-        "message": "Läser den aktuella fliken …"
+        "message": "Läser in den aktuella fliken …"
     },
     "status_no_tabs": {
         "message": "Det finns ingen aktiv flik."
@@ -78,7 +90,7 @@
         "message": "Ett fel uppstod när den aktuella fliken hämtades."
     },
     "status_message_init": {
-        "message": "Kontrollerar Ruffles status på den aktuella fliken …"
+        "message": "Kontrollerar Ruffle-status på den aktuella fliken…"
     },
     "status_result_running": {
         "message": "Ruffle är redo att köra Flash-innehåll på den aktuella fliken."
@@ -99,7 +111,7 @@
         "message": "Ruffle kan inte läsas in på skyddade webbläsarsidor."
     },
     "action_reload": {
-        "message": "Läs in fliken igen för att verkställa ändringarna"
+        "message": "Ladda om fliken för att tillämpa ändringarna"
     },
     "open_player_page": {
         "message": "Öppna SWF-spelaren"
@@ -111,7 +123,7 @@
         "message": "Inställningssida"
     },
     "description": {
-        "message": "Ger Flash sin rättmätiga plats på webben igen."
+        "message": "Ger Flash dess plats på webben igen."
     },
     "save_settings": {
         "message": "Spara inställningar"
@@ -126,7 +138,7 @@
         "message": "Ge Ruffle behörighet att komma åt mina uppgifter på alla webbplatser"
     },
     "permissions_not_granted": {
-        "message": "Du måste klicka på Ruffle-ikonen på varje webbplats där du vill använda Ruffle"
+        "message": "Du behöver klicka på Ruffle-ikonen på varje webbplats där du vill använda Ruffle."
     },
     "grant_single_site_permission": {
         "message": "Aktivera permanent för den här webbplatsen"

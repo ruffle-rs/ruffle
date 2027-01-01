@@ -1,0 +1,26 @@
+preferences-dialog = Preferències de Ruffle
+graphics-backend = Gràfics de backend
+graphics-backend-default = Per defecte
+graphics-power-low = Baix (ex. iGPU)
+graphics-power-high = Alt (ex. GPU)
+language = Llenguatge
+audio-output-device = Dispositiu de sortida d'àudio
+audio-output-device-default = Predeterminat del sistema
+enable-openh264 = Activar OpenH264
+show-license = Mostra la llicència
+openh264-license = Llicència d'OpenH264
+log-filename-pattern = Nom del Registre
+storage-backend-disk = Disc
+storage-backend-memory = Memòria
+recent-clear = Netejar
+theme = Tema
+theme-system = Predeterminat del sistema
+theme-light = Clar
+theme-dark = Fosc
+gamemode-default = Per defecte
+# See for context https://wiki.archlinux.org/title/Input_method
+ime-enabled = Mètode d'entrada
+ime-enabled-experimental = (experimental)
+ime-enabled-default = Per defecte
+device-font-renderer-default = Per defecte
+device-font-renderer-embedded = Incrustat

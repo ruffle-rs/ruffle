@@ -47,6 +47,18 @@
     "settings_background_execution_mode_main_thread": {
         "message": "Запустить в основном потоке"
     },
+    "settings_bfcache_behavior": {
+        "message": "Поведение кэша при переходе назад/вперёд"
+    },
+    "settings_bfcache_behavior_restore_and_inform": {
+        "message": "Показывать сообщение при восстановлении"
+    },
+    "settings_bfcache_behavior_restore": {
+        "message": "Продолжить с того места, где вы остановились"
+    },
+    "settings_bfcache_behavior_reload": {
+        "message": "Перезагружать содержимое"
+    },
     "settings_preferred_renderer": {
         "message": "Предпочтительный рендерер"
     },

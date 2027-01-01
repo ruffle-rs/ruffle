@@ -1,4 +1,4 @@
-language-name = Svenska (Sverige)
+language-name = Engelska (USA)
 start = Starta
 save = Spara
 cancel = Avbryt
