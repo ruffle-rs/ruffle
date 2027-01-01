@@ -3,7 +3,6 @@ num_ticks = 1
 [subtests.fp23]
 output_path = "output.fp23.txt"
 player_options.version = 23
-known_failure = true
 
 [subtests.fp24]
 output_path = "output.fp24.txt"
