@@ -27,6 +27,6 @@
         "form-data": "^4.0.7",
         "json5": "^2.2.3",
         "jsonwebtoken": "^9.0.3",
-        "typescript": "^6.0.3"
+        "typescript": "^7.1.2"
     }
 }
