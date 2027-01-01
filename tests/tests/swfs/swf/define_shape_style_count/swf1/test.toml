@@ -7,13 +7,13 @@ with_renderer = { optional = true }
 image_comparisons."output.fp32" = {}
 
 [subtests.fp32.player_options]
-version = 32
+version = "32"
 
 [subtests.fp2]
 image_comparisons."output.fp2" = {}
 
 [subtests.fp2.player_options]
-version = 2
+version = "2"
 
 [[compilers]]
 type = "Swfasm"

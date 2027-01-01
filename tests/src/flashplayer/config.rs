@@ -1,9 +1,13 @@
 use ruffle_core::{EmulatedPlatform, PlayerVersion};
-use serde::Deserialize;
+use serde::de::Error;
+use serde::{Deserialize, Deserializer};
 use std::path::PathBuf;
 
 #[derive(Deserialize, Debug)]
 pub struct FlashPlayerDefinition {
+    /// Either a string, or an integer (major version) for backward compatibility.
+    // TODO Remove support for integers in the future.
+    #[serde(deserialize_with = "deserialize_version")]
     pub version: PlayerVersion,
 
     /// The player's executable, relative to the config file. An executable
@@ -43,6 +47,23 @@ impl FlashPlayerDefinition {
     }
 }
 
+fn deserialize_version<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<PlayerVersion, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged, expecting = "expected an integer or a string")]
+    enum Version {
+        Major(u8),
+        String(String),
+    }
+
+    match Version::deserialize(deserializer)? {
+        Version::Major(major) => Ok(PlayerVersion::last_of_major(major)),
+        Version::String(version) => PlayerVersion::last_matching(&version)
+            .ok_or_else(|| D::Error::custom(format!("invalid player version {version:?}"))),
+    }
+}
+
 fn default_xvfb() -> bool {
     true
 }
@@ -65,14 +86,14 @@ static CONFIG_TEMPLATE: &str = r#"# To use `cargo testutils` to execute tests wi
 # (hint: there's a whole bunch on archive.org, e.g. https://archive.org/details/Adobe_Flash_Player_Complete_Collection)
 
 # [[players]]
-# version = 32
+# version = "32"
 # path = "/path/to/a/flashplayer/debugger"
 # On Linux, the player runs on a virtual display (Xvfb) by default.
 # Set this to false to use the current display instead.
 # xvfb = false
 
 # [[players]]
-# version = 32
+# version = "32"
 # path = "/path/to/flashplayer_sa_debug.exe"
 # On Linux, Windows players can be run using Wine.
 # wine = true
@@ -83,7 +104,7 @@ static CONFIG_TEMPLATE: &str = r#"# To use `cargo testutils` to execute tests wi
 # wine_prefix = "/path/to/a/wine/prefix"
 
 # [[players]]
-# version = 15
+# version = "11.1"
 # path = "/path/to/another/flashplayer"
 "#;
 

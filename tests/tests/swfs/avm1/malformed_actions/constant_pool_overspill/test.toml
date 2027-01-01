@@ -1,7 +1,7 @@
 num_ticks = 1
 
 # Crashes in FP11 and above.
-player_options.version = 10
+player_options.version = "10"
 
 [[compilers]]
 type = "Swfasm"

@@ -3,8 +3,8 @@ known_failure = true
 
 [subtests.fp9]
 output_path = "output.fp9.txt"
-player_options.version = 9
+player_options.version = "9"
 
 [subtests.fp11]
 output_path = "output.fp11.txt"
-player_options.version = 11
+player_options.version = "11"

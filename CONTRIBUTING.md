@@ -276,7 +276,7 @@ If you want to conveniently run the test that you create in Flash Player, we als
 
 ```toml
 [[players]]
-version = 32
+version = "32"
 path = "/path/to/flashplayerdebugger"
 ```
 
