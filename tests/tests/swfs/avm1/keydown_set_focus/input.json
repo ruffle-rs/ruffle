@@ -1,0 +1,21 @@
+[
+  { "type": "KeyDown", "key": "Tab" },
+  { "type": "TextInput", "codepoint": "\t" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Tab" },
+  { "type": "Wait" },
+  { "type": "KeyDown", "key": "Enter" },
+  { "type": "TextInput", "codepoint": "\r" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Enter" },
+  { "type": "Wait" },
+  { "type": "KeyDown", "key": "ArrowDown" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "ArrowDown" },
+  { "type": "Wait" },
+  { "type": "KeyDown", "key": "Tab" },
+  { "type": "TextInput", "codepoint": "\t" },
+  { "type": "Wait" },
+  { "type": "KeyUp", "key": "Tab" },
+  { "type": "Wait" }
+]
