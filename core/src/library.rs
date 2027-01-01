@@ -489,7 +489,7 @@ impl<'gc> Library<'gc> {
         if result.is_empty() {
             for name in self.default_font_names.entry(name).or_default().clone() {
                 let query = FontQuery::new(FontType::Device, name, is_bold, is_italic);
-                if let Some(font) = self.device_fonts.find(&query) {
+                if let Some(font) = self.device_fonts.find_device(&query) {
                     result.push(font);
                     break; // TODO: Return multiple fonts when it's needed.
                 }
@@ -556,7 +556,7 @@ impl<'gc> Library<'gc> {
         }
 
         // Fallback: Try to find an existing font to re-use instead of giving up.
-        self.device_fonts.find(&query)
+        self.device_fonts.find_device(&query)
     }
 
     fn sort_device_fonts(
@@ -700,8 +700,16 @@ impl<'gc> Library<'gc> {
                     None
                 };
             }
-            if let Some(font) = library.fonts.find(&query) {
-                return Some(font);
+
+            // Movies before SWF 9 don't fall back to other styles.
+            let font = if movie.version() >= 9 {
+                library.fonts.find(&query)
+            } else {
+                library.fonts.get(&query)
+            };
+
+            if font.is_some() {
+                return font;
             }
         }
         None
@@ -753,72 +761,49 @@ impl<'gc> FontMap<'gc> {
         self.0.get(font_query).copied()
     }
 
+    /// Finds an embedded font, falling back to the other styles if the
+    /// requested one is missing.
     pub fn find(&self, font_query: &FontQuery) -> Option<Font<'gc>> {
         // The order here is specific, and tested in `tests/swfs/fonts/embed_matching/fallback_preferences`
+        // and `tests/swfs/fonts/embed_matching/style_fallback_swf_version`.
+        // Each entry is `(is_bold, is_italic)`.
+        let fallbacks = match (font_query.is_bold, font_query.is_italic) {
+            (false, false) => [(false, false), (true, false), (false, true), (true, true)],
+            (false, true) => [(false, true), (false, false), (true, true), (true, false)],
+            (true, false) => [(true, false), (false, false), (true, true), (false, true)],
+            (true, true) => [(true, true), (false, false), (true, false), (false, true)],
+        };
 
-        // Exact match
-        if let Some(font) = self.get(font_query) {
-            return Some(font);
-        }
+        self.find_first(font_query, fallbacks)
+    }
 
-        let is_italic = font_query.is_italic;
-        let is_bold = font_query.is_bold;
+    /// Finds a device font, falling back to the other styles if the
+    /// requested one is missing.
+    ///
+    /// Flash Player lets the system sort device fonts, so this is only used
+    /// when Ruffle can't do that.
+    pub fn find_device(&self, font_query: &FontQuery) -> Option<Font<'gc>> {
+        // Each entry is `(is_bold, is_italic)`.
+        let fallbacks = match (font_query.is_bold, font_query.is_italic) {
+            (false, false) => [(false, false), (true, false), (false, true), (true, true)],
+            (false, true) => [(false, true), (true, true), (false, false), (true, false)],
+            (true, false) => [(true, false), (true, true), (false, false), (false, true)],
+            (true, true) => [(true, true), (false, false), (true, false), (false, true)],
+        };
 
-        let mut fallback_query = font_query.clone();
-        if is_italic ^ is_bold {
-            // If one is set (but not both), then try upgrading to bold italic...
-            fallback_query.is_bold = true;
-            fallback_query.is_italic = true;
-            if let Some(font) = self.get(&fallback_query) {
+        self.find_first(font_query, fallbacks)
+    }
+
+    /// Returns the first font matching one of the given `(is_bold, is_italic)` styles.
+    fn find_first(&self, font_query: &FontQuery, styles: [(bool, bool); 4]) -> Option<Font<'gc>> {
+        let mut style_query = font_query.clone();
+
+        for (is_bold, is_italic) in styles {
+            style_query.is_bold = is_bold;
+            style_query.is_italic = is_italic;
+
+            if let Some(font) = self.get(&style_query) {
                 return Some(font);
-            }
-
-            // and then downgrading to regular
-            fallback_query.is_bold = false;
-            fallback_query.is_italic = false;
-            if let Some(font) = self.get(&fallback_query) {
-                return Some(font);
-            }
-
-            // and then finally whichever one we don't have set
-            fallback_query.is_bold = !is_bold;
-            fallback_query.is_italic = !is_italic;
-            if let Some(font) = self.get(&fallback_query) {
-                return Some(font);
-            }
-        } else {
-            // We don't have an exact match and we were either looking for regular or bold-italic
-
-            if is_italic && is_bold {
-                // Do we have regular? (unless we already looked for it)
-                fallback_query.is_bold = false;
-                fallback_query.is_italic = false;
-                if let Some(font) = self.get(&fallback_query) {
-                    return Some(font);
-                }
-            }
-
-            // Do we have bold?
-            fallback_query.is_bold = true;
-            fallback_query.is_italic = false;
-            if let Some(font) = self.get(&fallback_query) {
-                return Some(font);
-            }
-
-            // Do we have italic?
-            fallback_query.is_bold = false;
-            fallback_query.is_italic = true;
-            if let Some(font) = self.get(&fallback_query) {
-                return Some(font);
-            }
-
-            if !is_bold && !is_italic {
-                // Do we have bold italic? (unless we already looked for it)
-                fallback_query.is_bold = true;
-                fallback_query.is_italic = true;
-                if let Some(font) = self.get(&fallback_query) {
-                    return Some(font);
-                }
             }
         }
 
