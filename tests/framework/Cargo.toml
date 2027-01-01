@@ -22,6 +22,7 @@ clap = { workspace = true, optional = true }
 image = { workspace = true, features = ["png"] }
 oxipng = "10.1.1"
 percent-encoding = { workspace = true }
+pixel_bender = { path = "../../render/pixel_bender", features = ["assembly"] }
 pretty_assertions = "1.4.1"
 rascal = { workspace = true }
 regex = { workspace = true }

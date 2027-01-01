@@ -2,3 +2,33 @@ num_ticks = 1
 
 [player_options]
 with_renderer = { optional = false, quality = "high" }
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil.pbj"
+source = "ceil.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil4.pbj"
+source = "ceil4.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil_ff.pbj"
+source = "ceil_ff.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil_fi.pbj"
+source = "ceil_fi.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil_if.pbj"
+source = "ceil_if.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "ceil_ii.pbj"
+source = "ceil_ii.pbasm"

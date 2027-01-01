@@ -2,3 +2,8 @@ num_ticks = 1
 
 [player_options]
 with_renderer = { optional = false, quality = "high" }
+
+[[compilers]]
+type = "PixelBender"
+target = "multiple_out.pbj"
+source = "multiple_out.pbasm"

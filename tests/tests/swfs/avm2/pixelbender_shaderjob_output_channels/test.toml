@@ -2,3 +2,23 @@ num_ticks = 1
 
 [player_options]
 with_renderer = { optional = false, quality = "low" }
+
+[[compilers]]
+type = "PixelBender"
+target = "opdiv_float.pbj"
+source = "opdiv_float.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "opdiv_float2.pbj"
+source = "opdiv_float2.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "opdiv_float3.pbj"
+source = "opdiv_float3.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "opdiv_float4.pbj"
+source = "opdiv_float4.pbasm"

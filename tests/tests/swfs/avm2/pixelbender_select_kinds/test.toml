@@ -2,3 +2,43 @@ num_ticks = 1
 
 [player_options]
 with_renderer = { optional = false, quality = "high" }
+
+[[compilers]]
+type = "PixelBender"
+target = "select_fff.pbj"
+source = "select_fff.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_ffi.pbj"
+source = "select_ffi.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_fif.pbj"
+source = "select_fif.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_fii.pbj"
+source = "select_fii.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_iff.pbj"
+source = "select_iff.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_ifi.pbj"
+source = "select_ifi.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_iif.pbj"
+source = "select_iif.pbasm"
+
+[[compilers]]
+type = "PixelBender"
+target = "select_iii.pbj"
+source = "select_iii.pbasm"
