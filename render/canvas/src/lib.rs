@@ -610,7 +610,7 @@ impl CommandHandler for WebCanvasRenderBackend {
 
         self.context.set_image_smoothing_enabled(smoothing);
 
-        self.set_transform(&transform.matrix);
+        self.set_transform(&transform.matrix.to_matrix2d()); // Squash to 2D
         self.set_color_filter(&transform);
         let bitmap = as_bitmap_data(&bitmap);
         let bitmap_canvas = &bitmap.canvas;
@@ -642,20 +642,22 @@ impl CommandHandler for WebCanvasRenderBackend {
         let shape = as_shape_data(&shape);
         match &self.mask_state {
             MaskState::DrawContent => {
-                let mut line_scale = LineScales::new(&transform.matrix);
-                let dom_matrix = transform.matrix.to_dom_matrix();
+                let matrix = transform.matrix.to_matrix2d();
+                let mut line_scale = LineScales::new(&matrix);
+                let dom_matrix = matrix.to_dom_matrix();
                 let mut transform_dirty = true;
                 for command in shape.0.iter() {
                     match command {
                         CanvasDrawCommand::Fill { path, fill_style } => {
                             if transform_dirty {
+                                let matrix = transform.matrix.to_matrix2d();
                                 let _ = self.context.set_transform(
-                                    transform.matrix.a.into(),
-                                    transform.matrix.b.into(),
-                                    transform.matrix.c.into(),
-                                    transform.matrix.d.into(),
-                                    transform.matrix.tx.to_pixels(),
-                                    transform.matrix.ty.to_pixels(),
+                                    matrix.a.into(),
+                                    matrix.b.into(),
+                                    matrix.c.into(),
+                                    matrix.d.into(),
+                                    matrix.tx.to_pixels(),
+                                    matrix.ty.to_pixels(),
                                 );
                                 transform_dirty = false;
                             }
@@ -756,8 +758,9 @@ impl CommandHandler for WebCanvasRenderBackend {
                                     // So let's settle for allocating a new canvas gradient that is a best-effort match of the
                                     // the desired transform. This will not match Flash exactly, but should be relatively rare.
                                     let mut gradient = gradient.clone();
-                                    gradient.matrix =
-                                        (transform.matrix * Matrix::from(gradient.matrix)).into();
+                                    gradient.matrix = (transform.matrix.to_matrix2d()
+                                        * Matrix::from(gradient.matrix))
+                                    .into();
                                     let gradient = match focal_point {
                                         Some(focal_point) => create_radial_gradient(
                                             &self.context,
@@ -779,11 +782,12 @@ impl CommandHandler for WebCanvasRenderBackend {
                                 }
                                 CanvasStrokeStyle::Bitmap(bitmap) => {
                                     // Set the CanvasPattern's matrix to the concatenated transform.
-                                    let bitmap_matrix = transform.matrix
-                                        * bitmap.matrix
-                                        * Matrix::scale(0.05, 0.05);
+                                    let bitmap_matrix = transform
+                                        .matrix
+                                        .multiply(&bitmap.matrix.into())
+                                        .multiply(&Matrix::scale(0.05, 0.05).into());
                                     bitmap.pattern.set_transform(
-                                        bitmap_matrix.to_dom_matrix().unchecked_ref(),
+                                        bitmap_matrix.to_matrix2d().to_dom_matrix().unchecked_ref(),
                                     );
                                     self.set_color_filter(&transform);
                                     self.context.set_image_smoothing_enabled(bitmap.smoothed);
@@ -805,7 +809,11 @@ impl CommandHandler for WebCanvasRenderBackend {
                     if let CanvasDrawCommand::Fill { path, .. } = command {
                         mask_path.add_path_with_transformation(
                             path,
-                            transform.matrix.to_dom_matrix().unchecked_ref(),
+                            transform
+                                .matrix
+                                .to_matrix2d()
+                                .to_dom_matrix()
+                                .unchecked_ref(),
                         );
                     }
                 }
