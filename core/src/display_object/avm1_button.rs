@@ -1,3 +1,4 @@
+use crate::avm1::object_reference::process_swf5_references;
 use crate::avm1::{Activation, ActivationIdentifier, NativeObject, Object, Value};
 use crate::avm2::StageObject as Avm2StageObject;
 use crate::backend::audio::AudioManager;
@@ -610,12 +611,16 @@ impl<'gc> Avm1ButtonData<'gc> {
     ) -> ClipEventResult {
         let mut handled = ClipEventResult::NotHandled;
         if let Some(parent) = self.base.base.parent() {
+            let target = process_swf5_references(self.movie().version(), parent)
+                .expect("Button should have a MovieClip parent");
+
             for action in &self.shared.actions {
                 if action.conditions.matches(condition) {
-                    // Note that AVM1 buttons run actions relative to their parent, not themselves.
+                    // Note that AVM1 buttons run actions relative to their parent
+                    // (always their first *MovieClip* parent in SWF 5), not themselves.
                     handled = ClipEventResult::Handled;
                     context.action_queue.queue_action(
-                        parent,
+                        target,
                         ActionType::Normal {
                             bytecode: action.action_data.clone(),
                             name: "[Button event]",
