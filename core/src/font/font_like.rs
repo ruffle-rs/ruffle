@@ -1,7 +1,8 @@
+use crate::font::bidi::{classic_bidi_info, explicit_rtl_direction, visual_positions_for_render};
 use crate::font::glyph::GlyphRef;
 use crate::font::{Font, FontMetrics, FontType, Glyph};
 use crate::html::TextSpan;
-use crate::string::WStr;
+use crate::string::{Units, WStr};
 use ruffle_render::transform::Transform;
 use swf::Twips;
 
@@ -155,6 +156,74 @@ pub trait FontLike<'gc> {
                 glyph_func(pos, &transform, Glyph::empty(c).as_ref(), Twips::ZERO, x);
             }
         }
+    }
+
+    /// Evaluate glyphs for drawing without changing logical advances or indices.
+    /// `run_breaks` contains sorted UTF-16 offsets where bidi ordering restarts.
+    fn evaluate_for_render(
+        &self,
+        text: &WStr,
+        params: EvalParameters,
+        run_breaks: &[usize],
+        mut glyph_func: impl FnMut(usize, &Transform, GlyphRef, Twips, Twips),
+    ) {
+        if !self.font_type().is_device() {
+            self.evaluate(text, params, glyph_func);
+            return;
+        }
+
+        // Latin-1 contains neither right-to-left characters nor bidi controls.
+        let Units::Wide(units) = text.units() else {
+            self.evaluate(text, params, glyph_func);
+            return;
+        };
+
+        // WStr::char_indices counts unpaired surrogates as two code units,
+        // which can produce out-of-bounds indices.
+        if text.chars().any(|c| c.is_err()) {
+            self.evaluate(text, params, glyph_func);
+            return;
+        }
+
+        let bidi = classic_bidi_info(units);
+        let has_rtl_embedding = units
+            .iter()
+            .any(|&unit| explicit_rtl_direction(unit) == Some(true));
+        if (!bidi.has_rtl() && !has_rtl_embedding) || bidi.paragraphs.len() != 1 {
+            self.evaluate(text, params, glyph_func);
+            return;
+        }
+
+        let mut advances = Vec::new();
+        self.evaluate(text, params, |pos, _, _, advance, _| {
+            advances.push((pos, advance));
+        });
+
+        let positions = visual_positions_for_render(units, &bidi, run_breaks, &advances);
+
+        // Flash leaves a gap the width of a space at the start of explicit RTL
+        // embeddings and overrides. Apply it only while drawing their glyphs.
+        let rtl_embedding_space = if has_rtl_embedding {
+            self.resolve_glyph(' ').map_or(Twips::ZERO, |resolution| {
+                let scale = f64::from(params.height.get()) / f64::from(resolution.font.scale());
+                let advance = f64::from(resolution.glyph.advance().get()) * scale;
+                Twips::from_pixels((advance / f64::from(Twips::TWIPS_PER_PIXEL)).ceil())
+            })
+        } else {
+            Twips::ZERO
+        };
+        let mut in_rtl_embedding = false;
+        self.evaluate(text, params, |pos, transform, glyph, advance, logical_x| {
+            if has_rtl_embedding && let Some(rtl) = explicit_rtl_direction(units[pos]) {
+                in_rtl_embedding = rtl;
+            }
+            let mut visual_transform = transform.clone();
+            visual_transform.matrix.tx = positions[pos];
+            if in_rtl_embedding {
+                visual_transform.matrix.tx += rtl_embedding_space;
+            }
+            glyph_func(pos, &visual_transform, glyph, advance, logical_x);
+        });
     }
 
     /// Measure a particular string's width.

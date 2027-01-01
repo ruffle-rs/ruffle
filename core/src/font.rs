@@ -1,4 +1,5 @@
 mod atlas;
+mod bidi;
 mod font_descriptor;
 mod font_face;
 mod font_like;
