@@ -1,0 +1,13 @@
+enterFrame, frameConstructed (invalidate), exitFrame, render, timer, timerComplete
+enterFrame, frameConstructed, exitFrame (invalidate), render, timer, timerComplete
+enterFrame (invalidate), frameConstructed, exitFrame, render (invalidate), timer, timerComplete
+enterFrame, frameConstructed, exitFrame, timer (invalidate), timerComplete
+enterFrame, frameConstructed, exitFrame, render, timer (invalidate, update), render, timerComplete, timer (invalidate, update), render, timerComplete
+enterFrame, frameConstructed, exitFrame, timer (invalidate), timerComplete, timer (update), render, timerComplete
+enterFrame, frameConstructed, exitFrame, timer (update), timerComplete, timer (invalidate), timerComplete
+enterFrame, frameConstructed, exitFrame (update), render, timer (invalidate), render, timerComplete
+enterFrame, frameConstructed, exitFrame, timer, timerComplete (invalidate, update)
+enterFrame, frameConstructed, exitFrame, render, timer (invalidate), render, timerComplete
+enterFrame, frameConstructed, exitFrame, timeout (invalidate, update), render
+enterFrame (invalidate, update), frameConstructed, exitFrame, render
+50 renders in 50 frames
