@@ -1940,12 +1940,17 @@ impl<'gc> MovieClip<'gc> {
         //    different in reality, but the spirit is there :)
 
         let is_candidate_for_removal = if self.movie().is_action_script_3() {
-            old_object.place_frame() > frame || old_object.placed_by_avm2_script()
+            old_object.place_frame() > frame
+                || old_object.placed_by_avm2_script()
+                || old_object.as_morph_shape().is_some()
         } else {
+            // Objects at depths reserved for scripts are only affected by the
+            // rewind when the timeline places something at their depth.
             old_object.depth() < AVM_DEPTH_BIAS
+                || final_placements.contains_key(&old_object.depth())
         };
 
-        if !is_candidate_for_removal && old_object.as_morph_shape().is_none() {
+        if !is_candidate_for_removal {
             return true;
         }
         let Some(final_placement) = final_placements.get(&old_object.depth()) else {
@@ -1954,10 +1959,7 @@ impl<'gc> MovieClip<'gc> {
 
         let new_params = &final_placement.place_object;
 
-        if !old_object.movie().is_action_script_3()
-            && old_object.placed_by_avm1_script()
-            && old_object.depth() < AVM_DEPTH_BIAS
-        {
+        if !old_object.movie().is_action_script_3() && old_object.placed_by_avm1_script() {
             return false;
         }
 
@@ -3456,7 +3458,15 @@ impl<'gc> MovieClipData<'gc> {
         );
         if let Some(i) = goto_commands.iter().position(|o| o.depth() == depth) {
             goto_commands[i].merge(&mut goto_place);
-        } else {
+        } else if !is_rewind
+            // In AVM1, Flash Player ignores moves to depths that the rewound
+            // frames place nothing at, even if there's an object there.
+            || self.movie().is_action_script_3()
+            || matches!(
+                goto_place.place_object.action,
+                swf::PlaceObjectAction::Place(_)
+            )
+        {
             goto_commands.push(goto_place);
         }
 
