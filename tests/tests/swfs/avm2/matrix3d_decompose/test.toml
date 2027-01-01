@@ -1,5 +1,4 @@
 num_ticks = 1
-known_failure = true
 
 # Trigonometric functions may differ slightly between platforms, and Flash
 # Player rounds the components to 32-bit floats. Only the first match of
