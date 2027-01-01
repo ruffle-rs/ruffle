@@ -1,17 +1,26 @@
 use crate::context::RenderContext;
+use crate::tessellation_cache::{
+    Tessellation, TessellationCache, TessellationKey, has_drawable_stroke,
+};
 use ruffle_render::backend::{RenderBackend, ShapeHandle};
 use ruffle_render::bitmap::{BitmapHandle, BitmapInfo, BitmapSize, BitmapSource};
 use ruffle_render::commands::CommandHandler;
+use ruffle_render::matrix::Matrix;
 use ruffle_render::shape_utils::{
-    DistilledShape, DrawCommand, DrawPath, FillRule, cubic_curve_bounds, quadratic_curve_bounds,
+    DistilledShape, DrawCommand, DrawPath, FillRule, TessellationScale, cubic_curve_bounds,
+    quadratic_curve_bounds,
 };
 use std::borrow::Cow;
-use std::cell::OnceCell;
+use std::cell::{OnceCell, RefCell};
 use swf::{FillStyle, LineStyle, Point, Rectangle, Twips};
 
 #[derive(Clone, Debug)]
 pub struct Drawing {
     render_handle: OnceCell<ShapeHandle>,
+    /// Tessellations of this drawing at the scales it has been rendered with.
+    /// Only created for drawings with strokes, when they are first rendered,
+    /// and boxed as most drawings never need it.
+    scaled_handle: OnceCell<Box<RefCell<TessellationCache>>>,
     shape_bounds: Rectangle<Twips>,
     edge_bounds: Rectangle<Twips>,
     paths: Vec<DrawingPath>,
@@ -24,6 +33,7 @@ pub struct Drawing {
     default_winding_rule: FillRule,
     /// Cached for fast emptiness check.
     is_empty: bool,
+    has_drawable_stroke: OnceCell<bool>,
 }
 
 impl Default for Drawing {
@@ -36,6 +46,7 @@ impl Drawing {
     pub fn new() -> Self {
         Self {
             render_handle: OnceCell::new(),
+            scaled_handle: OnceCell::new(),
             shape_bounds: Default::default(),
             edge_bounds: Default::default(),
             paths: Vec::new(),
@@ -47,12 +58,15 @@ impl Drawing {
             fill_start: Point::ZERO,
             default_winding_rule: FillRule::EvenOdd,
             is_empty: true,
+            has_drawable_stroke: OnceCell::new(),
         }
     }
 
     fn mark_dirty(&mut self) {
         self.is_empty = false;
         self.render_handle.take();
+        self.scaled_handle.take();
+        self.has_drawable_stroke.take();
     }
 
     /// Set fill style and reset fill rule to default.
@@ -106,9 +120,11 @@ impl Drawing {
         self.cursor = Point::ZERO;
         self.fill_start = Point::ZERO;
         self.is_empty = true;
+        self.has_drawable_stroke.take();
 
         // An empty drawing doesn't need to hold onto a `ShapeHandle`.
         self.render_handle.take();
+        self.scaled_handle.take();
     }
 
     pub fn set_line_style(&mut self, style: Option<LineStyle>) {
@@ -187,15 +203,56 @@ impl Drawing {
 
     /// Obtain a `ShapeHandle` that represents this `Drawing`, or `None` if it is empty.
     pub fn register_or_replace(&self, renderer: &mut dyn RenderBackend) -> Option<ShapeHandle> {
+        self.register_or_replace_with_transform(renderer, None)
+    }
+
+    /// Obtain a `ShapeHandle` that represents this `Drawing` when it is rendered with a
+    /// given transform, or `None` if it is empty.
+    ///
+    /// Drawings with strokes are tessellated for that scale, so that their strokes have the
+    /// correct width on screen.
+    fn register_or_replace_with_transform(
+        &self,
+        renderer: &mut dyn RenderBackend,
+        matrix: Option<&Matrix>,
+    ) -> Option<ShapeHandle> {
         if self.is_empty {
             return None;
         }
 
-        let handle = self
-            .render_handle
-            .get_or_init(|| renderer.register_shape(self.distill(), self));
+        // Fill-only drawings and glyphs keep a single tessellation.
+        let mut distilled = None;
+        let key = matrix
+            .filter(|_| {
+                *self.has_drawable_stroke.get_or_init(|| {
+                    let shape = self.distill();
+                    let has_stroke = has_drawable_stroke(&shape);
+                    distilled = Some(shape);
+                    has_stroke
+                })
+            })
+            .map(|matrix| TessellationKey::Stretch(TessellationScale::from_matrix(matrix)));
+        let shape = || distilled.unwrap_or_else(|| self.distill());
+        let Some(key) = key else {
+            let handle = self
+                .render_handle
+                .get_or_init(|| renderer.register_shape(shape(), self));
+            return Some(handle.clone());
+        };
 
-        Some(handle.clone())
+        let mut cache = self
+            .scaled_handle
+            .get_or_init(|| Box::new(RefCell::new(TessellationCache::new())))
+            .borrow_mut();
+        if let Some(tessellation) = cache.find_near_and_touch(key) {
+            return Some(tessellation.handle);
+        }
+        let handle = renderer.register_shape_with_scale(shape(), self, key.scale());
+        cache.insert(Tessellation {
+            key,
+            handle: handle.clone(),
+        });
+        Some(handle)
     }
 
     fn distill(&self) -> DistilledShape<'_> {
@@ -267,10 +324,13 @@ impl Drawing {
     }
 
     pub fn render(&self, context: &mut RenderContext) {
-        if let Some(handle) = self.register_or_replace(context.renderer) {
-            context
-                .commands
-                .render_shape(handle, context.transform_stack.transform());
+        let transform = context.transform_stack.transform();
+        let matrix = context
+            .renderer
+            .supports_scaled_shapes()
+            .then_some(&transform.matrix);
+        if let Some(handle) = self.register_or_replace_with_transform(context.renderer, matrix) {
+            context.commands.render_shape(handle, transform);
         }
     }
 
@@ -429,5 +489,72 @@ fn stretch_bounds(
             control_b,
             anchor,
         )),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ruffle_render::backend::{ViewportDimensions, null::NullRenderer};
+    use std::sync::Arc;
+
+    #[test]
+    fn hairline_retessellates_when_uniform_scale_doubles() {
+        let mut renderer = NullRenderer::new(ViewportDimensions {
+            width: 1,
+            height: 1,
+            scale_factor: 1.0,
+        });
+        let mut drawing = Drawing::new();
+        drawing.set_line_style(Some(LineStyle::new().with_width(Twips::ZERO)));
+        drawing.draw_command(DrawCommand::LineTo(Point::new(
+            Twips::from_pixels_i32(4),
+            Twips::ZERO,
+        )));
+
+        let mut register = |matrix| {
+            drawing
+                .register_or_replace_with_transform(&mut renderer, Some(&matrix))
+                .unwrap()
+        };
+        let first = register(Matrix::IDENTITY);
+        let doubled = register(Matrix::scale(2.0, 2.0));
+        let restored = register(Matrix::IDENTITY);
+        assert!(!Arc::ptr_eq(&first.0, &doubled.0));
+        assert!(Arc::ptr_eq(&first.0, &restored.0));
+    }
+
+    #[test]
+    fn only_drawn_strokes_use_scaled_tessellations() {
+        let mut renderer = NullRenderer::new(ViewportDimensions {
+            width: 1,
+            height: 1,
+            scale_factor: 1.0,
+        });
+        let mut drawing = Drawing::new();
+        let horizontal = Matrix::scale(8.0, 1.0);
+        let vertical = Matrix::scale(1.0, 8.0);
+        let end = Point::new(Twips::from_pixels_i32(4), Twips::ZERO);
+        drawing.set_line_style(Some(LineStyle::new().with_width(Twips::ZERO)));
+        drawing.draw_command(DrawCommand::MoveTo(Point::ZERO));
+        drawing.set_line_style(None);
+        let first = drawing
+            .register_or_replace_with_transform(&mut renderer, Some(&horizontal))
+            .unwrap();
+        let second = drawing
+            .register_or_replace_with_transform(&mut renderer, Some(&vertical))
+            .unwrap();
+        assert!(Arc::ptr_eq(&first.0, &second.0));
+
+        drawing.set_fill_style(Some(FillStyle::Color(swf::Color::BLACK)));
+        drawing.draw_command(DrawCommand::LineTo(end));
+        drawing.set_line_style(Some(LineStyle::new().with_width(Twips::from_pixels_i32(8))));
+        let first = drawing
+            .register_or_replace_with_transform(&mut renderer, Some(&horizontal))
+            .unwrap();
+        let second = drawing
+            .register_or_replace_with_transform(&mut renderer, Some(&vertical))
+            .unwrap();
+        assert!(!Arc::ptr_eq(&first.0, &second.0));
     }
 }
