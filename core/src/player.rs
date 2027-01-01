@@ -1779,19 +1779,11 @@ impl Player {
                         events.push((context.stage.into(), event));
                     }
 
-                    let mut released_inside = InteractiveObject::option_ptr_eq(
+                    let released_inside = InteractiveObject::option_ptr_eq(
                         context.mouse_data.pressed(button),
                         context.mouse_data.hovered,
                     );
-                    if let Some(down) = context.mouse_data.pressed(button)
-                        && let Some(over) = context.mouse_data.hovered
-                        && !released_inside
-                    {
-                        released_inside = Self::check_display_object_equality(
-                            down.as_displayobject(),
-                            over.as_displayobject(),
-                        );
-                    }
+
                     if released_inside {
                         let event = match button {
                             MouseButton::Left => ClipEvent::Release {
