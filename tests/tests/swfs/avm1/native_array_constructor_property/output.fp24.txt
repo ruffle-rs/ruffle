@@ -1,0 +1,109 @@
+// original
+  literal: length 1, own __proto__ true original Array.prototype, own constructor true original Array
+  arguments: length 3, own __proto__ true original Array.prototype, own constructor true original Array
+  split: length 2, own __proto__ true original Array.prototype, own constructor true original Array
+  split without delimiter: length 1, own __proto__ true original Array.prototype, own constructor true original Array
+  concat: length 4, own __proto__ true original Array.prototype, own constructor true original Array
+  slice: length 2, own __proto__ true original Array.prototype, own constructor true original Array
+  splice: length 2, own __proto__ true original Array.prototype, own constructor true original Array
+  sort: length 3, own __proto__ true original Array.prototype, own constructor true original Array
+  Array(): length 2, own __proto__ true original Array.prototype, own constructor true original Array
+  new Array(): length 2, own __proto__ true original Array.prototype, own constructor false original Array
+  ConvolutionFilter.matrix: length 1, own __proto__ true original Array.prototype, own constructor true original Array
+  TextFormat.tabStops: length 2, own __proto__ true original Array.prototype, own constructor true original Array
+  MovieClip.filters: length 0, own __proto__ true original Array.prototype, own constructor true original Array
+// function
+  literal: length 1, own __proto__ true object [object Object], own constructor true replacement
+  arguments: length 3, own __proto__ true object [object Object], own constructor true replacement
+  split: length 2, own __proto__ true object [object Object], own constructor true replacement
+  split without delimiter: length 1, own __proto__ true object [object Object], own constructor true replacement
+  concat: length 4, own __proto__ true object [object Object], own constructor true replacement
+  slice: length 2, own __proto__ true object [object Object], own constructor true replacement
+  splice: length 2, own __proto__ true object [object Object], own constructor true replacement
+  sort: length 3, own __proto__ true object [object Object], own constructor true replacement
+  Array(): length 2, own __proto__ true object [object Object], own constructor true replacement
+  new Array(): length 2, own __proto__ true original Array.prototype, own constructor false original Array
+  ConvolutionFilter.matrix: length 1, own __proto__ true object [object Object], own constructor true replacement
+  TextFormat.tabStops: length 2, own __proto__ true object [object Object], own constructor true replacement
+  MovieClip.filters: length 0, own __proto__ true object [object Object], own constructor true replacement
+// object without prototype
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+  arguments: length 3, own __proto__ false undefined, own constructor true replacement
+  split: length 2, own __proto__ false undefined, own constructor true replacement
+  split without delimiter: length 1, own __proto__ false undefined, own constructor true replacement
+  concat: length 4, own __proto__ false undefined, own constructor true replacement
+  slice: length 2, own __proto__ false undefined, own constructor true replacement
+  splice: length 2, own __proto__ false undefined, own constructor true replacement
+  sort: length 3, own __proto__ false undefined, own constructor true replacement
+  Array(): length 2, own __proto__ false undefined, own constructor true replacement
+  new Array(): length 2, own __proto__ true original Array.prototype, own constructor false original Array
+  ConvolutionFilter.matrix: length 1, own __proto__ false undefined, own constructor true replacement
+  TextFormat.tabStops: length 2, own __proto__ false undefined, own constructor true replacement
+  MovieClip.filters: length 0, own __proto__ false undefined, own constructor true replacement
+// object with prototype
+  literal: length 1, own __proto__ true custom, own constructor true replacement
+  arguments: length 3, own __proto__ true custom, own constructor true replacement
+  split: length 2, own __proto__ true custom, own constructor true replacement
+  split without delimiter: length 1, own __proto__ true custom, own constructor true replacement
+  concat: length 4, own __proto__ true custom, own constructor true replacement
+  slice: length 2, own __proto__ true custom, own constructor true replacement
+  splice: length 2, own __proto__ true custom, own constructor true replacement
+  sort: length 3, own __proto__ true custom, own constructor true replacement
+  Array(): length 2, own __proto__ true custom, own constructor true replacement
+  new Array(): length 2, own __proto__ true original Array.prototype, own constructor false original Array
+  ConvolutionFilter.matrix: length 1, own __proto__ true custom, own constructor true replacement
+  TextFormat.tabStops: length 2, own __proto__ true custom, own constructor true replacement
+  MovieClip.filters: length 0, own __proto__ true custom, own constructor true replacement
+// prototype is undefined
+  literal: length 1, own __proto__ true undefined, own constructor true replacement
+// prototype is null
+  literal: length 1, own __proto__ true null null, own constructor true replacement
+// prototype is a number
+  literal: length 1, own __proto__ true number 5, own constructor true replacement
+// prototype is a string
+  literal: length 1, own __proto__ true string abc, own constructor true replacement
+// prototype is a boolean
+  literal: length 1, own __proto__ true boolean false, own constructor true replacement
+// inherited prototype
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+// prototype getter
+  literal: length 1, own __proto__ true undefined, own constructor true replacement
+// prototype getter returning undefined
+  literal: length 1, own __proto__ true undefined, own constructor true replacement
+// prototype from __resolve
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+// deleted prototype
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+delete: true
+// function with deleted prototype
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+// object without __proto__ and prototype
+  literal: length 1, own __proto__ false undefined, own constructor true replacement
+// movie clip without prototype
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// movie clip with prototype
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// number
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// string
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// boolean
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// null
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// undefined
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+// deleted
+  literal: length 1, own __proto__ false undefined, own constructor false undefined
+  arguments: length 3, own __proto__ false undefined, own constructor false undefined
+  split: length 2, own __proto__ false undefined, own constructor false undefined
+  split without delimiter: length 1, own __proto__ false undefined, own constructor false undefined
+  concat: length 4, own __proto__ false undefined, own constructor false undefined
+  slice: length 2, own __proto__ false undefined, own constructor false undefined
+  splice: length 2, own __proto__ false undefined, own constructor false undefined
+  sort: length 3, own __proto__ false undefined, own constructor false undefined
+  Array(): length 2, own __proto__ false undefined, own constructor false undefined
+  new Array(): length 2, own __proto__ true original Array.prototype, own constructor false original Array
+  ConvolutionFilter.matrix: length 1, own __proto__ false undefined, own constructor false undefined
+  TextFormat.tabStops: length 2, own __proto__ false undefined, own constructor false undefined
+  MovieClip.filters: length 0, own __proto__ false undefined, own constructor false undefined
