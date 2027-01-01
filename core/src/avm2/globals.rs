@@ -10,7 +10,9 @@ use crate::context::UpdateContext;
 use crate::string::WStr;
 use crate::tag_utils::{self, ControlFlow, SwfMovie, SwfMovieData, SwfSlice, SwfStream};
 use gc_arena::Collect;
+use ruffle_common::player_version::PlayerVersion;
 use swf::TagCode;
+use swf::avm2::types::AbcFile;
 
 mod __ruffle__;
 mod array;
@@ -836,6 +838,54 @@ pub fn init_native_system_classes(activation: &mut Activation<'_, '_>) {
             ("flash.ui", "ContextMenuItem", contextmenuitem),
         ]
     );
+}
+
+/// The list of traits in an ABC file that a trait belongs to.
+#[derive(Clone, Copy, Debug)]
+#[allow(dead_code)] // Only the variants of traits marked in playerglobal are constructed.
+pub enum TraitOwner {
+    Instance,
+    Class,
+    Script,
+}
+
+/// A trait of our playerglobal marked with `[Ruffle(PlayerVersion = "...")]`.
+#[derive(Clone, Copy, Debug)]
+pub struct PlayerVersionedTrait {
+    pub owner: TraitOwner,
+
+    /// The index of the instance, class or script the trait belongs to.
+    pub owner_index: usize,
+
+    /// The index of the trait in the traits of its owner.
+    pub trait_index: usize,
+
+    /// The first Flash Player version that has the trait.
+    pub version: PlayerVersion,
+}
+
+/// Removes the traits of our playerglobal that were added in a Flash Player
+/// version newer than `player_version`.
+pub fn remove_newer_player_traits(abc: &mut AbcFile, player_version: u8) {
+    // Only the major Flash Player version is emulated, and it stands for its
+    // last version, e.g. 10.3.183.90 for 10.
+    let player_version = PlayerVersion::last_of_major(player_version);
+    let mut removed: Vec<_> = native::PLAYER_VERSIONED_TRAITS
+        .iter()
+        .filter(|t| t.version > player_version)
+        .collect();
+
+    // Remove later traits first, so that the indices of earlier ones stay
+    // valid.
+    removed.sort_by_key(|t| std::cmp::Reverse(t.trait_index));
+    for t in removed {
+        let traits = match t.owner {
+            TraitOwner::Instance => &mut abc.instances[t.owner_index].traits,
+            TraitOwner::Class => &mut abc.classes[t.owner_index].traits,
+            TraitOwner::Script => &mut abc.scripts[t.owner_index].traits,
+        };
+        traits.remove(t.trait_index);
+    }
 }
 
 /// Loads classes from our custom 'playerglobal' (which are written in ActionScript)

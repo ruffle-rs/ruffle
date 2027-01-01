@@ -574,9 +574,10 @@ impl<'gc> Avm2<'gc> {
         movie: SwfMovie<'gc>,
     ) {
         let mut reader = Reader::new(data);
-        let Ok(abc) = reader.read() else {
+        let Ok(mut abc) = reader.read() else {
             panic!("Builtin ABC should be valid");
         };
+        globals::remove_newer_player_traits(&mut abc, context.avm2.player_version);
 
         let mut activation = Activation::from_domain(context, domain);
         // Make sure we have the correct domain for code that tries to access its
