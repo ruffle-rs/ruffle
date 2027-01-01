@@ -362,14 +362,18 @@ pub fn set_filters<'gc>(
 
 /// Implements `x`'s getter.
 pub fn get_x<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        return Ok(dobj.x().to_pixels().into());
+        if activation.context.player_version <= 9 {
+            return Ok(dobj.x().to_pixels_fp9().into());
+        } else {
+            return Ok(dobj.x().to_pixels().into());
+        }
     }
 
     Ok(Value::Undefined)
@@ -377,7 +381,7 @@ pub fn get_x<'gc>(
 
 /// Implements `x`'s setter.
 pub fn set_x<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -385,7 +389,11 @@ pub fn set_x<'gc>(
 
     if let Some(dobj) = this.as_display_object() {
         let x = args.get_f64(0);
-        dobj.set_x(Twips::from_pixels(x));
+        if activation.context.player_version <= 9 {
+            dobj.set_x(Twips::from_pixels_fp9(x));
+        } else {
+            dobj.set_x(Twips::from_pixels(x));
+        }
     }
 
     Ok(Value::Undefined)
@@ -393,14 +401,18 @@ pub fn set_x<'gc>(
 
 /// Implements `y`'s getter.
 pub fn get_y<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     _args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
     let this = this.as_object().unwrap();
 
     if let Some(dobj) = this.as_display_object() {
-        return Ok(dobj.y().to_pixels().into());
+        if activation.context.player_version <= 9 {
+            return Ok(dobj.y().to_pixels_fp9().into());
+        } else {
+            return Ok(dobj.y().to_pixels().into());
+        }
     }
 
     Ok(Value::Undefined)
@@ -408,7 +420,7 @@ pub fn get_y<'gc>(
 
 /// Implements `y`'s setter.
 pub fn set_y<'gc>(
-    _activation: &mut Activation<'_, 'gc>,
+    activation: &mut Activation<'_, 'gc>,
     this: Value<'gc>,
     args: FunctionArgs<'_, 'gc>,
 ) -> Result<Value<'gc>, Error<'gc>> {
@@ -416,7 +428,11 @@ pub fn set_y<'gc>(
 
     if let Some(dobj) = this.as_display_object() {
         let y = args.get_f64(0);
-        dobj.set_y(Twips::from_pixels(y));
+        if activation.context.player_version <= 9 {
+            dobj.set_y(Twips::from_pixels_fp9(y));
+        } else {
+            dobj.set_y(Twips::from_pixels(y));
+        }
     }
 
     Ok(Value::Undefined)
