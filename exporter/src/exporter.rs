@@ -19,10 +19,22 @@ use anyhow::anyhow;
 use ruffle_render_wgpu::target::TextureTarget;
 use ruffle_render_wgpu::wgpu;
 
+use crate::audio::BufferAudioBackend;
 use crate::cli::FrameSelection;
 use crate::cli::Opt;
 use crate::cli::SizeOpt;
 use crate::player_ext::PlayerExporterExt;
+
+pub struct Frame {
+    pub image: RgbaImage,
+    pub audio: Vec<f32>,
+}
+
+impl Frame {
+    pub fn new(image: RgbaImage, audio: Vec<f32>) -> Self {
+        Self { image, audio }
+    }
+}
 
 pub struct Exporter {
     descriptors: Arc<Descriptors>,
@@ -79,6 +91,7 @@ impl Exporter {
                 WgpuRenderBackend::new(self.descriptors.clone(), target)
                     .map_err(|e| anyhow!(e.to_string()))?,
             )
+            .with_audio(BufferAudioBackend::new())
             .with_locale(DeterministicLocaleBackend::default())
             .with_movie(movie)
             .with_viewport_dimensions(width, height, self.size.scale)
@@ -116,16 +129,17 @@ impl MovieExport {
             .preload(&mut ExecutionLimit::none());
 
         self.player.lock().unwrap().run_frame();
+        self.player.lock().unwrap().audio_mut().tick();
     }
 
-    pub fn capture_frame(&self) -> Result<RgbaImage> {
-        let image = || {
+    pub fn capture_frame(&self) -> Result<Frame> {
+        let frame = || {
             self.player.lock().unwrap().render();
-            self.player.capture_frame()
+            (self.player.capture_frame(), self.player.capture_audio())
         };
-        match catch_unwind(image) {
-            Ok(Some(image)) => Ok(image),
-            Ok(None) => Err(anyhow!("No frame captured")),
+        match catch_unwind(frame) {
+            Ok((Some(image), audio)) => Ok(Frame::new(image, audio)),
+            Ok((None, _)) => Err(anyhow!("No frame captured")),
             Err(e) => Err(anyhow!("{e:?}")),
         }
     }
