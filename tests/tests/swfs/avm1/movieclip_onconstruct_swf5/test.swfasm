@@ -1,0 +1,20 @@
+Swf(
+    version: 5,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+        DefineSprite(
+            id: 1,
+            tags: [
+                ShowFrame,
+                End,
+            ],
+        ),
+        PlaceObject2(depth: 1, character: 1, name: "source"),
+        ShowFrame,
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        ShowFrame,
+        End,
+    ],
+)
