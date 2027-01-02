@@ -91,6 +91,8 @@ pub enum NativeObject<'gc> {
     Function(Gc<'gc, FunctionObject<'gc>>),
 
     MovieClip(MovieClip<'gc>),
+    /// A MovieClip whose script object is no longer a valid cached reference target.
+    InvalidMovieClipReferenceTarget(MovieClip<'gc>),
     Button(Avm1Button<'gc>),
     EditText(EditText<'gc>),
     Video(Video<'gc>),
@@ -159,7 +161,9 @@ impl<'gc> BoxedF64<'gc> {
 impl<'gc> NativeObject<'gc> {
     pub fn as_display_object(self) -> Option<DisplayObject<'gc>> {
         match self {
-            Self::MovieClip(dobj) => Some(DisplayObject::MovieClip(dobj)),
+            Self::MovieClip(dobj) | Self::InvalidMovieClipReferenceTarget(dobj) => {
+                Some(DisplayObject::MovieClip(dobj))
+            }
             Self::Button(dobj) => Some(DisplayObject::Avm1Button(dobj)),
             Self::EditText(dobj) => Some(DisplayObject::EditText(dobj)),
             Self::Video(dobj) => Some(DisplayObject::Video(dobj)),
@@ -298,12 +302,47 @@ impl<'gc> Object<'gc> {
         activation: &mut Activation<'_, 'gc>,
         reason: ExecutionReason,
     ) -> Result<Value<'gc>, Error<'gc>> {
+        self.call_method_inner(name, args, activation, reason, false)
+    }
+
+    pub(crate) fn call_method_for_unload(
+        self,
+        name: AvmString<'gc>,
+        args: &[Value<'gc>],
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Result<Value<'gc>, Error<'gc>> {
+        self.call_method_inner(name, args, activation, ExecutionReason::Special, true)
+    }
+
+    fn call_method_inner(
+        self,
+        name: AvmString<'gc>,
+        args: &[Value<'gc>],
+        activation: &mut Activation<'_, 'gc>,
+        reason: ExecutionReason,
+        allow_removed: bool,
+    ) -> Result<Value<'gc>, Error<'gc>> {
+        // Cached MovieClip references keep their original script object alive,
+        // but method calls after unloadMovie target the clip's current script object.
+        if !allow_removed
+            && let NativeObject::InvalidMovieClipReferenceTarget(movie_clip) =
+                self.native_no_super()
+            && !activation.is_unload_target(DisplayObject::MovieClip(movie_clip))
+            && let Some(current_object) = movie_clip.object1()
+            && current_object.is_valid_movie_clip_reference_target()
+        {
+            return current_object.call_method_inner(name, args, activation, reason, allow_removed);
+        }
+
         match self.native_no_super() {
-            NativeObject::Super(zuper) => return zuper.call_method(name, args, activation, reason),
+            NativeObject::Super(zuper) => {
+                return zuper.call_method(name, args, activation, reason);
+            }
             native => {
-                if native
-                    .as_display_object()
-                    .is_some_and(|dobj| dobj.avm1_removed())
+                if !allow_removed
+                    && native.as_display_object().is_some_and(|dobj| {
+                        dobj.avm1_removed() && !activation.is_unload_target(dobj)
+                    })
                 {
                     return Ok(Value::Undefined);
                 }

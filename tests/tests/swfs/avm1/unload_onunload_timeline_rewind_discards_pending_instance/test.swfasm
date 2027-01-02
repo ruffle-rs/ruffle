@@ -1,0 +1,25 @@
+Swf(
+    version: 8,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+        DefineSprite(
+            id: 1,
+            tags: [
+                ShowFrame,
+                End,
+            ],
+        ),
+        // Place the target once. It persists through frame 2 because there
+        // is no placement tag in that frame.
+        PlaceObject2(depth: 16385, character: 1, name: "target"),
+        DoAction(Rascal(file: "frame1.as")),
+        ShowFrame,
+        ShowFrame,
+        // Timeline removal marks the child pending and invokes its onUnload.
+        RemoveObject2(depth: 16385),
+        DoAction(Rascal(file: "frame3.as")),
+        ShowFrame,
+        End,
+    ],
+)

@@ -1,0 +1,6 @@
+onConstruct: created
+createEmptyMovieClip returned: true
+onConstruct: duplicated
+duplicateMovieClip returned: true
+onConstruct: attached
+attachMovie returned: true

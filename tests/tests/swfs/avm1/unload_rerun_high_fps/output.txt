@@ -1,0 +1,10 @@
+clip attached: true
+clip frame 1
+clip frame 2
+_root.onEnterFrame
+clip frame 3
+_root.onEnterFrame
+_root.onEnterFrame
+_root.onEnterFrame
+_root.onEnterFrame
+UNLOAD_RERUN_COMPLETE

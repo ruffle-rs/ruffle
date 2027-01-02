@@ -1,0 +1,13 @@
+Swf(
+    version: 17,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        ShowFrame,
+        ShowFrame,
+        ShowFrame,
+        End,
+    ],
+)

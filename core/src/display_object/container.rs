@@ -176,6 +176,21 @@ pub trait TDisplayObjectContainer<'gc>:
         self.raw_container().get_name(name, case_sensitive)
     }
 
+    /// Get a child by name, excluding children undergoing AVM1 removal.
+    ///
+    /// This is used when resolving deferred AVM1 unloadMovie targets, where
+    /// a replacement at the original path must take precedence over a child
+    /// that is pending removal.
+    #[no_dynamic]
+    fn child_by_name_excluding_avm1_removals(
+        self,
+        name: &WStr,
+        case_sensitive: bool,
+    ) -> Option<DisplayObject<'gc>> {
+        self.raw_container()
+            .get_name_excluding_avm1_removals(name, case_sensitive)
+    }
+
     /// Returns the number of children on the render list.
     #[no_dynamic]
     fn num_children(self) -> usize {
@@ -210,9 +225,15 @@ pub trait TDisplayObjectContainer<'gc>:
         child: DisplayObject<'gc>,
         depth: Depth,
     ) -> Option<DisplayObject<'gc>> {
-        let removed_child = self
-            .raw_container_mut(context.gc())
-            .replace_at_depth(child, depth);
+        let mut raw_container = self.raw_container_mut(context.gc());
+        let removed_child = raw_container.replace_at_depth(child, depth);
+
+        if !raw_container.is_action_script_3() {
+            child.set_avm1_removed(false);
+            child.set_avm1_pending_removal(false);
+        }
+        raw_container.update_pending_removals();
+        drop(raw_container);
 
         child.set_parent(context, Some(self.into()));
         child.set_place_frame(0);
@@ -226,7 +247,7 @@ pub trait TDisplayObjectContainer<'gc>:
             // and doing so for AVM1 can e.g. break the logic of the audio
             // manager's `stop_sounds_on_parent_and_children` method.
             // (See https://github.com/ruffle-rs/ruffle/issues/21500)
-            removed_child.avm1_unload(context);
+            removed_child.avm1_unload(context, true);
         }
 
         let this: DisplayObject<'_> = self.into();
@@ -295,10 +316,13 @@ pub trait TDisplayObjectContainer<'gc>:
         child.set_parent(context, Some(this));
         if !self.raw_container().is_action_script_3() {
             child.set_avm1_removed(false);
+            child.set_avm1_pending_removal(false);
         }
 
-        self.raw_container_mut(context.gc())
-            .insert_at_id(child, index);
+        let mut raw_container = self.raw_container_mut(context.gc());
+        raw_container.insert_at_id(child, index);
+        raw_container.update_pending_removals();
+        drop(raw_container);
 
         if parent_changed {
             dispatch_added_event(this, child, child_was_on_stage, context);
@@ -387,7 +411,7 @@ pub trait TDisplayObjectContainer<'gc>:
 
         if removed_from_render_list {
             if !this.raw_container().is_action_script_3() {
-                child.avm1_unload(context);
+                child.avm1_unload(context, true);
             } else if child.object2().is_some() {
                 //TODO: This is an awful, *awful* hack to deal with the fact
                 //that unloaded AVM1 clips see their parents, while AVM2 clips
@@ -833,50 +857,52 @@ impl<'gc> ChildContainer<'gc> {
         self.depth_list.contains_key(&depth)
     }
 
-    /// Get a child by it's instance/timeline name.
+    /// Get a child by its instance/timeline name.
     ///
     /// The `case_sensitive` parameter determines if we should consider
     /// children with different capitalizations as being distinct names.
     ///
-    /// If multiple children with the same name exist, the one that occurs
-    /// first in the render list wins.
+    /// If multiple children with the same name exist, the one with the lowest
+    /// depth wins. Children not on the depth list will not be accessible via
+    /// this mechanism.
     fn get_name(&self, name: &WStr, case_sensitive: bool) -> Option<DisplayObject<'gc>> {
+        self.get_name_matching(name, case_sensitive, |_| true)
+    }
+
+    /// Get a child by name, excluding children undergoing AVM1 removal.
+    fn get_name_excluding_avm1_removals(
+        &self,
+        name: &WStr,
+        case_sensitive: bool,
+    ) -> Option<DisplayObject<'gc>> {
+        self.get_name_matching(name, case_sensitive, |child| {
+            !child.avm1_removed() && !child.avm1_pending_removal()
+        })
+    }
+
+    fn get_name_matching(
+        &self,
+        name: &WStr,
+        case_sensitive: bool,
+        keep: impl Fn(DisplayObject<'gc>) -> bool,
+    ) -> Option<DisplayObject<'gc>> {
+        let matches = |child: &DisplayObject<'gc>| {
+            keep(*child)
+                && child.name().is_some_and(|n| {
+                    if case_sensitive {
+                        n == name
+                    } else {
+                        n.eq_ignore_case(name)
+                    }
+                })
+        };
+
         if self.has_pending_removals {
-            // Find matching children by searching the depth list
-            let mut matching_render_children = if case_sensitive {
-                self.depth_list
-                    .iter()
-                    .filter(|(_, child)| child.name().is_some_and(|n| n == name))
-                    .collect::<Vec<_>>()
-            } else {
-                self.depth_list
-                    .iter()
-                    .filter(|(_, child)| child.name().is_some_and(|n| n.eq_ignore_case(name)))
-                    .collect::<Vec<_>>()
-            };
-
-            // Sort so we can get the lowest depth child
-            matching_render_children.sort_by_key(|&(depth, _child)| *depth);
-
-            // First child will have the lowest depth
-            matching_render_children
-                .first()
-                .map(|&(_depth, child)| child)
-                .copied()
+            self.depth_list.values().copied().find(matches)
         } else {
             // TODO: Make a HashMap from name -> child?
             // But need to handle conflicting names (lowest in depth order takes priority).
-            if case_sensitive {
-                self.render_list
-                    .iter()
-                    .copied()
-                    .find(|child| child.name().is_some_and(|n| n == name))
-            } else {
-                self.render_list
-                    .iter()
-                    .copied()
-                    .find(|child| child.name().is_some_and(|n| n.eq_ignore_case(name)))
-            }
+            self.render_list.iter().copied().find(matches)
         }
     }
 
@@ -1106,7 +1132,7 @@ impl<'gc> ChildContainer<'gc> {
 
         if let Some(mc) = child.as_movie_clip() {
             // Clip events should still fire
-            mc.event_dispatch(context, crate::events::ClipEvent::Unload);
+            mc.event_dispatch_for_delayed_removal(context, crate::events::ClipEvent::Unload);
         }
     }
 

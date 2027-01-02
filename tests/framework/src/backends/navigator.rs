@@ -21,6 +21,8 @@ use vfs::VfsPath;
 struct TestResponse {
     url: String,
     body: Vec<u8>,
+    /// Delay before the response body is available, simulating a slow network body.
+    body_delay: Option<Duration>,
     /// The size of the chunks `next_chunk` returns, or `None` to return the
     /// whole body at once.
     chunk_size: Option<NonZeroUsize>,
@@ -48,7 +50,21 @@ impl SuccessResponse for TestResponse {
     }
 
     fn body(self: Box<Self>) -> OwnedFuture<Vec<u8>, Error> {
-        Box::pin(async move { Ok(self.body) })
+        Box::pin(async move {
+            if let Some(delay) = self.body_delay {
+                let (sender, receiver) = async_channel::bounded(1);
+                std::thread::spawn(move || {
+                    std::thread::sleep(delay);
+                    let _ = sender.try_send(());
+                });
+                receiver
+                    .recv()
+                    .await
+                    .map_err(|error| Error::FetchError(error.to_string()))?;
+            }
+
+            Ok(self.body)
+        })
     }
 
     fn text_encoding(&self) -> Option<&'static Encoding> {
@@ -113,6 +129,7 @@ impl SuccessResponse for TestResponse {
 /// * "?debug-chunk-size=<bytes>" -> Makes the response arrive in chunks of that size
 /// * "?debug-no-content-length" -> Leaves the length of the response unknown until it's read
 /// * "?debug-chunk-error-after=<bytes>" -> Makes reading the response fail after that many bytes
+/// * "?debug-body-delay-ms=<milliseconds>" -> Delays availability of the response body
 ///
 /// These are formatted as query params, rather than domains/whole URLs, so that real/real-invalid
 /// URLs can be used in Flash Player when writing tests
@@ -202,6 +219,7 @@ impl NavigatorBackend for TestNavigatorBackend {
                 let response: Box<dyn SuccessResponse> = Box::new(TestResponse {
                     url: request.url().to_string(),
                     body,
+                    body_delay: None,
                     chunk_size: None,
                     position: None,
                     has_length: true,
@@ -265,6 +283,15 @@ impl NavigatorBackend for TestNavigatorBackend {
             .find(|(key, _)| key == "debug-chunk-error-after")
             .and_then(|(_, bytes)| bytes.parse().ok());
 
+        // Delay the response body, not the response headers. This lets tests
+        // exercise callbacks that run after a request starts but before its
+        // content has arrived.
+        let body_delay = url
+            .query_pairs()
+            .find(|(key, _)| key == "debug-body-delay-ms")
+            .and_then(|(_, millis)| millis.parse::<u64>().ok())
+            .map(Duration::from_millis);
+
         Box::pin(async move {
             let path = if url.scheme() == "file" {
                 // Flash supports query parameters with local urls.
@@ -319,6 +346,7 @@ impl NavigatorBackend for TestNavigatorBackend {
             let response: Box<dyn SuccessResponse> = Box::new(TestResponse {
                 url: url.to_string(),
                 body,
+                body_delay,
                 chunk_size,
                 position: None,
                 has_length,

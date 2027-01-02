@@ -1,0 +1,4 @@
+new listener handler
+old listener calls: 0
+new listener calls: 1
+LISTENER_REPLACEMENT_COMPLETE
