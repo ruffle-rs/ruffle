@@ -1,0 +1,16 @@
+num_ticks = 40
+log_warnings = false
+known_failure.panic = "Called replace_movie on a clip with LoaderInfo set"
+
+[[compilers]]
+type = "Asc"
+target = "test.swf"
+class = "Test"
+scripts = ["Test.as"]
+swf_version = 9
+
+[[compilers]]
+type = "Rascal"
+target = "child.swf"
+scripts = ["child.as"]
+swf_version = 8

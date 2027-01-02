@@ -1,0 +1,11 @@
+target at depth before unload: true
+unloadMovie returned
+removeMovieClip returned
+target onUnload
+target onUnload
+target at depth after first frame: false
+onUnload calls after first frame: 2
+target at depth after removal: false
+target property still resolves: false
+total onUnload calls: 2
+UNLOAD_REMOVE_SAME_FRAME_COMPLETE

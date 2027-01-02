@@ -1,0 +1,18 @@
+known_failure = true
+num_ticks = 20
+
+# Flash Player warns about the _level1 reference before that level is loaded.
+# The warning is unrelated to the unload-event behavior under test.
+log_warnings = false
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+frame_rate = 12.0
+
+[[compilers]]
+type = "Swfasm"
+source = "target.swfasm"
+target = "target.swf"

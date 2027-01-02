@@ -1,0 +1,12 @@
+UNLOAD_EVENT_GUARD_SAME_INSTANCE_START
+original target depth=-16383
+original target display properties=137,91,39.84375
+first unloadMovie
+frame 2 reached
+display properties immediately after unload=137,91,39.84375
+unload completed; rewind parent timeline
+target totalframes after rewind=0
+retained MovieClip reference equality=true
+display properties after rewind=0,0,100
+UNLOAD_EVENT_GUARD_SAME_INSTANCE_FAILED
+UNLOAD_EVENT_GUARD_SAME_INSTANCE_START

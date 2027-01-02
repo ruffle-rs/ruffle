@@ -1,0 +1,9 @@
+known_failure = true
+num_ticks = 20
+
+[[compilers]]
+type = "Rascal"
+target = "test.swf"
+scripts = ["test.as"]
+swf_version = 8
+frame_rate = 12.0

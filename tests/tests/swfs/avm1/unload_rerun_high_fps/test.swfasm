@@ -1,0 +1,23 @@
+Swf(
+    version: 8,
+    frame_rate: 127.0,
+    tags: [
+        FileAttributes(),
+        DefineSprite(
+            id: 1,
+            tags: [
+                DoAction(Rascal(file: "clip_frame1.as")),
+                ShowFrame,
+                DoAction(Rascal(file: "clip_frame2.as")),
+                ShowFrame,
+                DoAction(Rascal(file: "clip_frame3.as")),
+                ShowFrame,
+                End,
+            ],
+        ),
+        ExportAssets([(character: 1, name: "clip")]),
+        DoAction(Rascal(file: "test.as")),
+        ShowFrame,
+        End,
+    ],
+)

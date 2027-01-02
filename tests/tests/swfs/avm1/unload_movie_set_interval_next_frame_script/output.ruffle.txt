@@ -1,0 +1,4 @@
+interval target frame 1 action
+setInterval callback: unloadMovie
+setInterval callback: unloadMovie returned
+SET_INTERVAL_NEXT_FRAME_COMPLETE

@@ -1,0 +1,8 @@
+onConstruct: target
+onConstruct state: undefined,false,false,0,0
+before unload state: custom,true,true,123,45
+before unload method: modified
+immediate after unload state: custom,true,true,123,45
+immediate after unload method: modified
+after unload state: custom,true,true,123,45
+after unload method: modified
