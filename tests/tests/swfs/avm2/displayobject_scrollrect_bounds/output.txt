@@ -1,0 +1,24 @@
+tfNeg: 0 x 0
+  getBounds(parent): (x=0, y=0, w=0, h=0)
+  getRect(parent): (x=0, y=0, w=0, h=0)
+  getBounds(self): (x=0, y=0, w=0, h=0)
+sprNeg: 0 x 0
+  getBounds(parent): (x=0, y=0, w=0, h=0)
+  getRect(parent): (x=0, y=0, w=0, h=0)
+  getBounds(self): (x=0, y=0, w=0, h=0)
+tfRot: 53.3 x 42.3
+  getBounds(parent): (x=-11.5, y=-6.5, w=53.3, h=42.3)
+  getRect(parent): (x=-11.5, y=-6.5, w=53.3, h=42.3)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+sprRot: 53.3 x 42.3
+  getBounds(parent): (x=-11.5, y=-6.5, w=53.3, h=42.3)
+  getRect(parent): (x=-11.5, y=-6.5, w=53.3, h=42.3)
+  getBounds(self): (x=0, y=0, w=50, h=20)
+tfMixed: 0 x 0
+  getBounds(parent): (x=-1.5, y=-6.5, w=0, h=0)
+  getRect(parent): (x=-1.5, y=-6.5, w=0, h=0)
+  getBounds(self): (x=0, y=0, w=0, h=0)
+sprMixed: 0 x 0
+  getBounds(parent): (x=-1.5, y=-6.5, w=0, h=0)
+  getRect(parent): (x=-1.5, y=-6.5, w=0, h=0)
+  getBounds(self): (x=0, y=0, w=0, h=0)
