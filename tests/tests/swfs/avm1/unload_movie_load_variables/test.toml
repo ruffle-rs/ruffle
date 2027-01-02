@@ -1,7 +1,7 @@
 log_warnings = false
 
-known_failure = true
 num_ticks = 90
+known_failure = true
 
 [[compilers]]
 type = "Rascal"

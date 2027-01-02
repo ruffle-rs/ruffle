@@ -1,5 +1,6 @@
 MovieClipLoader unload from progress callback
 loadClip returned
+target onUnload
 onLoadStart
 onLoadProgress
 unloadMovie returned from onLoadProgress
@@ -10,7 +11,7 @@ summary progress received=true
 summary complete received=true
 summary init received=true
 summary error received=false
-summary unload received=false
+summary unload received=true
 summary target marker=undefined
 summary target frames=0/0
 MCL_PROGRESS_ONCE_COMPLETE

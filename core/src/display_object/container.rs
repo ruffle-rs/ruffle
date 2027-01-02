@@ -176,6 +176,21 @@ pub trait TDisplayObjectContainer<'gc>:
         self.raw_container().get_name(name, case_sensitive)
     }
 
+    /// Get a child by name, excluding children undergoing AVM1 removal.
+    ///
+    /// This is used when resolving deferred AVM1 unloadMovie targets, where
+    /// a replacement at the original path must take precedence over a child
+    /// that is pending removal.
+    #[no_dynamic]
+    fn child_by_name_excluding_avm1_removals(
+        self,
+        name: &WStr,
+        case_sensitive: bool,
+    ) -> Option<DisplayObject<'gc>> {
+        self.raw_container()
+            .get_name_excluding_avm1_removals(name, case_sensitive)
+    }
+
     /// Returns the number of children on the render list.
     #[no_dynamic]
     fn num_children(self) -> usize {
@@ -833,50 +848,52 @@ impl<'gc> ChildContainer<'gc> {
         self.depth_list.contains_key(&depth)
     }
 
-    /// Get a child by it's instance/timeline name.
+    /// Get a child by its instance/timeline name.
     ///
     /// The `case_sensitive` parameter determines if we should consider
     /// children with different capitalizations as being distinct names.
     ///
-    /// If multiple children with the same name exist, the one that occurs
-    /// first in the render list wins.
+    /// If multiple children with the same name exist, the one with the lowest
+    /// depth wins. Children not on the depth list will not be accessible via
+    /// this mechanism.
     fn get_name(&self, name: &WStr, case_sensitive: bool) -> Option<DisplayObject<'gc>> {
+        self.get_name_matching(name, case_sensitive, |_| true)
+    }
+
+    /// Get a child by name, excluding children undergoing AVM1 removal.
+    fn get_name_excluding_avm1_removals(
+        &self,
+        name: &WStr,
+        case_sensitive: bool,
+    ) -> Option<DisplayObject<'gc>> {
+        self.get_name_matching(name, case_sensitive, |child| {
+            !child.avm1_removed() && !child.avm1_pending_removal()
+        })
+    }
+
+    fn get_name_matching(
+        &self,
+        name: &WStr,
+        case_sensitive: bool,
+        keep: impl Fn(DisplayObject<'gc>) -> bool,
+    ) -> Option<DisplayObject<'gc>> {
+        let matches = |child: &DisplayObject<'gc>| {
+            keep(*child)
+                && child.name().is_some_and(|n| {
+                    if case_sensitive {
+                        n == name
+                    } else {
+                        n.eq_ignore_case(name)
+                    }
+                })
+        };
+
         if self.has_pending_removals {
-            // Find matching children by searching the depth list
-            let mut matching_render_children = if case_sensitive {
-                self.depth_list
-                    .iter()
-                    .filter(|(_, child)| child.name().is_some_and(|n| n == name))
-                    .collect::<Vec<_>>()
-            } else {
-                self.depth_list
-                    .iter()
-                    .filter(|(_, child)| child.name().is_some_and(|n| n.eq_ignore_case(name)))
-                    .collect::<Vec<_>>()
-            };
-
-            // Sort so we can get the lowest depth child
-            matching_render_children.sort_by_key(|&(depth, _child)| *depth);
-
-            // First child will have the lowest depth
-            matching_render_children
-                .first()
-                .map(|&(_depth, child)| child)
-                .copied()
+            self.depth_list.values().copied().find(matches)
         } else {
             // TODO: Make a HashMap from name -> child?
             // But need to handle conflicting names (lowest in depth order takes priority).
-            if case_sensitive {
-                self.render_list
-                    .iter()
-                    .copied()
-                    .find(|child| child.name().is_some_and(|n| n == name))
-            } else {
-                self.render_list
-                    .iter()
-                    .copied()
-                    .find(|child| child.name().is_some_and(|n| n.eq_ignore_case(name)))
-            }
+            self.render_list.iter().copied().find(matches)
         }
     }
 

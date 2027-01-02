@@ -1,4 +1,0 @@
-setInterval callback before unload: t
-setInterval callback after unloadMovie: t
-onEnterFrame 1: undefined
-onEnterFrame 2: undefined
