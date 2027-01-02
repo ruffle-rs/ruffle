@@ -1,7 +1,0 @@
-rename target test started
-onUnload A
-renamed original exists=true
-renamed original mark=undefined
-replacement exists=true
-replacement mark=C
-UNLOAD_MOVIE_RENAME_TARGET_PATH_COMPLETE

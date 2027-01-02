@@ -45,13 +45,9 @@ PASSED: ! mcl.loadClip() [./MovieClipLoader.as:333]
 PASSED: ! mcl.loadClip( MEDIA(vars.txt) ) [./MovieClipLoader.as:334]
 PASSED: ! mcl.loadClip( MEDIA(vars.txt), 'unexistent' ) [./MovieClipLoader.as:336]
 PASSED: mcl.loadClip( MEDIA(unexistent), 'loadtarget' ) [./MovieClipLoader.as:343]
-PASSED: arguments.length == 1 [./MovieClipLoader.as:234]
-PASSED: target+"" != "" [./MovieClipLoader.as:238]
-PASSED: target == expected.target [./MovieClipLoader.as:239]
-onLoadStart(_level0.loadtarget, file:///unexistent) called
-FAILED: expected: 3 obtained: 2 [./MovieClipLoader.as:225]
+PASSED: arguments.length == 3 [./MovieClipLoader.as:225]
 PASSED: target == expected.target [./MovieClipLoader.as:226]
-onLoadError called (LoadNeverCompleted)
+onLoadError called (URLNotFound)
 PASSED: mcl.loadClip( MEDIA(vars.txt), 'loadtarget' ) [./MovieClipLoader.as:351]
 PASSED: arguments.length == 1 [./MovieClipLoader.as:234]
 PASSED: target+"" != "" [./MovieClipLoader.as:238]
@@ -134,7 +130,6 @@ PASSED: _root == _level0 [./MovieClipLoader.as:319]
 PASSED: target._width == 170 [./MovieClipLoader.as:324]
 PASSED: target._height == 170 [./MovieClipLoader.as:325]
 Number of onLoadProgress runs: 2 - tests: 30
-FAILED: Tests run 118 (expected 115) [ [./MovieClipLoader.as:211]]
-#passed: 113
-#failed: 6
-#total tests run: 119
+#passed: 111
+#failed: 4
+#total tests run: 115

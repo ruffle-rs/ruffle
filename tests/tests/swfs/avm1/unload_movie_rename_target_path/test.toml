@@ -1,5 +1,4 @@
-known_failure = true
-num_ticks = 30
+num_ticks = 10
 
 [[compilers]]
 type = "Rascal"

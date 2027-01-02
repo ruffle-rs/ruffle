@@ -195,24 +195,8 @@ impl<'gc> MovieClipReference<'gc> {
         self,
         activation: &mut Activation<'_, 'gc>,
     ) -> Option<DisplayObject<'gc>> {
-        // Reuse the cache if it still refers to a valid target that is not
-        // undergoing removal. This preserves normal cached-reference behavior,
-        // including references to renamed clips.
-        if let Some(cache) = self
-            .0
-            .cached_object
-            .get()
-            .and_then(|c| c.upgrade(activation.gc()))
-            && let Some(display_object) = cache.as_display_object_no_super()
-            && ((!display_object.avm1_removed() && !display_object.avm1_pending_removal())
-                || activation.is_unload_target(display_object))
-            && cache.is_valid_movie_clip_reference_target()
-        {
-            return Self::process_swf5_references(activation, display_object);
-        }
-
-        // The cached target is no longer appropriate. Resolve the original
-        // path again, excluding children undergoing AVM1 removal.
+        // Resolve the saved path at execution time. A renamed original target
+        // must not shadow a replacement now occupying its former path.
         self.0.cached_object.take();
 
         let mut start = Some(activation.get_or_create_level(self.0.path.level));

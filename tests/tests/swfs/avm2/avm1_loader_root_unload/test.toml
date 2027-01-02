@@ -1,6 +1,5 @@
 num_ticks = 40
 log_warnings = false
-known_failure.panic = "Called replace_movie on a clip with LoaderInfo set"
 
 [[compilers]]
 type = "Asc"

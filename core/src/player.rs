@@ -2192,7 +2192,9 @@ impl Player {
     }
 
     fn run_actions_at_frame_end(context: &mut UpdateContext<'_>) {
+        context.action_queue.set_frame_end_actions_running(true);
         Self::run_actions_inner(context, true);
+        context.action_queue.set_frame_end_actions_running(false);
     }
 
     pub fn run_actions_inner(context: &mut UpdateContext<'_>, include_unload: bool) {
@@ -2210,6 +2212,7 @@ impl Player {
                 // DoAction/clip event code.
                 ActionType::Normal { bytecode, name }
                 | ActionType::Initialize { bytecode, name } => {
+                    context.action_queue.begin_frame_action();
                     Avm1::run_stack_frame_for_action(
                         action.clip,
                         name,
@@ -2217,6 +2220,7 @@ impl Player {
                         action.is_unload,
                         context,
                     );
+                    context.action_queue.end_frame_action();
                 }
                 // Change the prototype of a MovieClip and run constructor events.
                 ActionType::Construct {
@@ -2326,6 +2330,7 @@ impl Player {
                             generation,
                             target,
                             resolver_base_clip,
+                            false,
                         );
                     }
                 }

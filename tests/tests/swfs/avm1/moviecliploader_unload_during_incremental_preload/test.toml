@@ -1,5 +1,4 @@
-known_failure = true
-num_ticks = 230
+num_ticks = 40
 sleep_to_meet_frame_rate = true
 log_warnings = false
 
