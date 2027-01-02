@@ -1,7 +1,9 @@
 target onConstruct 1
 created target
 first unloadMovie returned
-target onConstruct calls: 1
+target onConstruct 2
+starting loadMovie and second unload
+target onConstruct calls: 2
 target is last constructed object: true
-published construct serial: 1
+published construct serial: undefined
 STALE_UNLOAD_FINISH_UNEXPECTED

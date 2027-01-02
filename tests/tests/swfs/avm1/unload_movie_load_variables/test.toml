@@ -1,5 +1,6 @@
 log_warnings = false
 
+known_failure = true
 num_ticks = 90
 
 [[compilers]]

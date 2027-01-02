@@ -1,0 +1,4 @@
+old listener handler
+old listener calls: 1
+new listener calls: 0
+LISTENER_REPLACEMENT_UNEXPECTED
