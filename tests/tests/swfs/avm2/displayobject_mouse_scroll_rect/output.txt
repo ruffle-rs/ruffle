@@ -1,0 +1,4 @@
+scale 40, scroll 1: mouseX 194, mouseY 55
+scale 40, scroll 3: mouseX 198, mouseY 59
+scale 100, scroll 3: mouseX -2, mouseY -180
+scale 100, scroll -3: mouseX -12, mouseY -190

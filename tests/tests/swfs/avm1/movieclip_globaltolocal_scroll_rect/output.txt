@@ -1,0 +1,26 @@
+s1 40, s2 1, scroll 1, mirror 1, off 5: localToGlobal 251 367, globalToLocal -150.5 -316.75, getBounds 251 367 351 467
+s1 40, s2 1, scroll 3, mirror 1, off 5: localToGlobal 247 363, globalToLocal -146.5 -312.75, getBounds 247 363 347 463
+s1 40, s2 1, scroll -3, mirror 1, off 5: localToGlobal 255 371, globalToLocal -154.5 -320.75, getBounds 255 371 355 471
+s1 40, s2 1, scroll 0.9, mirror 1, off 5: localToGlobal 251 367, globalToLocal -150.5 -316.75, getBounds 251 367 351 467
+s1 40, s2 1, scroll 1.1, mirror 1, off 5: localToGlobal 251 367, globalToLocal -150.5 -316.75, getBounds 251 367 351 467
+s1 100, s2 1, scroll 3, mirror 1, off 3.35: localToGlobal 448.35 737, globalToLocal -347.85 -686.75, getBounds 448.35 737 548.35 837
+s1 10000, s2 1, scroll 7, mirror 1, off 5: localToGlobal 61505 90007, globalToLocal -61404.5 -89956.75, getBounds 61505 90007 61605 90107
+s1 0.5, s2 1, scroll 3, mirror 1, off 5: localToGlobal 5.1 8.5, globalToLocal 95.4 41.75, getBounds 5.1 8.5 105.1 108.5
+s1 0.3, s2 1, scroll 1, mirror 1, off 5: localToGlobal 5.85 8.7, globalToLocal 94.65 41.55, getBounds 5.85 8.7 105.85 108.7
+s1 0.1, s2 1, scroll 7, mirror 1, off 3.35: localToGlobal -3.2 0.75, globalToLocal 103.7 49.5, getBounds -3.2 0.75 96.8 100.75
+s1 1.3, s2 1, scroll 3, mirror 1, off 5: localToGlobal 10 15.7, globalToLocal 90.5 34.55, getBounds 10 15.7 110 115.7
+s1 3, s2 1, scroll 1, mirror 1, off 5: localToGlobal 22.4 32.95, globalToLocal 78.1 17.3, getBounds 22.4 32.95 122.4 132.95
+s1 7, s2 1, scroll -3, mirror 1, off 3.35: localToGlobal 38 61.6, globalToLocal 62.5 -11.35, getBounds 38 61.6 138 161.6
+s1 40, s2 4, scroll 1, mirror 1, off 5: localToGlobal 851 847, globalToLocal -750.5 -796.75, getBounds 851 847 951 947
+s1 2, s2 0.2, scroll 3, mirror 1, off 5: localToGlobal 6.3 15.6, globalToLocal 94.2 34.65, getBounds 6.3 15.6 106.3 115.6
+s1 0.3, s2 4, scroll 7, mirror 1, off 3.35: localToGlobal 0.7 5.8, globalToLocal 99.8 44.45, getBounds 0.7 5.8 100.7 105.8
+s1 40, s2 1, scroll 1, mirror -1, off 5: localToGlobal 251 367, globalToLocal 150.5 -316.75, getBounds 151 367 251 467
+s1 1.3, s2 4, scroll -3, mirror -1, off 3.35: localToGlobal 19.15 35.3, globalToLocal -81.35 14.95, getBounds -80.85 35.3 19.15 135.3
+s1 0.1, s2 0.2, scroll 3, mirror -1, off 5: localToGlobal 8.2 4.6, globalToLocal -92.3 45.65, getBounds -91.8 4.6 8.2 104.6
+s1 40, parent scroll 1, scroll 3, mirror 1: localToGlobal 49.35 141, globalToLocal 51.15 -90.75, getBounds 49.35 141 149.35 241
+s1 40, parent scroll -3, scroll -7, mirror 1: localToGlobal 63.35 155, globalToLocal 37.15 -104.75, getBounds 63.35 155 163.35 255
+s1 100, parent scroll 7, scroll 1, mirror 1: localToGlobal 113.35 337, globalToLocal -12.85 -286.75, getBounds 113.35 337 213.35 437
+s1 1.3, parent scroll -3, scroll 3, mirror 1: localToGlobal 8.25 15.4, globalToLocal 92.25 34.85, getBounds 8.25 15.4 108.25 115.4
+s1 40, parent scroll 3, scroll 1, mirror -1: localToGlobal 49.35 141, globalToLocal -51.15 -90.75, getBounds -50.65 141 49.35 241
+s1 40, parent scroll -3, scroll 3, mirror -1: localToGlobal 45.35 145, globalToLocal -55.15 -94.75, getBounds -54.65 145 45.35 245
+s1 7, parent scroll -3, scroll 1, mirror -1: localToGlobal 6.15 36.4, globalToLocal -94.35 13.85, getBounds -93.85 36.4 6.15 136.4

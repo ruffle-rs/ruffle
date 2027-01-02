@@ -1,0 +1,6 @@
+[
+  {"type": "Wait"},
+  {"type": "Wait"},
+  {"type": "MouseMove", "pos": [333, 222]},
+  {"type": "Wait"}
+]
