@@ -1,0 +1,27 @@
+Swf(
+    version: 8,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+        DoAction(Rascal(r#"
+            var x = _root.createEmptyMovieClip("a", 1);
+            x.tag = "t";
+        "#)),
+        ShowFrame,
+        ShowFrame,
+        DoAction(Rascal(r#"
+            x.unloadMovie();
+            _root.onEnterFrame = function() {
+                trace(x.tag);
+                delete _root.onEnterFrame;
+            };
+        "#)),
+        ShowFrame,
+        DoAction(Rascal(r#"
+            stop();
+            trace("LATER_FRAME_UNLOAD_COMPLETE");
+        "#)),
+        ShowFrame,
+        End,
+    ],
+)

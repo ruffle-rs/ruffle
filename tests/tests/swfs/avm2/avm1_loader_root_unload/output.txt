@@ -1,0 +1,7 @@
+AVM1 Loader root unload test started
+AVM1 Loader child root first frame
+AVM1 Loader child root before unload: frames=1
+AVM1 Loader child root unloadMovie returned
+loader child count at end: 1
+loader content available: true
+AVM2_LOADER_AVM1_SELF_UNLOAD_COMPLETE

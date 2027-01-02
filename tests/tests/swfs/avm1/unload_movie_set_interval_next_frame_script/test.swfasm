@@ -1,0 +1,46 @@
+Swf(
+    version: 8,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+        DefineSprite(
+            id: 1,
+            tags: [
+                DoAction(Rascal(r#"
+                    trace("interval target frame 1 action");
+                    var target = this;
+                    var timerId = setInterval(function() {
+                        clearInterval(timerId);
+                        trace("setInterval callback: unloadMovie");
+                        target.unloadMovie();
+                        trace("setInterval callback: unloadMovie returned");
+                    }, 20);
+                "#)),
+                ShowFrame,
+                DoAction(Rascal(r#"
+                    trace("interval target frame 2 action ran");
+                "#)),
+                ShowFrame,
+                DoAction(Rascal(r#"
+                    trace("interval target frame 3 action ran");
+                    stop();
+                "#)),
+                ShowFrame,
+                End,
+            ],
+        ),
+        ExportAssets([(character: 1, name: "IntervalTarget")]),
+        DoAction(Rascal(r#"
+            _root.attachMovie("IntervalTarget", "target", 1);
+        "#)),
+        ShowFrame,
+        ShowFrame,
+        ShowFrame,
+        DoAction(Rascal(r#"
+            stop();
+            trace("SET_INTERVAL_NEXT_FRAME_COMPLETE");
+        "#)),
+        ShowFrame,
+        End,
+    ],
+)

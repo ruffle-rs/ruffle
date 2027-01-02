@@ -1,0 +1,7 @@
+known_failure = true
+num_ticks = 30 # Allow unload, rewind, and identity assertions to complete
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

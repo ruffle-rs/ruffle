@@ -1,0 +1,31 @@
+Swf(
+    version: 8,
+    frame_rate: 12.0,
+    tags: [
+        FileAttributes(),
+
+        DefineSprite(
+            id: 1,
+            tags: [
+                ShowFrame,
+                End,
+            ],
+        ),
+
+        PlaceObject2(
+            depth: 1,
+            character: 1,
+            name: "child",
+            clip_actions: [
+                (
+                    events: [Unload],
+                    actions: Rascal(file: "child_unload.as"),
+                ),
+            ],
+        ),
+
+        DoAction(Rascal(file: "target.as")),
+        ShowFrame,
+        End,
+    ],
+)
