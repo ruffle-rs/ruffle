@@ -4,7 +4,8 @@ onLoadStart
 onLoadProgress
 unloadMovie returned from onLoadProgress
 onLoadComplete status=0
-onLoadInit marker=undefined
+child first frame initialized
+onLoadInit marker=child-ready
 summary progress received=true
 summary complete received=true
 summary init received=true

@@ -1,3 +1,0 @@
-attachMovie final value: attach init
-duplicateMovieClip final value: duplicate init
-INIT_OBJECT_ORDER_UNEXPECTED

@@ -722,6 +722,7 @@ impl<'gc> MovieLoader<'gc> {
                 if let Some(mc) = clip.as_movie_clip() {
                     if !mc.movie().is_action_script_3() {
                         mc.avm1_unload(uc, true);
+                        mc.reset_avm1_unload_event();
 
                         // Clear deletable properties on the target before loading.
                         // Properties written during the subsequent onLoad events will persist.

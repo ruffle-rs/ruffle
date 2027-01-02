@@ -1,4 +1,0 @@
-onConstruct: created
-createEmptyMovieClip returned: true
-duplicateMovieClip returned: true
-attachMovie returned: true

@@ -206,6 +206,9 @@ pub struct MovieClipData<'gc> {
     /// The current AVM1 unloadMovie lifecycle state.
     avm1_unload_state: Cell<Avm1UnloadState>,
 
+    /// Whether an onUnload event has already been queued for the current script state.
+    avm1_unload_event_dispatched: Cell<bool>,
+
     drop_target: Lock<Option<DisplayObject<'gc>>>,
 
     /// A DisplayObject (doesn't need to be visible) to use for hit tests instead of this clip.
@@ -278,6 +281,7 @@ impl<'gc> MovieClipData<'gc> {
             object1: Lock::new(None),
             object2: Lock::new(None),
             avm1_unload_state: Cell::new(Avm1UnloadState::Active),
+            avm1_unload_event_dispatched: Cell::new(false),
             clip_event_handlers: OnceCell::new(),
             clip_event_flags: Cell::new(ClipEventFlag::empty()),
             flags: Cell::new(MovieClipFlags::empty()),
@@ -464,6 +468,11 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn call_on_construct_handler(self, context: &mut UpdateContext<'gc>) {
+        // Flash Player does not dispatch onConstruct for SWF5 or earlier movies.
+        if self.swf_version() < 6 {
+            return;
+        }
+
         let Some(object) = self.0.object1.get() else {
             return;
         };
@@ -1635,11 +1644,6 @@ impl<'gc> MovieClip<'gc> {
 
                     // Run first frame.
                     child.post_instantiation(context, None, Instantiator::Movie, false);
-                    if !movie.is_action_script_3()
-                        && let Some(clip) = child.as_movie_clip()
-                    {
-                        clip.call_on_construct_handler(context);
-                    }
                     child.enter_frame(context);
                     // In AVM1, children are added in `run_frame` so this is necessary.
                     // In AVM2 we add them in `construct_frame` so calling this causes
@@ -2090,6 +2094,9 @@ impl<'gc> MovieClip<'gc> {
                 self.run_frame_avm1(activation.context);
             }
 
+            // Flash invokes onConstruct before applying attachMovie's init object.
+            self.call_on_construct_handler(activation.context);
+
             if let Some(init_object) = init_object {
                 // AVM1 sets keys in reverse order (compared to enumeration order).
                 // This behavior is visible to setters, and some SWFs depend on it.
@@ -2484,13 +2491,18 @@ impl<'gc> MovieClip<'gc> {
             }
         });
 
-        // TODO: In Flash player, the MovieClip properties change to the unloaded state
-        // one frame after the unloadMovie command has been read, even if the MovieClip
-        // is not a root MovieClip (see the movieclip_library_state_values test).
-        // However, if avm1_unload and transform_to_unloaded_state are called with a one
-        // frame delay when the MovieClip is not a root MovieClip, regressions appear.
-        // Ruffle is probably replacing a MovieClip differently to Flash, therefore
-        // introducing these regressions when trying to emulate that delay.
+        // Flash runs unloadMovie after the other actions already queued for this
+        // frame. Besides preserving callback order, this means clips attached
+        // synchronously after unloadMovie are included in the unload.
+        context
+            .action_queue
+            .queue_action(self.into(), ActionType::PerformAvm1UnloadMovie, true);
+    }
+
+    pub(crate) fn perform_avm1_unload_movie(self, context: &mut UpdateContext<'gc>) {
+        if !self.0.avm1_unload_state.get().is_pending() {
+            return;
+        }
 
         if self.is_root() {
             let player = context.player_handle();
@@ -2516,6 +2528,12 @@ impl<'gc> MovieClip<'gc> {
             self.avm1_unload(context, true);
             self.transform_to_unloaded_state(context);
         }
+    }
+
+    /// Reset the per-script-state unload-event guard after a load has handled
+    /// the previous script object's queued unload callback.
+    pub(crate) fn reset_avm1_unload_event(self) {
+        self.0.avm1_unload_event_dispatched.set(false);
     }
 
     /// Cancel a pending unloadMovie operation when a replacement load takes over this clip.
@@ -2595,12 +2613,14 @@ impl<'gc> MovieClip<'gc> {
 
         // Keep the old object installed until its unload handlers have run.
         // References created by onConstruct can already access the fresh object.
-        if let Err(error) = object.call_method(
-            istr!("onConstruct"),
-            &[],
-            &mut activation,
-            Avm1ExecutionReason::Special,
-        ) {
+        if self.swf_version() >= 6
+            && let Err(error) = object.call_method(
+                istr!("onConstruct"),
+                &[],
+                &mut activation,
+                Avm1ExecutionReason::Special,
+            )
+        {
             Avm1::handle_error(&mut activation, error);
         }
 
@@ -2632,6 +2652,7 @@ impl<'gc> MovieClip<'gc> {
             old_object.invalidate_movie_clip_reference_target(context.gc());
         }
         self.0.avm1_unload_state.set(Avm1UnloadState::Unloaded);
+        self.0.avm1_unload_event_dispatched.set(false);
         unlock!(Gc::write(context.gc(), self.0), MovieClipData, object1).set(Some(object));
     }
 
@@ -3143,6 +3164,10 @@ impl<'gc> MovieClip<'gc> {
         if self.0.movie().version() >= 5
             && let Some(object) = self.0.object1.get()
         {
+            if event == ClipEvent::Unload && self.0.avm1_unload_event_dispatched.replace(true) {
+                return ClipEventResult::NotHandled;
+            }
+
             if let Some(flag) = event.flag() {
                 for event_handler in self
                     .clip_actions()
