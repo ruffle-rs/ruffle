@@ -1,0 +1,8 @@
+construct event sees undefined
+onConstruct
+registered constructor
+placed label: default
+placed def: d
+placed count: 10
+construct event ran: true
+MOVIECLIP_CONSTRUCT_EVENT_ORDER_COMPLETE
