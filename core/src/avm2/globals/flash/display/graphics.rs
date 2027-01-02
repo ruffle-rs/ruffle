@@ -21,12 +21,18 @@ use crate::drawing::Drawing;
 use crate::string::{AvmString, WStr};
 use either::Either;
 use ruffle_macros::Avm2Enum;
+use ruffle_render::matrix::Matrix as RenderMatrix;
 use ruffle_render::shape_utils::{DrawCommand, FillRule, GradientType};
 use std::f64::consts::FRAC_1_SQRT_2;
 use swf::{
     Color, FillStyle, Fixed8, Gradient, GradientInterpolation, GradientRecord, GradientSpread,
     LineCapStyle, LineJoinStyle, LineStyle, Matrix, Point, Twips,
 };
+
+/// Users can explicitly pass in `null` to mean identity matrix.
+fn bitmap_fill_matrix_in_twips(matrix: Option<Object<'_>>) -> RenderMatrix {
+    matrix.map(object_to_matrix).unwrap_or_default() * RenderMatrix::PIXELS_TO_TWIPS
+}
 
 /// Convert an RGB `color` and `alpha` argument pair into a `swf::Color`.
 /// `alpha` is normalized from 0.0 - 1.0.
@@ -86,12 +92,7 @@ pub fn begin_bitmap_fill<'gc>(
             .get_object(activation, 0, "bitmap")?
             .as_bitmap_data()
             .expect("Bitmap argument is ensured to be a BitmapData from actionscript");
-        let matrix = if let Some(matrix) = args.try_get_object(1) {
-            Matrix::from(object_to_matrix(matrix))
-        } else {
-            // Users can explicitly pass in `null` to mean identity matrix
-            Matrix::IDENTITY
-        };
+        let matrix = bitmap_fill_matrix_in_twips(args.try_get_object(1));
         let is_repeating = args.get_bool(2);
         let is_smoothed = args.get_bool(3);
 
@@ -102,16 +103,12 @@ pub fn begin_bitmap_fill<'gc>(
             width: bitmap.width(),
             height: bitmap.height(),
         };
-        let scale_matrix = Matrix::scale(
-            (Twips::TWIPS_PER_PIXEL as i16).into(),
-            (Twips::TWIPS_PER_PIXEL as i16).into(),
-        );
 
         if let Some(mut draw) = this.as_drawing() {
-            let id = draw.add_bitmap(bitmap);
+            let id = draw.add_bitmap(bitmap, matrix);
             draw.set_fill_style(Some(FillStyle::Bitmap {
                 id,
-                matrix: matrix * scale_matrix,
+                matrix: matrix.into(),
                 is_smoothed,
                 is_repeating,
             }));
@@ -1329,12 +1326,7 @@ pub fn line_bitmap_style<'gc>(
             .get_object(activation, 0, "bitmap")?
             .as_bitmap_data()
             .expect("Bitmap argument is ensured to be a BitmapData from actionscript");
-        let matrix = if let Some(matrix) = args.try_get_object(1) {
-            Matrix::from(object_to_matrix(matrix))
-        } else {
-            // Users can explicitly pass in `null` to mean identity matrix
-            Matrix::IDENTITY
-        };
+        let matrix = bitmap_fill_matrix_in_twips(args.try_get_object(1));
         let is_repeating = args.get_bool(2);
         let is_smoothed = args.get_bool(3);
 
@@ -1345,16 +1337,12 @@ pub fn line_bitmap_style<'gc>(
             width: bitmap.width(),
             height: bitmap.height(),
         };
-        let scale_matrix = Matrix::scale(
-            (Twips::TWIPS_PER_PIXEL as i16).into(),
-            (Twips::TWIPS_PER_PIXEL as i16).into(),
-        );
 
         if let Some(mut draw) = this.as_drawing() {
-            let id = draw.add_bitmap(bitmap);
+            let id = draw.add_bitmap(bitmap, matrix);
             draw.set_line_fill_style(FillStyle::Bitmap {
                 id,
-                matrix: matrix * scale_matrix,
+                matrix: matrix.into(),
                 is_smoothed,
                 is_repeating,
             });
@@ -1805,11 +1793,8 @@ fn handle_bitmap_fill<'gc>(
         .as_bitmap_data()
         .expect("Bitmap argument is ensured to be a BitmapData from actionscript");
 
-    let matrix = obj
-        .get_slot(graphics_bitmap_fill_slots::MATRIX)
-        .as_object()
-        .map(|matrix| Matrix::from(object_to_matrix(matrix)))
-        .unwrap_or(Matrix::IDENTITY);
+    let matrix =
+        bitmap_fill_matrix_in_twips(obj.get_slot(graphics_bitmap_fill_slots::MATRIX).as_object());
 
     let is_repeating = obj
         .get_slot(graphics_bitmap_fill_slots::REPEAT)
@@ -1827,16 +1812,11 @@ fn handle_bitmap_fill<'gc>(
         height: bitmap_data.height(),
     };
 
-    let scale_matrix = Matrix::scale(
-        (Twips::TWIPS_PER_PIXEL as i16).into(),
-        (Twips::TWIPS_PER_PIXEL as i16).into(),
-    );
-
-    let id = drawing.add_bitmap(bitmap);
+    let id = drawing.add_bitmap(bitmap, matrix);
 
     let style = FillStyle::Bitmap {
         id,
-        matrix: matrix * scale_matrix,
+        matrix: matrix.into(),
         is_smoothed,
         is_repeating,
     };
