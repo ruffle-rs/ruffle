@@ -1,0 +1,4 @@
+loaded movie ready
+replacement movie ready
+onUnload calls: 0
+SAME_FRAME_RELOAD_COMPLETE
