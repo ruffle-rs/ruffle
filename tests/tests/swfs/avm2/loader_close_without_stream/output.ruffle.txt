@@ -1,0 +1,3 @@
+before any load: no error
+right after loadBytes: no error
+after loadBytes finished: no error

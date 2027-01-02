@@ -1,0 +1,32 @@
+// load
+added [object Bitmap]
+init
+complete
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+// loadBytes
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+added [object Bitmap]
+init
+complete
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame
+stage enterFrame
+stage frameConstructed
+stage exitFrame

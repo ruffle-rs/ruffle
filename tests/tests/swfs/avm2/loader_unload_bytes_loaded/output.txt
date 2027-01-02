@@ -1,0 +1,2 @@
+after unload: numChildren=0 bytesLoaded=0 bytesTotal=0
+later: numChildren=1 bytesLoaded=0 bytesTotal=0

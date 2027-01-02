@@ -1,0 +1,65 @@
+a loadBytes returned: numChildren=0
+stage frameConstructed
+stage exitFrame
+loadee constructor: parent=null currentFrame=1
+loadee addedToStage
+stage enterFrame 1
+loadee first enterFrame
+stage frameConstructed
+loadee frame 1 script
+stage exitFrame
+a init
+a complete
+stage enterFrame 2
+b loadBytes returned: numChildren=0
+stage frameConstructed
+stage exitFrame
+loadee constructor: parent=null currentFrame=1
+loadee addedToStage
+stage enterFrame 3
+loadee first enterFrame
+stage frameConstructed
+loadee frame 1 script
+stage exitFrame
+b init
+b complete
+stage enterFrame 4
+chain loadBytes returned: numChildren=0
+stage frameConstructed
+stage exitFrame
+chain constructor
+chain addedToStage
+loadee from chain loadBytes returned: numChildren=0
+stage enterFrame 5
+stage frameConstructed
+chain frame 1 script
+stage exitFrame
+chain init
+chain complete
+loadee constructor: parent=null currentFrame=1
+loadee addedToStage
+stage enterFrame 6
+loadee first enterFrame
+stage frameConstructed
+loadee frame 1 script
+stage exitFrame
+loadee from chain init
+loadee from chain complete
+stage enterFrame 7
+timer
+d loadBytes returned: numChildren=0
+stage enterFrame 8
+stage frameConstructed
+stage exitFrame
+loadee constructor: parent=null currentFrame=1
+loadee addedToStage
+stage enterFrame 9
+loadee first enterFrame
+stage frameConstructed
+loadee frame 1 script
+stage exitFrame
+d init
+d complete
+stage enterFrame 10
+stage frameConstructed
+stage exitFrame

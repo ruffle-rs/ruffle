@@ -1,0 +1,29 @@
+Swf(
+    version: 43,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DoAbc(Asc(r#"
+package {
+import flash.display.*;
+import flash.events.Event;
+import flash.utils.getDefinitionByName;
+
+public class Chain extends MovieClip {
+    public function Chain() {
+        trace("chain constructor");
+        addFrameScript(0, function():void { trace("chain frame 1 script"); stop(); });
+        addEventListener(Event.ADDED_TO_STAGE, function(e:Event):void {
+            trace("chain addedToStage");
+            Object(root.parent.parent).load("loadee from chain", new (getDefinitionByName("LoadeeBytes"))());
+        });
+    }
+}
+}
+        "#)),
+        SymbolClass([(character: 0, name: "Chain")]),
+        ShowFrame,
+        End,
+    ],
+)

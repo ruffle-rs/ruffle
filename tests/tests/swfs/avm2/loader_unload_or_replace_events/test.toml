@@ -1,0 +1,17 @@
+num_ticks = 43
+known_failure = true
+
+[[compilers]]
+type = "Swfasm"
+source = "first.swfasm"
+target = "first.swf"
+
+[[compilers]]
+type = "Swfasm"
+source = "second.swfasm"
+target = "second.swf"
+
+[[compilers]]
+type = "Swfasm"
+source = "test.swfasm"
+target = "test.swf"

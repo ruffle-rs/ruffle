@@ -1,0 +1,30 @@
+Swf(
+    version: 43,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DoAbc(Asc(r#"
+package {
+import flash.display.MovieClip;
+import flash.events.Event;
+
+public class Loadee extends MovieClip {
+    public function Loadee() {
+        trace("loadee constructor");
+        addFrameScript(1, function():void { trace("loadee frame 2 script"); stop(); });
+        addEventListener(Event.ADDED_TO_STAGE, function(e:Event):void {
+            trace("loadee addedToStage: gotoAndStop(2)");
+            gotoAndStop(2);
+            trace("loadee gotoAndStop(2) returned");
+        });
+    }
+}
+}
+        "#)),
+        SymbolClass([(character: 0, name: "Loadee")]),
+        ShowFrame,
+        ShowFrame,
+        End,
+    ],
+)

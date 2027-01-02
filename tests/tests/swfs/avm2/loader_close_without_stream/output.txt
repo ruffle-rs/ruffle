@@ -1,0 +1,3 @@
+before any load: Error: Error #2029: This URLStream object does not have a stream opened.
+right after loadBytes: Error: Error #2029: This URLStream object does not have a stream opened.
+after loadBytes finished: Error: Error #2029: This URLStream object does not have a stream opened.

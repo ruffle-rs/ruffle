@@ -1,0 +1,35 @@
+Swf(
+    version: 43,
+    stage: (width: 200.0, height: 200.0),
+    frame_rate: 24.0,
+    tags: [
+        FileAttributes(action_script_3: true),
+        DoAbc(Asc(r#"
+package {
+import flash.display.MovieClip;
+import flash.events.Event;
+import flash.utils.getDefinitionByName;
+
+public class First extends MovieClip {
+    public function First() {
+        trace("First constructor");
+        addFrameScript(
+            0, function():void { trace("First frame 1 script"); stop(); },
+            1, function():void { trace("First frame 2 script"); stop(); });
+        addEventListener(Event.ADDED_TO_STAGE, function(e:Event):void {
+            trace("First addedToStage");
+            getDefinitionByName("Test").onAddedToStage(e.target);
+        });
+        addEventListener(Event.REMOVED_FROM_STAGE, function(e:Event):void { trace("First removedFromStage"); });
+
+        getDefinitionByName("Test").onConstructor(this);
+    }
+}
+}
+        "#)),
+        SymbolClass([(character: 0, name: "First")]),
+        ShowFrame,
+        ShowFrame,
+        End,
+    ],
+)
