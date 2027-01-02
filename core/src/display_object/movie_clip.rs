@@ -474,6 +474,19 @@ impl<'gc> MovieClip<'gc> {
     }
 
     pub fn call_on_construct_handler(self, context: &mut UpdateContext<'gc>) {
+        let mut activation = Avm1Activation::from_nothing(
+            context,
+            Avm1ActivationIdentifier::root("[onConstruct]"),
+            self.as_displayobject(),
+        );
+
+        self.call_on_construct_handler_with_activation(&mut activation);
+    }
+
+    pub(crate) fn call_on_construct_handler_with_activation(
+        self,
+        activation: &mut Avm1Activation<'_, 'gc>,
+    ) {
         // Flash Player does not dispatch onConstruct for SWF5 or earlier movies.
         if self.swf_version() < 6 {
             return;
@@ -483,21 +496,15 @@ impl<'gc> MovieClip<'gc> {
             return;
         };
 
-        let mut activation = Avm1Activation::from_nothing(
-            context,
-            Avm1ActivationIdentifier::root("[onConstruct]"),
-            self.as_displayobject(),
-        );
-
         let result = object.call_method(
             istr!("onConstruct"),
             &[],
-            &mut activation,
+            activation,
             Avm1ExecutionReason::Special,
         );
 
         if let Err(e) = result {
-            Avm1::handle_error(&mut activation, e);
+            Avm1::handle_error(activation, e);
         }
     }
 
@@ -1869,6 +1876,13 @@ impl<'gc> MovieClip<'gc> {
                 .collect();
 
             for child in children {
+                if child.avm1_pending_removal() {
+                    // Keep a pending AVM1 child available to its active onUnload
+                    // callback until delayed removal finishes. The rewind can
+                    // place a fresh instance at the original timeline depth.
+                    continue;
+                }
+
                 if !child.placed_by_avm2_script() {
                     self.remove_child(context, child);
                 } else {
@@ -2100,8 +2114,11 @@ impl<'gc> MovieClip<'gc> {
                 self.run_frame_avm1(activation.context);
             }
 
-            // Flash invokes onConstruct before applying attachMovie's init object.
-            self.call_on_construct_handler(activation.context);
+            // Flash invokes onConstruct for AVM1-script-created clips before
+            // applying attachMovie/duplicateMovieClip init-object properties.
+            if matches!(instantiated_by, Instantiator::Avm1) {
+                self.call_on_construct_handler(activation.context);
+            }
 
             if let Some(init_object) = init_object {
                 // AVM1 sets keys in reverse order (compared to enumeration order).
@@ -2154,6 +2171,8 @@ impl<'gc> MovieClip<'gc> {
                 ActionType::Construct {
                     constructor: avm1_custom_constr,
                     events,
+                    call_on_construct: matches!(instantiated_by, Instantiator::Movie)
+                        && !self.is_root(),
                 },
                 false,
             );
@@ -2719,6 +2738,7 @@ impl<'gc> MovieClip<'gc> {
         // Keep the old object installed until its unload handlers have run.
         // References created by onConstruct can already access the fresh object.
         if self.swf_version() >= 6
+            && !self.is_root()
             && let Err(error) = object.call_method(
                 istr!("onConstruct"),
                 &[],
