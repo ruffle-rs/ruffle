@@ -1,3 +1,0 @@
-video target exists: true
-unloadClip returned: true
-probe calls after unload: 0

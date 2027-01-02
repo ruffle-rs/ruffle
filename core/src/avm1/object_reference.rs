@@ -135,7 +135,9 @@ impl<'gc> MovieClipReference<'gc> {
         {
             // Replaced AVM1 state is no longer a valid cached reference, even
             // when another object keeps it alive. Fall back to the original path.
-            if !display_object.avm1_removed() && cache.is_valid_movie_clip_reference_target() {
+            if (!display_object.avm1_removed() || activation.is_unload_target(display_object))
+                && cache.is_valid_movie_clip_reference_target()
+            {
                 let display_object = Self::process_swf5_references(activation, display_object)?;
 
                 // Note that there is a bug here but this *is* how it works in Flash:

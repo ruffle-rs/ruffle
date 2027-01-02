@@ -226,7 +226,7 @@ pub trait TDisplayObjectContainer<'gc>:
             // and doing so for AVM1 can e.g. break the logic of the audio
             // manager's `stop_sounds_on_parent_and_children` method.
             // (See https://github.com/ruffle-rs/ruffle/issues/21500)
-            removed_child.avm1_unload(context);
+            removed_child.avm1_unload(context, true);
         }
 
         let this: DisplayObject<'_> = self.into();
@@ -387,7 +387,7 @@ pub trait TDisplayObjectContainer<'gc>:
 
         if removed_from_render_list {
             if !this.raw_container().is_action_script_3() {
-                child.avm1_unload(context);
+                child.avm1_unload(context, true);
             } else if child.object2().is_some() {
                 //TODO: This is an awful, *awful* hack to deal with the fact
                 //that unloaded AVM1 clips see their parents, while AVM2 clips
@@ -1106,7 +1106,7 @@ impl<'gc> ChildContainer<'gc> {
 
         if let Some(mc) = child.as_movie_clip() {
             // Clip events should still fire
-            mc.event_dispatch(context, crate::events::ClipEvent::Unload);
+            mc.event_dispatch_for_delayed_removal(context, crate::events::ClipEvent::Unload);
         }
     }
 

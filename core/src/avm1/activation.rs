@@ -223,6 +223,9 @@ impl<'gc> HasStringContext<'gc> for Activation<'_, 'gc> {
 }
 
 impl<'a, 'gc> Activation<'a, 'gc> {
+    pub(crate) fn is_unload_target(&self, display_object: DisplayObject<'gc>) -> bool {
+        self.context.avm1.is_unload_target(display_object)
+    }
     /// Convenience method to retrieve the current GC context. Note that explicitly writing
     /// `self.context.gc_context` can be sometimes necessary to satisfy the borrow checker.
     #[inline(always)]

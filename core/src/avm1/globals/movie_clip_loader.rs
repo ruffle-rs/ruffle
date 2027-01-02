@@ -116,7 +116,10 @@ fn unload_clip<'gc>(
             if let Some(mc) = target.as_movie_clip() {
                 mc.avm1_unload_movie(activation.context);
             } else {
-                target.avm1_unload(activation.context);
+                target.avm1_unload(activation.context, true);
+                // MovieClipLoader.unloadClip doesn't remove non-MovieClip targets
+                // from the display list, so their AVM1 objects remain callable.
+                target.set_avm1_removed(false);
             }
             return Ok(true.into());
         }

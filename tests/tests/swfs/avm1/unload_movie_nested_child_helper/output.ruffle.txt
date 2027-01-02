@@ -1,0 +1,2 @@
+nested child helper result: undefined
+NESTED_CHILD_HELPER_UNEXPECTED

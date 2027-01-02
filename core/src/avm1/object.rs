@@ -305,6 +305,15 @@ impl<'gc> Object<'gc> {
         self.call_method_inner(name, args, activation, reason, false)
     }
 
+    pub(crate) fn call_method_for_unload(
+        self,
+        name: AvmString<'gc>,
+        args: &[Value<'gc>],
+        activation: &mut Activation<'_, 'gc>,
+    ) -> Result<Value<'gc>, Error<'gc>> {
+        self.call_method_inner(name, args, activation, ExecutionReason::Special, true)
+    }
+
     fn call_method_inner(
         self,
         name: AvmString<'gc>,
